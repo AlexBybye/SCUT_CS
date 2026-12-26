@@ -112,7 +112,21 @@ def normalize(latex: str) -> str:
     s = latex.strip().strip("$ ").strip()
     s = _DISPLAY.sub("", s).strip()
     s = s.replace("\\dfrac", "\\frac").replace("\\tfrac", "\\frac")
+    # short-form relational operators are amsmath aliases (\le/\ge): mathtext
+    # only knows \leq/\geq. Normalize to the long form (word-bounded so
+    # \left/\gets are untouched); KaTeX accepts both spellings.
+    s = re.sub(r"\\le(?![A-Za-z])", r"\\leq", s)
+    s = re.sub(r"\\ge(?![A-Za-z])", r"\\geq", s)
+    # the escaped space "\ " IS a plain space in LaTeX: fold it into a real
+    # space BEFORE whitespace nuking, otherwise ",\ x^2" glues into the
+    # unrenderable ",\x^2" (same false-kill family as command gluing above)
+    s = re.sub(r"(?<!\\)\\ ", " ", s)
+    # protect the space after a command before nuking whitespace, so
+    # "\sin n\pi x" does not collapse into the unrenderable "\sinn\pix"
+    # (this class of false render-gate kills caused many GLM-4V waivers)
+    s = re.sub(r"(\\[A-Za-z]+) +", "\\1\x00", s)
     s = _WS.sub("", s)
+    s = s.replace("\x00", " ")
     # split glued no-arg commands AFTER whitespace removal (\partialz -> \partial z)
     s = _GLUE.sub(r"\\\1 \2", s)
     return s
@@ -156,7 +170,7 @@ def renders(latex: str) -> bool:
                 cell = cell.strip()
                 if not cell:
                     continue
-                if _CJK.search(cell) or len(cell) > 120:
+                if _CJK.search(_TEXT_RX.sub("", cell)) or len(cell) > 120:
                     return False
                 try:
                     _MATHTEXT.parse(f"${cell}$", dpi=100, prop=None)
@@ -167,13 +181,38 @@ def renders(latex: str) -> bool:
         return False
 
 
+_TEXT_RX = re.compile(r"\\text\{([^{}]*)\}")
+
+
 def plausible(latex: str) -> bool:
     if not latex or latex.upper() == "UNSURE":
         return False
-    if len(latex) > 400 or _CJK.search(latex):
+    if len(latex) > 400:
         return False
-    for a, b in (("{", "}"), ("[", "]"), ("(", ")")):
-        if latex.count(a) != latex.count(b):
+    # CJK is allowed only inside \text{...} spans (word-like labels, e.g.
+    # subscript 拍 in beat-frequency formulas); the spans themselves must be
+    # plain: non-empty, short, no LaTeX commands (keeps prose out of math)
+    if latex.count("\\text{") != len(_TEXT_RX.findall(latex)):
+        return False  # nested/unclosed \text{ spans (e.g. \text{\frac{a}})
+    for m in _TEXT_RX.finditer(latex):
+        body = m.group(1)
+        if not body or len(body) > 20 or _CMD.search(body):
+            return False
+    if _CJK.search(_TEXT_RX.sub("", latex)):
+        return False
+    if latex.count("{") != latex.count("}"):
+        return False
+    # half-open / infinite interval notation ((0,2], [0,+\infty)) is
+    # intentionally unbalanced: skip ( ) / [ ] pairing when the string looks
+    # like a bare short interval or carries an \infty bound
+    interval = ('\\infty' in latex
+                or (len(latex) <= 15 and '\\' not in latex
+                    and latex.count(',') >= 1
+                    and latex.count(']') + latex.count(')') >= 1))
+    if not interval:
+        if latex.count("[") != latex.count("]"):
+            return False
+        if latex.count("(") != latex.count(")"):
             return False
     for cmd in _CMD.findall(latex):
         if len(cmd) < 2 or len(cmd) > 20:

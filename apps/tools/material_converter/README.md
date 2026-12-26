@@ -26,7 +26,7 @@
 | 组件 | 必需性 | 说明 |
 |---|---|---|
 | Python **3.10+** | 必需 | 建议 3.11/3.12 |
-| LibreOffice 26.x | doc/ppt/矢量公式需要 | 纯 docx/pptx/pdf 课程可不装 |
+| LibreOffice 26.x **或** OnlyOffice 桌面版 | doc/ppt 需要（二选一） | 装其一即可：LibreOffice 走 soffice，OnlyOffice 走 x2t；WMF/EMF→PNG 在 Windows 用 GDI 兜底。纯 docx/pptx/pdf 课程可不装 |
 | GLM-4V API Key | 仅视觉转写需要 | 智谱开放平台 `glm-4v-flash` 有免费额度 |
 | Git Bash / PowerShell | 运行脚本 | Windows 推荐 PowerShell |
 
@@ -53,6 +53,9 @@ powershell -ExecutionPolicy Bypass -File apps\tools\material_converter\bootstrap
 
 脚本会自动探测 soffice 并写入用户环境变量 `MMD_SOFFICE`；重开终端生效。
 手动设置：`setx MMD_SOFFICE "C:\Program Files\LibreOffice\program\soffice.exe"`
+装了 OnlyOffice 桌面版也可以不装 LibreOffice：管线自动探测
+`C:\Program Files\ONLYOFFICE\DesktopEditors\converter\x2t.exe`（或设 `MMD_X2T`）。
+转换后端优先级：LibreOffice → OnlyOffice x2t；WMF/EMF→PNG 在 Windows 用 GDI 兜底。
 
 ### 视觉转写凭证（可选）
 
@@ -83,7 +86,9 @@ $PY -m material_converter.main --validate               # 结束后跑 corpus_va
 $PY -m material_converter.main --file "学科资料/xx.pdf"  # 单文件调试
 ```
 
-Windows 下若提示找不到 soffice：先 `$env:MMD_SOFFICE="C:\Program Files\LibreOffice\program\soffice.exe"` 再运行。
+Windows 下若提示找不到 soffice：装 OnlyOffice 桌面版（自动探测 x2t），
+或先 `$env:MMD_SOFFICE="C:\Program Files\LibreOffice\program\soffice.exe"` 再运行。
+显示行 `office_backend=soffice|x2t|NONE` 是当前实际使用的转换后端。
 所有命令都在 `apps/tools/material_converter` 目录下执行（包内路径自定位，放哪都能跑，
 但**不要**把包挪出 `apps/tools/`，README/SKILL/CI 引用均以此为准）。
 
@@ -183,7 +188,7 @@ $PY -m material_converter.main --finalize                # 应用：图片引用
 
 - 本工具路径自定位（向上扫描 `apps`+`学科资料`），克隆到任何位置都能跑；
   但**保持包在 `apps/tools/material_converter/`**，文档与 CI 引用以该路径为准
-- Windows：LibreOffice 默认安装路径自动识别；绿色版请设 `MMD_SOFFICE`
+- Windows：LibreOffice / OnlyOffice 默认安装路径自动识别；绿色版请设 `MMD_SOFFICE` / `MMD_X2T`
 - `.cache/glm4v.env` 与 `.venv/`、`apps/tools/material_converter/.work|/.ai_jobs/`
   均 gitignored——换设备需重建（glm4v.env 别提交）
 - 中断恢复：转换天然幂等（重跑跳过已入库）；视觉转写看 `_vision_results.jsonl` 行数
@@ -192,8 +197,10 @@ $PY -m material_converter.main --finalize                # 应用：图片引用
 
 | 症状 | 处理 |
 |---|---|
-| `LibreOffice doc->docx failed` | 设 `MMD_SOFFICE` 指向 soffice 可执行文件 |
+| `doc->docx failed` / `ppt->pptx failed` | 设 `MMD_SOFFICE`（LibreOffice）或 `MMD_X2T`（OnlyOffice x2t.exe）；两者默认路径自动探测 |
 | `soffice=yes` 但 doc 仍失败 | 杀掉残留 soffice 进程；删 `.cache/lo_profile` 重试 |
+| `x2t convert failed (exit=88)` | x2t 转换该文件失败；单独用 `--file` 复现确认，少数损坏 DOC 会如此 |
+| WMF/EMF 大批 kept-as-vector | Windows 用 GDI 兜底转换；仍失败则资产保留原样并在 notes 标注，人工处理 |
 | PNG 大批 error 且 reason 为空 | 升级到含 image-only 分支修复的版本（fmt 点号问题）|
 | 视觉转写全 reject | 看 `_vision_results.jsonl` 的 `why` 字段；api-error 检查 key/网络 |
 | validator 报 title 不一致 | 数字型标题需引号（YAML 会把 `000` 解析成整数）|

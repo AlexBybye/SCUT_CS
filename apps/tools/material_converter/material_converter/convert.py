@@ -64,21 +64,53 @@ def find_soffice() -> Path | None:
     return None
 
 
+def find_x2t() -> Path | None:
+    """OnlyOffice x2t converter (covers doc/ppt when LibreOffice is absent)."""
+    env = os.environ.get("MMD_X2T")
+    cands = [
+        Path(env) if env else None,
+        _win_pf() / "ONLYOFFICE/DesktopEditors/converter/x2t.exe",        # Windows
+        _win_pf(86) / "ONLYOFFICE/DesktopEditors/converter/x2t.exe",
+        Path("C:/Program Files/ONLYOFFICE/DesktopEditors/converter/x2t.exe"),
+        Path("C:/Program Files/ONLYOFFICE/DocumentBuilder/converter/x2t.exe"),
+        Path("/opt/onlyoffice/documentbuilder/converter/x2t"),            # Linux
+        Path("/Applications/ONLYOFFICE/DocumentBuilder/converter/x2t"),   # macOS
+    ]
+    for c in cands:
+        if c and c.exists():
+            return c
+    return None
+
+
 def _win_pf(bit=None) -> Path:
     key = "ProgramFiles(x86)" if bit == 86 else "ProgramFiles"
     return Path(os.environ.get(key, f"C:\\Program Files{'' if bit is None else ' (x86)'}"))
 
 
 SOFFICE: Path | None = None
+X2T: Path | None = None
 
 
 def soffice_convert(src: Path, target_ext: str, outdir: Path) -> Path | None:
-    global SOFFICE
+    """doc/ppt -> docx/pptx. Backend: LibreOffice first, then OnlyOffice x2t."""
+    global SOFFICE, X2T
     if SOFFICE is None:
         SOFFICE = find_soffice()
-    if SOFFICE is None:
-        return None
     outdir.mkdir(parents=True, exist_ok=True)
+    if SOFFICE is None:
+        if X2T is None:
+            X2T = find_x2t()
+        if X2T is None:
+            return None
+        out = outdir / (src.stem + "." + target_ext.split(":")[0])
+        cmd = [str(X2T), str(src), str(out)]
+        try:
+            r = subprocess.run(cmd, capture_output=True, timeout=600)
+            if r.returncode != 0:
+                print(f"  ! x2t convert failed ({src.name}): exit={r.returncode}")
+        except subprocess.TimeoutExpired:
+            return None
+        return out if out.exists() and out.stat().st_size > 0 else None
     profile = (CACHE / "lo_profile")
     cmd = [str(SOFFICE), "--headless",
            f"-env:UserInstallation={profile.as_uri()}",
@@ -564,10 +596,10 @@ def convert_file(f: dict, staging: Path):
     elif fmt == "doc":
         out = soffice_convert(p, "docx", staging / "doc")
         if not out:
-            raise RuntimeError("LibreOffice doc->docx failed (is LibreOffice installed? set MMD_SOFFICE)")
+            raise RuntimeError("doc->docx failed (install LibreOffice or OnlyOffice; set MMD_SOFFICE / MMD_X2T)")
         md, imgs, stats, _w = convert_docx(str(out), "")
         yield {"md": md, "images": imgs, "stats": stats,
-               "method": "libreoffice doc->docx + OOXML extraction + omml2latex; OLE preview fallback"}
+               "method": "office doc->docx + OOXML extraction + omml2latex; OLE preview fallback"}
     elif fmt == "pptx":
         from .pptx2md import convert_pptx
         slides, imgs, stats = convert_pptx(str(p))
@@ -577,10 +609,10 @@ def convert_file(f: dict, staging: Path):
         from .pptx2md import convert_pptx
         out = soffice_convert(p, "pptx", staging / "ppt")
         if not out:
-            raise RuntimeError("LibreOffice ppt->pptx failed")
+            raise RuntimeError("ppt->pptx failed (install LibreOffice or OnlyOffice; set MMD_SOFFICE / MMD_X2T)")
         slides, imgs, stats = convert_pptx(str(out))
         yield {"slides": slides, "images": imgs, "stats": stats,
-               "method": "libreoffice ppt->pptx + python-pptx slide extraction"}
+               "method": "office ppt->pptx + python-pptx slide extraction"}
     elif fmt == "pdf":
         import pymupdf
         d = pymupdf.open(p)
@@ -607,15 +639,51 @@ def convert_file(f: dict, staging: Path):
                "stats": {}, "method": "single image embedded as stable asset"}
 
 
+def _gdi_png_batch(pairs, ps1: Path, listfile: Path) -> None:
+    """Convert WMF/EMF metafiles to PNG via Windows GDI (System.Drawing).
+
+    One PowerShell process handles the whole batch; failures are skipped so the
+    asset is kept as-is (same fallback semantics as the LibreOffice path).
+    """
+    listfile.write_text(
+        "\n".join(f"{s}|{d}" for s, d in pairs), encoding="utf-8")
+    script = (
+        "Add-Type -AssemblyName System.Drawing\r\n"
+        "$lines = Get-Content -LiteralPath $args[0] -Encoding UTF8\r\n"
+        "foreach ($line in $lines) {\r\n"
+        "  $p = $line.Split('|')\r\n"
+        "  try {\r\n"
+        "    $img = [System.Drawing.Image]::FromFile($p[0])\r\n"
+        "    $w = [int]$img.Width; $h = [int]$img.Height\r\n"
+        "    if ($w -le 0 -or $h -le 0 -or $w -gt 20000 -or $h -gt 20000) { $img.Dispose(); continue }\r\n"
+        "    $bmp = New-Object System.Drawing.Bitmap($w, $h)\r\n"
+        "    $g = [System.Drawing.Graphics]::FromImage($bmp)\r\n"
+        "    $g.Clear([System.Drawing.Color]::White)\r\n"
+        "    $g.DrawImage($img, 0, 0, $w, $h)\r\n"
+        "    $bmp.Save($p[1], [System.Drawing.Imaging.ImageFormat]::Png)\r\n"
+        "    $g.Dispose(); $bmp.Dispose(); $img.Dispose()\r\n"
+        "  } catch { }\r\n"
+        "}\r\n"
+    )
+    ps1.write_bytes(script.encode("utf-8-sig"))
+    cmd = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
+           "-File", str(ps1), str(listfile)]
+    try:
+        subprocess.run(cmd, capture_output=True, timeout=3600)
+    except subprocess.TimeoutExpired:
+        pass
+
+
 def flush_vector_png(vecs, workdir: Path):
-    """Convert queued WMF/EMF assets to PNG. Returns {index: png_bytes}."""
+    """Convert queued WMF/EMF assets to PNG. Returns {index: png_bytes}.
+    Backend: LibreOffice first; Windows GDI fallback when it is absent."""
     results = {}
     if not vecs:
         return results
     global SOFFICE
     if SOFFICE is None:
         SOFFICE = find_soffice()
-    if SOFFICE is None:
+    if SOFFICE is None and sys.platform != "win32":
         print(f"  ! LibreOffice missing; keeping {len(vecs)} WMF/EMF assets as-is")
         return results
     if workdir.exists():
@@ -626,16 +694,21 @@ def flush_vector_png(vecs, workdir: Path):
         src = workdir / f"job{i:05d}{apath.suffix.lower()}"
         shutil.copy2(apath, src)
         jobs.append((i, apath, src))
-    CHUNK = 120
-    for c in range(0, len(jobs), CHUNK):
-        chunk = jobs[c:c + CHUNK]
-        cmd = [str(SOFFICE), "--headless",
-               f"-env:UserInstallation={(CACHE / 'lo_profile').as_uri()}",
-               "--convert-to", "png", "--outdir", str(workdir)] + [str(s) for _, _, s in chunk]
-        try:
-            subprocess.run(cmd, capture_output=True, timeout=1800)
-        except subprocess.TimeoutExpired:
-            continue
+    if SOFFICE is None:
+        _gdi_png_batch(
+            [(j[2], j[2].with_suffix(".png")) for j in jobs],
+            workdir / "gdi_png.ps1", workdir / "jobs.txt")
+    else:
+        CHUNK = 120
+        for c in range(0, len(jobs), CHUNK):
+            chunk = jobs[c:c + CHUNK]
+            cmd = [str(SOFFICE), "--headless",
+                   f"-env:UserInstallation={(CACHE / 'lo_profile').as_uri()}",
+                   "--convert-to", "png", "--outdir", str(workdir)] + [str(s) for _, _, s in chunk]
+            try:
+                subprocess.run(cmd, capture_output=True, timeout=1800)
+            except subprocess.TimeoutExpired:
+                continue
     for i, apath, src in jobs:
         png = src.with_suffix(".png")
         if png.exists() and png.stat().st_size > 0:

@@ -13,7 +13,7 @@ from .courses import IMAGE_ONLY_EXTS, TEXT_EXTS, knowledge_dir, load_courses, so
 from .convert import (CACHE, FIELDS, KNOWLEDGE, MANIFEST, REPO,
                       SOFFICE, add_question_markers,
                       build_skip_set, clean_title, clamp_headings,
-                      convert_file, find_soffice, flush_vector_png,
+                      convert_file, find_soffice, find_x2t, flush_vector_png,
                       frontmatter_block, guess_role, guess_year,
                       looks_like_template, merge_emphasis, md5,
                       scan_asset_integrity, scrub_office_metadata,
@@ -34,7 +34,7 @@ def collect_files(only_folder=None):
                 if f.name.startswith(("._", "~$")) or f.name == ".DS_Store":
                     continue
                 if ext in TEXT_EXTS or ext in IMAGE_ONLY_EXTS:
-                    rel = str(f.relative_to(REPO))
+                    rel = str(f.relative_to(REPO)).replace("\\", "/")
                     files.append({"path": f, "rel": rel, "course": cid,
                                   "format": ext[1:], "size": f.stat().st_size})
     return files
@@ -93,8 +93,9 @@ def run(args):
         todo.append(f)
     skip = build_skip_set(todo, existing_paths, manifest_rows=rows)
 
+    backend = 'soffice' if SOFFICE else ('x2t' if find_x2t() else 'NONE')
     print(f"candidates={len(todo)} already_in_manifest={len(files)-len(todo)} "
-          f"dedup_skipped={len(skip)} soffice={'yes' if SOFFICE else 'NO'}")
+          f"dedup_skipped={len(skip)} office_backend={backend}")
 
     staging = CACHE / "staging"
     vec_queue = []      # (abs_asset_path)
@@ -195,7 +196,7 @@ def run(args):
         md = merge_emphasis(clamp_headings(md))
         md = re.sub(r"\]\(assets/assets/", "](assets/", md)
 
-        out_rel = str(kdir.relative_to(KNOWLEDGE) / f"{sid}.md")
+        out_rel = (kdir.relative_to(KNOWLEDGE) / f"{sid}.md").as_posix()
         out_path = KNOWLEDGE / out_rel
         if not args.dry:
             out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -263,8 +264,12 @@ def run(args):
         if r["action"] in ("error", "skip"):
             print("  ", r["action"], r["path"], "|", r.get("reason", "")[:120])
     CACHE.mkdir(parents=True, exist_ok=True)
-    (CACHE / "last_run_report.json").write_text(
-        __import__("json").dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    try:
+        (CACHE / "last_run_report.json").write_text(
+            __import__("json").dumps(report, ensure_ascii=False, indent=1),
+            encoding="utf-8")
+    except OSError as e:
+        print(f"  ! last_run_report.json not written: {e}")
 
     if args.validate:
         return run_validator()

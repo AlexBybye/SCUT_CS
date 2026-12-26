@@ -45,6 +45,7 @@ venv/
 
 # 本地环境变量与运行数据
 .env
+docs/
 .env.*
 !.env.example
 !*.env.example

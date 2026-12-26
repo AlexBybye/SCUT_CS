@@ -23,7 +23,7 @@ import re
 import shutil
 from pathlib import Path
 
-from .courses import normalize_course_arg
+from .courses import knowledge_dir, normalize_course_arg
 from .convert import KNOWLEDGE, MANIFEST, REPO
 
 AI_JOBS = Path(__file__).resolve().parent.parent / ".ai_jobs"
@@ -95,15 +95,20 @@ def _latex_block(latex, standalone):
 
 
 _REF_RX = re.compile(r"!\[formula-object\]\((assets/[^)]+?)\)")
+_REF_LINE = re.compile(r"^\s*!\[formula-object\]\((assets/[^)]+?)\)\s*$")
 
 
 def _apply_formulas(md: str, latex_by_ref: dict) -> tuple[str, list]:
     """Per-reference conservative replacement.
 
     - replace ONLY refs that have a verified latex string
+    - an explicit empty-string entry drops the ref entirely (used by
+      split-formula merges: the second half ref disappears once the merged
+      formula replaces the first half)
     - whole-line display ($$...$$) wrapping happens only when the line consists
       of exactly one ref and nothing else
-    - refs without latex stay as images; no $ chars are ever added around them
+    - refs without an entry stay as images; no $ chars are ever added around
+      them
     """
     changed = []
 
@@ -111,9 +116,11 @@ def _apply_formulas(md: str, latex_by_ref: dict) -> tuple[str, list]:
         ref = match.group(1)
         name = ref.rsplit("/", 1)[-1]
         latex = latex_by_ref.get(name)
-        if not latex:
+        if latex is None:
             return match.group(0)
         changed.append(name)
+        if not latex:
+            return ""
         return f"${latex}$"
 
     out_lines = []
@@ -121,6 +128,8 @@ def _apply_formulas(md: str, latex_by_ref: dict) -> tuple[str, list]:
         if "![formula-object]" in line:
             new_line = _REF_RX.sub(repl, line)
             stripped = new_line.strip()
+            if not stripped and _REF_LINE.match(line):
+                continue  # ref-only line whose ref was dropped by merge
             # display block only for a single now-latex-only line
             if ("$" in stripped and "![formula-object]" not in stripped
                     and _REF_RX.search(line) is not None
@@ -158,14 +167,19 @@ def finalize_ai(course=None) -> list:
         if not md_path.exists():
             continue
         md = md_path.read_text(encoding="utf-8")
-        assets_dir = KNOWLEDGE / r["course"] / "assets" / sid
+        # knowledge_dir() handles the legacy probability_theory -> probability
+        # directory rename; joining r["course"] directly silently misses it
+        assets_dir = knowledge_dir(r["course"]) / "assets" / sid
 
         latex_by_name = {}
         if formulas_json.exists():
             try:
                 raw = json.loads(formulas_json.read_text(encoding="utf-8"))
-                latex_by_name = {k: str(v or "").strip() for k, v in raw.items()
-                                 if str(v or "").strip()}
+                # empty-string entries are MERGED markers: they drop the ref
+                # (split-formula merge keeps the full formula at the first
+                # half and deletes the second half ref); keep them in
+                latex_by_name = {k: str(v or "").strip()
+                                 for k, v in raw.items()}
             except json.JSONDecodeError:
                 latex_by_name = {}
 
