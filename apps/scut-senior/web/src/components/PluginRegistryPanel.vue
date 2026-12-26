@@ -35,11 +35,7 @@ const categoryChip: Record<CourseCategory, string> = {
 // 单一一套分类：与 Composer 课程列表共用同一真值（服务端同源推导），
 // 面板与列表不再对同一门课给出不同结论。
 function courseCategory(course: CoursePluginEntry): CourseCategory {
-  const mode = registry.value?.retrieval_mode ?? "fixture";
-  const dataBacked =
-    mode === "local_corpus"
-      ? course.state === "active"
-      : course.state === "fixture_only";
+  const dataBacked = registry.value?.retrieval_mode === "local_corpus" && course.state === "active";
   if (!dataBacked) return "no_data";
   return course.loaded ? "enabled" : "not_enabled";
 }
@@ -173,7 +169,7 @@ async function togglePlugin(course: CoursePluginEntry): Promise<void> {
       <p class="registry-meta">
         <span class="chip chip-mono">v{{ registry.registry_version }}</span>
         <span>
-          检索：{{ registry.retrieval_mode === "local_corpus" ? "本地语料" : "Fixture" }}
+          检索：已激活的本地课程语料
         </span>
         <button type="button" class="btn btn-quiet registry-toggle-all" @click="toggleAllGroups">
           {{ allGroupsOpen ? "全部收起" : "全部展开" }}

@@ -30,7 +30,7 @@ locator_type: none
 
 **一、** **填空题（每小题3分，共18分）**
 
-1.  设随机变量$X$服从参数为![formula-object](assets/probability-theory-036/image-002.png)的Poisson分布，且已知$E[(X-1)(X-2)]=1$，则![formula-object](assets/probability-theory-036/image-004.png)。
+1.  设随机变量$X$服从参数为$\lambda$的Poisson分布，且已知$E[(X-1)(X-2)]=1$，则$\lambda =\underline{\quad\quad}$。
 
 2．随机变量*X*的概率密度函数$f(x)=\frac{1}{\sqrt{\pi}}e^{-x^{2}+2x-1}$，则*E*(*X*)= 	     。
 
@@ -40,7 +40,7 @@ locator_type: none
 
 5.  $Y_1,Y_2,Y_3$独立且均服从分布$χ^{2}(n)$，则$\frac{2Y_1}{Y_2+Y_3}$服从_____________分布。
 
-6. 设总体![formula-object](assets/probability-theory-036/image-011.png)，$X_{1},X_{2},X_{3}$为来自$X$的样本，则当常数$a$=_________时，$\mu=\frac{1}{4}X_1+aX_2+\frac{1}{2}X_3$是未知参数$mu$的无偏估计。
+6. 设总体$X\sim N(\mu,\sigma^{2})$，$X_{1},X_{2},X_{3}$为来自$X$的样本，则当常数$a$=_________时，$\mu=\frac{1}{4}X_1+aX_2+\frac{1}{2}X_3$是未知参数$mu$的无偏估计。
 
 答案:
 
@@ -48,23 +48,23 @@ locator_type: none
 
 **二、单项选择题（每小题3分，共18分）**
 
-1.  设随机变量$X$服从参数为3的泊松分布，![formula-object](assets/probability-theory-036/image-021.png)，且$X,Y$相互独立，则$D(X-3Y-4)$=（			）。
+1.  设随机变量$X$服从参数为3的泊松分布，$Y\sim B\left(8,\frac{1}{3}\right)$，且$X,Y$相互独立，则$D(X-3Y-4)$=（			）。
 
 （A）$-13$		（B）15		（C）19		（D）23
 
-2.  有$m$个球，随机地放在$n$个盒子中（![formula-object](assets/probability-theory-036/image-027.png)），则某指定的$m$个盒子中各有一球的概率为(         ).
+2.  有$m$个球，随机地放在$n$个盒子中（$m\leq n$），则某指定的$m$个盒子中各有一球的概率为(         ).
 
 A.  $\frac{m!}{n^{m}}$                      B.  $\frac{C_n^mm!}{n^m}$                  C.$\frac{n!}{m^n}$                      D.  $\frac{C_m^nn!}{m^n}$
 
-3.  设$0<P(A)<1,0<P(B)<1,P(A|B)+P(\overline{A}|\overline{B})=1$，则事件$A$与![formula-object](assets/probability-theory-036/image-035.png)（  ）
+3.  设$0<P(A)<1,0<P(B)<1,P(A|B)+P(\overline{A}|\overline{B})=1$，则事件$A$与$B$（  ）
 
 A.  互不相容            B.  互相对立          C.  互不独立              D.  相互独立
 
-4.  随机变量$X$的概率密度函数为![formula-object](assets/probability-theory-036/image-037.png)，则$Y=3X$的密度函数$f_{Y}(y)=$(     )
+4.  随机变量$X$的概率密度函数为$f_X(x)=\frac{1}{\pi(1+x^2)},x\in R$，则$Y=3X$的密度函数$f_{Y}(y)=$(     )
 
-A.  ![formula-object](assets/probability-theory-036/image-040.png)                                          B.  ![formula-object](assets/probability-theory-036/image-041.png)
+A.  $\frac{1}{\pi(1+y^2)},y\in R$                                          B.  $\frac{3}{\pi(9+y^2)},y\in R$
 
-C.  ![formula-object](assets/probability-theory-036/image-042.png)                                          D.  ![formula-object](assets/probability-theory-036/image-043.png)
+C.  $\frac{1}{\pi(1+\frac{y^2}{9})},y\in R$                                          D.  $\frac{1}{\pi(1+9y^2)},\quad y\in R$
 
 5. 设随机变量![image](assets/probability-theory-036/image-044.png)服从正态分布![image](assets/probability-theory-036/image-045.png),对给定的![image](assets/probability-theory-036/image-046.png),数![image](assets/probability-theory-036/image-047.png)满足![image](assets/probability-theory-036/image-048.png).若![image](assets/probability-theory-036/image-049.png),则![image](assets/probability-theory-036/image-050.png)等于(    ).
 
@@ -72,9 +72,9 @@ C.  ![formula-object](assets/probability-theory-036/image-042.png)              
 
 6. 设$(X_1,X_2,...,X_n)$为总体$N(1,2^{2})$的一个样本，$\overline{X}$为样本均值，则下列结论中正确的是（    ）。
 
-A.  ![formula-object](assets/probability-theory-036/image-058.png)；    B.  ![formula-object](assets/probability-theory-036/image-059.png)；
+A.  $\frac{\overline{X}-1}{2/\sqrt{n}}\sim t(n)$；    B.  $\frac{1}{4}\sum_{i=1}^{n}(X_i-1)^2\sim F(n,1)$；
 
-C.  ![formula-object](assets/probability-theory-036/image-060.png)；      D.  $\frac{1}{4}\sum_{i=1}^{n}(X_i-1)^2\sim\chi^2(n)$；
+C.  $\frac{\overline{X}-1}{\sqrt{2}/\sqrt{n}}\sim N(0,1)$；      D.  $\frac{1}{4}\sum_{i=1}^{n}(X_i-1)^2\sim\chi^2(n)$；
 
 答案：
 
@@ -102,15 +102,15 @@ C.  ![formula-object](assets/probability-theory-036/image-060.png)；      D.  $
 
 $p+\frac{p}{2}(1-p)=\frac{3}{2}p-\frac{1}{2}p^2$                                              (5分)
 
-(2)    ![formula-object](assets/probability-theory-036/image-074.png)
+(2)    $P(A_1|A_2)=\frac{P(A_1A_2)}{P(A_2)}=\frac{P(A_2|A_1)P(A_1)}{P(A_2|A_1)P(A_1)+P(A_2|\overline{A_1})P(\overline{A_1})}=\frac{2p}{1+p}$
 
 (10分)
 
 **四、（16分）**设二维随机变量$(X,Y)$的概率密度为
 
-![formula-object](assets/probability-theory-036/image-076.png).
+$f(x,y)=\begin{cases}ke^{-(2x+3y)},&x>0,y>0\\0,&\text{其它}\end{cases}$.
 
-(1)  确定常数$k$；                          (2)  求$(X,Y)$分布函数![formula-object](assets/probability-theory-036/image-079.png)；
+(1)  确定常数$k$；                          (2)  求$(X,Y)$分布函数$F(x,y)$；
 
 (3)  求$P\{X<Y\}$；                        (4)  判断$X$与$Y$是相互否独立。
 
@@ -130,7 +130,7 @@ $$
 
 （5分）
 
-(3)  ![formula-object](assets/probability-theory-036/image-087.png)
+(3)  $P\{X<Y\}=\iint\limits_{x<y}f(x,y)\mathrm{d}x\mathrm{d}y=\int_0^{+\infty}\left[\int_0^y6e^{-(2x+3y)}\mathrm{d}x\right]\mathrm{d}y$
 
 $$
 =\int_{0}^{w}3e^{-3y}[1-e^{-2x}]dy=\int_{0}^{w}3e^{-3y}dy-\int_{0}^{w}3e^{-5y}dy
@@ -142,9 +142,9 @@ $=1-\frac{3}{5}=\frac{2}{5}.$                                     （10分）
 
 (4)    $X$与$Y$的边缘密度分别为
 
-![formula-object](assets/probability-theory-036/image-092.png)   （12分）
+$f_X(x)=\int_{-\infty}^{+\infty}f(x,y)dy=\begin{cases}\int_{0}^{+\infty}6e^{-(2x+3y)}dy,&x>0\\0,&\text{其他}.\end{cases}=\begin{cases}2e^{-2x},&x>0\\0,&\text{其他}.\end{cases}$   （12分）
 
-![formula-object](assets/probability-theory-036/image-093.png)   （14分）
+$f_Y(y)=\int_{-\infty}^{+\infty}f(x,y)dx=\begin{cases}\int_{0}^{+\infty}6e^{-(2x+3y)}dx,&y>0\\0,&\text{其他}.\end{cases}=\begin{cases}3e^{-3y},&y>0\\0,&\text{其他}.\end{cases}$   （14分）
 
 显然，$f(x,y)=f_x(x)f_y(y)$，所以$X$与$Y$相互独立.                    （16分）
 
@@ -154,7 +154,7 @@ $=1-\frac{3}{5}=\frac{2}{5}.$                                     （10分）
 |---|---|
 | 0<br>1 | $\frac{1}{6}$         $\frac{1}{3}$        $\frac{1}{6}$<br>$\frac{1}{6}$         0                  $\frac{1}{6}$ |
 
-求（1）![formula-object](assets/probability-theory-036/image-106.png)；    （2）$D(\xi-\eta)$
+求（1）$\rho_{\xi\eta}$；    （2）$D(\xi-\eta)$
 
 解、 $\xi$        0    1                            $η$      -1   0   1
 
@@ -164,25 +164,25 @@ $\xi\eta$        -1      0   1
 
 $p$     $\frac{1}{6}$  $\frac{2}{3}$  $\frac{1}{6}$
 
-![formula-object](assets/probability-theory-036/image-122.png)     $E\eta=0$    (2分)
+$E\xi=\frac{1}{3}$     $E\eta=0$    (2分)
 
-![formula-object](assets/probability-theory-036/image-124.png)    $D\eta=\frac{2}{3}$  （4分）
+$D\xi=\frac{2}{9}$    $D\eta=\frac{2}{3}$  （4分）
 
-$E(\xi-E\xi)(n-E\eta)$=![formula-object](assets/probability-theory-036/image-127.png)
+$E(\xi-E\xi)(n-E\eta)$=$E(\xi\eta)-E\xi\cdot E\eta=0-0=0$
 
 $\therefore\rho_{5n}=0$  （5分）
 
-![formula-object](assets/probability-theory-036/image-129.png)             （8分）
+$\begin{aligned}D(\xi-\eta)&=E(\xi-\eta)^2-[E(\xi-\eta)]^2\\&=E(\xi^2)-2E(\xi\eta)+E(\eta^2)-(E\xi)^2+2E\xi\cdot E\eta-(E\eta)^2\\&=D\xi+D\eta=\frac{8}{9}\end{aligned}$             （8分）
 
 （10分）
 
-**六、（8分）**有一批种子，其中良种占$\frac{1}{6}$，从中任取180粒，问能以0.99的概率保证其中良种的比例与$\frac{1}{6}$相差多少？![formula-object](assets/probability-theory-036/image-132.png)
+**六、（8分）**有一批种子，其中良种占$\frac{1}{6}$，从中任取180粒，问能以0.99的概率保证其中良种的比例与$\frac{1}{6}$相差多少？$\Phi(2.33)=0.99;\quad \Phi(2.48)=0.995$
 
-解：令![formula-object](assets/probability-theory-036/image-133.png)   $i=1,2,\cdots180.$  （1分）
+解：令$h_i=\begin{cases}1&\text{第三粒为良种}\\0&\text{第三种为非良种}\end{cases}$   $i=1,2,\cdots180.$  （1分）
 
 则$p(h_1=\frac{1}{6})=p.(q=1-p=\frac{5}{6})$   （2分）
 
-![formula-object](assets/probability-theory-036/image-136.png)     （5分）
+$P\left(\left|\sum_{i=1}^{180}h_i/180-\frac{1}{6}\right|<C\right)=P\left(\left|\frac{\sum_{i=1}^{180}h_i-180\times \frac{1}{6}}{\sqrt{180\times \frac{1}{6}\times \frac{5}{6}}}\right|<\frac{\sqrt{180}\cdot C}{\sqrt{\frac{1}{6}\times \frac{5}{6}}}\right)$     （5分）
 
 $$
 P\left(\left|\frac{\sum_{i=1}^{180}h_i-30}{5}\right|<36C\right)
@@ -238,10 +238,10 @@ $$
 
 所以$mu$的置信度为90%的置信区间为（123，127）.           (5分)
 
-（2）本问题是在$\alpha=0.10$下检验假设 ![formula-object](assets/probability-theory-036/image-185.png)
+（2）本问题是在$\alpha=0.10$下检验假设 $H_0:\mu =124,\quad H_1:\mu \neq 124,$
 
 由于正态总体的方差$\sigma^2$未知，所以选择统计量$T=\frac{\overline{X}-\mu_0}{S_n/\sqrt{n}}$，            (6分)
 
-由已知得统计量的观测值![formula-object](assets/probability-theory-036/image-188.png)，临界值$I_{1-\frac{\alpha}{2}}(n-1)=t_{0.95}(6)=1.943$，
+由已知得统计量的观测值$T=\frac{125-124}{2.71/\sqrt{7}}=0.976$，临界值$I_{1-\frac{\alpha}{2}}(n-1)=t_{0.95}(6)=1.943$，
 
 因为$T=0.976<1.943=t_{0.95}(6)$，所以接受原假设$H_0$，即在显著性水平$\alpha=0.1$下，可以认为这块土地的平均面积为124平方米.                    (10分)

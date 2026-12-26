@@ -34,15 +34,15 @@ locator_type: none
 
 **一、填空题**（每小题3分，共15分）**.**
 1. 设函数$u(x,y,z)=\sqrt{x^{2}+y^{2}+z^{2}}$,  则$div(gradu)=$$\frac{2}{\sqrt{x^{2}+y^{2}+z^{2}}}$；
-1. 交换积分次序，则$\int_0^2dy\int_{y^2}^4f(x,y)dx=$![formula-object](assets/engineering-mathematical-analysis-2-033/image-006.png)；
-1. 设曲线$L:\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1$，取顺时针方向，则$\int_L(x-y)dx+(x+y)dy=$![formula-object](assets/engineering-mathematical-analysis-2-033/image-009.png)；
+1. 交换积分次序，则$\int_0^2dy\int_{y^2}^4f(x,y)dx=$$\int_{0}^{4}dx\int_{0}^{\sqrt{x}}f(x,y)dy$；
+1. 设曲线$L:\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1$，取顺时针方向，则$\int_L(x-y)dx+(x+y)dy=$$-2\pi ab$；
 1. 若级数$\sum_{n=1}^\infty\frac{(-1)^n(n+2)}{n^p}$条件收敛，则常数$p$的取值范围为![formula-object](assets/engineering-mathematical-analysis-2-033/image-012.png)；
-1. 设$f(x)=\begin{cases}-1,&-1<x\leq0\\x^2+2,&0<x\leq1\end{cases}$，设![formula-object](assets/engineering-mathematical-analysis-2-033/image-014.png)为$f(x)$的展成以$2$为周期的傅里叶（Fourier）级数的和函数，则$S(0)=$$\frac{1}{2}$.
+1. 设$f(x)=\begin{cases}-1,&-1<x\leq0\\x^2+2,&0<x\leq1\end{cases}$，设$S(x)$为$f(x)$的展成以$2$为周期的傅里叶（Fourier）级数的和函数，则$S(0)=$$\frac{1}{2}$.
 
 **二、计算题**（每小题9分，共36分）**.**
 1. 设$u=f(x+y+z,x^2+y^2+z^2)$,  其中函数$f$有二阶连续的偏导数, 求$\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}$.
 
-解：              ![formula-object](assets/engineering-mathematical-analysis-2-033/image-022.png)             ……2分
+解：              $\frac{\partial u}{\partial x}=f_1'+2xf_2'$             ……2分
 
 $\frac{\partial^2u}{\partial x^2}=f_{11}''+4xf_{12}''+4x^2f_{22}''+2f_2'$     ……8分
 
@@ -50,19 +50,19 @@ $\frac{\partial^2u}{\partial x^2}=f_{11}''+4xf_{12}''+4x^2f_{22}''+2f_2'$     �
 
 所以$\frac{\partial^{2}u}{\partial x^{2}}+\frac{\partial^{2}u}{\partial y^{2}}+\frac{\partial^{2}u}{\partial z^{2}}=3f_{11}''+4(x+y+z)f_{12}''+4(x^{2}+y^{2}+z^{2})f_{22}''+6f_2'$   ……9分
 
-2.    计算三重积分$\iiint_{\Omega}\left(\frac{x}{2}-y-z\right)^2dxdydz$，其中![formula-object](assets/engineering-mathematical-analysis-2-033/image-028.png)是曲面$\frac{x^2}{4}+y^2+z^2=1$所围成的区域.
+2.    计算三重积分$\iiint_{\Omega}\left(\frac{x}{2}-y-z\right)^2dxdydz$，其中$\Omega$是曲面$\frac{x^2}{4}+y^2+z^2=1$所围成的区域.
 
-解：（1）利用对称性，得到![formula-object](assets/engineering-mathematical-analysis-2-033/image-030.png)
+解：（1）利用对称性，得到$\iiint_{\Omega}xydxdydz=\iiint_{\Omega}yzdxdydz\iiint_{\Omega}zxdxdydz=0$
 
 **于是**$\iiint_\Omega\left(\frac{x}{2}-y-z\right)^2dxdydz=\iiint_\Omega\left(\frac{x^2}{4}+y^2+z^2\right)dxdydz$     ……3分
 
-（2）利用广义球面坐标变换![formula-object](assets/engineering-mathematical-analysis-2-033/image-032.png)    ……5分
+（2）利用广义球面坐标变换$\begin{cases}x=2r\sin \varphi \cos \theta \\y=r\sin \varphi \sin \theta \\z=r\cos \varphi \end{cases},\quad J=2r^2\sin \varphi$    ……5分
 
 边界：$r=1$
 
 所以$\iiint_\Omega\left(\frac{x}{2}-y-z\right)^2dxdydz=\iiint_\Omega\left(\frac{x^2}{4}+y^2+z^2\right)dxdydz$
 
-![formula-object](assets/engineering-mathematical-analysis-2-033/image-035.png)          ……8分
+$=2\int_{0}^{2\pi}d\theta \int_{0}^{\pi}\sin \varphi d\varphi \int_{0}^{1}r^4d\theta$          ……8分
 
 $8\pi=\frac{5}{5}$                                 ……9分
 
@@ -74,7 +74,7 @@ $M=\iint_{\Sigma}\left(x^2+y^2\right)dS$                  ……4分
 
 $=\iint_{D_{xy}}(x^{2}+y^{2})\sqrt{1+4x^{2}+4y^{2}}dxdy$  ……5分
 
-![formula-object](assets/engineering-mathematical-analysis-2-033/image-045.png)        ……8分
+$=\int_{0}^{2\pi}d\theta \int_{0}^{\sqrt{2}}r^2\sqrt{1+4r^2}\cdot rdr$        ……8分
 
 $\frac{149\pi}{30}$                           ……9分
 
@@ -88,19 +88,19 @@ $\frac{149\pi}{30}$                           ……9分
 
 **三、解答题**（每小题10分，共30分）**.**
 
-1.  设曲线积分![formula-object](assets/engineering-mathematical-analysis-2-033/image-050.png)与积分路径无关,  其中$\phi(x)$有一阶连续导数且$\varphi\left(\frac{\pi}{2}\right)=0$,  求$\phi(x)$，并计算曲线积分![formula-object](assets/engineering-mathematical-analysis-2-033/image-054.png).
+1.  设曲线积分$\int_{L}(\cos x-\varphi(x))\frac{y}{x}dx+\varphi(x)dy$与积分路径无关,  其中$\phi(x)$有一阶连续导数且$\varphi\left(\frac{\pi}{2}\right)=0$,  求$\phi(x)$，并计算曲线积分$\int_{(1,0)}^{(\pi,\pi)}(\cos x-\varphi(x))\frac{y}{x}dx+\varphi(x)dy$.
 
-解：（1）选![formula-object](assets/engineering-mathematical-analysis-2-033/image-055.png)为右半平面，则![formula-object](assets/engineering-mathematical-analysis-2-033/image-056.png)是单连通的，![formula-object](assets/engineering-mathematical-analysis-2-033/image-057.png)在![formula-object](assets/engineering-mathematical-analysis-2-033/image-058.png)内有一阶连续偏导数，又曲线积分![formula-object](assets/engineering-mathematical-analysis-2-033/image-059.png)与积分路径无关，则$\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$  ……3
+解：（1）选$G$为右半平面，则$G$是单连通的，$P=(\cos x-\varphi(x))\frac{y}{x},Q=\varphi(x)$在$G$内有一阶连续偏导数，又曲线积分$\int_L(\cos x-\varphi(x))\frac{y}{x}dx+\varphi(x)dy$与积分路径无关，则$\frac{\partial Q}{\partial x}=\frac{\partial P}{\partial y}$  ……3
 
-即，![formula-object](assets/engineering-mathematical-analysis-2-033/image-061.png)，        ……5分
+即，$\varphi'(x)+\frac{1}{x}\varphi(x)=\frac{\cos x}{x}$，        ……5分
 
-解得![formula-object](assets/engineering-mathematical-analysis-2-033/image-062.png)，又$\varphi\left(\frac{\pi}{2}\right)=0$，所以![formula-object](assets/engineering-mathematical-analysis-2-033/image-064.png)    ……7分
+解得$\varphi(x)=\frac{\sin x+C}{x}$，又$\varphi\left(\frac{\pi}{2}\right)=0$，所以$\varphi(x)=\frac{\sin x-1}{x}$    ……7分
 
-（2）![formula-object](assets/engineering-mathematical-analysis-2-033/image-065.png)     ……10分
+（2）$\int_{(1,0)}^{(\pi,\pi)}\left(\cos x-\varphi(x)\right)\frac{y}{x}dx+\varphi(x)dy=\int_{0}^{\pi}\varphi(\pi)dy=-1$     ……10分
 
-2.  计算![formula-object](assets/engineering-mathematical-analysis-2-033/image-066.png)，![formula-object](assets/engineering-mathematical-analysis-2-033/image-067.png)为有界单连通区域的闭边界曲面，取外侧.
+2.  计算$I=\iint_{\Sigma}\frac{xdydz+ydzdx+zdxdy}{\left(x^2+y^2+z^2\right)^{3/2}}$，$\Sigma$为有界单连通区域的闭边界曲面，取外侧.
 
-解：记![formula-object](assets/engineering-mathematical-analysis-2-033/image-068.png)围成的区域为![formula-object](assets/engineering-mathematical-analysis-2-033/image-069.png)。
+解：记$\Sigma$围成的区域为$\Omega$。
 
 $$
 P=\frac{x}{(x^{2}+y^{2}+z^{2})^{3/2}},Q=\frac{y}{(x^{2}+y^{2}+z^{2})^{3/2}},R=\frac{z}{(x^{2}+y^{2}+z^{2})^{3/2}}
@@ -108,11 +108,11 @@ $$
 
 $\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}=0,((x,y,z)\neq(0,0,0))$    ……2分
 
-（1）当$(0,0,0)\notin\Omega$时，$P,Q,R$在![formula-object](assets/engineering-mathematical-analysis-2-033/image-074.png)内有一阶连续偏导数，从而利用Gausse公式，得到
+（1）当$(0,0,0)\notin\Omega$时，$P,Q,R$在$\Omega$内有一阶连续偏导数，从而利用Gausse公式，得到
 
 $I=\iint_{\Sigma}\frac{xdydz+ydzdx+zdxdy}{(x^2+y^2+z^2)^{3/2}}=0$           ……4分
 
-（2）当$(0,0,0)\in\Omega$时，在![formula-object](assets/engineering-mathematical-analysis-2-033/image-077.png)内作$\sum_{\varepsilon}^{-}:x^{2}+y^{2}+z^{2}=\varepsilon^{2}$，取内侧，记![formula-object](assets/engineering-mathematical-analysis-2-033/image-079.png)围成的区域为![formula-object](assets/engineering-mathematical-analysis-2-033/image-080.png)，则
+（2）当$(0,0,0)\in\Omega$时，在$\Omega$内作$\sum_{\varepsilon}^{-}:x^{2}+y^{2}+z^{2}=\varepsilon^{2}$，取内侧，记$\Sigma_{\varepsilon}$围成的区域为$\Omega_{\varepsilon}$，则
 
 $P,Q,R$在$\Omega-\Omega_\varepsilon$内有一阶连续偏导数，从而利用Gausse公式，得到
 
@@ -138,33 +138,33 @@ $s(x)=\sum_{n=0}^{\infty}\frac{3n+1}{n!}x^{3n}=\sum_{n=0}^{\infty}\frac{3n}{n!}x
 
 $=3x^{3}\sum_{n=1}^{\infty}\frac{x^{3(n-1)}}{(n-1)!}+e^{x^{3}}$       ……8分
 
-![formula-object](assets/engineering-mathematical-analysis-2-033/image-094.png)   ……10分
+$=(3x^3+1)e^{x^3},\quad(-\infty,+\infty)$   ……10分
 
 **四、证明题**（本题10分）**.**
 
-证明函数项级数![formula-object](assets/engineering-mathematical-analysis-2-033/image-095.png)在$(-\infty,+\infty)$上一致收敛.
+证明函数项级数$\sum_{n=1}^{\infty}\frac{\cos(nx)}{n^2}$在$(-\infty,+\infty)$上一致收敛.
 
-证明：因为![formula-object](assets/engineering-mathematical-analysis-2-033/image-097.png)，    ……6分
+证明：因为$\left|\frac{\cos(nx)}{n^2}\right|\leq\frac{1}{n^2},\quad\forall x\in(-\infty,+\infty)$，    ……6分
 
 又$\sum_{n=1}^{\infty}\frac{1}{n^{2}}$收敛，      ……8分
 
 所以，利用优级数判别法（M判别法）知道，
 
-数项级数![formula-object](assets/engineering-mathematical-analysis-2-033/image-099.png)在$(-\infty,+\infty)$上一致收敛。……10分
+数项级数$\sum_{n=1}^{\infty}\frac{\cos(nx)}{n^2}$在$(-\infty,+\infty)$上一致收敛。……10分
 
 **五、应用题**（本题9分）**.**
 
 欲造一无盖的长方体容器，已知底部造价为每平方米3元，侧面造价均为每平方米1元，现想用36元造一个容积最大的容器，求它的尺寸.
 
-解:设长方体的长宽高分别为$x$米，$y$米，![formula-object](assets/engineering-mathematical-analysis-2-033/image-103.png)米，
+解:设长方体的长宽高分别为$x$米，$y$米，$Z$米，
 
 问题为求$V=xyz$在约束条件：$3xy+2(yz+xz)=36$下的最大值。……2分
 
-令![formula-object](assets/engineering-mathematical-analysis-2-033/image-106.png)    ……4分
+令$F(x,y,z)=\ln x+\ln y+\ln z+\lambda(3xy+2yz+2xz-36)$    ……4分
 
 令
 
-![formula-object](assets/engineering-mathematical-analysis-2-033/image-107.png)         ……8分
+$\begin{cases}F_x(x,y,z)=\frac{1}{x}+3\lambda y+2\lambda z=0\\F_y(x,y,z)=\frac{1}{y}+3\lambda x+2\lambda z=0\\F_z(x,y,z)=\frac{1}{z}+2\lambda x+2\lambda y=0\\3xy+2yz+2xz=36\end{cases}$         ……8分
 
 解得$\begin{cases}x=2\\y=2\\z=3\end{cases}$      （唯一）
 

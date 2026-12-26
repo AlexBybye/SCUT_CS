@@ -30,7 +30,7 @@ locator_type: heading
 
 **一、选择题（共12题，每题3分，共36分）**
 
-1. 设随机变量$X$与$Y$相互独立，且均服从区间$[0,3]$上的均匀分布，则![formula-object](assets/probability-theory-010/image-004.png)![formula-object](assets/probability-theory-010/image-005.png)(  ).
+1. 设随机变量$X$与$Y$相互独立，且均服从区间$[0,3]$上的均匀分布，则$P\{\max\{X,Y\}\leq 1\}=$(  ).
 
 (A) $\frac{1}{3}$      (B)$\frac{1}{9}$      (C)  $\frac{2}{9}$      (D)  $\frac{2}{3}$
 
@@ -78,7 +78,9 @@ $$
 D(X+Y)=DX+DY+2cov(X,Y)
 $$
 
-![formula-object](assets/probability-theory-010/image-035.png)
+$$
+=DX+DY+2\rho_{XY}\sqrt{DX\cdot DY}
+$$
 
 $$
 =1+4-2\times0.5\times2=3
@@ -257,11 +259,11 @@ $=0.53\times0.4+0.47\times0.7=0.541$      (5分)
 
 **三、(10分)** 有一批建筑房屋用的木柱,其中80%的长度不超过3m，现从这批木柱中随机地取出100根，问其中至少有30根超过3m的概率是多少？
 
-附：![formula-object](assets/probability-theory-010/image-075.png)
+附：$\Phi(1)=0.8413,\Phi(1.5)=0.9332,\Phi(2)=0.9773,\Phi(2.5)=0.9938$
 
-**解**  ![formula-object](assets/probability-theory-010/image-076.png)    (2分)
+**解**  $\text{设}X_i=\begin{cases}1&\text{当所取的第}i\text{根木柱超过}3m\\0&\text{当所取的第}i\text{根木柱不超过}3m\end{cases}\quad (i=1,2,\cdots,100)$    (2分)
 
-则![formula-object](assets/probability-theory-010/image-077.png),记$X=\sum_{i=1}^{100}X_i$,则![formula-object](assets/probability-theory-010/image-079.png).   (2分)
+则$X_i\sim B(1,0.2)$,记$X=\sum_{i=1}^{100}X_i$,则$X\sim B(100,0.2)$.   (2分)
 
 由棣莫佛-拉普拉斯定理得
 
@@ -321,7 +323,7 @@ $$
 
 **五、（10分）**
 
-设随机变量*X*的概率密度为![formula-object](assets/probability-theory-010/image-093.png) 令随机变量 $Y\mathrm {=}\left \{ {\begin {matrix} \mathrm {2,} & X\mathrm {\le 1,} \\ X, & \mathrm {1<}X\mathrm {<2,} \\ \mathrm {1,} & X\mathrm {\ge 2.} \end {matrix}}\right$ (1)  求*Y*的分布函数；      (2)  求概率 $P\mathrm {\{}X\mathrm {\le }Y\mathrm {\} }$.
+设随机变量*X*的概率密度为$f(x)=\begin{cases}\frac{1}{9}x^2,&0<x<3,\\0,&\text{其他}.\end{cases}$ 令随机变量 $Y\mathrm {=}\left \{ {\begin {matrix} \mathrm {2,} & X\mathrm {\le 1,} \\ X, & \mathrm {1<}X\mathrm {<2,} \\ \mathrm {1,} & X\mathrm {\ge 2.} \end {matrix}}\right$ (1)  求*Y*的分布函数；      (2)  求概率 $P\mathrm {\{}X\mathrm {\le }Y\mathrm {\} }$.
 
 $$
 \mathrm {=}P\mathrm {\{}X\mathrm {\ge 2\} +}P\mathrm {\{ 1<}X\mathrm {\le }y\mathrm {\} =}{\mathrm {\int }}_{\mathrm {2}}^{\mathrm {3}}\mathrm {}\frac {\mathrm {1}} {\mathrm {9}}{x}^{\mathrm {2}}dx\mathrm {+}{\mathrm {\int }}_{\mathrm {1}}^{y}\mathrm {}\frac {\mathrm {1}} {\mathrm {9}}{x}^{\mathrm {2}}dx\mathrm {}
@@ -329,7 +331,7 @@ $$
 
 解  (1)  ${F}_{Y}\mathrm {(}y\mathrm {)=}P\mathrm {\{}Y\mathrm {\le }y\mathrm {\} }$ 由 $Y$ 的概率分布知，当 $y\mathrm {<1}$ 时， ${F}_{Y}\mathrm {(}y\mathrm {)=0}$;        (1分) 当 $y\mathrm {\ge 2}$ 时,  ${F}_{Y}\mathrm {(}y\mathrm {)=1}$;            (1分) 当 $\mathrm {1\le }y\mathrm {<2}$ 时， ${F}_{Y}\mathrm {(}y\mathrm {)=}P\mathrm {\{}Y\mathrm {\le }y\mathrm {\} =}P\mathrm {\{}Y\mathrm {=1\} +}P\mathrm {\{ 1<}Y\mathrm {\le }y\mathrm {\} =}P\mathrm {\{}Y\mathrm {=1\} +}P\mathrm {\{ 1<}X\mathrm {\le }y\mathrm {\} }$ $\mathrm {=}\frac {\mathrm {1}} {\mathrm {27}}\left ( {{y}^{\mathrm {3}}\mathrm {+18}}\right )$   (2分)
 
-综上     ![formula-object](assets/probability-theory-010/image-094.png)          (1分)
+综上     $F_Y(y)=\begin{cases}0,&y<1,\\\frac{1}{27}\left(y^3+18\right),&1\leqslant y<2,\\1,&y=2.\end{cases}$          (1分)
 
 (2)
 

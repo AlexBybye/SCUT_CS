@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import json
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -29,13 +31,6 @@ class CapabilityUnavailable(RuntimeError):
 
 
 @dataclass(frozen=True, slots=True)
-class UserIdentity:
-    user_id: str
-    display_name: str
-    is_mock: bool
-
-
-@dataclass(frozen=True, slots=True)
 class RetrievedSource:
     chunk_id: str
     course_id: str
@@ -56,6 +51,12 @@ class RetrievalBatch:
     sources: tuple[RetrievedSource, ...]
     corpus_version: str
     course_pack_version: str | None = None
+
+
+def fingerprint(batch: RetrievalBatch, source: RetrievedSource) -> str:
+    identity = [batch.corpus_version, batch.course_pack_version, source.course_id,
+                source.source_id, source.chunk_id, source.text]
+    return hashlib.sha256(json.dumps(identity, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,6 +82,14 @@ class ConversationTurn:
 
     role: str
     content: str
+    # Form answers are context for feedback only, never retrieval anchors.
+    study_context: str = ""
+    share_with_planner: bool = True
+    reference_titles: tuple[str, ...] = ()
+    reference_keys: tuple[str, ...] = ()
+    corpus_version: str = ""
+    pack_version: str | None = None
+    run_id: str = ""
 
 
 class HumanizerGateway(Protocol):
@@ -122,14 +131,13 @@ class StoredModelCredential:
     models: tuple[StoredByokModel, ...] = ()
 
 
-class IdentityProvider(Protocol):
-    def current_user(self) -> UserIdentity: ...
-
-
 class RetrievalGateway(Protocol):
+    def reopen(self, course_id: str, corpus_version: str, pack_version: str | None,
+               keys: list[str]) -> RetrievalBatch | None: ...
+
     def is_course_available(self, course_id: str) -> bool: ...
 
-    def search(self, course_ids: list[str], query: str) -> RetrievalBatch: ...
+    def search(self, course_ids: list[str], query: str, *, original: str = "") -> RetrievalBatch: ...
 
 
 class ModelGateway(Protocol):
@@ -144,6 +152,8 @@ class ModelGateway(Protocol):
         cancel_check: Callable[[], bool] | None = None,
         timeout_seconds: float | None = None,
         repair_context: str | None = None,
+        evidence_check: str | None = None,
+        retrieval_focus: str = "",
     ) -> GeneratedAnswer: ...
 
 
@@ -159,6 +169,8 @@ class UserKeyModelGateway(Protocol):
         cancel_check: Callable[[], bool] | None = None,
         timeout_seconds: float | None = None,
         repair_context: str | None = None,
+        evidence_check: str | None = None,
+        retrieval_focus: str = "",
     ) -> GeneratedAnswer: ...
 
 

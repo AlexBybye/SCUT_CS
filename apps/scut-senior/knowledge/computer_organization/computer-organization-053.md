@@ -101,7 +101,7 @@ C.______处理。
 - CPU结构如图1所示，其中有一个累加寄存器AC，一个状态条件寄存器，各部分之间的连线表示数据通路，箭头表示信息传送方向。
 1. 标明图中四个寄存器的名称。
 1. 简述指令从主存取到控制器的数据通路。
-1. ![image](assets/computer-organization-053/image-001.png)![formula-object](assets/computer-organization-053/image-002.png)简述数据在运算器和主存之间进行存  /  取访问的数据通路。
+1. ![image](assets/computer-organization-053/image-001.png)$\text{主存储器}M$简述数据在运算器和主存之间进行存  /  取访问的数据通路。
 
 **图1**
 - 试推导磁盘存贮器读写一块信息所需总时间的公式。

@@ -15,14 +15,14 @@ const store = useAppStore();
 
 <template>
   <div id="composer-drawer" class="drawer">
-    <section class="route-summary" aria-label="自动路由结果">
+    <section class="route-summary" aria-label="可选资料与作答信息">
       <div>
-        <span class="drawer-sub">{{ store.workflowRouteIsManual ? "手动纠正" : "自动识别" }}</span>
+        <span class="drawer-sub">本轮输入</span>
         <strong>{{ store.activeWorkflow.label }}</strong>
-        <p class="field-hint">{{ store.routeDecision.reason }}</p>
+        <p class="field-hint">{{ store.activeWorkflow.description }}</p>
       </div>
       <label class="field route-correction">
-        <span>任务类型</span>
+        <span>输入形式</span>
         <select v-model="store.workflowType" :disabled="store.isRunning">
           <option v-for="type in WORKFLOW_TYPES" :key="type" :value="type">
             {{ workflowCopy[type].label }}
@@ -169,7 +169,7 @@ const store = useAppStore();
 </template>
 
 <style>
-/* 抽屉：路由结果与 Workflow 专属字段，默认收起。
+/* 抽屉：本轮可选表单，默认收起。
    高度封顶并内部滚动：内容再长也只压缩自己，
    不把下方输入框的发送区挤出可视范围。 */
 .drawer {

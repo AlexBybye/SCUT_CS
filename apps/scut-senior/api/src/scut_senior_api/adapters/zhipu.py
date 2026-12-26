@@ -6,6 +6,8 @@ from collections.abc import Callable, Collection
 
 from ..contracts import AnswerBlock, WorkflowRunRequest
 from .humanizer import RewriteTask
+from ..thesis.evidence import Assessment, AssessmentTask
+from ..runtime.selection import Selection, SelectionTask
 from ..ports import ConversationTurn, GeneratedAnswer, RetrievedSource
 from .answer_parsing import ModelAnswerParseError, parse_chat_completion_answer
 from .http_security import is_timeout_transport_error
@@ -83,8 +85,11 @@ class ZhipuPlatformModelGateway:
         cancel_check: Callable[[], bool] | None = None,
         timeout_seconds: float | None = None,
         rewrite: RewriteTask | None = None,
+        assessment: AssessmentTask | SelectionTask | None = None,
+        evidence_check: str | None = None,
+        retrieval_focus: str = "",
         repair_context: str | None = None,
-    ) -> GeneratedAnswer | list[AnswerBlock]:
+    ) -> GeneratedAnswer | list[AnswerBlock] | Assessment | Selection:
         if (
             request.provider_id != self.provider_id
             or request.model_id not in self._allowed_model_ids
@@ -95,11 +100,14 @@ class ZhipuPlatformModelGateway:
                 detail="所选模型未在当前可用的平台目录中登记。",
             )
 
-        payload = _build_structured_request(
-            request, sources, history, repair_context=repair_context
-        )
-        if rewrite is not None:
-            payload = rewrite.payload(payload)
+        if assessment is not None:
+            payload = assessment.payload({"model": request.model_id})
+        else:
+            payload = _build_structured_request(
+                request, sources, history, repair_context=repair_context, evidence_check=evidence_check, retrieval_focus=retrieval_focus
+            )
+            if rewrite is not None:
+                payload = rewrite.payload(payload)
         effective_timeout = min(self._timeout_seconds, timeout_seconds) if timeout_seconds is not None else self._timeout_seconds
         if effective_timeout <= 0:
             raise TimeoutError("humanizer_budget_exhausted")
@@ -143,6 +151,8 @@ class ZhipuPlatformModelGateway:
             raise _safe_upstream_error(response.status_code)
 
         try:
+            if assessment is not None:
+                return assessment.parse(response.body)
             if rewrite is not None:
                 return rewrite.parse(response.body)
             return parse_chat_completion_answer(response.body)

@@ -73,7 +73,7 @@ $B=\frac{d}{2\sin\frac{\theta}{2}}-\frac{d}{\theta}$	（1）
 
 若两光栅的刻划中心相距为2S，在以两光栅中心连线为x轴，两光栅中心连线的中点为原点的直角坐标系中，莫尔条纹满足如下方程：
 
-![formula-object](assets/university-physics-lab-2-030/image-004.png)	（2）
+$x^2+\left(y-\frac{S}{\tan k\alpha}\right)^2=\left(\frac{S\sqrt{\tan^2k\alpha +1}}{\tan k\alpha}\right)^2$	（2）
 
 径向圆光栅莫尔条纹方程的推导见附录2。
 
@@ -83,7 +83,7 @@ $B=\frac{d}{2\sin\frac{\theta}{2}}-\frac{d}{\theta}$	（1）
 
 2.莫尔条纹是由上下2组不同半径，不同圆心的圆族组成。上半圆族的圆心位置为
 
-![formula-object](assets/university-physics-lab-2-030/image-005.png)，下半圆族的圆心位置为![formula-object](assets/university-physics-lab-2-030/image-006.png)。条纹的曲率半径为$\frac{S\sqrt{\tan^2{k}\alpha+1}}{\tan{k}\alpha}$。
+$\left(0,\frac{S}{\tan k\alpha}\right)$，下半圆族的圆心位置为$\left(0,-\frac{S}{\tan k\alpha}\right)$。条纹的曲率半径为$\frac{S\sqrt{\tan^2{k}\alpha+1}}{\tan{k}\alpha}$。
 
 3.k越大，莫尔条纹半径越小，条纹间距也越小，所以靠近传感器中心的莫尔条纹不易
 

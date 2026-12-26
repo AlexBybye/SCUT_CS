@@ -50,10 +50,10 @@ locator_type: none
 
 4．幂级数$\sum_{n=1}^\infty(-1)^{n-1}\frac{(x-1)^n}{n}$的收敛域是  （  B   ）
 
-| A | $(0,2)$ | B | ![formula-object](assets/engineering-mathematical-analysis-2-017/image-024.png) | C | ![formula-object](assets/engineering-mathematical-analysis-2-017/image-025.png) | D | $0,2$ |
+| A | $(0,2)$ | B | $(0,2]$ | C | $[0,2)$ | D | $0,2$ |
 |---|---|---|---|---|---|---|---|
 
-5.  设![formula-object](assets/engineering-mathematical-analysis-2-017/image-027.png)，而![formula-object](assets/engineering-mathematical-analysis-2-017/image-028.png)，其中![formula-object](assets/engineering-mathematical-analysis-2-017/image-029.png)，则$S\left(-\frac{1}{2}\right)\equiv$（    C    ）
+5.  设$f(x)=x^{2}\quad (0\leq x<1)$，而$S(x)=\sum_{n=1}^{\infty}b_n\sin n\pi x(-\infty<x<+\infty)$，其中$b_n=2\int_{0}^{1}f(x)\sin n\pi xdx(n=1,2,\cdots)$，则$S\left(-\frac{1}{2}\right)\equiv$（    C    ）
 
 | A | $\frac{1}{2}$ | B | $\frac{1}{4}$ | C | $\frac{1}{4}$ | D | $\frac{1}{2}$ |
 |---|---|---|---|---|---|---|---|
@@ -61,11 +61,11 @@ locator_type: none
 <!-- question: engineering-mathematical-analysis-2-017-Q2 -->
 
 二、**填空题**（每小题3分，共15分）
-  - 微分方程$y^{(4)}-y=0$的通解为  :![formula-object](assets/engineering-mathematical-analysis-2-017/image-036.png)；
-  - 函数![formula-object](assets/engineering-mathematical-analysis-2-017/image-037.png)处沿该点梯度方向的方向导数为$2\sqrt{5}$；
-  - 交换积分的顺序，则![formula-object](assets/engineering-mathematical-analysis-2-017/image-039.png)$\int_0^1dy\int_{e^y}^{e}f(x,y)dx$；
-  - 设$\sum:x^2+y^2+z^2=a^2,$，则$\iint_{\Sigma}(x+y+z)^2dS=$![formula-object](assets/engineering-mathematical-analysis-2-017/image-043.png)；
-  - 设幂级数$\sum_{n=1}^{\infty}a_nx^n$的收敛半径为$3$，则幂级数![formula-object](assets/engineering-mathematical-analysis-2-017/image-046.png)的收敛区间为$(-2,4)$．
+  - 微分方程$y^{(4)}-y=0$的通解为  :$y=C_1e^{-x}+C_2e^x+C_3\cos x+C_4\sin x$；
+  - 函数$z=2x^2+y^2\text{在点}(11)$处沿该点梯度方向的方向导数为$2\sqrt{5}$；
+  - 交换积分的顺序，则$\int_{1}^{e}dx\int_{0}^{\ln x}f(x,y)dy=$$\int_0^1dy\int_{e^y}^{e}f(x,y)dx$；
+  - 设$\sum:x^2+y^2+z^2=a^2,$，则$\iint_{\Sigma}(x+y+z)^2dS=$$4\pi a^{4}$；
+  - 设幂级数$\sum_{n=1}^{\infty}a_nx^n$的收敛半径为$3$，则幂级数$\sum_{n=1}^{\infty}na_n(x-1)^{n+1}$的收敛区间为$(-2,4)$．
 
 <!-- question: engineering-mathematical-analysis-2-017-Q3 -->
 
@@ -73,27 +73,33 @@ locator_type: none
 
 1.    设函数$f(u)$具有二阶连续导数，而$z=f(e^xsiny)$满足方程$\frac{\partial^2z}{\partial x^2}+\frac{\partial^2z}{\partial y^2}=e^{2x}z$，求$f(u)$。
 
-解：    ![formula-object](assets/engineering-mathematical-analysis-2-017/image-052.png)
+解：    $\frac{\partial z}{\partial x}=e^x\sin y\cdot f',\frac{\partial z}{\partial y}=e^x\cos yf'\cdots \cdots 2\text{分}$
 
 又由$z=f(e^xsiny)$满足方程$\frac{\partial^2z}{\partial x^2}+\frac{\partial^2z}{\partial y^2}=e^{2x}z$，得到
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-055.png)
+$$
+f''(u)-f(u)=0\cdots \cdots 7\text{分}
+$$
 
-解得    ![formula-object](assets/engineering-mathematical-analysis-2-017/image-056.png)
+解得    $f(u)=C_1e^u+C_2e^{-u}\cdots \cdots 10\text{分}$
 
-2.  计算三重积分$I=\iiint_{\Omega}(x+z)dV,$，其中![formula-object](assets/engineering-mathematical-analysis-2-017/image-058.png)是由曲面$z=\sqrt{x^{2}+y^{2}}$与曲面$z=\sqrt{1-x^2-y^2}$所围成的区域。
+2.  计算三重积分$I=\iiint_{\Omega}(x+z)dV,$，其中$\Omega$是由曲面$z=\sqrt{x^{2}+y^{2}}$与曲面$z=\sqrt{1-x^2-y^2}$所围成的区域。
 
-解：  根据对称性，![formula-object](assets/engineering-mathematical-analysis-2-017/image-061.png)                单独2分
+解：  根据对称性，$\iiint_{\Omega}xdV=0$                单独2分
 
 利用柱面坐标
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-062.png)
+$$
+I=\iiint_{\Omega}(x+z)dV=\iiint_{\Omega}zdV\cdots\cdots 2\text{分}=\int_{0}^{2\pi}d\theta \int_{0}^{\frac{\sqrt{2}}{2}}rdr\int_{r}^{\sqrt{1-r^2}}zdz\cdots\cdots 8\text{分}=\frac{\pi}{8}\cdots\cdots 10\text{分}
+$$
 
 或，利用球面坐标，
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-063.png)
+$$
+I=\iiint_{\Omega}(x+z)dV=\iiint_{\Omega}zdV\cdots\cdots 2\text{分}=\int_{0}^{2\pi}d\theta \int_{0}^{\frac{\pi}{4}}d\varphi \int_{0}^{1}r\sin\varphi \cdot r^2\sin\varphi dr\cdots\cdots 8\text{分}=\frac{\pi}{8}\cdots\cdots 10\text{分}
+$$
 
-3.    设![formula-object](assets/engineering-mathematical-analysis-2-017/image-064.png)内有连续导数，$L$是从点$A\left(\begin{array}{cc}3&2\\3&3\end{array}\right)$到点$B(12)$的直线段，计算曲线积分$I=\int_L\frac{1+y^2f(xy)}{y}dx+\frac{x}{y^2}[y^2f(xy)-1]dy$。
+3.    设$f(x)\text{在}(-\infty,+\infty)$内有连续导数，$L$是从点$A\left(\begin{array}{cc}3&2\\3&3\end{array}\right)$到点$B(12)$的直线段，计算曲线积分$I=\int_L\frac{1+y^2f(xy)}{y}dx+\frac{x}{y^2}[y^2f(xy)-1]dy$。
 
 解：
 
@@ -101,27 +107,31 @@ $$
 P=\frac{1+y^{2}f(xy)}{y},Q=\frac{x}{y^{2}}[y^{2}f(xy)-1],\frac{\partial Q}{\partial x}=f(xy)+xyf'(xy)-\frac{1}{y^{2}}=\frac{\partial P}{\partial y}
 $$
 
-法一：![formula-object](assets/engineering-mathematical-analysis-2-017/image-070.png)          6分
+法一：$\text{选}L:x=\frac{2}{y},y:\frac{2}{3}\mapsto 2,$          6分
 
 则
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-071.png)
+$$
+I=\int_{\frac{2}{3}}^{2}\left[\frac{1+y^{2}f(2)}{y}\cdot\left(-\frac{2}{y^{2}}\right)\right]dy+\left(\frac{2}{y}f(2)-\frac{2}{y^{3}}\right)dy\cdots8\text{分}
+$$
 
 法二：记$C\left(1,\frac{2}{3}\right)$则
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-073.png)
+$$
+I=\int_{AC}\frac{1+y^{2}f(xy)}{y}dx+\frac{x}{y^{2}}\left[y^{2}f(xy)-1\right]dy+\int_{CB}\frac{1+y^{2}f(xy)}{y}dx+\frac{x}{y^{2}}\left[y^{2}f(xy)-1\right]dy\cdots6\text{分}
+$$
 
-4.    设![formula-object](assets/engineering-mathematical-analysis-2-017/image-074.png)是锥面$z=\sqrt{x^{2}+y^{2}}$被平面$Z=0$及$z=1$所截部分的下侧，计算第二类曲面积分$I=\iint_{\Sigma}xdydz+ydzdx+(z^2-2z)dxdy$
+4.    设$\Sigma$是锥面$z=\sqrt{x^{2}+y^{2}}$被平面$Z=0$及$z=1$所截部分的下侧，计算第二类曲面积分$I=\iint_{\Sigma}xdydz+ydzdx+(z^2-2z)dxdy$
 
-解：  法一：![formula-object](assets/engineering-mathematical-analysis-2-017/image-079.png)          单独  2分
+解：  法一：$\text{补}\Sigma_1:z=1,x^2+y^2\leq 1,\text{取上侧},\text{记}\Sigma\text{与}\Sigma_1\text{围成区域为}\Omega,$          单独  2分
 
 ![formula-object](assets/engineering-mathematical-analysis-2-017/image-080.png)
 
-法二：![formula-object](assets/engineering-mathematical-analysis-2-017/image-081.png)          单独  2分
+法二：$\text{补}\Sigma_{1}:z=1,x^{2}+y^{2}\leq1,\text{取上侧},\text{记}\Sigma\text{与}\Sigma_{1}\text{围成区域为}\Omega,$          单独  2分
 
 ![formula-object](assets/engineering-mathematical-analysis-2-017/image-082.png)
 
-法三：  ![formula-object](assets/engineering-mathematical-analysis-2-017/image-083.png)      2分
+法三：  $\text{补}\Sigma_{1}:z=1,x^{2}+y^{2}\leq1,\text{取上侧},\text{记}\Sigma\text{与}\Sigma_{1}\text{围成区域为}\Omega,$      2分
 
 利用Gauss公式得到
 
@@ -129,11 +139,15 @@ $$
 
 又
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-085.png)
+$$
+\iint_{\Sigma_1}xdydz+ydzdx+(z^2-2z)dxdy=-\iint_{\Sigma_1}dxdy=-\iint_{x^2+y^2\leq 1}dxdy=-\pi \cdots \text{单独}2\text{分}
+$$
 
 所以
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-086.png)
+$$
+I=\iint_{\Sigma+\Sigma_1}xdydz+ydzdx+(z^2-2z)dxdy-\iint_{\Sigma_1}xdydz+ydzdx+(z^2-2z)dxdy=\frac{3\pi}{2}\cdots 10\text{分}
+$$
 
 <!-- question: engineering-mathematical-analysis-2-017-Q4 -->
 
@@ -143,7 +157,9 @@ $$
 
 ![formula-object](assets/engineering-mathematical-analysis-2-017/image-088.png)
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-089.png)
+$$
+(2)\text{设}s(x)=\sum_{n=1}^{\infty}\frac{2n+1}{n!}x^{2n},\text{利用}e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},\cdots \text{单独}2\text{分}
+$$
 
 则，法一：
 
@@ -163,7 +179,9 @@ $$
 
 证明： 因为
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-093.png)
+$$
+\left|\frac{(-1)^n\left(1-e^{-nx}\right)}{n^2+x^2}\right|\leq\frac{1}{n^2},\forall x\in[0,+\infty),\cdots 6\text{分}
+$$
 
 级数![formula-object](assets/engineering-mathematical-analysis-2-017/image-094.png)上一致收敛。      10分
 

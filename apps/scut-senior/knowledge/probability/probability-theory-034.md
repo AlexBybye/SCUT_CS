@@ -36,7 +36,7 @@ locator_type: none
 
 （C）$\sum_{i=1}^{n}(X_i-\bar{X})^2$服从$χ^{2}$分布                  （D）$n(\bar{X}-\mu)^2$服从$χ^{2}$分布
 
-2、设随机变量![formula-object](assets/probability-theory-034/image-012.png),  ![formula-object](assets/probability-theory-034/image-013.png)，且$X,Y$相互独立，则$Var(X-3Y-4)$=(      )。
+2、设随机变量$X\sim Plo(\lambda)$,  $Y\sim B\left(8,\frac{1}{3}\right)$，且$X,Y$相互独立，则$Var(X-3Y-4)$=(      )。
 
 A.    $-13$			B.    15			C.    19			D.    23
 
@@ -44,19 +44,19 @@ A.    $-13$			B.    15			C.    19			D.    23
 
 A.  $\frac{3}{10}$	 	 	 B.    $\frac{5}{10}$	 	 C.    $\frac{7}{10}$	  	  D.    $\frac{1}{5}$
 
-4、随机变量$X~N(0,1)$，对于给定的$a(0<α<1)$，数$U_\alpha$满足![formula-object](assets/probability-theory-034/image-024.png)，
+4、随机变量$X~N(0,1)$，对于给定的$a(0<α<1)$，数$U_\alpha$满足$P(u>u_\alpha)=\alpha$，
 
-若![formula-object](assets/probability-theory-034/image-025.png)，则$c$等于（   ）。
+若$P(|X|<c)=\alpha$，则$c$等于（   ）。
 
 A.   $u_{\alpha/2}$    B.  $u_{(1-\alpha)/2}$  C.  $u_{1-\alpha}$     D. $U_{1-\alpha/2}$
 
-5．设随机变量$X$与$Y$均服从正态分布![formula-object](assets/probability-theory-034/image-033.png)，![formula-object](assets/probability-theory-034/image-034.png)，而 $P_{1}=P\{X\leq\mu-4\},P_{2}=P\{Y_{\mu+5}\}$，则（   ）
+5．设随机变量$X$与$Y$均服从正态分布$X\sim N(\mu,4^2)$，$Y\sim N(\mu,5^2)$，而 $P_{1}=P\{X\leq\mu-4\},P_{2}=P\{Y_{\mu+5}\}$，则（   ）
 
 A.  对任何实数$mu$，都有$p_1=p_2$．        B.  对任何实数$mu$，都有$p_1<p_2$．
 
 C. 只对$mu$的个别值，才有$p_1=p_2$．      D.  对任何实数$mu$，都有$p_1>p_2$．
 
-6.设*X*~Pios(*λ*)，且$E[(X-1)(X-2)]=1$，则![formula-object](assets/probability-theory-034/image-045.png)=（    ）。
+6.设*X*~Pios(*λ*)，且$E[(X-1)(X-2)]=1$，则$\lambda$=（    ）。
 
 A.    1        B.    2       C.    3      D.  0
 
@@ -72,7 +72,7 @@ A.    1        B.    2       C.    3      D.  0
 
 4.  设随机变量![image](assets/probability-theory-034/image-057.png)和![image](assets/probability-theory-034/image-058.png)的数学期望分别为![image](assets/probability-theory-034/image-059.png)和2,方差分别为1和4,而相关系数为![image](assets/probability-theory-034/image-060.png),则根据契比雪夫不等式![image](assets/probability-theory-034/image-061.png)         。
 
-5. 设随机变量![formula-object](assets/probability-theory-034/image-062.png)，则*n*=________。
+5. 设随机变量$\xi \sim B(n,p),E(\xi)=3,Var(\xi)=1.2$，则*n*=________。
 
 6.  设总体$X$服从正态分布$N(0,4)$,而$X_1,X_2,...,X_15$是来自总体$X$的简单随机样本，则
 
@@ -104,7 +104,7 @@ $P(A_1|B)=\frac{p(B|A_1)p(A_1)}{p(B|A_1)p(A_1)+p(B|A_2)p(A_2)+p(B|A_3)p(A_3)}$  
 
 =$\frac{0.05\times0.2}{0.175}=0.0571$                                                          10分
 
-**四、（10分）**设某次概率统计考试考生的成绩![formula-object](assets/probability-theory-034/image-075.png)，从中随机地抽取  36  位考生的成绩，算得平均成绩为$x$66.5分，修正标准差为![formula-object](assets/probability-theory-034/image-077.png)15分。
+**四、（10分）**设某次概率统计考试考生的成绩$X\sim N(\mu,\sigma^2)$，从中随机地抽取  36  位考生的成绩，算得平均成绩为$x$66.5分，修正标准差为$S^*=$15分。
 
 <!-- question: probability-theory-034-Q3 -->
 
@@ -118,7 +118,7 @@ $$
 t_{0.975}(35)=2.0301,t_{0.975}(36)=2.0281,t_{0.95}(35)=1.6896,t_{0.95}(36)=1.6883
 $$
 
-解：（1）![formula-object](assets/probability-theory-034/image-081.png)，$\delta(\bar{x})=\frac{S^*}{\sqrt{n}}t_{0.975}(35)=\frac{15}{6}\times2.0301=5.07525$    (4分)
+解：（1）$\frac{\bar{X}-\mu}{\sqrt{\frac{S^2}{n}}}\sim t(n-1)$，$\delta(\bar{x})=\frac{S^*}{\sqrt{n}}t_{0.975}(35)=\frac{15}{6}\times2.0301=5.07525$    (4分)
 
 学生成绩数学期望$mu$的置信区间：（61.42,71.58）(5分)
 
@@ -132,17 +132,23 @@ $$
 
 **五、（10分）** 某单位有400部内线电话，每时刻每部电话打外线的概率为10%，设各电话使用外线与否是相互独立的，估计在任一时刻有30～50部电话同时使用外线的概率。
 
-![formula-object](assets/probability-theory-034/image-087.png)
+$$
+\Phi(1.67)=0.9525,\quad \Phi(1.60)=0.9452,\quad \Phi(1.52)=0.9357,\quad \Phi(1.36)=0.9131
+$$
 
 解： 设X为任一时刻使用的终端数，则X~B(400, 0.1)
 
-![formula-object](assets/probability-theory-034/image-088.png)
+$$
+\begin{aligned}&p\{30\leq X\leq 50\}=p\left\{\frac{30-np}{\sqrt{np(1-p)}}\leq\frac{X-np}{\sqrt{np(1-p)}}\leq\frac{50-np}{\sqrt{np(1-p)}}\right\}\quad\text{（5分）}\\&=p\left\{-\frac{10}{6}\leq\frac{X-np}{\sqrt{np(1-p)}}\leq\frac{10}{6}\right\}\\&=\Phi(1.67)-\Phi(-1.67)\\&=0.9525\times 2-1=0.905\quad\text{（10分）}\end{aligned}
+$$
 
 ![formula-object](assets/probability-theory-034/image-089.png)
 
 解：
 
-![formula-object](assets/probability-theory-034/image-090.png)
+$$
+L(\mu,\theta)=\frac{1}{\theta^n}\exp\left\{-\frac{1}{\theta}\left(\sum_{i=1}^nx_i-n\mu\right)\right\},\quad \mu <\min\{x_1,\cdots,x_n\}
+$$
 
 **七、(12分)** 设随机变量![image](assets/probability-theory-034/image-091.png)和![image](assets/probability-theory-034/image-092.png)的联合分布在以点![image](assets/probability-theory-034/image-093.png)为顶点的三角形区域上服从均匀分布，求随机变量*U*=*X*+*Y*的方差.
 
@@ -168,9 +174,9 @@ $$
 
 于是      ![image](assets/probability-theory-034/image-112.png)   （12分）
 
-**八、（12分）**设随机变量$X,Y$相互独立，且$X$的概率分布为![formula-object](assets/probability-theory-034/image-115.png)，$Y$的概率密度为![formula-object](assets/probability-theory-034/image-117.png)
+**八、（12分）**设随机变量$X,Y$相互独立，且$X$的概率分布为$P\{X=0\}=P\{X=1\}=\frac{1}{2}$，$Y$的概率密度为$f(y)=\begin{cases}2y,&0<y<1,\\0,&\text{其他}.\end{cases}$
 
-（1）求![formula-object](assets/probability-theory-034/image-118.png)；
+（1）求$P\{Y\leq EY\}$；
 
 <!-- question: probability-theory-034-Q6 -->
 
@@ -178,14 +184,16 @@ $$
 
 **解**（1）由数字特征的计算公式可知：$EY=\int_{-\infty}^{+\infty}yf(y)dy=\int_0^2y^2dy=\frac{2}{3}$。
 
-则![formula-object](assets/probability-theory-034/image-121.png)。（5分）
+则$P\{Y\leq EY\}=P\left\{Y\leq \frac{2}{3}\right\}=\int_{-\infty}^{\frac{2}{3}}f(y)\,dy=\int_{0}^{\frac{2}{3}}2y\,dy=\frac{4}{9}$。（5分）
 
-（2）先求$Z$的分布函数，由分布函数的定义可知：![formula-object](assets/probability-theory-034/image-123.png)。
+（2）先求$Z$的分布函数，由分布函数的定义可知：$F_{Z}(z)=P\{Z\leq z\}=P\{X+Y\leq z\}$。
 
 由于$X$为离散型随机变量，则由全概率公式可知
 
-![formula-object](assets/probability-theory-034/image-125.png)
+$$
+\begin{aligned}F_Z(z)&=P\{X+Y\leq z\}\\&=P\{X=0\}P\{X+Y\leq z\mid X=0\}+P\{X=1\}P\{X+Y\leq z\mid X=1\}\quad(8\text{分})\\&=\frac{1}{2}P\{Y\leq z\}+\frac{1}{2}P\{Y\leq z-1\}\\&=\frac{1}{2}F_Y(z)+\frac{1}{2}F_Y(z-1)\quad(10\text{分})\end{aligned}
+$$
 
-（其中$F_Y(z)$为$Y$的分布函数：![formula-object](assets/probability-theory-034/image-128.png)
+（其中$F_Y(z)$为$Y$的分布函数：$F_{Y}(z)=P\{Y\leq z\}$
 
-![formula-object](assets/probability-theory-034/image-129.png)    （12分）
+$\therefore\,f_Z(z)=\frac{1}{2}f_Y(z)+\frac{1}{2}f_Y(z-1)=\begin{cases}2(z-1),&1\leq z\leq 2\\[4pt]2z,&0\leq z\leq 1\\[4pt]0,&\text{其他}\end{cases}$    （12分）

@@ -34,7 +34,9 @@ $$
 t_{0.975}(15)=2.132,t_{0.95}(16)=1.746,t_{0.99}(15)=1.753
 $$
 
-![formula-object](assets/probability-theory-031/image-004.png)
+$$
+\chi_{0.975}^2(4)=11.143\quad \chi_{0.025}^2(4)=0.484\quad \chi_{0.95}^2(5)=11.071\quad \chi_{0.05}^2(5)=1.145\quad \chi_{0.975}^2(5)=12.833\quad \chi_{0.025}^2(5)=0.831
+$$
 
 **一、（12分）**设有n个人排成一行，甲与乙是其中的两个人，求这n个人的任意排列中，甲与乙之间恰有r个人的概率。如果这n个人围成一圈，试证明甲与乙之间恰有r个人的概率与r无关。(甲到乙是顺时针)
 
@@ -60,13 +62,15 @@ $$
 
 **三、** **(10分)** 假设一部机器在一天内发生故障的概率为0.2，机器发生故障时全天停止工作，若一周5个工作日里无故障，可获利润10万元；发生一次故障可获利润5万元；发生二次故障所获利润0元；发生三次或三次以上故障就要亏损2万元，求一周内期望利润是多少？
 
-解  由条件知![formula-object](assets/probability-theory-031/image-012.png)，即$P\{X=k\}=\binom{5}{k}0.2^{k}0.8^{5-k},k=0,1,\cdots,5$
+解  由条件知$X\sim B(5,0.2)$，即$P\{X=k\}=\binom{5}{k}0.2^{k}0.8^{5-k},k=0,1,\cdots,5$
 
 $$
 Y=g(X)=\begin{cases}10,&X=0;\\5,&X=1;\\0,&X=2;\\-2,&X=3\end{cases}
 $$
 
-![formula-object](assets/probability-theory-031/image-015.png)
+$$
+EY=Eg(X)=\sum_{k=0}^{5}g(k)P\{X=k\}=10\times P\{X=0\}+5\times P\{X=1\}+0\times P\{X=2\}-2\times [P\{X=3\}+P\{X=4\}+P\{X=5\}]=10\times 0.328+5\times 0.410-2\times 0.057=5.216(\text{万元})
+$$
 
 **四、(15分)**  设随机变量![image](assets/probability-theory-031/image-016.png)和![image](assets/probability-theory-031/image-017.png)的联合分布在以点![image](assets/probability-theory-031/image-018.png)为顶点的三角形区域上服从均匀分布,试求 (1)    关于X的边缘密度
 
@@ -164,11 +168,15 @@ $$
 
 (2)
 
-![formula-object](assets/probability-theory-031/image-077.png)
+$$
+\begin{aligned}&H_0:\sigma^2=\sigma_0^2=0.048^2,H_1:\sigma^2\ne\sigma_0^2.\\&\chi^2=\frac{1}{\sigma_0^2}\sum_{i=1}^{n}(X_i-\mu)^2\sim\chi^2(n)\\&\chi^2_{1-\frac{\alpha}{2}}(n)=\chi^2_{0.975}(5)=12.833\\&\chi^2_{\frac{\alpha}{2}}(n)=\chi^2_{0.025}(5)=0.831\\&\chi^2=\frac{1}{0.048^2}\left[(1.32-1.405)^2+(1.55-1.405)^2+\cdots+(1.44-1.405)^2\right]=13.683\end{aligned}
+$$
 
 **八、（21分）**  设总体$X$的概率密度为
 
-![formula-object](assets/probability-theory-031/image-079.png)
+$$
+f(x)=\begin{cases}2e^{-2(x-\theta)}&\text{当}x>\theta \\0&\text{当}x\leq\theta\end{cases}
+$$
 
 其中$\theta>0$是未知参数,从总体$X$中抽取简单随机样本$X_1,X_2,...,X_n$,记
 
@@ -180,19 +188,23 @@ $$
 
 **解**    (1)              $F(x)=\int_{x}^{t}f(t)dt=\begin{cases}1-e^{-2(x-\theta)}&x>\theta\\0&x\leq\theta\end{cases}$
 
-(2)  ![formula-object](assets/probability-theory-031/image-093.png)
+(2)  $F_{\hat{\theta}}(x)=P\left\{\hat{\theta}\leq x\right\}=P\left\{\min(X_1,X_2,\cdots,X_n)\leq x\right\}$
 
 $$
 =1-P\{min(X_1,X_2,...,X_n)>x\}=1-P\{X_1>x,X_2>x,...,X_n>x\}
 $$
 
-![formula-object](assets/probability-theory-031/image-095.png)
+$$
+=1-[1-F(x)]^n=\begin{cases}1-e^{-2n(x-\theta)}&\text{当}x>\theta \\0&\text{当}x\leq\theta\end{cases}
+$$
 
 <!-- question: probability-theory-031-Q7 -->
 
 (3)  $\hat{\theta}$的概率密度为
 
-![formula-object](assets/probability-theory-031/image-097.png)
+$$
+f_{\hat{\theta}}(x)=\frac{dF_{\hat{\theta}}(x)}{dx}=\begin{cases}2ne^{-2n(x-\theta)}&\text{当}x>\theta \\0&\text{当}x\leq\theta\end{cases}
+$$
 
 因为        $E\hat{\theta}=\int_{-\infty}^{+\infty}xf_\theta(x)dx=\int_{\theta}^{+\infty}2nxe^{-2n(x-\theta)}dx=\theta+\frac{1}{2n}\neq\theta$
 
@@ -200,4 +212,6 @@ $$
 
 (4)
 
-![formula-object](assets/probability-theory-031/image-101.png)
+$$
+E\hat{\theta}^2=\int_{-\infty}^{+\infty}x^2f_{\hat{\theta}}(x)dx=\int_{\theta}^{+\infty}2nx^2e^{-2n(x-\theta)}dx=\frac{2\theta^2n^2+2\theta n+1}{2n^2}\\D\hat{\theta}=E\hat{\theta}^2-\left(E\hat{\theta}\right)^2=\frac{1}{4n^2}
+$$

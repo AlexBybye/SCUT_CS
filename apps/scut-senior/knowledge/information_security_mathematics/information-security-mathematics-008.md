@@ -179,7 +179,7 @@ D．去掉*a*的十进位表示中所有的数字9，所得的新数被9整除
 
 三．证明题 （写出详细证明过程）：（共30分）
 
-1．设*m*是一个正整数，*a*≡*b*（mod *m*），如果整数*d*∣(*a*,  *b*,  *m*)证明：![formula-object](assets/information-security-mathematics-008/image-002.png)。                                             （6分）
+1．设*m*是一个正整数，*a*≡*b*（mod *m*），如果整数*d*∣(*a*,  *b*,  *m*)证明：$\frac{a}{d}\equiv \frac{b}{d}\pmod{\frac{m}{d}}$。                                             （6分）
 
 3．设*m*是一个正整数，*a*满足(*a*,  *m*)＝1，则存在整数*a*，1   *a*  <  *m*使得    *aa*1 (mod  *m*)。                                               （6分）
 

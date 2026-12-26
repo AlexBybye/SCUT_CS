@@ -124,7 +124,7 @@ class ParsedMarkdown:
         return self.headings[0].text if self.headings else None
 
     def first_locator(self) -> dict[str, Any]:
-        """Return the first available locator components for Mock retrieval."""
+        """Return the first available locator components for source attribution."""
 
         locator: dict[str, Any] = {}
         if self.first_page is not None:

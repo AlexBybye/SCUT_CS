@@ -37,9 +37,9 @@ locator_type: none
 
 1. 微分方程$y''-y=2xe^x$的特解形式为$y^*=$$x(ax+b)e^x$   ；
 1. 设函数$u(x,y,z)=e^{x^2+y^2+z^2}$,  则$div(gradu)=$$6+4(x^{2}+y^{2}+z^{2})e^{x^{2}+y^{2}+z^{2}}$ ；
-1. 设$L$是任意一条光滑的闭曲线，取逆时针方向，则![formula-object](assets/engineering-mathematical-analysis-2-031/image-009.png)$0$；
+1. 设$L$是任意一条光滑的闭曲线，取逆时针方向，则$\int_L(2xy+\cos x)dx+(x^2+\sin y)dy=$$0$；
 1. 若级数$\sum_{n=1}^\infty\frac{(-1)^n(n+1)}{n^p}$条件收敛，则常数$p$的取值范围为![formula-object](assets/engineering-mathematical-analysis-2-031/image-013.png)；
-1. 设![formula-object](assets/engineering-mathematical-analysis-2-031/image-014.png)，![formula-object](assets/engineering-mathematical-analysis-2-031/image-015.png)为$f(x)$的展成以$2\pi$为周期的正弦级数的和函数，则![formula-object](assets/engineering-mathematical-analysis-2-031/image-018.png)$\frac{\pi^{2}}{8}$ .
+1. 设$f(x)=\frac{x^2}{2},0\leq x\leq\pi$，$S(x)$为$f(x)$的展成以$2\pi$为周期的正弦级数的和函数，则$S\left(-\frac{\pi}{2}\right)=$$\frac{\pi^{2}}{8}$ .
 
 **二、计算题**（每小题8分，共32分）**.**
 1. 设$z=f\left(\begin{array}{c}x,\frac{y^2}{x}\end{array}\right)$,  其中函数$f$有二阶连续的偏导数,求 $\frac{\partial^2z}{\partial x\partial y}$.
@@ -50,19 +50,19 @@ locator_type: none
 
 (2)      $\frac{\partial^2z}{\partial x\partial y}=-\frac{2y}{x^2}f_2'+\frac{2y}{x}f_{12}''-\frac{2y^3}{x^3}f_{22}''$    ……8分
 
-2.    计算三重积分$\iiint_{\Omega}\left(x+\frac{y}{2}-z\right)^2dxdydz$，其中![formula-object](assets/engineering-mathematical-analysis-2-031/image-027.png)是曲面![formula-object](assets/engineering-mathematical-analysis-2-031/image-028.png)所围成的区域.
+2.    计算三重积分$\iiint_{\Omega}\left(x+\frac{y}{2}-z\right)^2dxdydz$，其中$\Omega$是曲面$x^2+\frac{y^2}{4}+z^2=1$所围成的区域.
 
-解:利用对称性, ![formula-object](assets/engineering-mathematical-analysis-2-031/image-029.png) ……2分
+解:利用对称性, $\iiint_{\Omega}xydxdydz=\iiint_{\Omega}yzdxdydz\iiint_{\Omega}zxdxdydz=0$ ……2分
 
-利用球面坐标变换![formula-object](assets/engineering-mathematical-analysis-2-031/image-030.png)
+利用球面坐标变换$\begin{cases}x=r\sin \varphi \cos \theta \\y=2r\sin \varphi \sin \theta ,J=2r^2\sin \varphi \\z=r\cos \varphi \end{cases}$
 
-原式=![formula-object](assets/engineering-mathematical-analysis-2-031/image-031.png)    ……4分
+原式=$\iiint_{\Omega}\left(x^2+\frac{y^2}{4}+z^2\right)dxdydz=\iiint_{\Omega}r^2\cdot 2r^2\sin \varphi drd\varphi d\theta$    ……4分
 
-![formula-object](assets/engineering-mathematical-analysis-2-031/image-032.png)      ……6分
+$=2\int_{0}^{2\pi}d\theta \int_{0}^{\pi}\sin \varphi d\varphi \int_{0}^{1}r^4d\theta$      ……6分
 
 $8\pi=\frac{5}{5}$                  ……8分
 
-3.    求密度均匀的曲面![formula-object](assets/engineering-mathematical-analysis-2-031/image-034.png)的质心坐标.
+3.    求密度均匀的曲面$\Sigma :z=\sqrt{a^2-x^2-y^2}$的质心坐标.
 
 <!-- question: engineering-mathematical-analysis-2-031-Q2 -->
 
@@ -78,7 +78,7 @@ $8\pi=\frac{5}{5}$                  ……8分
 
 **四、证明题**（每小题7分，共14分）**.**
 
-1.    设![formula-object](assets/engineering-mathematical-analysis-2-031/image-043.png)证明：$2\int_{0}^{a}f(x)dx\int_{x}^{a}f(y)dy=\left[\int_{0}^{a}f(x)dx\right]^2$.
+1.    设$f(x)\in C[0,a],$证明：$2\int_{0}^{a}f(x)dx\int_{x}^{a}f(y)dy=\left[\int_{0}^{a}f(x)dx\right]^2$.
 
 2.    证明函数项级数$\sum_{n=1}^\infty\frac{\arctan(nx)}{n^2}$在$(-\infty,+\infty)$上一致收敛.
 

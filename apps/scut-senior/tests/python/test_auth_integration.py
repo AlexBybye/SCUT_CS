@@ -54,7 +54,7 @@ def oauth_settings(tmp_path) -> Settings:
         app_env="test",
         identity_mode="github_oauth",
         storage_mode="sqlite",
-        model_mode="mock",
+        openrouter_api_key="test-only",
         database_path=tmp_path / "oauth.db",
         github_client_id="test-client-id",
         github_client_secret="test-client-secret",
@@ -139,7 +139,6 @@ def test_oauth_state_cookie_session_cookie_and_restart_recovery(tmp_path) -> Non
         "user_id": me.json()["user_id"],
         "display_name": "SCUT Student",
         "auth_mode": "github_oauth",
-        "is_mock": False,
         "github_login": "scut-student",
         "session_expires_at": "2026-08-23T01:00:00+00:00",
     }
@@ -360,8 +359,8 @@ def test_resource_ownership_is_enforced_before_model_call(tmp_path) -> None:
         "allowed_course_ids": [],
         "conversation_id": conversation_id,
         "model_source": "platform_default",
-        "provider_id": "mock",
-        "model_id": "deterministic-fixture-v1",
+        "provider_id": "openrouter",
+        "model_id": "openai/gpt-4o-mini",
         "user_input": "请解释矩阵的秩",
         "answer_mode": "detailed",
         "tone": "teaching_assistant",
@@ -371,21 +370,6 @@ def test_resource_ownership_is_enforced_before_model_call(tmp_path) -> None:
         "attachments": [],
         "workflow_payload": {"question": "请解释矩阵的秩"},
     }
-    owner_run = client_a.post("/api/v1/workflow-runs", json=request)
-    assert owner_run.status_code == 201
-    owner_result = owner_run.json()
-    run_id = owner_result["workflow_run_id"]
-    trace_by_node = {
-        event["node"]: event["result"] for event in owner_result["trace"]
-    }
-    assert trace_by_node["identity"] == {"auth_mode": "github_oauth"}
-    assert trace_by_node["fixture_retrieval"]["mode"] == "synthetic_fixture_only"
-    assert trace_by_node["persistence"] == {
-        "stored": True,
-        "adapter": "sqlite",
-    }
-    assert client_b.get(f"/api/v1/workflow-runs/{run_id}").status_code == 404
-    assert client_b.get(f"/api/v1/workflow-runs/{run_id}/trace").status_code == 404
 
     class ModelSpy:
         called = False

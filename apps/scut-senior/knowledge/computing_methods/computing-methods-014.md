@@ -84,7 +84,9 @@ A)  隐式Euler公式      B)  梯形公式		C) 3阶Runge－Kutta法    D) 4阶R
 
 四．(11分) 已知某求积公式的形式如下
 
-![formula-object](assets/computing-methods-014/image-010.png)
+$$
+\int_0^2f(x)dx\approx A_0f(0)+A_1f(1)+A_0f(2)
+$$
 
 <!-- question: computing-methods-014-Q6 -->
 
@@ -100,7 +102,7 @@ $$
 \left [ {\begin {matrix} 1 & 2 & 3 \\ 5 & 4 & 10 \\ 3 & -0.1 & 1 \end {matrix}}\right ] \left [ {\begin {matrix} {x}_{1} \\ {x}_{2} \\ {x}_{3} \end {matrix}}\right ]=\left [ {\begin {matrix} 1 \\ 0 \\ 2 \end {matrix}}\right ]
 $$
 
-六．(11  分) 设![formula-object](assets/computing-methods-014/image-012.png)非奇异,  $b\in\mathbb{R}^{n}$,  证明:  对于![formula-object](assets/computing-methods-014/image-014.png)  迭代公式
+六．(11  分) 设$A\in \mathbb{R}^{n\times n}$非奇异,  $b\in\mathbb{R}^{n}$,  证明:  对于![formula-object](assets/computing-methods-014/image-014.png)  迭代公式
 
 $$
 X^{(k+1)}=X^{(k)}+\frac{1}{\alpha^2}A^T(b-Ax^{(k)})
@@ -110,7 +112,7 @@ $$
 
 七．(  12分) 试导出求$\frac{1}{\sqrt{3}}$的Newton迭代公式，使公式既无开方又无除法运算，并根据收敛阶的判据求其收敛阶。
 
-![formula-object](assets/computing-methods-014/image-018.png)八．(12分) 若用Euler公式（ *y**n* +1 =*y**n*  +*hf*(*x**n*  ,*y**n*)  ）解初值问题
+$\begin{cases}y'=-2y\\y(0)=1\end{cases}$八．(12分) 若用Euler公式（ *y**n* +1 =*y**n*  +*hf*(*x**n*  ,*y**n*)  ）解初值问题
 
 (1)试推导出其数值解的表达式：$y_n=(1-2h)^n$，并证明它收敛于准确解 $y(x_n)=e^{-2x_n}$。
 

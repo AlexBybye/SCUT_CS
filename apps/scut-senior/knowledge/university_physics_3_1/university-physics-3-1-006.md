@@ -32,7 +32,7 @@ locator_type: none
 
 **15.**  **$5\times10^{-2}$**
 
-**16.**  ![formula-object](assets/university-physics-3-1-006/image-006.png)
+**16.**  $y=A\cos(\omega t+\frac{2\pi x}{\lambda}-\frac{\pi}{2})\text{或}y=A\cos(\omega t+\frac{2\pi x}{\lambda}-\frac{5\pi}{2})$
 
 **17.**  **112.78或112.8**
 
@@ -100,13 +100,13 @@ $=\frac{p_1V_1}{T_1}(T_2-T_1)$$=0.34\times10^{2}(J)$    2分
 
 故T = 4 s．            $\omega=\frac{1}{2}\pi$       2分
 
-（2）设原点*O*的振动方程为![formula-object](assets/university-physics-3-1-006/image-023.png)
+（2）设原点*O*的振动方程为$y=0.5\cos(\frac{1}{2}\pi t+\varphi_{0})$
 
 由题图知：$\frac{1}{2}\pi\times2+\varphi_0=\frac{3}{2}\pi\Rightarrow\varphi_0=\frac{1}{2}\pi$       4分（或采用波形平移法得到$\varphi_0=\frac{1}{2}\pi$）
 
 ∴     $y=0.5cos(\frac {1} {2}\pi t+\frac {1} {2}\pi )$  (SI)                  2分
 
-（3）![formula-object](assets/university-physics-3-1-006/image-026.png)     2分
+（3）$y=0.5\cos(\frac{1}{2}\pi t+\pi x+\frac{1}{2}\pi)$     2分
 
 <!-- question: university-physics-3-1-006-Q8 -->
 

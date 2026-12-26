@@ -77,7 +77,7 @@ locator_type: none
 
 *sum1++;*
 
-(A) $O(n)$                (B)  $O(n^2)$                (C)  $O(nlogn)$                (D)  ![formula-object](assets/data-structure-013/image-004.png)
+(A) $O(n)$                (B)  $O(n^2)$                (C)  $O(nlogn)$                (D)  $\Theta(\log n)$
 
 (9) In the following four Binary Trees, is not a complete Binary Tree.  (     )
 
@@ -107,7 +107,7 @@ Draw the Huffman coding tree and give the Huffman code for each letters. What is
 <!-- question: data-structure-013-Q3 -->
 
 1. Values are available at the same time.
-1. Given a hash table of size 11, assume that![formula-object](assets/data-structure-013/image-007.png)and ![formula-object](assets/data-structure-013/image-008.png)are  two hash functions, where  $H_1$ is  used to get home position and  $H_2$ is  used to  resolve  collision for method double hashing.  Please insert keys 20,  31,  43,  26, 30, 13, 12,  67, 1  into the hash table in order.         (10  scores)
+1. Given a hash table of size 11, assume that$H_1(k)=3k\bmod 11$and $H_2(k)=3k\bmod 10+1$are  two hash functions, where  $H_1$ is  used to get home position and  $H_2$ is  used to  resolve  collision for method double hashing.  Please insert keys 20,  31,  43,  26, 30, 13, 12,  67, 1  into the hash table in order.         (10  scores)
 
 6. Please insert  8，55，17 into  the  following  2-3 tree. Inserting a key, draw a picture for the resulted 2-3 tree.  Thus  you should draw 3 pictures.  (10 scores)
 

@@ -52,15 +52,15 @@ FB505型双光栅仪、双踪示波器
 
 激光平面波垂直入射到光栅，由于光栅上每缝自身的衍射作用和每缝之间的干涉，通过光栅后光的强度出现周期性的变化。在远场，我们可以用大家熟知的光栅衍射方程即（1）式来表示主极大位置：
 
-![formula-object](assets/university-physics-lab-2-023/image-006.png)                                    （1）
+$d\sin \theta =\pm K\lambda \qquad K0,1,2,\dots$                                    （1）
 
-式中：整数$K$为主极大级数*，**$d$*为光栅常数*，**![formula-object](assets/university-physics-lab-2-023/image-009.png)*为衍射角，$\lambda$为光波波长。
+式中：整数$K$为主极大级数*，**$d$*为光栅常数*，**$\theta$*为衍射角，$\lambda$为光波波长。
 
 如果光栅在$y$方向以速度$v$移动，则从光栅出射的光的波阵面也以速度$v$在$y$方向移动。因此在不同时刻，对应于同一级的衍射光，它从光栅出射时，在$y$方向也有一个$vt$的位移量，见图2。
 
 这个位移量对应于出射光波位相的变化量为$\Delta\phi(t)$  ：
 
-![formula-object](assets/university-physics-lab-2-023/image-018.png)                     (2)
+$\Delta \phi(t)=\frac{2\pi}{\lambda}\Delta s=\frac{2\pi}{\lambda}v\cdot t\cdot \sin \theta$                     (2)
 
 把(1)代入(2)得 ：
 
@@ -84,7 +84,7 @@ $E=E_{0}\cos(\omega_{0}t+\Delta\phi(t))=E_{0}\cos((\omega_{0}+k\omega_{d})t)$   
 
 ![image](assets/university-physics-lab-2-023/image-030.png)
 
-光栅![formula-object](assets/university-physics-lab-2-023/image-031.png)按速度![formula-object](assets/university-physics-lab-2-023/image-032.png)移动，起频移作用，而光栅![formula-object](assets/university-physics-lab-2-023/image-033.png)静止不动，只起衍射作用，故通过双光栅后射出的衍射光包含了两种以上不同频率成分而又平行的光束。由于双光栅紧贴，激光束具有一定宽度，故该光束能平行迭加，这样直接而又简单地形成了光拍。如图5所示。
+光栅$A$按速度$V_A$移动，起频移作用，而光栅![formula-object](assets/university-physics-lab-2-023/image-033.png)静止不动，只起衍射作用，故通过双光栅后射出的衍射光包含了两种以上不同频率成分而又平行的光束。由于双光栅紧贴，激光束具有一定宽度，故该光束能平行迭加，这样直接而又简单地形成了光拍。如图5所示。
 
 ![image](assets/university-physics-lab-2-023/image-034.png)当激光经过双光栅所形成的衍射光叠加成光拍信号。光拍信号进入光电检测器后，其输出电流可由下述关系求得：
 
@@ -98,17 +98,19 @@ $$
 
 其中![formula-object](assets/university-physics-lab-2-023/image-039.png)为光电转换常数。因光波频率$omega_0$甚高，在式（6）第一、二、四项中，光电检测器无法反应，第三项即为拍频信号，因为频率较低，光电检测器能够作出相应的响应。其产生的光电流为 ：
 
-![formula-object](assets/university-physics-lab-2-023/image-041.png)
+$$
+i_S=\xi \{E_{10}\cdot E_{20}\cos[(\omega_0+\omega_d-\omega_0)\cdot t+(\varphi_2-\varphi_1)]\}\\=\xi \{E_{10}\cdot E_{20}\cos[\omega_d\cdot t+(\varphi_2-\varphi_1)]\}
+$$
 
-拍频![formula-object](assets/university-physics-lab-2-023/image-042.png)即为：                          ![formula-object](assets/university-physics-lab-2-023/image-043.png)                   (7)
+拍频$F_{\text{拍}}$即为：                          $F_{\text{拍}}=\frac{\omega_d}{2\pi}=\frac{v_A}{d}=v_A\cdot n_0$                   (7)
 
-其中$n_0=\frac{1}{d}$为光栅密度，本实验：![formula-object](assets/university-physics-lab-2-023/image-045.png)
+其中$n_0=\frac{1}{d}$为光栅密度，本实验：$n_0=1/d=100\text{条}/mm$
 
 ![image](assets/university-physics-lab-2-023/image-046.png)
 
 **3.3** **微弱振动位移量的检测:**
 
-从式（7）可知，![formula-object](assets/university-physics-lab-2-023/image-047.png)与光频率$omega_0$无关，且当光栅密度$n_0$为常数时，只与光栅移动速度![formula-object](assets/university-physics-lab-2-023/image-050.png)成正比，如果把光栅粘在音叉上，则![formula-object](assets/university-physics-lab-2-023/image-051.png)是周期性变化的。所以光拍信号频率![formula-object](assets/university-physics-lab-2-023/image-052.png)也是随时间而变化的，微弱振动的位移振幅为：
+从式（7）可知，$F_{\text{拍}}$与光频率$omega_0$无关，且当光栅密度$n_0$为常数时，只与光栅移动速度$V_A$成正比，如果把光栅粘在音叉上，则$V_A$是周期性变化的。所以光拍信号频率$F_{\text{拍}}$也是随时间而变化的，微弱振动的位移振幅为：
 
 $A=\frac{1}{2}\int_{0}^{T/2}v(t)dt=\frac{1}{2}\int_{0}^{T/2}\frac{F_{in}(t)}{n_0}dt=\frac{1}{2n_0}\int_{0}^{T/2}F_{in}(t)dt$                (8)
 

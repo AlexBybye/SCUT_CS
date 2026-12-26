@@ -36,8 +36,8 @@ locator_type: none
 <!-- question: engineering-mathematical-analysis-2-028-Q1 -->
 
 1. 微分方程$y''+2y'-3y=2-3x$的通解为                          ;
-1. 向量场![formula-object](assets/engineering-mathematical-analysis-2-028/image-003.png)的旋度为                          ;
-1. 设$\Gamma$是平面上的下半圆周$y=-\sqrt{1-x^{2}}$,  ![formula-object](assets/engineering-mathematical-analysis-2-028/image-006.png),  则第一类曲线积分![formula-object](assets/engineering-mathematical-analysis-2-028/image-007.png)                   ;
+1. 向量场$2xy\mathbf{i}+e^z\sin y\mathbf{j}+(x^2+y^2+z^2)\mathbf{k}$的旋度为                          ;
+1. 设$\Gamma$是平面上的下半圆周$y=-\sqrt{1-x^{2}}$,  $-1\diamond x1$,  则第一类曲线积分$\int_{\Gamma}x^2+y^2\mathrm{d}s=$                   ;
 1. 幂级数$\sum_{n=0}^{\infty}(-1)^{n}\frac{1}{n\cdot2^{n}}x^{n}$的收敛域为                   ;
 1. 设周期为$2\pi$的函数$f(x)=|x|,-π<x?π$,则$f(x)$的傅里叶(Fourier)级数在$x=\pi$处收敛于                 .
 
@@ -46,7 +46,7 @@ locator_type: none
 
 1. 下列微分方程中,  属于二阶线性常微分方程的是(     )
 
-A.  $(x+y^2)dy+e^xdx=0$;				B.  ![formula-object](assets/engineering-mathematical-analysis-2-028/image-014.png);
+A.  $(x+y^2)dy+e^xdx=0$;				B.  $xy''+(\sin x)y'+(\ln x)y=\tan x$;
 
 C.  $(y'')^2+y=2$;						D.  $y''+lny=2$.
 1. 二元函数$f(x,y)$在点$(a,b)$的两个偏导数$\frac{\partial f}{\partial x}(a,b)$和$\frac{\partial f}{\partial y}(a,b)$存在是$f(x,y)$在该点连续的(     )
@@ -59,16 +59,16 @@ C.  充分必要条件;						D.  既非充分也非必要条件.
 A.  $\frac{\pi}{6}$;									B.  $\frac{\pi}{4}$;
 
 C.  $\frac{\pi}{3}$;									D.  $\frac{\pi}{2}$.
-1. 设$\Gamma$是平面闭曲线$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,a,b>0$,取逆时针方向,  则第二类曲线积分![formula-object](assets/engineering-mathematical-analysis-2-028/image-031.png)(          )
+1. 设$\Gamma$是平面闭曲线$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,a,b>0$,取逆时针方向,  则第二类曲线积分$\int_{\Gamma}xdy-ydx=$(          )
 
-A.  ![formula-object](assets/engineering-mathematical-analysis-2-028/image-032.png);								B.  ![formula-object](assets/engineering-mathematical-analysis-2-028/image-033.png);
+A.  $\pi ab$;								B.  $2\pi ab$;
 
-C. $0$;									D.  ![formula-object](assets/engineering-mathematical-analysis-2-028/image-035.png).
+C. $0$;									D.  $-2\pi ab$.
 <!-- question: engineering-mathematical-analysis-2-028-Q3 -->
 
 1. 下列级数发散的是(     )
 
-A.  $\sum_{n=1}^\infty2^n\sin\frac{\pi}{3^n}$;							B.  ![formula-object](assets/engineering-mathematical-analysis-2-028/image-037.png);
+A.  $\sum_{n=1}^\infty2^n\sin\frac{\pi}{3^n}$;							B.  $\sum_{n=2}^{\infty}\frac{1}{\ln n}$;
 
 C.  $\sum_{n=2018}^\infty\frac{2^n}{n!}$;							D.  $\sum_{n=1}^{\infty}\left(1-\frac{1}{n}\right)^{n^{2}}$.
 
@@ -80,11 +80,11 @@ $g(u,v)$具有连续的二阶偏导数,  计算二阶偏导数$\frac{\partial^2z
 1. 计算曲面$z=\sqrt{x^{2}+y^{2}}$夹在两柱面$x^2+y^2=x$和$x^2+y^2=2x$之间的那一部分的面积.
 
 **四、简答题：共3题，每题10分，共30分。**
-1. 设![formula-object](assets/engineering-mathematical-analysis-2-028/image-048.png)是曲线![formula-object](assets/engineering-mathematical-analysis-2-028/image-049.png)绕$y$轴旋转一周所成的曲面,
+1. 设$\Sigma$是曲线$\begin{cases}z=\sqrt{y-1},\\x=0,\end{cases}(1\leq y\leq 3)$绕$y$轴旋转一周所成的曲面,
 
 其法向量与$y$轴正向夹角恒大于$\frac{\pi}{2}$.  求曲面积分$\iint_{\Sigma}(8y+1)xdydz+2(1-y^{2})dzdx+(z^{2}-2z)dxdy$.
-1. 设曲线积分![formula-object](assets/engineering-mathematical-analysis-2-028/image-054.png)与路径无关,其中$f(x)$有一阶连续导数且$f(0)=0$.求$f(x)$,并计算曲线积分$\int_{(0,0)}^{(1,1)}(f(x)-e^x)\sin\frac{y}{2}dx-\frac{1}{2}f(x)\cos\frac{y}{2}dy$.
-1. 将函数![formula-object](assets/engineering-mathematical-analysis-2-028/image-059.png)展开成$x$的幂级数.
+1. 设曲线积分$\int_{\Gamma}(f(x)-e^x)\sin\frac{y}{2}dx-\frac{1}{2}f(x)\cos\frac{y}{2}dy$与路径无关,其中$f(x)$有一阶连续导数且$f(0)=0$.求$f(x)$,并计算曲线积分$\int_{(0,0)}^{(1,1)}(f(x)-e^x)\sin\frac{y}{2}dx-\frac{1}{2}f(x)\cos\frac{y}{2}dy$.
+1. 将函数$f(x)=\cos^2x$展开成$x$的幂级数.
 
 **五、证明题：共1题，每题10分，共10分。**
 

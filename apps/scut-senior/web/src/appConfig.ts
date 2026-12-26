@@ -8,22 +8,6 @@ import type {
   WorkflowType,
 } from "./contracts";
 
-export const ITERATION_ZERO_MOCK_MODEL: ModelCatalogItem = {
-  provider_id: "mock",
-  model_id: "deterministic-fixture-v1",
-  company: "本地 Mock",
-  display_name: "Deterministic Fixture V1",
-  model_source: "platform_default",
-  billing_label: "not_applicable_mock",
-  availability_status: "mock_only",
-  context_length: 0,
-  input_modalities: ["text"],
-  supports_structured_outputs: true,
-  is_preview: false,
-  user_selectable: true,
-  last_checked_at: null,
-};
-
 export const FAIL_CLOSED_MODEL_CATALOG: ModelCatalog = {
   catalog_version: "model-catalog-unavailable",
   platform_credential_configured: false,
@@ -47,31 +31,31 @@ export const workflowCopy: Record<
   { label: string; description: string; inputLabel: string; placeholder: string }
 > = {
   knowledge_qa: {
-    label: "知识答疑",
-    description: "解释课程概念、原理、差异和常见误区。",
-    inputLabel: "课程问题",
-    placeholder: "例如：为什么矩阵可逆等价于行列式不为 0？",
+    label: "复习对话",
+    description: "可以直接说你卡在哪一步，也可以贴上自己的解法，接着上一轮问。",
+    inputLabel: "我的问题",
+    placeholder: "输入问题、题干或你的尝试。想自己做时，可以说“先给一点提示”。",
   },
   exam_review: {
-    label: "备考复习",
+    label: "大纲与时间安排",
     description: "结合大纲、目标和薄弱点整理复习请求。",
     inputLabel: "复习请求",
     placeholder: "例如：请按剩余时间整理一份线性代数复习重点。",
   },
   problem_tutor: {
-    label: "题目辅导",
+    label: "题干与作答",
     description: "按指定帮助层级分析文本题目。",
     inputLabel: "题干",
     placeholder: "粘贴题目文本。",
   },
   mistake_review: {
-    label: "错题复盘",
+    label: "对照参考答案",
     description: "定位错误原因并给出下次检查动作。",
     inputLabel: "原题",
     placeholder: "粘贴需要复盘的题目。",
   },
   temporary_material_reading: {
-    label: "临时材料精读",
+    label: "长材料精读",
     description: "读取本次会话中的临时文本或 Markdown。",
     inputLabel: "临时材料",
     placeholder: "粘贴需要精读的文本或 Markdown。",
@@ -110,7 +94,6 @@ export function modelOptionLabel(model: ModelCatalogItem): string {
 
 export function billingLabel(model: ModelCatalogItem): string {
   const labels: Record<string, string> = {
-    not_applicable_mock: "不产生真实模型费用",
     platform_daily_free_quota: "平台每日免费额度",
     user_free_quota: "用户账户免费额度",
     promotional: "促销额度",
@@ -124,7 +107,6 @@ export function billingLabel(model: ModelCatalogItem): string {
 export function availabilityLabel(model: ModelCatalogItem): string {
   const labels: Record<string, string> = {
     available: "可用",
-    mock_only: "仅本地 Mock",
     platform_credential_not_configured: "平台凭据尚未配置",
     health_check_required: "等待模型健康检查",
     health_check_failed: "模型健康检查失败",

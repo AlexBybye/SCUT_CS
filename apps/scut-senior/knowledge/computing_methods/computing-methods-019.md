@@ -73,7 +73,7 @@ locator_type: none
 
 **9.** **若$f(x)=x^3+2x^2+3x-5$，则均差** $f\left [ {0,1,2,3}\right ]$**=**             **.**
 
-**10.数值求积公式![formula-object](assets/computing-methods-019/image-014.png)代数精度为______**
+**10.数值求积公式$\int_{0}^{1}f(x)dx\approx \frac{2}{3}f\left(\frac{1}{4}\right)-\frac{1}{3}f\left(\frac{1}{2}\right)+\frac{2}{3}f\left(\frac{3}{4}\right)$代数精度为______**
 
 **三.** **计算题(每小题10分，共30分)**
 
@@ -115,13 +115,13 @@ $$
 
 **(2).  C取何值时，收敛最快。**
 
-**16.  (12分)** **求三个不同的节点![formula-object](assets/computing-methods-019/image-022.png)以及常数c,使得数值求积公式**
+**16.  (12分)** **求三个不同的节点$x_0,x_1,x_2,(x_0<x_1<x_2)$以及常数c,使得数值求积公式**
 
-**![formula-object](assets/computing-methods-019/image-023.png)**
+**$\int_{-1}^{1}f(x)dx\approx c(f(x_0)+f(x_1)+f(x_2))$**
 
 **代数精度尽量高.该积分公式是否是Guass型的,** **并说明理由.**
 
-**17. (13分)** **若用改进欧拉公式解初值问题![formula-object](assets/computing-methods-019/image-024.png)**
+**17. (13分)** **若用改进欧拉公式解初值问题$\begin{cases}y'=-2y\\y(0)=2\end{cases}$**
 
 **(1)** **证明它收敛于准确解** **$y(x_n)=2e^{-2x_n}$。**
 

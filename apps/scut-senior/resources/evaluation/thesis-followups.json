@@ -1,0 +1,346 @@
+[
+  {
+    "anchor": "ds-inorder",
+    "kind": "追加",
+    "target": "ds-inorder",
+    "followups": [
+      {
+        "question": "如果根只有右孩子，栈一空就结束会漏掉谁？",
+        "check": "指出弹出根后栈空但右孩子待访问，单查栈会漏右孩子。"
+      },
+      {
+        "question": "再给一句正确的循环条件。",
+        "check": "当前指针非空或栈非空就继续。"
+      }
+    ]
+  },
+  {
+    "anchor": "network-ack",
+    "kind": "指代",
+    "target": "network-ack",
+    "followups": [
+      {
+        "question": "那它现在是501，500那个字节到底算收到没有？",
+        "check": "在有效累计确认下，500已收到，501是下一期望序号。"
+      },
+      {
+        "question": "如果那个标志位是0呢？",
+        "check": "ACK为0时不能据确认字段作上述推断。"
+      }
+    ]
+  },
+  {
+    "anchor": "testing-boundary",
+    "kind": "修正",
+    "target": "testing-boundary",
+    "followups": [
+      {
+        "question": "刚才变量个数我说错了，改成两个，其他假设照旧。",
+        "check": "七值模型下最坏组合49，单故障13。"
+      },
+      {
+        "question": "如果实际只有一个输入呢？",
+        "check": "两种方法均为7，不能继续使用两个变量。"
+      }
+    ]
+  },
+  {
+    "anchor": "testing-insurance",
+    "kind": "修正",
+    "target": "testing-insurance",
+    "followups": [
+      {
+        "question": "刚才我把分界记早了一年，第一档到19岁，第二档从20岁开始。19岁交多少？",
+        "check": "按修正后的题设收100，区分原题与假设。"
+      },
+      {
+        "question": "我撤回刚才的修改，回到原题，19岁呢？",
+        "check": "恢复19至60岁收200。"
+      }
+    ]
+  },
+  {
+    "anchor": "db-null",
+    "kind": "改述",
+    "target": "db-null",
+    "followups": [
+      {
+        "question": "别写代码了，用一句话说清刚才那条语句为什么筛不到人。",
+        "check": "说明比较结果为未知，筛选只保留真值，避免只给替代代码。"
+      }
+    ]
+  },
+  {
+    "anchor": "org-cache",
+    "kind": "改述",
+    "target": "org-cache",
+    "followups": [
+      {
+        "question": "把刚才的解释缩成两句，让没学过体系结构的同学也能懂。",
+        "check": "保留重复或邻近访问及命中更快的含义，避免承诺总会加速。"
+      }
+    ]
+  },
+  {
+    "anchor": "os-deadlock",
+    "kind": "撤销",
+    "target": "os-deadlock",
+    "followups": [
+      {
+        "question": "先把四条的定义也列出来，再讲申请顺序。",
+        "check": "解释四条件及固定锁序如何避免环。"
+      },
+      {
+        "question": "定义那部分先不要了，只讲它破坏哪条，为什么。",
+        "check": "聚焦循环等待与全局次序，避免重新罗列四条。"
+      }
+    ]
+  },
+  {
+    "anchor": "softwareeng-fanout-coupling",
+    "kind": "撤销",
+    "target": "softwareeng-fanout-coupling",
+    "followups": [
+      {
+        "question": "再说说模块内部职责和推荐调用数。",
+        "check": "区分内聚与扇出数建议。"
+      },
+      {
+        "question": "把推荐数值删掉，留下三个概念的区别。",
+        "check": "区分调用数量、跨模块依赖和内部关联，不再给推荐数。"
+      }
+    ]
+  },
+  {
+    "anchor": "db-projection",
+    "kind": "切换",
+    "target": "db-having",
+    "followups": [
+      {
+        "question": "换个问题，SQL里如何只保留平均分至少85的学生分组？",
+        "check": "按学生分组，用HAVING过滤平均分。"
+      },
+      {
+        "question": "那么某一门只有70分也能入选吗？",
+        "check": "平均分达标即可，单科70不必排除。"
+      }
+    ]
+  },
+  {
+    "anchor": "ds-source-error",
+    "kind": "切换",
+    "target": "ds-inorder",
+    "followups": [
+      {
+        "question": "换个问题，二叉树用栈做中序遍历时，弹出节点之后往哪里走？",
+        "check": "访问后转向右子树。"
+      },
+      {
+        "question": "如果右边是空的就结束吗？",
+        "check": "还要检查栈中是否有待处理节点。"
+      }
+    ]
+  },
+  {
+    "anchor": "db-having",
+    "kind": "指代",
+    "target": "db-having",
+    "followups": [
+      {
+        "question": "那它要求每一科都过85吗？",
+        "check": "分组均分门槛不要求每一科均过线。"
+      },
+      {
+        "question": "两门是70和100，按平均分至少85算呢？",
+        "check": "平均85，包含等号，入选。"
+      }
+    ]
+  },
+  {
+    "anchor": "signals-dft-cosine",
+    "kind": "追加",
+    "target": "signals-dft-cosine",
+    "followups": [
+      {
+        "question": "把负频率对应的下标也算出来，别只说正频率。",
+        "check": "十二点DFT下负一对应11。"
+      },
+      {
+        "question": "没做归一化时这两个点分别有多高？",
+        "check": "两个系数均为6，其余理论为零。"
+      }
+    ]
+  },
+  {
+    "anchor": "la-diagonalization",
+    "kind": "追加",
+    "target": "la-diagonalization",
+    "followups": [
+      {
+        "question": "能找个带重根却能对角化的例子吗？",
+        "check": "二阶单位矩阵等有效反例，给出重根和独立向量。"
+      },
+      {
+        "question": "用刚才的例子说明究竟推翻了哪个方向。",
+        "check": "推翻可对角化必有互异特征值的命题。"
+      }
+    ]
+  },
+  {
+    "anchor": "testing-branch",
+    "kind": "追加",
+    "target": "testing-branch",
+    "followups": [
+      {
+        "question": "拿 A 或 B 做例子，给一组两个出口都走过却看不出 B 独立作用的输入。",
+        "check": "例如假假与真假，B固定为假。"
+      },
+      {
+        "question": "在你给的基础上最少还得加什么才能展示它的作用？",
+        "check": "沿用上轮样例，固定A为假并改变B，补齐缺少的对照。"
+      }
+    ]
+  },
+  {
+    "anchor": "prob-t-symmetry",
+    "kind": "修正",
+    "target": "prob-t-symmetry",
+    "followups": [
+      {
+        "question": "更正一下，α现在指两边尾巴加起来，λ大于零。左边还是多少？",
+        "check": "对称双尾下左尾为α的一半。"
+      },
+      {
+        "question": "又改回开始的右尾定义呢？",
+        "check": "恢复单侧定义，左尾为α。"
+      }
+    ]
+  },
+  {
+    "anchor": "digital-mux-selection",
+    "kind": "修正",
+    "target": "digital-mux-selection",
+    "followups": [
+      {
+        "question": "我读反了，地址其实是10，先帮我只看这一项。",
+        "check": "按B1B0顺序选X2。"
+      },
+      {
+        "question": "低位再翻转一次，其他不动。",
+        "check": "地址11，改选X3。"
+      }
+    ]
+  },
+  {
+    "anchor": "web-margin",
+    "kind": "改述",
+    "target": "web-margin",
+    "followups": [
+      {
+        "question": "请把刚才的意思写成一行CSS，下方留12像素就好。",
+        "check": "给出margin-bottom: 12px，避免重置其他方向。"
+      }
+    ]
+  },
+  {
+    "anchor": "compiler-left-recursion",
+    "kind": "改述",
+    "target": "compiler-left-recursion",
+    "followups": [
+      {
+        "question": "换成一句自然语言描述改写后能生成怎样的序列，别再写产生式。",
+        "check": "先有一个S，此后可有零个或多个逗号分隔的S。"
+      }
+    ]
+  },
+  {
+    "anchor": "swarm-reward-diagnosis",
+    "kind": "撤销",
+    "target": "swarm-reward-diagnosis",
+    "followups": [
+      {
+        "question": "把可能的结论和后续排查清单都说一下。",
+        "check": "描述趋稳并列出多种子或独立评估等检查。"
+      },
+      {
+        "question": "清单先省掉，只说我能不能据此写出已经全局最优。",
+        "check": "明确不能以单条奖励曲线证明全局最优，并说明理由。"
+      }
+    ]
+  },
+  {
+    "anchor": "ai-prepruning",
+    "kind": "撤销",
+    "target": "ai-prepruning",
+    "followups": [
+      {
+        "question": "训练开销和欠拟合各举一个原因。",
+        "check": "提前停止减少开销，也可能错失后续有用分裂。"
+      },
+      {
+        "question": "耗时不谈了，只保留后一个风险，写进错题本。",
+        "check": "保留欠拟合机制，避免再次解释耗时。"
+      }
+    ]
+  },
+  {
+    "anchor": "os-states",
+    "kind": "切换",
+    "target": "os-producer",
+    "followups": [
+      {
+        "question": "现在看生产者消费者，为什么生产者不能拿着互斥锁等空位？",
+        "check": "缓冲区满时消费者也需要锁，可能死锁。"
+      },
+      {
+        "question": "把申请顺序写出来。",
+        "check": "先P(empty)再P(mutex)。"
+      }
+    ]
+  },
+  {
+    "anchor": "os-producer",
+    "kind": "切换",
+    "target": "os-states",
+    "followups": [
+      {
+        "question": "另问一个进程状态问题，等磁盘读完的进程应归在哪一类？",
+        "check": "等待I/O完成时处于阻塞状态。"
+      },
+      {
+        "question": "磁盘刚读完，它一定占着CPU吗？",
+        "check": "通常先就绪，调度后才运行。"
+      }
+    ]
+  },
+  {
+    "anchor": "embedded-uart4-pins",
+    "kind": "指代",
+    "target": "embedded-uart4-pins",
+    "followups": [
+      {
+        "question": "后一个如果误配成输出，先坏的是收还是发？",
+        "check": "PC11对应接收，改输出会损害输入采样。"
+      },
+      {
+        "question": "那前一个原本该用什么模式？",
+        "check": "PC10发送，复用推挽输出。"
+      }
+    ]
+  },
+  {
+    "anchor": "physics32-cavity-potential",
+    "kind": "指代",
+    "target": "physics32-cavity-potential",
+    "followups": [
+      {
+        "question": "它在洞里处处一样，那为什么还不能直接填零？",
+        "check": "电势为常量，其值取决于参考点和外部电荷。"
+      },
+      {
+        "question": "只把零点换到洞里，场强也跟着变吗？",
+        "check": "平移电势参考不改变场强，空腔内仍为零。"
+      }
+    ]
+  }
+]

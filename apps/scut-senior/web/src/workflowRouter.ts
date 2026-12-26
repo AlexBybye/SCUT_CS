@@ -2,7 +2,7 @@ import type { HelpLevel, WorkflowPayloadMap, WorkflowType } from "./contracts";
 
 export interface WorkflowRoute {
   workflowType: WorkflowType;
-  confidence: number;
+  confidence: null;
   reason: string;
 }
 
@@ -22,42 +22,9 @@ export interface WorkflowFieldDraft {
   readingGoal: string;
 }
 
-const MISTAKE_PATTERN = /错题|错在|哪里错|为什么错|复盘|纠错|我的(?:答案|作答)/;
-const EXAM_PATTERN = /备考|复习计划|复习安排|历年|考纲|考试范围|考前|考试大纲|薄弱(?:点|知识点)|冲刺/;
-const MATERIAL_PATTERN = /精读|阅读(?:一下)?(?:这|以下|这份|下面)|总结(?:一下)?(?:这|以下|这份|下面)|分析(?:一下)?(?:这|以下|这份|下面)(?:段|份)?材料|以下是.{0,8}材料/;
-const PROBLEM_PATTERN = /这道题|这题|题目|题干|怎么做|如何求解|求解|证明题|计算题|解题(?:过程|步骤)?/;
-const QUESTION_PATTERN = /[?？]|为什么|是什么|什么是|如何理解|解释|区别|原理|含义/;
-const MARKDOWN_BLOCK_PATTERN = /(^|\n)#{1,4}\s+\S|(^|\n)(?:[-*]|\d+[.)])\s+\S|```/m;
-
-export function routeWorkflow(
-  input: string,
-  emptyFallback: WorkflowType = "knowledge_qa",
-): WorkflowRoute {
-  const text = input.trim();
-  if (!text) {
-    return { workflowType: emptyFallback, confidence: 0, reason: "等待输入后自动识别" };
-  }
-  if (MISTAKE_PATTERN.test(text)) {
-    return { workflowType: "mistake_review", confidence: 0.96, reason: "识别到错题或纠错意图" };
-  }
-  if (EXAM_PATTERN.test(text)) {
-    return { workflowType: "exam_review", confidence: 0.94, reason: "识别到备考或复习意图" };
-  }
-  if (MATERIAL_PATTERN.test(text) || (text.length >= 120 && MARKDOWN_BLOCK_PATTERN.test(text))) {
-    return {
-      workflowType: "temporary_material_reading",
-      confidence: MATERIAL_PATTERN.test(text) ? 0.93 : 0.84,
-      reason: "识别到临时材料阅读意图",
-    };
-  }
-  if (PROBLEM_PATTERN.test(text)) {
-    return { workflowType: "problem_tutor", confidence: 0.91, reason: "识别到题目求解意图" };
-  }
-  return {
-    workflowType: "knowledge_qa",
-    confidence: QUESTION_PATTERN.test(text) ? 0.82 : 0.66,
-    reason: "按课程知识问题处理",
-  };
+/** Legacy callers can supply an explicit form. Text no longer selects a workflow. */
+export function routeWorkflow(_input: string, form: WorkflowType = "knowledge_qa"): WorkflowRoute {
+  return { workflowType: form, confidence: null, reason: "仅由学生选择输入形式" };
 }
 
 export function buildRoutedWorkflowPayload<T extends WorkflowType>(

@@ -40,7 +40,7 @@ locator_type: none
 
 **4，级数**$\sum_{n=1}^{\infty}\frac{x^n}{n\cdot4^n}$的和函数为                                                ；
 
-**5，**设![formula-object](assets/engineering-mathematical-analysis-2-036/image-009.png)为![formula-object](assets/engineering-mathematical-analysis-2-036/image-010.png)展成的以$2\pi$为周期的余弦级数的和函数，则$S(0)=$       。
+**5，**设$S(x)$为$f(x)=e^{\cos x},x\in[0,\pi]$展成的以$2\pi$为周期的余弦级数的和函数，则$S(0)=$       。
 
 **二，计算题：共5小题，每题9分，共45分。**
 
@@ -48,20 +48,20 @@ locator_type: none
 
 **2，假设隐函数存在定理的条件都满足，且**$y(t)$**由方程组**$\begin{cases}y=f(x,t)\\x=g(y,t)\end{cases}$**确定，求**$\frac{dy}{dt}$**。**
 
-**3，**计算$\iiint_{\Omega}\left(x^2+y^2+z^2\right)dxdydz$，其中![formula-object](assets/engineering-mathematical-analysis-2-036/image-018.png)是曲面$z=\sqrt{x^{2}+y^{2}}$与$z=\sqrt{1-x^2-y^2}$所围成的区域。
+**3，**计算$\iiint_{\Omega}\left(x^2+y^2+z^2\right)dxdydz$，其中$\Omega$是曲面$z=\sqrt{x^{2}+y^{2}}$与$z=\sqrt{1-x^2-y^2}$所围成的区域。
 
-**4，计算第二类曲面积分**![formula-object](assets/engineering-mathematical-analysis-2-036/image-021.png)**，其中**![formula-object](assets/engineering-mathematical-analysis-2-036/image-022.png)是球面$x^2+y^2+z^2=4$被平面$z=\sqrt{2}$截出的顶部**。**
+**4，计算第二类曲面积分**$\iint_{\Sigma}zdS$**，其中**$\Sigma$是球面$x^2+y^2+z^2=4$被平面$z=\sqrt{2}$截出的顶部**。**
 
-**5，计算**$I=\iint_{\Sigma^{+}}\frac{\cos(r,n)}{r^2}dS$**，其中**![formula-object](assets/engineering-mathematical-analysis-2-036/image-026.png)为不经过$P(a,b,c)$的光滑闭曲面，方向向外，![formula-object](assets/engineering-mathematical-analysis-2-036/image-028.png)不包含点$P(a,b,c)$，$n$为曲面![formula-object](assets/engineering-mathematical-analysis-2-036/image-031.png)上任一点$M(x,y,z)$处的外法向量的单位向量，$cos(r,n)$表示两向量![formula-object](assets/engineering-mathematical-analysis-2-036/image-034.png)夹角的余弦，且$r=MP=(a-x,b-y,c-z),r=|r|=\sqrt{(a-x)^2+(b-y)^2+(c-z)^2}.$
+**5，计算**$I=\iint_{\Sigma^{+}}\frac{\cos(r,n)}{r^2}dS$**，其中**$\Sigma^{+}$为不经过$P(a,b,c)$的光滑闭曲面，方向向外，$\Sigma$不包含点$P(a,b,c)$，$n$为曲面$\Sigma$上任一点$M(x,y,z)$处的外法向量的单位向量，$cos(r,n)$表示两向量$r,n$夹角的余弦，且$r=MP=(a-x,b-y,c-z),r=|r|=\sqrt{(a-x)^2+(b-y)^2+(c-z)^2}.$
 
 **三，解答下列各题：共2小题，每题8分，共16分。**
 
-**1，试确定**$alpha$的值**，使得函数**![formula-object](assets/engineering-mathematical-analysis-2-036/image-037.png)在点![formula-object](assets/engineering-mathematical-analysis-2-036/image-038.png)处可微。
+**1，试确定**$alpha$的值**，使得函数**$f(x,y)=\begin{cases}\frac{|x|^{\alpha}|y|^{\alpha}}{x^2+y^2},&(x,y)\neq(0,0)\\0,&(x,y)=(0,0)\end{cases}$在点$(0,9)$处可微。
 
 2，将$\ln(1-3x+2x^2)$展成麦克劳林级数。
 - **证明题：共2小题，每题8分，共16分。**
 
-**1，设**$f$**为连续函数，**![formula-object](assets/engineering-mathematical-analysis-2-036/image-041.png)**为分段光滑的简单闭曲线，证明**$\int_Cf(x^2-y^2)(xdx-ydy)=0$。
+**1，设**$f$**为连续函数，**$C$**为分段光滑的简单闭曲线，证明**$\int_Cf(x^2-y^2)(xdx-ydy)=0$。
 
 **2，证明函数项级数**$\sum_{n=1}^{\infty}\frac{(-1)^n(1-e^{-nx})}{n^2+x^2}$**在**![formula-object](assets/engineering-mathematical-analysis-2-036/image-044.png)**上一致收敛。**
 - **应用题：共1题，每题8分，共8分。**

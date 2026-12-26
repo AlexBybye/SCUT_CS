@@ -59,7 +59,7 @@ def oauth_settings(tmp_path: Path) -> Settings:
         app_env="test",
         identity_mode="github_oauth",
         storage_mode="sqlite",
-        model_mode="mock",
+        openrouter_api_key="test-only",
         database_path=tmp_path / "account.db",
         github_client_id="test-client-id",
         github_client_secret="test-client-secret",

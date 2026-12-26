@@ -9,9 +9,21 @@ CASES = Path(__file__).parents[1] / "fixtures" / "evaluation" / "cases.json"
 RUNNER = Path(__file__).parents[1] / "fixtures" / "evaluation" / "runner.json"
 
 
-def test_eval_runner_executes_all_cases_and_reports_per_course(tmp_path: Path) -> None:
+import os
+import pytest
+
+
+@pytest.fixture
+def live_model():
+    if os.getenv("SCUT_SENIOR_RUN_LIVE_TESTS") != "1":
+        pytest.skip("Requires explicit live model spending and account history writes")
+    return dict(provider_id=os.environ["SCUT_SENIOR_TEST_PROVIDER"],
+                model_id=os.environ["SCUT_SENIOR_TEST_MODEL"])
+
+
+def test_eval_runner_executes_all_cases_and_reports_per_course(tmp_path: Path, live_model) -> None:
     report_path = tmp_path / "report.json"
-    report = run_evaluation(CASES, RUNNER, report_path)
+    report = run_evaluation(CASES, RUNNER, report_path, **live_model)
 
     assert report["runner_id"] == "scut-senior-eval-v1"
     assert report["contract_version"] == "v1"
@@ -49,15 +61,9 @@ def test_eval_runner_executes_all_cases_and_reports_per_course(tmp_path: Path) -
     assert persisted["cases"] == report["cases"]
 
 
-def test_eval_fixture_covers_all_five_workflows_and_passes_the_fixture_contract() -> None:
-    """The five Workflow types each complete a full run under fixture+mock.
-
-    The three new workflow-specific cases assert the answered/repository/page
-    contract the deterministic Mock can honestly satisfy; cases that require
-    real corpus locators or model behavior keep failing instead of faking.
-    """
-    report_path = Path("/tmp/scut-eval-five-workflows.json")
-    report = run_evaluation(CASES, RUNNER, report_path)
+def test_eval_covers_all_five_workflows(tmp_path, live_model):
+    report_path = tmp_path / "five-workflows.json"
+    report = run_evaluation(CASES, RUNNER, report_path, **live_model)
 
     covered = {line["workflow_type"] for line in report["cases"]}
     assert covered == {
@@ -76,24 +82,22 @@ def test_eval_fixture_covers_all_five_workflows_and_passes_the_fixture_contract(
         assert line["outcome"] == "passed", line
 
 
-def test_eval_runner_can_select_model_decision_group(tmp_path: Path) -> None:
+def test_eval_runner_can_select_model_decision_group(tmp_path, live_model):
     report = run_evaluation(
         CASES,
         RUNNER,
         tmp_path / "model-mode.json",
-        agent_decision_mode="model",
+        agent_decision_mode="model", **live_model,
     )
     assert report["agent_decision_mode"] == "model"
     measured = [line for line in report["cases"] if "runtime_metrics" in line]
     assert measured
     assert measured[0]["runtime_metrics"]["decision_call_count"] == 1
-    # The fixture model returns an answer-shaped payload, not an Action token,
-    # so the decision is correctly attributed to the deterministic fallback.
-    assert measured[0]["runtime_metrics"]["model_action_accepted_count"] == 0
-    assert measured[0]["runtime_metrics"]["decision_fallback_count"] == 1
+    metrics = measured[0]["runtime_metrics"]
+    assert metrics["model_action_accepted_count"] + metrics["decision_fallback_count"] == 1
 
 
-def test_eval_runner_cli_writes_report_and_exit_code_reflects_failures(
+def test_cli_rejects_missing_provider_model_and_execution_flag(
     tmp_path: Path,
 ) -> None:
     report_path = tmp_path / "report.json"
@@ -107,15 +111,8 @@ def test_eval_runner_cli_writes_report_and_exit_code_reflects_failures(
             str(report_path),
         ]
     )
-    # The deterministic Mock only covers the answered/repository/page contract;
-    # the remaining expectations require the real corpus locators and model
-    # behavior, so an honest fixture run still reports failures (exit 1).
-    assert exit_code == 1
-    assert report_path.exists()
-
-    report = json.loads(report_path.read_text(encoding="utf-8"))
-    assert report["summary"]["total"] == 12
-    assert report["summary"]["failed"] >= 1
+    assert exit_code == 2
+    assert not report_path.exists()
 
 
 def test_eval_runner_fails_when_runner_references_a_missing_case(tmp_path: Path) -> None:
@@ -123,10 +120,8 @@ def test_eval_runner_fails_when_runner_references_a_missing_case(tmp_path: Path)
     runner_path.write_text(
         json.dumps(
             {
-                "fixture_only": True,
                 "contract_version": "v1",
                 "runner_id": "missing-case",
-                "execution_mode": "mock",
                 "case_file": "cases.json",
                 "case_ids": ["does-not-exist-001"],
                 "group_by": ["course_id", "category"],
@@ -136,14 +131,14 @@ def test_eval_runner_fails_when_runner_references_a_missing_case(tmp_path: Path)
         encoding="utf-8",
     )
     try:
-        run_evaluation(CASES, runner_path, tmp_path / "report.json")
+        run_evaluation(CASES, runner_path, tmp_path / "report.json", provider_id="zhipu", model_id="glm-4.7-flash")
     except ValueError as exc:
         assert "does-not-exist-001" in str(exc)
     else:
         raise AssertionError("missing case must fail the evaluation")
 
 
-def test_eval_runner_groups_scenario_variants_by_anchor_topic(tmp_path: Path) -> None:
+def test_eval_runner_groups_scenario_variants_by_anchor_topic(tmp_path, live_model):
     cases = json.loads(CASES.read_text(encoding="utf-8"))
     cases["cases"] = [
         {**cases["cases"][0], "case_id": "anchor-a", "anchor_topic_id": "same-topic"},
@@ -151,7 +146,7 @@ def test_eval_runner_groups_scenario_variants_by_anchor_topic(tmp_path: Path) ->
     ]
     path = tmp_path / "anchored-cases.json"
     path.write_text(json.dumps(cases), encoding="utf-8")
-    report = run_evaluation(path, None, tmp_path / "report.json")
+    report = run_evaluation(path, None, tmp_path / "report.json", **live_model)
     assert report["summary"]["anchor_topic_count"] == 1
     assert report["by_anchor_topic"]["same-topic"]["total"] == 2
     assert all(line["anchor_topic_id"] == "same-topic" for line in report["cases"])

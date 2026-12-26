@@ -44,7 +44,7 @@ locator_type: none
 
 2．（本题3分）
 
-光滑的水平桌面上有长为2*l*、质量为*m*的匀质细杆，可绕通过其中点*O*且垂直于桌面的竖直固定轴自由转动，转动惯量为$\frac {1} {3}{ml}^{2}$，起初杆静止．有一质量为*m*的小球在桌面上正对着杆的一端，在垂直于杆长的方向上，以速率![formula-object](assets/university-physics-3-1-009/image-002.png)运动，如图所示．当小球与杆端发生碰撞后，就与杆粘在一起随杆转动．则这一系统碰撞后的转动角速度是
+光滑的水平桌面上有长为2*l*、质量为*m*的匀质细杆，可绕通过其中点*O*且垂直于桌面的竖直固定轴自由转动，转动惯量为$\frac {1} {3}{ml}^{2}$，起初杆静止．有一质量为*m*的小球在桌面上正对着杆的一端，在垂直于杆长的方向上，以速率$v$运动，如图所示．当小球与杆端发生碰撞后，就与杆粘在一起随杆转动．则这一系统碰撞后的转动角速度是
 
 (A)  $\frac{v}{12l}$．       (B) $\frac{2v}{3l}$．
 
@@ -66,11 +66,11 @@ locator_type: none
 
 已知某简谐振动的振动曲线如图所示，位移的单位为厘米，时间单位为秒．则此简谐振动的振动方程为：
 
-(A) ![formula-object](assets/university-physics-3-1-009/image-007.png)．
+(A) $x=2\cos(\frac{4}{3}\pi t+\frac{2}{3}\pi)$．
 
 (B)  $x=2cos(\frac {2} {3}\pi t-\frac {2} {3}\pi )$．
 
-(C) ![formula-object](assets/university-physics-3-1-009/image-008.png)．
+(C) $x=2\cos(\frac{2}{3}\pi t+\frac{2}{3}\pi)$．
 
 (D) $x=2cos(\frac {4} {3}\pi t-\frac {2} {3}\pi )$．
 

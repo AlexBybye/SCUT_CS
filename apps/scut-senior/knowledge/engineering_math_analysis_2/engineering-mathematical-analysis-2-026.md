@@ -37,8 +37,8 @@ locator_type: none
 
 1. 微分方程$y''+y'-2y=1-2x$的通解为                          ;
 1. 设函数$u=\ln(x^2+y^2+z^2)$,  求$div(gradu)=$                              ;
-1. 设$\Gamma$是球面$x^2+y^2+z^2=R^2$与平面$x+y+z=0$的交线,  则第一类曲线积分![formula-object](assets/engineering-mathematical-analysis-2-026/image-008.png)                   ;
-1. 曲线![formula-object](assets/engineering-mathematical-analysis-2-026/image-009.png)在点$(1,\sqrt{3},2)$处的切线方程为                                         ;
+1. 设$\Gamma$是球面$x^2+y^2+z^2=R^2$与平面$x+y+z=0$的交线,  则第一类曲线积分$\int_{\Gamma}x^2\mathrm{d}s=$                   ;
+1. 曲线$\begin{cases}x^2+y^2+z^2=8,\\x^2+y^2=z^2\end{cases}$在点$(1,\sqrt{3},2)$处的切线方程为                                         ;
 1. 设周期为$2\pi$的函数$f(x)=\begin{cases}-1,&-\pi<x<0,\\1,&0<x<\pi,\end{cases}$ 则$f(x)$的傅里叶(Fourier)级数在$x=\pi$处收敛于                 .
 
 **二、选择题：共5题，每题2分，共10分。**
@@ -48,8 +48,8 @@ locator_type: none
 
 A.  $(y'')^2+x^2y'+x^2=0$;				B.  $(y')^2+3xy=y^2$;
 
-C.  $xy'''+y''+x^2y=0$;				D.  ![formula-object](assets/engineering-mathematical-analysis-2-026/image-018.png).
-1. 二元函数![formula-object](assets/engineering-mathematical-analysis-2-026/image-019.png),  则$\lim_{(x,y)\to(0,0)}f(x,y)$(     )
+C.  $xy'''+y''+x^2y=0$;				D.  $y'-y^2=\sin x$.
+1. 二元函数$f(x,y)=\begin{cases}x\sin \frac{1}{y},&xy\neq 0,\\0,&xy=0\end{cases}$,  则$\lim_{(x,y)\to(0,0)}f(x,y)$(     )
 
 A.  不存在; 						B.  等于1;
 
@@ -66,7 +66,7 @@ C.  $A>0,AC<B^2$;					D.  $A<0,AC<B^2$.
 A.  $(F_x,F_y,F_z-1)$;					B.  $-F_x,-F_y,1$;
 
 C.  $(F_x,F_y,F_z)$;						D.  $(F_x-1,F_y-1,F_z-1)$.
-1. 使得级数![formula-object](assets/engineering-mathematical-analysis-2-026/image-038.png)条件收敛的常数$p$的取值范围是(     )
+1. 使得级数$\sum_{n=1}^{\infty}\frac{(-1)^n\ln n}{n^p}$条件收敛的常数$p$的取值范围是(     )
 
 A.  $p?0$;							B.  $0<p<1$;
 
@@ -77,7 +77,7 @@ C.  $0<p?1$;						D.  $p>1$.
 
 2.  计算累次积分$\int_{\frac{1}{4}}^{\frac{1}{2}}dx\int_{\frac{1}{2}}^{\sqrt{x}}e^{\frac{x}{y}}dy+\int_{\frac{1}{2}}^{1}dx\int_{x}^{\sqrt{x}}e^{\frac{x}{y}}dy.$
 
-3.  计算三重积分$\iiint_\Omega(x^2+y^2+z^2)dxdydz$,  其中![formula-object](assets/engineering-mathematical-analysis-2-026/image-052.png)为球面$x^{2}+y^{2}+z^{2}=2z$围成的区域.
+3.  计算三重积分$\iiint_\Omega(x^2+y^2+z^2)dxdydz$,  其中$\Omega$为球面$x^{2}+y^{2}+z^{2}=2z$围成的区域.
 
 **四、证明题：共1题，每题1分，共8分。**
 
@@ -89,9 +89,9 @@ C.  $0<p?1$;						D.  $p>1$.
 
 1.  求曲面$x^{2}+y^{2}+z^{2}=4z$在抛物面$z=x^2+y^2$内的部分的面积.
 
-2.设![formula-object](assets/engineering-mathematical-analysis-2-026/image-058.png)是锥面$z=\sqrt{x^{2}+y^{2}}$被平面$Z=0$及$z=1$截下的部分的下侧,计算第二类曲面积分![formula-object](assets/engineering-mathematical-analysis-2-026/image-062.png).
+2.设$\Sigma$是锥面$z=\sqrt{x^{2}+y^{2}}$被平面$Z=0$及$z=1$截下的部分的下侧,计算第二类曲面积分$\iint_{\Sigma}xye^zdydz+yz^2dzdx-ye^zdxdy$.
 
-3.  设曲线积分![formula-object](assets/engineering-mathematical-analysis-2-026/image-063.png)与路径无关,  其中$f(x)$有一阶连续导数且$f(\pi)=1$,  求$f(x)$并计算曲线积分![formula-object](assets/engineering-mathematical-analysis-2-026/image-067.png).
+3.  设曲线积分$\int_{\Gamma}(\sin x-f(x))\frac{y}{x}\mathrm{d}x+f(x)\mathrm{d}y$与路径无关,  其中$f(x)$有一阶连续导数且$f(\pi)=1$,  求$f(x)$并计算曲线积分$\int_{(1,0)}^{(\pi,\pi)}(\sin x-f(x))\frac{y}{x}\mathrm{d}x+f(x)\mathrm{d}y$.
 
 4.  求幂级数$\sum_{n=0}^{\infty}\frac{1}{2n+1}x^{2n+1}$的收敛域及和函数.
 

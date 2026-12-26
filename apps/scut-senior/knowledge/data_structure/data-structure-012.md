@@ -150,7 +150,7 @@ else A[curr] =  ____⑥___;
 
 Draw the Huffman coding tree and give the Huffman code for each letters. What is the expected length in bits of a message containing n characters for this frequency distribution?  (The process of your solution is required!!!)   (10  scores)
 
-6. Given a hash table of size 11, assume that![formula-object](assets/data-structure-012/image-001.png)and ![formula-object](assets/data-structure-012/image-002.png)are  two hash functions, where  $H_1$ is  used to get home position and  $H_2$ is  used to  resolve  collision for method double hashing.  Please insert keys 20,  31,  43,  26, 30, 13, 12,  67, 1  into the hash table in order.              (10  scores)
+6. Given a hash table of size 11, assume that$H_{1}(k)=3k\bmod 11$and $H_{2}(k)=3k\bmod 10+1$are  two hash functions, where  $H_1$ is  used to get home position and  $H_2$ is  used to  resolve  collision for method double hashing.  Please insert keys 20,  31,  43,  26, 30, 13, 12,  67, 1  into the hash table in order.              (10  scores)
 
 7. Please insert  8，55，17 into  the  following  2-3 tree. Inserting a key, draw a picture for the resulted 2-3 tree.  Thus  you should draw 3 pictures.  (10 scores)
 

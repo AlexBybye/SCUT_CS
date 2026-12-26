@@ -26,17 +26,10 @@ from .adapters.github import (
     GitHubOAuthError,
 )
 from .adapters.exam_facts import (
-    FixtureExamFactsProvider,
     LocalCorpusExamFactsProvider,
 )
-from .agent_loop import ModelAgentDecision, RuleBasedAgentDecision
 from .adapters.local_corpus import LocalCorpusRetrievalGateway
 from .adapters.onnx import OnnxEmbeddingProvider
-from .adapters.mock import (
-    FixtureRetrievalGateway,
-    MockIdentityProvider,
-    MockModelGateway,
-)
 from .adapters.openrouter import (
     JsonHttpClient,
     OpenRouterGatewayError,
@@ -130,7 +123,7 @@ from .model_credentials import (
 )
 from .paths import APP_ROOT
 from .ports import CapabilityUnavailable, DisabledCapability, HumanizerGateway
-from .ports import ModelGateway, UserIdentity
+from .ports import ModelGateway
 from .registry import CourseRegistry, UnknownCourseError
 from .runtime_guards import RuntimeGuardError
 from .service import ContractConflict, IterationZeroService, ResourceNotFound
@@ -280,6 +273,7 @@ def create_app(
     oauth_state_token_factory: TokenFactory = secure_token,
     session_token_factory: TokenFactory = secure_token,
     humanizer: HumanizerGateway | None = None,
+    desktop_evaluation=None,
 ) -> FastAPI:
     active_settings = settings or Settings.from_env()
     active_settings.assert_safe()
@@ -293,7 +287,6 @@ def create_app(
         # cancellation callback is present. The run-level ceiling is 180s.
         byok_http_client = CancellableJsonHttpClient(UrllibJsonHttpClient())
     registry = CourseRegistry.load()
-    mock_identity = MockIdentityProvider().current_user()
     embedding = None
     if (
         active_settings.dense_retrieval_enabled
@@ -318,8 +311,6 @@ def create_app(
             vector_snapshot_cache_bytes=active_settings.vector_snapshot_cache_bytes,
             ranking_strategy=active_settings.retrieval_ranking_strategy,
         )
-        if active_settings.retrieval_mode == "local_corpus"
-        else FixtureRetrievalGateway(registry)
     )
     platform_credential_configured = (
         active_settings.model_mode == "openrouter_platform"
@@ -387,7 +378,7 @@ def create_app(
             quota_store=SqlitePlatformQuotaStore(repository),
         )
     else:
-        model = MockModelGateway()
+        model = None
     zhipu_model: ModelGateway | None = None
     if platform_credential_configured and zhipu_configured:
         if active_settings.app_env == "test" and zhipu_http_client is None:
@@ -426,11 +417,6 @@ def create_app(
                 else None
             ),
         )
-    agent_decision = (
-        ModelAgentDecision(model)
-        if active_settings.agent_decision_mode in {"model", "shadow"}
-        else RuleBasedAgentDecision()
-    )
     service = IterationZeroService(
         settings=active_settings,
         registry=registry,
@@ -445,10 +431,7 @@ def create_app(
         humanizer=humanizer,
         exam_facts=(
             LocalCorpusExamFactsProvider(active_settings.corpus_store_path)
-            if active_settings.retrieval_mode == "local_corpus"
-            else FixtureExamFactsProvider()
         ),
-        agent_decision=agent_decision,
     )
 
     maintenance_scheduler: MaintenanceScheduler | None = None
@@ -641,7 +624,7 @@ def create_app(
             "iteration_status": (
                 "iteration7_material_governance_with_active_corpus"
                 if active_corpus_configured
-                else "iteration7_fixture_runtime_active_corpus_required"
+                else "iteration7_runtime_active_corpus_required"
             ),
             "formal_exit_blocked": not active_corpus_configured,
             "runtime": (
@@ -678,6 +661,7 @@ def create_app(
                 "citation_guard": True,
                 "response_style_control": True,
                 "humanizer_guard": True,
+                "study_planner": active_settings.agent_decision_mode == "model" and active_settings.thesis_arm is None,
                 "humanizer_configured": (
                     humanizer is not None or byok_runtime_enabled
                     or (platform_credential_configured and (openrouter_configured or zhipu_configured))
@@ -686,11 +670,6 @@ def create_app(
                 "production_retrieval": False,
                 "local_corpus_retrieval": active_corpus_configured,
                 "cross_course": active_settings.cross_course_enabled,
-                "mock_vertical_slice": (
-                    active_settings.identity_mode == "mock"
-                    and active_settings.model_mode == "mock"
-                    and active_settings.storage_mode == "sqlite_mock"
-                ),
                 # 迭代 7：临时材料治理与贡献待处理队列；自动 PR 仍属
                 # GitHub App 决策门之后的未确认能力，保持 fail-closed。
                 "temporary_material_ttl_7d": True,
@@ -704,24 +683,16 @@ def create_app(
             },
         }
 
-    def require_user(request: Request) -> UserIdentity | AuthenticatedPrincipal:
-        if active_settings.identity_mode == "mock":
-            return mock_identity
+    def require_user(request: Request) -> AuthenticatedPrincipal:
         token = request.cookies.get(SESSION_COOKIE_NAME, "")
         principal = repository.authenticate_session(token)
         if principal is None:
             raise AuthRequired()
         return principal
 
-    def require_github_user(
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
-    ) -> AuthenticatedPrincipal:
-        if isinstance(user, UserIdentity) or user.is_mock:
-            raise AuthRequired()
-        return user
 
     def require_maintainer(
-        user: AuthenticatedPrincipal = Depends(require_github_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> AuthenticatedPrincipal:
         allowed_ids = active_settings.maintainer_github_user_ids
         allowed_logins = {
@@ -806,18 +777,17 @@ def create_app(
     @app.post("/api/v1/auth/logout")
     def logout(
         request: Request,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ):
-        if not user.is_mock:
-            repository.revoke_session(request.cookies.get(SESSION_COOKIE_NAME, ""))
-        response = JSONResponse({"logged_out": not user.is_mock})
+        repository.revoke_session(request.cookies.get(SESSION_COOKIE_NAME, ""))
+        response = JSONResponse({"logged_out": True})
         _clear_session_cookie(response)
         response.headers["Cache-Control"] = "no-store"
         return response
 
     @app.get("/api/v1/account/export")
     def export_account_data(
-        user: AuthenticatedPrincipal = Depends(require_github_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> Response:
         """导出本人数据：不含他人资源，不含任何模型凭据（密文或明文）。"""
 
@@ -838,7 +808,7 @@ def create_app(
     @app.delete("/api/v1/account", response_model=AccountDeletionSummary)
     def delete_account(
         request: Request,
-        user: AuthenticatedPrincipal = Depends(require_github_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> Response:
         """注销：物理删除本人全部私有数据并封锁再次登录。"""
 
@@ -851,7 +821,7 @@ def create_app(
 
     @app.get("/api/v1/account/preferences")
     def get_account_preferences(
-        user: AuthenticatedPrincipal = Depends(require_github_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> dict[str, object]:
         """读取当前 GitHub 账号的个人中心偏好（跨设备同步）。"""
         response: dict[str, object] = {
@@ -862,7 +832,7 @@ def create_app(
     @app.put("/api/v1/account/preferences")
     def set_account_preferences(
         payload: AccountPreferencesUpdate,
-        user: AuthenticatedPrincipal = Depends(require_github_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> dict[str, object]:
         """保存当前 GitHub 账号的个人中心偏好；键值 upsert，随账号维护。"""
         for key, value in payload.preferences.items():
@@ -873,19 +843,14 @@ def create_app(
 
     @app.get("/api/v1/me")
     def me(
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> dict[str, object]:
         return {
             "user_id": str(user.user_id),
             "display_name": user.display_name,
-            "auth_mode": "mock" if user.is_mock else "github_oauth",
-            "is_mock": user.is_mock,
-            "github_login": (
-                None if user.is_mock else user.github_login
-            ),
-            "session_expires_at": (
-                None if user.is_mock else user.expires_at.isoformat()
-            ),
+            "auth_mode": "github_oauth",
+            "github_login": user.github_login,
+            "session_expires_at": user.expires_at.isoformat(),
         }
 
     @app.get("/api/v1/models", response_model=ModelCatalogResponse)
@@ -897,7 +862,7 @@ def create_app(
         response_model=list[ModelCredentialStatus],
     )
     def list_model_credentials(
-        user: AuthenticatedPrincipal = Depends(require_github_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> list[ModelCredentialStatus]:
         return credential_manager.list_statuses(user)
 
@@ -908,7 +873,7 @@ def create_app(
     def replace_model_credential(
         provider_id: str,
         payload: ModelCredentialUpsert,
-        user: AuthenticatedPrincipal = Depends(require_github_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> ModelCredentialStatus:
         return credential_manager.replace(user, provider_id, payload)
 
@@ -918,7 +883,7 @@ def create_app(
     )
     def delete_model_credential(
         provider_id: str,
-        user: AuthenticatedPrincipal = Depends(require_github_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> Response:
         credential_manager.delete(user, provider_id)
         return Response(status_code=204)
@@ -929,7 +894,7 @@ def create_app(
     )
     def discover_model_credentials(
         payload: ModelCredentialDiscovery,
-        user: AuthenticatedPrincipal = Depends(require_github_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> list[ByokModel]:
         return credential_manager.discover(user, payload)
 
@@ -1005,14 +970,14 @@ def create_app(
     @app.post("/api/v1/plugin-registry/courses/{course_id}/load")
     def load_course_plugin(
         course_id: str,
-        user: AuthenticatedPrincipal = Depends(require_github_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> dict[str, object]:
         return {"course_id": service.load_course_plugin(user, course_id), "loaded": True}
 
     @app.post("/api/v1/plugin-registry/courses/{course_id}/unload")
     def unload_course_plugin(
         course_id: str,
-        user: AuthenticatedPrincipal = Depends(require_github_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> dict[str, object]:
         return {"course_id": service.unload_course_plugin(user, course_id), "loaded": False}
 
@@ -1023,7 +988,7 @@ def create_app(
     )
     def create_conversation(
         payload: ConversationCreate,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> ConversationSummary:
         return service.create_conversation(user, payload.course_id)
 
@@ -1032,7 +997,7 @@ def create_app(
         response_model=list[ConversationSummary],
     )
     def list_conversations(
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> list[ConversationSummary]:
         return service.list_conversations(user)
 
@@ -1042,7 +1007,7 @@ def create_app(
     )
     def get_conversation(
         conversation_id: UUID,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> ConversationDetail:
         return service.get_conversation(user, conversation_id)
 
@@ -1053,7 +1018,7 @@ def create_app(
     def rename_conversation(
         conversation_id: UUID,
         payload: ConversationRename,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> ConversationSummary:
         return service.rename_conversation(user, conversation_id, payload.title)
 
@@ -1063,7 +1028,7 @@ def create_app(
     )
     def delete_conversation(
         conversation_id: UUID,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> Response:
         service.delete_conversation(user, conversation_id)
         return Response(status_code=204)
@@ -1073,21 +1038,21 @@ def create_app(
     )
     def run_workflow(
         payload: WorkflowRunRequest,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> WorkflowResult:
         return service.run(user, payload)
 
     @app.post("/api/v1/exam-review/plan/preview")
     def preview_exam_review_plan(
         payload: WorkflowRunRequest,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> dict[str, object]:
         return service.preview_exam_review_plan(user, payload)
 
     @app.post("/api/v1/exam-review/plan/decision", status_code=204)
     def record_exam_review_plan_decision(
         payload: dict[str, object],
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> Response:
         decision = payload.get("decision")
         conversation_id = payload.get("conversation_id")
@@ -1109,7 +1074,7 @@ def create_app(
     )
     def confirm_exam_review_plan(
         payload: WorkflowRunRequest,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> WorkflowResult:
         # The preview is intentionally read-only. Calling confirm is the
         # explicit user approval that starts the normal EventStream runtime.
@@ -1120,7 +1085,7 @@ def create_app(
     @app.post("/api/v1/workflow-runs/stream")
     async def stream_workflow(
         payload: WorkflowRunRequest,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> StreamingResponse:
         loop = asyncio.get_running_loop()
         queue: asyncio.Queue[object] = asyncio.Queue()
@@ -1210,7 +1175,7 @@ def create_app(
     @app.post("/api/v1/workflow-runs/{run_id}/cancel")
     async def cancel_workflow(
         run_id: UUID,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> dict[str, bool]:
         # 锁内只完成查找与用户校验；session.cancel() 在锁外调用。
         session = _find_stream_session(str(run_id), str(user.user_id))
@@ -1229,21 +1194,21 @@ def create_app(
     )
     def regenerate_workflow_run(
         run_id: UUID,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> WorkflowAttempt:
         return service.regenerate(user, run_id)
 
     @app.get("/api/v1/workflow-runs/{run_id}", response_model=WorkflowResult)
     def get_workflow_run(
         run_id: UUID,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> WorkflowResult:
         return service.get_run(user, run_id)
 
     @app.get("/api/v1/workflow-runs/{run_id}/trace")
     def get_trace(
         run_id: UUID,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> dict[str, object]:
         result = service.get_run(user, run_id)
         return {
@@ -1254,13 +1219,13 @@ def create_app(
     @app.post("/api/v1/feedback", response_model=FeedbackRecord, status_code=201)
     def submit_feedback(
         payload: FeedbackCreate,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> FeedbackRecord:
         return service.submit_feedback(user, payload)
 
     @app.get("/api/v1/feedback", response_model=list[FeedbackRecord])
     def list_feedback(
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> list[FeedbackRecord]:
         return service.list_feedback(user)
 
@@ -1275,7 +1240,7 @@ def create_app(
     )
     def save_temporary_material(
         payload: TemporaryMaterialCreate,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> TemporaryMaterialRecord:
         return service.save_temporary_material(user, payload)
 
@@ -1286,7 +1251,7 @@ def create_app(
     )
     def save_private_knowledge(
         payload: PrivateKnowledgeCreate,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> PrivateKnowledgeRecord:
         return service.save_private_knowledge(user, payload)
 
@@ -1294,16 +1259,16 @@ def create_app(
     def list_private_knowledge(
         limit: int = Query(30, ge=1, le=100), offset: int = Query(0, ge=0),
         course_id: str | None = None,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> list[PrivateKnowledgeRecord]:
         return service.list_private_knowledge(user, limit=limit, offset=offset, course_id=course_id)
 
     @app.get("/api/v1/private-knowledge/{knowledge_id}", response_model=PrivateKnowledgeDetail)
-    def get_private_knowledge(knowledge_id: UUID, user: UserIdentity | AuthenticatedPrincipal = Depends(require_user)) -> PrivateKnowledgeDetail:
+    def get_private_knowledge(knowledge_id: UUID, user: AuthenticatedPrincipal = Depends(require_user)) -> PrivateKnowledgeDetail:
         return service.get_private_knowledge(user, knowledge_id)
 
     @app.get("/api/v1/private-knowledge/{knowledge_id}/export", response_model=PrivateKnowledgeDetail)
-    def export_private_knowledge(knowledge_id: UUID, user: UserIdentity | AuthenticatedPrincipal = Depends(require_user)) -> Response:
+    def export_private_knowledge(knowledge_id: UUID, user: AuthenticatedPrincipal = Depends(require_user)) -> Response:
         record = service.get_private_knowledge(user, knowledge_id)
         return Response(record.model_dump_json(), media_type="application/json", headers={
             "Content-Disposition": f'attachment; filename="private-knowledge-{knowledge_id}.json"',
@@ -1311,12 +1276,12 @@ def create_app(
         })
 
     @app.delete("/api/v1/private-knowledge/{knowledge_id}", status_code=204)
-    def delete_private_knowledge(knowledge_id: UUID, user: UserIdentity | AuthenticatedPrincipal = Depends(require_user)) -> Response:
+    def delete_private_knowledge(knowledge_id: UUID, user: AuthenticatedPrincipal = Depends(require_user)) -> Response:
         service.delete_private_knowledge(user, knowledge_id)
         return Response(status_code=204)
 
     @app.post("/api/v1/private-knowledge/{knowledge_id}/renew", response_model=PrivateKnowledgeRecord)
-    def renew_private_knowledge(knowledge_id: UUID, user: UserIdentity | AuthenticatedPrincipal = Depends(require_user)) -> PrivateKnowledgeRecord:
+    def renew_private_knowledge(knowledge_id: UUID, user: AuthenticatedPrincipal = Depends(require_user)) -> PrivateKnowledgeRecord:
         return service.renew_private_knowledge(user, knowledge_id)
 
     @app.get(
@@ -1324,7 +1289,7 @@ def create_app(
         response_model=list[TemporaryMaterialRecord],
     )
     def list_temporary_materials(
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> list[TemporaryMaterialRecord]:
         return service.list_temporary_materials(user)
 
@@ -1334,14 +1299,14 @@ def create_app(
     )
     def get_temporary_material(
         material_id: UUID,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> TemporaryMaterialDetail:
         return service.get_temporary_material(user, material_id)
 
     @app.delete("/api/v1/temporary-materials/{material_id}", status_code=204)
     def delete_temporary_material(
         material_id: UUID,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> Response:
         service.delete_temporary_material(user, material_id)
         return Response(status_code=204)
@@ -1352,7 +1317,7 @@ def create_app(
     )
     def preview_contribution(
         payload: ContributionPreviewRequest,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> ContributionPreview:
         return service.build_contribution_preview(user, payload)
 
@@ -1363,7 +1328,7 @@ def create_app(
     )
     def submit_contribution(
         payload: ContributionSubmit,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> ContributionRecord:
         return service.submit_contribution(user, payload)
 
@@ -1372,7 +1337,7 @@ def create_app(
         response_model=list[ContributionRecord],
     )
     def list_contributions(
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> list[ContributionRecord]:
         return service.list_contributions(user)
 
@@ -1382,19 +1347,19 @@ def create_app(
     )
     def get_contribution(
         contribution_id: UUID,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> ContributionRecord:
         return service.get_contribution(user, contribution_id)
 
     @app.get("/api/v1/contributions/{contribution_id}/detail", response_model=MaintainerContributionDetail)
     def personal_contribution_detail(
         contribution_id: UUID,
-        user: UserIdentity | AuthenticatedPrincipal = Depends(require_user),
+        user: AuthenticatedPrincipal = Depends(require_user),
     ) -> MaintainerContributionDetail:
         return service.personal_contribution_detail(user, contribution_id)
 
     @app.get("/api/v1/contributions/{contribution_id}/export", response_model=MaintainerContributionDetail)
-    def personal_contribution_export(contribution_id: UUID, user: UserIdentity | AuthenticatedPrincipal = Depends(require_user)) -> Response:
+    def personal_contribution_export(contribution_id: UUID, user: AuthenticatedPrincipal = Depends(require_user)) -> Response:
         detail = service.personal_contribution_detail(user, contribution_id)
         return Response(detail.model_dump_json(), media_type="application/json", headers={
             "Content-Disposition": f'attachment; filename="contribution-{contribution_id}.json"',
@@ -1497,6 +1462,9 @@ def create_app(
         user: AuthenticatedPrincipal = Depends(require_maintainer),
     ) -> list[FeedbackRecord]:
         return service.list_maintainer_feedback()
+
+    if desktop_evaluation is not None:
+        desktop_evaluation.install(app, require_user)
 
     static_root = APP_ROOT / "web" / "dist"
     if static_root.is_dir():
@@ -1606,4 +1574,9 @@ def _safe_stream_error(exc: Exception) -> tuple[str, str]:
     return "workflow_execution_failed", "本次运行失败，请稍后重试。"
 
 
-app = create_app()
+def __getattr__(name: str):
+    # Keep uvicorn main:app compatible without booting a server on CLI imports.
+    if name == "app":
+        globals()["app"] = create_app()
+        return globals()["app"]
+    raise AttributeError(name)

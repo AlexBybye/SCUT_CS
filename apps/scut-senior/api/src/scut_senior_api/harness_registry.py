@@ -38,14 +38,10 @@ class CourseState(StrEnum):
     """Honest runtime state of one registered course plugin.
 
     ``active`` means the current local corpus gateway has verified it can serve
-    the course right now. ``fixture_only`` means only the synthetic fixture
-    corpus covers it (usable in fixture mode, never claimed as an active
-    course). ``registered`` means it is a contract-registered course with
-    neither active nor fixture coverage.
+    the course right now. Other courses remain registered.
     """
 
     ACTIVE = "active"
-    FIXTURE_ONLY = "fixture_only"
     REGISTERED = "registered"
 
 
@@ -247,8 +243,7 @@ CONTROLLED_TOOL_CATALOG = (
         tool_id=ControlledTool.COURSE_RETRIEVAL,
         display_name="课程检索",
         description=(
-            "课程范围内确定性词法检索，只返回当前课程已审核资料（本地语料或"
-            "合成 Fixture），服务端编排，模型不能直接调用。"
+            "服务端在已选课程的激活语料中检索，只返回已审核资料。模型不能直接调用。"
         ),
     ),
     ControlledToolMetadata(
@@ -383,8 +378,7 @@ def derive_course_plugin_states(
     """Derive honest course states from CourseRegistry plus gateway availability.
 
     A course is ``active`` only when the current local corpus gateway proves it
-    can serve the course right now. A course with only synthetic fixture
-    coverage is ``fixture_only``; everything else is merely ``registered``.
+    can serve the course right now. Other courses remain registered.
     Unavailable courses never claim enabled workflows.
     """
     states: list[CoursePluginState] = []
@@ -395,8 +389,6 @@ def derive_course_plugin_states(
         ):
             state = CourseState.ACTIVE
             enabled_workflows = tuple(WorkflowType)
-        elif course.fixture_available:
-            state = CourseState.FIXTURE_ONLY
             enabled_workflows = ()
         else:
             state = CourseState.REGISTERED
@@ -416,9 +408,6 @@ def _gateway_serves_course(
     retrieval: object, course: object, retrieval_mode: str
 ) -> bool:
     if retrieval_mode != "local_corpus":
-        # Fixture availability is deliberately reported as ``fixture_only``;
-        # it must never be promoted to an active course merely because the
-        # synthetic gateway can answer from its fixture corpus.
         return False
     check = getattr(retrieval, "is_course_available", None)
     if callable(check):

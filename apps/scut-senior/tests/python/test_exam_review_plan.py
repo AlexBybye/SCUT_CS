@@ -19,7 +19,6 @@ from fastapi.testclient import TestClient
 
 from scut_senior_api.adapters.exam_facts import (
     ExamFactsUnavailable,
-    FixtureExamFactsProvider,
     LocalCorpusExamFactsProvider,
 )
 from scut_senior_api.config import Settings
@@ -603,30 +602,6 @@ def test_other_workflows_never_get_a_plan_node(tmp_path: Path) -> None:
 # ---------------------------------------------------------------------------
 # Facts providers
 # ---------------------------------------------------------------------------
-
-
-def test_fixture_provider_serves_reviewed_past_exam_facts() -> None:
-    provider = FixtureExamFactsProvider()
-    facts = provider.load(COURSE_ID)
-
-    assert facts.corpus_version == "fixture-corpus-v1"
-    past_exams = [
-        source for source in facts.sources if source.document_role == "past_exam"
-    ]
-    assert past_exams and past_exams[0].year == 2023
-    assert facts.questions
-    for question in facts.questions:
-        assert question.source_title
-        assert question.heading_path
-
-
-def test_fixture_provider_rejects_courses_without_fixture_corpus() -> None:
-    provider = FixtureExamFactsProvider()
-    try:
-        provider.load("cpp")
-    except ExamFactsUnavailable:
-        return
-    raise AssertionError("cpp has no fixture corpus and must not serve facts")
 
 
 def test_local_provider_reads_active_course_pack(tmp_path: Path) -> None:

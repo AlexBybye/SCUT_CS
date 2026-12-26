@@ -89,7 +89,7 @@ A. 1   B. 0   C.  *X*        D.  $\hat {X}$
 
 ![formula-object](assets/digital-logic-003/image-002.png)
 
-7．8线—3线优先编码器的输入为I0-I7，当有限级别最高的I7有效时，其输出 ![formula-object](assets/digital-logic-003/image-003.png)的值是（        ）。
+7．8线—3线优先编码器的输入为I0-I7，当有限级别最高的I7有效时，其输出 $\overline{Y}_0\overline{Y}_1\overline{Y}_2$的值是（        ）。
 
 A.  111    B.  010    C.  000  D.  101
 

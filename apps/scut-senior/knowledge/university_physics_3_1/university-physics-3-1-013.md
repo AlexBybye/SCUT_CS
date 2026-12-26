@@ -26,7 +26,7 @@ ACBAC  CBBDD
 
 11.  0      12.  360    或  356      13.  33      14.    1.5
 
-15.    ![formula-object](assets/university-physics-3-1-013/image-001.png)或$1-\int_{0}^{v_f}f(v)dv$     16.    8310
+15.    $\int_{v_p}^{\infty}f(v)dv$或$1-\int_{0}^{v_f}f(v)dv$     16.    8310
 
 17.    $\frac{A}{2}\cos(\frac{\pi}{2}t-\frac{\pi}{2})$或$x=\frac{A}{2}\cos(\frac{\pi}{2}t-\frac{\pi}{2})$或$\frac{A}{2}\cos(\frac{\pi}{2}t+\frac{3\pi}{2})$
 
@@ -58,7 +58,7 @@ ACBAC  CBBDD
 
 求解联立方程，得
 
-![formula-object](assets/university-physics-3-1-013/image-014.png)  m/s2
+$a=\frac{mg}{\frac{1}{2}(M_1+M_2)+m}=4$  m/s2
 
 $v=\sqrt{2ah}$=2 m/s                              1分
 
@@ -76,7 +76,7 @@ $v=\sqrt{2ah}$=2 m/s                              1分
 
 （3）*C*→*A*等压过程：*W*3  =  *p**A*  (*V**A**－**V**C*)=－100 J．          2分
 
-（4）*C*→*A*等压过程：![formula-object](assets/university-physics-3-1-013/image-018.png)  J．    2分
+（4）*C*→*A*等压过程：$\Delta E_A=\nu C_V(T_A-T_C)=\frac{3}{2}(p_AV_A-p_CV_C)=-150$  J．    2分
 
 (5)            *Q*= *W*= *W*1+*W*3=100 J．                  2分
 
@@ -86,25 +86,25 @@ $v=\sqrt{2ah}$=2 m/s                              1分
 
 根据旋转矢量法知P点的初相位为$\pi$
 
-P处振动方程为![formula-object](assets/university-physics-3-1-013/image-022.png)    (SI)              2分
+P处振动方程为$y_p=2\cos(\pi t+\pi)$    (SI)              2分
 
-或![formula-object](assets/university-physics-3-1-013/image-023.png)
+或$y_p=2\cos(\pi t-\pi)$
 
-（2）OP相位差![formula-object](assets/university-physics-3-1-013/image-024.png)
+（2）OP相位差$\Delta\varphi=\frac{2\pi}{\lambda}\cdot\Delta x=\frac{\pi}{2}$
 
 O处质点的振动方程为
 
-![formula-object](assets/university-physics-3-1-013/image-025.png)  (SI)         2分
+$y_Q=2\cos(\pi t+\frac{3\pi}{2})$  (SI)         2分
 
-或![formula-object](assets/university-physics-3-1-013/image-026.png)
+或$y_Q=2\cos(\pi t-\frac{\pi}{2})$
 
 <!-- question: university-physics-3-1-013-Q5 -->
 
 （3）选O点为参考点，则波动方程为
 
-![formula-object](assets/university-physics-3-1-013/image-027.png)      4分
+$y=2\cos(\pi t+\frac{3\pi}{2}-\frac{2\pi x}{\lambda})=2\cos(\pi t-\pi x+\frac{3\pi}{2})$      4分
 
-或![formula-object](assets/university-physics-3-1-013/image-028.png)
+或$y=2\cos(\pi t-\frac{\pi}{2}-\frac{2\pi x}{\lambda})=2\cos(\pi t-\pi x-\frac{\pi}{2})$
 
 24题
 

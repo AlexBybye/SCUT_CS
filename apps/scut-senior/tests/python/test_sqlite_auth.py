@@ -13,7 +13,6 @@ from uuid import UUID
 import pytest
 
 from scut_senior_api.adapters.sqlite import (
-    SQLiteMockWorkflowRepository,
     SQLiteWorkflowRepository,
 )
 from scut_senior_api.auth import (
@@ -83,7 +82,6 @@ def test_auth_migrations_are_ledgered_and_sqlite_runtime_pragmas_are_enabled(
         assert connection.execute("PRAGMA busy_timeout").fetchone()[0] == 5000
         assert connection.execute("PRAGMA synchronous").fetchone()[0] == 1
 
-    assert SQLiteMockWorkflowRepository is SQLiteWorkflowRepository
 
 
 def test_agent_events_are_append_only_and_snapshot_is_replayable(tmp_path: Path) -> None:
@@ -387,7 +385,7 @@ def test_session_is_digest_only_fixed_seven_days_and_revocable(tmp_path: Path) -
     assert principal is not None
     assert principal.user_id == user_id
     assert principal.display_name == "The Octocat"
-    assert principal.is_mock is False
+    assert not hasattr(principal, "is_mock")
     assert principal.auth_session_id == issued.auth_session_id
     assert principal.github_user_id == 987654
     assert principal.github_login == "octocat"

@@ -47,7 +47,7 @@ locator_type: none
 
 (2)    若*a*≡*b* (mod  *m*) ,  则  *ak*≡*bk* (mod  *mk*)；
 
-(3)    若*a* ≡ *b* (mod  *m*)，正整数 *d*  | (*a*,  *b*  ,  *m*)，则![formula-object](assets/information-security-mathematics-007/image-001.png)；
+(3)    若*a* ≡ *b* (mod  *m*)，正整数 *d*  | (*a*,  *b*  ,  *m*)，则$\frac{a}{d}\equiv \frac{b}{d}\mod \left(\frac{m}{d}\right)$；
 
 (4)    *a*≡*b*  (mod  *m*)， 如果*m* | *d*，则 *a*≡*b*  (mod  *d*)。
 
@@ -103,7 +103,7 @@ locator_type: none
 
 **2．**如果*a*,  *b*是整数，*n*是正整数，且*a**n**b**n*，那么*a**b*。         （5分）
 
-**3．**设  *m* 是一个正整数，*a*是满足![formula-object](assets/information-security-mathematics-007/image-002.png)的整数。则一次同余式*ax≡b* (mod *m*)有解的充分必要条件是(*a*  ,  *m*)*|b*。                             （10分）
+**3．**设  *m* 是一个正整数，*a*是满足$a\not\equiv 0\pmod{m}$的整数。则一次同余式*ax≡b* (mod *m*)有解的充分必要条件是(*a*  ,  *m*)*|b*。                             （10分）
 
 **4．**设*a*,  *b*和*u*,  *v*都是不全为零的整数,  如果*a* ＝  *qu*＋*rv*， *b* ＝  *su*＋*tv*，
 

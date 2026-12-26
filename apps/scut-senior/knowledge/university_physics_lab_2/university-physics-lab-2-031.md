@@ -69,7 +69,7 @@ $B=\frac{d}{2\sin\frac{\theta}{2}}-\frac{d}{\theta}$	（1）
 
 径向圆光栅的莫尔条纹有如下特点：
 1. 当其中一只光栅转动时，圆族将向外扩张或向内收缩。每转动1个栅距角，莫尔条纹移动一个条纹宽度。用光电器件测得莫尔条纹移动的个数*k*就可以得到光栅的角位移Δ*θ*=*k**α*。用径向圆光栅测量角位移具有误差减小作用。
-1. 莫尔条纹是由上下2组不同半径，不同圆心的圆族组成。上半圆族的圆心位置为![formula-object](assets/university-physics-lab-2-031/image-005.png)，下半圆族的圆心位置为![formula-object](assets/university-physics-lab-2-031/image-006.png)。条纹的曲率半径为$\frac{S\sqrt{\tan^2{k}\alpha+1}}{\tan{k}\alpha}$。
+1. 莫尔条纹是由上下2组不同半径，不同圆心的圆族组成。上半圆族的圆心位置为$x^2+\left(y-\frac{S}{\tan k\alpha}\right)^2=\left(\frac{S\sqrt{\tan^2k\alpha +1}}{\tan k\alpha}\right)^2$，下半圆族的圆心位置为$\left(0,\frac{S}{\tan k\alpha}\right)$。条纹的曲率半径为$\frac{S\sqrt{\tan^2{k}\alpha+1}}{\tan{k}\alpha}$。
 1. *k*越大，莫尔条纹半径越小，条纹间距也越小，所以靠近传感器中心的莫尔条纹不易分辨，半径最小值为*S*。
 1. 两光栅的中心坐标（*S*，0）和（-*S*，0）恒满足圆方程，所有的圆均通过两光栅的中心。
 

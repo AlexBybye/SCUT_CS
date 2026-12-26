@@ -50,7 +50,7 @@ locator_type: none
 
 3．（本题3分）
 
-质量为*$m$*的一艘宇宙飞船关闭发动机返回地球时，可认为该飞船只在地球的引力场中运动．已知地球质量为*![formula-object](assets/university-physics-3-1-007/image-004.png)*，万有引力恒量为*![formula-object](assets/university-physics-3-1-007/image-005.png)*，则当它从距地球中心*R*1处下降到*R*2处时，飞船增加的动能应等于
+质量为*$m$*的一艘宇宙飞船关闭发动机返回地球时，可认为该飞船只在地球的引力场中运动．已知地球质量为*$M$*，万有引力恒量为*$G$*，则当它从距地球中心*R*1处下降到*R*2处时，飞船增加的动能应等于
 
 (A)  $GMm\frac {{R}_{1}-{R}_{2}} {{R}_{1}^{2}{R}_{2}^{2}}$								(B)  $GMm\frac{R_1+R_2}{R_1R_2}$
 
@@ -82,13 +82,13 @@ locator_type: none
 
 图中所示为两个简谐振动的振动曲线．若以余弦函数表示这两个振动的合成结果，则合振动的方程为
 
-(A)    ![formula-object](assets/university-physics-3-1-007/image-008.png)．
+(A)    $x=0.04\cos(\pi t-\frac{\pi}{2})$．
 
-(B)    ![formula-object](assets/university-physics-3-1-007/image-009.png)．
+(B)    $x=0.04\cos(\pi t+\frac{\pi}{2})$．
 
-(C)  ![formula-object](assets/university-physics-3-1-007/image-010.png)．
+(C)  $x=0.04\cos(2\pi t-\frac{\pi}{2})$．
 
-(D)    ![formula-object](assets/university-physics-3-1-007/image-011.png)．                     ［      ］
+(D)    $x=0.04\cos(2\pi t+\frac{\pi}{2})$．                     ［      ］
 
 <!-- question: university-physics-3-1-007-Q8 -->
 
@@ -141,7 +141,7 @@ locator_type: none
 
 12．（本题3分）
 
-设作用在质量为1 kg的物体上的力*F*＝6*t*＋3（SI）．如果物体在这一力的作用下，由静止开始沿直线运动，在0到3  s的时间间隔内，这个力作用在物体上的冲量大小***Ｉ***＝__________![formula-object](assets/university-physics-3-1-007/image-016.png)．
+设作用在质量为1 kg的物体上的力*F*＝6*t*＋3（SI）．如果物体在这一力的作用下，由静止开始沿直线运动，在0到3  s的时间间隔内，这个力作用在物体上的冲量大小***Ｉ***＝__________$N\cdot S$．
 
 <!-- question: university-physics-3-1-007-Q15 -->
 
@@ -155,19 +155,19 @@ locator_type: none
 
 用总分子数*N*、气体分子速率*v*和速率分布函数*f*(*v*)    表示速率大于*v* 0的分子数
 
-![formula-object](assets/university-physics-3-1-007/image-019.png)＝____________________．
+$\Delta N$＝____________________．
 
 <!-- question: university-physics-3-1-007-Q17 -->
 
 15．（本题3分）
 
-体积为![formula-object](assets/university-physics-3-1-007/image-020.png)、压强为$p$的气体分子的平动动能的总和为_____________．
+体积为$V$、压强为$p$的气体分子的平动动能的总和为_____________．
 
 <!-- question: university-physics-3-1-007-Q18 -->
 
 16．（本题3分）
 
-一定量的理想气体，在$p-T$图上经历一个如图所示的循环过程(![formula-object](assets/university-physics-3-1-007/image-023.png))，其中![formula-object](assets/university-physics-3-1-007/image-024.png)，![formula-object](assets/university-physics-3-1-007/image-025.png)两个过程是绝热过程，则该循环的效率$n$=___________．
+一定量的理想气体，在$p-T$图上经历一个如图所示的循环过程($a\rightarrow b\rightarrow c\rightarrow d\rightarrow a$)，其中$a\rightarrow b$，$c\rightarrow d$两个过程是绝热过程，则该循环的效率$n$=___________．
 
 <!-- question: university-physics-3-1-007-Q19 -->
 

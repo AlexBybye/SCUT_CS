@@ -182,7 +182,7 @@ $$
 
 14．（本题3分）
 
-如图，两根导线沿半径方向引到半径为![formula-object](assets/university-physics-3-2-004/image-002.png)的均质铁圆环上的*A*、*A**′*两点，并在很远处与电源相连，设![formula-object](assets/university-physics-3-2-004/image-003.png)，则环中心的磁感强度为____________．
+如图，两根导线沿半径方向引到半径为$\varepsilon_i=\varepsilon_{i1}-\varepsilon_{i2}=\frac{\mu_0Ilv}{2\pi}(\frac{1}{a}-\frac{1}{b})$的均质铁圆环上的*A*、*A**′*两点，并在很远处与电源相连，设$R$，则环中心的磁感强度为____________．
 
 <!-- question: university-physics-3-2-004-Q17 -->
 
@@ -190,7 +190,7 @@ $$
 
 半径分别为*R*1和*R*2的两个半圆弧与直径的两小段构成的通电线圈*abcda* (如图所示)，放在磁感强度为$B$的均匀磁场中，$B$平行线圈所在平面．则线圈受到的磁力矩为______________．
 
-![formula-object](assets/university-physics-3-2-004/image-004.png)16．（本题3分）
+$\angle AOA'=45^0$16．（本题3分）
 
 如图，一无限长直导线中通电流$I$，右侧有一长为1m的金属棒与导线垂直共面。棒的最左端A与长直导线相距为1m，当棒以速度$v$平行于长直导线匀速运动时，棒产生的动生电动势为______________．
 
@@ -230,7 +230,7 @@ $$
 
 22．（本题10分）
 
-一无限长圆柱形铜导体(磁导率$mu_0$)，半径为![formula-object](assets/university-physics-3-2-004/image-012.png)，通有均匀分布的电流*I*．今取一矩形平面*S* (长为1 m，宽为2  *R*)，位置如右图中画斜线部分所示，求
+一无限长圆柱形铜导体(磁导率$mu_0$)，半径为$R$，通有均匀分布的电流*I*．今取一矩形平面*S* (长为1 m，宽为2  *R*)，位置如右图中画斜线部分所示，求
 
 <!-- question: university-physics-3-2-004-Q24 -->
 
@@ -244,7 +244,7 @@ $$
 
 23．（本题5分）
 
-在惯性系![formula-object](assets/university-physics-3-2-004/image-013.png)中，两事件发生在同一地点而时间相隔为8秒，另一惯性系$S'$以速度$v=0.6c$相对于![formula-object](assets/university-physics-3-2-004/image-016.png)运动，则$S'$系中测得的两事件的空间间隔是多少？
+在惯性系$S$中，两事件发生在同一地点而时间相隔为8秒，另一惯性系$S'$以速度$v=0.6c$相对于$S$运动，则$S'$系中测得的两事件的空间间隔是多少？
 
 <!-- question: university-physics-3-2-004-Q27 -->
 

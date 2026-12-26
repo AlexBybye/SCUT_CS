@@ -25,8 +25,6 @@ export function selectSelectableCourseId(
 
 export function retrievalAvailabilityLabel(course: Pick<Course, "retrieval_availability">): string {
   switch (course.retrieval_availability) {
-    case "fixture":
-      return "合成 Fixture";
     case "local_corpus":
       return "已激活本地课程语料";
     case "unavailable":
@@ -57,9 +55,6 @@ export function courseSelectionError(course: Course | undefined): string {
 }
 
 export function courseRuntimeDescription(retrievalMode: RetrievalMode | null): string {
-  if (retrievalMode === "fixture") {
-    return "当前使用合成 Fixture 检索，仅用于本地链路验证。";
-  }
   if (retrievalMode === "local_corpus") {
     return "当前使用已激活的本地课程语料；仅可读取且插件已加载的课程可选。";
   }

@@ -6,7 +6,6 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from scut_senior_api.adapters.mock import FixtureRetrievalGateway
 from scut_senior_api.config import Settings
 from scut_senior_api.course_availability import derive_course_runtime_availability
 from scut_senior_api.contracts import WorkflowRunRequest, WorkflowType
@@ -240,25 +239,6 @@ def test_model_compatibility_requires_text_modality_but_not_structured_outputs()
     assert structured_output_optional is None
 
 
-def test_course_plugin_states_report_fixture_coverage_without_claiming_active() -> None:
-    registry = CourseRegistry.load()
-    gateway = FixtureRetrievalGateway(registry)
-
-    states = derive_course_plugin_states(registry, gateway, retrieval_mode="fixture")
-
-    by_id = {state.course_id: state for state in states}
-    assert len(by_id) == 55
-    assert by_id["linear_algebra"].state.value == "fixture_only"
-    assert by_id["linear_algebra"].enabled_workflows == ()
-    assert by_id["cpp"].state.value == "registered"
-    assert by_id["cpp"].enabled_workflows == ()
-    assert all(
-        state.state.value == "registered" and state.enabled_workflows == ()
-        for course_id, state in by_id.items()
-        if course_id != "linear_algebra"
-    )
-
-
 def test_course_plugin_states_mark_only_verified_local_corpus_active() -> None:
     registry = CourseRegistry.load()
 
@@ -291,14 +271,18 @@ def test_course_plugin_states_fail_closed_without_gateway_availability() -> None
         registry, UnavailableGateway(), retrieval_mode="local_corpus"
     )
     by_id = {state.course_id: state for state in states}
-    assert by_id["linear_algebra"].state.value == "fixture_only"
+    assert by_id["linear_algebra"].state.value == "registered"
     assert by_id["cpp"].state.value == "registered"
     assert all(state.enabled_workflows == () for state in states)
 
 
 def test_course_runtime_availability_fails_closed_when_plugin_state_cannot_be_read() -> None:
     registry = CourseRegistry.load()
-    gateway = FixtureRetrievalGateway(registry)
+    class AvailableGateway:
+        def is_course_available(self, course_id):
+            return course_id == "linear_algebra"
+
+    gateway = AvailableGateway()
 
     class BrokenPluginRepository:
         def is_course_plugin_loaded(self, course_id: str) -> bool:
@@ -309,13 +293,13 @@ def test_course_runtime_availability_fails_closed_when_plugin_state_cannot_be_re
         registry,
         gateway,
         BrokenPluginRepository(),  # type: ignore[arg-type]
-        retrieval_mode="fixture",
+        retrieval_mode="local_corpus",
     )
     linear_algebra = next(
         state for state in states if state.course.course_id == "linear_algebra"
     )
 
-    assert linear_algebra.retrieval_availability == "fixture"
+    assert linear_algebra.retrieval_availability == "local_corpus"
     assert linear_algebra.retrieval_available is True
     assert linear_algebra.plugin_loaded is False
     assert linear_algebra.selectable is False
@@ -502,24 +486,6 @@ def test_real_platform_model_missing_modality_fails_closed(tmp_path: Path) -> No
     assert error["capability"] == "model"
     assert "preset_knowledge_qa" in error["detail"]
     assert "text" in error["detail"]
-
-
-def test_mock_platform_models_skip_preset_capability_gate(tmp_path: Path) -> None:
-    app = create_app(Settings(app_env="test", database_path=tmp_path / "mock.db"))
-    client = TestClient(app)
-    conversation = client.post(
-        "/api/v1/conversations", json={"course_id": "linear_algebra"}
-    ).json()
-
-    # The mock adapter is not in the model catalog, so the mock path must never
-    # consult preset compatibility and must remain fully usable.
-    response = client.post(
-        "/api/v1/workflow-runs",
-        json=_request_dict(conversation["conversation_id"]),
-    )
-
-    assert response.status_code == 201, response.text
-    assert response.json()["model"]["mock_only"] is True
 
 
 def test_maintainer_skills_are_empty_after_removing_the_conversion_entry() -> None:

@@ -94,6 +94,9 @@ const TRACE_RESULT_FIELDS = new Set<keyof TraceSafeResult>([
   "unreviewed_search_returned",
   "review_path",
   "sample_years",
+  "a3_parent_id",
+  "a3_keys",
+  "a3_statuses",
   "reason_code",
   "candidate_count",
   "accepted_count",
@@ -290,6 +293,7 @@ function assertTraceResult(value: unknown): asserts value is TraceSafeResult {
   }
 
   const stringFields: Array<keyof TraceSafeResult> = [
+    "a3_parent_id",
     "rewritten_query",
     "provider_id",
     "model_id",
@@ -318,6 +322,7 @@ function assertTraceResult(value: unknown): asserts value is TraceSafeResult {
   }
 
   const arrayFields: Array<keyof TraceSafeResult> = [
+    "a3_keys", "a3_statuses",
     "course_ids",
     "candidate_order",
     "reranked_order",

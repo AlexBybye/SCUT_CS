@@ -41,7 +41,7 @@ locator_type: none
 
 所以：-[  y ]补 = [  -y ]补
 
-![formula-object](assets/computer-organization-057/image-001.png)**四、**逻辑图如图2：
+$c_{-1}=0,c_i=a_i+c_{i-1},a_i^*=a_i\oplus Ec_{i-1},0\leq i\leq n$**四、**逻辑图如图2：
 
 **图2**
 

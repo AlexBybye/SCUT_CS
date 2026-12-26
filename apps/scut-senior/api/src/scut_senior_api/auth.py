@@ -87,7 +87,6 @@ class IssuedSession:
 class AuthenticatedPrincipal:
     user_id: UUID
     display_name: str
-    is_mock: bool
     auth_session_id: UUID
     github_user_id: int
     github_login: str

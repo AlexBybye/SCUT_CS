@@ -10,7 +10,7 @@ from typing import Literal
 
 ActionKind = Literal[
     "retrieve", "retrieve_with_query_rewrite", "ask_clarification",
-    "generate_answer", "finish",
+    "generate_answer", "finish", "reopen_evidence",
 ]
 
 
@@ -51,12 +51,12 @@ _COURSE_WORKFLOWS = frozenset({
 _ALL_WORKFLOWS = _COURSE_WORKFLOWS | {"temporary_material_reading"}
 
 ACTION_REGISTRY = ActionRegistry((
-    ActionPolicy("retrieve", _ALL_WORKFLOWS, frozenset({"retrieve"})),
+    ActionPolicy("retrieve", _ALL_WORKFLOWS, frozenset({"retrieve", "study"})),
+    ActionPolicy("reopen_evidence", frozenset({"knowledge_qa"}), frozenset({"study"})),
     ActionPolicy("retrieve_with_query_rewrite", _COURSE_WORKFLOWS,
                  frozenset({"retrieve_with_query_rewrite", "post_retrieval"})),
     ActionPolicy("generate_answer", _ALL_WORKFLOWS,
-                 frozenset({"generate", "post_retrieval"})),
-    # Historical event vocabulary. No executor or persistence contract exists.
-    ActionPolicy("ask_clarification", _ALL_WORKFLOWS, frozenset(), executable=False),
+                 frozenset({"generate", "post_retrieval", "study"})),
+    ActionPolicy("ask_clarification", frozenset({"knowledge_qa"}), frozenset({"study"})),
     ActionPolicy("finish", _ALL_WORKFLOWS, frozenset(), executable=False),
 ))

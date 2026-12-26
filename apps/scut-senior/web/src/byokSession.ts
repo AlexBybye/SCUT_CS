@@ -1,7 +1,7 @@
 import type { AuthUser } from "./contracts";
 
 export function canManageByokCredentials(
-  user: Pick<AuthUser, "is_mock"> | null | undefined,
+  user: Pick<AuthUser, "auth_mode"> | null | undefined,
 ): boolean {
-  return Boolean(user && !user.is_mock);
+  return Boolean(user?.auth_mode === "github_oauth");
 }

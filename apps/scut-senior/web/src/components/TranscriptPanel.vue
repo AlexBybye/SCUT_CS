@@ -2,7 +2,7 @@
 import { computed, defineAsyncComponent, onBeforeUnmount, ref, watch } from "vue";
 import {
   courseAvailabilitySummary,
-  courseRuntimeDescription,
+
 } from "../courseAvailability";
 import type { AnswerMode, Tone, WorkflowRunResult } from "../contracts";
 import { createBottomFollower } from "../scrollFollow";
@@ -14,6 +14,22 @@ import { useAppStore } from "../composables/useAppStore";
 const WorkflowResult = defineAsyncComponent(() => import("./WorkflowResult.vue"));
 
 const store = useAppStore();
+const canSuggest = computed(() => Boolean(store.selectedCourse?.selectable)
+  && !store.isRunning && !store.userInput.trim() && store.workflowType === "knowledge_qa");
+const starters = [
+  { label: "安排考前复习", text: "我还有两小时复习。结合这门课现有的资料和历年题，帮我排个顺序，告诉我每一步怎么检查自己会了。" },
+  { label: "先做一道题", text: "从本课材料中选一个基础知识点，给我出一道自测题，等我回答后再讲解。请说明题目来自真题还是自拟。" },
+];
+const followups = [
+  { label: "换个例子", text: "围绕刚才这个知识点，换一个更小的例子，说明关键条件起了什么作用。" },
+  { label: "只给提示", text: "接着刚才那道题，只提示我下一步该检查什么，先不要说出答案。" },
+  { label: "出一道变式", text: "把刚才的条件改一处，给我出一道变式题。先不要给解答，等我作答。" },
+];
+function draft(text: string): void {
+  if (!canSuggest.value) return;
+  store.userInput = text;
+  document.getElementById("user-input")?.focus();
+}
 
 type TranscriptTurn = {
   id: string;
@@ -24,9 +40,6 @@ type TranscriptTurn = {
   live: boolean;
 };
 
-// 统一回合列表：进行中的回合与已完成回合放进同一个 v-for，用 workflow_run_id 作 key。
-// 这样运行完成时，live 回合直接"原地"变成 completed 回合（key 不变），Vue 复用同一个
-// <WorkflowResult> 实例，打字机的 typedLength / typeTimer 不丢失，尾巴能继续打完而非整段泄洪。
 const turns = computed<TranscriptTurn[]>(() => {
   const completed: TranscriptTurn[] = store.completedTurns.map((turn) => ({
     id: turn.id,
@@ -62,12 +75,8 @@ const turns = computed<TranscriptTurn[]>(() => {
   return completed;
 });
 
-// 自动滚动：大滚动条与 trace 内滚共用同一套贴底跟随（scrollFollow）。
-// 生成期间 1s 一跳的节流轮询；内容签名变化与收尾补滚走 force() 立即执行。
 const transcriptEl = ref<HTMLElement | null>(null);
 const transcriptFollower = createBottomFollower(() => transcriptEl.value, 1000);
-let transcriptGraceTimer: number | null = null;
-
 const transcriptContentSignature = computed(() => ({
   turns: store.completedTurns
     .map((turn) => `${turn.id}:${turn.result?.answer_blocks.length ?? 0}`)
@@ -86,73 +95,30 @@ watch(
   () => store.isRunning,
   (running) => {
     transcriptFollower.stop();
-    if (transcriptGraceTimer !== null) {
-      window.clearInterval(transcriptGraceTimer);
-      transcriptGraceTimer = null;
-    }
-    if (running) {
-      // 生成期间持续跟随最新内容（打字机逐字增长时也保持到底）。
-      transcriptFollower.start();
-      return;
-    }
-    // 运行结束后的加速收尾约 18 tick × 70ms ≈ 1.26s，这里再补滚 2 次，
-    // 让最后这段揭示也保持在视野底部，而不是在折叠线下悄悄打完。
-    let graceTicks = 2;
-    transcriptGraceTimer = window.setInterval(() => {
-      transcriptFollower.force();
-      graceTicks -= 1;
-      if (graceTicks <= 0 && transcriptGraceTimer !== null) {
-        window.clearInterval(transcriptGraceTimer);
-        transcriptGraceTimer = null;
-      }
-    }, 650);
+    if (running) transcriptFollower.start();
+    else transcriptFollower.force();
   },
   { immediate: true },
 );
 
-onBeforeUnmount(() => {
-  transcriptFollower.stop();
-  if (transcriptGraceTimer !== null) {
-    window.clearInterval(transcriptGraceTimer);
-    transcriptGraceTimer = null;
-  }
-});
+onBeforeUnmount(() => transcriptFollower.stop());
 </script>
 
 <template>
   <div id="transcript" ref="transcriptEl" class="transcript">
     <p v-if="store.authMessage" class="note note-bad" role="alert">{{ store.authMessage }}</p>
 
-    <!-- 空态用排版承载，不套卡片：说明运行边界与当前配置。 -->
     <div v-if="!store.completedTurns.length && !store.isRunning" class="transcript-blank">
-      <h2>{{ store.activeWorkflow.label }}</h2>
-      <p>{{ store.activeWorkflow.description }} {{ courseRuntimeDescription(store.retrievalMode) }}</p>
-      <dl>
-        <div>
-          <dt>课程状态</dt>
-          <dd v-if="store.selectedCourse">
-            {{ courseAvailabilitySummary(store.selectedCourse) }} · 插件
-            {{ store.selectedCourse.plugin_loaded ? "已加载" : "未加载" }}
-          </dd>
-          <dd v-else>{{ store.isLoadingCourses ? "正在读取课程注册表" : "请先选择课程" }}</dd>
-        </div>
-        <div>
-          <dt>模型</dt>
-          <dd>
-            {{
-              store.selectedModel
-                ? `${store.selectedModel.company} · ${store.selectedModel.display_name}`
-                : store.isLoadingModels
-                  ? "正在读取模型目录"
-                  : "模型待选择"
-            }}
-          </dd>
-        </div>
-        <div>
-          <dt>目录版本</dt>
-          <dd>{{ store.modelCatalog.catalog_version }}</dd>
-        </div>
-      </dl>
+      <h2>{{ store.selectedCourse?.display_name || "选一门课开始复习" }}</h2>
+      <p>{{ store.activeWorkflow.description }}</p>
+      <p v-if="store.studyPlanner !== null && !store.crossCourseSearchEnabled && !store.workflowHasExtraFields">
+        {{ store.studyPlanner ? "模型会结合上下文判断是否需要查资料。每轮最多使用两次模型调用。" : "当前未开启模型规划。可在启动器选择 Model 模式。" }}
+      </p>
+      <div v-if="canSuggest" class="study-prompts" aria-label="写入提问草稿">
+        <button v-for="item in starters" :key="item.label" type="button"
+                class="btn" @click="draft(item.text)">{{ item.label }}</button>
+      </div>
+      <p v-if="store.selectedCourse">{{ courseAvailabilitySummary(store.selectedCourse) }}</p>
     </div>
 
     <div v-else class="transcript-inner">
@@ -164,7 +130,7 @@ onBeforeUnmount(() => {
       >
         <div class="turn-ask">
           <div class="turn-ask-head">
-            <span>{{ store.activeWorkflow.inputLabel }}</span>
+            <span>我</span>
           </div>
           <p>{{ turn.ask }}</p>
         </div>
@@ -180,6 +146,12 @@ onBeforeUnmount(() => {
           @contribute="store.prepareWorkflowOutputForContribution"
         />
       </article>
+      <div v-if="canSuggest && turns[turns.length - 1]?.result?.run_status === 'completed'
+               && turns[turns.length - 1]?.result?.answer_status === 'answered'"
+           class="study-prompts" aria-label="继续复习，写入草稿">
+        <button v-for="item in followups" :key="item.label" type="button" class="btn"
+                @click="draft(item.text)">{{ item.label }}</button>
+      </div>
     </div>
   </div>
 </template>
@@ -223,30 +195,14 @@ onBeforeUnmount(() => {
   line-height: 1.7;
 }
 
-.transcript-blank dl {
-  display: grid;
-  gap: 7px;
-  margin-top: 6px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+.study-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0;
 }
-
-.transcript-blank dl > div {
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 10px;
-  align-items: baseline;
-}
-
-.transcript-blank dt {
-  color: var(--text);
-  font-size: var(--fs-xs);
-  font-weight: 650;
-}
-
-.transcript-blank dd {
-  color: var(--text-muted);
-  font-size: var(--fs-xs);
+.study-prompts .btn {
+  font-size: var(--fs-sm);
 }
 
 /* 连续对话：每一轮（提问 + 回答）作为一个区块。 */

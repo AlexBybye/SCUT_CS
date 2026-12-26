@@ -35,16 +35,16 @@ locator_type: none
 **一、填空题**（每小题3分，共15分）**.**
 1. 微分方程$y''-y=2xe^x$的特解形式为$y^*=$                          ；
 1. 设函数$u(x,y,z)=e^{x^2+y^2+z^2}$,  则$div(gradu)=$                              ；
-1. 设$L$是任意一条光滑的闭曲线，取逆时针方向，则![formula-object](assets/engineering-mathematical-analysis-2-030/image-007.png)                  ；
+1. 设$L$是任意一条光滑的闭曲线，取逆时针方向，则$\iint_L(2xy+\cos x)dx+(x^2+\sin y)dy=$                  ；
 1. 若级数$\sum_{n=1}^\infty\frac{(-1)^n(n+1)}{n^p}$条件收敛，则常数$p$的取值范围为                ；
-1. 设![formula-object](assets/engineering-mathematical-analysis-2-030/image-010.png)，![formula-object](assets/engineering-mathematical-analysis-2-030/image-011.png)为$f(x)$的展成以$2\pi$为周期的正弦级数的和函数，则![formula-object](assets/engineering-mathematical-analysis-2-030/image-014.png)                 .
+1. 设$f(x)=\frac{x^2}{2},0\leqslant x\leqslant\pi$，$S(x)$为$f(x)$的展成以$2\pi$为周期的正弦级数的和函数，则$S\left(-\frac{\pi}{2}\right)=$                 .
 
 **二、计算题**（每小题8分，共32分）**.**
 1. 设$z=f\left(\begin{array}{c}x,\frac{y^2}{x}\end{array}\right)$,  其中函数$f$有二阶连续的偏导数,求 $\frac{\partial^2z}{\partial x\partial y}$.
 
-2.    计算三重积分$\iiint_{\Omega}\left(x+\frac{y}{2}-z\right)^2dxdydz$，其中![formula-object](assets/engineering-mathematical-analysis-2-030/image-019.png)是曲面![formula-object](assets/engineering-mathematical-analysis-2-030/image-020.png)所围成的区域.
+2.    计算三重积分$\iiint_{\Omega}\left(x+\frac{y}{2}-z\right)^2dxdydz$，其中$\Omega$是曲面$x^2+\frac{y^2}{4}+z^2=1$所围成的区域.
 
-3.    求密度均匀的曲面![formula-object](assets/engineering-mathematical-analysis-2-030/image-021.png)的质心坐标.
+3.    求密度均匀的曲面$\Sigma:z=\sqrt{a^2-x^2-y^2}$的质心坐标.
 
 4.  求微分方程$y'cotx=ylny$的通解.
 
@@ -58,7 +58,7 @@ locator_type: none
 
 **四、证明题**（每小题7分，共14分）**.**
 
-1.    设![formula-object](assets/engineering-mathematical-analysis-2-030/image-030.png)证明：$2\int_{0}^{a}f(x)dx\int_{x}^{a}f(y)dy=\left[\int_{0}^{a}f(x)dx\right]^2$.
+1.    设$f(x)\in C[0,a],$证明：$2\int_{0}^{a}f(x)dx\int_{x}^{a}f(y)dy=\left[\int_{0}^{a}f(x)dx\right]^2$.
 
 2.    证明函数项级数$\sum_{n=1}^\infty\frac{\arctan(nx)}{n^2}$在$(-\infty,+\infty)$上一致收敛.
 

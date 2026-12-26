@@ -45,7 +45,7 @@ for (j=0; A[j]!=i; j++)
 
 sum++;
 
-(A) $Theta(n)$              (B)  $\Theta(n^2)$                  (C)  ![formula-object](assets/data-structure-015/image-004.png)                  (D)  ![formula-object](assets/data-structure-015/image-005.png)
+(A) $Theta(n)$              (B)  $\Theta(n^2)$                  (C)  $\Theta(n\log n)$                  (D)  $\Theta(\log n)$
 
 (3)   Which statement is  **not**  correct among the following four:    (  D   )
 - In a BST, the left child of any node is less than the right child, but in a heap, the left child of any node could be less than or greater than the right child.

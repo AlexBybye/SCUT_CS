@@ -35,23 +35,23 @@ locator_type: none
 $dz=$                                     ；
   - 交换积分的顺序，则$\int_0^1dy\int_{y^2}^yf(x,y)dx=$                              ；
   - 设$f(x)$是周期为$2$的周期函数，它在区间![formula-object](assets/engineering-mathematical-analysis-2-020/image-009.png)上的表达式为$f(x)=\begin{cases}3,&-1<x\leq0\\x^3,&0<x\leq1\end{cases}$，则$f(x)$的Fourier级数在$x=1$处收敛于              ；
-  - 设$L:|x|+|y|=1,$取逆时针方向，则![formula-object](assets/engineering-mathematical-analysis-2-020/image-014.png)              ．
+  - 设$L:|x|+|y|=1,$取逆时针方向，则$\int_Lxy^2dx+x^2ydy=$              ．
 
 二、**计算题**（每小题10分，共40分）
 
 1.  设$z=f\left(2x,\frac{y}{x}\right),$其中$f$具有二阶连续的偏导数，求$\frac{\partial^2z}{\partial x\partial y}$。
 
-2.    计算三重积分$I=\iiint_{\Omega}zdxdydz,$，其中![formula-object](assets/engineering-mathematical-analysis-2-020/image-019.png)是由球面$x^2+y^2+z^2=4$与抛物面$x^2+y^2=3z$所围成的区域。
+2.    计算三重积分$I=\iiint_{\Omega}zdxdydz,$，其中$\Omega$是由球面$x^2+y^2+z^2=4$与抛物面$x^2+y^2=3z$所围成的区域。
 
 3.  计算曲线积分$I=\int_L\frac{-ydx+xdy}{x^2+4y^2}$，其中$L$是从$A(-\pi,0)$沿曲线$y=\cos\frac{x}{2}$到$B(\pi,0)$的有向曲线弧段。
 
-4.    设![formula-object](assets/engineering-mathematical-analysis-2-020/image-027.png)是锥面$z=\sqrt{x^{2}+y^{2}}$被平面$Z=0$及$z=1$所截部分的下侧，计算曲面积分$I=\iint_{\Sigma}2x\,dy\,dz+3y\,dz\,dx+(z^2-5z)\,dx\,dy$。
+4.    设$\Sigma$是锥面$z=\sqrt{x^{2}+y^{2}}$被平面$Z=0$及$z=1$所截部分的下侧，计算曲面积分$I=\iint_{\Sigma}2x\,dy\,dz+3y\,dz\,dx+(z^2-5z)\,dx\,dy$。
 
 三、**解答题**（每小题10分，共20分）
 
 1.    求幂级数$\sum_{n=1}^\infty\frac{2n-1}{n!}x^{2n}$的和函数。
 
-2.  设![formula-object](assets/engineering-mathematical-analysis-2-020/image-033.png)，其中$f(x)$为连续函数，求$f(x)$。
+2.  设$f(x)=\sin x-\int_0^x(x-t)f(t)dt,$，其中$f(x)$为连续函数，求$f(x)$。
 
 四、**证明题**（本题10分）
 

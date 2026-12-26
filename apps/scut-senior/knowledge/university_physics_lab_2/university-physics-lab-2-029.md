@@ -33,11 +33,11 @@ locator_type: none
 
 光在光学介质中传播时，由于材料的吸收、散射，会使光波在传播过程中逐渐衰减，对于确定的介质，光衰减d*I*与材料的衰减系数*α*，光强*I*，传播距离d*x*成正比：
 
-![formula-object](assets/university-physics-lab-2-029/image-001.png)										（1）
+$dl=-\alpha dx$										（1）
 
 对上式积分，可得：
 
-![formula-object](assets/university-physics-lab-2-029/image-002.png)										（2）
+$I=I_0e^{-\alpha L}$										（2）
 
 式中*L*为材料的厚度。
 
@@ -129,9 +129,9 @@ $omega_i(t)=k_ym(t)$									（10）
 
 调频信号可写成下列一般形式：
 
-![formula-object](assets/university-physics-lab-2-029/image-017.png)							（11）
+$u(t)=A\cos[\omega t+k_s\int_0^tm(\tau)d\tau]$							（11）
 
-式中$omega$为载波的角频率，![formula-object](assets/university-physics-lab-2-029/image-019.png)为调频信号的瞬时相位偏移。下面考虑两种特殊情况：
+式中$omega$为载波的角频率，$k_s\int_0^tm(\tau)d\tau$为调频信号的瞬时相位偏移。下面考虑两种特殊情况：
 
 （1）、假设m(t)为电压为V的直流信号，则（11）式可以写为：
 
@@ -141,7 +141,7 @@ $u(t)=A\cos[(\omega+k_f)t]$								（12）
 
 （2）、假设*m(t)=**Ucos**Ω**t*，则（11）式可以写为：
 
-![formula-object](assets/university-physics-lab-2-029/image-021.png)								（13）
+$u(t)=A\cos[\omega t+\frac{k_sU}{\Omega}\sin \Omega t]$								（13）
 
 可以证明，已调信号包括载频分量ω和若干个边频分量ω±nΩ，边频分量的频率间隔为Ω。
 

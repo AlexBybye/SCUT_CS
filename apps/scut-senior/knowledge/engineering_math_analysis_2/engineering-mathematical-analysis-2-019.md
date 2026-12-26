@@ -32,7 +32,7 @@ locator_type: none
   - 微分方程$y''-4y'=e^{4x}$的特解形式为                                       ；
   - 设$xyz+\sqrt{x^{2}+y^{2}+z^{2}}=\sqrt{2},$则$dz_{(1,0,-1)}=$                                ；
   - 交换积分的顺序，则$\int_0^1dy\int_{-y}^{\sqrt{2y-y^2}}f(x,y)dx=$                                    ；
-  - 设![formula-object](assets/engineering-mathematical-analysis-2-019/image-005.png)，而![formula-object](assets/engineering-mathematical-analysis-2-019/image-006.png)，其中![formula-object](assets/engineering-mathematical-analysis-2-019/image-007.png)，则$S\left(-\frac{1}{2}\right)\equiv$               ；
+  - 设$f(x)=x^{2}\quad (0\leq x<1)$，而$S(x)=\sum_{n=1}^{\infty}b_n\sin n\pi x(-\infty <x<+\infty)$，其中$b_n=2\int_{0}^{1}f(x)\sin n\pi xdx(n=1,2,\cdots)$，则$S\left(-\frac{1}{2}\right)\equiv$               ；
   - 设$L:\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1,$取逆时针方向，则$\int_L(x-y)dx+(y-x)dy=$              ．
 
 二、**计算题**（每小题10分，共40分）
@@ -41,9 +41,9 @@ locator_type: none
 
 2.    计算三重积分$I=\iiint_{\Omega}\left(x^2+y^2\right)dxdydz,$，其中![formula-object](assets/engineering-mathematical-analysis-2-019/image-015.png)是由圆锥面面$z=\sqrt{x^{2}+y^{2}}$与平面$z=1$所围成的区域。
 
-3.  计算曲线积分$I=\int_L\cos(x+y^2)dx+\left[2y\cos(x+y^2)-\frac{1}{\sqrt{1+y^4}}\right]dy$，其中![formula-object](assets/engineering-mathematical-analysis-2-019/image-019.png)上从$O(0,0)$到![formula-object](assets/engineering-mathematical-analysis-2-019/image-021.png)的有向曲线弧段。
+3.  计算曲线积分$I=\int_L\cos(x+y^2)dx+\left[2y\cos(x+y^2)-\frac{1}{\sqrt{1+y^4}}\right]dy$，其中$L:\begin{cases}x=a(t-\sin t)\\y=a(1-\cos t)\end{cases}$上从$O(0,0)$到$A(2\pi a,0)$的有向曲线弧段。
 
-4.    设![formula-object](assets/engineering-mathematical-analysis-2-019/image-022.png)是抛物面$z=x^2+y^2$被平面$Z=0$及$z=1$所截部分的下侧，计算曲面积分$I=\iint_{\Sigma}x\,dy\,dz+2y\,dz\,dx+(z^2-3z)\,dx\,dy$。
+4.    设$\Sigma$是抛物面$z=x^2+y^2$被平面$Z=0$及$z=1$所截部分的下侧，计算曲面积分$I=\iint_{\Sigma}x\,dy\,dz+2y\,dz\,dx+(z^2-3z)\,dx\,dy$。
 
 三、**解答题**（每小题10分，共20分）
 
@@ -57,4 +57,4 @@ locator_type: none
 
 五、**应用题**（本题10分）
 
-求$a,b$的值，使得包含圆周$(x-1)^2+y^2=1$在其内部的椭圆![formula-object](assets/engineering-mathematical-analysis-2-019/image-036.png)有最小的面积。
+求$a,b$的值，使得包含圆周$(x-1)^2+y^2=1$在其内部的椭圆$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1(a>0,b>0,a\neq b)$有最小的面积。

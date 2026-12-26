@@ -40,19 +40,19 @@ locator_type: none
 
 **4，级数**$\sum_{n=1}^{\infty}\frac{x^n}{1+x^{2n}}$的收敛域为$(-\infty,-1)\cup(-1,1)\cup(1,+\infty)$；
 
-**5，**设![formula-object](assets/engineering-mathematical-analysis-2-034/image-012.png)，![formula-object](assets/engineering-mathematical-analysis-2-034/image-013.png)为$f(x)$的展成以$2\pi$为周期的正弦级数的和函数，则$S(0)=$0。
+**5，**设$f(x)=e^{x^2},0\leq x\leq\pi$，$S(x)$为$f(x)$的展成以$2\pi$为周期的正弦级数的和函数，则$S(0)=$0。
 
 **二，计算题：共5小题，每题9分，共45分。**
 
 **1，求微分方程**$y''+y'-2y=18xe^x$**的通解。**
 
-**解：**特征方程：![formula-object](assets/engineering-mathematical-analysis-2-034/image-018.png)，特征根：$r_1=-2,r_2=1$，
+**解：**特征方程：$r^{2}+r-2=0$，特征根：$r_1=-2,r_2=1$，
 
-故对应其次方程得通解为：![formula-object](assets/engineering-mathematical-analysis-2-034/image-020.png)。…………………………………………………3分
+故对应其次方程得通解为：$C_{1}e^{-2x}+C_{2}e^{x}$。…………………………………………………3分
 
 又因$r_2=1$是特征方程的单根，故设$y^{*}=xe^{x}(Ax+B)$，…………..….…….……………5分
 
-将其代入原方程，得![formula-object](assets/engineering-mathematical-analysis-2-034/image-023.png)，
+将其代入原方程，得$6Ax+(3B+2A)=18x\Rightarrow A=3,B=-2$，
 
 得到原方程得一个特解为$y^{*}=xe^{x}(3x-2)$，………………… ……..….…….……………7分
 
@@ -66,13 +66,13 @@ $\frac{\partial^2z}{\partial x^2}=2f_1'+4x^2f_{11}''+4x^2y^2f_{12}''+2y^2f_2'+4x
 
 $\frac{\partial^2z}{\partial y\partial x}=\frac{\partial}{\partial y}\left(\frac{\partial z}{\partial x}\right)=4xyf_{11}''+4x^3yf_{12}''+4xyf_2'+4xy^3f_{21}''+4x^3y^3f_{22}''=4xyf_{11}''+4xy(x^2+y^2)f_{12}''+4x^3y^3f_{22}''+4xyf_2'$……………………..…………9分
 
-**3，**计算$\iiint_{\Omega}(x+y+z)dxdydz$，其中![formula-object](assets/engineering-mathematical-analysis-2-034/image-033.png)是曲面$z=\sqrt{x^{2}+y^{2}}$与$z=\sqrt{1-x^2-y^2}$所围成的区域.
+**3，**计算$\iiint_{\Omega}(x+y+z)dxdydz$，其中$\Omega$是曲面$z=\sqrt{x^{2}+y^{2}}$与$z=\sqrt{1-x^2-y^2}$所围成的区域.
 
 **解：利用球坐标系：**$x=\rho\sin\varphi\cos\theta,y=\rho\sin\varphi\sin\theta,z=\rho\cos\varphi$。……..………….………3分
 
 **则两个边界曲面的方程分别为：**$\varphi=\frac{\pi}{4},\rho=1$，
 
-故![formula-object](assets/engineering-mathematical-analysis-2-034/image-038.png)可表示为$\Omega!$：$0\leq\theta\leq2\pi,0\leq\varphi\leq\frac{\pi}{4},0\leq\rho\leq1$。………………………………………6分
+故$\Omega$可表示为$\Omega!$：$0\leq\theta\leq2\pi,0\leq\varphi\leq\frac{\pi}{4},0\leq\rho\leq1$。………………………………………6分
 
 ![formula-object](assets/engineering-mathematical-analysis-2-034/image-041.png)                                                                ……………………………..………9分
 
@@ -80,19 +80,19 @@ $\frac{\partial^2z}{\partial y\partial x}=\frac{\partial}{\partial y}\left(\frac
 
 **4，计算第二类曲线积分**$\int_Lxy^2dy-x^2ydx$**，其中**$L:\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1,a,b>0$，取逆时针方向。
 
-**解：**![formula-object](assets/engineering-mathematical-analysis-2-034/image-044.png)。…………………………………………3分
+**解：**$L:\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,a,b>0\Rightarrow\begin{cases}x=a\cos t\\y=b\sin t\end{cases},t\in[0,2\pi]$。…………………………………………3分
 
 故
 
-![formula-object](assets/engineering-mathematical-analysis-2-034/image-045.png)…………………….……………9分
+$\int_Lxy^2dy-x^2ydx=\int_0^{2\pi}a\cos tb^2\sin^2td(b\sin t)-\int_0^{2\pi}a^2\cos^2tb\sin td(a\cos t)=ab^3\int_0^{2\pi}\cos^2t\sin^2tdt+a^3b\int_0^{2\pi}\cos^2t\sin^2tdt=(ab^3+a^3b)\int_0^{2\pi}(\sin^2t-\sin^4t)dt=(ab^3+a^3b)\frac{\pi}{4}$…………………….……………9分
 
 另解：利用格林公式后再进行计算。
 
-**5，计算**$I=\iint_{\Sigma}2x(y-z)dydz+(1-y^2)dzdx+(1+z^2)dxdy$**，其中**![formula-object](assets/engineering-mathematical-analysis-2-034/image-047.png)为柱面$x^2+y^2=1$夹在平面$Z=0$和$z=3$部分的曲面，方向指向外侧。
+**5，计算**$I=\iint_{\Sigma}2x(y-z)dydz+(1-y^2)dzdx+(1+z^2)dxdy$**，其中**$\Sigma$为柱面$x^2+y^2=1$夹在平面$Z=0$和$z=3$部分的曲面，方向指向外侧。
 
 **解：显然，**$P=2(y-z)x,Q=1-y^2,R=1+z^2$，
 
-添加辅助面：![formula-object](assets/engineering-mathematical-analysis-2-034/image-052.png)，记![formula-object](assets/engineering-mathematical-analysis-2-034/image-053.png)围成的区域为![formula-object](assets/engineering-mathematical-analysis-2-034/image-054.png)，由高斯公式得：
+添加辅助面：$\Sigma_1:z=0,x^2+y^2\leq 1,\text{方向向下}$，记$\Sigma,\Sigma_1,\Sigma_2$围成的区域为$\Sigma,\Sigma_1,\Sigma_2$，由高斯公式得：
 
 $\iint_{x+\Sigma_1+\Sigma_2}2x(y-z)dydz+(1-y^2)dzdx+(1+z^2)dxdy=\iiint_\Omega\frac{\partial(2x(y-z))}{\partial x}+\frac{\partial(2x(1-y^2))}{\partial y}+\frac{\partial(1+z^2)}{\partial z}dV=\iiint_\Omega1dV=3\pi$………………………4分
 
@@ -104,11 +104,11 @@ $\iint_{\Sigma_1}2x(y-z)dydz+(1-y^2)dzdx+(1+z^2)dxdy=\iint_{\Sigma_1}(1+0^2)dxdy
 
 **三，解答下列各题：共2小题，每题8分，共16分。**
 
-**1，试确定**$alpha$的值**，使得函数**![formula-object](assets/engineering-mathematical-analysis-2-034/image-060.png)在点![formula-object](assets/engineering-mathematical-analysis-2-034/image-061.png)处可微。
+**1，试确定**$alpha$的值**，使得函数**$\Omega$在点$f(x,y)=\begin{cases}(x^2+y^2)^\alpha \sin \frac{1}{x^2+y^2},(x,y)\neq (0,0)\\0,(x,y)=(0,0)\end{cases},$处可微。
 
 **解：因为可微必定偏导数存在，由偏导数的定义有**
 
-![formula-object](assets/engineering-mathematical-analysis-2-034/image-062.png)，……………………………………2分
+$\lim_{x\to 0}\frac{f(x,0)-f(0,0)}{x}=\lim_{x\to 0}\frac{x^{2\alpha}\sin\frac{1}{x^2}}{x}=\lim_{x\to 0}x^{2\alpha-1}\sin\frac{1}{x^2}$，……………………………………2分
 
 从上面的极限计算可知，要使得偏导数$f_x'(0,0)$存在，当且仅当有$2\alpha-1>0\Rightarrow\alpha>\frac{1}{2}$。
 
@@ -116,7 +116,7 @@ $\iint_{\Sigma_1}2x(y-z)dydz+(1-y^2)dzdx+(1+z^2)dxdy=\iint_{\Sigma_1}(1+0^2)dxdy
 
 ![formula-object](assets/engineering-mathematical-analysis-2-034/image-068.png)……………………………6分
 
-因此，当$\alpha>\frac{1}{2}$时，**函数**$f(x,y)$在点![formula-object](assets/engineering-mathematical-analysis-2-034/image-071.png)出可微。……………………………………………8分
+因此，当$\alpha>\frac{1}{2}$时，**函数**$f(x,y)$在点$(0,0)$出可微。……………………………………………8分
 
 2，求正项级数$\sum_{n=0}^{\infty}\frac{2n+1}{n!}$的和.
 
@@ -135,13 +135,13 @@ $=2\sum_{n=0}^{\infty}\frac{1}{n!}+\sum_{n=0}^{\infty}\frac{1}{n!}=3\sum_{n=0}^{
 
 所以$\frac{\partial x}{\partial y}.\frac{\partial y}{\partial z}.\frac{\partial z}{\partial x}=-\frac{F_y}{F_x}\cdot-\frac{F_z}{F_y}\cdot-\frac{F_x}{F_z}=-1$……………………………8分
 
-**2，**证明函数项级数![formula-object](assets/engineering-mathematical-analysis-2-034/image-082.png)在![formula-object](assets/engineering-mathematical-analysis-2-034/image-083.png)上一致收敛。
+**2，**证明函数项级数$\sum_{n=2}^{\infty}\frac{(-1)^n(1-e^{-nx})}{n^2+\sin x}$在$[0,+\infty)$上一致收敛。
 
-解：对任意![formula-object](assets/engineering-mathematical-analysis-2-034/image-084.png)，由$n2$，可得
+解：对任意$x\in [0,+\infty)$，由$n2$，可得
 
-![formula-object](assets/engineering-mathematical-analysis-2-034/image-086.png)。………………………………………………5分
+$\left|\frac{(-1)^n\left(1-e^{-nx}\right)}{n^2+\sin x}\right|=\left|\frac{1-e^{-nx}}{n^2+\sin x}\right|\leqslant\frac{1}{n^2-1}\leqslant\frac{1}{(n-1)^2}$。………………………………………………5分
 
-而数项级数$\sum_{n=2}^{\infty}\frac{1}{(n-1)^2}$收敛.  由优级数判别法,  函数项级数![formula-object](assets/engineering-mathematical-analysis-2-034/image-088.png)在![formula-object](assets/engineering-mathematical-analysis-2-034/image-089.png)上一致收敛。……………………………………………………………………………………………………8分
+而数项级数$\sum_{n=2}^{\infty}\frac{1}{(n-1)^2}$收敛.  由优级数判别法,  函数项级数$\sum_{n=2}^{\infty}\frac{(-1)^n(1-e^{-nx})}{n^2+\sin x}$在![formula-object](assets/engineering-mathematical-analysis-2-034/image-089.png)上一致收敛。……………………………………………………………………………………………………8分
 - **应用题：共1题，每题8分，共8分。**
 
 将正数9分成三个正数$x,y,z$之和，使得$u=x^{2}y^{3}z^{4}$最大。
@@ -150,6 +150,6 @@ $=2\sum_{n=0}^{\infty}\frac{1}{n!}+\sum_{n=0}^{\infty}\frac{1}{n!}=3\sum_{n=0}^{
 
 $L(x,y,z,\lambda)=x^{2}y^{3}z^{4}+\lambda(x+y+z-9)$………………………………………………………………2分
 
-![formula-object](assets/engineering-mathematical-analysis-2-034/image-093.png)……………………………………………………………………5分
+$\begin{cases}L'_x=2xy^3z^4+\lambda =0\\L'_y=3x^2y^2z^4+\lambda =0\\L'_z=4x^2y^3z^3+\lambda =0\\L'_\lambda =x+y+z-9=0\end{cases}\Rightarrow \begin{cases}x=2\\y=3\\z=4\end{cases}$……………………………………………………………………5分
 
 **为唯一驻点。又是实际问题，所以一定存在最值。故最大值为**$u_{\max}=2^{2}3^{3}4^{4}=27648$。…..…8分

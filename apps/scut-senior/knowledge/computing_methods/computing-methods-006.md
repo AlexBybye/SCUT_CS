@@ -91,7 +91,7 @@ $$
 
 我最终算得的结果是x1=1/2, x2=-1/2, x3=3/2，其中算出来的LU矩阵分别是：
 
-L=![formula-object](assets/computing-methods-006/image-002.png)    U=$\left[\begin{array}{ccc}2&1&-1\\-3&5&12\end{array}\right]$
+L=$\begin{bmatrix}1&&\\2&1&\\3&-2&1\end{bmatrix}$    U=$\left[\begin{array}{ccc}2&1&-1\\-3&5&12\end{array}\right]$
 
 <!-- question: computing-methods-006-Q11 -->
 
@@ -140,7 +140,7 @@ $$
 
 我最终算得的结果是：
 
-方程组为：![formula-object](assets/computing-methods-006/image-011.png)
+方程组为：$\begin{cases}x_1\sum t_1\times t_1+x_2\sum t_1\times t_2=\sum t_1\times y\\x_1\sum t_1\times t_2+x_2\sum t_2\times t_2=\sum t_2\times y\end{cases}$
 
 计算值并代入：$\begin{cases}15x_1+x_2=42\\x_1+114x_2=98\end{cases}$
 

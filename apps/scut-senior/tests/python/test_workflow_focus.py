@@ -11,7 +11,6 @@ from scut_senior_api.adapters.byok import (
     DEFAULT_BYOK_TEMPERATURE,
     _build_byok_request,
 )
-from scut_senior_api.adapters.mock import MockModelGateway
 from scut_senior_api.adapters.openrouter import _build_structured_request
 from scut_senior_api.config import Settings
 from scut_senior_api.contracts import WorkflowRunRequest
@@ -167,7 +166,7 @@ def test_openrouter_and_byok_share_the_same_workflow_focus_directive(
         )
 
 
-def test_answer_mode_and_tone_change_both_provider_prompts_and_mock_output() -> None:
+def test_answer_mode_and_tone_change_both_provider_prompts() -> None:
     concise = _request(
         "knowledge_qa",
         {"question": "什么是矩阵的秩？"},
@@ -206,13 +205,6 @@ def test_answer_mode_and_tone_change_both_provider_prompts_and_mock_output() -> 
         assert "可用行内 `$...$`" in concise_system
         assert "所有数学公式必须独占一行" not in concise_system
 
-    mock = MockModelGateway()
-    concise_answer = mock.generate(concise, []).repository_answer
-    step_answer = mock.generate(step_by_step, []).repository_answer
-    assert concise_answer != step_answer
-    assert "`concise`" in concise_answer
-    assert "`senior_student`" in step_answer
-
 
 @pytest.mark.parametrize(
     ("tone", "directive_markers"),
@@ -231,7 +223,7 @@ def test_answer_mode_and_tone_change_both_provider_prompts_and_mock_output() -> 
         ),
     ],
 )
-def test_tone_is_a_safe_visible_markdown_contract_in_prompt_and_mock(
+def test_tone_is_a_safe_visible_markdown_contract_in_prompt(
     tone: str,
     directive_markers: tuple[str, ...],
 ) -> None:
@@ -243,7 +235,6 @@ def test_tone_is_a_safe_visible_markdown_contract_in_prompt_and_mock(
     )
 
     directive = build_response_control_directive(request)
-    answer = MockModelGateway().generate(request, []).repository_answer
     callout = build_tone_visible_callout(request.tone)
 
     assert all(marker in directive for marker in directive_markers)
@@ -254,8 +245,6 @@ def test_tone_is_a_safe_visible_markdown_contract_in_prompt_and_mock(
     assert "数学公式都必须独占一个 Markdown 段落，并用 `$$...$$` 包裹" in directive
     assert "[S#]" in directive
     assert directive.count(callout) == 1
-    assert answer.count(callout) == 1
-    assert answer.index("## 结论") < answer.index(callout) < answer.index("## 例子")
 
 
 @pytest.mark.parametrize(
@@ -292,89 +281,6 @@ def test_visible_tone_callout_is_enforced_once_without_touching_math_or_citation
     assert "[S1]" in normalized
     assert "$$\\operatorname{rank}(A)=2$$" in normalized
     assert normalized.index("## 结论") < normalized.index(expected) < normalized.index("## 要点")
-
-
-@pytest.mark.parametrize(
-    ("answer_mode", "expected_sections", "expects_callout"),
-    [
-        ("concise", (), False),
-        ("detailed", ("## 结论", "## 原理与依据", "## 易错点或适用边界"), True),
-        ("example", ("## 结论", "## 例子", "## 从例子得到的判断"), True),
-        ("step_by_step", ("## 步骤", "## 结论"), True),
-    ],
-)
-def test_tone_changes_visible_callout_without_changing_answer_mode_sections(
-    answer_mode: str,
-    expected_sections: tuple[str, ...],
-    expects_callout: bool,
-) -> None:
-    answers = {}
-    requests = {}
-    for tone in ("teaching_assistant", "senior_student", "study_partner"):
-        request = _request(
-            "knowledge_qa",
-            {"question": "什么是矩阵的秩？"},
-            answer_mode=answer_mode,
-            tone=tone,
-        )
-        requests[tone] = request
-        answers[tone] = MockModelGateway().generate(request, []).repository_answer
-
-    assert len(set(answers.values())) == 3
-    for tone, answer in answers.items():
-        headings = tuple(
-            line for line in answer.splitlines() if line.startswith("## ")
-        )
-        callout = build_tone_visible_callout(requests[tone].tone)
-        assert headings == expected_sections
-        assert answer.count(callout) == int(expects_callout)
-        if expects_callout:
-            assert (
-                answer.index(expected_sections[0])
-                < answer.index(callout)
-                < answer.index(expected_sections[1])
-            )
-
-
-@pytest.mark.parametrize(
-    ("answer_mode", "required_sections"),
-    [
-        ("concise", ("Fixture 已接收",)),
-        ("detailed", ("## 原理与依据", "## 易错点或适用边界")),
-        ("example", ("## 例子", "## 从例子得到的判断")),
-        ("step_by_step", ("## 步骤", "1. **目的：**")),
-    ],
-)
-def test_mock_model_visibly_exercises_each_answer_mode(
-    answer_mode: str,
-    required_sections: tuple[str, ...],
-) -> None:
-    request = _request(
-        "knowledge_qa",
-        {"question": "什么是矩阵的秩？"},
-        answer_mode=answer_mode,
-    )
-
-    answer = MockModelGateway().generate(
-        request,
-        [
-            RetrievedSource(
-                chunk_id="fixture:p1:c01",
-                course_id="linear_algebra",
-                source_id="fixture",
-                source_title="合成线性代数资料",
-                text="矩阵的秩可以由主元个数判断。",
-                locator_type="page",
-                locator_start=1,
-                locator_end=1,
-                question_id=None,
-                heading_path=(),
-            )
-        ],
-    ).repository_answer
-
-    assert all(section in answer for section in required_sections)
-    assert "确定性 Mock 回答" in answer
 
 
 @pytest.mark.parametrize(

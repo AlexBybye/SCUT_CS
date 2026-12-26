@@ -48,30 +48,30 @@ locator_type: none
 
 4．幂级数$\sum_{n=1}^\infty(-1)^{n-1}\frac{(x-1)^n}{n}$的收敛域是    （        ）
 
-| A | $(0,2)$ | B | ![formula-object](assets/engineering-mathematical-analysis-2-016/image-024.png) | C | ![formula-object](assets/engineering-mathematical-analysis-2-016/image-025.png) | D | $0,2$ |
+| A | $(0,2)$ | B | $(0,2]$ | C | $[0,2)$ | D | $0,2$ |
 |---|---|---|---|---|---|---|---|
 
-5.  设![formula-object](assets/engineering-mathematical-analysis-2-016/image-027.png)，而![formula-object](assets/engineering-mathematical-analysis-2-016/image-028.png)，其中![formula-object](assets/engineering-mathematical-analysis-2-016/image-029.png)，则$S\left(-\frac{1}{2}\right)\equiv$（          ）
+5.  设$f(x)=x^{2}\quad (0\leq x<1)$，而$S(x)=\sum_{n=1}^{\infty}b_n\sin n\pi x(-\infty <x<+\infty)$，其中$b_n=2\int_{0}^{1}f(x)\sin n\pi xdx(n=1,2,\cdots)$，则$S\left(-\frac{1}{2}\right)\equiv$（          ）
 
 | A | $\frac{1}{2}$ | B | $\frac{1}{4}$ | C | $\frac{1}{4}$ | D | $\frac{1}{2}$ |
 |---|---|---|---|---|---|---|---|
 
 二、**填空题**（每小题3分，共15分）
   - 微分方程$y^{(4)}-y=0$的通解为                                           ；
-  - 函数![formula-object](assets/engineering-mathematical-analysis-2-016/image-036.png)处沿该点梯度方向的方向导数为            ；
-  - 交换积分的顺序，则![formula-object](assets/engineering-mathematical-analysis-2-016/image-037.png)                                 ；
+  - 函数$z=2x^2+y^2\text{在点}(1,1)$处沿该点梯度方向的方向导数为            ；
+  - 交换积分的顺序，则$\int_{1}^{e}dx\int_{0}^{\ln x}f(x,y)dy=$                                 ；
   - 设$\sum:x^2+y^2+z^2=a^2,$，则$\iint_{\Sigma}(x+y+z)^2dS=$               ；
-  - 设幂级数$\sum_{n=1}^{\infty}a_nx^n$的收敛半径为$3$，则幂级数![formula-object](assets/engineering-mathematical-analysis-2-016/image-042.png)的收敛区间为                    ．
+  - 设幂级数$\sum_{n=1}^{\infty}a_nx^n$的收敛半径为$3$，则幂级数$\sum_{n=1}^{\infty}na_n(x-1)^{n+1}$的收敛区间为                    ．
 
 三、**计算题**（每小题10分，共50分）
 
 1.    设函数$f(u)$具有二阶连续导数，而$z=f(e^xsiny)$满足方程$\frac{\partial^2z}{\partial x^2}+\frac{\partial^2z}{\partial y^2}=e^{2x}z$，求$f(u)$。
 
-2.  计算三重积分$I=\iiint_{\Omega}(x+z)dV,$，其中![formula-object](assets/engineering-mathematical-analysis-2-016/image-048.png)是由曲面$z=\sqrt{x^{2}+y^{2}}$与曲面$z=\sqrt{1-x^2-y^2}$所围成的区域。
+2.  计算三重积分$I=\iiint_{\Omega}(x+z)dV,$，其中$\Omega$是由曲面$z=\sqrt{x^{2}+y^{2}}$与曲面$z=\sqrt{1-x^2-y^2}$所围成的区域。
 
-3.    设![formula-object](assets/engineering-mathematical-analysis-2-016/image-051.png)内有连续导数，$L$是从点$A\left(\begin{array}{cc}3&2\\3&3\end{array}\right)$到点$B(12)$的直线段，计算曲线积分$I=\int_L\frac{1+y^2f(xy)}{y}dx+\frac{x}{y^2}[y^2f(xy)-1]dy$。
+3.    设$f(x)\text{在}(-\infty,+\infty)$内有连续导数，$L$是从点$A\left(\begin{array}{cc}3&2\\3&3\end{array}\right)$到点$B(12)$的直线段，计算曲线积分$I=\int_L\frac{1+y^2f(xy)}{y}dx+\frac{x}{y^2}[y^2f(xy)-1]dy$。
 
-4.    设![formula-object](assets/engineering-mathematical-analysis-2-016/image-056.png)是锥面$z=\sqrt{x^{2}+y^{2}}$被平面$Z=0$及$z=1$所截部分的下侧，计算第二类曲面积分$I=\iint_{\Sigma}xdydz+ydzdx+(z^2-2z)dxdy$
+4.    设$\Sigma$是锥面$z=\sqrt{x^{2}+y^{2}}$被平面$Z=0$及$z=1$所截部分的下侧，计算第二类曲面积分$I=\iint_{\Sigma}xdydz+ydzdx+(z^2-2z)dxdy$
 
 5.    求幂级数$\sum_{n=1}^{\infty}\frac{2n+1}{n!}x^{2n}$的和函数。
 

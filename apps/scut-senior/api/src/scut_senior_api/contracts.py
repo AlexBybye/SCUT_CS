@@ -337,7 +337,7 @@ class ConversationSummary(ContractModel):
     created_at: datetime
     updated_at: datetime
     expires_at: datetime
-    mock_only: Literal[True] = True
+    mock_only: bool = False
 
 
 class AnswerBlock(ContractModel):
@@ -501,6 +501,9 @@ class TraceSafeResult(ContractModel):
     # never enters Trace.
     review_path: TraceCode | None = None
     sample_years: list[Annotated[int, Field(ge=1, le=9999)]] | None = None
+    a3_parent_id: UUID | None = None
+    a3_keys: list[Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]] | None = Field(default=None, max_length=8)
+    a3_statuses: list[Literal["supported", "missing", "unknown", "conflict"]] | None = Field(default=None, max_length=6)
     reason_code: TraceCode | None = None
     candidate_count: Annotated[int | None, Field(ge=0)] = None
     accepted_count: Annotated[int | None, Field(ge=0)] = None
@@ -526,7 +529,7 @@ class ModelMetadata(ContractModel):
     provider_id: str
     model_id: str
     billing_label: str
-    mock_only: bool
+    mock_only: bool = False
 
 
 class WorkflowResult(ContractModel):
@@ -764,7 +767,7 @@ class TemporaryMaterialRecord(ContractModel):
     content_sha256: str
     created_at: datetime
     expires_at: datetime
-    mock_only: Literal[True] = True
+    mock_only: bool = False
 
 
 class TemporaryMaterialDetail(TemporaryMaterialRecord):
@@ -887,7 +890,7 @@ class ContributionRecord(ContractModel):
     created_at: datetime
     updated_at: datetime
     expires_at: datetime
-    mock_only: Literal[True] = True
+    mock_only: bool = False
     github_email: str | None = None
     workflow_type: WorkflowType | None = None
     run_id: UUID | None = None

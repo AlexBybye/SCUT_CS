@@ -5,6 +5,7 @@ import json
 import threading
 from dataclasses import dataclass
 from pathlib import Path
+from time import perf_counter
 from typing import Any, Literal, Sequence
 
 from scut_senior_worker.corpus_builder import (
@@ -20,10 +21,11 @@ from scut_senior_worker.corpus_builder import (
 from ..bm25f import BM25FIndex
 from ..embedding import EmbeddingProvider
 from ..fusion import reciprocal_rank_fusion
-from ..ports import CapabilityUnavailable, RetrievalBatch, RetrievedSource
+from ..ports import CapabilityUnavailable, RetrievalBatch, RetrievedSource, fingerprint
 from ..query_variants import build_query_variants
 from ..retrieval_anchors import find_exact_anchor_matches
-from ..rule_rerank import protected_rrf_rerank, rule_rerank
+from ..rule_rerank import hybrid_rank, protected_rrf_rerank, rule_rerank
+from ..study_retrieval import alias_query
 from ..vector_store import VectorStore
 from ..vector_search import VectorSnapshotCache, VectorSnapshotKey
 
@@ -45,7 +47,7 @@ class _CourseSearchInput:
 
 
 class LocalCorpusRetrievalGateway:
-    """Deterministic lexical retrieval over one validated active course index."""
+    """Version-bound lexical and dense retrieval over validated course packs."""
 
     def __init__(
         self,
@@ -56,9 +58,10 @@ class LocalCorpusRetrievalGateway:
         embedding: EmbeddingProvider | None = None,
         vector_search_engine: Literal["scalar", "matrix"] = "matrix",
         vector_snapshot_cache_bytes: int = 256 * 1024 * 1024,
-        ranking_strategy: Literal["lexical_first_v1", "protected_rrf_v1"] = (
-            "lexical_first_v1"
+        ranking_strategy: Literal["lexical_first_v1", "protected_rrf_v1", "hybrid_v2"] = (
+            "hybrid_v2"
         ),
+        ledger: Any | None = None,
     ):
         if isinstance(limit, bool) or not 1 <= limit <= 20:
             raise ValueError("local corpus retrieval limit must be between 1 and 20")
@@ -68,9 +71,9 @@ class LocalCorpusRetrievalGateway:
             raise ValueError("local corpus retrieval min score must be >= 0")
         if vector_search_engine not in {"scalar", "matrix"}:
             raise ValueError("vector search engine must be scalar or matrix")
-        if ranking_strategy not in {"lexical_first_v1", "protected_rrf_v1"}:
+        if ranking_strategy not in {"lexical_first_v1", "protected_rrf_v1", "hybrid_v2"}:
             raise ValueError(
-                "ranking strategy must be lexical_first_v1 or protected_rrf_v1"
+                "ranking strategy must be lexical_first_v1, protected_rrf_v1 or hybrid_v2"
             )
         self.store_root = store_root.resolve()
         self.limit = limit
@@ -81,6 +84,10 @@ class LocalCorpusRetrievalGateway:
         self.embedding = embedding
         self.vector_search_engine = vector_search_engine
         self.ranking_strategy = ranking_strategy
+        # Optional gateway-boundary cost recorder (P05). ``None`` keeps the
+        # gateway silent; when set it sees exactly one row per real search
+        # call — a two-legged (lexical + dense) search is one gateway search.
+        self.ledger = ledger
         self._vector_snapshots = VectorSnapshotCache(
             max_bytes=vector_snapshot_cache_bytes
         )
@@ -94,6 +101,8 @@ class LocalCorpusRetrievalGateway:
         # are immutable, so a cached index stays valid until activation/rollback
         # moves the pointer to a different version).
         self._index_cache: dict[str, tuple[str, BM25FIndex]] = {}
+        # Only hints for fast location; never cache authorization or reuse text.
+        self._chunk_hints: dict[str, str] = {}
 
     def _load_active_course(
         self, course_id: str, *, pointer: dict[str, Any] | None = None
@@ -152,7 +161,93 @@ class LocalCorpusRetrievalGateway:
             raise _unavailable() from None
         return True
 
-    def search(self, course_ids: list[str], query: str) -> RetrievalBatch:
+    def reopen(self, course_id: str, corpus_version: str, pack_version: str | None,
+               keys: list[str]) -> RetrievalBatch | None:
+        started = perf_counter()
+        batch = None
+        try:
+            batch = self._reopen(course_id, corpus_version, pack_version, keys)
+            return batch
+        finally:
+            if self.ledger is not None:
+                self.ledger.record(kind="reread", phase="a3", success=batch is not None,
+                                   attempts=1, elapsed_ms=int((perf_counter()-started)*1000),
+                                   details={"chunk_keys": list(keys)})
+
+    def _reopen(self, course_id, corpus_version, pack_version, keys) -> RetrievalBatch | None:
+        """Read the current authorized pack again without ranking or embedding."""
+        if not keys or len(keys) > 8 or len(set(keys)) != len(keys):
+            return None
+        pointer = _load_active(self.store_root)
+        current = self._load_active_course(course_id, pointer=pointer)
+        if (current["corpus_version"] != corpus_version
+                or _load_course_pack_version(self.store_root, corpus_version, course_id) != pack_version):
+            return None
+        batch = RetrievalBatch((), corpus_version, pack_version)
+        wanted = set(keys)
+        with self._cache_lock:
+            hints = {self._chunk_hints.get(key) for key in keys}
+        found = {}
+        for raw in current["chunks"]:
+            if None not in hints and raw["chunk_id"] not in hints:
+                continue
+            source = _source_from_chunk(raw, course_id)
+            key = fingerprint(batch, source)
+            if key in wanted:
+                if key in found:
+                    return None
+                found[key] = source
+        if (wanted != set(found) or
+                _active_pointer_key(_load_active(self.store_root)) != _active_pointer_key(pointer)):
+            return None
+        return RetrievalBatch(tuple(found[k] for k in keys), corpus_version, pack_version)
+
+    def search(self, course_ids: list[str], query: str, *, original: str = "") -> RetrievalBatch:
+        started = perf_counter()
+        success = False
+        error_name: str | None = None
+        details: dict[str, Any] = {
+            "courses": len(course_ids),
+            "query_chars": len(query),
+        }
+        try:
+            batch = self._search_impl(course_ids, query, details, original=original)
+        except Exception as exc:  # noqa: BLE001 - the attempt row must survive
+            error_name = type(exc).__name__
+            raise
+        else:
+            # Cache locations only. Even outside experiments, rereads should
+            # not hash the entire course. Every hit is checked against live text.
+            keys = [fingerprint(batch, s) for s in batch.sources]
+            if self.ledger is not None:
+                details["chunk_keys"] = keys
+            with self._cache_lock:
+                for key, src in zip(keys, batch.sources, strict=True):
+                    self._chunk_hints[key] = src.chunk_id
+                while len(self._chunk_hints) > 512:
+                    self._chunk_hints.pop(next(iter(self._chunk_hints)))
+            success = True
+            return batch
+        finally:
+            if self.ledger is not None:
+                # One two-legged (lexical + dense) search is ONE gateway search;
+                # lexical/dense sub-steps stay in details and are never priced
+                # as separate gateway rows. usage is None: this gateway is
+                # local-only and reports no token usage.
+                self.ledger.record(
+                    kind="gateway_search",
+                    phase="retrieval",
+                    success=success,
+                    attempts=1,
+                    elapsed_ms=int((perf_counter() - started) * 1000),
+                    usage=None,
+                    error=error_name,
+                    details=details,
+                )
+
+    def _search_impl(
+        self, course_ids: list[str], query: str, details: dict[str, Any], *, original: str = ""
+    ) -> RetrievalBatch:
         if (
             not course_ids
             or len(course_ids) != len(set(course_ids))
@@ -181,13 +276,33 @@ class LocalCorpusRetrievalGateway:
             item.course_id: build_query_variants(item.course_id, query)
             for item in inputs
         }
+        if original and original.strip() != query.strip():
+            for key, variants in variants_by_course.items():
+                # Share one active snapshot, index and embedding batch. The
+                # expansion dictionary never crowds out the student's words.
+                variants_by_course[key] = tuple(dict.fromkeys(
+                    (variants[0], original.strip(), *variants[1:])
+                ))[:3]
+        details["query_variants"] = sum(
+            len(variants) for variants in variants_by_course.values()
+        )
         vectors_by_query = self._embed_request_variants(variants_by_course.values())
+        details["dense_embed_batches"] = 1 if self.embedding is not None else 0
+        details["lexical_subsearches"] = sum(
+            len(_lexical_variants(item.course_id, query, original, variants_by_course[item.course_id]))
+            if self.ranking_strategy == "hybrid_v2" else len(variants_by_course[item.course_id])
+            for item in inputs
+        )
+        details["ranking"] = self.ranking_strategy
+        ranks = []
+        details["legs"] = ranks
         batches = [
             self._search_course(
                 item,
                 query,
                 variants_by_course[item.course_id],
                 vectors_by_query,
+                ranks, original=original,
             )
             for item in inputs
         ]
@@ -253,17 +368,20 @@ class LocalCorpusRetrievalGateway:
         query: str,
         query_variants: tuple[str, ...],
         vectors_by_query: dict[str, list[float]],
+        ranks: list | None = None, *, original: str = "",
     ) -> list[RetrievedSource]:
         sources = list(item.sources)
         bm25f_index = self._load_index(item.course_id, item.corpus_version, sources)
         source_by_id = {source.chunk_id: source for source in sources}
+        lexical_variants = (_lexical_variants(item.course_id, query, original, query_variants)
+                            if self.ranking_strategy == "hybrid_v2" else query_variants)
         lexical_lists = [
             [
                 chunk_id
                 for score, chunk_id in bm25f_index.score(variant)
                 if score >= self.min_score
             ][:50]
-            for variant in query_variants
+            for variant in lexical_variants
         ]
         lexical_ranked = (
             reciprocal_rank_fusion(lexical_lists, top_n=50)
@@ -279,7 +397,14 @@ class LocalCorpusRetrievalGateway:
             if self.embedding is not None
             else []
         )
-        if self.ranking_strategy == "protected_rrf_v1":
+        if self.ranking_strategy == "hybrid_v2":
+            anchors = {m.chunk_id for m in find_exact_anchor_matches(original or query, sources)}
+            # Original dates take precedence over dates introduced by a rewrite.
+            rank_query = (original[:400] + " " + query) if original else query
+            selected_ids = hybrid_rank(
+                rank_query, source_by_id, lexical_ranked, dense_ranked, anchors, self.limit
+            )
+        elif self.ranking_strategy == "protected_rrf_v1":
             protected_ids = {
                 match.chunk_id for match in find_exact_anchor_matches(query, sources)
             }
@@ -296,6 +421,15 @@ class LocalCorpusRetrievalGateway:
                 protected_ids=bm25f_index.exact_match_ids(query),
                 limit=self.limit,
             )
+        if ranks is not None:
+            ranks.append({
+                "lexical": len(lexical_ranked), "dense": len(dense_ranked),
+                "selected_ranks": [
+                    [leg.index(k) + 1 if k in leg else None
+                     for leg in (lexical_ranked, dense_ranked)]
+                    for k in selected_ids
+                ],
+            })
         return [
             source_by_id[chunk_id]
             for chunk_id in selected_ids
@@ -472,3 +606,11 @@ def _unavailable() -> CapabilityUnavailable:
         "retrieval",
         "local corpus is unavailable, invalid, or the requested course is disabled",
     )
+
+
+def _lexical_variants(course_id: str, query: str, original: str, variants: tuple[str, ...]) -> tuple[str, ...]:
+    combined = " ".join(dict.fromkeys(part.strip() for part in (query, original) if part.strip()))
+    expanded = alias_query(combined, course_id)
+    if expanded == combined or expanded in variants:
+        return variants
+    return (*variants[:2], expanded)

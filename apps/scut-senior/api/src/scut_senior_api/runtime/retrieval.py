@@ -16,8 +16,10 @@ from time import perf_counter
 from ..action_registry import ACTION_REGISTRY
 from ..config import Settings
 from ..contracts import TraceEvent, TraceEventStatus, WorkflowRunRequest
-from ..ports import ConversationTurn, RetrievedSource, RetrievalBatch, RetrievalGateway, WorkflowRepository
+from ..ports import fingerprint, ConversationTurn, RetrievedSource, RetrievalBatch, RetrievalGateway, WorkflowRepository
 from .errors import ContractConflict
+from .selection import StudyPlanner
+from ..thesis.evidence import Plan
 
 
 TraceSink = Callable[..., TraceEvent]
@@ -61,6 +63,8 @@ class RetrievalCoordinator:
         record_action: ActionRecorder,
         record_observation: ObservationRecorder,
         optional_work_allowed: OptionalWorkAllowed,
+        plan: Plan | None = None,
+        selection: StudyPlanner | None = None,
     ) -> RetrievalOutcome:
         """Return only course-authorized, version-bound evidence sources."""
 
@@ -68,15 +72,96 @@ class RetrievalCoordinator:
         course_pack_version = initial_course_pack_version
         generation_decision_ready = False
         started = perf_counter()
-        retrieval_batch = self.retrieval.search(course_ids, retrieval_query)
+        targeted = plan is not None and plan.action in {"reuse", "supplement"}
+        study = selection.choice if selection else None
+        if study and study.route in {"direct", "clarify"}:
+            selection.executed = study.route
+            if study.clarify:
+                record_action("ask_clarification")
+            self.trace(node="local_corpus_retrieval", status=TraceEventStatus.SKIPPED,
+                       result={"reason_code": study.route})
+            return RetrievalOutcome((), "not-requested", None, study.route == "direct")
+        def search_current():
+            if study:
+                return self.retrieval.search(course_ids, retrieval_query,
+                                             original=request.workflow_payload.question.strip()[:1200])
+            return self.retrieval.search(course_ids, retrieval_query)
+
+        if selection:
+            selection.executed = "search"
+        if selection and selection.reference:
+            if targeted or len(course_ids) != 1 or self.settings.thesis_arm is not None:
+                raise ContractConflict("invalid evidence scope")
+            ref = selection.reference
+            batch = self.retrieval.reopen(course_ids[0], ref.corpus_version, ref.pack_version,
+                                          list(ref.reference_keys))
+            record_action("reopen_evidence")
+            record_observation()
+            self.trace(node="study_reopen", result={"hit_count": len(batch.sources) if batch else 0})
+            if batch:
+                _assert_authorized_sources(list(batch.sources), course_ids)
+                if (batch.corpus_version != ref.corpus_version or batch.course_pack_version != ref.pack_version
+                        or tuple(fingerprint(batch, s) for s in batch.sources) != ref.reference_keys):
+                    raise ContractConflict("reopened evidence mismatch")
+            if batch and study.route == "revisit":
+                retrieval_batch = batch
+                selection.executed = "revisit"
+            else:
+                decide("retrieve", "retrieve")
+                fresh = search_current()
+                record_action("retrieve")
+                retrieval_batch = fresh
+                if batch:
+                    extra = self._resolve_rewrite_batch(
+                        fresh, corpus_version=batch.corpus_version, course_pack_version=batch.course_pack_version)
+                    _assert_authorized_sources(extra, course_ids)
+                    combined = dedupe_sources([*batch.sources[:4], *extra, *batch.sources[4:]])[:8]
+                    retrieval_batch = RetrievalBatch(tuple(combined), batch.corpus_version, batch.course_pack_version)
+                    selection.executed = "extend"
+        elif targeted:
+            if self.settings.thesis_arm != "A3" or len(course_ids) != 1 or not plan.batch:
+                raise ContractConflict("invalid evidence plan")
+            _assert_authorized_sources(list(plan.batch.sources), course_ids)
+            retrieval_batch = plan.batch
+            if retrieval_batch.sources:
+                # The assessment may have waited on a provider. Recheck the
+                # active pack before passing any previous text to generation.
+                verified = self.retrieval.reopen(
+                    course_ids[0], retrieval_batch.corpus_version, retrieval_batch.course_pack_version,
+                    [fingerprint(retrieval_batch, src) for src in retrieval_batch.sources],
+                )
+                if verified != retrieval_batch:
+                    raise ContractConflict("reuse evidence changed during assessment")
+            if plan.action == "supplement":
+                fresh = self.retrieval.search(course_ids, plan.query)
+                record_action("retrieve_with_query_rewrite")
+                extra = self._resolve_rewrite_batch(
+                    fresh, corpus_version=plan.batch.corpus_version,
+                    course_pack_version=plan.batch.course_pack_version,
+                )
+                _assert_authorized_sources(extra, course_ids)
+                # Preserve both sides of the support relation under the eight-source cap.
+                merged = dedupe_sources([*plan.batch.sources, *extra])[:8]
+                retrieval_batch = RetrievalBatch(tuple(merged), fresh.corpus_version, fresh.course_pack_version)
+                self.trace(node="a3_supplement_result", result={
+                    "hit_count": len(extra), "accepted_count": len(merged)-len(plan.batch.sources),
+                })
+            elif not retrieval_batch.sources:
+                raise ContractConflict("empty evidence reuse")
+        else:
+            retrieval_batch = search_current()
+            record_action("retrieve")
         sources, corpus_version, course_pack_version = self._resolve_batch(
             retrieval_batch,
             corpus_version=corpus_version,
             course_pack_version=course_pack_version,
         )
-        record_action("retrieve")
         if (
-            self.settings.agent_decision_mode in {"rule", "shadow"}
+            not targeted
+            and not re.match(r"^(?:换个问题|换个话题|换一道|另问|转到)", retrieval_query.strip())
+            and not study
+            and (self.settings.agent_decision_mode in {"rule", "shadow"}
+                 or self.settings.agent_decision_mode == "model")
             and (not sources or is_followup_reference_query(retrieval_query))
             and history
             and not has_exam_plan
@@ -120,7 +205,8 @@ class RetrievalCoordinator:
                             },
                         )
                     else:
-                        sources = dedupe_sources([*sources, *context_sources])[:8]
+                        # Avoid burying the contextual match behind five ambiguous hits.
+                        sources = dedupe_sources([*context_sources[:2], *sources, *context_sources[2:]])[:8]
                         record_action("retrieve_with_query_rewrite")
                         self.trace(
                             node="retrieval_context_carry",
@@ -133,7 +219,7 @@ class RetrievalCoordinator:
                         )
 
         private_search = getattr(self.repository, "list_private_knowledge_sources", None)
-        if callable(private_search):
+        if self.settings.thesis_arm is None and callable(private_search) and not (selection and selection.executed == "revisit"):
             private_sources = private_search(user_id=user_id, course_ids=course_ids)
             sources.extend(_select_relevant_private_sources(retrieval_query, private_sources))
         _assert_authorized_sources(sources, course_ids)
@@ -141,24 +227,23 @@ class RetrievalCoordinator:
         record_observation()
 
         if (
-            self.settings.agent_decision_mode in {"model", "shadow", "deterministic"}
+            self.settings.agent_decision_mode in {"shadow", "deterministic"}
             and ACTION_REGISTRY.admits(request.workflow_type.value, "retrieve_with_query_rewrite", "post_retrieval")
         ):
             if optional_work_allowed():
+                phase = "post_retrieval"
                 next_action = decide(
-                    "post_retrieval",
+                    phase,
                     "generate_answer",
                     sources=sources,
                     allow_model=True,
                     accepted_actions=frozenset(ACTION_REGISTRY.allowed_actions(
-                        request.workflow_type.value, "post_retrieval"
+                        request.workflow_type.value, phase
                     )),
                 )
                 generation_decision_ready = next_action == "generate_answer"
                 if next_action == "retrieve_with_query_rewrite":
-                    rewritten_query = compose_agent_rewrite_query(
-                        retrieval_query, history, course_display_name
-                    )
+                    rewritten_query = compose_agent_rewrite_query(retrieval_query, history, course_display_name)
                     rewrite_started = perf_counter()
                     try:
                         rewritten_batch = self.retrieval.search(course_ids, rewritten_query)
@@ -195,7 +280,7 @@ class RetrievalCoordinator:
                             result={
                                 "hit_count": len(rewritten_sources),
                                 "candidate_count": len(sources),
-                                "rewritten_query": rewritten_query[:200],
+                                **({} if selection is not None else {"rewritten_query": rewritten_query[:200]}),
                             },
                         )
             else:
@@ -209,8 +294,9 @@ class RetrievalCoordinator:
                 )
 
         self._append_retrieval_trace(
-            sources=sources,
-            started=started,
+            sources=sources, started=started,
+            node="study_reused_sources" if selection and selection.executed == "revisit"
+            else "local_corpus_retrieval",
         )
         return RetrievalOutcome(
             sources=tuple(sources),
@@ -266,22 +352,13 @@ class RetrievalCoordinator:
         return list(retrieval_batch)
 
     def _append_retrieval_trace(
-        self, *, sources: list[RetrievedSource], started: float
+        self, *, sources: list[RetrievedSource], started: float, node: str = "local_corpus_retrieval"
     ) -> None:
-        retrieval_node = (
-            "local_corpus_retrieval"
-            if self.settings.retrieval_mode == "local_corpus"
-            else "fixture_retrieval"
-        )
+        retrieval_node = node
         self.trace(
             node=retrieval_node,
             duration_ms=_elapsed_ms(started),
             result={
-                **(
-                    {"mode": "synthetic_fixture_only"}
-                    if self.settings.retrieval_mode == "fixture"
-                    else {}
-                ),
                 "hit_count": len(sources),
                 "candidate_order": [f"S{index}" for index in range(1, len(sources) + 1)],
                 "sources": [
@@ -389,7 +466,7 @@ _CONTEXT_CARRY_QUERY_CHARS = 1_200
 _CONTEXT_CARRY_USER_TURNS = 2
 _FOLLOWUP_REFERENCE_RE = re.compile(
     r"(?:这道题|上一题|上题|这一步|上一步|第二步|第[一二三四五六七八九十0-9]+步|"
-    r"这个条件|上述条件|继续讲|重新讲|接着讲|第二种情况)"
+    r"这个条件|上述条件|继续讲|重新讲|接着讲|第二种情况|^(?:那它|它的|那这|改成|换句话|再举|刚才|前面))"
 )
 
 
@@ -402,16 +479,18 @@ def is_followup_reference_query(query: str) -> bool:
 def compose_context_carry_query(
     current_query: str, history: tuple[ConversationTurn, ...]
 ) -> str:
-    """Prepend bounded prior user turns to a follow-up retrieval query."""
+    """Retain the current question first and append the two latest user turns."""
 
     prior = [
         turn.content[:400]
         for turn in reversed(history)
         if turn.role == "user" and turn.content.strip()
-    ][-_CONTEXT_CARRY_USER_TURNS:]
+    ][:_CONTEXT_CARRY_USER_TURNS]
     if not prior:
         return ""
-    return " ".join([*reversed(prior), current_query])[:_CONTEXT_CARRY_QUERY_CHARS].strip()
+    # Preserve the current question even when the history is long.
+    context = " ".join(reversed(prior))
+    return (current_query + " " + context)[:_CONTEXT_CARRY_QUERY_CHARS].strip()
 
 
 def compose_agent_rewrite_query(
@@ -422,7 +501,7 @@ def compose_agent_rewrite_query(
     """Build the bounded query executed when the model selects rewrite."""
 
     base = compose_context_carry_query(current_query, history) or current_query
-    return f"{course_title} {base} 核心概念 典型题 易错点"[:_CONTEXT_CARRY_QUERY_CHARS].strip()
+    return f"{base} {course_title}"[:_CONTEXT_CARRY_QUERY_CHARS].strip()
 
 
 def _elapsed_ms(started: float) -> int:

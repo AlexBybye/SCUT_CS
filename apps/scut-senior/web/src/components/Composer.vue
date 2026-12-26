@@ -140,8 +140,8 @@ const pendingExamPlan = computed(() =>
           aria-label="模型"
         />
 
-        <span class="route-status" :class="{ 'is-manual': store.workflowRouteIsManual }">
-          {{ store.workflowRouteIsManual ? "已纠正" : "自动识别" }} · {{ store.activeWorkflow.label }}
+        <span v-if="store.workflowHasExtraFields" class="route-status is-manual">
+          {{ store.activeWorkflow.label }}
         </span>
 
         <button
@@ -151,11 +151,11 @@ const pendingExamPlan = computed(() =>
           aria-controls="composer-drawer"
           @click="store.drawerOpen = !store.drawerOpen"
         >
-          {{ store.drawerOpen ? "收起字段" : store.workflowHasExtraFields ? "补充字段" : "查看识别" }}
+          {{ store.drawerOpen ? "收起" : store.workflowHasExtraFields ? "编辑本轮资料" : "补充资料" }}
         </button>
       </div>
 
-      <!-- 抽屉：自动路由结果、纠正入口和 Workflow 专属字段。 -->
+      <!-- 抽屉：可选的结构化输入。 -->
       <Transition name="drawer-pop">
         <WorkflowDrawer v-if="store.drawerOpen" />
       </Transition>
@@ -187,13 +187,13 @@ const pendingExamPlan = computed(() =>
           id="user-input"
           v-model="store.userInput"
           rows="3"
-          placeholder="输入课程问题、题目、错题、复习需求，或粘贴临时材料。"
+          :placeholder="store.activeWorkflow.placeholder"
           :disabled="store.isRunning"
           @keydown="store.onComposerKeydown"
         ></textarea>
         <div class="composer-foot">
           <span class="composer-foot-hint">
-            Enter 运行，Shift + Enter 换行
+            Enter 发送，Shift + Enter 换行
           </span>
           <div class="composer-foot-acts">
             <button
@@ -219,7 +219,7 @@ const pendingExamPlan = computed(() =>
               :disabled="!store.canSubmitWorkflow"
               @click="store.submitWorkflow"
             >
-              {{ store.isPreviewingExamPlan ? "正在生成计划" : store.pendingExamPlan ? "已生成计划" : store.isRunning ? "正在运行" : store.selectedModelIsMock ? "运行 Mock" : "运行" }}
+              {{ store.isPreviewingExamPlan ? "正在生成计划" : store.pendingExamPlan ? "确认并开始" : store.isRunning ? "正在回答" : "发送" }}
             </button>
           </div>
         </div>

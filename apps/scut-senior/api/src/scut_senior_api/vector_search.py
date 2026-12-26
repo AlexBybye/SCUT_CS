@@ -57,7 +57,9 @@ class VectorSnapshot:
             )
         if not np.isfinite(queries).all():
             raise ValueError("query vectors must contain only finite values")
-        norms = np.linalg.vector_norm(queries, axis=1, keepdims=True)
+        # np.linalg.norm(2D, axis=1) == np.linalg.vector_norm (numpy>=2):
+        # use the long-standing form so numpy 1.x runtimes also work.
+        norms = np.linalg.norm(queries, axis=1, keepdims=True)
         normalized_queries = np.divide(
             queries,
             norms,
@@ -173,7 +175,7 @@ def load_vector_snapshot(key: VectorSnapshotKey, vector_file: Path) -> VectorSna
             raise ValueError("vector store contains non-finite values")
         matrix[index] = vector
         chunk_ids.append(chunk_id)
-    norms = np.linalg.vector_norm(matrix, axis=1, keepdims=True)
+    norms = np.linalg.norm(matrix, axis=1, keepdims=True)
     matrix = np.divide(matrix, norms, out=matrix, where=norms != 0.0)
     matrix.flags.writeable = False
     id_bytes = sum(len(chunk_id.encode("utf-8")) for chunk_id in chunk_ids)

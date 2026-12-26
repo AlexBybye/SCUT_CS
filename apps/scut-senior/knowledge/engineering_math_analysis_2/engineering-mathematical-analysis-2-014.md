@@ -31,7 +31,7 @@ locator_type: none
 
 **一、单项选择题**（每小题3分，共15分）
 
-1．下述函数中有可能成为二阶微分方程![formula-object](assets/engineering-mathematical-analysis-2-014/image-001.png)的通解的是（        ）
+1．下述函数中有可能成为二阶微分方程$f(x,y,y'')=0$的通解的是（        ）
 
 A．$C_{1}x+C_{2}y=0$；  				B．$y-C_1^2=e^x+C_2$；
 
@@ -47,11 +47,11 @@ A．$\int_{-1}^{0}\mathrm{d}x\int_{-x}^{1}f(x,y)\mathrm{d}y+\int_{0}^{1}\mathrm{
 
 C．$\int_{-1}^{0}\mathrm{d}x\int_{-x}^{1}f(x,y)\mathrm{d}y$；                                              D．$\int_{-1}^{1}\mathrm{d}x\int_{1-\sqrt{1-x^2}}^{x}f(x,y)\mathrm{d}y$．
 
-4．设![formula-object](assets/engineering-mathematical-analysis-2-014/image-019.png)是右半圆周$x^2+y^2=a^2,x0,a>0$，则曲线积分$\int_C(x+y)ds=$（        ）
+4．设$C$是右半圆周$x^2+y^2=a^2,x0,a>0$，则曲线积分$\int_C(x+y)ds=$（        ）
 
 A．$0$；                B．$2a^2$；              C．$a^2$；                  D．$4a$．
 
-5. 设![formula-object](assets/engineering-mathematical-analysis-2-014/image-026.png)，而![formula-object](assets/engineering-mathematical-analysis-2-014/image-027.png)，其中![formula-object](assets/engineering-mathematical-analysis-2-014/image-028.png)，则$S\left(-\frac{1}{2}\right)\equiv$（          ）
+5. 设$f(x)=x^2(0\leq x<1)$，而$S(x)=\sum_{n=1}^{\infty}b_n\sin n\pi x(-\infty<x<+\infty)$，其中$b_n=2\int_{0}^{1}f(x)\sin n\pi xdx(n=1,2,\cdots)$，则$S\left(-\frac{1}{2}\right)\equiv$（          ）
 
 A．$\frac{1}{2}$；              B．$\frac{1}{4}$![formula-object](assets/engineering-mathematical-analysis-2-014/image-032.png)；              C．$\frac{1}{4}$；              D．$\frac{1}{2}$．
 
@@ -59,21 +59,21 @@ A．$\frac{1}{2}$；              B．$\frac{1}{4}$![formula-object](assets/engi
 
 二、**填空题**（每小题3分，共15分）
   - 微分方程$yy''-y'^2=0$的通解为                                           ；
-  - 设![formula-object](assets/engineering-mathematical-analysis-2-014/image-036.png)，则![formula-object](assets/engineering-mathematical-analysis-2-014/image-037.png)                                   ；
-  - 设区域![formula-object](assets/engineering-mathematical-analysis-2-014/image-038.png)，则二重积分$\iint_{D}\sqrt{1-\sin^{2}x}dxdy=$             ；
-  - 已知曲线![formula-object](assets/engineering-mathematical-analysis-2-014/image-040.png)为$x^{2}+y^{2}=ax$，则曲线积分$\int_C\sqrt{x^2+y^2}ds=$                     ；
+  - 设$u=x+(y-1)\arcsin \frac{x}{y}$，则$\left.\frac{\partial u}{\partial x}\right|_{(1,2)}=$                                   ；
+  - 设区域$D:0\leq y\leq x,0\leq x\leq \pi$，则二重积分$\iint_{D}\sqrt{1-\sin^{2}x}dxdy=$             ；
+  - 已知曲线$C$为$x^{2}+y^{2}=ax$，则曲线积分$\int_C\sqrt{x^2+y^2}ds=$                     ；
   - 幂级数$\sum_{n=1}^{\infty}\frac{(x-2)^{n}}{n4^{n}}$的收敛域为                                              ．
 
 <!-- question: engineering-mathematical-analysis-2-014-Q2 -->
 
 三、**计算题**（每小题10分，共50分）
-- 计算三重积分$I=\iiint_{\Omega}(x^2+y^2+z^2)dV$，其中![formula-object](assets/engineering-mathematical-analysis-2-014/image-045.png)：$x^{2}+y^{2}+z^{2}\leq2z$．
+- 计算三重积分$I=\iiint_{\Omega}(x^2+y^2+z^2)dV$，其中$\Omega$：$x^{2}+y^{2}+z^{2}\leq2z$．
 
-2.设![formula-object](assets/engineering-mathematical-analysis-2-014/image-047.png)是锥面$z=\sqrt{x^{2}+y^{2}}$被平面$Z=0$及$z=1$所截部分的外侧，计算第二类曲面积分$I=\iint_{\Sigma}xdydz+ydzdx+(z^2-2z)dxdy$．
+2.设$\Sigma$是锥面$z=\sqrt{x^{2}+y^{2}}$被平面$Z=0$及$z=1$所截部分的外侧，计算第二类曲面积分$I=\iint_{\Sigma}xdydz+ydzdx+(z^2-2z)dxdy$．
 
 3.求幂级数$\sum_{n=0}^{\infty}(2n+1)x^n$的和函数，并据此求数项级数$\sum_{n=0}^{\infty}\frac{2n+1}{2^n}$的值．
 
-4.  求$a,b$的值，使得包含圆周$(x-1)^2+y^2=1$在其内部的椭圆![formula-object](assets/engineering-mathematical-analysis-2-014/image-056.png)有最小的面积．
+4.  求$a,b$的值，使得包含圆周$(x-1)^2+y^2=1$在其内部的椭圆$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1(a>0,b>0,a\neq b)$有最小的面积．
 
 <!-- question: engineering-mathematical-analysis-2-014-Q3 -->
 

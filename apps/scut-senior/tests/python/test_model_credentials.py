@@ -62,6 +62,7 @@ class MutableClock:
 def byok_settings(database_path: Path, *, master_key: str = MASTER_KEY_B64) -> Settings:
     return Settings(
         app_env="test",
+        model_mode="byok_only",
         identity_mode="github_oauth",
         storage_mode="sqlite",
         database_path=database_path,
@@ -170,21 +171,12 @@ def test_aesgcm_detects_tampering_and_binds_user_and_provider() -> None:
         )
 
 
-def test_mock_identity_cannot_manage_credentials_even_with_a_test_master_key(
+def test_anonymous_user_cannot_manage_credentials_even_with_a_test_master_key(
     tmp_path: Path,
 ) -> None:
-    app = create_app(
-        Settings(
-            app_env="test",
-            database_path=tmp_path / "mock.db",
-            byok_master_key=MASTER_KEY_B64,
-        )
-    )
+    app = create_app(byok_settings(tmp_path / "anonymous.db"))
     client = TestClient(app)
-
-    models = client.get("/api/v1/models").json()
-    assert models["byok_available"] is False
-    assert all(item["enabled"] is False for item in models["byok_providers"])
+    assert client.get("/api/v1/me").status_code == 401
     for method, url, payload in (
         ("get", "/api/v1/model-credentials", None),
         (

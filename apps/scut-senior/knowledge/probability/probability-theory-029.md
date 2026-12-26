@@ -17,7 +17,7 @@ locator_type: none
 | 得分 |  |  |  |  |  |  |  |  |  |
 | 评卷人 |  |  |  |  |  |  |  |  |  |
 
-**注意：** **![formula-object](assets/probability-theory-029/image-001.png)**
+**注意：** **$\Phi(1.67)=0.9525\quad \Phi(2.33)=0.99\quad \Phi(1.45)=0.926$**
 
 $$
 t_{0.975}(7)=2.3646t_{0.95}(7)=1.8946t_{0.975}(8)=2.3060t_{0.95}(8)=1.8595
@@ -29,15 +29,15 @@ $$
 
 **一、填空题（每空3分，共15分）。**
 
-1、设X服从参数为λ的泊松分布，且$E[(X-1)(X-2)]=1$，则![formula-object](assets/probability-theory-029/image-005.png)=
+1、设X服从参数为λ的泊松分布，且$E[(X-1)(X-2)]=1$，则$\lambda$=
 
-2、设![formula-object](assets/probability-theory-029/image-006.png)为来自总体$N(0,1)$的简单随机样本,$\overline{X}$为样本均值,$S^{2}$为样本方差,则$\frac{(n-1)X_1^2}{\sum_{i=2}^{n}X_i^2}$服从的分布是           .
+2、设$X_1,X_2,\cdots,X_n(n>2)$为来自总体$N(0,1)$的简单随机样本,$\overline{X}$为样本均值,$S^{2}$为样本方差,则$\frac{(n-1)X_1^2}{\sum_{i=2}^{n}X_i^2}$服从的分布是           .
 
-3、设随机变量$X$与$Y$相互独立,且均服从区间$[0,3]$上的均匀分布,则![formula-object](assets/probability-theory-029/image-014.png)![formula-object](assets/probability-theory-029/image-015.png)      .
+3、设随机变量$X$与$Y$相互独立,且均服从区间$[0,3]$上的均匀分布,则$P\{\max\{X,Y\}\leq 1\}=$      .
 
-4、设随机变量$X$和$Y$的数学期望分别为-2和2,方差分别为1和4,而相关系数为-0.5,则根据契比雪夫不等式![formula-object](assets/probability-theory-029/image-018.png)
+4、设随机变量$X$和$Y$的数学期望分别为-2和2,方差分别为1和4,而相关系数为-0.5,则根据契比雪夫不等式$P\{|X+Y|\leq 6\}\leq$
 
-5、设随机变量X1，X2，X3相互独立，其中X1在[0，6]上服从均匀分布，X2服从正态分布N（0，22），X3服从参数为![formula-object](assets/probability-theory-029/image-019.png)=3的泊松分布，记Y=X1－2X2+3X3，则D（Y）=
+5、设随机变量X1，X2，X3相互独立，其中X1在[0，6]上服从均匀分布，X2服从正态分布N（0，22），X3服从参数为$\lambda$=3的泊松分布，记Y=X1－2X2+3X3，则D（Y）=
 
 **二、（10分）**从5双尺码不同的鞋子中任取4只，求下列事件的概率：
 
@@ -63,7 +63,9 @@ $$
 
 **五、（15）**设随机变量$X$的概率密度为
 
-![formula-object](assets/probability-theory-029/image-039.png)
+$$
+\begin{cases}\frac{1}{2}&\text{当}-1<x<0\\\frac{1}{4}&\text{当}0\leq x<2\\0&\text{其他}\end{cases}
+$$
 
 令$Y=X^{2}$,$F(x,y)$为二维随机变量$(X,Y)$的分布函数.
 

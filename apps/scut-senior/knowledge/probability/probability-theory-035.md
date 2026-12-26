@@ -34,17 +34,17 @@ locator_type: none
 
 1.若*P*(*AB*)=0，则下述命题中正确的是（ B ）。
 
-A．*A*与*B*互不相容；                B. ![formula-object](assets/probability-theory-035/image-001.png) ；
+A．*A*与*B*互不相容；                B. $P(A\cup B)=P(A)+P(B)$ ；
 
 C. *A*与*B*相互独立；         D. $P(A)=0$或$P(B)=0.$
 
-2.设![formula-object](assets/probability-theory-035/image-004.png),且*X*与*Y*相互独立，则（  D      ）。
+2.设$X\sim N(0,2),Y\sim N(1,2)$,且*X*与*Y*相互独立，则（  D      ）。
 
 A.  $P(X+Y\leq0)=\frac{1}{2};$         B. $P(X-Y\leq1)=\frac{1}{2};$
 
-C．$P(X-Y\leq0)=\frac{1}{2};$	 D．![formula-object](assets/probability-theory-035/image-008.png)
+C．$P(X-Y\leq0)=\frac{1}{2};$	 D．$P(X+Y\leq 1)=\frac{1}{2}.$
 
-3.设总体![formula-object](assets/probability-theory-035/image-009.png)，$X_{1},X_{2}$是总体*X*的一个样本，令$Y=\frac{X_1}{|X_2|}$，则*Y*服从(    C      )。
+3.设总体$X\sim N(0,1)$，$X_{1},X_{2}$是总体*X*的一个样本，令$Y=\frac{X_1}{|X_2|}$，则*Y*服从(    C      )。
 
 A.正态分布；      B.$χ^{2}$分布；      C.*t*分布；      D. *F*分布.
 
@@ -56,7 +56,7 @@ A.$1-(F(1))^3;$         B. $1-(1-F(1))^3;$       C. $(F(1))^3;$       D. $(1-F(1
 
 A. $\frac{1}{2\sqrt{\pi}}e^{-y^{2}/16}$；       B. $\frac{1}{4\sqrt{\pi}}e^{-y^{2}/16}$；      C. $\frac{1}{2\sqrt{\pi}}e^{-y^{2}/8}$；            D. $\frac{1}{2\sqrt{2\pi}}e^{-\frac{y^{2}}{8}}$.
 
-6. 设随机变量*X*服从*t*分布*t*(*n*)，对给定的$\alpha(0<\alpha<1)$，数$t_{\alpha}(n)$满足$P(X>t_{\alpha}(n))=\alpha$，若![formula-object](assets/probability-theory-035/image-030.png)，则*x*等于(  A  )。
+6. 设随机变量*X*服从*t*分布*t*(*n*)，对给定的$\alpha(0<\alpha<1)$，数$t_{\alpha}(n)$满足$P(X>t_{\alpha}(n))=\alpha$，若$P(|X|\leqslant x)=\alpha$，则*x*等于(  A  )。
 
 A．$t_{\frac{1-\alpha}{2}}(n)$ ;       B. $t_{1-\frac{\alpha}{2}}(n)$ ;           C. $t_{\alpha/2}(n)$ ;            D.  $t_{1-\alpha}(n).$
 
@@ -68,13 +68,13 @@ A．$t_{\frac{1-\alpha}{2}}(n)$ ;       B. $t_{1-\frac{\alpha}{2}}(n)$ ;        
 
 *X*和*Y*相互独立，用切比雪夫不等式估计$P(X+Y|3)\leq$       。$\frac{1}{3}$
 
-2. 设随机变量*X*的分布函数为![formula-object](assets/probability-theory-035/image-038.png)，则$P(X<2|X!=1)$＝  0   。
+2. 设随机变量*X*的分布函数为$F(x)=\begin{cases}0,&x<1\\0.4,&1\leqslant x<3\\1,&x\geqslant 3\end{cases}$，则$P(X<2|X!=1)$＝  0   。
 
 3. 若二维随机向量(*X*,*Y*)~*N*(1,2,4,9,0)，则$Var[X-2Y+1]=$   40    。
 
-4. 设$X_1,X_2,...,X_n$是来自总体![formula-object](assets/probability-theory-035/image-042.png)的样本，若$\sigma^2=a\sum_{i=1}^{n}X_i^2$是$\sigma^2$的无偏估计，则*a*=       $\frac{1}{n}$。
+4. 设$X_1,X_2,...,X_n$是来自总体$X\sim N(0,\sigma^2)$的样本，若$\sigma^2=a\sum_{i=1}^{n}X_i^2$是$\sigma^2$的无偏估计，则*a*=       $\frac{1}{n}$。
 
-5. 设$X_{1},\cdots,X_{4}$是来自总体![formula-object](assets/probability-theory-035/image-047.png)的样本，令$Y=\frac{1}{2}(X_1-X_2)^3+\frac{1}{2}(X_3+X_4)^3$，则*E*[*Y*]＝       4    。
+5. 设$X_{1},\cdots,X_{4}$是来自总体$X\sim N(0,2)$的样本，令$Y=\frac{1}{2}(X_1-X_2)^3+\frac{1}{2}(X_3+X_4)^3$，则*E*[*Y*]＝       4    。
 
 6.  已知*X*,*Y*满足$E[X]=1,Var[X]=9,E[Y]=0,Var[Y]=16,$相关系数$r(X,Y)=\frac{1}{2}$设随机变量$Z=\frac{X}{3}+\frac{Y}{2}$，则*X*与*Z*的协方差Cov(*X*,*Z*)=   0    。
 
@@ -90,11 +90,11 @@ A．$t_{\frac{1-\alpha}{2}}(n)$ ;       B. $t_{1-\frac{\alpha}{2}}(n)$ ;        
 
 **（2）*****B*****={记录的号码中有3}，**
 
-**![formula-object](assets/probability-theory-035/image-053.png)**                 **（10分）**
+**$P(B_1|A)=\frac{P(AB)}{P(A)}=\frac{\frac{C_3^1}{C_{10}^3}}{P(A)}=\frac{1}{2}$**                 **（10分）**
 
 **四、(** **10分)**
 
-设某面粉厂采用自动流水线灌装面粉，装袋重量![formula-object](assets/probability-theory-035/image-054.png).从中随机地抽取36袋，经计算得平均重量为$x$24.92kg，修正标准差$s_n^*=1.974$kg.
+设某面粉厂采用自动流水线灌装面粉，装袋重量$X\sim N(\mu,\sigma^2)$.从中随机地抽取36袋，经计算得平均重量为$x$24.92kg，修正标准差$s_n^*=1.974$kg.
 
 <!-- question: probability-theory-035-Q4 -->
 
@@ -114,13 +114,13 @@ $$
 
 **(2)** 1.  提出假设  $H_{0}:\mu=\mu_{0}=25;H_{1}:\mu\neq\mu_{0}.$
 
-2. 构造统计量 ![formula-object](assets/probability-theory-035/image-064.png)
+2. 构造统计量 $T=\frac{\overline{X}-\mu_0}{S_n^*/\sqrt{36}}=\frac{\overline{X}-25}{1.974/6}\sim t(35).$
 
 3.  求分位点  $P(T|_{0.975}(35))=0.05,t_{0.975}(35)=2.0301.$       **（8分）**
 
 4. 求观测值  $T=\frac{24.92-25}{1.974/6}\frac{-0.08}{0.329}=-0.2432.$
 
-5.  作判断 ![formula-object](assets/probability-theory-035/image-067.png)$f_{0.975}(35)=2.0301$，接受$H_0$，即认为平均重量为每袋25kg。
+5.  作判断 $|T|=0.2432<$$f_{0.975}(35)=2.0301$，接受$H_0$，即认为平均重量为每袋25kg。
 
 **（10分）**
 
@@ -132,7 +132,7 @@ $$
 \Phi(1.285)=0.9,\quad\Phi(1.645)=0.95,\quad\Phi(1.96)=0.975,\quad\Phi(2.33)=0.99
 $$
 
-**解：**设应抽*n*个产品来检查，![formula-object](assets/probability-theory-035/image-071.png).
+**解：**设应抽*n*个产品来检查，$X_k=\begin{cases}1,&\text{第}k\text{个产品是次品}\\0,&\text{第}k\text{个产品是正品}\end{cases}$.
 
 **$P(X_k=1)=0.1,\sum_{k=1}^{n}X_k~B(n,0.1)$**，求*n*使得$P(\sum_{k=1}^{n}X_k>10)=0.95$。
 
@@ -144,7 +144,7 @@ $$
 
 **（7分）**
 
-所以，![formula-object](assets/probability-theory-035/image-077.png)
+所以，$\frac{0.1n-10}{0.3\sqrt{n}}=1.645,n-4.935\sqrt{n}-100=0,\text{解得}:n\approx 163.009,\text{取}\,n=164.$
 
 至少抽取164个产品来检查，才能保证拒绝接受该产品的概率达到0.95。
 
@@ -154,9 +154,9 @@ $$
 
 **六、（10分）**
 
-设二维随机向量（$X,Y$）服从矩形区域![formula-object](assets/probability-theory-035/image-080.png)上的均匀分布，且
+设二维随机向量（$X,Y$）服从矩形区域$D=\{(x,y)|0\leq x\leq 2,0\leq y\leq 1\}$上的均匀分布，且
 
-![formula-object](assets/probability-theory-035/image-081.png).
+$U=\begin{cases}-1,&X\leq Y\\1,&X>Y\end{cases};\quad V=\begin{cases}0,&X\leq 2Y\\1,&X>2Y\end{cases}$.
 
 求(1)$P(U=-1);$              (2)  *U*，*V*的联合分布;          (3)*W*=*U**V*的分布列.
 
@@ -164,9 +164,9 @@ $$
 
 **（1）$P(U=-1)=P(X<=Y)=\int_{0}^{1}\int_{2}^{1}\frac{1}{2}dydx=\frac{1}{4}.$**                         **（3分）**
 
-**（2）![formula-object](assets/probability-theory-035/image-085.png)**
+**（2）$P(U=-1,V=0)=P(X\leq Y,X\leq 2Y)=P(X\leq Y)=\frac{1}{4},$**
 
-**![formula-object](assets/probability-theory-035/image-086.png)**
+**$P(U=-1,V=1)=P(X\leq Y,X>2Y)=0,$**
 
 **$P(U=1,V=0)=P(X>Y,X<=2Y)=P(Y<X<=2Y)=\frac{1}{4}$**
 
@@ -191,7 +191,9 @@ $$
 
 设随机变量(*X*,*Y*)的概率密度函数为
 
-![formula-object](assets/probability-theory-035/image-095.png)
+$$
+f(x,y)=\begin{cases}Ae^{-(x+2y)},&0<x<1,y>0\\0,&\text{其它}\end{cases}.
+$$
 
 <!-- question: probability-theory-035-Q5 -->
 
@@ -203,21 +205,23 @@ $$
 
 **（2）***X*的边缘密度**$f_X(x)=\int_{0}^{x}f(x,y)dy=\int_{0}^{x}\frac{2}{1-e^{-1}}e^{-(x+2)y}dy=\frac{1}{1-e^{-1}}e^{-x},(0<x<1)$**，
 
-**![formula-object](assets/probability-theory-035/image-099.png).**
+**$f_X(x)=\begin{cases}\frac{1}{1-e^{-1}}e^{-x},&0<x<1\\0,&\text{其它}\end{cases}$.**
 
 *Y*的边缘密度**$f_{Y}(y)=\int_{-\infty}^{+\infty}f(x,y)dx=\int_0^12\frac{1}{1-e^{-1}}e^{-(x+2)^2}dx=2e^{-2^2},(y>0)$**，
 
-**![formula-object](assets/probability-theory-035/image-101.png).**
+**$f_Y(y)=\begin{cases}2e^{-2y},&y>0\\0,&\text{其它}\end{cases}$.**
 
 由于**$f(x,y)=f_x(x)f_y(y),$**所以*X*,*Y*独立。                          **（8分）**
 
 **（3）**$E[2XY]=2E[XY]=2E[X]E[Y]$  （由(2)知*X*，*Y*相互独立）
 
-![formula-object](assets/probability-theory-035/image-104.png)
+$$
+\begin{aligned}E[X]&=\int_{-\infty}^{+\infty}xf_{X}(x)\,dx=\int_{0}^{1}x\cdot \frac{1}{1-e^{-1}}e^{-x}\,dx=\frac{1}{1-e^{-1}}\left[\left(-xe^{-x}\right)\Big|_{0}^{1}+\int_{0}^{1}e^{-x}\,dx\right]=1-\frac{e^{-1}}{1-e^{-1}},\end{aligned}
+$$
 
 注意*Y*服从参数为2的分布，所以$E[Y]=\frac{1}{2}$
 
-由上计算知：![formula-object](assets/probability-theory-035/image-106.png)
+由上计算知：$E[2XY]=2E[X]E[Y]=2\times\left(1-\frac{e^{-1}}{1-e^{-1}}\right)\times\frac{1}{2}=1-\frac{e^{-1}}{1-e^{-1}}.$
 
 （若没有注意到*X*,*Y*的独立性，也可以直接计算）
 
@@ -259,7 +263,7 @@ $$
 
 取对数：$\ln(L(\theta))=\ln(2\theta^7(1-\theta)^3)=\ln2+7\ln\theta+3\ln(1-\theta).$
 
-求导数：![formula-object](assets/probability-theory-035/image-126.png)
+求导数：$\frac{d(\ln(L(\theta)))}{d\theta}=\frac{7}{\theta}-\frac{3}{1-\theta}=0,$
 
 $$
 7-7\theta=3\theta\Rightarrow\theta=\frac{7}{10}

@@ -68,9 +68,7 @@ import {
 } from "../courseAvailability";
 import {
   configuredByokModelOptions,
-  initialModelSelectionKey,
   modelKey,
-  modelsForRuntime,
 } from "../modelSelection";
 import { createRequestEpoch } from "../requestEpoch";
 import { writeContentHandoff, clearContentHandoff } from "../personalContentSession";
@@ -87,7 +85,7 @@ import {
 } from "../themePreference";
 import { buildWorkflowRequest } from "../workflowRequest";
 import { formatWorkflowOutputForCopy } from "../workflowOutputCopy";
-import { buildRoutedWorkflowPayload, routeWorkflow } from "../workflowRouter";
+import { buildRoutedWorkflowPayload } from "../workflowRouter";
 import { selectConversationAttempt } from "../workflowResultValidation";
 import {
   createInitialWorkflowStreamState,
@@ -96,7 +94,6 @@ import {
 } from "../workflowStream";
 import {
   FAIL_CLOSED_MODEL_CATALOG,
-  ITERATION_ZERO_MOCK_MODEL,
   emptyByokKeyDrafts,
   splitList,
   toMessage,
@@ -120,9 +117,11 @@ function createAppStore() {
   const tone = ref<Tone>(readStoredTone());
   const personaEnhancement = ref<PersonaEnhancement>(readStoredPersonaEnhancement());
   const humanizerConfigured = ref(false);
+  const studyPlanner = ref<boolean | null>(null);
   const knowledgeScope = ref<KnowledgeScope>("course_first");
   const includeBilibiliResources = ref(true);
   const userInput = ref("");
+  const submittedQuestion = ref("");
 
   const syllabus = ref("");
   const examDate = ref("");
@@ -140,15 +139,8 @@ function createAppStore() {
   const pendingExamPlan = ref<ExamReviewPlanPreview | null>(null);
   const isPreviewingExamPlan = ref(false);
 
-  const lastWorkflowType = ref<WorkflowType>("knowledge_qa");
-  const workflowOverride = ref<WorkflowType | null>(null);
-  const routeDecision = computed(() => routeWorkflow(userInput.value, lastWorkflowType.value));
-  const workflowType = computed<WorkflowType>({
-    get: () => workflowOverride.value ?? routeDecision.value.workflowType,
-    set: (value) => {
-      workflowOverride.value = value;
-    },
-  });
+  // 复习对话是默认入口。专用表单只补充这一轮的结构化信息。
+  const workflowType = ref<WorkflowType>("knowledge_qa");
 
   const railOpen = ref(
     typeof window === "undefined" || window.innerWidth >= 1024,
@@ -206,7 +198,6 @@ function createAppStore() {
   );
   const hasSelectableCourse = computed(() => courses.value.some((course) => course.selectable));
   const activeWorkflow = computed(() => workflowCopy[workflowType.value]);
-  const workflowRouteIsManual = computed(() => workflowOverride.value !== null);
   const byokCatalogIsCurrent = computed(
     () =>
       modelCatalogLoadSucceeded.value &&
@@ -217,23 +208,13 @@ function createAppStore() {
     () => byokCatalogIsCurrent.value && modelCatalog.value.byok_available,
   );
   const modelsForSelection = computed<ModelCatalogItem[]>(() => [
-    ...modelsForRuntime(
-      modelCatalog.value,
-      modelCatalog.value.models,
-      ITERATION_ZERO_MOCK_MODEL,
-      modelCatalogLoadSucceeded.value,
-    ),
+    ...modelCatalog.value.models,
     ...configuredByokModelOptions(
       byokRuntimeAvailable.value ? byokCredentialStatuses.value : [],
     ),
   ]);
   const selectedModel = computed(() =>
     modelsForSelection.value.find((model) => modelKey(model) === selectedModelKey.value),
-  );
-  const selectedModelIsMock = computed(
-    () =>
-      selectedModel.value?.availability_status === "mock_only" ||
-      selectedModel.value?.provider_id === "mock",
   );
   const attempts = computed<WorkflowAttempt[]>(() => conversationSnapshot.value?.runs ?? []);
   const latestAttempt = computed<WorkflowAttempt | null>(
@@ -324,7 +305,7 @@ function createAppStore() {
   function persistAccountPreferences(): void {
     if (suppressPreferenceSave) return;
     const user = currentUser.value;
-    if (!user || user.is_mock) return;
+    if (!user) return;
     // 保存请求串行化并合并：只提交最新快照；旧请求完成后发现序号过期会补发
     // 最新快照，保证服务端收敛。失败非阻断，保留 localStorage 即时体验。
     preferenceSaveQueue.submit(async () => {
@@ -334,7 +315,7 @@ function createAppStore() {
 
   async function loadAccountPreferences(): Promise<void> {
     const user = currentUser.value;
-    if (!user || user.is_mock) return;
+    if (!user) return;
     try {
       const { preferences } = await getAccountPreferences();
       suppressPreferenceSave = true;
@@ -361,10 +342,10 @@ function createAppStore() {
     }
   }
 
-  // 一次手动纠正只作用于当前草稿；发送后输入下一条内容时重新启用自动路由。
-  watch(userInput, (value, previous) => {
-    if (!previous.trim() && value.trim()) workflowOverride.value = null;
-  });
+  // 预览只对当时的题目、课程和约束有效。
+  watch([userInput, workflowType, selectedCourseId, syllabus, examDate, availableHours,
+         goalsText, weakTopicsText, knowledgeScope, crossCourseSearchEnabled, selectedCourseIds],
+        () => { pendingExamPlan.value = null; }, { deep: true, flush: "sync" });
 
   function folderIsOpen(courseId: string): boolean {
     return openFolderIds.value.includes(courseId);
@@ -457,8 +438,8 @@ function createAppStore() {
   );
   // 记录区展示的提问：优先取选中尝试的请求，其次取正在输入的草稿。
   const transcriptAsk = computed(() => {
+    if (isRunning.value) return submittedQuestion.value || userInput.value;
     if (activeAttempt.value) return activeAttempt.value.request.user_input;
-    if (isRunning.value) return userInput.value;
     return "";
   });
   const transcriptHasContent = computed(
@@ -480,16 +461,11 @@ function createAppStore() {
       Boolean(selectedModel.value?.user_selectable),
   );
   const runtimeNoticeTitle = computed(() =>
-    selectedModelIsMock.value
-      ? "迭代 0 Mock，不是正式 OAuth / 模型 / 检索"
-      : "模型由服务端目录自动选取，不会自动切换模型或 BYOK",
+    "请从服务端目录选择模型，系统不会自动切换到其他模型或个人密钥",
   );
   const runtimeNoticeDetail = computed(() => {
-    if (selectedModelIsMock.value) {
-      return "当前页面保留 Mock 持久化路径；未伪装成真实平台默认模型。";
-    }
     if (!isLoadingModels.value && !modelCatalogLoadSucceeded.value) {
-      return "模型目录加载失败，平台、Mock 与 BYOK 请求均已关闭。";
+      return "模型目录加载失败，平台与 BYOK 请求均已关闭。";
     }
     if (!modelCatalog.value.real_platform_default_available) {
       return "正式平台默认池不可用；本次使用服务端选中的可用模型。";
@@ -513,9 +489,6 @@ function createAppStore() {
     }
     if (!byokCatalogIsCurrent.value) {
       return "BYOK 目录版本不匹配，凭据保存保持关闭。";
-    }
-    if (currentUser.value?.is_mock) {
-      return "BYOK 需要真实 GitHub 登录；Mock 身份只保留入口展示。";
     }
     if (!byokRuntimeAvailable.value) {
       return "当前服务端未开启；需先满足凭据加密主密钥等安全运行条件。";
@@ -611,6 +584,9 @@ function createAppStore() {
     stopNetworkRecovery();
     conversationId.value = "";
     conversationSnapshot.value = null;
+    pendingExamPlan.value = null;
+    submittedQuestion.value = "";
+    workflowType.value = "knowledge_qa";
     selectedAttemptId.value = "";
     result.value = null;
     workflowStreamState.value = null;
@@ -1175,13 +1151,7 @@ function createAppStore() {
       modelCatalog.value = FAIL_CLOSED_MODEL_CATALOG;
       modelCatalogMessage.value = `${toMessage(error)} 模型目录加载失败，模型请求已关闭。`;
     } finally {
-      selectedModelKey.value = modelCatalogLoadSucceeded.value
-        ? initialModelSelectionKey(
-            modelCatalog.value,
-            modelsForSelection.value,
-            ITERATION_ZERO_MOCK_MODEL,
-          )
-        : "";
+      selectedModelKey.value = "";
       isLoadingModels.value = false;
     }
   }
@@ -1190,8 +1160,10 @@ function createAppStore() {
     try {
       const health = await getRuntimeHealth();
       humanizerConfigured.value = health.capabilities?.humanizer_configured === true;
+      studyPlanner.value = health.capabilities?.study_planner === true;
     } catch {
       humanizerConfigured.value = false;
+      studyPlanner.value = null;
     }
   }
 
@@ -1355,13 +1327,15 @@ function createAppStore() {
   }
 
   async function submitWorkflow(): Promise<void> {
-    // 发送即收起「更多选项」抽屉：无论校验是否通过都收起，不做任何条件判断。
+    // 专用表单校验未通过时保留修改入口。
     drawerOpen.value = false;
     errorMessage.value = "";
     noticeMessage.value = "";
+    submittedQuestion.value = userInput.value;
     const validationError = validateForm();
     if (validationError) {
       errorMessage.value = validationError;
+      if (workflowHasExtraFields.value) drawerOpen.value = true;
       return;
     }
 
@@ -1384,7 +1358,7 @@ function createAppStore() {
       }
 
       const request = makeRequest(activeConversationId);
-      lastWorkflowType.value = request.workflow_type;
+      submittedQuestion.value = request.user_input;
       if (request.workflow_type === "exam_review" && !pendingExamPlan.value) {
         isPreviewingExamPlan.value = true;
         try {
@@ -1403,9 +1377,9 @@ function createAppStore() {
           pendingExamPlan.value.plan,
         );
       }
-      // 请求已构建完成即视为发送受理：清空主输入框，
-      // 「更多选项」等抽屉配置保持不变，方便连发不同问题。
+      // 发送后回到连续对话，追问无需再填表。
       userInput.value = "";
+      workflowType.value = "knowledge_qa";
       const streamHandle = startWorkflowRunStream(request, (nextState) => {
         if (
           privateRequestIsCurrent(requestEpoch, requestUserId) &&
@@ -1461,9 +1435,7 @@ function createAppStore() {
       if (!privateRequestIsCurrent(requestEpoch, requestUserId)) return;
       applyConversationDetail(restoredConversation, workflowResult.workflow_run_id);
       if (workflowResult.run_status === "completed") {
-        noticeMessage.value = selectedModelIsMock.value
-          ? "Mock 运行已保存，可以重新读取会话验证持久化。"
-          : "运行已保存，可以重新读取会话验证持久化。";
+        noticeMessage.value = "运行已保存。";
       } else if (workflowResult.run_status === "interrupted") {
         noticeMessage.value = "运行已中断并保存，可在回答尝试中重新查看。";
       } else {
@@ -1555,12 +1527,11 @@ function createAppStore() {
     crossCourseSearchEnabled,
     selectedModelKey,
     workflowType,
-    routeDecision,
-    workflowRouteIsManual,
     answerMode,
     tone,
     personaEnhancement,
     humanizerConfigured,
+    studyPlanner,
     knowledgeScope,
     includeBilibiliResources,
     userInput,
@@ -1640,7 +1611,6 @@ function createAppStore() {
     byokRuntimeAvailable,
     modelsForSelection,
     selectedModel,
-    selectedModelIsMock,
     attempts,
     latestAttempt,
     historyFolders,

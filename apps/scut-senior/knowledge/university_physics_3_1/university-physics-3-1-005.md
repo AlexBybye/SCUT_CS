@@ -156,7 +156,7 @@ $\frac{1}{2}v$如图所示，一静止的均匀细棒，长为$L$、质量为$m$
 
 两个同方向同频率的简谐运动
 
-![formula-object](assets/university-physics-3-1-005/image-013.png) ,  ![formula-object](assets/university-physics-3-1-005/image-014.png)        (SI)
+$x_1=3\times 10^{-2}\cos(\omega t+\frac{5}{6}\pi)$ ,  $x_2=4\times 10^{-2}\cos(\omega t-\frac{2}{3}\pi)$        (SI)
 
 它们的合振幅是________  (SI)．
 
@@ -164,7 +164,7 @@ $\frac{1}{2}v$如图所示，一静止的均匀细棒，长为$L$、质量为$m$
 
 16．（本题3分）
 
-设入射波的表达式为  ![formula-object](assets/university-physics-3-1-005/image-015.png)．波在距原点$x_0=\frac{3\lambda}{8}$处发生反射，反射点为固定端，则形成的反射波表达式为________．
+设入射波的表达式为  $y_1=A\cos(\omega t-\frac{2\pi x}{\lambda})$．波在距原点$x_0=\frac{3\lambda}{8}$处发生反射，反射点为固定端，则形成的反射波表达式为________．
 
 <!-- question: university-physics-3-1-005-Q18 -->
 
@@ -188,7 +188,7 @@ $3\times10^{-2}kg$的气体放在容积为$3\times10^{-2}m^{3}$的容器中，�
 
 20．（本题3分）
 
-有容积不同的A、B两个容器，A中装有氦气，B中装有氧气，若两种气体的压强相同，那么，这两种气体的单位体积的内能$\left(\frac{U}{V}\right)_A$________$\left(\frac{U}{V}\right)_B$（填![formula-object](assets/university-physics-3-1-005/image-023.png)）
+有容积不同的A、B两个容器，A中装有氦气，B中装有氧气，若两种气体的压强相同，那么，这两种气体的单位体积的内能$\left(\frac{U}{V}\right)_A$________$\left(\frac{U}{V}\right)_B$（填$>=\text{或}<$）
 
 <!-- question: university-physics-3-1-005-Q22 -->
 

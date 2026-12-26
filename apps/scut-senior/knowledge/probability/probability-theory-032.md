@@ -20,21 +20,21 @@ locator_type: none
 
 服从        分布,参数为         ..
 
-3．设总体$X$的概率密度![formula-object](assets/probability-theory-032/image-012.png)，其中参数$\sigma(\sigma>0)$未知，若$X_1,X_2,...,X_n$是来自总体$X$的简单随机样本，$\sigma=\frac{1}{n-1}\sum_{i=1}^{n}X_i$是$\sigma$的估计量，则$E(\sigma)=$_____________
+3．设总体$X$的概率密度$\frac{1}{2\sigma}e^{-\frac{|x|}{\sigma}},-\infty<x<+\infty$，其中参数$\sigma(\sigma>0)$未知，若$X_1,X_2,...,X_n$是来自总体$X$的简单随机样本，$\sigma=\frac{1}{n-1}\sum_{i=1}^{n}X_i$是$\sigma$的估计量，则$E(\sigma)=$_____________
 
 4．设二维随即变量$(X,Y)$服从$N(\mu,\mu;\sigma^2,\sigma^2;0)$，则$E(XY^2)=$_____.
 
-5．设随机变量$X$的分布函数![formula-object](assets/probability-theory-032/image-023.png)，则$P\{X=1\}=$.
+5．设随机变量$X$的分布函数$F(x)=\begin{cases}0,&x<0\\\frac{1}{2},&0\leq x<1\\1-e^{-x},&x\geq 1\end{cases}$，则$P\{X=1\}=$.
 
 6．设随机变量$X$服从参数为1的泊松分布，则$P\left\{X=EX^2\right\}=$![formula-object](assets/probability-theory-032/image-027.png).
 
 **二、单项选择题（每小题3分，共18分）**
 
-1． 设$X_1,X_2,...,X_n$为总体![formula-object](assets/probability-theory-032/image-029.png)的一个样本,  $\overline{X}$与$S^{2}$分别为样本均值和样本方差,则(    )成立.
+1． 设$X_1,X_2,...,X_n$为总体$X\sim N(0,1)$的一个样本,  $\overline{X}$与$S^{2}$分别为样本均值和样本方差,则(    )成立.
 
-(A)  $X_N(0,1)$                          (B)  ![formula-object](assets/probability-theory-032/image-033.png)
+(A)  $X_N(0,1)$                          (B)  $\sqrt{n}\bar{X}\sim N(0,1)$
 
-(C)  $\sum_{i=1}^{n}X_i^2\sim\chi^2(2n)$                       (D)  ![formula-object](assets/probability-theory-032/image-035.png)
+(C)  $\sum_{i=1}^{n}X_i^2\sim\chi^2(2n)$                       (D)  $\bar{X}/S\sim t(n-1)$
 
 2．设随机变量![image](assets/probability-theory-032/image-036.png)和![image](assets/probability-theory-032/image-037.png)都服从标准正态分布,则(    ).
 
@@ -42,19 +42,19 @@ locator_type: none
 
 (C)![image](assets/probability-theory-032/image-041.png)和![image](assets/probability-theory-032/image-042.png)都服从![image](assets/probability-theory-032/image-043.png)分布                  (D)![image](assets/probability-theory-032/image-044.png)服从![image](assets/probability-theory-032/image-045.png)分布
 
-3．设随机事件A，B满足![formula-object](assets/probability-theory-032/image-046.png)且$0<P(A)<1$，则必有（  ）
+3．设随机事件A，B满足$A\subset B$且$0<P(A)<1$，则必有（  ）
 
-（A）$P(A)P(A|A∪B)$       （B）![formula-object](assets/probability-theory-032/image-049.png)
+（A）$P(A)P(A|A∪B)$       （B）$P(A)=P(A|A\cup B)$
 
-（C）$P(B)P(B|A)$           （D）![formula-object](assets/probability-theory-032/image-051.png)
+（C）$P(B)P(B|A)$           （D）$P(B)=P(B|\bar{A})$
 
-4. 设![formula-object](assets/probability-theory-032/image-052.png)是总体![formula-object](assets/probability-theory-032/image-053.png)的样本,  $S^{2}$是样本方差,则![formula-object](assets/probability-theory-032/image-055.png)  (    ).
+4. 设$X_1,X_2,\cdots,X_6$是总体$N(\mu,\sigma^2)$的样本,  $S^{2}$是样本方差,则$DS^2=$  (    ).
 
-(A)  $\frac{1}{5}\sigma^2$           (B)  ![formula-object](assets/probability-theory-032/image-057.png)                (C)$\frac{2}{5}\sigma^2$                (D)  $\frac{5}{18}\sigma^{4}$
+(A)  $\frac{1}{5}\sigma^2$           (B)  $\frac{1}{5}\sigma^4$                (C)$\frac{2}{5}\sigma^2$                (D)  $\frac{5}{18}\sigma^{4}$
 
-5. 随机变量$X~N(0,1)$，$Y~N(1,4)$且相关系数![formula-object](assets/probability-theory-032/image-062.png)，则（   ）
+5. 随机变量$X~N(0,1)$，$Y~N(1,4)$且相关系数$\rho_{XY}=1$，则（   ）
 
-![formula-object](assets/probability-theory-032/image-063.png) $P\{Y=-2X-1\}=1$.			$(B)$$P\{Y=2X-1\}=1$.
+$(A)$ $P\{Y=-2X-1\}=1$.			$(B)$$P\{Y=2X-1\}=1$.
 
 $(C)$$P\{Y=-2X+1\}=1$.			$(D)$$P\{Y=2X+1\}=1$.
 
@@ -70,7 +70,7 @@ $(C)$$P\{Y=-2X+1\}=1$.			$(D)$$P\{Y=2X+1\}=1$.
 
 **四、（8分）**已知男子中有5%是色盲患者，女子中有0.25%是色盲患者，若从男女人数相等的人群中随机地挑选一人，恰好是色盲患者，问此人是男性的概率是多少？
 
-**五.（12分）** 设随机变量$X$的概率密度为![formula-object](assets/probability-theory-032/image-081.png)，令$Y=X^{2}F(x,y)$为二维随机变量$(X,Y)$的分布函数.
+**五.（12分）** 设随机变量$X$的概率密度为$f_X(x)=\begin{cases}\frac{1}{2},&-1<x<0\\[4pt]\frac{1}{4},&0\leq x<2\\[4pt]0,&\text{其他}\end{cases}$，令$Y=X^{2}F(x,y)$为二维随机变量$(X,Y)$的分布函数.
 
 (Ⅰ)求$Y$的概率密度$f_Y(y)$;(Ⅱ)$Cov(X,Y)$；(Ⅲ)　　$F\left(-\frac{1}{2},4\right)$.
 
@@ -80,7 +80,7 @@ $(C)$$P\{Y=-2X+1\}=1$.			$(D)$$P\{Y=2X+1\}=1$.
 
 **七、(16分)**、设总体$X$服从$[0,\theta]$的均匀分布, $X_1,X_2,...,X_n$是来自$X$的样本.
 
-(1)求$\theta$的矩估计量$\hat{\theta}_1$; (2)求$\theta$的最大似然估计$\hat{\theta}_{2}$; (3)证明$\hat{\theta}_1$,$T_1=\frac{n+1}{n}\hat{\theta}_2$和![formula-object](assets/probability-theory-032/image-099.png)$(n+1)\min_{i=1}^{n}X_i$均是$\theta$的无偏估计量。
+(1)求$\theta$的矩估计量$\hat{\theta}_1$; (2)求$\theta$的最大似然估计$\hat{\theta}_{2}$; (3)证明$\hat{\theta}_1$,$T_1=\frac{n+1}{n}\hat{\theta}_2$和$T_2=$$(n+1)\min_{i=1}^{n}X_i$均是$\theta$的无偏估计量。
 
 **八．**（10分）
 

@@ -7,7 +7,7 @@ from .ports import RetrievalGateway, WorkflowRepository
 from .registry import CourseRecord, CourseRegistry
 
 
-RetrievalAvailability = Literal["fixture", "local_corpus", "unavailable"]
+RetrievalAvailability = Literal["local_corpus", "unavailable"]
 CourseCategory = Literal["enabled", "not_enabled", "no_data"]
 
 
@@ -15,7 +15,7 @@ def course_category(data_backed: bool, enabled: bool) -> CourseCategory:
     """Single canonical category shared by the course list and the plugin panel.
 
     ``no_data`` when the configured retrieval adapter cannot serve the course
-    right now (no active local-corpus data, no fixture coverage). Otherwise
+    right now (no active local-corpus data). Otherwise
     ``enabled`` when the user has its plugin loaded, else ``not_enabled``.
     Keeping one derivation here is what stops the two surfaces from drifting.
     """
@@ -25,16 +25,7 @@ def course_category(data_backed: bool, enabled: bool) -> CourseCategory:
 
 
 def course_plugin_data_backed(retrieval_mode: str, state: str) -> bool:
-    """Whether a plugin-registry ``state`` implies the retrieval adapter has data.
-
-    ``derive_course_plugin_states`` only reports ``active`` for a served
-    local-corpus course and ``fixture_only`` for fixture coverage, so the data
-    fact is mode-dependent: local_corpus sees ``active`` as backed, while the
-    fixture profile sees ``fixture_only`` as backed.
-    """
-    if retrieval_mode == "local_corpus":
-        return state == "active"
-    return state == "fixture_only"
+    return retrieval_mode == "local_corpus" and state == "active"
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,7 +35,7 @@ class CourseRuntimeAvailability:
     The static course registry says what the project knows about a course. This
     runtime projection says whether the configured retrieval adapter can serve
     it now and whether its plugin remains loaded. It deliberately does not
-    infer local-corpus readiness from a fixture flag or a configured mode.
+    infer local-corpus readiness from a configured mode.
     """
 
     course: CourseRecord
@@ -61,7 +52,6 @@ class CourseRuntimeAvailability:
             # These are immutable registry metadata, retained for compatibility
             # and display only. They are not UI selection gates.
             "is_open": self.course.is_open,
-            "mock_available": self.course.fixture_available,
             "retrieval_availability": self.retrieval_availability,
             "retrieval_available": self.retrieval_available,
             "plugin_loaded": self.plugin_loaded,
@@ -88,9 +78,7 @@ def derive_course_runtime_availability(
     """
 
     availability_mode: RetrievalAvailability | None
-    if retrieval_mode == "fixture":
-        availability_mode = "fixture"
-    elif retrieval_mode == "local_corpus":
+    if retrieval_mode == "local_corpus":
         availability_mode = "local_corpus"
     else:
         availability_mode = None

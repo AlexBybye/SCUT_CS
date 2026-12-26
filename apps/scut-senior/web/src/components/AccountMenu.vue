@@ -53,14 +53,14 @@ const store = useAppStore();
           <h3>内部插件管理</h3>
         </div>
         <PluginRegistryPanel
-          :can-manage-plugins="Boolean(store.currentUser && !store.currentUser.is_mock)"
+          :can-manage-plugins="Boolean(store.currentUser)"
           @changed="store.onPluginChanged"
         />
       </section>
     </div>
 
     <button
-      v-if="store.currentUser && !store.currentUser.is_mock"
+      v-if="store.currentUser"
       type="button"
       class="btn btn-quiet account-signout"
       @click="store.signOut"

@@ -458,7 +458,7 @@ class ModelCredentialManager:
             )
 
     def _require_active_session(self, principal: AuthenticatedPrincipal) -> None:
-        if principal.is_mock or not self._repository.session_is_active(
+        if not self._repository.session_is_active(
             principal.user_id, principal.auth_session_id
         ):
             raise AuthRequired()

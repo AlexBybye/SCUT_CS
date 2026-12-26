@@ -46,9 +46,9 @@ $$
 
 3. 设${X}_{1},{X}_{2},...,{X}_{n}$独立同分布，${X}_{1}\sim B(1,p)$，则$P(\overline {X}=k/n)=$________.
 
-4. 设连续随机变量$X$的密度函数满足$f(x)=f(-x)$，![formula-object](assets/probability-theory-015/image-001.png)，则$P( \left | { X }\right |>{x}_{\alpha } )=$________。
+4. 设连续随机变量$X$的密度函数满足$f(x)=f(-x)$，$P\{X\leq x_\alpha\}=\alpha$，则$P( \left | { X }\right |>{x}_{\alpha } )=$________。
 
-5.  设总体![formula-object](assets/probability-theory-015/image-002.png),$X_1,X_2,\cdots,X_6$是来自$X$的简单随机样本，设
+5.  设总体$X\sim N(0,\sigma^2)$,$X_1,X_2,\cdots,X_6$是来自$X$的简单随机样本，设
 
 $$
 Y=\left(X_1+X_2+X_3\right)^2+\left(X_4+X_5+X_6\right)^2
@@ -62,17 +62,19 @@ $$
 
 6.  设二维离散型随机变量$(X,Y)$的分布列为
 
-![formula-object](assets/probability-theory-015/image-009.png)
+$$
+\begin{array}{ccccc}(X,Y)&(1,0)&(1,1)&(2,0)&(2,1)\\P&0.4&0.2&a&b\end{array}
+$$
 
 若$E(XY)=0.8$，$a$=        。
 
-**1.** **$\frac{2}{9}$**  **2.** 3  3**.** ${C}_{n}^{k}{p}^{k}(1-p{)}^{n-k}$  4.  ![formula-object](assets/probability-theory-015/image-012.png)  5. $\frac{1}{3\sigma^2}$    6. 0.1
+**1.** **$\frac{2}{9}$**  **2.** 3  3**.** ${C}_{n}^{k}{p}^{k}(1-p{)}^{n-k}$  4.  $\begin{cases}2(1-\alpha)&\alpha >\frac{1}{2}\\1&0<\alpha \leq \frac{1}{2}\end{cases}$  5. $\frac{1}{3\sigma^2}$    6. 0.1
 
 **二、单项选择题（每小题3分，共18分）**
 
 ![formula-object](assets/probability-theory-015/image-014.png)(A)  0.5         (B)  0.2         (C)  0.1        (D)  0.4
 
-2.  设![formula-object](assets/probability-theory-015/image-015.png)为来自总体$N(\mu,1)$的简单随即样本，记$\overline{X}=\frac{1}{n}\sum_{i=1}^{n}X_i$，则下列结论中不正确的是
+2.  设$X_1,X_2\cdots X_n(n>2)$为来自总体$N(\mu,1)$的简单随即样本，记$\overline{X}=\frac{1}{n}\sum_{i=1}^{n}X_i$，则下列结论中不正确的是
 
 （A）$\sum_{i=1}^{n}(X_i-\mu)^2$服从$x^2$分布                  （B）$2(X_n-X_1)^2$服从$x^2$分布
 
@@ -84,13 +86,13 @@ $(A)p$随着$mu$增加而增加                      $(B)p$随着$\sigma$增加�
 
 $(C)p$随着$mu$增加而减少                      $(D)p$随着$\sigma$增加而减少
 
-**4.**  随机试验$E$有三种两两不相容的结果$A_1,A_2,A_3,$且三种结果发生的概率均为$\frac{1}{3}$，将试验$E$独立重复做两次，$X$表示2次试验中结果$A_1$发生的次数，![formula-object](assets/probability-theory-015/image-043.png)表示两次试验中结果$A_2$发生的次数，则$X$与![formula-object](assets/probability-theory-015/image-046.png)的相关系数为（    ）
+**4.**  随机试验$E$有三种两两不相容的结果$A_1,A_2,A_3,$且三种结果发生的概率均为$\frac{1}{3}$，将试验$E$独立重复做两次，$X$表示2次试验中结果$A_1$发生的次数，$Y$表示两次试验中结果$A_2$发生的次数，则$X$与$Y$的相关系数为（    ）
 
 $\left(A\right)^{\frac{1}{3}}$     $(B)-\frac{1}{3}$     $(C)-\frac{1}{2}$      $D\frac{1}{2}$
 
-**5.** 设![formula-object](assets/probability-theory-015/image-051.png)为两个随机事件，且$0<P(A)<1,0<P(B)<1$,如果$P(A|B)=1$,则
+**5.** 设$A,B$为两个随机事件，且$0<P(A)<1,0<P(B)<1$,如果$P(A|B)=1$,则
 
-（A）$P\left(\overline{B}|\overline{A}\right)=1$        （B）$P(A|B)=0$    （C）  ![formula-object](assets/probability-theory-015/image-056.png)      （D）  $P(B|A)=1$
+（A）$P\left(\overline{B}|\overline{A}\right)=1$        （B）$P(A|B)=0$    （C）  $P(A\cup B)=0$      （D）  $P(B|A)=1$
 
 <!-- question: probability-theory-015-Q2 -->
 
@@ -114,7 +116,7 @@ $P\left(\left|\xi-\mu\right|3\sigma\right)\leq$ ____ 。
 
 （2）如果已知取出的都是白球，那么骰子所掷的点数恰为3的概率是多少？
 
-解（1）![formula-object](assets/probability-theory-015/image-065.png) （1分）
+解（1）$B_j=\{\text{骰子掷出第}j\text{点}\}\quad A=\{\text{取出的球全是白球}\}$ （1分）
 
 $P({B}_{j})=1/6$，$P(A|{B}_{j})=\left \{ {\begin {matrix} \frac {{C}_{4}^{j}} {{C}_{10}^{j}}, & j\le 4 \\ 0, & j>4 \end {matrix}}\right$     （3分）
 
@@ -132,11 +134,11 @@ $P(A)=\sum _{j} P({B}_{j})P(A|{B}_{j})$=2/21=0.095   （3分）
 
 （2）利用一阶矩求$\sigma$的矩估计量。
 
-解（1）因为![formula-object](assets/probability-theory-015/image-076.png)，所以![formula-object](assets/probability-theory-015/image-077.png)，对应的概率密度为$f_{Y}(y)=\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{y^{2}}{2\sigma^{2}}}$，设$Z_i$的分布函数为$F(z)$，对应的概率密度为$f(z)$。
+解（1）因为$X_i\sim N(\mu,\sigma^2)$，所以$Y_i=X_i-\mu \sim N(0,\sigma^2)$，对应的概率密度为$f_{Y}(y)=\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{y^{2}}{2\sigma^{2}}}$，设$Z_i$的分布函数为$F(z)$，对应的概率密度为$f(z)$。
 
 当$z<0$时，$F(z)=0$；（1分）
 
-当$zO$时，![formula-object](assets/probability-theory-015/image-085.png)；（3分）
+当$zO$时，$F(z)=P\{Z_i\leq z\}=P\{|Y_i|\leq z\}=P\{-z\leq Y_i\leq z\}=\int_{-z}^{z}\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{y^2}{2\sigma^2}}dy$；（3分）
 
 则$Z_i$的概率密度为$f(z)=F'(z)=\begin{cases}\frac{2}{\sqrt{2\pi}\sigma}e^{-\frac{z^2}{2\sigma^2}},&z>0\\0,&z\leq0\end{cases}$；（1分）
 
@@ -146,7 +148,7 @@ $P(A)=\sum _{j} P({B}_{j})P(A|{B}_{j})$=2/21=0.095   （3分）
 
 从而$\sigma$的矩估计量为$\sigma=\sqrt{\frac{\pi}{2}}\frac{1}{n}\sum_{i=1}^{n}Z_i$   （1分）
 
-**五、(12分)**设随机变量*X*的概率分布为![formula-object](assets/probability-theory-015/image-092.png)*Y*的概率分布为![formula-object](assets/probability-theory-015/image-093.png)，且$P\left\{X^{2}=Y^{2}\right\}=1$。
+**五、(12分)**设随机变量*X*的概率分布为$P\{X=0\}=\frac{1}{3},\quad P\{X=1\}=\frac{2}{3},$*Y*的概率分布为$P\{Y=-1\}=P\{Y=0\}=P\{Y=1\}=\frac{1}{3}$，且$P\left\{X^{2}=Y^{2}\right\}=1$。
 
 <!-- question: probability-theory-015-Q8 -->
 
@@ -160,7 +162,7 @@ $P(A)=\sum _{j} P({B}_{j})P(A|{B}_{j})$=2/21=0.095   （3分）
 
 （3）求*X*与*Y*的相关系数。
 
-**解：**![formula-object](assets/probability-theory-015/image-095.png)
+**解：**$P\{X^2=Y^2\}=1\quad \therefore P\{X^2\neq Y^2\}=0\quad (2\text{分})$
 
 | X                    Y | -1 | 0 | 1 |  |
 |---|---|---|---|---|
@@ -170,7 +172,9 @@ $P(A)=\sum _{j} P({B}_{j})P(A|{B}_{j})$=2/21=0.095   （3分）
 
 （2分）
 
-![formula-object](assets/probability-theory-015/image-096.png)
+$$
+P\{XY=1\}=P\{X=1,Y=1\}=\frac{1}{3}\quad(1\text{分})
+$$
 
 | Z | -1 | 0 | 1 |
 |---|---|---|---|
@@ -190,9 +194,11 @@ $$
 
 **解：**  设这批产品至少要生产n件。令
 
-![formula-object](assets/probability-theory-015/image-099.png)  （2分）
+$X_i=\begin{cases}0&\text{第i件产品是次品}\\1&\text{第i件产品是合格品}\end{cases}$  （2分）
 
-![formula-object](assets/probability-theory-015/image-100.png)
+$$
+P\{76\%<\frac{1}{n}\sum_{i=1}^{n}X_i<84\%\}=P\{-0.04<\frac{1}{n}\sum_{i=1}^{n}X_i-0.8<0.04\}=P\{|\frac{1}{n}\sum_{i=1}^{n}X_i-0.8|<0.04\}=P\left\{\frac{|\frac{1}{n}\sum_{i=1}^{n}X_i-0.8|}{\sqrt{0.16/n}}<\frac{0.04}{\sqrt{0.16/n}}\right\}=2\Phi(\frac{0.04}{\sqrt{0.16/n}})-1\quad0.9\quad(6\text{分})
+$$
 
 $\frac {0.04} {\sqrt {0.16/n}}\ge 1.645$，$n\ge 270.6025$   （2分）
 
@@ -212,7 +218,7 @@ $$
 t_{0.975}(35)=2.0301,t_{0.975}(36)=2.0281,t_{0.95}(35)=1.6896,t_{0.95}(36)=1.6883
 $$
 
-**解：**（1）![formula-object](assets/probability-theory-015/image-103.png)，（2分）
+**解：**（1）$\frac{\bar{X}-\mu}{\sqrt{\frac{S^{*2}}{n}}}\sim t(n-1)$，（2分）
 
 $\delta(\bar{x})=\frac{S^{*}}{\sqrt{n}}t_{0.975}(35)=\frac{15}{6}\times2.0301=5.07525$ （2分）
 
@@ -250,7 +256,7 @@ $$
 \begin {gathered} {EX}^{2}=\int \frac {1} {2\theta }{x}^{2}{e}^{-\frac {|x|} {\theta }}dx=\int \frac {1} {\theta }{x}^{2}{e}^{-\frac {x} {\theta }}dx \\ -\left ( {{x}^{2}{e}^{-\frac {x} {\theta }}}\right ){|}_{0}^{+\infty }+2\int {xe}^{-\frac {x} {\theta }}dx \\ -2\left ( {{x\theta e}^{-\frac {x} {\theta }}}\right ){|}_{0}^{+\infty }+2\theta \int {e}^{-\frac {x} {\theta }}dx=-2\left ( {{\theta }^{2}{e}^{-\frac {x} {\theta }}}\right ){|}_{0}^{+\infty }=2{\theta }^{2} \end {gathered}
 $$
 
-![formula-object](assets/probability-theory-015/image-110.png)，$\hat{\Theta}_L$是$\theta$的无偏估计，（1分）
+$E\hat{\theta}_L=\frac{1}{n}\sum_{i=1}^{n}E|X_i|=E|X|=\theta$，$\hat{\Theta}_L$是$\theta$的无偏估计，（1分）
 
 $E{\left | {X}\right |}^{2}={EX}^{2}=2{\theta }^{2}$，
 

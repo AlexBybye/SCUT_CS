@@ -400,6 +400,7 @@
           "type": "string"
         },
         "mock_only": {
+          "default": false,
           "title": "Mock Only",
           "type": "boolean"
         },
@@ -415,8 +416,7 @@
       "required": [
         "provider_id",
         "model_id",
-        "billing_label",
-        "mock_only"
+        "billing_label"
       ],
       "title": "ModelMetadata",
       "type": "object"
@@ -526,6 +526,58 @@
       "additionalProperties": false,
       "description": "Student-visible Trace fields; unknown keys fail closed.",
       "properties": {
+        "a3_keys": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "A3 Keys"
+        },
+        "a3_parent_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "A3 Parent Id"
+        },
+        "a3_statuses": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "supported",
+                  "missing",
+                  "unknown",
+                  "conflict"
+                ],
+                "type": "string"
+              },
+              "maxItems": 6,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "A3 Statuses"
+        },
         "accepted_count": {
           "anyOf": [
             {

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 import re
+from time import perf_counter
 from typing import Literal, Protocol
 
 from .ports import ConversationTurn, GeneratedAnswer, ModelGateway, RetrievedSource
@@ -122,7 +123,7 @@ class ModelAgentDecision:
         self.fallback = fallback or RuleBasedAgentDecision()
         self.last_used_fallback = False
 
-    def decide(self, request, state, phase, *, sources=(), history=()) -> ActionKind:
+    def decide(self, request, state, phase, *, sources=(), history=(), cost_ledger=None) -> ActionKind:
         self.last_used_fallback = False
         allowed_actions = ACTION_REGISTRY.allowed_actions(request.workflow_type.value, phase)
         if not allowed_actions:
@@ -140,20 +141,27 @@ class ModelAgentDecision:
             }
         )
         try:
-            compact_decision = getattr(self.model, "decide_action", None)
-            if callable(compact_decision):
-                raw = compact_decision(
-                    request,
-                    state,
-                    phase,
-                    sources=tuple(sources),
-                    history=history,
-                )
-            else:
-                generated: GeneratedAnswer = self.model.generate(
-                    decision_request, list(sources), history
-                )
-                raw = generated.repository_answer
+            started = perf_counter()
+            error = None
+            try:
+                compact_decision = getattr(self.model, "decide_action", None)
+                if callable(compact_decision):
+                    raw = compact_decision(
+                        request, state, phase, sources=tuple(sources), history=history
+                    )
+                else:
+                    generated: GeneratedAnswer = self.model.generate(decision_request, list(sources), history)
+                    raw = generated.repository_answer
+            except Exception as exc:
+                error = type(exc).__name__
+                raise
+            finally:
+                if cost_ledger is not None:
+                    cost_ledger.record(
+                        kind="model_decision", phase=phase, success=error is None,
+                        attempts=1, elapsed_ms=int((perf_counter() - started) * 1000),
+                        usage=None, error=error,
+                    )
             parsed = parse_model_action(
                 raw, workflow_type=request.workflow_type.value
             )

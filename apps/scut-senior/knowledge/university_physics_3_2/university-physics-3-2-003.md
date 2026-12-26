@@ -64,7 +64,7 @@ $F=\frac {{q}_{0}\lambda l} {4{\pi \varepsilon }_{0}d\left ( {d+l}\right )}$    
 
 整个杆上电荷在该点的场强为：
 
-![formula-object](assets/university-physics-3-2-003/image-006.png)           4分
+$dE=\frac{\lambda \mathrm{d}x}{4\pi \varepsilon_0(d+l-x)^2}$           4分
 
 点电荷*q*0所受的电场力为：
 
@@ -98,19 +98,19 @@ $F=\frac {{q}_{0}\lambda l} {4{\pi \varepsilon }_{0}d\left ( {d+l}\right )}$    
 
 ∴          $A=m_0c^2(\frac{1}{\sqrt{1-\frac{v_2^2}{c^2}}}-\frac{1}{\sqrt{1-\frac{v_1^2}{c^2}}})$＝4.72×10-14  J＝2.95×105  eV       2分
 
-24．解：(1)   ![formula-object](assets/university-physics-3-2-003/image-008.png)              3分
+24．解：(1)   $E=\frac{\lambda}{4\pi \varepsilon_0}\int_0^l\frac{\mathrm{d}x}{(d+l-x)^2}=\frac{\lambda l}{4\pi \varepsilon_0d(d+l)}$              3分
 
 $=\frac {{\mu }_{0}I l} {2\pi }\int _{a+{v}_{}t} ^{b+{v}_{}t} \frac {dr} {r}$$=\frac {{\mu }_{0}I l} {2\pi }ln\frac {b+vt} {a+vt}$            3分
 
 (2) $\varepsilon_i=-\left.\frac{\mathrm{d}\phi}{\mathrm{d}t}\right|_{t=0}$           2分
 
-$=\frac{\mu_0Ilv}{2\pi}(\frac{1}{a}-\frac{1}{b})$![formula-object](assets/university-physics-3-2-003/image-011.png)      2分
+$=\frac{\mu_0Ilv}{2\pi}(\frac{1}{a}-\frac{1}{b})$$\phi(t)=\iint_S\vec{B}\cdot \mathrm{d}\vec{S}=\int \frac{\mu_0I}{2\pi r}l\mathrm{d}r$      2分
 
-解法2：（2）$t=0$时，左竖边动生电动势为![formula-object](assets/university-physics-3-2-003/image-013.png)    1分
+解法2：（2）$t=0$时，左竖边动生电动势为$=\frac{\mu_0Ilv(b-a)}{2\pi ab}$    1分
 
-右竖边动生电动势为![formula-object](assets/university-physics-3-2-003/image-014.png)        1分
+右竖边动生电动势为$\varepsilon_{i1}=\frac{\mu_0Ilv}{2\pi a}$        1分
 
-故动生电动势为![formula-object](assets/university-physics-3-2-003/image-015.png)       2分
+故动生电动势为$\varepsilon_{i2}=\frac{\mu_0Ilv}{2\pi b}$       2分
 
 <!-- question: university-physics-3-2-003-Q6 -->
 

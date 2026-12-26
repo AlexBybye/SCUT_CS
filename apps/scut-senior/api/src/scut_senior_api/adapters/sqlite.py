@@ -506,7 +506,6 @@ class SQLiteWorkflowRepository:
         return AuthenticatedPrincipal(
             user_id=UUID(row["user_id"]),
             display_name=row["display_name"],
-            is_mock=False,
             auth_session_id=UUID(row["auth_session_id"]),
             github_user_id=row["github_user_id"],
             github_login=row["github_login"],
@@ -2231,7 +2230,3 @@ class SQLiteWorkflowRepository:
         if row is None:
             return None
         return self._workflow_attempt(row)
-
-
-# Compatibility for iteration-0 callers while the runtime adopts the formal name.
-SQLiteMockWorkflowRepository = SQLiteWorkflowRepository

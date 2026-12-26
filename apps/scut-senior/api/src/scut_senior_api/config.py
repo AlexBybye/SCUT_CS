@@ -12,16 +12,18 @@ from .paths import APP_ROOT
 
 
 class UnsafeRuntimeConfiguration(RuntimeError):
-    """Raised when a mock adapter would accidentally run as production."""
+    """Invalid runtime configuration."""
 
 
 @dataclass(frozen=True, slots=True)
 class Settings:
     app_env: Literal["development", "test", "production"] = "development"
-    identity_mode: Literal["mock", "github_oauth", "disabled"] = "mock"
-    model_mode: Literal["mock", "openrouter_platform", "disabled"] = "mock"
-    storage_mode: Literal["sqlite_mock", "sqlite", "disabled"] = "sqlite_mock"
-    retrieval_mode: Literal["fixture", "local_corpus"] = "fixture"
+    # In-process research runner only. No HTTP request or environment override.
+    thesis_arm: Literal["OFF", "B3", "A3"] | None = None
+    identity_mode: Literal["github_oauth"] = "github_oauth"
+    model_mode: Literal["openrouter_platform", "byok_only"] = "openrouter_platform"
+    storage_mode: Literal["sqlite"] = "sqlite"
+    retrieval_mode: Literal["local_corpus"] = "local_corpus"
     # Iteration 7.5 follow-up (registered improvement candidate, implemented
     # 2026-08-23): lexical relevance floor for local-corpus retrieval.
     # PLAN-2 阶段一 步骤 2 upgrades the floor to a BM25F score threshold;
@@ -38,11 +40,9 @@ class Settings:
     onnx_embedding_max_length: int = 512
     vector_search_engine: Literal["scalar", "matrix"] = "matrix"
     vector_snapshot_cache_bytes: int = 256 * 1024 * 1024
-    retrieval_ranking_strategy: Literal["lexical_first_v1", "protected_rrf_v1"] = "lexical_first_v1"
+    retrieval_ranking_strategy: Literal["lexical_first_v1", "protected_rrf_v1", "hybrid_v2"] = "hybrid_v2"
     database_path: Path = APP_ROOT / ".local" / "iteration-zero.db"
     corpus_store_path: Path = APP_ROOT / ".local" / "corpus-store"
-    # Enabled for the local fixture profile so the shipped cross-course UI is
-    # immediately testable; production deployments can explicitly disable it.
     cross_course_enabled: bool = True
     bilibili_resources_enabled: bool = True
     # Iteration 5 (SOP §10): deterministic exam-review planning. The flag
@@ -51,9 +51,8 @@ class Settings:
     exam_review_plan_enabled: bool = True
     # Phase-two agent progress events are opt-in for old NDJSON clients.
     agent_event_stream_enabled: bool = False
-    # AB test only: model asks for the next bounded Action; invalid/unclear
-    # output falls back to the deterministic policy.
-    agent_decision_mode: Literal["rule", "model", "shadow", "deterministic"] = "rule"
+    # Normal chat plans before retrieval. Thesis arms explicitly select rule.
+    agent_decision_mode: Literal["rule", "model", "shadow", "deterministic"] = "model"
     # Iteration 7.5 (SOP §12A Group B): in-process periodic cleanup scheduler.
     # Decision gate confirmed form = in-process daemon thread for single-host
     # deployment; disabling restores startup/access-triggered cleanup only.
@@ -78,12 +77,9 @@ class Settings:
     def from_env(cls) -> "Settings":
         return cls(
             app_env=os.getenv("SCUT_SENIOR_APP_ENV", "development"),
-            identity_mode=os.getenv("SCUT_SENIOR_IDENTITY_MODE", "mock"),
-            model_mode=os.getenv("SCUT_SENIOR_MODEL_MODE", "mock"),
-            storage_mode=os.getenv("SCUT_SENIOR_STORAGE_MODE", "sqlite_mock"),
-            # The running application uses the activated corpus by default;
-            # fixture retrieval remains available for isolated tests via an
-            # explicit Settings(retrieval_mode="fixture") or environment override.
+            identity_mode=os.getenv("SCUT_SENIOR_IDENTITY_MODE", "github_oauth"),
+            model_mode=os.getenv("SCUT_SENIOR_MODEL_MODE", "openrouter_platform"),
+            storage_mode=os.getenv("SCUT_SENIOR_STORAGE_MODE", "sqlite"),
             retrieval_mode=os.getenv("SCUT_SENIOR_RETRIEVAL_MODE", "local_corpus"),
             retrieval_min_score=_env_positive_float(
                 "SCUT_SENIOR_RETRIEVAL_MIN_SCORE", 1.0
@@ -112,7 +108,7 @@ class Settings:
                 "SCUT_SENIOR_VECTOR_SNAPSHOT_CACHE_BYTES", 256 * 1024 * 1024
             ),
             retrieval_ranking_strategy=os.getenv(
-                "SCUT_SENIOR_RETRIEVAL_RANKING_STRATEGY", "lexical_first_v1"
+                "SCUT_SENIOR_RETRIEVAL_RANKING_STRATEGY", "hybrid_v2"
             ),
             database_path=Path(
                 os.getenv(
@@ -136,7 +132,7 @@ class Settings:
             agent_event_stream_enabled=_env_bool(
                 "SCUT_SENIOR_AGENT_EVENT_STREAM_ENABLED", False
             ),
-            agent_decision_mode=os.getenv("SCUT_SENIOR_AGENT_DECISION_MODE", "rule"),
+            agent_decision_mode=os.getenv("SCUT_SENIOR_AGENT_DECISION_MODE", "model"),
             maintenance_scheduler_enabled=_env_bool(
                 "SCUT_SENIOR_MAINTENANCE_SCHEDULER_ENABLED", True
             ),
@@ -172,16 +168,12 @@ class Settings:
     # 就是上方这里补充
 
     def assert_safe(self) -> None:
+        if self.thesis_arm not in (None, "OFF", "B3", "A3"):
+            raise UnsafeRuntimeConfiguration("unknown thesis arm")
+        if self.thesis_arm and (self.agent_decision_mode != "rule" or self.model_mode != "openrouter_platform"):
+            raise UnsafeRuntimeConfiguration("thesis runs require platform models and rule mode")
         if self.app_env not in {"development", "test", "production"}:
             raise UnsafeRuntimeConfiguration(f"unknown app environment: {self.app_env}")
-        if self.identity_mode == "disabled" or self.storage_mode == "disabled":
-            raise UnsafeRuntimeConfiguration(
-                "identity and storage require explicit mock or production adapters"
-            )
-        if self.identity_mode == "mock" and self.storage_mode != "sqlite_mock":
-            raise UnsafeRuntimeConfiguration(
-                "mock identity requires the explicit sqlite_mock storage adapter"
-            )
         if self.identity_mode == "github_oauth":
             if self.storage_mode != "sqlite":
                 raise UnsafeRuntimeConfiguration(
@@ -210,13 +202,9 @@ class Settings:
                 "SCUT_SENIOR_POST_LOGIN_REDIRECT_URL",
                 self.post_login_redirect_url or "",
             )
-        elif self.identity_mode != "mock":
+        else:
             raise UnsafeRuntimeConfiguration(
                 f"unknown identity mode: {self.identity_mode}"
-            )
-        if self.storage_mode not in {"sqlite_mock", "sqlite"}:
-            raise UnsafeRuntimeConfiguration(
-                f"unknown storage mode: {self.storage_mode}"
             )
         if isinstance(self.maintenance_interval_seconds, bool) or (
             self.maintenance_interval_seconds < 1
@@ -224,9 +212,9 @@ class Settings:
             raise UnsafeRuntimeConfiguration(
                 "SCUT_SENIOR_MAINTENANCE_INTERVAL_SECONDS must be a positive integer"
             )
-        if self.retrieval_mode not in {"fixture", "local_corpus"}:
+        if self.retrieval_mode != "local_corpus":
             raise UnsafeRuntimeConfiguration(
-                "retrieval adapter must be explicit fixture or local_corpus"
+                "retrieval adapter must be local_corpus"
             )
         if isinstance(self.dense_retrieval_enabled, bool) is False:
             raise UnsafeRuntimeConfiguration(
@@ -270,9 +258,10 @@ class Settings:
         if self.retrieval_ranking_strategy not in {
             "lexical_first_v1",
             "protected_rrf_v1",
+            "hybrid_v2",
         }:
             raise UnsafeRuntimeConfiguration(
-                "SCUT_SENIOR_RETRIEVAL_RANKING_STRATEGY must be lexical_first_v1 or protected_rrf_v1"
+                "SCUT_SENIOR_RETRIEVAL_RANKING_STRATEGY must be lexical_first_v1, protected_rrf_v1 or hybrid_v2"
             )
         if isinstance(self.retrieval_min_score, bool) or not (
             isinstance(self.retrieval_min_score, (int, float))
@@ -288,9 +277,9 @@ class Settings:
             raise UnsafeRuntimeConfiguration(
                 "local_corpus requires an absolute SCUT_SENIOR_CORPUS_STORE_PATH"
             )
-        if self.model_mode not in {"mock", "openrouter_platform"}:
+        if self.model_mode not in {"openrouter_platform", "byok_only"}:
             raise UnsafeRuntimeConfiguration(
-                "the model adapter must be explicit mock or openrouter_platform"
+                "the model adapter must be openrouter_platform or byok_only"
             )
         platform_key_configured = bool(
             (self.openrouter_api_key and self.openrouter_api_key.strip())
@@ -301,17 +290,13 @@ class Settings:
                 "openrouter_platform requires SCUT_SENIOR_OPENROUTER_API_KEY "
                 "or SCUT_SENIOR_ZHIPU_API_KEY"
             )
-        # Test keeps a narrow exception for injected, non-network HTTP transports.
-        # Any runnable development or production profile must authenticate users
-        # before it can spend the shared server-side platform credentials
-        # (OpenRouter and/or Zhipu bigmodel).
-        if self.model_mode == "openrouter_platform" and self.app_env != "test":
-            if self.identity_mode != "github_oauth" or self.storage_mode != "sqlite":
-                raise UnsafeRuntimeConfiguration(
-                    "openrouter_platform requires github_oauth identity and sqlite "
-                    "storage outside test"
-                )
         master_key = self.byok_master_key_bytes()
+        if self.model_mode == "byok_only" and master_key is None:
+            raise UnsafeRuntimeConfiguration("byok_only requires SCUT_SENIOR_BYOK_MASTER_KEY")
+        if self.model_mode == "byok_only" and (
+            self.identity_mode != "github_oauth" or self.storage_mode != "sqlite"
+        ):
+            raise UnsafeRuntimeConfiguration("byok_only requires github_oauth and sqlite")
         if master_key is not None and self.app_env != "test":
             if self.identity_mode != "github_oauth" or self.storage_mode != "sqlite":
                 raise UnsafeRuntimeConfiguration(
@@ -349,6 +334,65 @@ class Settings:
                 "SCUT_SENIOR_BYOK_KEY_VERSION must be a positive integer"
             )
         return decoded
+
+
+REGISTERED_RESEARCH_ARMS: frozenset[str] = frozenset({"OFF", "B3", "A3"})
+# Only explicit A3 apply mode may change retrieval.
+REGISTERED_RESEARCH_FLAGS: frozenset[str] = frozenset()
+INTERVENTION_ARMS: frozenset[str] = frozenset({"A3"})
+RESEARCH_OBSERVABILITY_MODES: frozenset[str] = frozenset(
+    {"off", "observe", "apply"}
+)
+
+
+@dataclass(frozen=True, slots=True)
+class ResearchRunConfig:
+    """Immutable research-side configuration (PLAN P06).
+
+    Separates recording from intervention: ``off`` records nothing beyond the
+    legacy report, ``observe`` may only compute existing signals offline, and
+    apply activates A3 only. Instances are frozen; the experiment entry
+    validates arm/flag/mode combinations through
+    :func:`validate_research_combination` before any run starts.
+    """
+
+    arm: str
+    observability_mode: Literal["off", "observe", "apply"] = "off"
+    flags: tuple[str, ...] = ()
+
+
+def validate_research_combination(config: ResearchRunConfig) -> None:
+    """Reject unregistered arms/flags and impossible observability combos."""
+    if config.arm not in REGISTERED_RESEARCH_ARMS:
+        raise UnsafeRuntimeConfiguration(
+            f"research arm {config.arm!r} is not registered; registered arms: "
+            f"{sorted(REGISTERED_RESEARCH_ARMS)}"
+        )
+    if config.arm == "A3" and config.observability_mode != "apply":
+        raise UnsafeRuntimeConfiguration("A3 requires --observability apply")
+    unknown_flags = [
+        flag for flag in config.flags if flag not in REGISTERED_RESEARCH_FLAGS
+    ]
+    if unknown_flags:
+        raise UnsafeRuntimeConfiguration(
+            f"research flags {unknown_flags!r} are not registered; "
+            "registered flags: none yet"
+        )
+    if config.observability_mode not in RESEARCH_OBSERVABILITY_MODES:
+        raise UnsafeRuntimeConfiguration(
+            f"observability mode {config.observability_mode!r} must be one of "
+            f"{sorted(RESEARCH_OBSERVABILITY_MODES)}"
+        )
+    if config.observability_mode == "apply" and config.arm not in INTERVENTION_ARMS:
+        raise UnsafeRuntimeConfiguration(
+            "observability mode 'apply' requires a registered intervention arm; "
+            "only A3 may apply a policy"
+        )
+    if config.observability_mode == "observe" and config.arm != "OFF":
+        raise UnsafeRuntimeConfiguration(
+            "observability mode 'observe' only computes existing signals for "
+            "the control arm; intervention arms run 'apply' or 'off'"
+        )
 
 
 def _env_bool(name: str, default: bool) -> bool:

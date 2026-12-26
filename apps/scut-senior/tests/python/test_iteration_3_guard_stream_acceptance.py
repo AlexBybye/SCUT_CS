@@ -23,7 +23,8 @@ from scut_senior_api.contracts import (
     WorkflowRunRequest,
 )
 from scut_senior_api.main import create_app
-from scut_senior_api.ports import GeneratedAnswer, RetrievedSource, UserIdentity
+from scut_senior_api.eval_runner import _principal
+from scut_senior_api.ports import GeneratedAnswer, RetrievedSource
 from scut_senior_api.runtime_guards import (
     RuntimeGuardError,
     build_guarded_answer,
@@ -702,12 +703,6 @@ def test_stream_lifecycle_claims_linearize_steps_and_terminal_state() -> None:
     assert completed.try_claim_terminal() is False
 
 
-def _mock_user() -> UserIdentity:
-    return UserIdentity(
-        user_id="mock-user-iteration-0",
-        display_name="Iteration 0 Mock User",
-        is_mock=True,
-    )
 
 
 def test_cancelled_stream_is_persisted_as_an_interrupted_terminal_result(
@@ -725,7 +720,7 @@ def test_cancelled_stream_is_persisted_as_an_interrupted_terminal_result(
     session = WorkflowStreamSession(events.append)
     session.cancel()
 
-    result = app.state.service.run_stream(_mock_user(), request, session)
+    result = app.state.service.run_stream(_principal(app), request, session)
 
     assert result.run_status.value == "interrupted"
     assert events[-1].kind == "result"
@@ -768,7 +763,7 @@ def test_disconnect_while_model_is_blocked_finishes_as_interrupted_after_return(
     with ThreadPoolExecutor(max_workers=1) as executor:
         future = executor.submit(
             app.state.service.run_stream,
-            _mock_user(),
+            _principal(app),
             request,
             session,
         )
@@ -816,7 +811,7 @@ def test_closing_the_stream_route_requests_upstream_cancellation(
     )
     app.state.service.model = BlockingModel()
     conversation = app.state.service.create_conversation(
-        _mock_user(), "linear_algebra"
+        _principal(app), "linear_algebra"
     )
     request = WorkflowRunRequest.model_validate(
         _request_dict(conversation.conversation_id)
@@ -828,7 +823,7 @@ def test_closing_the_stream_route_requests_upstream_cancellation(
     )
 
     async def close_route_and_wait_for_interrupted() -> None:
-        response = await route.endpoint(payload=request, user=_mock_user())
+        response = await route.endpoint(payload=request, user=_principal(app))
         iterator = response.body_iterator
         first_chunk = await anext(iterator)
         first_event = json.loads(first_chunk)
@@ -840,7 +835,7 @@ def test_closing_the_stream_route_requests_upstream_cancellation(
 
         for _ in range(100):
             restored = app.state.repository.get_run(
-                "mock-user-iteration-0", run_id
+                str(_principal(app).user_id), run_id
             )
             if restored is not None and restored.run_status == RunStatus.INTERRUPTED:
                 assert restored.workflow_run_id == run_id
@@ -898,7 +893,7 @@ def test_cancel_endpoint_interrupts_an_active_streamed_run(
     )
 
     async def cancel_while_model_blocked() -> None:
-        response = await route.endpoint(payload=request, user=_mock_user())
+        response = await route.endpoint(payload=request, user=_principal(app))
         iterator = response.body_iterator
         first_chunk = await anext(iterator)
         run_id = UUID(json.loads(first_chunk)["workflow_run_id"])
@@ -913,7 +908,7 @@ def test_cancel_endpoint_interrupts_an_active_streamed_run(
 
         for _ in range(100):
             restored = app.state.repository.get_run(
-                "mock-user-iteration-0", run_id
+                str(_principal(app).user_id), run_id
             )
             if restored is not None and restored.run_status == RunStatus.INTERRUPTED:
                 assert restored.answer_blocks == []
@@ -979,7 +974,7 @@ def test_cancellation_wins_when_blocked_retrieval_returns_an_error(
     with ThreadPoolExecutor(max_workers=1) as executor:
         future = executor.submit(
             app.state.service.run_stream,
-            _mock_user(),
+            _principal(app),
             request,
             session,
         )
@@ -1039,7 +1034,7 @@ def test_cancellation_wins_model_failure_and_prevents_retry(
     with ThreadPoolExecutor(max_workers=1) as executor:
         future = executor.submit(
             app.state.service.run_stream,
-            _mock_user(),
+            _principal(app),
             request,
             session,
         )
@@ -1250,13 +1245,13 @@ def test_running_and_terminal_state_are_observable_for_the_same_stream_run(
     with ThreadPoolExecutor(max_workers=1) as executor:
         future = executor.submit(
             app.state.service.run_stream,
-            _mock_user(),
+            _principal(app),
             request,
             session,
         )
         assert model.started.wait(timeout=5), "model call did not start"
         running = app.state.repository.get_run(
-            "mock-user-iteration-0", session.workflow_run_id
+            str(_principal(app).user_id), session.workflow_run_id
         )
         model.release.set()
         completed = future.result(timeout=5)
@@ -1265,7 +1260,7 @@ def test_running_and_terminal_state_are_observable_for_the_same_stream_run(
     assert running.run_status == RunStatus.RUNNING
     assert running.workflow_run_id == session.workflow_run_id
     restored = app.state.repository.get_run(
-        "mock-user-iteration-0", session.workflow_run_id
+        str(_principal(app).user_id), session.workflow_run_id
     )
     assert restored is not None
     assert restored.run_status == RunStatus.COMPLETED
@@ -1283,7 +1278,7 @@ def test_terminal_run_cannot_be_overwritten_by_a_later_terminal_state(
     request = WorkflowRunRequest.model_validate(
         _request_dict(conversation["conversation_id"])
     )
-    completed = app.state.service.run(_mock_user(), request)
+    completed = app.state.service.run(_principal(app), request)
     interrupted = completed.model_copy(
         update={
             "run_status": RunStatus.INTERRUPTED,
@@ -1298,7 +1293,7 @@ def test_terminal_run_cannot_be_overwritten_by_a_later_terminal_state(
 
     try:
         app.state.repository.save_run(
-            "mock-user-iteration-0",
+            str(_principal(app).user_id),
             request,
             interrupted,
         )
@@ -1306,7 +1301,7 @@ def test_terminal_run_cannot_be_overwritten_by_a_later_terminal_state(
         pass
 
     restored = app.state.repository.get_run(
-        "mock-user-iteration-0", completed.workflow_run_id
+        str(_principal(app).user_id), completed.workflow_run_id
     )
     assert restored is not None
     assert restored.model_dump(mode="json") == completed.model_dump(mode="json")

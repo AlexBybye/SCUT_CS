@@ -358,7 +358,7 @@ function onAccentKeydown(event: KeyboardEvent): void {
     </p>
 
     <a
-      v-if="store.currentUser && !store.currentUser.is_mock"
+      v-if="store.currentUser"
       class="maintainer-entry"
       href="/maintainer"
     >

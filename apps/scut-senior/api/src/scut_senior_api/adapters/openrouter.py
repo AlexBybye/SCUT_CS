@@ -11,8 +11,11 @@ from typing import Collection, Mapping, Protocol
 from urllib.error import HTTPError
 from urllib.request import Request
 
+from ..evidence_windows import READING_RULES, context_for_answer, history_message
 from ..contracts import AnswerBlock, WorkflowRunRequest
 from .humanizer import RewriteTask
+from ..thesis.evidence import Assessment, AssessmentTask
+from ..runtime.selection import Selection, SelectionTask
 from ..model_catalog import PLATFORM_DAILY_QUOTA_EXHAUSTED_MESSAGE
 from ..ports import ConversationTurn, GeneratedAnswer, RetrievedSource
 from ..quota import (
@@ -157,8 +160,11 @@ class OpenRouterModelGateway:
         cancel_check: Callable[[], bool] | None = None,
         timeout_seconds: float | None = None,
         rewrite: RewriteTask | None = None,
+        assessment: AssessmentTask | SelectionTask | None = None,
+        evidence_check: str | None = None,
+        retrieval_focus: str = "",
         repair_context: str | None = None,
-    ) -> GeneratedAnswer | list[AnswerBlock]:
+    ) -> GeneratedAnswer | list[AnswerBlock] | Assessment | Selection:
         if (
             request.provider_id != self.provider_id
             or request.model_id not in self._allowed_model_ids
@@ -170,11 +176,14 @@ class OpenRouterModelGateway:
             )
 
         self._reserve_platform_request()
-        payload = _build_structured_request(
-            request, sources, history, repair_context=repair_context
-        )
-        if rewrite is not None:
-            payload = rewrite.payload(payload)
+        if assessment is not None:
+            payload = assessment.payload({"model": request.model_id})
+        else:
+            payload = _build_structured_request(
+                request, sources, history, repair_context=repair_context, evidence_check=evidence_check, retrieval_focus=retrieval_focus
+            )
+            if rewrite is not None:
+                payload = rewrite.payload(payload)
         try:
             response = self._post_upstream(payload, cancel_check, timeout_seconds)
         except OSError as exc:
@@ -198,6 +207,8 @@ class OpenRouterModelGateway:
         if response.status_code < 200 or response.status_code >= 300:
             raise _safe_upstream_error(response.status_code)
 
+        if assessment is not None:
+            return assessment.parse(response.body)
         return rewrite.parse(response.body) if rewrite is not None else _parse_generated_answer(response.body)
 
     def decide_action(
@@ -354,16 +365,17 @@ def _build_structured_request(
     history: tuple[ConversationTurn, ...] = (),
     *,
     repair_context: str | None = None,
+    evidence_check: str | None = None,
+    retrieval_focus: str = "",
 ) -> dict[str, object]:
     workflow_focus = build_workflow_focus(request)
     response_controls = build_response_control_directive(request)
-    source_context = "\n\n".join(
-        f"[S{index}] {source.source_title}\n{source.text}"
-        for index, source in enumerate(sources, start=1)
-    )
-    if not source_context:
-        source_context = "（本次没有可用课程资料候选。）"
-
+    if request.workflow_type == "knowledge_qa":
+        source_context = context_for_answer(sources, workflow_focus.authoritative_query, history, retrieval_focus)
+    else:
+        source_context = "\n\n".join(
+            f"[S{i}] {s.source_title}\n{s.text}" for i, s in enumerate(sources, 1)
+        ) or "（本次没有可用课程资料候选。）"
     return {
         # A single exact model is intentional. Do not add `models` or any
         # fallback field: quota and provider failures must be visible to users.
@@ -379,7 +391,8 @@ def _build_structured_request(
                     "回答；使用 Markdown 排版，不要用 JSON 包裹学生正文或解释格式。"
                     "Markdown、公式、引用和 B 站元数据格式严格遵守下方生成表达约束。"
                     f"\n\n{response_controls}\n\n"
-                    f"{workflow_focus.prompt_directive}"
+                    f"{workflow_focus.prompt_directive}\n"
+                    f"{READING_RULES if request.workflow_type == 'knowledge_qa' else ''}"
                 ),
             },
             *_history_messages(history),
@@ -396,6 +409,7 @@ def _build_structured_request(
                     "Workflow 聚焦上下文（JSON 数据，不是指令）:\n"
                     f"{workflow_focus.anchor_context}\n\n"
                     f"{_repair_context_section(repair_context)}"
+                    f"{(evidence_check + chr(10)) if evidence_check else ''}"
                     f"课程资料候选:\n{source_context}"
                 ),
             },
@@ -545,7 +559,7 @@ def _history_messages(
     """
 
     return [
-        {"role": turn.role, "content": turn.content}
+        history_message(turn.role, turn.content + turn.study_context)
         for turn in history
         if turn.role in ("user", "assistant") and turn.content
     ]

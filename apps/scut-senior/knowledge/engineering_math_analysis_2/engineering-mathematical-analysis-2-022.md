@@ -43,13 +43,13 @@ locator_type: none
 
 2.    计算曲线积分$I=\int_{\Gamma}x^{2}ds$，其中$\Gamma$是球面$x^{2}+y^{2}+z^{2}=a^{2}$与平面$x+y+z=0$的交线。
 
-3.  设曲线积分![formula-object](assets/engineering-mathematical-analysis-2-022/image-021.png)与路径无关，其中$f(x)$有一阶的连续导数，且$f(0)=0$。
+3.  设曲线积分$\int_L(f(x)-e^x)\sin ydx-f(x)\cos ydy$与路径无关，其中$f(x)$有一阶的连续导数，且$f(0)=0$。
 
-（1） 求$f(x)$； （2）计算曲线积分![formula-object](assets/engineering-mathematical-analysis-2-022/image-025.png)。
+（1） 求$f(x)$； （2）计算曲线积分$\int_{(0,0)}^{(1,1)}(f(x)-e^x)\sin ydx-f(x)\cos ydy$。
 
-4．设![formula-object](assets/engineering-mathematical-analysis-2-022/image-026.png)为平面$y+z=5$被柱面$x^2+y^2=25$所截得的部分，计算曲面积分$I=\iint_{\Sigma}(x+y+z)dS$
+4．设$\Sigma$为平面$y+z=5$被柱面$x^2+y^2=25$所截得的部分，计算曲面积分$I=\iint_{\Sigma}(x+y+z)dS$
 
-5.    设![formula-object](assets/engineering-mathematical-analysis-2-022/image-030.png)是上半球面$z=\sqrt{a^{2}-x^{2}-y^{2}}\quad(a>0)$，取上侧，计算曲面积分$I=\iint_{\Sigma}(x^3-xy^2)dydz+(y^3-yz^2)dzdx+(z^3-zx^2)dxdy$。
+5.    设$\Sigma$是上半球面$z=\sqrt{a^{2}-x^{2}-y^{2}}\quad(a>0)$，取上侧，计算曲面积分$I=\iint_{\Sigma}(x^3-xy^2)dydz+(y^3-yz^2)dzdx+(z^3-zx^2)dxdy$。
 
 三、**解答题**（每小题9分，共18分）
 
@@ -59,7 +59,7 @@ locator_type: none
 
 四、**证明题**（每小题9分，共18分）
 
-1．设![formula-object](assets/engineering-mathematical-analysis-2-022/image-037.png)，证明：$\int_{a}^{b}dx\int_{a}^{x}f(y)dy=\int_{a}^{b}f(y)(b-y)dy$。
+1．设$f(x)\in C[a,b]$，证明：$\int_{a}^{b}dx\int_{a}^{x}f(y)dy=\int_{a}^{b}f(y)(b-y)dy$。
 
 2． 证明：函数项级数$\sum_{n=1}^{\infty}\frac{(-1)^n(1-e^{-nx})}{n^2+x^2}$在![formula-object](assets/engineering-mathematical-analysis-2-022/image-040.png)上一致收敛。
 

@@ -58,7 +58,7 @@ $$
 M=J\alpha=J\frac{d\omega}{dt}
 $$
 
-分离变量求积分得：      ![formula-object](assets/university-physics-3-1-008/image-010.png)**          3分
+分离变量求积分得：      $\int_{0}^{t}-M\cdot dt=\int_{\omega_0}^{0}J\cdot d\omega$**          3分
 
 $$
 J=\frac{1}{3}mL^{2}+2mL^{2}
@@ -90,7 +90,7 @@ ${Q}_{bc}={C}_{V}({T}_{c}-{T}_{b})=\frac {i} {2}R({T}_{c}-{T}_{b})$ =3.74×103  
 
 *Q**ca* =*RT**c*ln(*V**a* /*V**c*) =3.46×103  J                                  (吸热)     2分
 
-(3)     **![formula-object](assets/university-physics-3-1-008/image-018.png)**          1分
+(3)     **$\eta =1-\frac{|Q_{\text{放}}|}{Q_{\text{吸}}}=1-\frac{|Q_{ab}|}{Q_{bc}+Q_{ca}}$**          1分
 
 =13.4%    （或13.5%）                      1分
 
@@ -100,11 +100,11 @@ ${Q}_{bc}={C}_{V}({T}_{c}-{T}_{b})=\frac {i} {2}R({T}_{c}-{T}_{b})$ =3.74×103  
 
 由旋转矢量法知x=0处质点振动初相位为$\frac{\pi}{4}$     2分
 
-所以    ![formula-object](assets/university-physics-3-1-008/image-021.png)      (SI)              2分
+所以    $y_o=A\cos(500\pi t+\frac{\pi}{4})$      (SI)              2分
 
-（2） ![formula-object](assets/university-physics-3-1-008/image-022.png)
+（2） $y=A\cos(500\pi t+\frac{2\pi}{\lambda}x+\frac{\pi}{4})$
 
-将  ![formula-object](assets/university-physics-3-1-008/image-023.png)    ![formula-object](assets/university-physics-3-1-008/image-024.png)           4分
+将  ![formula-object](assets/university-physics-3-1-008/image-023.png)    $y=A\cos(500\pi t+\frac{\pi}{100}x+\frac{\pi}{4})$           4分
 
 24．解：(1)  由光栅方程      $(a+b)\sin\theta=k\lambda$            2分
 

@@ -120,6 +120,7 @@ def success_response() -> HttpResponse:
 def settings(database_path: Path) -> Settings:
     return Settings(
         app_env="test",
+        model_mode="byok_only",
         identity_mode="github_oauth",
         storage_mode="sqlite",
         database_path=database_path,
@@ -155,6 +156,36 @@ def authenticated_app(
     )
     assert conversation.status_code == 201
     return app, client, session.token, conversation.json()["conversation_id"]
+
+
+def test_byok_only_without_platform_key_runs_personal_connection(tmp_path: Path) -> None:
+    http = RecordingHttpClient()
+    app = create_app(
+        replace(settings(tmp_path / "byok-only.db"), model_mode="byok_only"),
+        byok_http_client=http,
+    )
+    repository = app.state.repository
+    user_id = repository.upsert_github_user(GitHubUserProfile(1001, "student"))
+    session = repository.issue_session(user_id)
+    client = TestClient(app, base_url="https://testserver")
+    client.cookies.set(SESSION_COOKIE_NAME, session.token, path="/")
+    health = client.get("/api/v1/health").json()
+    assert health["capabilities"]["byok"] is True
+    assert health["capabilities"]["platform_credential_configured"] is False
+    assert "mock_vertical_slice" not in health["capabilities"]
+    assert client.put(
+        "/api/v1/model-credentials/deepseek",
+        json=credential_payload("deepseek", "personal-secret"),
+    ).status_code == 200
+    conversation = client.post("/api/v1/conversations", json={"course_id": "linear_algebra"})
+    assert conversation.status_code == 201
+    request = workflow_request(conversation.json()["conversation_id"], "deepseek", "deepseek-v4-flash")
+    result = client.post("/api/v1/workflow-runs", json=request)
+    assert result.status_code == 201, result.text
+    assert result.json()["model_source"] == "user_key"
+    assert http.calls[0]["headers"]["Authorization"] == "Bearer personal-secret"
+    request.update(model_source="platform_default", provider_id="mock", model_id="deterministic-fixture-v1")
+    assert client.post("/api/v1/workflow-runs", json=request).status_code != 201
 
 
 def workflow_request(

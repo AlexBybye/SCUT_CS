@@ -145,6 +145,14 @@ describe("runWorkflow", () => {
     expect(String(init.body)).not.toContain("api_key");
   });
 
+  it("拒绝缺少 GitHub 会话的旧版身份响应", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ user_id: "local", display_name: "local" })),
+    ));
+    await expect(getMe()).rejects.toMatchObject({ status: 401, code: "auth_required" });
+  });
+
+
   it("保留 auth_required 错误码且携带会话 Cookie", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(
@@ -400,7 +408,7 @@ describe("plugin registry API", () => {
   it("读取只读插件注册表并保持契约字段", async () => {
     const registry: PluginRegistry = {
       registry_version: "harness-registry-v1",
-      retrieval_mode: "fixture",
+      retrieval_mode: "local_corpus",
       agent_presets: [
         {
           preset_id: "preset_knowledge_qa",

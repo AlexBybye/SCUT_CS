@@ -34,7 +34,7 @@ locator_type: none
 
 1．（本题3分）
 
-质点作曲线运动，$r$表示位置矢量，![formula-object](assets/university-physics-3-1-003/image-001.png)表示速度，$a$表示加速度，![formula-object](assets/university-physics-3-1-003/image-002.png)表示路程，$a_\tau$表示切向加速度，下列表达式中，
+质点作曲线运动，$r$表示位置矢量，$V$表示速度，$a$表示加速度，$S$表示路程，$a_\tau$表示切向加速度，下列表达式中，
 
 <!-- question: university-physics-3-1-003-Q3 -->
 
@@ -92,17 +92,17 @@ locator_type: none
 
 6．（本题3分）
 
-设图示的两条曲线分别表示在相同温度下氧气和氢气分子的速率分布曲线；令![formula-object](assets/university-physics-3-1-003/image-029.png)和![formula-object](assets/university-physics-3-1-003/image-030.png)$\left(\begin{array}{c}v\\p\end{array}\right)_{H_2}$分别表示氧气和氢气的最概然速率，则
+设图示的两条曲线分别表示在相同温度下氧气和氢气分子的速率分布曲线；令$(v_p)_{O_2}$和![formula-object](assets/university-physics-3-1-003/image-030.png)$\left(\begin{array}{c}v\\p\end{array}\right)_{H_2}$分别表示氧气和氢气的最概然速率，则
 - 图中ａ表示氧气分子的速率分布曲线；
 
-![formula-object](assets/university-physics-3-1-003/image-032.png)/$\left(\begin{array}{c}v\\p\end{array}\right)_{H_2}$=1/4．
+$(v_p)_{O_2}$/$\left(\begin{array}{c}v\\p\end{array}\right)_{H_2}$=1/4．
 - 图中ａ表示氧气分子的速率分布曲线；
 
-![formula-object](assets/university-physics-3-1-003/image-034.png)/$\left(\begin{array}{c}v\\p\end{array}\right)_{H_2}$=4．
+$(v_p)_{O_2}$/$\left(\begin{array}{c}v\\p\end{array}\right)_{H_2}$=4．
 
-(C)  图中ｂ表示氧气分子的速率分布曲线；![formula-object](assets/university-physics-3-1-003/image-036.png)/$\left(\begin{array}{c}v\\p\end{array}\right)_{H_2}$=1/4．
+(C)  图中ｂ表示氧气分子的速率分布曲线；$\left(v_p\right)_{O_2}$/$\left(\begin{array}{c}v\\p\end{array}\right)_{H_2}$=1/4．
 
-（D）图中ｂ表示氧气分子的速率分布曲线；![formula-object](assets/university-physics-3-1-003/image-038.png)/$\left(\begin{array}{c}v\\p\end{array}\right)_{H_2}$=4．
+（D）图中ｂ表示氧气分子的速率分布曲线；$\left(v_p\right)_{O_2}$/$\left(\begin{array}{c}v\\p\end{array}\right)_{H_2}$=4．
 
 ［      ］
 
@@ -112,9 +112,9 @@ locator_type: none
 
 一质点作简谐振动，周期为$T$．质点由平衡位置向$x$轴正方向运动时，由该平衡位置运动到二分之一最大位移且向$x$轴负方向运动所需要的最短时间为
 
-(A)    $\frac{3T}{12}$.                    (B)    ![formula-object](assets/university-physics-3-1-003/image-044.png)
+(A)    $\frac{3T}{12}$.                    (B)    $\frac{4T}{12}$
 
-(C)    ![formula-object](assets/university-physics-3-1-003/image-045.png)             (D)    $\frac{7T}{12}$                             ［      ］
+(C)    $\frac{5T}{12}$             (D)    $\frac{7T}{12}$                             ［      ］
 
 <!-- question: university-physics-3-1-003-Q10 -->
 
@@ -140,7 +140,7 @@ locator_type: none
 
 10．（本题3分）
 
-![formula-object](assets/university-physics-3-1-003/image-059.png)如图*$a$*所示，一光学平板玻璃![formula-object](assets/university-physics-3-1-003/image-061.png)与待测工件![formula-object](assets/university-physics-3-1-003/image-062.png)之间形成空气劈尖，用波长$\lambda=500nm$的单色光垂直照射．看到的反射光的干涉条纹如图$b$所示．有些条纹弯曲部分的顶点恰好与其右边条纹的直线部分的连线相切．则工件的上表面缺陷是
+![formula-object](assets/university-physics-3-1-003/image-059.png)如图*$a$*所示，一光学平板玻璃$A$与待测工件$B$之间形成空气劈尖，用波长$\lambda=500nm$的单色光垂直照射．看到的反射光的干涉条纹如图$b$所示．有些条纹弯曲部分的顶点恰好与其右边条纹的直线部分的连线相切．则工件的上表面缺陷是
 
 (A)  不平处为凸起，最大高度为$500nm$．
 
@@ -160,25 +160,25 @@ locator_type: none
 
 11．（本题3分）
 
-某质点在力$F=(5+5x)i$(SI)的作用下沿$x$轴作直线运动，在从$x=0$移动到$x=10$米的过程中，力![formula-object](assets/university-physics-3-1-003/image-073.png)所做的功为__________焦耳．
+某质点在力$F=(5+5x)i$(SI)的作用下沿$x$轴作直线运动，在从$x=0$移动到$x=10$米的过程中，力$F$所做的功为__________焦耳．
 
 <!-- question: university-physics-3-1-003-Q15 -->
 
 12．（本题3分）
 
-![formula-object](assets/university-physics-3-1-003/image-074.png)如图所示，劲度系数为$k$的弹簧，一端固定在墙壁上，另一端连一质量为$m$的物体，物体在坐标原点$O$时弹簧长度为原长．物体与桌面间的摩擦系数为$mu$．若物体在不变的外力![formula-object](assets/university-physics-3-1-003/image-079.png)作用下向右移动，则物体到达最远位置时系统的弹性势能![formula-object](assets/university-physics-3-1-003/image-080.png)_________________________．
+![formula-object](assets/university-physics-3-1-003/image-074.png)如图所示，劲度系数为$k$的弹簧，一端固定在墙壁上，另一端连一质量为$m$的物体，物体在坐标原点$O$时弹簧长度为原长．物体与桌面间的摩擦系数为$mu$．若物体在不变的外力$F$作用下向右移动，则物体到达最远位置时系统的弹性势能$E_p=$_________________________．
 
 <!-- question: university-physics-3-1-003-Q16 -->
 
 13．（本题3分）
 
-![formula-object](assets/university-physics-3-1-003/image-081.png)如图所示，滑块![formula-object](assets/university-physics-3-1-003/image-082.png)、重物![formula-object](assets/university-physics-3-1-003/image-083.png)和滑轮![formula-object](assets/university-physics-3-1-003/image-084.png)的质量均为$m$，滑轮的半径为![formula-object](assets/university-physics-3-1-003/image-086.png)，滑轮对轴的转动惯量$J=\frac{1}{2}mR^{2}$．滑块![formula-object](assets/university-physics-3-1-003/image-088.png)与桌面间、滑轮与轴承之间均无摩擦，绳的质量可不计，绳与滑轮之间无相对滑动．$g$取![formula-object](assets/university-physics-3-1-003/image-090.png)。则滑块![formula-object](assets/university-physics-3-1-003/image-091.png)的加速度$a=$______________![formula-object](assets/university-physics-3-1-003/image-093.png)．
+![formula-object](assets/university-physics-3-1-003/image-081.png)如图所示，滑块$A$、重物$B$和滑轮$C$的质量均为$m$，滑轮的半径为$R$，滑轮对轴的转动惯量$J=\frac{1}{2}mR^{2}$．滑块$A$与桌面间、滑轮与轴承之间均无摩擦，绳的质量可不计，绳与滑轮之间无相对滑动．$g$取$10\text{米}/\text{秒}^2$。则滑块$A$的加速度$a=$______________$\text{米}/\text{秒}^2$．
 
 <!-- question: university-physics-3-1-003-Q17 -->
 
 14．（本题3分）
 
-一定量的理想气体，在$p-T$图上经历一个如图所示的循环过程(![formula-object](assets/university-physics-3-1-003/image-095.png))，其中![formula-object](assets/university-physics-3-1-003/image-096.png)，![formula-object](assets/university-physics-3-1-003/image-097.png)两个过程
+一定量的理想气体，在$p-T$图上经历一个如图所示的循环过程($a\rightarrow b\rightarrow c\rightarrow d\rightarrow a$)，其中$a\rightarrow b$，$c\rightarrow d$两个过程
 
 是绝热过程，则该循环的效率$n$=______________．
 
@@ -188,7 +188,7 @@ locator_type: none
 
 两个同方向同频率的简谐振动
 
-![formula-object](assets/university-physics-3-1-003/image-099.png) ,  ![formula-object](assets/university-physics-3-1-003/image-100.png)        (SI)
+$x_1=6\times 10^{-2}\cos(\omega t+\frac{1}{3}\pi)$ ,  $x_2=8\times 10^{-2}\cos(\omega t-\frac{1}{6}\pi)$        (SI)
 
 它们的合振幅是__________$m$．
 
@@ -204,7 +204,7 @@ $S_1$距$P$点3个波长，$S_2$距$P$点 4.5个波长．设波传播过程中�
 
 17．（本题3分）
 
-设入射波的表达式为 ![formula-object](assets/university-physics-3-1-003/image-109.png)．波在$x=0$处发生反射，反射点为固定端，则形成的反射波表达式为____________________________________．
+设入射波的表达式为 $y_{1}=A\cos(\omega t+\frac{2\pi x}{\lambda})$．波在$x=0$处发生反射，反射点为固定端，则形成的反射波表达式为____________________________________．
 
 <!-- question: university-physics-3-1-003-Q21 -->
 
@@ -240,13 +240,13 @@ $S_1$距$P$点3个波长，$S_2$距$P$点 4.5个波长．设波传播过程中�
 
 (1)  棒开始和子弹一起转动时角速度$omega_0$有多大？
 
-(2)  若棒转动时受到大小为![formula-object](assets/university-physics-3-1-003/image-144.png)的恒定阻力矩作用，棒能转过多大的角度$\theta$？
+(2)  若棒转动时受到大小为$M_{r}=80\mathrm{N\cdot m}$的恒定阻力矩作用，棒能转过多大的角度$\theta$？
 
 <!-- question: university-physics-3-1-003-Q27 -->
 
 22．（本题10分）
 
-$p,p_{1}/4,V_{1},a,b,c$如图所示，有一定量的理想气体，从初状态$a(p_1,V_1)$开始，经过一个等体过程达到压强为$\frac{p_1}{4}$的$b$态，再经过一个等压过程达到状态$c$，最后经等温过程而完成一个循环．求该循环过程中系统作的净功![formula-object](assets/university-physics-3-1-003/image-151.png)．
+$p,p_{1}/4,V_{1},a,b,c$如图所示，有一定量的理想气体，从初状态$a(p_1,V_1)$开始，经过一个等体过程达到压强为$\frac{p_1}{4}$的$b$态，再经过一个等压过程达到状态$c$，最后经等温过程而完成一个循环．求该循环过程中系统作的净功$A$．
 
 (普适气体常量$R=8.31J/(mol⋅K)$，$\ln4=1.386$)
 

@@ -77,7 +77,7 @@ onBeforeUnmount(() => {
         >
           <img v-if="store.githubAvatarUrl()" class="avatar" :src="store.githubAvatarUrl()" alt="" />
           <span class="account-name">
-            {{ store.currentUser.is_mock ? "本地 Mock" : `@${store.currentUser.github_login}` }}
+            {{ `@${store.currentUser.github_login}` }}
           </span>
           <svg class="account-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m6 9 6 6 6-6" />

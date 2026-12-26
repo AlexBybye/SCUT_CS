@@ -103,7 +103,11 @@ export function githubLoginUrl(): string {
 }
 
 export async function getMe(): Promise<AuthUser> {
-  return apiRequest<AuthUser>("/api/v1/me");
+  const user = await apiRequest<AuthUser>("/api/v1/me");
+  if (user?.auth_mode !== "github_oauth" || !user.github_login || !user.session_expires_at) {
+    throw new ApiError("请先使用 GitHub 登录。", 401, "auth_required");
+  }
+  return user;
 }
 
 export async function logout(): Promise<void> {
@@ -117,11 +121,17 @@ export async function getCourses(): Promise<CourseCatalog> {
 }
 
 export async function getModels(): Promise<ModelCatalog> {
-  return apiRequest<ModelCatalog>("/api/v1/models");
+  const catalog = await apiRequest<ModelCatalog>("/api/v1/models");
+  return {
+    ...catalog,
+    models: catalog.models.filter((item) =>
+      item.provider_id === "openrouter" || item.provider_id === "zhipu"
+    ),
+  };
 }
 
 export interface RuntimeHealth {
-  capabilities?: { humanizer_configured?: boolean };
+  capabilities?: { humanizer_configured?: boolean; study_planner?: boolean };
 }
 
 export async function getRuntimeHealth(): Promise<RuntimeHealth> {

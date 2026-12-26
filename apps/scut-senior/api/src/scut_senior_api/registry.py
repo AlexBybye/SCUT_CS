@@ -19,7 +19,6 @@ class CourseRecord:
     aliases: tuple[str, ...]
     repository_paths: tuple[str, ...]
     is_open: bool
-    fixture_available: bool
 
 
 class CourseRegistry:
@@ -51,7 +50,6 @@ class CourseRegistry:
                 aliases=tuple(item.get("aliases", [])),
                 repository_paths=tuple(item.get("repository_paths", [])),
                 is_open=bool(item["is_open"]),
-                fixture_available=bool(item.get("fixture_available", False)),
             )
             for item in payload["courses"]
         ]

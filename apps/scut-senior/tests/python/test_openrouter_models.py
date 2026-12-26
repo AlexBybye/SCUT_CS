@@ -39,6 +39,30 @@ MODEL_FIXTURES = [
         "is_preview": False,
     },
     {
+        "model_id": "nvidia/nemotron-3.5-super-vl:free",
+        "company": "NVIDIA",
+        "display_name": "Nemotron 3.5 Super VL",
+        "context_length": 1_000_000,
+        "input_modalities": ["text", "image", "video"],
+        "is_preview": False,
+    },
+    {
+        "model_id": "google/gemma-4-31b-it:free",
+        "company": "Google",
+        "display_name": "Gemma 4 31B",
+        "context_length": 262_144,
+        "input_modalities": ["text", "image", "video"],
+        "is_preview": False,
+    },
+    {
+        "model_id": "z-ai/glm-5.3:free",
+        "company": "Z.ai",
+        "display_name": "GLM 5.3",
+        "context_length": 1_048_576,
+        "input_modalities": ["text"],
+        "is_preview": False,
+    },
+    {
         "model_id": "dots-studio/dots-3-note-preview:free",
         "company": "Dots Studio",
         "display_name": "Dots3 Note Preview",
@@ -52,6 +76,38 @@ MODEL_FIXTURES = [
         "display_name": "Nemotron 3 Super 120B A12B",
         "context_length": 262_144,
         "input_modalities": ["text"],
+        "is_preview": False,
+    },
+    {
+        "model_id": "nvidia/nemotron-3.5-lightning:free",
+        "company": "NVIDIA",
+        "display_name": "Nemotron 3.5 Lightning",
+        "context_length": 1000000,
+        "input_modalities": ["text"],
+        "is_preview": False,
+    },
+    {
+        "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "company": "NVIDIA",
+        "display_name": "Nemotron 3 Ultra",
+        "context_length": 1000000,
+        "input_modalities": ["text"],
+        "is_preview": False,
+    },
+    {
+        "model_id": "prime-intellect/intellect-4:free",
+        "company": "Prime Intellect",
+        "display_name": "INTELLECT-4",
+        "context_length": 1048576,
+        "input_modalities": ["text"],
+        "is_preview": False,
+    },
+    {
+        "model_id": "particle-ai/particle-1:free",
+        "company": "Particle AI",
+        "display_name": "Particle-1",
+        "context_length": 1048576,
+        "input_modalities": ["text", "image"],
         "is_preview": False,
     },
 ]
@@ -329,11 +385,11 @@ def test_model_catalog_returns_fixed_openrouter_and_zhipu_entries(
     assert body["byok_providers"] == []
     assert body["quota_notice"]
     assert body["quota_exhausted_message"] == PLATFORM_DAILY_QUOTA_EXHAUSTED_MESSAGE
-    assert len(body["models"]) == 6
+    assert len(body["models"]) == len(MODEL_FIXTURES) + len(ZHIPU_FIXTURES)
 
     openrouter_models = [m for m in body["models"] if m["provider_id"] == "openrouter"]
     zhipu_models = [m for m in body["models"] if m["provider_id"] == "zhipu"]
-    assert len(openrouter_models) == 3
+    assert len(openrouter_models) == len(MODEL_FIXTURES)
     assert len(zhipu_models) == 3
 
     for actual, expected in zip(openrouter_models, MODEL_FIXTURES, strict=True):
@@ -343,7 +399,7 @@ def test_model_catalog_returns_fixed_openrouter_and_zhipu_entries(
         assert actual["model_source"] == "platform_default"
         assert actual["billing_label"] == "platform_daily_free_quota"
         assert actual["availability_status"] == "platform_credential_not_configured"
-        assert actual["supports_structured_outputs"] is True
+        assert isinstance(actual["supports_structured_outputs"], bool)
         assert actual["user_selectable"] is False
         assert actual["last_checked_at"] is None
 
@@ -384,7 +440,7 @@ def test_openrouter_mode_marks_fixed_catalog_available_without_exposing_key(
         item for item in response.json()["models"]
         if item["provider_id"] == "zhipu"
     ]
-    assert len(openrouter_models) == 3
+    assert len(openrouter_models) == len(MODEL_FIXTURES)
     assert len(zhipu_models) == 3
     assert all(item["user_selectable"] for item in openrouter_models)
     assert all(
@@ -509,7 +565,7 @@ def test_registered_model_with_failed_health_is_temporarily_unavailable(
         "/api/v1/workflow-runs",
         json=_workflow_request(
             conversation["conversation_id"],
-            "nvidia/nemotron-3-super-120b-a12b:free",
+            "google/gemma-4-31b-it:free",
         ),
     )
 
@@ -526,7 +582,7 @@ def test_openrouter_uses_one_exact_model_without_a_structured_output_contract(
 ) -> None:
     http_client = RecordingHttpClient(_success_response())
     client, conversation_id = _client_with_conversation(tmp_path, http_client)
-    selected_model = "dots-studio/dots-3-note-preview:free"
+    selected_model = "nvidia/nemotron-3.5-super-vl:free"
 
     response = client.post(
         "/api/v1/workflow-runs",
@@ -818,7 +874,7 @@ def test_non_daily_429_never_claims_the_next_day_or_switches_models(
     response = client.post(
         "/api/v1/workflow-runs",
         json=_workflow_request(
-            conversation_id, "nvidia/nemotron-3-super-120b-a12b:free"
+            conversation_id, "google/gemma-4-31b-it:free"
         ),
     )
 
@@ -830,7 +886,7 @@ def test_non_daily_429_never_claims_the_next_day_or_switches_models(
     assert "第二天" not in response.text
     assert len(http_client.calls) == 1
     assert http_client.calls[0]["payload"]["model"] == (
-        "nvidia/nemotron-3-super-120b-a12b:free"
+        "google/gemma-4-31b-it:free"
     )
 
 

@@ -15,7 +15,7 @@ into course packs, citations, external resources or Trace.
 
 The module is pure: no I/O, no clock, no randomness. Adapters in
 ``adapters/exam_facts.py`` supply :class:`ExamCorpusFacts` from either the
-active local-corpus course pack or the synthetic fixture corpus.
+active local-corpus course pack.
 """
 
 from __future__ import annotations

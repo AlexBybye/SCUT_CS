@@ -1,16 +1,17 @@
 # SCUT 老学长
 
-SCUT 老学长是面向华南理工大学计算机相关课程的学习对话助手。应用源码、API、语料校验工具、前端、契约和测试均位于本目录。PLAN-3 已完成，应用现在同时提供单课程问答、按本次运行生效的跨课程检索、回答结果操作、公共资料贡献、用户绑定的私人知识沉淀和独立维护者审核平台。
+SCUT 老学长面向华南理工大学计算机相关课程的复习。学生可以直接贴出题目、说出自己的判断、要求只给一步提示，或结合已有历年题安排有限的复习时间。课程出处随回答保留。单课 Model 模式的工作方式见[复习对话与研究边界](docs/thesis/README.md)。
 <img width="1536" height="1024" alt="new" src="https://github.com/user-attachments/assets/b8dadcef-1cf4-4adc-a43e-a289a2594b32" />
 
 ## 核心流程
 
 ```text
-GitHub 登录或本地开发身份
-→ 选择课程插件与 Workflow
+GitHub 登录
+→ 选择课程，直接提问或补充结构化资料
 → 构造本次运行的课程检索范围
-→ 课程内或跨课程 Hybrid Retrieval
-→ 模型生成结构化回答
+→ 单课 Model 对话先规划，可直接回应或澄清
+→ 需要材料时查找、重读或补查，可按需调阅历年题统计
+→ 需要回答时按本轮要求生成讲解
 → 引用、课程边界与输出安全校验
 → NDJSON 流式展示
 → 保存运行结果与历史
@@ -24,7 +25,7 @@ GitHub 登录或本地开发身份
 PLAN-1 建立了课程学习助手的基础能力和边界：
 
 - 面向首批 10 门课程组织经过校验的课程资料与历年题，回答可以关联具体资料、页码、幻灯片或题号；
-- 提供 `knowledge_qa`、`exam_review`、`problem_tutor`、`mistake_review` 和 `temporary_material_reading` 五类固定 Workflow，覆盖知识答疑、备考、题目讲解、错题复盘和临时材料精读；
+- 提供一个复习对话入口，另有四种可选资料表单；
 - 所有问答绑定 GitHub 登录身份，并保存可追溯的会话、运行记录、真实执行 Trace、反馈和错题历史；
 - 平台每日免费额度模型与用户自带 Key（BYOK）分为独立通道；平台目录由服务端维护，BYOK 可保存用户自己的 OpenAI-compatible 供应商连接；
 - 模型输出必须经过课程范围、来源、引用和安全回答块校验，资料不足时明确标记证据边界，不将通用知识伪装为课程资料结论。
@@ -33,7 +34,7 @@ PLAN-1 建立了课程学习助手的基础能力和边界：
 
 PLAN-2 在一期课程边界与校验机制之上，增强检索质量和运行过程的可控性：
 
-- 统一 Composer 会以确定性规则自动路由到五类 Workflow；低置信度时可回退知识答疑并允许用户纠正；
+- 学生自然提问不会触发表单切换。Model 模式下单课对话由模型先判断信息需求，程序负责执行和校验；
 - 检索采用 BM25F、本地 CPU ONNX `bge-small-zh-v1.5` dense 检索、RRF 融合与确定性规则重排；dense 模型或向量资产缺失时自动退回 BM25F，不发起网络请求；
 - 使用已审核的 P0 检索评测基线持续验证召回效果、精确匹配和课程边界，候选、引用与 `corpus_version` 可回查；
 - EventStream Agent Loop 以事件、Reducer 和动作白名单执行受限单步决策，服务端负责工具执行与 Guard 校验；取消、超时、越权、预算耗尽和失败都会收敛到明确终态；
@@ -70,9 +71,9 @@ PLAN-3 将一期、二期已建立的课程边界、检索与运行时能力扩�
 
 跨课程第一版开放 `knowledge_qa` 和 `problem_tutor`；其他 Workflow 保持各自既有课程边界和输入合同。
 
-### Workflow
+### 对话与可选输入
 
-当前保留五类受控 Workflow：
+底层保留以下请求格式，便于读取历史对话和表达不同的输入限制。
 
 - `knowledge_qa`：课程知识问答；
 - `exam_review`：根据大纲、考试时间、目标和薄弱点生成确定性复习计划；
@@ -80,13 +81,15 @@ PLAN-3 将一期、二期已建立的课程边界、检索与运行时能力扩�
 - `mistake_review`：分析原答案、参考答案和错误重点；
 - `temporary_material_reading`：对用户提供的临时材料进行精读。
 
-前端使用确定性路由和统一 Composer，后端使用严格的 `WorkflowRunRequest` 合同。模型只负责受控的回答生成，课程范围、工具、引用和回答块由服务端校验。
+默认使用复习对话。手动表单只对本轮有效。单课 Model 对话支持组合多种学习需求，跨课及专用表单沿用限定流程。服务端独立校验课程范围、工具参数和引用。
 
 ### 检索与回答
 
 本地语料模式使用 BM25F 与本地 CPU ONNX `bge-small-zh-v1.5` 的 Hybrid Retrieval。dense 向量保留在版本绑定的 SQLite 文件中，在线查询默认使用只读 float32 矩阵缓存做精确余弦搜索；可用 `SCUT_SENIOR_VECTOR_SEARCH_ENGINE=scalar` 回退到历史逐向量扫描。dense 模型文件或向量资产缺失时，检索自动退回 BM25F，不发起网络请求。
 
-默认排序仍为 `lexical_first_v1`：整句词法命中保护、其余词法优先、dense 补位。`protected_rrf_v1` 是待评测的可选策略：只保护唯一题号或完整非泛化标题，其他候选按加权 RRF 竞争。可通过 `SCUT_SENIOR_RETRIEVAL_RANKING_STRATEGY=protected_rrf_v1` 离线或灰度启用；在未完成对照评测前，不应将其设为默认。
+源码默认使用 hybrid_v2。BM25F 和 BGE 各自召回候选，按名次、问题覆盖、标题和年份共同排序，再降低近重复片段的优先级。保留明确题号与标题锚点。可配置 SCUT_SENIOR_RETRIEVAL_RANKING_STRATEGY 选择 lexical_first_v1 或 protected_rrf_v1。新策略尚待同配置实测，不能沿用旧检索成绩。
+
+知识问答会按当前问题从长材料提取原文窗口，保留来源、标题和位置。Model 模式下，普通单课知识问答先判断是否需要材料，再选择直接回应、澄清、查找、回读或补查。Rule 模式不会增加这次模型调用。毕设的 B3 与 A3 共用同一检索配置，实验限定和复现路径见 [毕设源码说明](docs/thesis/README.md)。
 
 回答输出经过兼容解析、来源 Guard、引用 Guard 和安全回答块处理后，才通过 NDJSON 流发送到前端。流式事件包括 Trace、回答增量、Agent 进度、终态结果和错误事件。运行中的取消、断线、预算耗尽和上游错误都有明确终态，并保存可恢复的运行记录。
 
@@ -234,7 +237,7 @@ make serve-online      # 启动前端与 API 的同进程服务
 
 ## 检索模式
 
-默认配置使用 Mock 身份、Mock 模型、Fixture 检索和本地 SQLite，适合开发与自动化测试。使用本地语料时：
+网页与开发环境统一使用 GitHub OAuth、SQLite 和已激活的课程语料。启动前按 `.env.example` 配置 HTTPS 回调和登录后地址。平台模式需要智谱或 OpenRouter 密钥。仅使用个人密钥时选择 `byok_only` 并配置服务端主密钥。
 
 ```bash
 export SCUT_SENIOR_RETRIEVAL_MODE=local_corpus
@@ -248,7 +251,7 @@ make dev-api
 
 真实 GitHub OAuth 使用 HTTPS 回调地址、服务端 SQLite 和安全 Cookie。平台模型由服务端目录管理；BYOK 由登录用户填写连接 ID、显示名称、HTTPS Base URL、模型 ID 和 API Key，目前支持 OpenAI Chat Completions 协议。用户 Key 使用服务端 AES-256-GCM 主密钥加密，前端只接收脱敏连接状态。凭据、OAuth Secret、数据库、附件和日志不进入 Git、前端构建产物或 Docker 镜像。
 
-本地测试仍推荐使用 Mock 配置。真实平台模型调用必须启用 GitHub OAuth 和正式 SQLite 身份存储，并通过环境变量提供服务端 Secret。BYOK Base URL 只接受 HTTPS，拒绝账号密码、查询参数、localhost 和明显私网地址，且调用不跟随重定向；当前尚未实现模型自动发现，也不能把这些基础校验描述为完整的 DNS rebinding/SSRF 防护。
+真实平台模型调用必须启用 GitHub OAuth 和正式 SQLite 身份存储，并通过环境变量提供服务端 Secret。BYOK Base URL 只接受 HTTPS，拒绝账号密码、查询参数、localhost 和明显私网地址，且调用不跟随重定向；当前尚未实现模型自动发现，也不能把这些基础校验描述为完整的 DNS rebinding/SSRF 防护。
 
 
 ## 在线部署：本地运行 + HTTPS 隧道（当前启用路径）

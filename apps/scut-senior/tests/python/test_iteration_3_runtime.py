@@ -14,6 +14,7 @@ from scut_senior_api.contracts import (
     AnswerBlockType,
     WorkflowRunRequest,
 )
+from scut_senior_api.eval_runner import _principal
 from scut_senior_api.main import (
     MAX_BUFFERED_REQUEST_MESSAGES,
     MAX_REQUEST_BODY_BYTES,
@@ -24,7 +25,6 @@ from scut_senior_api.ports import (
     GeneratedAnswer,
     RetrievalBatch,
     RetrievedSource,
-    UserIdentity,
 )
 from scut_senior_api.runtime_guards import (
     RuntimeGuardError,
@@ -756,11 +756,7 @@ def test_pre_cancelled_stream_persists_an_interrupted_run(tmp_path: Path) -> Non
     session.cancel()
 
     result = app.state.service.run_stream(
-        UserIdentity(
-            user_id="mock-user-iteration-0",
-            display_name="Iteration 0 Mock User",
-            is_mock=True,
-        ),
+        _principal(app),
         WorkflowRunRequest.model_validate(_request(conversation["conversation_id"])),
         session,
     )

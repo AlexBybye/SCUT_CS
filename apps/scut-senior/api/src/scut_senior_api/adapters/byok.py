@@ -3,10 +3,12 @@ from __future__ import annotations
 import inspect
 import json
 from collections.abc import Callable
+from ..evidence_windows import READING_RULES, context_for_answer, history_message
 from ..contracts import AnswerBlock, WorkflowRunRequest
 from .humanizer import RewriteTask
 from ..credentials import validate_user_api_key
 from ..model_credentials import ModelCredentialError, normalize_base_url
+from ..runtime.selection import Selection, SelectionTask
 from ..ports import (
     ConversationTurn,
     GeneratedAnswer,
@@ -78,8 +80,11 @@ class OpenAICompatibleByokGateway:
         cancel_check: Callable[[], bool] | None = None,
         timeout_seconds: float | None = None,
         rewrite: RewriteTask | None = None,
+        assessment: SelectionTask | None = None,
+        evidence_check: str | None = None,
+        retrieval_focus: str = "",
         repair_context: str | None = None,
-    ) -> GeneratedAnswer | list[AnswerBlock]:
+    ) -> GeneratedAnswer | list[AnswerBlock] | Selection:
         if (
             request.provider_id != connection.provider_id
             or request.model_id != connection.model_id
@@ -131,9 +136,16 @@ class OpenAICompatibleByokGateway:
                 else None
             ),
             repair_context=repair_context,
+            evidence_check=evidence_check, retrieval_focus=retrieval_focus,
         )
         endpoint = f"{base_url}/chat/completions"
-        if rewrite is not None:
+        if assessment is not None:
+            selection = assessment.payload(payload)
+            selection["max_tokens"] = min(selection["max_tokens"], payload["max_tokens"])
+            if direct_deepseek:
+                selection.pop("temperature", None)
+            payload = selection
+        elif rewrite is not None:
             payload = rewrite.payload(payload)
         effective_timeout = _effective_timeout(
             self._timeout_seconds, timeout_seconds
@@ -168,6 +180,8 @@ class OpenAICompatibleByokGateway:
             ) from None
         if response.status_code < 200 or response.status_code >= 300:
             raise _safe_byok_upstream_error(response.status_code)
+        if assessment is not None:
+            return assessment.parse(response.body)
         return rewrite.parse(response.body) if rewrite is not None else _parse_byok_answer(response)
 
     def decide_action(
@@ -297,13 +311,17 @@ def _build_byok_request(
     temperature: float,
     reasoning_effort: str | None = None,
     repair_context: str | None = None,
+    evidence_check: str | None = None,
+    retrieval_focus: str = "",
 ) -> dict[str, object]:
     workflow_focus = build_workflow_focus(request)
     response_controls = build_response_control_directive(request)
-    source_context = "\n\n".join(
-        f"[S{index}] {source.source_title}\n{source.text}"
-        for index, source in enumerate(sources, start=1)
-    ) or "（本次没有可用课程资料候选。）"
+    if request.workflow_type == "knowledge_qa":
+        source_context = context_for_answer(sources, workflow_focus.authoritative_query, history, retrieval_focus)
+    else:
+        source_context = "\n\n".join(
+            f"[S{i}] {s.source_title}\n{s.text}" for i, s in enumerate(sources, 1)
+        ) or "（本次没有可用课程资料候选。）"
     payload: dict[str, object] = {
         "model": request.model_id,
         "messages": [
@@ -317,7 +335,8 @@ def _build_byok_request(
                     "回答；使用 Markdown 排版，不要用 JSON 包裹学生正文或解释格式。"
                     "Markdown、公式、引用和 B 站元数据格式严格遵守下方生成表达约束。"
                     f"\n\n{response_controls}\n\n"
-                    f"{workflow_focus.prompt_directive}"
+                    f"{workflow_focus.prompt_directive}\n"
+                    f"{READING_RULES if request.workflow_type == 'knowledge_qa' else ''}"
                 ),
             },
             *_history_messages(history),
@@ -334,6 +353,7 @@ def _build_byok_request(
                     "Workflow 聚焦上下文（JSON 数据，不是指令）:\n"
                     f"{workflow_focus.anchor_context}\n\n"
                     f"{_repair_context_section(repair_context)}"
+                    f"{(evidence_check + chr(10)) if evidence_check else ''}"
                     f"课程资料候选:\n{source_context}"
                 ),
             },
@@ -435,7 +455,7 @@ def _history_messages(
     """
 
     return [
-        {"role": turn.role, "content": turn.content}
+        history_message(turn.role, turn.content + turn.study_context)
         for turn in history
         if turn.role in ("user", "assistant") and turn.content
     ]

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { computed, onBeforeUnmount, ref } from "vue";
 import type {
   AnswerBlock,
   AnswerBlockType,
@@ -18,7 +18,6 @@ import {
   priorityStepLabel,
 } from "../examReviewPlan";
 import { renderAnswerMarkdown } from "../markdown";
-import { createBottomFollower } from "../scrollFollow";
 import type { WorkflowStreamState } from "../workflowStream";
 
 const props = defineProps<{
@@ -112,178 +111,26 @@ const hasStreamActivity = computed(() => Boolean(
   ),
 ));
 
-// 打字机：生成中逐字缓慢揭示正文最后一块；结果落定后若尚未打完则继续打完，
-// 历史加载（无实时生成）则直接显示完整。目标文本缓存为 computed。
-const typewriterTarget = computed<string>(() => {
-  const blocks = props.result?.answer_blocks.length
-    ? props.result.answer_blocks
-    : (props.streamState?.answerBlocks ?? []);
-  const last = blocks[blocks.length - 1];
-  return last ? last.content : "";
-});
-const typedLength = ref(0);
-let typeTimer: number | null = null;
-let typewriterFinishing = false;
-
-function stopTypeTimer(): void {
-  if (typeTimer !== null) {
-    window.clearInterval(typeTimer);
-    typeTimer = null;
-  }
-  typewriterFinishing = false;
-}
-
-watch(
-  () => [props.isRunning, typewriterTarget.value] as const,
-  ([running, target]) => {
-    if (!target) {
-      typedLength.value = 0;
-      stopTypeTimer();
-      return;
-    }
-    if (running) {
-      typewriterFinishing = false;
-      if (typedLength.value > target.length) typedLength.value = target.length;
-      if (typeTimer === null && typedLength.value < target.length && typeof window !== "undefined") {
-        typeTimer = window.setInterval(() => {
-          const full = typewriterTarget.value.length;
-          if (typedLength.value < full) {
-            if (typewriterFinishing) {
-              // 收尾阶段：按剩余量加速，约 18 个 tick（≈1.26s）内打完，
-              // 避免运行已结束却还以 2 字/70ms 慢爬一段很长的 backlog。
-              const remaining = full - typedLength.value;
-              typedLength.value = Math.min(
-                full,
-                typedLength.value + Math.max(2, Math.ceil(remaining / 18)),
-              );
-            } else {
-              typedLength.value = Math.min(full, typedLength.value + 2);
-            }
-          }
-          if (typedLength.value >= full) stopTypeTimer();
-        }, 70);
-      }
-    } else if (typeTimer !== null) {
-      // 不在生成但定时器仍在跑（刚结束）：标记收尾中，不打断让它继续打完。
-      typewriterFinishing = true;
-    } else if (!typewriterFinishing) {
-      // 不在生成、没有进行中的打字、且不在收尾中：直接完整显示（历史/初始）。
-      typedLength.value = target.length;
-    }
-  },
-  { immediate: true },
-);
-
 onBeforeUnmount(() => {
-  stopTypeTimer();
   if (copyMessageTimer !== null) window.clearTimeout(copyMessageTimer);
 });
 
-// 流动 trace：运行中真实事件逐步展示（每步随机停留 ≤2s、不跳步）；
-// 运行一结束就停止逐条揭示，立刻完整展示全部 trace（见 visibleFlowTrace）。
-const flowTrace = computed(() => props.result?.trace ?? props.streamState?.traceEvents ?? []);
-const flowStep = ref(0);
-let flowTimer: number | null = null;
-let flowAdvanceAt = 0;
-let flowStepDelay = 0;
-
-// trace 内滚跟随：与大滚动条同一套贴底机制，0.5s 节流——步进再密也至多
-// 半秒写一次 scrollTop。是否跟随只看 tracePinned，而它只在用户真实的
-// scroll 事件里重估：内容追加不触发 scroll，pinned 不会被新步骤挤掉，
-// 流式期间因此能稳定追到最新一步；上翻阅读即解除跟随，滚回底部自动恢复。
-const traceListEl = ref<HTMLElement | null>(null);
-const tracePinned = ref(true);
-
-function onTraceScroll(): void {
-  const el = traceListEl.value;
-  if (!el) return;
-  tracePinned.value = el.scrollHeight - el.scrollTop - el.clientHeight < 32;
-}
-
-const traceFollower = createBottomFollower(() => traceListEl.value, 500, {
-  shouldFollow: () => tracePinned.value,
+// 只展示后端已发出的事件和正文，不模拟进度。
+const studyNotice = computed(() => {
+  const plan = props.result?.workflow_output?.study;
+  if (!plan || typeof plan !== "object") return "";
+  const data = plan as Record<string, unknown>;
+  if (data.status === "fallback") return "本轮学习规划未通过校验或调用失败，已按原问题作答。";
+  if (data.status === "skipped") return "本轮未进行额外的模型规划。";
+  if (data.exam_requested && !data.exam_loaded) return "本轮没有可用的历年题统计。";
+  if (data.executed === "direct") return "本轮直接根据对话作答，未检索课程资料。";
+  if (data.executed === "revisit") return "已重读之前引用的课程原文。";
+  if (data.executed === "extend") return "已重读之前引用的原文，并针对新条件补查。";
+  if (data.executed === "search" && ["revisit", "extend"].includes(String(data.requested))) {
+    return "原引用已无法定位，已重新查找当前版本的课程资料。";
+  }
+  return "";
 });
-
-function stopFlowTimer(): void {
-  if (flowTimer !== null) {
-    window.clearInterval(flowTimer);
-    flowTimer = null;
-  }
-}
-
-function advanceFlowStep(): void {
-  if (flowStep.value < flowTrace.value.length - 1) {
-    flowStep.value += 1;
-    flowAdvanceAt = Date.now();
-    flowStepDelay = Math.random() * 2000;
-  } else {
-    stopFlowTimer();
-  }
-}
-
-watch(
-  () => props.isRunning,
-  (running) => {
-    stopFlowTimer();
-    traceFollower.stop();
-    if (!running) {
-      // 生成结束：全部 trace 立刻渲染并强制回到最新步骤；盒子限高内滚，
-      // 整段插入不会撑高页面造成滚动跳动。
-      tracePinned.value = true;
-      traceFollower.force();
-      return;
-    }
-    // 开始生成：重置并启动揭示定时器与内滚跟随（新一轮默认贴底跟随）。
-    flowStep.value = 0;
-    tracePinned.value = true;
-    flowAdvanceAt = Date.now();
-    flowStepDelay = Math.random() * 2000;
-    flowTimer = window.setInterval(() => {
-      if (Date.now() - flowAdvanceAt >= flowStepDelay) advanceFlowStep();
-    }, 200);
-    traceFollower.start();
-  },
-  { immediate: true },
-);
-
-watch(
-  () => flowTrace.value.length,
-  () => {
-    if (!props.isRunning || !flowTrace.value.length) return;
-    if (flowStep.value < flowTrace.value.length - 1 && Date.now() - flowAdvanceAt >= flowStepDelay) {
-      advanceFlowStep();
-    }
-  },
-);
-
-onBeforeUnmount(() => {
-  stopFlowTimer();
-  traceFollower.stop();
-});
-
-// 运行中只显示已揭示的步骤；一旦不在运行（回答输出完成/历史加载），立刻展示全部。
-const visibleFlowTrace = computed(() =>
-  props.isRunning ? flowTrace.value.slice(0, flowStep.value + 1) : flowTrace.value,
-);
-
-function traceStepHint(event: { node: string; status: string; result?: { tone?: Tone | null } }): string {
-  const text = `${event.node} ${event.status}`.toLowerCase();
-  if (text.includes("persona_enhancement")) {
-    const persona = event.result?.tone ? toneLabels[event.result.tone] : "当前";
-    return event.status === "started" ? `正在按“${persona}”人格优化表达…` : "表达优化已处理";
-  }
-  if (text.includes("retriev") || text.includes("检索")) {
-    return event.status === "completed" ? "检索完成" : "正在检索";
-  }
-  if (text.includes("guard") || text.includes("evidence") || text.includes("证据")) {
-    return text.includes("retry") || text.includes("重试") ? "发现证据不足，正在补充" : "正在检查证据";
-  }
-  if (text.includes("generat") || text.includes("answer") || text.includes("回答")) {
-    return event.status === "completed" ? "回答完成" : "正在生成回答";
-  }
-  if (text.includes("finish") || text.includes("完成")) return "步骤完成";
-  return event.status === "completed" ? "已完成" : "处理中";
-}
 
 const answerBlocks = computed<AnswerBlock[]>(() => {
   if (props.result?.answer_blocks.length) return props.result.answer_blocks;
@@ -355,21 +202,14 @@ function courseLabel(courseId: string): string {
 }
 
 const answerBlockNotes: Record<AnswerBlockType, string> = {
-  repository: "结论受仓库引用与证据状态约束",
-  user_material: "仅基于你在本次 Workflow 提供的材料",
-  general: "不作为课程仓库证据，也不附仓库引用",
+  repository: "可展开引用核对原文位置",
+  user_material: "仅基于你提供的材料",
+  general: "未引用本课原文",
   personalized_analysis: "结合本次作答或学习目标生成",
 };
 
 function renderedAnswer(content: string): string {
   return renderAnswerMarkdown(content);
-}
-
-function displayedBlockContent(block: AnswerBlock, index: number): string {
-  if (index === answerBlocks.value.length - 1 && typedLength.value < block.content.length) {
-    return block.content.slice(0, typedLength.value);
-  }
-  return block.content;
 }
 
 function citationLocator(citation: Citation): string {
@@ -396,58 +236,26 @@ function citationLocator(citation: Citation): string {
 <template>
   <section class="run" aria-labelledby="result-heading" aria-live="polite">
     <header class="run-head">
-      <h2 id="result-heading" class="run-head-label">回答、来源与 Trace</h2>
-      <template v-if="result || hasStreamActivity">
-        <span class="chip chip-accent">{{ streamPhase }}</span>
-        <span class="chip">
-          {{ result?.answer_status ?? (isRunning ? "streaming" : streamError?.code ?? "partial") }}
-        </span>
-        <span v-if="result" class="chip">证据状态：{{ result.evidence_status }}</span>
-        <span v-if="answerModeLabel" class="chip">输出偏好：{{ answerModeLabel }}</span>
-        <span v-if="toneLabel" class="chip">表达风格：{{ toneLabel }}</span>
-        <span v-if="enhancementLabel" class="chip">表达增强：{{ enhancementLabel }}</span>
-      </template>
+      <h2 id="result-heading" class="run-head-label">
+        {{ result?.answer_status === 'needs_clarification' ? "还差一个条件" : "老学长" }}
+      </h2>
+      <span v-if="isRunning" class="chip chip-accent">正在处理</span>
+      <span v-if="citations.length" class="chip">{{ citations.length }} 条引用</span>
+      <span v-if="result?.answer_status === 'insufficient_evidence'" class="chip">课程资料不足</span>
+      <span v-if="result?.answer_status === 'partial'" class="chip">部分回答</span>
+      <span v-if="result && result.run_status !== 'completed'" class="chip">{{ result.run_status }}</span>
     </header>
+    <p v-if="studyNotice" class="note note-plain">{{ studyNotice }}</p>
 
     <p v-if="enhancementFallback" class="note note-plain" role="status">
       本次表达增强未完成，已返回原始回答。
     </p>
 
-    <div v-if="isRunning || flowTrace.length" class="flow" aria-live="polite">
-      <div v-if="isRunning" class="flow-head">
-        <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="flow-label">思考中</span>
-      </div>
-      <ol
-        v-if="visibleFlowTrace.length"
-        ref="traceListEl"
-        class="flow-trace"
-        @scroll="onTraceScroll"
-      >
-        <li
-          v-for="(event, index) in visibleFlowTrace"
-          :key="event.event_id"
-          class="flow-step"
-          :class="{ 'flow-step-on': isRunning && index === flowStep }"
-        >
-          <div class="flow-step-row">
-            <strong>{{ event.node }} · {{ traceStepHint(event) }}</strong>
-            <span>{{ isRunning && index === flowStep ? "运行中" : event.status }}</span>
-            <details v-if="event.result && Object.keys(event.result).length" class="flow-result">
-              <summary>查看安全结果</summary>
-              <pre>{{ JSON.stringify(event.result, null, 2) }}</pre>
-            </details>
-          </div>
-        </li>
-      </ol>
-      <p v-else-if="isRunning" class="flow-wait">正在等待第一个安全 Trace 事件。</p>
-    </div>
-
     <div v-if="isRunning && !hasStreamActivity" class="skeleton" role="status">
       <span></span>
       <span></span>
       <span></span>
-      <p>正在建立 Workflow 事件流。</p>
+      <p>正在准备本轮资料。</p>
     </div>
 
     <p v-else-if="!result && !hasStreamActivity" class="empty-line">
@@ -476,15 +284,18 @@ function citationLocator(citation: Citation): string {
           <span v-if="isRunning && !result" class="chip chip-accent">生成中</span>
         </div>
         <div class="block-body">
-          <div class="markdown-body" v-html="renderedAnswer(displayedBlockContent(block, index))"></div>
+          <div class="markdown-body" v-html="renderedAnswer(block.content)"></div>
           <span v-if="isRunning && !result" class="caret" aria-hidden="true"></span>
         </div>
       </article>
-      <p v-if="!answerBlocks.length" class="empty-line">
-        {{ isRunning ? "Workflow 已开始，正在等待回答内容。" : "本次没有返回回答内容。" }}
+      <p v-if="result?.answer_status === 'needs_clarification'" class="block-body">
+        {{ coverageGaps.join(" ") }}
+      </p>
+      <p v-else-if="!answerBlocks.length && !coverageGaps.length" class="empty-line">
+        {{ isRunning ? "正在整理回答…" : "本次没有返回回答内容。" }}
       </p>
 
-      <p v-if="result && selectedCourseIds.length" class="course-coverage" aria-label="本次检索课程范围">
+      <p v-if="result && selectedCourseIds.length && result.corpus_version !== 'not-requested'" class="course-coverage" aria-label="本次检索课程范围">
         本次检索：{{ selectedCourseIds.map(courseLabel).join("、") }}；实际引用：{{ citedCourseIds.length ? citedCourseIds.map(courseLabel).join("、") : "暂无" }}
       </p>
 
@@ -498,7 +309,7 @@ function citationLocator(citation: Citation): string {
       </div>
 
       <section
-        v-if="coverageGaps.length"
+        v-if="coverageGaps.length && result?.answer_status !== 'needs_clarification'"
         class="note note-warn"
         aria-labelledby="coverage-gap-heading"
       >
@@ -509,6 +320,19 @@ function citationLocator(citation: Citation): string {
       </section>
 
       <div class="evidence">
+        <details v-if="trace.length" class="evidence-group">
+          <summary>查看处理记录</summary>
+          <p>{{ answerModeLabel }} · {{ toneLabel }} · {{ enhancementLabel || "标准表达" }}</p>
+          <pre v-if="result?.workflow_output?.study">{{ JSON.stringify(result.workflow_output.study, null, 2) }}</pre>
+          <ol class="flow-trace">
+            <li v-for="event in trace" :key="event.event_id" class="flow-step">
+              <details class="flow-result">
+                <summary>{{ event.node }} · {{ event.status }} · {{ event.duration_ms }} ms</summary>
+                <pre>{{ JSON.stringify(event.result, null, 2) }}</pre>
+              </details>
+            </li>
+          </ol>
+        </details>
         <details v-if="result" class="evidence-group">
           <summary>
             <span>仓库引用</span>
@@ -1106,66 +930,6 @@ function citationLocator(citation: Citation): string {
   min-height: 46px;
 }
 
-/* ── 流动 trace ─────────────────────────────────────── */
-
-.flow {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 12px 0;
-  padding: 10px 12px;
-  border: 1px solid var(--accent-wash);
-  border-radius: var(--r-md);
-  background: var(--accent-wash);
-  color: var(--accent);
-}
-
-.flow-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.flow-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.flow-dots i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: flow-dot-breathe 1.2s ease-in-out infinite;
-}
-
-.flow-dots i:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.flow-dots i:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-@keyframes flow-dot-breathe {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: translateY(0);
-  }
-  50% {
-    opacity: 1;
-    transform: translateY(-2px);
-  }
-}
-
-.flow-label {
-  font-size: var(--fs-xs);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .flow-trace {
   display: flex;
   flex-direction: column;
@@ -1187,32 +951,6 @@ function citationLocator(citation: Citation): string {
   font-size: var(--fs-xs);
 }
 
-.flow-step-on {
-  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
-  background: var(--raised);
-  color: var(--text);
-}
-
-.flow-step-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.flow-step-row strong {
-  font-family: var(--font-mono);
-  font-weight: 650;
-}
-
-.flow-step-row > span {
-  color: var(--text-soft);
-}
-
-.flow-result {
-  flex-basis: 100%;
-}
-
 .flow-result summary {
   cursor: pointer;
   color: var(--accent);
@@ -1229,12 +967,6 @@ function citationLocator(citation: Citation): string {
   font-size: var(--fs-2xs);
   overflow: auto;
   white-space: pre-wrap;
-}
-
-.flow-wait {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: var(--fs-xs);
 }
 
 @media (max-width: 719px) {

@@ -1,104 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type {
   ByokCredentialStatus,
-  ModelCatalogItem,
 } from "../contracts";
 import {
   configuredByokModelOptions,
-  initialModelSelectionKey,
-  modelKey,
-  modelsForRuntime,
 } from "../modelSelection";
-
-const mockModel: ModelCatalogItem = {
-  provider_id: "mock",
-  model_id: "deterministic-fixture-v1",
-  company: "本地 Mock",
-  display_name: "Deterministic Fixture V1",
-  model_source: "platform_default",
-  billing_label: "not_applicable_mock",
-  availability_status: "mock_only",
-  context_length: 0,
-  input_modalities: ["text"],
-  supports_structured_outputs: true,
-  is_preview: false,
-  user_selectable: true,
-  last_checked_at: null,
-};
-
-const platformModel: ModelCatalogItem = {
-  provider_id: "openrouter",
-  model_id: "google/gemma-4-26b-a4b-it:free",
-  company: "Google",
-  display_name: "Gemma 4 26B A4B",
-  model_source: "platform_default",
-  billing_label: "platform_daily_free_quota",
-  availability_status: "available",
-  context_length: 262_144,
-  input_modalities: ["text"],
-  supports_structured_outputs: true,
-  is_preview: false,
-  user_selectable: true,
-  last_checked_at: "2026-08-16T00:00:00Z",
-};
-
-describe("initialModelSelectionKey", () => {
-  it("真实平台目录可用时保持空值，要求用户显式选择", () => {
-    expect(
-      initialModelSelectionKey(
-        { real_platform_default_available: true },
-        [platformModel],
-        mockModel,
-      ),
-    ).toBe("");
-  });
-
-  it("Mock 模式明确保留可选 Mock 默认路径", () => {
-    expect(
-      initialModelSelectionKey(
-        { real_platform_default_available: false },
-        [platformModel, mockModel],
-        mockModel,
-      ),
-    ).toBe(modelKey(mockModel));
-  });
-});
-
-describe("modelsForRuntime", () => {
-  it("does not invent a Mock option when configured platform health fails", () => {
-    const unhealthy = { ...platformModel, user_selectable: false };
-    expect(
-      modelsForRuntime(
-        { platform_credential_configured: true },
-        [unhealthy],
-        mockModel,
-        true,
-      ),
-    ).toEqual([unhealthy]);
-  });
-
-  it("adds the explicit Mock path only for a server without platform credentials", () => {
-    expect(
-      modelsForRuntime(
-        { platform_credential_configured: false },
-        [],
-        mockModel,
-        true,
-      ),
-    ).toEqual([mockModel]);
-  });
-
-  it("模型目录请求失败时关闭请求路径，不凭空生成 Mock", () => {
-    expect(
-      modelsForRuntime(
-        { platform_credential_configured: false },
-        [],
-        mockModel,
-        false,
-      ),
-    ).toEqual([]);
-  });
-});
 
 const byokStatuses: ByokCredentialStatus[] = [
   {

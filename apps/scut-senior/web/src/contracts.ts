@@ -109,15 +109,14 @@ export type FeedbackType = (typeof FEEDBACK_TYPES)[number];
 export type TraceEventStatus = (typeof TRACE_EVENT_STATUSES)[number];
 export type LocatorType = "page" | "slide" | "heading" | "question" | "none";
 
-export const COURSE_PLUGIN_STATES = ["active", "fixture_only", "registered"] as const;
+export const COURSE_PLUGIN_STATES = ["active", "registered"] as const;
 export type CoursePluginState = (typeof COURSE_PLUGIN_STATES)[number];
 
 export const COURSE_CATEGORIES = ["enabled", "not_enabled", "no_data"] as const;
 export type CourseCategory = (typeof COURSE_CATEGORIES)[number];
 
-export const RETRIEVAL_MODES = ["fixture", "local_corpus"] as const;
+export const RETRIEVAL_MODES = ["local_corpus"] as const;
 export const RETRIEVAL_AVAILABILITIES = [
-  "fixture",
   "local_corpus",
   "unavailable",
 ] as const;
@@ -164,7 +163,7 @@ export interface CoursePluginEntry {
 
 export interface PluginRegistry {
   registry_version: string;
-  retrieval_mode: "fixture" | "local_corpus";
+  retrieval_mode: "local_corpus";
   agent_presets: AgentPresetEntry[];
   controlled_tools: ControlledToolEntry[];
   maintainer_skills: MaintainerSkillEntry[];
@@ -190,7 +189,6 @@ export interface Course {
   display_name: string;
   aliases: string[];
   is_open: boolean;
-  mock_available: boolean;
   retrieval_availability: RetrievalAvailability;
   retrieval_available: boolean;
   plugin_loaded: boolean;
@@ -295,8 +293,7 @@ export interface ByokDiscoveryInput {
 export interface AuthUser {
   user_id: string;
   display_name: string;
-  auth_mode: "mock" | "github_oauth";
-  is_mock: boolean;
+  auth_mode: "github_oauth";
   github_login: string | null;
   session_expires_at: string | null;
 }
@@ -442,6 +439,9 @@ export interface TraceSafeResult {
   unreviewed_search_returned?: boolean | null;
   review_path?: string | null;
   sample_years?: number[] | null;
+  a3_parent_id?: string | null;
+  a3_keys?: string[] | null;
+  a3_statuses?: string[] | null;
   reason_code?: string | null;
   candidate_count?: number | null;
   accepted_count?: number | null;

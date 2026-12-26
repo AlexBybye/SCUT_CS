@@ -28,17 +28,19 @@ FQJ型非平衡电桥、电桥接线板、电阻箱、稳压电源、电压表�
 
 若电桥供电电源的电压为U0，根据串联电阻分压原理，图4.17-1以电路中C点为零电势参考点，则电桥的输出电压为
 
-![formula-object](assets/university-physics-lab-1-008/image-002.png)
+$$
+\begin{aligned}U_{AB}&=U_A-U_B\\&=\left(\frac{R_0+\Delta R}{R_0+\Delta R+R_2}-\frac{R_{13}}{R_1+R_{13}}\right)\cdot U_0\\&=\frac{R_{13}\cdot \Delta R}{(R_0+\Delta R+R_2)(R_1+R_{13})}\cdot U_0\\&=\frac{R_{13}\cdot \Delta R}{R_0(1+\Delta R/R_0+R_2/R_0)(1+R_1/R_{13})}\cdot U_0\end{aligned}
+$$
 
 （4.17-1）
 
 令电桥倍率K=R3/R1。根据电桥平衡条件，R3/R1=R4/R2，且当△R<<R0时，可以略去分母中的微小项△R/R0，有
 
-![formula-object](assets/university-physics-lab-1-008/image-003.png)                    （4.17-2）
+$U_{AB}=\frac{KU_{in}\cdot R_{\Delta}}{(1+K^2)R_0}$                    （4.17-2）
 
 若△R/R0不能略去，则为
 
-![formula-object](assets/university-physics-lab-1-008/image-004.png)          （4.17-3）
+$U_{AB}=\frac{\Delta R/R_0}{(1+K)+\Delta R/R_0}\cdot \frac{K}{1+K}\cdot U_0$          （4.17-3）
 
 定义SU=UAB/△R为电桥的输出电压灵敏度，则有
 
@@ -56,7 +58,7 @@ $xR=\frac{(1+K)^2R_0U_{IS}}{KU_s}$                （4.17-10）
 
 当K=1时，即R2=R3，则有
 
-![formula-object](assets/university-physics-lab-1-008/image-008.png)                  （4.17-11）
+$\Delta R=\frac{4U_{AB}}{U_0}\cdot R_0$                  （4.17-11）
 
 也就是说，由于某种原因使电阻R4的值发生变化时，可以通过非平衡电桥测出电桥在非平衡状态下的输出电压，再由式（4.17-11）求得R4从初始状态至某一瞬间的电阻变化量，从而得到R4的某一瞬时值。
 - **内容步骤**

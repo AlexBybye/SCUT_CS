@@ -79,7 +79,7 @@ locator_type: none
 
 **七. (12分)** **构造带权$\rho(x)=\frac{1}{\sqrt{x}}$的Guass型求积公式.**
 
-**![formula-object](assets/computing-methods-013/image-015.png)**
+**$\int_0^1\frac{1}{\sqrt{x}}f(x)dx\approx A_0f(x_0)+A_1f(x_1)$**
 
 **八. (12分)** **对于常微分方程的初值问题**
 

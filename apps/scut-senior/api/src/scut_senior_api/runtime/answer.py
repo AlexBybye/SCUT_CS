@@ -19,9 +19,11 @@ class AnswerGenerator:
     and is never retained on the object or returned in an outcome.
     """
 
-    platform_model: ModelGateway
+    platform_model: ModelGateway | None
     byok_model: UserKeyModelGateway
     zhipu_model: ModelGateway | None = None
+    evidence_check: str | None = None
+    retrieval_focus: str = ""
 
     def generate(
         self,
@@ -44,6 +46,8 @@ class AnswerGenerator:
                 self.byok_model.generate,
                 api_key=api_key,
                 connection=connection,
+                **({"evidence_check": self.evidence_check} if self.evidence_check else {}),
+                **({"retrieval_focus": self.retrieval_focus} if self.retrieval_focus else {}),
                 request=request,
                 sources=sources,
                 history=history,
@@ -51,15 +55,15 @@ class AnswerGenerator:
                 timeout_seconds=timeout_seconds,
                 cancel_check=cancel_check,
             )
-        active_model = (
-            self.zhipu_model
-            if provider_id == "zhipu" and self.zhipu_model is not None
-            else self.platform_model
-        )
+        active_model = self.zhipu_model if provider_id == "zhipu" else self.platform_model
+        if active_model is None:
+            raise RuntimeError("Selected platform gateway is unavailable")
         return _generate_with_optional_repair(
             active_model.generate,
             request,
             sources,
+            **({"evidence_check": self.evidence_check} if self.evidence_check else {}),
+            **({"retrieval_focus": self.retrieval_focus} if self.retrieval_focus else {}),
             history=history,
             repair_context=repair_context,
             timeout_seconds=timeout_seconds,

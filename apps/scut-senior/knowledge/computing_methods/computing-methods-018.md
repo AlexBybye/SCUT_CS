@@ -115,7 +115,7 @@ $$
 
 **七.  (12分)** **试确定常数*****A*****,*****B*****,*****C*****及$alpha$，使求积公式：**
 
-**![formula-object](assets/computing-methods-018/image-017.png)**
+**$\int_{-2}^{2}f(x)dx\approx Af(-\alpha)+Bf(0)+Cf(\alpha)$**
 
 **有尽可能高的代数精度，并指出代数精度是多少，该公式是Gauss型求积公式吗？**
 

@@ -60,6 +60,7 @@ def oauth_settings(database_path: Path) -> Settings:
         identity_mode="github_oauth",
         storage_mode="sqlite",
         database_path=database_path,
+        openrouter_api_key="test-only",
         github_client_id="test-client-id",
         github_client_secret="test-client-secret",
         github_callback_url="https://testserver/api/v1/auth/github/callback",

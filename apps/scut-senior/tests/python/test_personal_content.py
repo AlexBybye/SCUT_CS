@@ -20,6 +20,7 @@ def accounts(tmp_path):
     now = [datetime(2026, 9, 14, tzinfo=UTC)]
     app = create_app(Settings(
         app_env="test", identity_mode="github_oauth", storage_mode="sqlite", database_path=tmp_path / "content.db",
+        openrouter_api_key="test-only",
         github_client_id="test", github_client_secret="test",
         github_callback_url="https://testserver/api/v1/auth/github/callback",
         post_login_redirect_url="https://testserver/", maintainer_github_logins=("owner",),

@@ -16,6 +16,9 @@ def test_dense_retrieval_is_enabled_by_default() -> None:
 def test_dense_retrieval_requires_onnx_model_path(tmp_path: Path) -> None:
     settings = Settings(
         app_env="test",
+        github_client_id="test", github_client_secret="test",
+        github_callback_url="https://testserver/api/v1/auth/github/callback",
+        post_login_redirect_url="https://testserver/",
         retrieval_mode="local_corpus",
         dense_retrieval_enabled=True,
         onnx_embedding_model_path=None,
@@ -28,6 +31,9 @@ def test_dense_retrieval_requires_onnx_model_path(tmp_path: Path) -> None:
 def test_dense_retrieval_requires_onnx_model_id(tmp_path: Path) -> None:
     settings = Settings(
         app_env="test",
+        github_client_id="test", github_client_secret="test",
+        github_callback_url="https://testserver/api/v1/auth/github/callback",
+        post_login_redirect_url="https://testserver/",
         retrieval_mode="local_corpus",
         dense_retrieval_enabled=True,
         onnx_embedding_model_path=tmp_path,
@@ -38,9 +44,10 @@ def test_dense_retrieval_requires_onnx_model_id(tmp_path: Path) -> None:
         settings.assert_safe()
 
 
+def test_unconfigured_production_rejects_missing_oauth(tmp_path):
     settings = Settings(app_env="production", database_path=tmp_path / "unsafe.db")
 
-    with pytest.raises(UnsafeRuntimeConfiguration, match="refuses production"):
+    with pytest.raises(UnsafeRuntimeConfiguration, match="GITHUB_CLIENT_ID"):
         create_app(settings)
 
 
@@ -53,7 +60,7 @@ def test_disabled_modes_do_not_silently_construct_mock_adapters(tmp_path: Path) 
         database_path=tmp_path / "disabled.db",
     )
 
-    with pytest.raises(UnsafeRuntimeConfiguration, match="explicit mock"):
+    with pytest.raises(UnsafeRuntimeConfiguration, match="unknown identity mode"):
         create_app(settings)
 
 
@@ -116,7 +123,7 @@ def test_development_openrouter_requires_authenticated_sqlite_runtime(
 
     with pytest.raises(
         UnsafeRuntimeConfiguration,
-        match="requires github_oauth identity and sqlite storage outside test",
+        match="unknown identity mode",
     ):
         create_app(settings)
 
@@ -142,7 +149,7 @@ def test_development_openrouter_accepts_authenticated_sqlite_configuration(
     settings.assert_safe()
 
 
-def test_test_environment_keeps_mock_openrouter_override_for_stubbed_calls(
+def test_test_environment_rejects_removed_identity_mode(
     tmp_path: Path,
 ) -> None:
     settings = Settings(
@@ -154,7 +161,8 @@ def test_test_environment_keeps_mock_openrouter_override_for_stubbed_calls(
         openrouter_api_key="test-only-stub-secret",
     )
 
-    settings.assert_safe()
+    with pytest.raises(UnsafeRuntimeConfiguration, match="unknown identity mode"):
+        settings.assert_safe()
 
 
 def test_production_profile_refuses_any_mock_adapter(tmp_path: Path) -> None:
@@ -170,7 +178,7 @@ def test_production_profile_refuses_any_mock_adapter(tmp_path: Path) -> None:
         post_login_redirect_url="https://app.example/",
     )
 
-    with pytest.raises(UnsafeRuntimeConfiguration, match="refuses production"):
+    with pytest.raises(UnsafeRuntimeConfiguration, match="model adapter"):
         create_app(settings)
 
 
