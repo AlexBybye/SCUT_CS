@@ -250,6 +250,36 @@ def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_c
             chunk['role'] = _role(chunk['text'], source)
             chunk['kind'] = 'code' if code else _kind(chunk['text'], source, original)
             output.append(chunk)
+    # Legacy emit discards headings, so a slide containing only a heading has
+    # no retrievable chunk at all. Preserve its actual title and slide number.
+    if not (preview and not old):
+        slides = list(re.finditer(r'(?im)^[ \t]*<!--[ \t]*slide:[ \t]*(\d+)[ \t]*-->[ \t]*$', body))
+        for i, slide in enumerate(slides):
+            stop = slides[i + 1].start() if i + 1 < len(slides) else len(body)
+            section = body[slide.end():stop]
+            headings = list(re.finditer(r'(?m)^[ \t]*#{1,6}[ \t]+([^\n]+?)[ \t]*$', section))
+            if len(headings) != 1 or (section[:headings[0].start()] + section[headings[0].end():]).strip():
+                continue
+            heading = headings[0]
+            title = heading.group(1).strip()
+            if not title or re.fullmatch(r'(?i)(?:\d+(?:\s*[/／]\s*\d+)?|第\s*\d+\s*页|标题|title|单击此处添加标题)', title):
+                continue
+            start = slide.end() + heading.start(1)
+            end = start + len(title)
+            number = int(slide.group(1))
+            chunk_id = f"{source['source_id']}:s{number}:title"
+            heading_path = [source['source_title']]
+            if title != source['source_title']:
+                heading_path.append(title)
+            output.append({
+                'assets': [], 'chunk_id': chunk_id, 'course_id': source['course_id'],
+                'heading_path': heading_path, 'locator_end': number,
+                'locator_start': number, 'locator_type': 'slide', 'question_id': None,
+                'source_id': source['source_id'], 'source_title': source['source_title'],
+                'text': title, 'span_start': start, 'span_end': end,
+                'parent_id': chunk_id, 'evidence_ids': [], 'kind': 'slide', 'role': 'other',
+            })
+    output.sort(key=lambda chunk: chunk['span_start'])
     return output
 
 
