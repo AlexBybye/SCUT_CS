@@ -135,6 +135,7 @@ def derive_corpus_version(
     workflow_version: str,
     outline_version: str,
     embedding_model_id: str | None = None,
+    tokenizer_fingerprint: str | None = None,
 ) -> str:
     """Return a readable version bound to all deterministic build inputs.
 
@@ -157,6 +158,10 @@ def derive_corpus_version(
     if embedding_model_id is not None:
         embedding = _require_version(embedding_model_id, "embedding_model_id")
         version += f"-e{embedding}"
+    if tokenizer_fingerprint is not None:
+        if not re.fullmatch(r"[0-9a-f]{64}", tokenizer_fingerprint):
+            raise CorpusBuildError("invalid tokenizer fingerprint")
+        version += f"-t{tokenizer_fingerprint[:12]}"
     return version
 
 
@@ -577,12 +582,12 @@ def _legacy_chunk_document(
 
 def _chunk_document(*, parsed: Any, source: dict[str, Any], markdown_path: Path,
                     knowledge_root: Path, max_chunk_chars: int,
-                    preview: bool = False) -> list[dict[str, Any]]:
+                    preview: bool = False, tokenizer=None) -> list[dict[str, Any]]:
     from .structure_index import chunk_document
     try:
         return chunk_document(parsed=parsed, source=source, markdown_path=markdown_path,
                               knowledge_root=knowledge_root, max_chunk_chars=max_chunk_chars,
-                              preview=preview)
+                              preview=preview, tokenizer=tokenizer)
     except ValueError as exc:
         raise CorpusBuildError(f"{source['source_id']}: structure extraction failed: {exc}") from exc
 
@@ -777,6 +782,7 @@ def build_candidate(
     outline_version: str = "outline-none-v1",
     embedding_model_id: str | None = None,
     reuse_candidate: Path | None = None,
+    tokenizer_path: Path | None = None,
 ) -> BuildResult:
     """Build one validated immutable candidate without activating it.
 
@@ -817,6 +823,15 @@ def build_candidate(
             Path(structure_index.__file__), Path(__file__).with_name("study_passages.py"),
         )
     }
+    tokenizer = None
+    tokenizer_sha = None
+    if tokenizer_path is not None:
+        if embedding != "bge-small-zh-v1.5":
+            raise CorpusBuildError("tokenizer budget is only defined for the current BGE model")
+        from tokenizers import Tokenizer
+        tokenizer_sha = _sha(tokenizer_path.read_bytes())
+        tokenizer = Tokenizer.from_file(str(tokenizer_path.resolve()))
+        implementation["embedding_tokenizer"] = tokenizer_sha
     previous: dict[str, Any] = {}
     previous_chunks: dict[str, list[dict[str, Any]]] = defaultdict(list)
     if reuse_candidate is not None:
@@ -838,6 +853,7 @@ def build_candidate(
         workflow_version=workflow,
         outline_version=outline,
         embedding_model_id=embedding,
+        tokenizer_fingerprint=tokenizer_sha,
     )
     final_path = _candidate_directory(store_root.resolve(), corpus_version)
     if final_path.exists():
@@ -870,7 +886,7 @@ def build_candidate(
             else:
                 source_chunks = _chunk_document(
                     parsed=parsed, source=source, markdown_path=markdown_path,
-                    knowledge_root=root, max_chunk_chars=max_chunk_chars, preview=preview,
+                    knowledge_root=root, max_chunk_chars=max_chunk_chars, preview=preview, tokenizer=tokenizer,
                 )
             # Store raw splitter output before per-course evidence links are rebuilt.
             lifecycle_sources[source["source_id"]] = {"course_id": source["course_id"],
@@ -953,7 +969,7 @@ def build_candidate(
         metadata = {
             "available_courses": sorted(chunks_by_course),
             "builder_version": BUILDER_VERSION,
-            "build_parameters": {"max_chunk_chars": max_chunk_chars},
+            "build_parameters": {"max_chunk_chars": max_chunk_chars, **({"tokenizer_sha256": tokenizer_sha} if tokenizer_sha else {})},
             "checkout_verified": True,
             "chunk_count": len(all_chunks),
             "corpus_version": corpus_version,
@@ -1118,7 +1134,8 @@ def _validate_candidate_payload(
     )
     if (
         not isinstance(build_parameters, dict)
-        or set(build_parameters) != {"max_chunk_chars"}
+        or set(build_parameters) not in ({"max_chunk_chars"}, {"max_chunk_chars", "tokenizer_sha256"})
+        or ("tokenizer_sha256" in build_parameters and not re.fullmatch(r"[0-9a-f]{64}", str(build_parameters["tokenizer_sha256"])))
         or isinstance(max_chunk_chars, bool)
         or not isinstance(max_chunk_chars, int)
         or max_chunk_chars < 200
@@ -1603,6 +1620,7 @@ def _parser() -> argparse.ArgumentParser:
     build.add_argument("--workflow-version", default="workflow-contract-v1")
     build.add_argument("--outline-version", default="outline-none-v1")
     build.add_argument("--embedding-model-id")
+    build.add_argument("--tokenizer-path", type=Path, help="bind the local BGE tokenizer and ensure retrieval children fit its token budget")
     build.add_argument("--reuse-candidate", type=Path, help="validated prior structured candidate for source-level incremental reuse")
     activate = subparsers.add_parser("activate")
     activate.add_argument("--store-root", required=True, type=Path)
@@ -1637,6 +1655,7 @@ def main(argv: Iterable[str] | None = None) -> int:
                 outline_version=args.outline_version,
                 embedding_model_id=args.embedding_model_id,
                 reuse_candidate=args.reuse_candidate,
+                tokenizer_path=args.tokenizer_path,
             ).to_dict()
         elif args.command == "activate":
             payload = {

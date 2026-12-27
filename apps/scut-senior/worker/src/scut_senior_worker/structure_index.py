@@ -291,7 +291,7 @@ def _document_mode(source, text):
     return 'passage'
 
 
-def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_chars, preview=False):
+def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_chars, preview=False, tokenizer=None):
     from .corpus_builder import _extract_assets, _is_image_preview_document, _is_atomic_block
     if preview and _is_image_preview_document(parsed): return []
     body=parsed.body; out=[]; sid=source['source_id']; mode=_document_mode(source,body); regions=list(_regions(body,source))
@@ -299,7 +299,19 @@ def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_c
         raw=body[a:b]; left=len(raw)-len(raw.lstrip()); right=len(raw.rstrip())
         if left>=right: return
         a+=left; b=a+(right-left); raw=body[a:b]
-        page,slide,_,headings=ctx; locator='page' if page is not None else 'slide' if slide is not None else 'heading'
+        page,slide,_,headings=ctx
+        if tokenizer is not None:
+            prefix='\n'.join(str(v) for v in (source['source_title'],*headings,question) if v)
+            def count(value): return len(tokenizer.encode(prefix+'\n'+value).ids)
+            tokens=count(raw)
+            if tokens>512 and not (_is_atomic_block(raw) and kind=='formula'):
+                room=max(32,512-count('')); limit=max(1,min(len(raw)-1,int(len(raw)*room/max(tokens,1)*.82)))
+                ranges=list(_split_bounded(raw,limit,code=kind in {'code','table'}))
+                if len(ranges)>1:
+                    for x,y in ranges: emit(a+x,a+y,ctx,parent,question,kind,role)
+                    return
+                # An indivisible source token is preserved instead of silently cut.
+        locator='page' if page is not None else 'slide' if slide is not None else 'heading'
         # Use the most recent source marker; the direct scanner never fabricates page numbers.
         number=page if page is not None else slide
         out.append({'chunk_id':f'{sid}:r{a}-{b}', 'source_id':sid,'source_title':source['source_title'],

@@ -143,6 +143,10 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--reuse-candidate", type=Path)
     args = parser.parse_args(list(argv) if argv is not None else None)
+    metadata = json.loads((args.candidate / "metadata.json").read_text(encoding="utf-8"))
+    expected_tokenizer = metadata.get("build_parameters",{}).get("tokenizer_sha256")
+    if expected_tokenizer and hashlib.sha256((args.model_dir / "tokenizer.json").read_bytes()).hexdigest() != expected_tokenizer:
+        raise ValueError("candidate tokenizer fingerprint does not match embedding model")
     provider = OnnxEmbeddingProvider(args.model_dir)
     identity = hashlib.sha256()
     for path in (args.model_dir / "model.onnx", args.model_dir / "tokenizer.json", Path(__file__), Path(__file__).parent / "adapters" / "onnx.py"):
