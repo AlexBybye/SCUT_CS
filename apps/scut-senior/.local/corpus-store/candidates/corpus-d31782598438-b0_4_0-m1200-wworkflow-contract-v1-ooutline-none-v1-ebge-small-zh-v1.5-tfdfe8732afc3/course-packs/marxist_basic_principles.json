@@ -1,0 +1,189 @@
+{
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "marxist_basic_principles",
+  "course_pack_version": "course-pack-marxist_basic_principles-d31782598438-b0_4_0-wworkflow-contract-v1-ooutline-none-v1",
+  "heading_index": [
+    {
+      "chunk_ids": [
+        "marxist-basic-principles-001:r9-441",
+        "marxist-basic-principles-001:r443-796",
+        "marxist-basic-principles-001:r798-1050"
+      ],
+      "heading_path": [
+        "演讲观点"
+      ],
+      "source_ids": [
+        "marxist-basic-principles-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "marxist-basic-principles-002:r3-23",
+        "marxist-basic-principles-002:r44-162",
+        "marxist-basic-principles-002:r183-333",
+        "marxist-basic-principles-002:r354-436",
+        "marxist-basic-principles-002:r457-867",
+        "marxist-basic-principles-002:r868-1124",
+        "marxist-basic-principles-002:r1125-1314",
+        "marxist-basic-principles-002:r1335-1748",
+        "marxist-basic-principles-002:r1749-1860",
+        "marxist-basic-principles-002:r1881-1971",
+        "marxist-basic-principles-002:r1992-2349",
+        "marxist-basic-principles-002:r2350-2435",
+        "marxist-basic-principles-002:r2456-2850",
+        "marxist-basic-principles-002:r2851-2958",
+        "marxist-basic-principles-002:r2979-3252",
+        "marxist-basic-principles-002:r3253-3510",
+        "marxist-basic-principles-002:r3511-3601",
+        "marxist-basic-principles-002:r3623-4039",
+        "marxist-basic-principles-002:r4040-4179",
+        "marxist-basic-principles-002:r4201-4277",
+        "marxist-basic-principles-002:r4278-4636",
+        "marxist-basic-principles-002:r4658-4734",
+        "marxist-basic-principles-002:r4735-5129",
+        "marxist-basic-principles-002:r5151-5236",
+        "marxist-basic-principles-002:r5258-5540",
+        "marxist-basic-principles-002:r5562-5884",
+        "marxist-basic-principles-002:r5906-6313",
+        "marxist-basic-principles-002:r6314-6459",
+        "marxist-basic-principles-002:r6481-6545",
+        "marxist-basic-principles-002:r6546-6936",
+        "marxist-basic-principles-002:r6936-6974",
+        "marxist-basic-principles-002:r6996-7068",
+        "marxist-basic-principles-002:r7090-7405",
+        "marxist-basic-principles-002:r7427-7789",
+        "marxist-basic-principles-002:r7811-8068",
+        "marxist-basic-principles-002:r8069-8332",
+        "marxist-basic-principles-002:r8354-8422"
+      ],
+      "heading_path": [
+        "科技发展与社会变革：生产力与生产关系视角"
+      ],
+      "source_ids": [
+        "marxist-basic-principles-002"
+      ]
+    }
+  ],
+  "outline_version": "outline-none-v1",
+  "questions": [],
+  "schema_version": "course-pack-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "sources": [
+    {
+      "assets": [
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-001/image-001.png",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-001/image-002.png",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-001/image-003.png"
+      ],
+      "chunk_ids": [
+        "marxist-basic-principles-001:r9-441",
+        "marxist-basic-principles-001:r443-796",
+        "marxist-basic-principles-001:r798-1050"
+      ],
+      "course_id": "marxist_basic_principles",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "marxist_basic_principles/marxist-basic-principles-001.md",
+      "source_id": "marxist-basic-principles-001",
+      "source_title": "演讲观点",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-001.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-002.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-003.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-004.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-005.png",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-006.png",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-007.png",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-008.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-009.png",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-010.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-011.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-012.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-013.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-014.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-015.png",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-016.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-017.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-018.png",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-019.png",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-020.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-021.png",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-022.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-023.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-024.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-025.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-026.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-027.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-028.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-029.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-030.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-031.png",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-032.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-033.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-034.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-035.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-036.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-037.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-038.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-039.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-040.jpg",
+        "assets/marxist_basic_principles/assets/marxist-basic-principles-002/image-041.jpg"
+      ],
+      "chunk_ids": [
+        "marxist-basic-principles-002:r3-23",
+        "marxist-basic-principles-002:r44-162",
+        "marxist-basic-principles-002:r183-333",
+        "marxist-basic-principles-002:r354-436",
+        "marxist-basic-principles-002:r457-867",
+        "marxist-basic-principles-002:r868-1124",
+        "marxist-basic-principles-002:r1125-1314",
+        "marxist-basic-principles-002:r1335-1748",
+        "marxist-basic-principles-002:r1749-1860",
+        "marxist-basic-principles-002:r1881-1971",
+        "marxist-basic-principles-002:r1992-2349",
+        "marxist-basic-principles-002:r2350-2435",
+        "marxist-basic-principles-002:r2456-2850",
+        "marxist-basic-principles-002:r2851-2958",
+        "marxist-basic-principles-002:r2979-3252",
+        "marxist-basic-principles-002:r3253-3510",
+        "marxist-basic-principles-002:r3511-3601",
+        "marxist-basic-principles-002:r3623-4039",
+        "marxist-basic-principles-002:r4040-4179",
+        "marxist-basic-principles-002:r4201-4277",
+        "marxist-basic-principles-002:r4278-4636",
+        "marxist-basic-principles-002:r4658-4734",
+        "marxist-basic-principles-002:r4735-5129",
+        "marxist-basic-principles-002:r5151-5236",
+        "marxist-basic-principles-002:r5258-5540",
+        "marxist-basic-principles-002:r5562-5884",
+        "marxist-basic-principles-002:r5906-6313",
+        "marxist-basic-principles-002:r6314-6459",
+        "marxist-basic-principles-002:r6481-6545",
+        "marxist-basic-principles-002:r6546-6936",
+        "marxist-basic-principles-002:r6936-6974",
+        "marxist-basic-principles-002:r6996-7068",
+        "marxist-basic-principles-002:r7090-7405",
+        "marxist-basic-principles-002:r7427-7789",
+        "marxist-basic-principles-002:r7811-8068",
+        "marxist-basic-principles-002:r8069-8332",
+        "marxist-basic-principles-002:r8354-8422"
+      ],
+      "course_id": "marxist_basic_principles",
+      "document_role": "note",
+      "locator_type": "slide",
+      "output_md": "marxist_basic_principles/marxist-basic-principles-002.md",
+      "source_id": "marxist-basic-principles-002",
+      "source_title": "科技发展与社会变革：生产力与生产关系视角",
+      "year": null
+    }
+  ],
+  "statistics": {
+    "chunk_count": 40,
+    "question_count": 0,
+    "source_count": 2
+  },
+  "workflow_version": "workflow-contract-v1"
+}

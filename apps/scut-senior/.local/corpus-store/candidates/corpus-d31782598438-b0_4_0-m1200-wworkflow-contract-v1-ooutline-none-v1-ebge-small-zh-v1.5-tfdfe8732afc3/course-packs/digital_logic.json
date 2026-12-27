@@ -1,0 +1,1762 @@
+{
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "digital_logic",
+  "course_pack_version": "course-pack-digital_logic-d31782598438-b0_4_0-wworkflow-contract-v1-ooutline-none-v1",
+  "heading_index": [
+    {
+      "chunk_ids": [
+        "digital-logic-002:r26-141",
+        "digital-logic-002:r143-171",
+        "digital-logic-002:r173-187",
+        "digital-logic-002:r189-543",
+        "digital-logic-002:r586-665",
+        "digital-logic-002:r708-986",
+        "digital-logic-002:r1029-1159",
+        "digital-logic-002:r1202-1416",
+        "digital-logic-002:r1459-1743",
+        "digital-logic-002:r1786-1857",
+        "digital-logic-002:r1900-1993",
+        "digital-logic-002:r2036-2274",
+        "digital-logic-002:r2316-2366",
+        "digital-logic-002:r2409-2754",
+        "digital-logic-002:r2797-2843",
+        "digital-logic-002:r2886-2997",
+        "digital-logic-002:r3040-3085",
+        "digital-logic-002:r3128-3259",
+        "digital-logic-002:r3302-3525",
+        "digital-logic-002:r3568-3603",
+        "digital-logic-002:r3646-3687",
+        "digital-logic-002:r3730-3845",
+        "digital-logic-002:r3888-3940",
+        "digital-logic-002:r3983-4078",
+        "digital-logic-002:r4121-4272",
+        "digital-logic-002:r4315-4707",
+        "digital-logic-002:r4708-4984",
+        "digital-logic-002:r5028-5045",
+        "digital-logic-002:r5089-5330",
+        "digital-logic-002:r5373-5565",
+        "digital-logic-002:r5608-5683",
+        "digital-logic-002:r5726-6130"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "source_ids": [
+        "digital-logic-002"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r26-141",
+        "digital-logic-003:r143-171",
+        "digital-logic-003:r173-187",
+        "digital-logic-003:r189-543",
+        "digital-logic-003:r586-993",
+        "digital-logic-003:r1036-1469",
+        "digital-logic-003:r1470-1749",
+        "digital-logic-003:r1792-1989",
+        "digital-logic-003:r2032-2316",
+        "digital-logic-003:r2359-2484",
+        "digital-logic-003:r2527-2620",
+        "digital-logic-003:r2663-2780",
+        "digital-logic-003:r2822-2861",
+        "digital-logic-003:r2903-2955",
+        "digital-logic-003:r2998-3025",
+        "digital-logic-003:r3068-3121",
+        "digital-logic-003:r3164-3203",
+        "digital-logic-003:r3246-3306",
+        "digital-logic-003:r3349-3394",
+        "digital-logic-003:r3437-3480",
+        "digital-logic-003:r3523-3557",
+        "digital-logic-003:r3600-3656",
+        "digital-logic-003:r3699-3764",
+        "digital-logic-003:r3807-3854",
+        "digital-logic-003:r3897-3950",
+        "digital-logic-003:r3993-4050",
+        "digital-logic-003:r4093-4143",
+        "digital-logic-003:r4186-4232",
+        "digital-logic-003:r4275-4306",
+        "digital-logic-003:r4349-4466",
+        "digital-logic-003:r4509-4650",
+        "digital-logic-003:r4693-4797",
+        "digital-logic-003:r4840-4949",
+        "digital-logic-003:r4993-5390",
+        "digital-logic-003:r5391-5667",
+        "digital-logic-003:r5711-5813",
+        "digital-logic-003:r5856-6048",
+        "digital-logic-003:r6091-6166",
+        "digital-logic-003:r6209-6534"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "source_ids": [
+        "digital-logic-003"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-004:r3-8",
+        "digital-logic-004:r28-82",
+        "digital-logic-004:r102-156",
+        "digital-logic-004:r176-230",
+        "digital-logic-004:r250-304",
+        "digital-logic-004:r324-378",
+        "digital-logic-004:r398-452",
+        "digital-logic-004:r472-526",
+        "digital-logic-004:r546-600",
+        "digital-logic-004:r620-674"
+      ],
+      "heading_path": [
+        "2018a"
+      ],
+      "source_ids": [
+        "digital-logic-004"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-005:r3-6",
+        "digital-logic-005:r26-469",
+        "digital-logic-005:r471-908",
+        "digital-logic-005:r910-1009",
+        "digital-logic-005:r1029-1093",
+        "digital-logic-005:r1113-1552",
+        "digital-logic-005:r1554-1941",
+        "digital-logic-005:r1961-2391",
+        "digital-logic-005:r2393-2442",
+        "digital-logic-005:r2462-2628",
+        "digital-logic-005:r2630-3056",
+        "digital-logic-005:r3076-3534",
+        "digital-logic-005:r3536-3771",
+        "digital-logic-005:r3791-4161",
+        "digital-logic-005:r4181-4628",
+        "digital-logic-005:r4630-5000",
+        "digital-logic-005:r5020-5327"
+      ],
+      "heading_path": [
+        "22a"
+      ],
+      "source_ids": [
+        "digital-logic-005"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-006:r3-11",
+        "digital-logic-006:r31-85",
+        "digital-logic-006:r105-159",
+        "digital-logic-006:r179-233",
+        "digital-logic-006:r253-307"
+      ],
+      "heading_path": [
+        "数字逻辑07-A"
+      ],
+      "source_ids": [
+        "digital-logic-006"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-007:r3-11",
+        "digital-logic-007:r31-85",
+        "digital-logic-007:r105-159",
+        "digital-logic-007:r179-233",
+        "digital-logic-007:r253-307"
+      ],
+      "heading_path": [
+        "数字逻辑07-B"
+      ],
+      "source_ids": [
+        "digital-logic-007"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-001:r11-176",
+        "digital-logic-001:r178-409",
+        "digital-logic-001:r411-590",
+        "digital-logic-001:r592-934",
+        "digital-logic-001:r936-1374",
+        "digital-logic-001:r1376-1832",
+        "digital-logic-001:r1834-2289",
+        "digital-logic-001:r2291-2610"
+      ],
+      "heading_path": [
+        "数字逻辑作业"
+      ],
+      "source_ids": [
+        "digital-logic-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-008:r23-40",
+        "digital-logic-008:r42-54",
+        "digital-logic-008:r56-69",
+        "digital-logic-008:r71-118",
+        "digital-logic-008:r120-159",
+        "digital-logic-008:r161-180",
+        "digital-logic-008:r182-247",
+        "digital-logic-008:r249-271",
+        "digital-logic-008:r273-290",
+        "digital-logic-008:r292-308",
+        "digital-logic-008:r310-338",
+        "digital-logic-008:r340-365",
+        "digital-logic-008:r367-375",
+        "digital-logic-008:r377-425",
+        "digital-logic-008:r427-475",
+        "digital-logic-008:r477-577",
+        "digital-logic-008:r579-696",
+        "digital-logic-008:r698-720",
+        "digital-logic-008:r722-733",
+        "digital-logic-008:r735-746",
+        "digital-logic-008:r748-772",
+        "digital-logic-008:r774-783",
+        "digital-logic-008:r785-812",
+        "digital-logic-008:r814-842",
+        "digital-logic-008:r844-867",
+        "digital-logic-008:r869-894",
+        "digital-logic-008:r896-918",
+        "digital-logic-008:r920-938",
+        "digital-logic-008:r940-974",
+        "digital-logic-008:r976-1070",
+        "digital-logic-008:r1072-1133",
+        "digital-logic-008:r1135-1179",
+        "digital-logic-008:r1181-1229",
+        "digital-logic-008:r1231-1263",
+        "digital-logic-008:r1265-1310",
+        "digital-logic-008:r1312-1337",
+        "digital-logic-008:r1339-1356",
+        "digital-logic-008:r1358-1379",
+        "digital-logic-008:r1381-1391",
+        "digital-logic-008:r1393-1434",
+        "digital-logic-008:r1436-1472",
+        "digital-logic-008:r1474-1483",
+        "digital-logic-008:r1485-1506",
+        "digital-logic-008:r1508-1525",
+        "digital-logic-008:r1526-1537",
+        "digital-logic-008:r1539-1548",
+        "digital-logic-008:r1550-1580",
+        "digital-logic-008:r1582-1597",
+        "digital-logic-008:r1599-1607",
+        "digital-logic-008:r1609-1633",
+        "digital-logic-008:r1635-1645",
+        "digital-logic-008:r1647-1656",
+        "digital-logic-008:r1658-1692",
+        "digital-logic-008:r1694-1707",
+        "digital-logic-008:r1709-1850",
+        "digital-logic-008:r1852-2003",
+        "digital-logic-008:r2005-2016",
+        "digital-logic-008:r2018-2177",
+        "digital-logic-008:r2179-2218",
+        "digital-logic-008:r2220-2241",
+        "digital-logic-008:r2243-2446",
+        "digital-logic-008:r2448-2473",
+        "digital-logic-008:r2475-2500",
+        "digital-logic-008:r2502-2549",
+        "digital-logic-008:r2550-2556",
+        "digital-logic-008:r2557-2562",
+        "digital-logic-008:r2563-2568",
+        "digital-logic-008:r2569-2625",
+        "digital-logic-008:r2627-2675",
+        "digital-logic-008:r2677-2725",
+        "digital-logic-008:r2727-2753",
+        "digital-logic-008:r2755-2798",
+        "digital-logic-008:r2800-2891",
+        "digital-logic-008:r2893-2907",
+        "digital-logic-008:r2909-2957",
+        "digital-logic-008:r2959-2982",
+        "digital-logic-008:r2984-3032",
+        "digital-logic-008:r3034-3055",
+        "digital-logic-008:r3057-3151",
+        "digital-logic-008:r3153-3201",
+        "digital-logic-008:r3203-3221",
+        "digital-logic-008:r3223-3294",
+        "digital-logic-008:r3296-3322",
+        "digital-logic-008:r3324-3381",
+        "digital-logic-008:r3383-3431",
+        "digital-logic-008:r3433-3508",
+        "digital-logic-008:r3510-3562",
+        "digital-logic-008:r3564-3616",
+        "digital-logic-008:r3618-3630",
+        "digital-logic-008:r3632-3689",
+        "digital-logic-008:r3691-3707",
+        "digital-logic-008:r3709-3718",
+        "digital-logic-008:r3720-3768",
+        "digital-logic-008:r3770-3781",
+        "digital-logic-008:r3783-3820",
+        "digital-logic-008:r3822-3838",
+        "digital-logic-008:r3840-3888",
+        "digital-logic-008:r3890-3938",
+        "digital-logic-008:r3940-3952",
+        "digital-logic-008:r3954-4006",
+        "digital-logic-008:r4008-4056",
+        "digital-logic-008:r4058-4076",
+        "digital-logic-008:r4078-4083",
+        "digital-logic-008:r4085-4106",
+        "digital-logic-008:r4108-4141",
+        "digital-logic-008:r4143-4173",
+        "digital-logic-008:r4175-4223",
+        "digital-logic-008:r4225-4273",
+        "digital-logic-008:r4275-4307",
+        "digital-logic-008:r4309-4357",
+        "digital-logic-008:r4359-4389",
+        "digital-logic-008:r4391-4472",
+        "digital-logic-008:r4474-4539",
+        "digital-logic-008:r4541-4606",
+        "digital-logic-008:r4608-4649",
+        "digital-logic-008:r4651-4713",
+        "digital-logic-008:r4715-4772",
+        "digital-logic-008:r4774-4791",
+        "digital-logic-008:r4793-4819",
+        "digital-logic-008:r4821-4869",
+        "digital-logic-008:r4871-4942",
+        "digital-logic-008:r4944-4992",
+        "digital-logic-008:r4994-5042",
+        "digital-logic-008:r5044-5092",
+        "digital-logic-008:r5094-5142",
+        "digital-logic-008:r5144-5192",
+        "digital-logic-008:r5194-5242",
+        "digital-logic-008:r5244-5299",
+        "digital-logic-008:r5301-5316",
+        "digital-logic-008:r5318-5366",
+        "digital-logic-008:r5368-5416",
+        "digital-logic-008:r5418-5466",
+        "digital-logic-008:r5468-5573",
+        "digital-logic-008:r5575-5623",
+        "digital-logic-008:r5625-5641",
+        "digital-logic-008:r5643-5676",
+        "digital-logic-008:r5678-6090",
+        "digital-logic-008:r6091-6315",
+        "digital-logic-008:r6317-6331",
+        "digital-logic-008:r6333-6351",
+        "digital-logic-008:r6353-6368",
+        "digital-logic-008:r6370-6380",
+        "digital-logic-008:r6382-6430",
+        "digital-logic-008:r6432-6499",
+        "digital-logic-008:r6501-6549"
+      ],
+      "heading_path": [
+        "计算机学院数字逻辑2024级复习大纲"
+      ],
+      "source_ids": [
+        "digital-logic-008"
+      ]
+    }
+  ],
+  "outline_version": "outline-none-v1",
+  "questions": [
+    {
+      "chunk_ids": [
+        "digital-logic-002:r586-665"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q1",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r2409-2754"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q10",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r2797-2843"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q11",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r2886-2997"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q12",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r3040-3085"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q13",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r3128-3259"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q14",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r3302-3525"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q15",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r3568-3603"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q16",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r3646-3687"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q17",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r3730-3845"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q18",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r3888-3940"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q19",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r708-986"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q2",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r3983-4078"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q20",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r4121-4272"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q21",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r4315-4707",
+        "digital-logic-002:r4708-4984"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q22",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r5028-5045"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q23",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r5089-5330"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q24",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r5373-5565"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q25",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r5608-5683"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q26",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r5726-6130"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q27",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r1029-1159"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q3",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r1202-1416"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q4",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r1459-1743"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q5",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r1786-1857"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q6",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r1900-1993"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q7",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r2036-2274"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q8",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r2316-2366"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-002-Q9",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r143-171"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q2",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r173-187"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q3",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-002:r189-543"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 A卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q4",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r586-993"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q1",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r2998-3025"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q10",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r3068-3121"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q11",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r3164-3203"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q12",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r3246-3306"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q13",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r3349-3394"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q14",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r3437-3480"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q15",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r3523-3557"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q16",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r3600-3656"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q17",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r3699-3764"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q18",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r3807-3854"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q19",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r1036-1469",
+        "digital-logic-003:r1470-1749"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q2",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r3897-3950"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q20",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r3993-4050"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q21",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r4093-4143"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q22",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r4186-4232"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q23",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r4275-4306"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q24",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r4349-4466"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q25",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r4509-4650"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q26",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r4693-4797"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q27",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r4840-4949"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q28",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r4993-5390",
+        "digital-logic-003:r5391-5667"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q29",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r1792-1989"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q3",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r5711-5813"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q30",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r5856-6048"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q31",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r6091-6166"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q32",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r6209-6534"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q33",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r2032-2316"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q4",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r2359-2484"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q5",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r2527-2620"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q6",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r2663-2780"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q7",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r2822-2861"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q8",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r2903-2955"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "digital-logic-003-Q9",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r143-171"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q2",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r173-187"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q3",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    },
+    {
+      "chunk_ids": [
+        "digital-logic-003:r189-543"
+      ],
+      "heading_path": [
+        "2012级计算机学院数字逻辑试卷 B卷题目"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q4",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目"
+    }
+  ],
+  "schema_version": "course-pack-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "sources": [
+    {
+      "assets": [
+        "assets/digital_logic/assets/digital-logic-001/image-001.png",
+        "assets/digital_logic/assets/digital-logic-001/image-002.png",
+        "assets/digital_logic/assets/digital-logic-001/image-003.png"
+      ],
+      "chunk_ids": [
+        "digital-logic-001:r11-176",
+        "digital-logic-001:r178-409",
+        "digital-logic-001:r411-590",
+        "digital-logic-001:r592-934",
+        "digital-logic-001:r936-1374",
+        "digital-logic-001:r1376-1832",
+        "digital-logic-001:r1834-2289",
+        "digital-logic-001:r2291-2610"
+      ],
+      "course_id": "digital_logic",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "digital_logic/digital-logic-001.md",
+      "source_id": "digital-logic-001",
+      "source_title": "数字逻辑作业",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/digital_logic/assets/digital-logic-002/image-001.png",
+        "assets/digital_logic/assets/digital-logic-002/image-002.png",
+        "assets/digital_logic/assets/digital-logic-002/image-004.png",
+        "assets/digital_logic/assets/digital-logic-002/image-005.png",
+        "assets/digital_logic/assets/digital-logic-002/image-006.png",
+        "assets/digital_logic/assets/digital-logic-002/image-007.png",
+        "assets/digital_logic/assets/digital-logic-002/image-008.png"
+      ],
+      "chunk_ids": [
+        "digital-logic-002:r26-141",
+        "digital-logic-002:r143-171",
+        "digital-logic-002:r173-187",
+        "digital-logic-002:r189-543",
+        "digital-logic-002:r586-665",
+        "digital-logic-002:r708-986",
+        "digital-logic-002:r1029-1159",
+        "digital-logic-002:r1202-1416",
+        "digital-logic-002:r1459-1743",
+        "digital-logic-002:r1786-1857",
+        "digital-logic-002:r1900-1993",
+        "digital-logic-002:r2036-2274",
+        "digital-logic-002:r2316-2366",
+        "digital-logic-002:r2409-2754",
+        "digital-logic-002:r2797-2843",
+        "digital-logic-002:r2886-2997",
+        "digital-logic-002:r3040-3085",
+        "digital-logic-002:r3128-3259",
+        "digital-logic-002:r3302-3525",
+        "digital-logic-002:r3568-3603",
+        "digital-logic-002:r3646-3687",
+        "digital-logic-002:r3730-3845",
+        "digital-logic-002:r3888-3940",
+        "digital-logic-002:r3983-4078",
+        "digital-logic-002:r4121-4272",
+        "digital-logic-002:r4315-4707",
+        "digital-logic-002:r4708-4984",
+        "digital-logic-002:r5028-5045",
+        "digital-logic-002:r5089-5330",
+        "digital-logic-002:r5373-5565",
+        "digital-logic-002:r5608-5683",
+        "digital-logic-002:r5726-6130"
+      ],
+      "course_id": "digital_logic",
+      "document_role": "past_exam",
+      "locator_type": "none",
+      "output_md": "digital_logic/digital-logic-002.md",
+      "source_id": "digital-logic-002",
+      "source_title": "2012级计算机学院数字逻辑试卷 A卷题目",
+      "year": "2012"
+    },
+    {
+      "assets": [
+        "assets/digital_logic/assets/digital-logic-003/image-001.png",
+        "assets/digital_logic/assets/digital-logic-003/image-002.png",
+        "assets/digital_logic/assets/digital-logic-003/image-004.png",
+        "assets/digital_logic/assets/digital-logic-003/image-005.png",
+        "assets/digital_logic/assets/digital-logic-003/image-006.png",
+        "assets/digital_logic/assets/digital-logic-003/image-007.png"
+      ],
+      "chunk_ids": [
+        "digital-logic-003:r26-141",
+        "digital-logic-003:r143-171",
+        "digital-logic-003:r173-187",
+        "digital-logic-003:r189-543",
+        "digital-logic-003:r586-993",
+        "digital-logic-003:r1036-1469",
+        "digital-logic-003:r1470-1749",
+        "digital-logic-003:r1792-1989",
+        "digital-logic-003:r2032-2316",
+        "digital-logic-003:r2359-2484",
+        "digital-logic-003:r2527-2620",
+        "digital-logic-003:r2663-2780",
+        "digital-logic-003:r2822-2861",
+        "digital-logic-003:r2903-2955",
+        "digital-logic-003:r2998-3025",
+        "digital-logic-003:r3068-3121",
+        "digital-logic-003:r3164-3203",
+        "digital-logic-003:r3246-3306",
+        "digital-logic-003:r3349-3394",
+        "digital-logic-003:r3437-3480",
+        "digital-logic-003:r3523-3557",
+        "digital-logic-003:r3600-3656",
+        "digital-logic-003:r3699-3764",
+        "digital-logic-003:r3807-3854",
+        "digital-logic-003:r3897-3950",
+        "digital-logic-003:r3993-4050",
+        "digital-logic-003:r4093-4143",
+        "digital-logic-003:r4186-4232",
+        "digital-logic-003:r4275-4306",
+        "digital-logic-003:r4349-4466",
+        "digital-logic-003:r4509-4650",
+        "digital-logic-003:r4693-4797",
+        "digital-logic-003:r4840-4949",
+        "digital-logic-003:r4993-5390",
+        "digital-logic-003:r5391-5667",
+        "digital-logic-003:r5711-5813",
+        "digital-logic-003:r5856-6048",
+        "digital-logic-003:r6091-6166",
+        "digital-logic-003:r6209-6534"
+      ],
+      "course_id": "digital_logic",
+      "document_role": "past_exam",
+      "locator_type": "none",
+      "output_md": "digital_logic/digital-logic-003.md",
+      "source_id": "digital-logic-003",
+      "source_title": "2012级计算机学院数字逻辑试卷 B卷题目",
+      "year": "2012"
+    },
+    {
+      "assets": [
+        "assets/digital_logic/assets/digital-logic-004/page-001.jpg",
+        "assets/digital_logic/assets/digital-logic-004/page-002.jpg",
+        "assets/digital_logic/assets/digital-logic-004/page-003.jpg",
+        "assets/digital_logic/assets/digital-logic-004/page-004.jpg",
+        "assets/digital_logic/assets/digital-logic-004/page-005.jpg",
+        "assets/digital_logic/assets/digital-logic-004/page-006.jpg",
+        "assets/digital_logic/assets/digital-logic-004/page-007.jpg",
+        "assets/digital_logic/assets/digital-logic-004/page-008.jpg",
+        "assets/digital_logic/assets/digital-logic-004/page-009.jpg"
+      ],
+      "chunk_ids": [
+        "digital-logic-004:r3-8",
+        "digital-logic-004:r28-82",
+        "digital-logic-004:r102-156",
+        "digital-logic-004:r176-230",
+        "digital-logic-004:r250-304",
+        "digital-logic-004:r324-378",
+        "digital-logic-004:r398-452",
+        "digital-logic-004:r472-526",
+        "digital-logic-004:r546-600",
+        "digital-logic-004:r620-674"
+      ],
+      "course_id": "digital_logic",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "digital_logic/digital-logic-004.md",
+      "source_id": "digital-logic-004",
+      "source_title": "2018a",
+      "year": "2018"
+    },
+    {
+      "assets": [
+        "assets/digital_logic/assets/digital-logic-005/image-001.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-002.png",
+        "assets/digital_logic/assets/digital-logic-005/image-003.png",
+        "assets/digital_logic/assets/digital-logic-005/image-004.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-005.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-006.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-007.png",
+        "assets/digital_logic/assets/digital-logic-005/image-008.png",
+        "assets/digital_logic/assets/digital-logic-005/image-009.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-010.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-011.png",
+        "assets/digital_logic/assets/digital-logic-005/image-012.png",
+        "assets/digital_logic/assets/digital-logic-005/image-013.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-014.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-015.png",
+        "assets/digital_logic/assets/digital-logic-005/image-016.png",
+        "assets/digital_logic/assets/digital-logic-005/image-017.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-018.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-019.png",
+        "assets/digital_logic/assets/digital-logic-005/image-020.png",
+        "assets/digital_logic/assets/digital-logic-005/image-021.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-022.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-023.png",
+        "assets/digital_logic/assets/digital-logic-005/image-024.png",
+        "assets/digital_logic/assets/digital-logic-005/image-025.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-026.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-027.png",
+        "assets/digital_logic/assets/digital-logic-005/image-028.png",
+        "assets/digital_logic/assets/digital-logic-005/image-029.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-030.jpeg",
+        "assets/digital_logic/assets/digital-logic-005/image-031.png",
+        "assets/digital_logic/assets/digital-logic-005/image-032.png",
+        "assets/digital_logic/assets/digital-logic-005/image-033.jpeg"
+      ],
+      "chunk_ids": [
+        "digital-logic-005:r3-6",
+        "digital-logic-005:r26-469",
+        "digital-logic-005:r471-908",
+        "digital-logic-005:r910-1009",
+        "digital-logic-005:r1029-1093",
+        "digital-logic-005:r1113-1552",
+        "digital-logic-005:r1554-1941",
+        "digital-logic-005:r1961-2391",
+        "digital-logic-005:r2393-2442",
+        "digital-logic-005:r2462-2628",
+        "digital-logic-005:r2630-3056",
+        "digital-logic-005:r3076-3534",
+        "digital-logic-005:r3536-3771",
+        "digital-logic-005:r3791-4161",
+        "digital-logic-005:r4181-4628",
+        "digital-logic-005:r4630-5000",
+        "digital-logic-005:r5020-5327"
+      ],
+      "course_id": "digital_logic",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "digital_logic/digital-logic-005.md",
+      "source_id": "digital-logic-005",
+      "source_title": "22a",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/digital_logic/assets/digital-logic-006/page-001.jpg",
+        "assets/digital_logic/assets/digital-logic-006/page-002.jpg",
+        "assets/digital_logic/assets/digital-logic-006/page-003.jpg",
+        "assets/digital_logic/assets/digital-logic-006/page-004.jpg"
+      ],
+      "chunk_ids": [
+        "digital-logic-006:r3-11",
+        "digital-logic-006:r31-85",
+        "digital-logic-006:r105-159",
+        "digital-logic-006:r179-233",
+        "digital-logic-006:r253-307"
+      ],
+      "course_id": "digital_logic",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "digital_logic/digital-logic-006.md",
+      "source_id": "digital-logic-006",
+      "source_title": "数字逻辑07-A",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/digital_logic/assets/digital-logic-007/page-001.jpg",
+        "assets/digital_logic/assets/digital-logic-007/page-002.jpg",
+        "assets/digital_logic/assets/digital-logic-007/page-003.jpg",
+        "assets/digital_logic/assets/digital-logic-007/page-004.jpg"
+      ],
+      "chunk_ids": [
+        "digital-logic-007:r3-11",
+        "digital-logic-007:r31-85",
+        "digital-logic-007:r105-159",
+        "digital-logic-007:r179-233",
+        "digital-logic-007:r253-307"
+      ],
+      "course_id": "digital_logic",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "digital_logic/digital-logic-007.md",
+      "source_id": "digital-logic-007",
+      "source_title": "数字逻辑07-B",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/digital_logic/assets/digital-logic-008/image-001.png",
+        "assets/digital_logic/assets/digital-logic-008/image-002.png",
+        "assets/digital_logic/assets/digital-logic-008/image-003.png",
+        "assets/digital_logic/assets/digital-logic-008/image-004.png",
+        "assets/digital_logic/assets/digital-logic-008/image-005.png",
+        "assets/digital_logic/assets/digital-logic-008/image-006.png",
+        "assets/digital_logic/assets/digital-logic-008/image-008.png",
+        "assets/digital_logic/assets/digital-logic-008/image-009.png",
+        "assets/digital_logic/assets/digital-logic-008/image-010.png",
+        "assets/digital_logic/assets/digital-logic-008/image-011.png",
+        "assets/digital_logic/assets/digital-logic-008/image-012.png",
+        "assets/digital_logic/assets/digital-logic-008/image-013.png",
+        "assets/digital_logic/assets/digital-logic-008/image-014.png",
+        "assets/digital_logic/assets/digital-logic-008/image-015.png",
+        "assets/digital_logic/assets/digital-logic-008/image-016.png",
+        "assets/digital_logic/assets/digital-logic-008/image-017.png",
+        "assets/digital_logic/assets/digital-logic-008/image-018.png",
+        "assets/digital_logic/assets/digital-logic-008/image-019.png",
+        "assets/digital_logic/assets/digital-logic-008/image-020.png",
+        "assets/digital_logic/assets/digital-logic-008/image-021.png",
+        "assets/digital_logic/assets/digital-logic-008/image-022.png",
+        "assets/digital_logic/assets/digital-logic-008/image-023.png",
+        "assets/digital_logic/assets/digital-logic-008/image-024.png",
+        "assets/digital_logic/assets/digital-logic-008/image-025.png",
+        "assets/digital_logic/assets/digital-logic-008/image-026.png",
+        "assets/digital_logic/assets/digital-logic-008/image-027.png",
+        "assets/digital_logic/assets/digital-logic-008/image-028.png",
+        "assets/digital_logic/assets/digital-logic-008/image-029.png",
+        "assets/digital_logic/assets/digital-logic-008/image-030.png",
+        "assets/digital_logic/assets/digital-logic-008/image-031.png",
+        "assets/digital_logic/assets/digital-logic-008/image-032.png",
+        "assets/digital_logic/assets/digital-logic-008/image-033.png",
+        "assets/digital_logic/assets/digital-logic-008/image-034.png",
+        "assets/digital_logic/assets/digital-logic-008/image-035.png",
+        "assets/digital_logic/assets/digital-logic-008/image-036.png",
+        "assets/digital_logic/assets/digital-logic-008/image-037.png",
+        "assets/digital_logic/assets/digital-logic-008/image-038.png",
+        "assets/digital_logic/assets/digital-logic-008/image-039.png",
+        "assets/digital_logic/assets/digital-logic-008/image-040.png",
+        "assets/digital_logic/assets/digital-logic-008/image-041.png",
+        "assets/digital_logic/assets/digital-logic-008/image-042.png",
+        "assets/digital_logic/assets/digital-logic-008/image-043.png",
+        "assets/digital_logic/assets/digital-logic-008/image-044.png"
+      ],
+      "chunk_ids": [
+        "digital-logic-008:r23-40",
+        "digital-logic-008:r42-54",
+        "digital-logic-008:r56-69",
+        "digital-logic-008:r71-118",
+        "digital-logic-008:r120-159",
+        "digital-logic-008:r161-180",
+        "digital-logic-008:r182-247",
+        "digital-logic-008:r249-271",
+        "digital-logic-008:r273-290",
+        "digital-logic-008:r292-308",
+        "digital-logic-008:r310-338",
+        "digital-logic-008:r340-365",
+        "digital-logic-008:r367-375",
+        "digital-logic-008:r377-425",
+        "digital-logic-008:r427-475",
+        "digital-logic-008:r477-577",
+        "digital-logic-008:r579-696",
+        "digital-logic-008:r698-720",
+        "digital-logic-008:r722-733",
+        "digital-logic-008:r735-746",
+        "digital-logic-008:r748-772",
+        "digital-logic-008:r774-783",
+        "digital-logic-008:r785-812",
+        "digital-logic-008:r814-842",
+        "digital-logic-008:r844-867",
+        "digital-logic-008:r869-894",
+        "digital-logic-008:r896-918",
+        "digital-logic-008:r920-938",
+        "digital-logic-008:r940-974",
+        "digital-logic-008:r976-1070",
+        "digital-logic-008:r1072-1133",
+        "digital-logic-008:r1135-1179",
+        "digital-logic-008:r1181-1229",
+        "digital-logic-008:r1231-1263",
+        "digital-logic-008:r1265-1310",
+        "digital-logic-008:r1312-1337",
+        "digital-logic-008:r1339-1356",
+        "digital-logic-008:r1358-1379",
+        "digital-logic-008:r1381-1391",
+        "digital-logic-008:r1393-1434",
+        "digital-logic-008:r1436-1472",
+        "digital-logic-008:r1474-1483",
+        "digital-logic-008:r1485-1506",
+        "digital-logic-008:r1508-1525",
+        "digital-logic-008:r1526-1537",
+        "digital-logic-008:r1539-1548",
+        "digital-logic-008:r1550-1580",
+        "digital-logic-008:r1582-1597",
+        "digital-logic-008:r1599-1607",
+        "digital-logic-008:r1609-1633",
+        "digital-logic-008:r1635-1645",
+        "digital-logic-008:r1647-1656",
+        "digital-logic-008:r1658-1692",
+        "digital-logic-008:r1694-1707",
+        "digital-logic-008:r1709-1850",
+        "digital-logic-008:r1852-2003",
+        "digital-logic-008:r2005-2016",
+        "digital-logic-008:r2018-2177",
+        "digital-logic-008:r2179-2218",
+        "digital-logic-008:r2220-2241",
+        "digital-logic-008:r2243-2446",
+        "digital-logic-008:r2448-2473",
+        "digital-logic-008:r2475-2500",
+        "digital-logic-008:r2502-2549",
+        "digital-logic-008:r2550-2556",
+        "digital-logic-008:r2557-2562",
+        "digital-logic-008:r2563-2568",
+        "digital-logic-008:r2569-2625",
+        "digital-logic-008:r2627-2675",
+        "digital-logic-008:r2677-2725",
+        "digital-logic-008:r2727-2753",
+        "digital-logic-008:r2755-2798",
+        "digital-logic-008:r2800-2891",
+        "digital-logic-008:r2893-2907",
+        "digital-logic-008:r2909-2957",
+        "digital-logic-008:r2959-2982",
+        "digital-logic-008:r2984-3032",
+        "digital-logic-008:r3034-3055",
+        "digital-logic-008:r3057-3151",
+        "digital-logic-008:r3153-3201",
+        "digital-logic-008:r3203-3221",
+        "digital-logic-008:r3223-3294",
+        "digital-logic-008:r3296-3322",
+        "digital-logic-008:r3324-3381",
+        "digital-logic-008:r3383-3431",
+        "digital-logic-008:r3433-3508",
+        "digital-logic-008:r3510-3562",
+        "digital-logic-008:r3564-3616",
+        "digital-logic-008:r3618-3630",
+        "digital-logic-008:r3632-3689",
+        "digital-logic-008:r3691-3707",
+        "digital-logic-008:r3709-3718",
+        "digital-logic-008:r3720-3768",
+        "digital-logic-008:r3770-3781",
+        "digital-logic-008:r3783-3820",
+        "digital-logic-008:r3822-3838",
+        "digital-logic-008:r3840-3888",
+        "digital-logic-008:r3890-3938",
+        "digital-logic-008:r3940-3952",
+        "digital-logic-008:r3954-4006",
+        "digital-logic-008:r4008-4056",
+        "digital-logic-008:r4058-4076",
+        "digital-logic-008:r4078-4083",
+        "digital-logic-008:r4085-4106",
+        "digital-logic-008:r4108-4141",
+        "digital-logic-008:r4143-4173",
+        "digital-logic-008:r4175-4223",
+        "digital-logic-008:r4225-4273",
+        "digital-logic-008:r4275-4307",
+        "digital-logic-008:r4309-4357",
+        "digital-logic-008:r4359-4389",
+        "digital-logic-008:r4391-4472",
+        "digital-logic-008:r4474-4539",
+        "digital-logic-008:r4541-4606",
+        "digital-logic-008:r4608-4649",
+        "digital-logic-008:r4651-4713",
+        "digital-logic-008:r4715-4772",
+        "digital-logic-008:r4774-4791",
+        "digital-logic-008:r4793-4819",
+        "digital-logic-008:r4821-4869",
+        "digital-logic-008:r4871-4942",
+        "digital-logic-008:r4944-4992",
+        "digital-logic-008:r4994-5042",
+        "digital-logic-008:r5044-5092",
+        "digital-logic-008:r5094-5142",
+        "digital-logic-008:r5144-5192",
+        "digital-logic-008:r5194-5242",
+        "digital-logic-008:r5244-5299",
+        "digital-logic-008:r5301-5316",
+        "digital-logic-008:r5318-5366",
+        "digital-logic-008:r5368-5416",
+        "digital-logic-008:r5418-5466",
+        "digital-logic-008:r5468-5573",
+        "digital-logic-008:r5575-5623",
+        "digital-logic-008:r5625-5641",
+        "digital-logic-008:r5643-5676",
+        "digital-logic-008:r5678-6090",
+        "digital-logic-008:r6091-6315",
+        "digital-logic-008:r6317-6331",
+        "digital-logic-008:r6333-6351",
+        "digital-logic-008:r6353-6368",
+        "digital-logic-008:r6370-6380",
+        "digital-logic-008:r6382-6430",
+        "digital-logic-008:r6432-6499",
+        "digital-logic-008:r6501-6549"
+      ],
+      "course_id": "digital_logic",
+      "document_role": "review_outline",
+      "locator_type": "none",
+      "output_md": "digital_logic/digital-logic-008.md",
+      "source_id": "digital-logic-008",
+      "source_title": "计算机学院数字逻辑2024级复习大纲",
+      "year": "2024"
+    }
+  ],
+  "statistics": {
+    "chunk_count": 261,
+    "question_count": 66,
+    "source_count": 8
+  },
+  "workflow_version": "workflow-contract-v1"
+}

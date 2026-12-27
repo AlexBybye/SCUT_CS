@@ -985,6 +985,16 @@ class IterationZeroService:
                 return False
             return lifecycle.optional_model_work_allowed()
 
+        def optional_retrieval_allowed() -> bool:
+            # Reserve one decision for generation and the hard-deadline tail.
+            state, budget = lifecycle.state, lifecycle.budget
+            return (optional_model_work_allowed() and state.status == "running"
+                    and state.retrieval_rounds < budget.max_retrieval_rounds
+                    and state.query_rewrites < budget.max_query_rewrite
+                    and state.step_count + 2 <= budget.max_steps
+                    and budget.max_runtime_seconds - lifecycle.elapsed_seconds >= 30
+                    and (stream_session is None or not stream_session.cancelled))
+
         def reduce_agent(kind: str, **payload: object) -> None:
             nonlocal agent_state
             agent_state = lifecycle.reduce(kind, **payload)
@@ -1340,7 +1350,7 @@ class IterationZeroService:
                 decide=decide_for_phase,
                 record_action=record_agent_action,
                 record_observation=lambda: reduce_agent("observation_recorded"),
-                optional_work_allowed=optional_model_work_allowed,
+                optional_work_allowed=optional_retrieval_allowed,
                 plan=plan,
                 selection=selection,
             )
@@ -1421,6 +1431,8 @@ class IterationZeroService:
                         if selection and selection.choice and selection.choice.exam_stats else ""
                     ),
                 ))) or None
+            if not clarification and retrieval_outcome.coverage_guidance:
+                guidance = "\n".join(filter(None, (guidance, retrieval_outcome.coverage_guidance)))
             while not clarification:
                 # Admission and cancellation share a short lifecycle lock. A
                 # claim that wins is considered in flight; cancel never waits

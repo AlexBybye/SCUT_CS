@@ -1,0 +1,575 @@
+{
+  "chunks": [
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-001/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-001:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143233"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-001:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-001",
+      "source_title": "微信图片_20260607143233",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-001/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-002/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-002:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143237"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-002:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-002",
+      "source_title": "微信图片_20260607143237",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-002/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-003/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-003:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143241"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-003:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-003",
+      "source_title": "微信图片_20260607143241",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-003/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-004/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-004:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143244"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-004:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-004",
+      "source_title": "微信图片_20260607143244",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-004/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-005/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-005:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143246"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-005:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-005",
+      "source_title": "微信图片_20260607143246",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-005/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-006/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-006:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143249"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-006:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-006",
+      "source_title": "微信图片_20260607143249",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-006/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-007/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-007:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143251"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-007:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-007",
+      "source_title": "微信图片_20260607143251",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-007/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-008/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-008:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143254"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-008:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-008",
+      "source_title": "微信图片_20260607143254",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-008/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-009/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-009:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143256"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-009:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-009",
+      "source_title": "微信图片_20260607143256",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-009/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-010/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-010:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143258"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-010:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-010",
+      "source_title": "微信图片_20260607143258",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-010/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-011/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-011:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143301"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-011:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-011",
+      "source_title": "微信图片_20260607143301",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-011/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-012/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-012:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143303"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-012:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-012",
+      "source_title": "微信图片_20260607143303",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-012/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-013/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-013:r24-81",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607143306"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-013:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-013",
+      "source_title": "微信图片_20260607143306",
+      "span_end": 81,
+      "span_start": 24,
+      "text": "![page-001.jpg](assets/machine-learning-013/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-014/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-014:r27-84",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607131054_18"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-014:block:27",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-014",
+      "source_title": "微信图片_20260607131054_18",
+      "span_end": 84,
+      "span_start": 27,
+      "text": "![page-001.jpg](assets/machine-learning-014/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-015/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-015:r27-84",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607131057_19"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-015:block:27",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-015",
+      "source_title": "微信图片_20260607131057_19",
+      "span_end": 84,
+      "span_start": 27,
+      "text": "![page-001.jpg](assets/machine-learning-015/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-016/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-016:r27-84",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607131059_20"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-016:block:27",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-016",
+      "source_title": "微信图片_20260607131059_20",
+      "span_end": 84,
+      "span_start": 27,
+      "text": "![page-001.jpg](assets/machine-learning-016/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/machine_learning/assets/machine-learning-017/page-001.jpg"
+      ],
+      "chunk_id": "machine-learning-017:r27-84",
+      "course_id": "machine_learning",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20260607131101_21"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "machine-learning-017:block:27",
+      "question_id": null,
+      "role": "other",
+      "source_id": "machine-learning-017",
+      "source_title": "微信图片_20260607131101_21",
+      "span_end": 84,
+      "span_start": 27,
+      "text": "![page-001.jpg](assets/machine-learning-017/page-001.jpg)"
+    }
+  ],
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "machine_learning",
+  "questions": [],
+  "schema_version": "course-index-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "study_index": {
+    "concepts": {},
+    "coverage": {},
+    "metadata": {
+      "kind": {
+        "passage": [
+          "machine-learning-001:r24-81",
+          "machine-learning-002:r24-81",
+          "machine-learning-003:r24-81",
+          "machine-learning-004:r24-81",
+          "machine-learning-005:r24-81",
+          "machine-learning-006:r24-81",
+          "machine-learning-007:r24-81",
+          "machine-learning-008:r24-81",
+          "machine-learning-009:r24-81",
+          "machine-learning-010:r24-81",
+          "machine-learning-011:r24-81",
+          "machine-learning-012:r24-81",
+          "machine-learning-013:r24-81",
+          "machine-learning-014:r27-84",
+          "machine-learning-015:r27-84",
+          "machine-learning-016:r27-84",
+          "machine-learning-017:r27-84"
+        ]
+      },
+      "role": {
+        "other": [
+          "machine-learning-001:r24-81",
+          "machine-learning-002:r24-81",
+          "machine-learning-003:r24-81",
+          "machine-learning-004:r24-81",
+          "machine-learning-005:r24-81",
+          "machine-learning-006:r24-81",
+          "machine-learning-007:r24-81",
+          "machine-learning-008:r24-81",
+          "machine-learning-009:r24-81",
+          "machine-learning-010:r24-81",
+          "machine-learning-011:r24-81",
+          "machine-learning-012:r24-81",
+          "machine-learning-013:r24-81",
+          "machine-learning-014:r27-84",
+          "machine-learning-015:r27-84",
+          "machine-learning-016:r27-84",
+          "machine-learning-017:r27-84"
+        ]
+      },
+      "source_id": {
+        "machine-learning-001": [
+          "machine-learning-001:r24-81"
+        ],
+        "machine-learning-002": [
+          "machine-learning-002:r24-81"
+        ],
+        "machine-learning-003": [
+          "machine-learning-003:r24-81"
+        ],
+        "machine-learning-004": [
+          "machine-learning-004:r24-81"
+        ],
+        "machine-learning-005": [
+          "machine-learning-005:r24-81"
+        ],
+        "machine-learning-006": [
+          "machine-learning-006:r24-81"
+        ],
+        "machine-learning-007": [
+          "machine-learning-007:r24-81"
+        ],
+        "machine-learning-008": [
+          "machine-learning-008:r24-81"
+        ],
+        "machine-learning-009": [
+          "machine-learning-009:r24-81"
+        ],
+        "machine-learning-010": [
+          "machine-learning-010:r24-81"
+        ],
+        "machine-learning-011": [
+          "machine-learning-011:r24-81"
+        ],
+        "machine-learning-012": [
+          "machine-learning-012:r24-81"
+        ],
+        "machine-learning-013": [
+          "machine-learning-013:r24-81"
+        ],
+        "machine-learning-014": [
+          "machine-learning-014:r27-84"
+        ],
+        "machine-learning-015": [
+          "machine-learning-015:r27-84"
+        ],
+        "machine-learning-016": [
+          "machine-learning-016:r27-84"
+        ],
+        "machine-learning-017": [
+          "machine-learning-017:r27-84"
+        ]
+      },
+      "year": {
+        "2026": [
+          "machine-learning-001:r24-81",
+          "machine-learning-002:r24-81",
+          "machine-learning-003:r24-81",
+          "machine-learning-004:r24-81",
+          "machine-learning-005:r24-81",
+          "machine-learning-006:r24-81",
+          "machine-learning-007:r24-81",
+          "machine-learning-008:r24-81",
+          "machine-learning-009:r24-81",
+          "machine-learning-010:r24-81",
+          "machine-learning-011:r24-81",
+          "machine-learning-012:r24-81",
+          "machine-learning-013:r24-81",
+          "machine-learning-014:r27-84",
+          "machine-learning-015:r27-84",
+          "machine-learning-016:r27-84",
+          "machine-learning-017:r27-84"
+        ]
+      }
+    },
+    "parents": {
+      "machine-learning-001:block:24": [
+        "machine-learning-001:r24-81"
+      ],
+      "machine-learning-002:block:24": [
+        "machine-learning-002:r24-81"
+      ],
+      "machine-learning-003:block:24": [
+        "machine-learning-003:r24-81"
+      ],
+      "machine-learning-004:block:24": [
+        "machine-learning-004:r24-81"
+      ],
+      "machine-learning-005:block:24": [
+        "machine-learning-005:r24-81"
+      ],
+      "machine-learning-006:block:24": [
+        "machine-learning-006:r24-81"
+      ],
+      "machine-learning-007:block:24": [
+        "machine-learning-007:r24-81"
+      ],
+      "machine-learning-008:block:24": [
+        "machine-learning-008:r24-81"
+      ],
+      "machine-learning-009:block:24": [
+        "machine-learning-009:r24-81"
+      ],
+      "machine-learning-010:block:24": [
+        "machine-learning-010:r24-81"
+      ],
+      "machine-learning-011:block:24": [
+        "machine-learning-011:r24-81"
+      ],
+      "machine-learning-012:block:24": [
+        "machine-learning-012:r24-81"
+      ],
+      "machine-learning-013:block:24": [
+        "machine-learning-013:r24-81"
+      ],
+      "machine-learning-014:block:27": [
+        "machine-learning-014:r27-84"
+      ],
+      "machine-learning-015:block:27": [
+        "machine-learning-015:r27-84"
+      ],
+      "machine-learning-016:block:27": [
+        "machine-learning-016:r27-84"
+      ],
+      "machine-learning-017:block:27": [
+        "machine-learning-017:r27-84"
+      ]
+    }
+  }
+}

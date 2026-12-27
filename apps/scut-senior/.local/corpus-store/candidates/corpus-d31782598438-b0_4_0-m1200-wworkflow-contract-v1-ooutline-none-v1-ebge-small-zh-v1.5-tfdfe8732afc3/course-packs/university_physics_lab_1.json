@@ -1,0 +1,472 @@
+{
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "university_physics_lab_1",
+  "course_pack_version": "course-pack-university_physics_lab_1-d31782598438-b0_4_0-wworkflow-contract-v1-ooutline-none-v1",
+  "heading_index": [
+    {
+      "chunk_ids": [
+        "university-physics-lab-1-001:r12-440",
+        "university-physics-lab-1-001:r442-758",
+        "university-physics-lab-1-001:r760-958",
+        "university-physics-lab-1-001:r960-1376",
+        "university-physics-lab-1-001:r1376-1583",
+        "university-physics-lab-1-001:r1585-1890",
+        "university-physics-lab-1-001:r1892-2198",
+        "university-physics-lab-1-001:r2200-2435",
+        "university-physics-lab-1-001:r2437-2606",
+        "university-physics-lab-1-001:r2608-2975",
+        "university-physics-lab-1-001:r2977-3220",
+        "university-physics-lab-1-001:r3222-3439",
+        "university-physics-lab-1-001:r3441-3875",
+        "university-physics-lab-1-001:r3877-4105",
+        "university-physics-lab-1-001:r4107-4337",
+        "university-physics-lab-1-001:r4339-4589",
+        "university-physics-lab-1-001:r4591-5032",
+        "university-physics-lab-1-001:r5034-5187",
+        "university-physics-lab-1-001:r5189-5801",
+        "university-physics-lab-1-001:r5803-6400",
+        "university-physics-lab-1-001:r6402-6838",
+        "university-physics-lab-1-001:r6840-7295",
+        "university-physics-lab-1-001:r7297-7505"
+      ],
+      "heading_path": [
+        "人体脉搏波测量"
+      ],
+      "source_ids": [
+        "university-physics-lab-1-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "university-physics-lab-1-002:r13-243",
+        "university-physics-lab-1-002:r245-519",
+        "university-physics-lab-1-002:r521-914",
+        "university-physics-lab-1-002:r914-1096",
+        "university-physics-lab-1-002:r1098-1506",
+        "university-physics-lab-1-002:r1508-1647",
+        "university-physics-lab-1-002:r1649-1886",
+        "university-physics-lab-1-002:r1888-2512",
+        "university-physics-lab-1-002:r2513-2920",
+        "university-physics-lab-1-002:r2922-3488",
+        "university-physics-lab-1-002:r3490-3674",
+        "university-physics-lab-1-002:r3676-3885",
+        "university-physics-lab-1-002:r3887-4057"
+      ],
+      "heading_path": [
+        "光的等厚干涉测量"
+      ],
+      "source_ids": [
+        "university-physics-lab-1-002"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "university-physics-lab-1-003:r14-334",
+        "university-physics-lab-1-003:r336-518",
+        "university-physics-lab-1-003:r520-600",
+        "university-physics-lab-1-003:r602-932",
+        "university-physics-lab-1-003:r934-994",
+        "university-physics-lab-1-003:r996-1258",
+        "university-physics-lab-1-003:r1260-1518",
+        "university-physics-lab-1-003:r1520-1850",
+        "university-physics-lab-1-003:r1852-2173",
+        "university-physics-lab-1-003:r2175-2622",
+        "university-physics-lab-1-003:r2624-2910",
+        "university-physics-lab-1-003:r2912-3154",
+        "university-physics-lab-1-003:r3156-3215",
+        "university-physics-lab-1-003:r3216-3805",
+        "university-physics-lab-1-003:r3807-4199",
+        "university-physics-lab-1-003:r4201-4261"
+      ],
+      "heading_path": [
+        "分光计的调整与使用"
+      ],
+      "source_ids": [
+        "university-physics-lab-1-003"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "university-physics-lab-1-004:r18-308",
+        "university-physics-lab-1-004:r310-724",
+        "university-physics-lab-1-004:r726-1067"
+      ],
+      "heading_path": [
+        "奥式黏度计测定液体动力黏度"
+      ],
+      "source_ids": [
+        "university-physics-lab-1-004"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "university-physics-lab-1-005:r20-439",
+        "university-physics-lab-1-005:r441-795",
+        "university-physics-lab-1-005:r797-880"
+      ],
+      "heading_path": [
+        "实验报告模板&实验报告评分标准"
+      ],
+      "source_ids": [
+        "university-physics-lab-1-005"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "university-physics-lab-1-006:r14-380",
+        "university-physics-lab-1-006:r382-732",
+        "university-physics-lab-1-006:r734-885",
+        "university-physics-lab-1-006:r887-1316",
+        "university-physics-lab-1-006:r1316-1520",
+        "university-physics-lab-1-006:r1522-1901",
+        "university-physics-lab-1-006:r1903-2042",
+        "university-physics-lab-1-006:r2044-2117",
+        "university-physics-lab-1-006:r2119-2479",
+        "university-physics-lab-1-006:r2481-2698",
+        "university-physics-lab-1-006:r2700-3064",
+        "university-physics-lab-1-006:r3066-3506",
+        "university-physics-lab-1-006:r3506-3719",
+        "university-physics-lab-1-006:r3721-4005",
+        "university-physics-lab-1-006:r4007-4366",
+        "university-physics-lab-1-006:r4368-4478",
+        "university-physics-lab-1-006:r4480-4864",
+        "university-physics-lab-1-006:r4865-5121",
+        "university-physics-lab-1-006:r5122-5750",
+        "university-physics-lab-1-006:r5752-5971",
+        "university-physics-lab-1-006:r5973-6061"
+      ],
+      "heading_path": [
+        "用惠斯登电桥测电阻"
+      ],
+      "source_ids": [
+        "university-physics-lab-1-006"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "university-physics-lab-1-007:r3-12"
+      ],
+      "heading_path": [
+        "超声波在介质的传播"
+      ],
+      "source_ids": [
+        "university-physics-lab-1-007"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "university-physics-lab-1-007:r38-173",
+        "university-physics-lab-1-007:r175-550",
+        "university-physics-lab-1-007:r552-608",
+        "university-physics-lab-1-007:r610-808",
+        "university-physics-lab-1-007:r810-1095",
+        "university-physics-lab-1-007:r1097-1294",
+        "university-physics-lab-1-007:r1296-1503",
+        "university-physics-lab-1-007:r1505-1918",
+        "university-physics-lab-1-007:r1920-2353",
+        "university-physics-lab-1-007:r2355-2798",
+        "university-physics-lab-1-007:r2800-3028"
+      ],
+      "heading_path": [
+        "超声波在介质的传播",
+        "实验三、超声波探测及复摆测量重力加速度"
+      ],
+      "source_ids": [
+        "university-physics-lab-1-007"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "university-physics-lab-1-008:r18-312",
+        "university-physics-lab-1-008:r314-431",
+        "university-physics-lab-1-008:r433-726",
+        "university-physics-lab-1-008:r728-1078",
+        "university-physics-lab-1-008:r1080-1431",
+        "university-physics-lab-1-008:r1433-1672",
+        "university-physics-lab-1-008:r1674-1850",
+        "university-physics-lab-1-008:r1852-2112",
+        "university-physics-lab-1-008:r2114-2249",
+        "university-physics-lab-1-008:r2251-2381",
+        "university-physics-lab-1-008:r2383-2521",
+        "university-physics-lab-1-008:r2523-2877",
+        "university-physics-lab-1-008:r2879-2918"
+      ],
+      "heading_path": [
+        "非平衡电桥电压输出特性研究"
+      ],
+      "source_ids": [
+        "university-physics-lab-1-008"
+      ]
+    }
+  ],
+  "outline_version": "outline-none-v1",
+  "questions": [],
+  "schema_version": "course-pack-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "sources": [
+    {
+      "assets": [
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-001.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-002.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-003.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-004.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-005.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-006.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-007.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-008.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-009.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-010.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-011.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-012.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-013.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-014.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-015.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-016.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-017.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-018.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-019.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-020.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-021.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-022.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-023.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-001/image-024.jpeg"
+      ],
+      "chunk_ids": [
+        "university-physics-lab-1-001:r12-440",
+        "university-physics-lab-1-001:r442-758",
+        "university-physics-lab-1-001:r760-958",
+        "university-physics-lab-1-001:r960-1376",
+        "university-physics-lab-1-001:r1376-1583",
+        "university-physics-lab-1-001:r1585-1890",
+        "university-physics-lab-1-001:r1892-2198",
+        "university-physics-lab-1-001:r2200-2435",
+        "university-physics-lab-1-001:r2437-2606",
+        "university-physics-lab-1-001:r2608-2975",
+        "university-physics-lab-1-001:r2977-3220",
+        "university-physics-lab-1-001:r3222-3439",
+        "university-physics-lab-1-001:r3441-3875",
+        "university-physics-lab-1-001:r3877-4105",
+        "university-physics-lab-1-001:r4107-4337",
+        "university-physics-lab-1-001:r4339-4589",
+        "university-physics-lab-1-001:r4591-5032",
+        "university-physics-lab-1-001:r5034-5187",
+        "university-physics-lab-1-001:r5189-5801",
+        "university-physics-lab-1-001:r5803-6400",
+        "university-physics-lab-1-001:r6402-6838",
+        "university-physics-lab-1-001:r6840-7295",
+        "university-physics-lab-1-001:r7297-7505"
+      ],
+      "course_id": "university_physics_lab_1",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "university_physics_lab_1/university-physics-lab-1-001.md",
+      "source_id": "university-physics-lab-1-001",
+      "source_title": "人体脉搏波测量",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-002/image-001.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-002/image-002.png"
+      ],
+      "chunk_ids": [
+        "university-physics-lab-1-002:r13-243",
+        "university-physics-lab-1-002:r245-519",
+        "university-physics-lab-1-002:r521-914",
+        "university-physics-lab-1-002:r914-1096",
+        "university-physics-lab-1-002:r1098-1506",
+        "university-physics-lab-1-002:r1508-1647",
+        "university-physics-lab-1-002:r1649-1886",
+        "university-physics-lab-1-002:r1888-2512",
+        "university-physics-lab-1-002:r2513-2920",
+        "university-physics-lab-1-002:r2922-3488",
+        "university-physics-lab-1-002:r3490-3674",
+        "university-physics-lab-1-002:r3676-3885",
+        "university-physics-lab-1-002:r3887-4057"
+      ],
+      "course_id": "university_physics_lab_1",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "university_physics_lab_1/university-physics-lab-1-002.md",
+      "source_id": "university-physics-lab-1-002",
+      "source_title": "光的等厚干涉测量",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-003/image-002.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-003/image-008.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-003/image-018.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-003/image-019.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-003/image-020.jpeg"
+      ],
+      "chunk_ids": [
+        "university-physics-lab-1-003:r14-334",
+        "university-physics-lab-1-003:r336-518",
+        "university-physics-lab-1-003:r520-600",
+        "university-physics-lab-1-003:r602-932",
+        "university-physics-lab-1-003:r934-994",
+        "university-physics-lab-1-003:r996-1258",
+        "university-physics-lab-1-003:r1260-1518",
+        "university-physics-lab-1-003:r1520-1850",
+        "university-physics-lab-1-003:r1852-2173",
+        "university-physics-lab-1-003:r2175-2622",
+        "university-physics-lab-1-003:r2624-2910",
+        "university-physics-lab-1-003:r2912-3154",
+        "university-physics-lab-1-003:r3156-3215",
+        "university-physics-lab-1-003:r3216-3805",
+        "university-physics-lab-1-003:r3807-4199",
+        "university-physics-lab-1-003:r4201-4261"
+      ],
+      "course_id": "university_physics_lab_1",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "university_physics_lab_1/university-physics-lab-1-003.md",
+      "source_id": "university-physics-lab-1-003",
+      "source_title": "分光计的调整与使用",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-004/image-001.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-004/image-002.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-004/image-003.png"
+      ],
+      "chunk_ids": [
+        "university-physics-lab-1-004:r18-308",
+        "university-physics-lab-1-004:r310-724",
+        "university-physics-lab-1-004:r726-1067"
+      ],
+      "course_id": "university_physics_lab_1",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "university_physics_lab_1/university-physics-lab-1-004.md",
+      "source_id": "university-physics-lab-1-004",
+      "source_title": "奥式黏度计测定液体动力黏度",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "university-physics-lab-1-005:r20-439",
+        "university-physics-lab-1-005:r441-795",
+        "university-physics-lab-1-005:r797-880"
+      ],
+      "course_id": "university_physics_lab_1",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "university_physics_lab_1/university-physics-lab-1-005.md",
+      "source_id": "university-physics-lab-1-005",
+      "source_title": "实验报告模板&实验报告评分标准",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-006/image-001.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-006/image-002.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-006/image-003.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-006/image-005.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-006/image-006.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-006/image-007.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-006/image-008.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-006/image-009.png"
+      ],
+      "chunk_ids": [
+        "university-physics-lab-1-006:r14-380",
+        "university-physics-lab-1-006:r382-732",
+        "university-physics-lab-1-006:r734-885",
+        "university-physics-lab-1-006:r887-1316",
+        "university-physics-lab-1-006:r1316-1520",
+        "university-physics-lab-1-006:r1522-1901",
+        "university-physics-lab-1-006:r1903-2042",
+        "university-physics-lab-1-006:r2044-2117",
+        "university-physics-lab-1-006:r2119-2479",
+        "university-physics-lab-1-006:r2481-2698",
+        "university-physics-lab-1-006:r2700-3064",
+        "university-physics-lab-1-006:r3066-3506",
+        "university-physics-lab-1-006:r3506-3719",
+        "university-physics-lab-1-006:r3721-4005",
+        "university-physics-lab-1-006:r4007-4366",
+        "university-physics-lab-1-006:r4368-4478",
+        "university-physics-lab-1-006:r4480-4864",
+        "university-physics-lab-1-006:r4865-5121",
+        "university-physics-lab-1-006:r5122-5750",
+        "university-physics-lab-1-006:r5752-5971",
+        "university-physics-lab-1-006:r5973-6061"
+      ],
+      "course_id": "university_physics_lab_1",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "university_physics_lab_1/university-physics-lab-1-006.md",
+      "source_id": "university-physics-lab-1-006",
+      "source_title": "用惠斯登电桥测电阻",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-007/image-002.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-007/image-003.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-007/image-004.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-007/image-005.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-007/image-006.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-007/image-007.png",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-007/image-008.png"
+      ],
+      "chunk_ids": [
+        "university-physics-lab-1-007:r3-12",
+        "university-physics-lab-1-007:r38-173",
+        "university-physics-lab-1-007:r175-550",
+        "university-physics-lab-1-007:r552-608",
+        "university-physics-lab-1-007:r610-808",
+        "university-physics-lab-1-007:r810-1095",
+        "university-physics-lab-1-007:r1097-1294",
+        "university-physics-lab-1-007:r1296-1503",
+        "university-physics-lab-1-007:r1505-1918",
+        "university-physics-lab-1-007:r1920-2353",
+        "university-physics-lab-1-007:r2355-2798",
+        "university-physics-lab-1-007:r2800-3028"
+      ],
+      "course_id": "university_physics_lab_1",
+      "document_role": "note",
+      "locator_type": "heading",
+      "output_md": "university_physics_lab_1/university-physics-lab-1-007.md",
+      "source_id": "university-physics-lab-1-007",
+      "source_title": "超声波在介质的传播",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-008/image-001.jpeg",
+        "assets/university_physics_lab_1/assets/university-physics-lab-1-008/image-009.jpeg"
+      ],
+      "chunk_ids": [
+        "university-physics-lab-1-008:r18-312",
+        "university-physics-lab-1-008:r314-431",
+        "university-physics-lab-1-008:r433-726",
+        "university-physics-lab-1-008:r728-1078",
+        "university-physics-lab-1-008:r1080-1431",
+        "university-physics-lab-1-008:r1433-1672",
+        "university-physics-lab-1-008:r1674-1850",
+        "university-physics-lab-1-008:r1852-2112",
+        "university-physics-lab-1-008:r2114-2249",
+        "university-physics-lab-1-008:r2251-2381",
+        "university-physics-lab-1-008:r2383-2521",
+        "university-physics-lab-1-008:r2523-2877",
+        "university-physics-lab-1-008:r2879-2918"
+      ],
+      "course_id": "university_physics_lab_1",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "university_physics_lab_1/university-physics-lab-1-008.md",
+      "source_id": "university-physics-lab-1-008",
+      "source_title": "非平衡电桥电压输出特性研究",
+      "year": null
+    }
+  ],
+  "statistics": {
+    "chunk_count": 104,
+    "question_count": 0,
+    "source_count": 8
+  },
+  "workflow_version": "workflow-contract-v1"
+}

@@ -24,6 +24,8 @@ x86/
 *.log
 *.tmp
 .DS_Store
+.arts/
+.codeartsdoer/
 
 # Node / Vue
 node_modules/
@@ -78,8 +80,18 @@ apps/scut-senior/.local/corpus-store/*
 !apps/scut-senior/.local/corpus-store/active.json
 !apps/scut-senior/.local/corpus-store/candidates/
 apps/scut-senior/.local/corpus-store/candidates/*
-!apps/scut-senior/.local/corpus-store/candidates/corpus-c1513a68ccd7-b0_2_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5/
-!apps/scut-senior/.local/corpus-store/candidates/corpus-c1513a68ccd7-b0_2_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5/**
+# Publish only the active index and hash manifest; original pictures remain in knowledge.
+!apps/scut-senior/.local/corpus-store/candidates/corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3/
+apps/scut-senior/.local/corpus-store/candidates/corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3/*
+!apps/scut-senior/.local/corpus-store/candidates/corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3/metadata.json
+!apps/scut-senior/.local/corpus-store/candidates/corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3/validation.json
+!apps/scut-senior/.local/corpus-store/candidates/corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3/lifecycle.json
+!apps/scut-senior/.local/corpus-store/candidates/corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3/courses/
+!apps/scut-senior/.local/corpus-store/candidates/corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3/courses/*.json
+!apps/scut-senior/.local/corpus-store/candidates/corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3/course-packs/
+!apps/scut-senior/.local/corpus-store/candidates/corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3/course-packs/*.json
+!apps/scut-senior/.local/corpus-store/candidates/corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3/vectors/
+!apps/scut-senior/.local/corpus-store/candidates/corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3/vectors/*.db
 # material converter scratch (auxiliary)
 apps/tools/material_converter/.work/
 apps/tools/material_converter/.ai_jobs/

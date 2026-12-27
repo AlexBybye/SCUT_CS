@@ -1,0 +1,33 @@
+{
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "java_programming",
+  "course_pack_version": "course-pack-java_programming-d31782598438-b0_4_0-wworkflow-contract-v1-ooutline-none-v1",
+  "heading_index": [],
+  "outline_version": "outline-none-v1",
+  "questions": [],
+  "schema_version": "course-pack-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "sources": [
+    {
+      "assets": [
+        "assets/java_programming/assets/java-programming-001/image-001.jpg",
+        "assets/java_programming/assets/java-programming-001/image-002.jpg",
+        "assets/java_programming/assets/java-programming-001/image-003.jpg"
+      ],
+      "chunk_ids": [],
+      "course_id": "java_programming",
+      "document_role": "past_exam",
+      "locator_type": "none",
+      "output_md": "java_programming/java-programming-001.md",
+      "source_id": "java-programming-001",
+      "source_title": "java往年试题",
+      "year": null
+    }
+  ],
+  "statistics": {
+    "chunk_count": 0,
+    "question_count": 0,
+    "source_count": 1
+  },
+  "workflow_version": "workflow-contract-v1"
+}

@@ -42,6 +42,12 @@ class RetrievedSource:
     locator_end: int | str | None
     question_id: str | None
     heading_path: tuple[str, ...]
+    parent_id: str | None = None
+    evidence_ids: tuple[str, ...] = ()
+    span_start: int | None = None
+    span_end: int | None = None
+    evidence_kind: str = "other"
+    evidence_role: str = "other"
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +57,7 @@ class RetrievalBatch:
     sources: tuple[RetrievedSource, ...]
     corpus_version: str
     course_pack_version: str | None = None
+    diagnostics: dict = field(default_factory=dict, compare=False)
 
 
 def fingerprint(batch: RetrievalBatch, source: RetrievedSource) -> str:

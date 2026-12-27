@@ -1,0 +1,50 @@
+{
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "circuit_and_electronics_lab",
+  "course_pack_version": "course-pack-circuit_and_electronics_lab-d31782598438-b0_4_0-wworkflow-contract-v1-ooutline-none-v1",
+  "heading_index": [
+    {
+      "chunk_ids": [
+        "circuit-and-electronics-lab-001:r3-42",
+        "circuit-and-electronics-lab-001:r62-130",
+        "circuit-and-electronics-lab-001:r150-218"
+      ],
+      "heading_path": [
+        "华南理工大学本科生期末考试_2025-2026第二学期_电路与电子技术实验试卷"
+      ],
+      "source_ids": [
+        "circuit-and-electronics-lab-001"
+      ]
+    }
+  ],
+  "outline_version": "outline-none-v1",
+  "questions": [],
+  "schema_version": "course-pack-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "sources": [
+    {
+      "assets": [
+        "assets/circuit_and_electronics_lab/assets/circuit-and-electronics-lab-001/page-001.jpg",
+        "assets/circuit_and_electronics_lab/assets/circuit-and-electronics-lab-001/page-002.jpg"
+      ],
+      "chunk_ids": [
+        "circuit-and-electronics-lab-001:r3-42",
+        "circuit-and-electronics-lab-001:r62-130",
+        "circuit-and-electronics-lab-001:r150-218"
+      ],
+      "course_id": "circuit_and_electronics_lab",
+      "document_role": "past_exam",
+      "locator_type": "page",
+      "output_md": "circuit_and_electronics_lab/circuit-and-electronics-lab-001.md",
+      "source_id": "circuit-and-electronics-lab-001",
+      "source_title": "华南理工大学本科生期末考试_2025-2026第二学期_电路与电子技术实验试卷",
+      "year": "2025"
+    }
+  ],
+  "statistics": {
+    "chunk_count": 3,
+    "question_count": 0,
+    "source_count": 1
+  },
+  "workflow_version": "workflow-contract-v1"
+}

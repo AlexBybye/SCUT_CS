@@ -733,20 +733,84 @@ def _candidate_directory(store_root: Path, corpus_version: str) -> Path:
     return candidate
 
 
-def _artifact_asset_is_valid(candidate: Path, value: object) -> bool:
+def _asset_relative(value: object) -> Path | None:
     if not isinstance(value, str) or not value:
-        return False
+        return None
     relative = Path(value)
-    if relative.is_absolute() or ".." in relative.parts or not relative.parts:
-        return False
+    if relative.is_absolute() or ".." in relative.parts or len(relative.parts) < 2:
+        return None
     if relative.parts[0] != "assets":
+        return None
+    return relative
+
+
+def _artifact_asset_is_valid(candidate: Path, value: object, *, shared_hashes: dict[str, str] | None = None) -> bool:
+    relative = _asset_relative(value)
+    if relative is None:
         return False
+    if shared_hashes is not None:
+        # Full hash/existence verification is performed once for the union below.
+        return relative.as_posix() in shared_hashes
     asset = candidate / relative
     try:
         asset.resolve().relative_to(candidate.resolve())
     except ValueError:
         return False
     return asset.is_file() and not asset.is_symlink()
+
+
+def _resolve_candidate_asset(candidate: Path, relative: Path, expected: str) -> Path | None:
+    """Resolve an immutable snapshot or hash-identical shared source asset.
+
+    Packaged indexes may omit duplicated pictures; source repo knowledge and
+    the packaged shared knowledge root are accepted only when their bytes
+    match the manifest. A changed source cannot silently corrupt a rollback.
+    """
+    store = candidate.parent.parent.resolve()
+    pool = store / "asset-blobs"
+    candidates = [(candidate, candidate / relative),
+                  (pool, pool / expected[:2] / expected),
+                  (store.parent / "knowledge", store.parent / "knowledge" / Path(*relative.parts[1:])),
+                  (store.parent.parent / "knowledge", store.parent.parent / "knowledge" / Path(*relative.parts[1:]))]
+    for root, path in candidates:
+        try:
+            path.resolve().relative_to(root.resolve())
+            if path.is_file() and not path.is_symlink() and _sha(path.read_bytes()) == expected:
+                return path
+            # Existing mismatched version-local bytes must fail closed instead
+            # of being hidden behind a valid shared source.
+            if root == candidate and (path.exists() or path.is_symlink()):
+                return None
+        except (OSError, ValueError):
+            if root == candidate and (path.exists() or path.is_symlink()):
+                return None
+            continue
+    return None
+
+
+def _store_asset_once(store_root: Path, source: Path, destination: Path, expected: str) -> None:
+    """One immutable content-addressed blob; retain version-local hardlinks.
+
+    The canonical source is never hardlinked into the pool (it can be edited).
+    Non-hardlink filesystems fall back to a verified copy.
+    """
+    blob = store_root / "asset-blobs" / expected[:2] / expected
+    blob.parent.mkdir(parents=True, exist_ok=True)
+    if not blob.is_file():
+        tmp = blob.with_name(f".{blob.name}.{uuid.uuid4().hex}.tmp")
+        try:
+            shutil.copyfile(source, tmp)
+            if _sha(tmp.read_bytes()) != expected:
+                raise CorpusBuildError("asset changed during immutable snapshot")
+            os.replace(tmp, blob)
+        finally:
+            tmp.unlink(missing_ok=True)
+    if blob.is_symlink() or _sha(blob.read_bytes()) != expected:
+        raise CorpusBuildError("shared asset content hash mismatch")
+    try:
+        os.link(blob, destination)
+    except OSError:
+        shutil.copyfile(blob, destination)
 
 
 def _sha(data: bytes) -> str:
@@ -905,7 +969,7 @@ def build_candidate(
             for asset, artifact_asset in zip(assets, artifact_assets):
                 destination = temporary / artifact_asset
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(root / asset, destination)
+                _store_asset_once(store_root.resolve(), root / asset, destination, source_hashes["assets"][asset])
             for chunk in source_chunks:
                 chunk["assets"] = [
                     f"assets/{asset}" for asset in chunk["assets"]
@@ -1053,7 +1117,9 @@ def _validate_candidate_payload(
     structured = builder_version in {"0.3.0", BUILDER_VERSION}
     if builder_version not in {"0.2.0", "0.3.0", BUILDER_VERSION}:
         errors.append("unsupported candidate builder version")
+    shared_hashes: dict[str, str] | None = None
     if structured:
+        shared_hashes = {}
         from .structure_index import STRUCTURE_VERSION
         lifecycle = _read_json(candidate / "lifecycle.json")
         if (lifecycle.get("schema_version") != "corpus-lifecycle-v1"
@@ -1067,6 +1133,19 @@ def _validate_candidate_payload(
                 if (not isinstance(entry, dict) or not isinstance(entry.get("chunk_count"), int)
                         or not re.fullmatch(r"[0-9a-f]{64}", str(entry.get("chunks_sha256", "")))):
                     errors.append(f"{source_id}: invalid incremental chunk cache")
+                    continue
+                assets = entry.get("files", {}).get("assets", {}) if isinstance(entry.get("files"), dict) else None
+                if not isinstance(assets, dict):
+                    errors.append(f"{source_id}: invalid asset manifest")
+                    continue
+                for rel, digest in assets.items():
+                    key = f"assets/{rel}"
+                    if not _asset_relative(key) or not re.fullmatch(r"[0-9a-f]{64}", str(digest)):
+                        errors.append(f"{source_id}: invalid asset content hash")
+                    elif key in shared_hashes and shared_hashes[key] != digest:
+                        errors.append(f"{source_id}: conflicting asset content hash")
+                    else:
+                        shared_hashes[key] = digest
     if metadata.get("status") != "validated":
         errors.append("candidate status must be validated")
     if metadata.get("checkout_verified") is not True:
@@ -1208,10 +1287,15 @@ def _validate_candidate_payload(
                 errors.append(f"{source_id}: source course mismatch")
             source_assets = source.get("assets")
             if not isinstance(source_assets, list) or not all(
-                _artifact_asset_is_valid(candidate, asset) for asset in source_assets
+                _artifact_asset_is_valid(candidate, asset, shared_hashes=shared_hashes) for asset in source_assets
             ):
                 errors.append(f"{source_id}: invalid or missing copied asset")
                 source_assets = []
+            if shared_hashes is not None:
+                entry = lifecycle.get("sources", {}).get(source_id, {})
+                expected_assets = entry.get("files", {}).get("assets", {}) if isinstance(entry, dict) and isinstance(entry.get("files"), dict) else {}
+                if not isinstance(expected_assets, dict) or set(source_assets) != {f"assets/{name}" for name in expected_assets}:
+                    errors.append(f"{source_id}: source asset manifest binding mismatch")
             referenced_assets.update(source_assets)
             source_map[source_id] = source
             counted_sources.add(source_id)
@@ -1292,7 +1376,7 @@ def _validate_candidate_payload(
             else:
                 errors.append(f"{chunk_id}: unsupported locator_type")
             if not isinstance(chunk["assets"], list) or not all(
-                _artifact_asset_is_valid(candidate, asset) for asset in chunk["assets"]
+                _artifact_asset_is_valid(candidate, asset, shared_hashes=shared_hashes) for asset in chunk["assets"]
             ):
                 errors.append(f"{chunk_id}: invalid or missing copied asset")
             elif source is not None and not set(chunk["assets"]) <= set(
@@ -1336,8 +1420,16 @@ def _validate_candidate_payload(
         for path in (candidate / "assets").rglob("*")
         if path.is_file() and not path.is_symlink()
     } if (candidate / "assets").is_dir() else set()
-    if copied_assets != referenced_assets:
-        errors.append("candidate copied assets do not match referenced assets")
+    if shared_hashes is None:
+        if copied_assets != referenced_assets:
+            errors.append("candidate copied assets do not match referenced assets")
+    else:
+        if set(shared_hashes) != referenced_assets or not copied_assets <= referenced_assets:
+            errors.append("candidate asset manifest does not match referenced assets")
+        for asset_path in sorted(referenced_assets):
+            relative = _asset_relative(asset_path)
+            if relative is None or asset_path not in shared_hashes or _resolve_candidate_asset(candidate, relative, shared_hashes[asset_path]) is None:
+                errors.append(f"missing or changed candidate asset: {asset_path}")
     if errors:
         raise CorpusBuildError("candidate validation failed:\n- " + "\n- ".join(errors))
     embedding_model_id = metadata.get("embedding_model_id")

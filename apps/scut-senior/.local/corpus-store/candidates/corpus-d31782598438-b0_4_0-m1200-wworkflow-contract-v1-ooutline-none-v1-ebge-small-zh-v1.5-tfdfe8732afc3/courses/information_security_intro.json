@@ -1,0 +1,3298 @@
+{
+  "chunks": [
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-002:r3-26",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "2021-2022-1学期《信息安全导论》B卷"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-002:parent:3",
+      "question_id": null,
+      "role": "other",
+      "source_id": "information-security-intro-002",
+      "source_title": "2021-2022-1学期《信息安全导论》B卷",
+      "span_end": 26,
+      "span_start": 3,
+      "text": "2021-2022-1学期《信息安全导论》B卷"
+    },
+    {
+      "assets": [
+        "assets/information_security_intro/assets/information-security-intro-002/page-001.jpg"
+      ],
+      "chunk_id": "information-security-intro-002:r46-113",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "2021-2022-1学期《信息安全导论》B卷"
+      ],
+      "kind": "passage",
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "parent_id": "information-security-intro-002:block:46",
+      "question_id": null,
+      "role": "other",
+      "source_id": "information-security-intro-002",
+      "source_title": "2021-2022-1学期《信息安全导论》B卷",
+      "span_end": 113,
+      "span_start": 46,
+      "text": "![page-001.jpg](assets/information-security-intro-002/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/information_security_intro/assets/information-security-intro-002/page-002.jpg"
+      ],
+      "chunk_id": "information-security-intro-002:r133-200",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "2021-2022-1学期《信息安全导论》B卷"
+      ],
+      "kind": "passage",
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "parent_id": "information-security-intro-002:block:133",
+      "question_id": null,
+      "role": "other",
+      "source_id": "information-security-intro-002",
+      "source_title": "2021-2022-1学期《信息安全导论》B卷",
+      "span_end": 200,
+      "span_start": 133,
+      "text": "![page-002.jpg](assets/information-security-intro-002/page-002.jpg)"
+    },
+    {
+      "assets": [
+        "assets/information_security_intro/assets/information-security-intro-002/page-003.jpg"
+      ],
+      "chunk_id": "information-security-intro-002:r220-287",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "2021-2022-1学期《信息安全导论》B卷"
+      ],
+      "kind": "passage",
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "parent_id": "information-security-intro-002:block:220",
+      "question_id": null,
+      "role": "other",
+      "source_id": "information-security-intro-002",
+      "source_title": "2021-2022-1学期《信息安全导论》B卷",
+      "span_end": 287,
+      "span_start": 220,
+      "text": "![page-003.jpg](assets/information-security-intro-002/page-003.jpg)"
+    },
+    {
+      "assets": [
+        "assets/information_security_intro/assets/information-security-intro-002/page-004.jpg"
+      ],
+      "chunk_id": "information-security-intro-002:r307-374",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "2021-2022-1学期《信息安全导论》B卷"
+      ],
+      "kind": "passage",
+      "locator_end": 4,
+      "locator_start": 4,
+      "locator_type": "page",
+      "parent_id": "information-security-intro-002:block:307",
+      "question_id": null,
+      "role": "other",
+      "source_id": "information-security-intro-002",
+      "source_title": "2021-2022-1学期《信息安全导论》B卷",
+      "span_end": 374,
+      "span_start": 307,
+      "text": "![page-004.jpg](assets/information-security-intro-002/page-004.jpg)"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r24-28",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:24",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 28,
+      "span_start": 24,
+      "text": "复习提纲"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r30-38",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:30",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 38,
+      "span_start": 30,
+      "text": "第一章\n\n1.1"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r39-64",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:39",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 64,
+      "span_start": 39,
+      "text": "- 信息安全的ISO定义、信息安全的目的（p1）。"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r65-111",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:65",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 111,
+      "span_start": 65,
+      "text": "- 信息安全的几个要素的涵义，具体包括：机密性、完整性、可用性、可控性、不可否认性。（p2）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r112-135",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:112",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 135,
+      "span_start": 112,
+      "text": "- 信息保障的三要素：人、技术和管理。（p2）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r136-169",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:136",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 169,
+      "span_start": 136,
+      "text": "- 信息保障的四个方面：保护、检测、反应和恢复。（p2)\n\n1.2"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r170-225",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:170",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 225,
+      "span_start": 170,
+      "text": "- 信息安全威胁的基本类型：信息泄露、伪造、完整性破坏、业务否决或拒绝服务、未经授权访问（p3~4)\n\n1.3"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r226-250",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:226",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 250,
+      "span_start": 226,
+      "text": "- 社会工程学攻击的概念 （教材p9）\n\n1.4"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r251-285",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:251",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 285,
+      "span_start": 251,
+      "text": "- 信息安全的三个基本目标 ，CIA三元组，DAD三元组（教材p9）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r286-312",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:286",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 312,
+      "span_start": 286,
+      "text": "- 信息系统的三个基本要素：人、信息、系统（p10）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r313-359",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:313",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 359,
+      "span_start": 313,
+      "text": "- 信息系统的五个安全层次：物理安全、运行安全、数据安全、内容安全、管理安全（p10-11）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r361-369",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:361",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 369,
+      "span_start": 361,
+      "text": "第二章\n\n2.1"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r370-404",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:370",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 404,
+      "span_start": 370,
+      "text": "- 密码学（Cryptography）的作用：是信息安全的核心基础。"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r405-432",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:405",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 432,
+      "span_start": 405,
+      "text": "- 密码学的构成：（1）密码编码学；（2）密码分析学；"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r433-460",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:433",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 460,
+      "span_start": 433,
+      "text": "- 密码编码学、密码分析学的定义（p15，2.1.1）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r461-515",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:461",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 515,
+      "span_start": 461,
+      "text": "- 现代密码学的理论基础：香农在1949年发表的《秘密体制的通信理论》使密码学真正成为了一门科学。（p15）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r516-535",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:516",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 535,
+      "span_start": 516,
+      "text": "- 加密通信模型（p16\t，图2.1）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r536-561",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:536",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 561,
+      "span_start": 536,
+      "text": "- 密码体制的五要素：M、C、K、E、D（p16）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r562-616",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:562",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 616,
+      "span_start": 562,
+      "text": "- 依据密码体制的特点及出现的时间，可以将密码大致划分为三个类别：古典替换密码、对称密钥密码和公开密钥密码。"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r617-650",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:617",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 650,
+      "span_start": 617,
+      "text": "- 古典替换密码主要包括：单表代替密码、多表代替密码等。（p17）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r651-708",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:651",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 708,
+      "span_start": 651,
+      "text": "- 对称密钥密码通常分为两类：分组密码（Block Cipher）和序列密码（Stream Cipher，流密码）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r710-720",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:710",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 720,
+      "span_start": 710,
+      "text": "2.2 古典替换密码"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r721-742",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:721",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 742,
+      "span_start": 721,
+      "text": "- 移位密码原理，凯撒密码是一种移位密码。"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r743-752",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:743",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 752,
+      "span_start": 743,
+      "text": "- 乘数密码原理."
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r753-761",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:753",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 761,
+      "span_start": 753,
+      "text": "- 仿射密码原理"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r762-772",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:762",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 772,
+      "span_start": 762,
+      "text": "- 多表替代密码原理"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r774-784",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:774",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 784,
+      "span_start": 774,
+      "text": "2.3 对称密钥密码"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r785-816",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:785",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 816,
+      "span_start": 785,
+      "text": "- DES加密算法主要特点：分组长度，有效密钥长度，运算轮数…"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r817-854",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:817",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 854,
+      "span_start": 817,
+      "text": "- 分组密码的工作模式：ECB模式，CBC模式,……（p27，2.3.3）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r855-871",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:855",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 871,
+      "span_start": 855,
+      "text": "- 三重DES基本原理（p30）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r872-906",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:872",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 906,
+      "span_start": 872,
+      "text": "- AES加密算法主要特点：分组长度、密钥长度、计算轮数…（p31）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r907-968",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:907",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 968,
+      "span_start": 907,
+      "text": "- （补充）对称密钥体制的加密过程中，混淆（confusion）和扩散（diffusion）两种操作的作用（参见ppt）."
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r970-980",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:970",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 980,
+      "span_start": 970,
+      "text": "2.4 公开密钥密码"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r981-1024",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:981",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1024,
+      "span_start": 981,
+      "text": "- 公钥密码提出的标志：1976年的Diffie-Hellman密钥交换算法（p33）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1025-1095",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1025",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1095,
+      "span_start": 1025,
+      "text": "- 公开密钥密码与对称密钥密码的不同：不是基于代替和置换，而是基于数学函数；非对称/双密钥； 六要素；支持不可抵赖性（不可否认性）（p32）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1096-1157",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1096",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1157,
+      "span_start": 1096,
+      "text": "- 公开密钥密码与对称密钥密码相比，其优缺点：\n  - 优点：解决了密钥分发到的难题，密钥管理简单容易，便于实现数字签名。"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1160-1202",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1158",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1202,
+      "span_start": 1160,
+      "text": "- 缺点：计算开销大、加密和解密速度慢、要求密钥位数更多、密文长度往往大于明文长度。"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1203-1224",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1203",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1224,
+      "span_start": 1203,
+      "text": "- 公钥密码通信的安全性保障：私钥的保密性"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1225-1261",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1225",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1261,
+      "span_start": 1225,
+      "text": "- 公钥密码体系的特点：公、私钥成对生成，公钥和算法对外公开，私钥保密。"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1262-1303",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1262",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1303,
+      "span_start": 1262,
+      "text": "- 公钥密码体系的应用场合：（1）加密信息（机密性）；（2）身份认证（可认证性）；"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1304-1346",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1304",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1346,
+      "span_start": 1304,
+      "text": "- 公钥密码的核心思想：单向陷门函数的三个条件、单向性、陷门性、陷门信息（p33）；"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1347-1387",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1347",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1387,
+      "span_start": 1347,
+      "text": "- Diffie-Hellman密钥交换算法：原根、离散对数、算法过程（p34）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1388-1434",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1388",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1434,
+      "span_start": 1388,
+      "text": "- 公开密钥算法数学基础：欧拉函数的概念、欧拉定理的使用、算法时间复杂度的表示方式（p35）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1435-1483",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1435",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1483,
+      "span_start": 1435,
+      "text": "- RSA密码算法：大整数因子分解问题、分组密码、密钥生成步骤、辗转相除法求逆元（p35-36）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1484-1541",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1484",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1541,
+      "span_start": 1484,
+      "text": "- 椭圆曲线密码体制（Elliptic Curve Cryptosystems，ECC）相比RSA的优势（p37）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1543-1551",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1543",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1551,
+      "span_start": 1543,
+      "text": "2.5 消息认证"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1552-1587",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1552",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1587,
+      "span_start": 1552,
+      "text": "- 认证的目的：（1）验证收发双方；（2）验证消息的完整性；（p38）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1588-1629",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1588",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1629,
+      "span_start": 1588,
+      "text": "- 认证的手段：消息认证、数字签名、实体认证、摘要函数（Hash 函数）（p38）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1630-1676",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1630",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1676,
+      "span_start": 1630,
+      "text": "- 消息认证的目的：证明消息的信源、信宿真实性；消息内容没有受到篡改、消息序号和时间性正确。"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1677-1709",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1677",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1709,
+      "span_start": 1677,
+      "text": "- 消息认证的手段：消息加密；消息认证码（MAC）； （p38）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1710-1742",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1710",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1742,
+      "span_start": 1710,
+      "text": "- 主要的消息摘要算法：MD5， SHA-1， SHA-256等"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1743-1775",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1743",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1775,
+      "span_start": 1743,
+      "text": "- 散列函数的健壮性：弱无碰撞、强无碰撞、单向性（p40-41）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1776-1812",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1776",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1812,
+      "span_start": 1776,
+      "text": "- 散列函数的安全长度：生日悖论、生日攻击、消息摘要长度下限…(p41)"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1813-1826",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1813",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1826,
+      "span_start": 1813,
+      "text": "- 数字签名作用：防止抵赖"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1827-1860",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1827",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1860,
+      "span_start": 1827,
+      "text": "- 数字签名原理：用私钥对散列值进行加密，用公钥做验证。（p45）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1862-1870",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1862",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1870,
+      "span_start": 1862,
+      "text": "第四章\n\n4.1"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1871-1908",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1871",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1908,
+      "span_start": 1871,
+      "text": "- 身份认证的依据：三个方面：用户所知道的、所拥有的、所具有的…（p57）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1909-1948",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1909",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 1948,
+      "span_start": 1909,
+      "text": "- 身份认证的技术：口令认证、密码学认证、生物特征认证，各自的优缺点（p57）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r1949-2005",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:1949",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2005,
+      "span_start": 1949,
+      "text": "- （补充）基于令牌的认证：用户持有的用于进行认证的一种物品，比如：银行卡（磁条卡、智能卡，……）、电子身份证；"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2006-2020",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2006",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2020,
+      "span_start": 2006,
+      "text": "- 单因子认证与双因子认证；"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2022-2030",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2022",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2030,
+      "span_start": 2022,
+      "text": "4.2 认证协议"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2031-2056",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2031",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2056,
+      "span_start": 2031,
+      "text": "- 基于挑战-应答方式的认证协议基本原理（p58）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2057-2088",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2057",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2088,
+      "span_start": 2057,
+      "text": "- Needham-Schroeder认证协议：理解认证过程；"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2089-2161",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2089",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2161,
+      "span_start": 2089,
+      "text": "- Kerberos认证协议：基于对称密钥系统为C/S应用提供的第三方认证服务；由AS和TGS构成；理解其认证过程（三阶段、六步骤）。（p59）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2162-2211",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2162",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2211,
+      "span_start": 2162,
+      "text": "- Windows系统安全认证：主域控制器的作用、交互过程不在网络上传递口令及其散列值（哈希值）。"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2212-2250",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2212",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2250,
+      "span_start": 2212,
+      "text": "- Needham-Schroeder公钥认证协议：协议交互过程；(p62)"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2251-2315",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2251",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2315,
+      "span_start": 2251,
+      "text": "- 公钥交换存在的问题： 双方直接交换公钥容易受到中间人攻击，由此提出了基于数字证书、利用PKI解决公钥交换的问题。(见ppt)"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2316-2346",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2316",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2346,
+      "span_start": 2316,
+      "text": "- 数字证书的结构（X.509 v3）（p62 图4.4）；"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2347-2382",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2347",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2382,
+      "span_start": 2347,
+      "text": "- 数字证书的可信性验证方法： 获取证书、生成摘要、与CA签名比较……"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2383-2433",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2383",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2433,
+      "span_start": 2383,
+      "text": "- 基于CA数字证书的认证协议：数字证书的概念、主要内容，身份认证过程（图4.5）；（p62-63）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2435-2483",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2435",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2483,
+      "span_start": 2435,
+      "text": "4.3 PKI\n- 公钥基础设施（PKI）的组成结构及各个组件的功能（图4.6， p63-64）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2484-2529",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2484",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2529,
+      "span_start": 2484,
+      "text": "- PKI涉及的标准： 证书格式遵循X.509，访问协议遵循LDAP . （p64-66）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2530-2547",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2530",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2547,
+      "span_start": 2530,
+      "text": "- 根证书、证书链的概念（p64）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2548-2578",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2548",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2578,
+      "span_start": 2548,
+      "text": "- 用户查询证书库的目的：获取公钥、验证证书有效性（p64）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2579-2599",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2579",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2599,
+      "span_start": 2579,
+      "text": "- PKI的密钥备份与恢复功能（p64）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2600-2616",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2600",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2616,
+      "span_start": 2600,
+      "text": "- 证书申请撤销的原因（p64）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2617-2632",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2617",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2632,
+      "span_start": 2617,
+      "text": "- PKI的典型功能（p66）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2634-2642",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2634",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2642,
+      "span_start": 2634,
+      "text": "第五章\n\n5.1"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2643-2675",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2643",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2675,
+      "span_start": 2643,
+      "text": "- 访问控制的基本组成元素： 主体、客体、访问控制策略（p67）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2676-2694",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2676",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2694,
+      "span_start": 2676,
+      "text": "- 主要的三种访问控制模型（p68）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2695-2758",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2695",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2758,
+      "span_start": 2695,
+      "text": "- 自主访问控制模型（DAC Model）的原理、权限的三种存储方式（ACL/ACCL/ACM）， 优缺点； （p68-70）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2759-2792",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2759",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2792,
+      "span_start": 2759,
+      "text": "- 强制访问控制模型（MAC Model）的原理，优缺点（p70）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2793-2831",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2793",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2831,
+      "span_start": 2793,
+      "text": "- Bell-LaPadula (BLP)模型与Biba模型的比较（p70）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2832-2864",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2832",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2864,
+      "span_start": 2832,
+      "text": "- 基于角色的访问控制模型（RBAC Model）原理，优缺点；"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2865-2888",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2865",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2888,
+      "span_start": 2865,
+      "text": "- 制定访问控制策略需遵守的三个原则（p72）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2890-2910",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2890",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2910,
+      "span_start": 2890,
+      "text": "5.3  Windows 系统的安全管理"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2911-2941",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2911",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2941,
+      "span_start": 2911,
+      "text": "- Windows系统的访问控制的构成（两大组件）（p74）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2942-2967",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2942",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2967,
+      "span_start": 2942,
+      "text": "- 访问令牌和安全描述符的主要功能（p74-76）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2969-2977",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2969",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 2977,
+      "span_start": 2969,
+      "text": "第六章\n\n6.2"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r2978-3006",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:2978",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3006,
+      "span_start": 2978,
+      "text": "- 计算机病毒根据工作原理和传播方式划分为三类（p82）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3007-3046",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3007",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3046,
+      "span_start": 3007,
+      "text": "- CIH病毒属于传统病毒，其主要由三个模块构成，包括：  …（p82-83）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3047-3075",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3047",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3075,
+      "span_start": 3047,
+      "text": "- CIH病毒的攻击对象：PE格式的exe文件（p83）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3076-3119",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3076",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3119,
+      "span_start": 3076,
+      "text": "- CIH病毒发作的方式：启动模块驻留内存，传染模块和破坏模块均为条件触发。（p83）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3120-3144",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3120",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3144,
+      "span_start": 3120,
+      "text": "- CIH病毒的主要传播方式是文件复制（p83）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3145-3173",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3145",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3173,
+      "span_start": 3145,
+      "text": "- CIH病毒的查杀方式：手工检测、杀毒软件。（p83）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3174-3198",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3174",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3198,
+      "span_start": 3174,
+      "text": "- 蠕虫病毒的特征：传染性、网络传播、利用漏洞…"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3199-3242",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3199",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3242,
+      "span_start": 3199,
+      "text": "- 尼姆达（Nimda）是典型的蠕虫病毒，能够通过网页、邮件和本地共享区传播（p85）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3243-3271",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3243",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3271,
+      "span_start": 3243,
+      "text": "- Nimda病毒的攻击对象：本地PE格式文件（p86）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3272-3295",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3272",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3295,
+      "span_start": 3272,
+      "text": "- 木马病毒的特点：以控制计算机为目的（87）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3296-3335",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3296",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3335,
+      "span_start": 3296,
+      "text": "- 木马的构成：控制端（客户端）、木马程序（服务器端）、木马配置程序（p87）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3336-3367",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3336",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3367,
+      "span_start": 3336,
+      "text": "- 病毒防治的四个方面：检测、清除、预防、免疫（p89-92）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3369-3377",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3369",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3377,
+      "span_start": 3369,
+      "text": "6.3 网络入侵"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3378-3437",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3378",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3437,
+      "span_start": 3378,
+      "text": "- 拒绝服务攻击（DoS）的攻击方式：发送非法的协议分组，或构造大量网络流量，使系统或网络无法响应正常的服务（p93）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3439-3447",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3439",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3447,
+      "span_start": 3439,
+      "text": "第七章\n\n7.2"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3448-3462",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3448",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3462,
+      "span_start": 3448,
+      "text": "- 防火墙的定义（p107）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3463-3513",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3463",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3513,
+      "span_start": 3463,
+      "text": "- 防火墙的主要功能：主要用于隔离内网与外网，控制和过滤内外网之间的网络数据流量（p107-108）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3514-3604",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3514",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3604,
+      "span_start": 3514,
+      "text": "- 防火墙的主要局限性：无法检测不经过防火墙的流量，不能防范内部人员的恶意攻击，不能阻止被病毒感染和有害程序或文件的传递（比如：木马），不能阻止数据驱动式攻击（比如：缓冲区溢出）。"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3605-3647",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3605",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3647,
+      "span_start": 3605,
+      "text": "- 入侵检测系统（IDS）主要功能：对网络传输实时监测，并及时发出警报。（p116）"
+    },
+    {
+      "assets": [],
+      "chunk_id": "information-security-intro-003:r3649-3658",
+      "course_id": "information_security_intro",
+      "evidence_ids": [],
+      "heading_path": [
+        "《信安导论》复习提纲 v1 (精简版)"
+      ],
+      "kind": "outline",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "information-security-intro-003:block:3649",
+      "question_id": null,
+      "role": "outline",
+      "source_id": "information-security-intro-003",
+      "source_title": "《信安导论》复习提纲 v1 (精简版)",
+      "span_end": 3658,
+      "span_start": 3649,
+      "text": "---End---"
+    }
+  ],
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "information_security_intro",
+  "questions": [],
+  "schema_version": "course-index-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "study_index": {
+    "concepts": {
+      "入侵检测系统": {
+        "aliases": [
+          "IDS"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r3605-3647"
+        ],
+        "related": []
+      },
+      "公钥基础设施": {
+        "aliases": [
+          "PKI"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r2435-2483",
+          "information-security-intro-003:r2251-2315",
+          "information-security-intro-003:r2484-2529",
+          "information-security-intro-003:r2579-2599",
+          "information-security-intro-003:r2617-2632"
+        ],
+        "related": []
+      },
+      "分组密码": {
+        "aliases": [
+          "Block Cipher"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r651-708",
+          "information-security-intro-003:r817-854",
+          "information-security-intro-003:r1435-1483"
+        ],
+        "related": []
+      },
+      "和扩散": {
+        "aliases": [
+          "diffusion"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r907-968"
+        ],
+        "related": []
+      },
+      "基于角色的访问控制模型": {
+        "aliases": [
+          "RBAC Model"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r2832-2864"
+        ],
+        "related": []
+      },
+      "密码学": {
+        "aliases": [
+          "Cryptography"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r370-404",
+          "information-security-intro-003:r405-432",
+          "information-security-intro-003:r461-515",
+          "information-security-intro-003:r1909-1948"
+        ],
+        "related": []
+      },
+      "尼姆达": {
+        "aliases": [
+          "Nimda"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r3199-3242",
+          "information-security-intro-003:r3243-3271"
+        ],
+        "related": []
+      },
+      "强制访问控制模型": {
+        "aliases": [
+          "MAC Model"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r2759-2792"
+        ],
+        "related": []
+      },
+      "拒绝服务攻击": {
+        "aliases": [
+          "DoS"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r3378-3437"
+        ],
+        "related": []
+      },
+      "消息认证码": {
+        "aliases": [
+          "MAC"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r1677-1709"
+        ],
+        "related": []
+      },
+      "混淆": {
+        "aliases": [
+          "confusion"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r907-968"
+        ],
+        "related": []
+      },
+      "自主访问控制模型": {
+        "aliases": [
+          "DAC Model"
+        ],
+        "broader": [],
+        "chunk_ids": [
+          "information-security-intro-003:r2695-2758"
+        ],
+        "related": []
+      }
+    },
+    "coverage": {
+      "入侵检测系统": {
+        "outline": 1
+      },
+      "公钥基础设施": {
+        "outline": 5
+      },
+      "分组密码": {
+        "outline": 3
+      },
+      "和扩散": {
+        "outline": 1
+      },
+      "基于角色的访问控制模型": {
+        "outline": 1
+      },
+      "密码学": {
+        "outline": 4
+      },
+      "尼姆达": {
+        "outline": 2
+      },
+      "强制访问控制模型": {
+        "outline": 1
+      },
+      "拒绝服务攻击": {
+        "outline": 1
+      },
+      "消息认证码": {
+        "outline": 1
+      },
+      "混淆": {
+        "outline": 1
+      },
+      "自主访问控制模型": {
+        "outline": 1
+      }
+    },
+    "metadata": {
+      "kind": {
+        "outline": [
+          "information-security-intro-003:r24-28",
+          "information-security-intro-003:r30-38",
+          "information-security-intro-003:r39-64",
+          "information-security-intro-003:r65-111",
+          "information-security-intro-003:r112-135",
+          "information-security-intro-003:r136-169",
+          "information-security-intro-003:r170-225",
+          "information-security-intro-003:r226-250",
+          "information-security-intro-003:r251-285",
+          "information-security-intro-003:r286-312",
+          "information-security-intro-003:r313-359",
+          "information-security-intro-003:r361-369",
+          "information-security-intro-003:r370-404",
+          "information-security-intro-003:r405-432",
+          "information-security-intro-003:r433-460",
+          "information-security-intro-003:r461-515",
+          "information-security-intro-003:r516-535",
+          "information-security-intro-003:r536-561",
+          "information-security-intro-003:r562-616",
+          "information-security-intro-003:r617-650",
+          "information-security-intro-003:r651-708",
+          "information-security-intro-003:r710-720",
+          "information-security-intro-003:r721-742",
+          "information-security-intro-003:r743-752",
+          "information-security-intro-003:r753-761",
+          "information-security-intro-003:r762-772",
+          "information-security-intro-003:r774-784",
+          "information-security-intro-003:r785-816",
+          "information-security-intro-003:r817-854",
+          "information-security-intro-003:r855-871",
+          "information-security-intro-003:r872-906",
+          "information-security-intro-003:r907-968",
+          "information-security-intro-003:r970-980",
+          "information-security-intro-003:r981-1024",
+          "information-security-intro-003:r1025-1095",
+          "information-security-intro-003:r1096-1157",
+          "information-security-intro-003:r1160-1202",
+          "information-security-intro-003:r1203-1224",
+          "information-security-intro-003:r1225-1261",
+          "information-security-intro-003:r1262-1303",
+          "information-security-intro-003:r1304-1346",
+          "information-security-intro-003:r1347-1387",
+          "information-security-intro-003:r1388-1434",
+          "information-security-intro-003:r1435-1483",
+          "information-security-intro-003:r1484-1541",
+          "information-security-intro-003:r1543-1551",
+          "information-security-intro-003:r1552-1587",
+          "information-security-intro-003:r1588-1629",
+          "information-security-intro-003:r1630-1676",
+          "information-security-intro-003:r1677-1709",
+          "information-security-intro-003:r1710-1742",
+          "information-security-intro-003:r1743-1775",
+          "information-security-intro-003:r1776-1812",
+          "information-security-intro-003:r1813-1826",
+          "information-security-intro-003:r1827-1860",
+          "information-security-intro-003:r1862-1870",
+          "information-security-intro-003:r1871-1908",
+          "information-security-intro-003:r1909-1948",
+          "information-security-intro-003:r1949-2005",
+          "information-security-intro-003:r2006-2020",
+          "information-security-intro-003:r2022-2030",
+          "information-security-intro-003:r2031-2056",
+          "information-security-intro-003:r2057-2088",
+          "information-security-intro-003:r2089-2161",
+          "information-security-intro-003:r2162-2211",
+          "information-security-intro-003:r2212-2250",
+          "information-security-intro-003:r2251-2315",
+          "information-security-intro-003:r2316-2346",
+          "information-security-intro-003:r2347-2382",
+          "information-security-intro-003:r2383-2433",
+          "information-security-intro-003:r2435-2483",
+          "information-security-intro-003:r2484-2529",
+          "information-security-intro-003:r2530-2547",
+          "information-security-intro-003:r2548-2578",
+          "information-security-intro-003:r2579-2599",
+          "information-security-intro-003:r2600-2616",
+          "information-security-intro-003:r2617-2632",
+          "information-security-intro-003:r2634-2642",
+          "information-security-intro-003:r2643-2675",
+          "information-security-intro-003:r2676-2694",
+          "information-security-intro-003:r2695-2758",
+          "information-security-intro-003:r2759-2792",
+          "information-security-intro-003:r2793-2831",
+          "information-security-intro-003:r2832-2864",
+          "information-security-intro-003:r2865-2888",
+          "information-security-intro-003:r2890-2910",
+          "information-security-intro-003:r2911-2941",
+          "information-security-intro-003:r2942-2967",
+          "information-security-intro-003:r2969-2977",
+          "information-security-intro-003:r2978-3006",
+          "information-security-intro-003:r3007-3046",
+          "information-security-intro-003:r3047-3075",
+          "information-security-intro-003:r3076-3119",
+          "information-security-intro-003:r3120-3144",
+          "information-security-intro-003:r3145-3173",
+          "information-security-intro-003:r3174-3198",
+          "information-security-intro-003:r3199-3242",
+          "information-security-intro-003:r3243-3271",
+          "information-security-intro-003:r3272-3295",
+          "information-security-intro-003:r3296-3335",
+          "information-security-intro-003:r3336-3367",
+          "information-security-intro-003:r3369-3377",
+          "information-security-intro-003:r3378-3437",
+          "information-security-intro-003:r3439-3447",
+          "information-security-intro-003:r3448-3462",
+          "information-security-intro-003:r3463-3513",
+          "information-security-intro-003:r3514-3604",
+          "information-security-intro-003:r3605-3647",
+          "information-security-intro-003:r3649-3658"
+        ],
+        "passage": [
+          "information-security-intro-002:r3-26",
+          "information-security-intro-002:r46-113",
+          "information-security-intro-002:r133-200",
+          "information-security-intro-002:r220-287",
+          "information-security-intro-002:r307-374"
+        ]
+      },
+      "role": {
+        "other": [
+          "information-security-intro-002:r3-26",
+          "information-security-intro-002:r46-113",
+          "information-security-intro-002:r133-200",
+          "information-security-intro-002:r220-287",
+          "information-security-intro-002:r307-374"
+        ],
+        "outline": [
+          "information-security-intro-003:r24-28",
+          "information-security-intro-003:r30-38",
+          "information-security-intro-003:r39-64",
+          "information-security-intro-003:r65-111",
+          "information-security-intro-003:r112-135",
+          "information-security-intro-003:r136-169",
+          "information-security-intro-003:r170-225",
+          "information-security-intro-003:r226-250",
+          "information-security-intro-003:r251-285",
+          "information-security-intro-003:r286-312",
+          "information-security-intro-003:r313-359",
+          "information-security-intro-003:r361-369",
+          "information-security-intro-003:r370-404",
+          "information-security-intro-003:r405-432",
+          "information-security-intro-003:r433-460",
+          "information-security-intro-003:r461-515",
+          "information-security-intro-003:r516-535",
+          "information-security-intro-003:r536-561",
+          "information-security-intro-003:r562-616",
+          "information-security-intro-003:r617-650",
+          "information-security-intro-003:r651-708",
+          "information-security-intro-003:r710-720",
+          "information-security-intro-003:r721-742",
+          "information-security-intro-003:r743-752",
+          "information-security-intro-003:r753-761",
+          "information-security-intro-003:r762-772",
+          "information-security-intro-003:r774-784",
+          "information-security-intro-003:r785-816",
+          "information-security-intro-003:r817-854",
+          "information-security-intro-003:r855-871",
+          "information-security-intro-003:r872-906",
+          "information-security-intro-003:r907-968",
+          "information-security-intro-003:r970-980",
+          "information-security-intro-003:r981-1024",
+          "information-security-intro-003:r1025-1095",
+          "information-security-intro-003:r1096-1157",
+          "information-security-intro-003:r1160-1202",
+          "information-security-intro-003:r1203-1224",
+          "information-security-intro-003:r1225-1261",
+          "information-security-intro-003:r1262-1303",
+          "information-security-intro-003:r1304-1346",
+          "information-security-intro-003:r1347-1387",
+          "information-security-intro-003:r1388-1434",
+          "information-security-intro-003:r1435-1483",
+          "information-security-intro-003:r1484-1541",
+          "information-security-intro-003:r1543-1551",
+          "information-security-intro-003:r1552-1587",
+          "information-security-intro-003:r1588-1629",
+          "information-security-intro-003:r1630-1676",
+          "information-security-intro-003:r1677-1709",
+          "information-security-intro-003:r1710-1742",
+          "information-security-intro-003:r1743-1775",
+          "information-security-intro-003:r1776-1812",
+          "information-security-intro-003:r1813-1826",
+          "information-security-intro-003:r1827-1860",
+          "information-security-intro-003:r1862-1870",
+          "information-security-intro-003:r1871-1908",
+          "information-security-intro-003:r1909-1948",
+          "information-security-intro-003:r1949-2005",
+          "information-security-intro-003:r2006-2020",
+          "information-security-intro-003:r2022-2030",
+          "information-security-intro-003:r2031-2056",
+          "information-security-intro-003:r2057-2088",
+          "information-security-intro-003:r2089-2161",
+          "information-security-intro-003:r2162-2211",
+          "information-security-intro-003:r2212-2250",
+          "information-security-intro-003:r2251-2315",
+          "information-security-intro-003:r2316-2346",
+          "information-security-intro-003:r2347-2382",
+          "information-security-intro-003:r2383-2433",
+          "information-security-intro-003:r2435-2483",
+          "information-security-intro-003:r2484-2529",
+          "information-security-intro-003:r2530-2547",
+          "information-security-intro-003:r2548-2578",
+          "information-security-intro-003:r2579-2599",
+          "information-security-intro-003:r2600-2616",
+          "information-security-intro-003:r2617-2632",
+          "information-security-intro-003:r2634-2642",
+          "information-security-intro-003:r2643-2675",
+          "information-security-intro-003:r2676-2694",
+          "information-security-intro-003:r2695-2758",
+          "information-security-intro-003:r2759-2792",
+          "information-security-intro-003:r2793-2831",
+          "information-security-intro-003:r2832-2864",
+          "information-security-intro-003:r2865-2888",
+          "information-security-intro-003:r2890-2910",
+          "information-security-intro-003:r2911-2941",
+          "information-security-intro-003:r2942-2967",
+          "information-security-intro-003:r2969-2977",
+          "information-security-intro-003:r2978-3006",
+          "information-security-intro-003:r3007-3046",
+          "information-security-intro-003:r3047-3075",
+          "information-security-intro-003:r3076-3119",
+          "information-security-intro-003:r3120-3144",
+          "information-security-intro-003:r3145-3173",
+          "information-security-intro-003:r3174-3198",
+          "information-security-intro-003:r3199-3242",
+          "information-security-intro-003:r3243-3271",
+          "information-security-intro-003:r3272-3295",
+          "information-security-intro-003:r3296-3335",
+          "information-security-intro-003:r3336-3367",
+          "information-security-intro-003:r3369-3377",
+          "information-security-intro-003:r3378-3437",
+          "information-security-intro-003:r3439-3447",
+          "information-security-intro-003:r3448-3462",
+          "information-security-intro-003:r3463-3513",
+          "information-security-intro-003:r3514-3604",
+          "information-security-intro-003:r3605-3647",
+          "information-security-intro-003:r3649-3658"
+        ]
+      },
+      "source_id": {
+        "information-security-intro-002": [
+          "information-security-intro-002:r3-26",
+          "information-security-intro-002:r46-113",
+          "information-security-intro-002:r133-200",
+          "information-security-intro-002:r220-287",
+          "information-security-intro-002:r307-374"
+        ],
+        "information-security-intro-003": [
+          "information-security-intro-003:r24-28",
+          "information-security-intro-003:r30-38",
+          "information-security-intro-003:r39-64",
+          "information-security-intro-003:r65-111",
+          "information-security-intro-003:r112-135",
+          "information-security-intro-003:r136-169",
+          "information-security-intro-003:r170-225",
+          "information-security-intro-003:r226-250",
+          "information-security-intro-003:r251-285",
+          "information-security-intro-003:r286-312",
+          "information-security-intro-003:r313-359",
+          "information-security-intro-003:r361-369",
+          "information-security-intro-003:r370-404",
+          "information-security-intro-003:r405-432",
+          "information-security-intro-003:r433-460",
+          "information-security-intro-003:r461-515",
+          "information-security-intro-003:r516-535",
+          "information-security-intro-003:r536-561",
+          "information-security-intro-003:r562-616",
+          "information-security-intro-003:r617-650",
+          "information-security-intro-003:r651-708",
+          "information-security-intro-003:r710-720",
+          "information-security-intro-003:r721-742",
+          "information-security-intro-003:r743-752",
+          "information-security-intro-003:r753-761",
+          "information-security-intro-003:r762-772",
+          "information-security-intro-003:r774-784",
+          "information-security-intro-003:r785-816",
+          "information-security-intro-003:r817-854",
+          "information-security-intro-003:r855-871",
+          "information-security-intro-003:r872-906",
+          "information-security-intro-003:r907-968",
+          "information-security-intro-003:r970-980",
+          "information-security-intro-003:r981-1024",
+          "information-security-intro-003:r1025-1095",
+          "information-security-intro-003:r1096-1157",
+          "information-security-intro-003:r1160-1202",
+          "information-security-intro-003:r1203-1224",
+          "information-security-intro-003:r1225-1261",
+          "information-security-intro-003:r1262-1303",
+          "information-security-intro-003:r1304-1346",
+          "information-security-intro-003:r1347-1387",
+          "information-security-intro-003:r1388-1434",
+          "information-security-intro-003:r1435-1483",
+          "information-security-intro-003:r1484-1541",
+          "information-security-intro-003:r1543-1551",
+          "information-security-intro-003:r1552-1587",
+          "information-security-intro-003:r1588-1629",
+          "information-security-intro-003:r1630-1676",
+          "information-security-intro-003:r1677-1709",
+          "information-security-intro-003:r1710-1742",
+          "information-security-intro-003:r1743-1775",
+          "information-security-intro-003:r1776-1812",
+          "information-security-intro-003:r1813-1826",
+          "information-security-intro-003:r1827-1860",
+          "information-security-intro-003:r1862-1870",
+          "information-security-intro-003:r1871-1908",
+          "information-security-intro-003:r1909-1948",
+          "information-security-intro-003:r1949-2005",
+          "information-security-intro-003:r2006-2020",
+          "information-security-intro-003:r2022-2030",
+          "information-security-intro-003:r2031-2056",
+          "information-security-intro-003:r2057-2088",
+          "information-security-intro-003:r2089-2161",
+          "information-security-intro-003:r2162-2211",
+          "information-security-intro-003:r2212-2250",
+          "information-security-intro-003:r2251-2315",
+          "information-security-intro-003:r2316-2346",
+          "information-security-intro-003:r2347-2382",
+          "information-security-intro-003:r2383-2433",
+          "information-security-intro-003:r2435-2483",
+          "information-security-intro-003:r2484-2529",
+          "information-security-intro-003:r2530-2547",
+          "information-security-intro-003:r2548-2578",
+          "information-security-intro-003:r2579-2599",
+          "information-security-intro-003:r2600-2616",
+          "information-security-intro-003:r2617-2632",
+          "information-security-intro-003:r2634-2642",
+          "information-security-intro-003:r2643-2675",
+          "information-security-intro-003:r2676-2694",
+          "information-security-intro-003:r2695-2758",
+          "information-security-intro-003:r2759-2792",
+          "information-security-intro-003:r2793-2831",
+          "information-security-intro-003:r2832-2864",
+          "information-security-intro-003:r2865-2888",
+          "information-security-intro-003:r2890-2910",
+          "information-security-intro-003:r2911-2941",
+          "information-security-intro-003:r2942-2967",
+          "information-security-intro-003:r2969-2977",
+          "information-security-intro-003:r2978-3006",
+          "information-security-intro-003:r3007-3046",
+          "information-security-intro-003:r3047-3075",
+          "information-security-intro-003:r3076-3119",
+          "information-security-intro-003:r3120-3144",
+          "information-security-intro-003:r3145-3173",
+          "information-security-intro-003:r3174-3198",
+          "information-security-intro-003:r3199-3242",
+          "information-security-intro-003:r3243-3271",
+          "information-security-intro-003:r3272-3295",
+          "information-security-intro-003:r3296-3335",
+          "information-security-intro-003:r3336-3367",
+          "information-security-intro-003:r3369-3377",
+          "information-security-intro-003:r3378-3437",
+          "information-security-intro-003:r3439-3447",
+          "information-security-intro-003:r3448-3462",
+          "information-security-intro-003:r3463-3513",
+          "information-security-intro-003:r3514-3604",
+          "information-security-intro-003:r3605-3647",
+          "information-security-intro-003:r3649-3658"
+        ]
+      },
+      "year": {
+        "2021": [
+          "information-security-intro-002:r3-26",
+          "information-security-intro-002:r46-113",
+          "information-security-intro-002:r133-200",
+          "information-security-intro-002:r220-287",
+          "information-security-intro-002:r307-374"
+        ]
+      }
+    },
+    "parents": {
+      "information-security-intro-002:block:133": [
+        "information-security-intro-002:r133-200"
+      ],
+      "information-security-intro-002:block:220": [
+        "information-security-intro-002:r220-287"
+      ],
+      "information-security-intro-002:block:307": [
+        "information-security-intro-002:r307-374"
+      ],
+      "information-security-intro-002:block:46": [
+        "information-security-intro-002:r46-113"
+      ],
+      "information-security-intro-002:parent:3": [
+        "information-security-intro-002:r3-26"
+      ],
+      "information-security-intro-003:block:1025": [
+        "information-security-intro-003:r1025-1095"
+      ],
+      "information-security-intro-003:block:1096": [
+        "information-security-intro-003:r1096-1157"
+      ],
+      "information-security-intro-003:block:112": [
+        "information-security-intro-003:r112-135"
+      ],
+      "information-security-intro-003:block:1158": [
+        "information-security-intro-003:r1160-1202"
+      ],
+      "information-security-intro-003:block:1203": [
+        "information-security-intro-003:r1203-1224"
+      ],
+      "information-security-intro-003:block:1225": [
+        "information-security-intro-003:r1225-1261"
+      ],
+      "information-security-intro-003:block:1262": [
+        "information-security-intro-003:r1262-1303"
+      ],
+      "information-security-intro-003:block:1304": [
+        "information-security-intro-003:r1304-1346"
+      ],
+      "information-security-intro-003:block:1347": [
+        "information-security-intro-003:r1347-1387"
+      ],
+      "information-security-intro-003:block:136": [
+        "information-security-intro-003:r136-169"
+      ],
+      "information-security-intro-003:block:1388": [
+        "information-security-intro-003:r1388-1434"
+      ],
+      "information-security-intro-003:block:1435": [
+        "information-security-intro-003:r1435-1483"
+      ],
+      "information-security-intro-003:block:1484": [
+        "information-security-intro-003:r1484-1541"
+      ],
+      "information-security-intro-003:block:1543": [
+        "information-security-intro-003:r1543-1551"
+      ],
+      "information-security-intro-003:block:1552": [
+        "information-security-intro-003:r1552-1587"
+      ],
+      "information-security-intro-003:block:1588": [
+        "information-security-intro-003:r1588-1629"
+      ],
+      "information-security-intro-003:block:1630": [
+        "information-security-intro-003:r1630-1676"
+      ],
+      "information-security-intro-003:block:1677": [
+        "information-security-intro-003:r1677-1709"
+      ],
+      "information-security-intro-003:block:170": [
+        "information-security-intro-003:r170-225"
+      ],
+      "information-security-intro-003:block:1710": [
+        "information-security-intro-003:r1710-1742"
+      ],
+      "information-security-intro-003:block:1743": [
+        "information-security-intro-003:r1743-1775"
+      ],
+      "information-security-intro-003:block:1776": [
+        "information-security-intro-003:r1776-1812"
+      ],
+      "information-security-intro-003:block:1813": [
+        "information-security-intro-003:r1813-1826"
+      ],
+      "information-security-intro-003:block:1827": [
+        "information-security-intro-003:r1827-1860"
+      ],
+      "information-security-intro-003:block:1862": [
+        "information-security-intro-003:r1862-1870"
+      ],
+      "information-security-intro-003:block:1871": [
+        "information-security-intro-003:r1871-1908"
+      ],
+      "information-security-intro-003:block:1909": [
+        "information-security-intro-003:r1909-1948"
+      ],
+      "information-security-intro-003:block:1949": [
+        "information-security-intro-003:r1949-2005"
+      ],
+      "information-security-intro-003:block:2006": [
+        "information-security-intro-003:r2006-2020"
+      ],
+      "information-security-intro-003:block:2022": [
+        "information-security-intro-003:r2022-2030"
+      ],
+      "information-security-intro-003:block:2031": [
+        "information-security-intro-003:r2031-2056"
+      ],
+      "information-security-intro-003:block:2057": [
+        "information-security-intro-003:r2057-2088"
+      ],
+      "information-security-intro-003:block:2089": [
+        "information-security-intro-003:r2089-2161"
+      ],
+      "information-security-intro-003:block:2162": [
+        "information-security-intro-003:r2162-2211"
+      ],
+      "information-security-intro-003:block:2212": [
+        "information-security-intro-003:r2212-2250"
+      ],
+      "information-security-intro-003:block:2251": [
+        "information-security-intro-003:r2251-2315"
+      ],
+      "information-security-intro-003:block:226": [
+        "information-security-intro-003:r226-250"
+      ],
+      "information-security-intro-003:block:2316": [
+        "information-security-intro-003:r2316-2346"
+      ],
+      "information-security-intro-003:block:2347": [
+        "information-security-intro-003:r2347-2382"
+      ],
+      "information-security-intro-003:block:2383": [
+        "information-security-intro-003:r2383-2433"
+      ],
+      "information-security-intro-003:block:24": [
+        "information-security-intro-003:r24-28"
+      ],
+      "information-security-intro-003:block:2435": [
+        "information-security-intro-003:r2435-2483"
+      ],
+      "information-security-intro-003:block:2484": [
+        "information-security-intro-003:r2484-2529"
+      ],
+      "information-security-intro-003:block:251": [
+        "information-security-intro-003:r251-285"
+      ],
+      "information-security-intro-003:block:2530": [
+        "information-security-intro-003:r2530-2547"
+      ],
+      "information-security-intro-003:block:2548": [
+        "information-security-intro-003:r2548-2578"
+      ],
+      "information-security-intro-003:block:2579": [
+        "information-security-intro-003:r2579-2599"
+      ],
+      "information-security-intro-003:block:2600": [
+        "information-security-intro-003:r2600-2616"
+      ],
+      "information-security-intro-003:block:2617": [
+        "information-security-intro-003:r2617-2632"
+      ],
+      "information-security-intro-003:block:2634": [
+        "information-security-intro-003:r2634-2642"
+      ],
+      "information-security-intro-003:block:2643": [
+        "information-security-intro-003:r2643-2675"
+      ],
+      "information-security-intro-003:block:2676": [
+        "information-security-intro-003:r2676-2694"
+      ],
+      "information-security-intro-003:block:2695": [
+        "information-security-intro-003:r2695-2758"
+      ],
+      "information-security-intro-003:block:2759": [
+        "information-security-intro-003:r2759-2792"
+      ],
+      "information-security-intro-003:block:2793": [
+        "information-security-intro-003:r2793-2831"
+      ],
+      "information-security-intro-003:block:2832": [
+        "information-security-intro-003:r2832-2864"
+      ],
+      "information-security-intro-003:block:286": [
+        "information-security-intro-003:r286-312"
+      ],
+      "information-security-intro-003:block:2865": [
+        "information-security-intro-003:r2865-2888"
+      ],
+      "information-security-intro-003:block:2890": [
+        "information-security-intro-003:r2890-2910"
+      ],
+      "information-security-intro-003:block:2911": [
+        "information-security-intro-003:r2911-2941"
+      ],
+      "information-security-intro-003:block:2942": [
+        "information-security-intro-003:r2942-2967"
+      ],
+      "information-security-intro-003:block:2969": [
+        "information-security-intro-003:r2969-2977"
+      ],
+      "information-security-intro-003:block:2978": [
+        "information-security-intro-003:r2978-3006"
+      ],
+      "information-security-intro-003:block:30": [
+        "information-security-intro-003:r30-38"
+      ],
+      "information-security-intro-003:block:3007": [
+        "information-security-intro-003:r3007-3046"
+      ],
+      "information-security-intro-003:block:3047": [
+        "information-security-intro-003:r3047-3075"
+      ],
+      "information-security-intro-003:block:3076": [
+        "information-security-intro-003:r3076-3119"
+      ],
+      "information-security-intro-003:block:3120": [
+        "information-security-intro-003:r3120-3144"
+      ],
+      "information-security-intro-003:block:313": [
+        "information-security-intro-003:r313-359"
+      ],
+      "information-security-intro-003:block:3145": [
+        "information-security-intro-003:r3145-3173"
+      ],
+      "information-security-intro-003:block:3174": [
+        "information-security-intro-003:r3174-3198"
+      ],
+      "information-security-intro-003:block:3199": [
+        "information-security-intro-003:r3199-3242"
+      ],
+      "information-security-intro-003:block:3243": [
+        "information-security-intro-003:r3243-3271"
+      ],
+      "information-security-intro-003:block:3272": [
+        "information-security-intro-003:r3272-3295"
+      ],
+      "information-security-intro-003:block:3296": [
+        "information-security-intro-003:r3296-3335"
+      ],
+      "information-security-intro-003:block:3336": [
+        "information-security-intro-003:r3336-3367"
+      ],
+      "information-security-intro-003:block:3369": [
+        "information-security-intro-003:r3369-3377"
+      ],
+      "information-security-intro-003:block:3378": [
+        "information-security-intro-003:r3378-3437"
+      ],
+      "information-security-intro-003:block:3439": [
+        "information-security-intro-003:r3439-3447"
+      ],
+      "information-security-intro-003:block:3448": [
+        "information-security-intro-003:r3448-3462"
+      ],
+      "information-security-intro-003:block:3463": [
+        "information-security-intro-003:r3463-3513"
+      ],
+      "information-security-intro-003:block:3514": [
+        "information-security-intro-003:r3514-3604"
+      ],
+      "information-security-intro-003:block:3605": [
+        "information-security-intro-003:r3605-3647"
+      ],
+      "information-security-intro-003:block:361": [
+        "information-security-intro-003:r361-369"
+      ],
+      "information-security-intro-003:block:3649": [
+        "information-security-intro-003:r3649-3658"
+      ],
+      "information-security-intro-003:block:370": [
+        "information-security-intro-003:r370-404"
+      ],
+      "information-security-intro-003:block:39": [
+        "information-security-intro-003:r39-64"
+      ],
+      "information-security-intro-003:block:405": [
+        "information-security-intro-003:r405-432"
+      ],
+      "information-security-intro-003:block:433": [
+        "information-security-intro-003:r433-460"
+      ],
+      "information-security-intro-003:block:461": [
+        "information-security-intro-003:r461-515"
+      ],
+      "information-security-intro-003:block:516": [
+        "information-security-intro-003:r516-535"
+      ],
+      "information-security-intro-003:block:536": [
+        "information-security-intro-003:r536-561"
+      ],
+      "information-security-intro-003:block:562": [
+        "information-security-intro-003:r562-616"
+      ],
+      "information-security-intro-003:block:617": [
+        "information-security-intro-003:r617-650"
+      ],
+      "information-security-intro-003:block:65": [
+        "information-security-intro-003:r65-111"
+      ],
+      "information-security-intro-003:block:651": [
+        "information-security-intro-003:r651-708"
+      ],
+      "information-security-intro-003:block:710": [
+        "information-security-intro-003:r710-720"
+      ],
+      "information-security-intro-003:block:721": [
+        "information-security-intro-003:r721-742"
+      ],
+      "information-security-intro-003:block:743": [
+        "information-security-intro-003:r743-752"
+      ],
+      "information-security-intro-003:block:753": [
+        "information-security-intro-003:r753-761"
+      ],
+      "information-security-intro-003:block:762": [
+        "information-security-intro-003:r762-772"
+      ],
+      "information-security-intro-003:block:774": [
+        "information-security-intro-003:r774-784"
+      ],
+      "information-security-intro-003:block:785": [
+        "information-security-intro-003:r785-816"
+      ],
+      "information-security-intro-003:block:817": [
+        "information-security-intro-003:r817-854"
+      ],
+      "information-security-intro-003:block:855": [
+        "information-security-intro-003:r855-871"
+      ],
+      "information-security-intro-003:block:872": [
+        "information-security-intro-003:r872-906"
+      ],
+      "information-security-intro-003:block:907": [
+        "information-security-intro-003:r907-968"
+      ],
+      "information-security-intro-003:block:970": [
+        "information-security-intro-003:r970-980"
+      ],
+      "information-security-intro-003:block:981": [
+        "information-security-intro-003:r981-1024"
+      ]
+    }
+  }
+}

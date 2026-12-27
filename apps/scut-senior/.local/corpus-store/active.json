@@ -1,5 +1,5 @@
 {
-  "active_corpus_version": "corpus-c1513a68ccd7-b0_2_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5",
+  "active_corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
   "course_switches": {
     "algorithm_design_and_analysis": true,
     "artificial_intelligence_intro": true,
@@ -26,6 +26,7 @@
     "information_security_intro": true,
     "information_security_mathematics": true,
     "intelligent_algorithms": true,
+    "java_programming": false,
     "linear_algebra": true,
     "machine_learning": true,
     "mao_zedong_thought_overview": true,
@@ -48,9 +49,9 @@
     "web_frontend_fundamentals": true,
     "xi_thought_overview": true
   },
-  "previous_corpus_version": null,
+  "previous_corpus_version": "corpus-4aafbcc3ae3d-b0_3_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5",
   "schema_version": "corpus-active-v1",
-  "source_commit": "c1513a68ccd749f94cef53662120d36077d5fd8e",
-  "trusted_master_commit": "d08f4873de22fb624baf5860bc9213d2aeb00fe8",
-  "trusted_master_ref": "refs/remotes/origin/master"
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "trusted_master_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "trusted_master_ref": "refs/heads/master"
 }

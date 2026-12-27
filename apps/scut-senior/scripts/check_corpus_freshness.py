@@ -12,7 +12,7 @@ from pathlib import Path
 APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP / "worker" / "src"))
 from scut_senior_worker.corpus_builder import (  # noqa: E402
-    _manifest_rows, _chunk_document, BUILDER_VERSION,
+    _manifest_rows, _chunk_document, _legacy_chunk_document, BUILDER_VERSION,
 )
 
 
@@ -41,7 +41,8 @@ def check(knowledge, store, courses):
     metadata = read_json(candidate / "metadata.json")
     if metadata.get("corpus_version") != version or metadata.get("source_commit") != pointer.get("source_commit"):
         raise ValueError("active pointer and metadata do not match")
-    if metadata.get("builder_version") != BUILDER_VERSION:
+    builder_version = metadata.get("builder_version")
+    if builder_version not in ("0.2.0", BUILDER_VERSION):
         raise ValueError("active builder version differs; comparison cannot be verified")
     limit = metadata["build_parameters"]["max_chunk_chars"]
     with (knowledge / "manifest.csv").open(encoding="utf-8-sig", newline="") as f:
@@ -50,7 +51,8 @@ def check(knowledge, store, courses):
     current = {}
     details = {}
     for row, parsed, source, path, assets, preview in passed:
-        chunks = _chunk_document(parsed=parsed, source=source, markdown_path=path,
+        splitter = _legacy_chunk_document if builder_version == "0.2.0" else _chunk_document
+        chunks = splitter(parsed=parsed, source=source, markdown_path=path,
                                  knowledge_root=knowledge, max_chunk_chars=limit, preview=preview)
         for chunk in chunks:
             chunk["assets"] = ["assets/" + a for a in chunk["assets"]]
@@ -61,6 +63,12 @@ def check(knowledge, store, courses):
         current[key] = (record, chunks, asset_hashes)
         details[key] = {"output_md": row["output_md"], "original_path": row["original_path"],
                         "text_chunks": len(chunks), "preview": row["preview"]}
+    if builder_version == BUILDER_VERSION:
+        from scut_senior_worker.structure_index import build_study_index
+        for course in {key[0] for key in current}:
+            keys = sorted(key for key in current if key[0] == course)
+            build_study_index(course, [chunk for key in keys for chunk in current[key][1]],
+                              [current[key][0] for key in keys])
     old = {}
     switches = pointer.get("course_switches", {})
     for course in metadata["available_courses"]:
@@ -119,6 +127,7 @@ def check(knowledge, store, courses):
     unlisted = sorted(p.relative_to(knowledge).as_posix() for p in knowledge.rglob("*.md")
                       if p.relative_to(knowledge).as_posix() not in listed)
     return {"source_commit_comparison_error": git_error, "unlisted_markdown": unlisted, "active_version": version, "active_source_commit": pointer["source_commit"],
+            "structure_rebuild_required": builder_version == "0.2.0",
             "active_courses": len(metadata["available_courses"]),
             "enabled_courses": sum(bool(x) for x in switches.values()),
             "current_passed_sources": len(current), "active_sources": len(old),

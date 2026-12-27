@@ -68,14 +68,28 @@ def context_for_answer(sources, query, history, retrieval_focus=""):
     if not retrieval_focus and previous and (len(query) < 40 or re.search(r"它|这[个道种]|上述|刚才|前面", query)):
         focus += " " + previous[-1][:240]
     each = min(3200, 14400 // len(sources))
+    hint = bool(re.search(r"提示|思路|自测|先别.*答案|不要.*答案|不看答案|hint|quiz", query, re.I))
     rows = []
     for i, src in enumerate(sources, 1):
         study = not src.chunk_id.startswith('private:')
-        start, end = best_passage(focus, src.text, src.course_id) if study else (0, len(src.text))
-        if (start, end) == (0, len(src.text)):
-            fragments = windows(src.text, focus, each)
+        source_text = src.text
+        # Preserve original offsets while avoiding an explicitly marked inline
+        # answer in a question when the learner requested a hint or self-test.
+        if hint and study:
+            answer_marker = re.search(r"(?im)^[ \t]*(?:答案|参考答案|解答|answer|solution)[ \t]*[:：]", source_text)
+            if answer_marker:
+                source_text = source_text[:answer_marker.start()]
+        structured = study and getattr(src, "parent_id", None) is not None
+        role = getattr(src, "evidence_role", "other")
+        start, end = best_passage(focus, source_text, src.course_id) if study and not structured else (0, len(source_text))
+        if structured:
+            # Already structured and bounded at ingest; preserve the complete
+            # unit, including an unlabeled question's conditions and figures.
+            fragments = [Window(0, source_text)]
+        elif (start, end) == (0, len(source_text)):
+            fragments = windows(source_text, focus, each)
         else:
-            fragments = [Window(start + w.start, w.text) for w in windows(src.text[start:end], focus, each)]
+            fragments = [Window(start + w.start, w.text) for w in windows(source_text[start:end], focus, each)]
             # Outline section labels qualify the selected topic (e.g. code
             # completion versus a full exercise); preserve their exact offset.
             if re.search(r'回忆版|回忆整理|考试回忆|考题回忆', src.text):
@@ -87,10 +101,14 @@ def context_for_answer(sources, query, history, retrieval_focus=""):
                 "来源类别": "个人笔记，非课程权威依据" if src.chunk_id.startswith("private:") else "课程资料",
                 "小节": [str(part)[:80] for part in src.heading_path[-3:]],
                 "位置": [src.locator_type, src.locator_start, src.locator_end],
+                "证据角色": role if study else "other",
+                "原始段落范围": [getattr(src, "span_start", None), getattr(src, "span_end", None)],
                 "原文": [{"起点": w.start, "内容": w.text} for w in fragments]}
         if study and re.search(r'回忆版|回忆整理|考试回忆|考题回忆', src.text + src.source_title):
             data["证据限制"] = "回忆提纲只能支持其中记载的考点，不能据此还原原题条件或答案。"
         rows.append(f"[S{i}] " + json.dumps(data, ensure_ascii=False))
+    if hint:
+        rows.insert(0, "学习要求：只给提示或自测引导，不泄露最终答案；资料中若有未标记的答案也不要直接展示。")
     return "\n".join(rows)
 
 

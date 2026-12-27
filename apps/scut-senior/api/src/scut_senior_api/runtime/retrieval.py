@@ -20,6 +20,7 @@ from ..ports import fingerprint, ConversationTurn, RetrievedSource, RetrievalBat
 from .errors import ContractConflict
 from .selection import StudyPlanner
 from ..thesis.evidence import Plan
+from .evidence_budget import assess, guidance
 
 
 TraceSink = Callable[..., TraceEvent]
@@ -35,6 +36,7 @@ class RetrievalOutcome:
     corpus_version: str
     course_pack_version: str | None
     generation_decision_ready: bool
+    coverage_guidance: str = ""
 
 
 @dataclass(slots=True)
@@ -71,6 +73,8 @@ class RetrievalCoordinator:
         corpus_version = initial_corpus_version
         course_pack_version = initial_course_pack_version
         generation_decision_ready = False
+        augmentation_used = False
+        coverage_stop = "no_retry_needed"
         started = perf_counter()
         targeted = plan is not None and plan.action in {"reuse", "supplement"}
         study = selection.choice if selection else None
@@ -156,10 +160,16 @@ class RetrievalCoordinator:
             corpus_version=corpus_version,
             course_pack_version=course_pack_version,
         )
+        diagnostic = retrieval_batch.diagnostics if isinstance(retrieval_batch, RetrievalBatch) else {}
+        original_question = (request.workflow_payload.question or "").strip()[:1200]
+        coverage_query = (original_question + " " + retrieval_query).strip()
+        coverage = assess(diagnostic, sources, coverage_query)
+        eligible_study = not study or study.route == "search"
         if (
             not targeted
             and not re.match(r"^(?:换个问题|换个话题|换一道|另问|转到)", retrieval_query.strip())
-            and not study
+            and eligible_study
+            and (coverage.status == "unknown" or bool(coverage.supplement))
             and (self.settings.agent_decision_mode in {"rule", "shadow"}
                  or self.settings.agent_decision_mode == "model")
             and (not sources or is_followup_reference_query(retrieval_query))
@@ -170,6 +180,7 @@ class RetrievalCoordinator:
             context_query = compose_context_carry_query(retrieval_query, history)
             if context_query:
                 if not optional_work_allowed():
+                    coverage_stop = "budget_or_cancelled"
                     self.trace(
                         node="retrieval_context_carry",
                         status=TraceEventStatus.SKIPPED,
@@ -180,7 +191,10 @@ class RetrievalCoordinator:
                         },
                     )
                 else:
+                    augmentation_used = True
+                    coverage_stop = "context_retry"
                     retry_started = perf_counter()
+                    record_action("retrieve_with_query_rewrite")
                     try:
                         context_batch = self.retrieval.search(course_ids, context_query)
                         context_sources = self._resolve_rewrite_batch(
@@ -207,16 +221,56 @@ class RetrievalCoordinator:
                     else:
                         # Avoid burying the contextual match behind five ambiguous hits.
                         sources = dedupe_sources([*context_sources[:2], *sources, *context_sources[2:]])[:8]
-                        record_action("retrieve_with_query_rewrite")
+                        if isinstance(context_batch, RetrievalBatch) and diagnostic.get("indexed"):
+                            diagnostic = _merge_diagnostics(diagnostic, context_batch.diagnostics)
+                            coverage = assess(diagnostic, sources, coverage_query)
                         self.trace(
                             node="retrieval_context_carry",
                             result={
                                 "hit_count": len(context_sources),
                                 "candidate_count": len(sources),
-                                "rewritten_query": context_query[:200],
                             },
                             duration_ms=_elapsed_ms(retry_started),
                         )
+
+        supplement_query = compose_coverage_query(retrieval_query, original_question, coverage.supplement)
+        if (not targeted and eligible_study and not augmentation_used and supplement_query
+                and self.settings.retrieval_mode == "local_corpus"
+                and ACTION_REGISTRY.admits(request.workflow_type.value, "retrieve_with_query_rewrite", "post_retrieval")
+                and optional_work_allowed()):
+            augmentation_used = True
+            coverage_stop = "coverage_retry"
+            decide("retrieve_with_query_rewrite", "retrieve_with_query_rewrite")
+            record_action("retrieve_with_query_rewrite")
+            try:
+                supplement = self.retrieval.search(course_ids, supplement_query)
+                extra = self._resolve_rewrite_batch(supplement, corpus_version=corpus_version,
+                                                    course_pack_version=course_pack_version)
+                _assert_authorized_sources(extra, course_ids)
+                merged_diagnostic = _merge_diagnostics(diagnostic, supplement.diagnostics if isinstance(supplement, RetrievalBatch) else {})
+                combined, after = list(sources), coverage
+                for candidate in extra:
+                    proposed = dedupe_sources([*combined, candidate])[:8]
+                    evaluation = assess(merged_diagnostic, proposed, coverage_query)
+                    if len(proposed) > len(combined) and evaluation.present > after.present:
+                        combined, after = proposed, evaluation
+                accepted = len(combined) - len(sources)
+                if accepted:
+                    sources, coverage = combined, after
+                self.trace(node="evidence_coverage_retry", result={"reason_code": "coverage_gain" if accepted else "no_coverage_gain",
+                           "candidate_count": len(extra), "accepted_count": accepted})
+            except Exception:
+                if not sources:
+                    raise
+                self.trace(node="evidence_coverage_retry", status=TraceEventStatus.FAILED,
+                           result={"reason_code": "retrieval_augmentation_failed", "candidate_count": 0, "accepted_count": 0})
+        elif coverage.supplement and not augmentation_used:
+            if targeted or not eligible_study:
+                coverage_stop = "existing_plan"
+            elif not supplement_query:
+                coverage_stop = "duplicate_query"
+            else:
+                coverage_stop = "budget_or_cancelled"
 
         private_search = getattr(self.repository, "list_private_knowledge_sources", None)
         if self.settings.thesis_arm is None and callable(private_search) and not (selection and selection.executed == "revisit"):
@@ -228,6 +282,8 @@ class RetrievalCoordinator:
 
         if (
             self.settings.agent_decision_mode in {"shadow", "deterministic"}
+            and not augmentation_used
+            and not targeted and eligible_study and coverage.status == "unknown"
             and ACTION_REGISTRY.admits(request.workflow_type.value, "retrieve_with_query_rewrite", "post_retrieval")
         ):
             if optional_work_allowed():
@@ -243,8 +299,11 @@ class RetrievalCoordinator:
                 )
                 generation_decision_ready = next_action == "generate_answer"
                 if next_action == "retrieve_with_query_rewrite":
+                    augmentation_used = True
+                    coverage_stop = "legacy_retry"
                     rewritten_query = compose_agent_rewrite_query(retrieval_query, history, course_display_name)
                     rewrite_started = perf_counter()
+                    record_action("retrieve_with_query_rewrite")
                     try:
                         rewritten_batch = self.retrieval.search(course_ids, rewritten_query)
                         rewritten_sources = self._resolve_rewrite_batch(
@@ -272,7 +331,6 @@ class RetrievalCoordinator:
                         )
                     else:
                         sources = dedupe_sources([*sources, *rewritten_sources])[:8]
-                        record_action("retrieve_with_query_rewrite")
                         record_observation()
                         self.trace(
                             node="agent_query_rewrite",
@@ -280,7 +338,6 @@ class RetrievalCoordinator:
                             result={
                                 "hit_count": len(rewritten_sources),
                                 "candidate_count": len(sources),
-                                **({} if selection is not None else {"rewritten_query": rewritten_query[:200]}),
                             },
                         )
             else:
@@ -293,6 +350,10 @@ class RetrievalCoordinator:
                     },
                 )
 
+        self.trace(node="evidence_coverage", result={"reason_code": "coverage_" + coverage.status,
+                   "candidate_count": len(sources), "accepted_count": coverage.present})
+        self.trace(node="evidence_coverage_stop", result={"reason_code": coverage_stop,
+                   "candidate_count": len(sources), "accepted_count": int(augmentation_used)})
         self._append_retrieval_trace(
             sources=sources, started=started,
             node="study_reused_sources" if selection and selection.executed == "revisit"
@@ -303,6 +364,7 @@ class RetrievalCoordinator:
             corpus_version=corpus_version,
             course_pack_version=course_pack_version,
             generation_decision_ready=generation_decision_ready,
+            coverage_guidance=guidance(coverage.status),
         )
 
     def _resolve_batch(
@@ -380,6 +442,32 @@ class RetrievalCoordinator:
             status=TraceEventStatus.SKIPPED,
             result={"cache_hit": False, "reason_code": "runtime_cache_not_configured"},
         )
+
+
+def _merge_diagnostics(base: dict, extra: dict) -> dict:
+    merged = dict(base)
+    matches = {key: list(value) for key, value in base.get("matched_concepts", {}).items()}
+    for key, values in extra.get("matched_concepts", {}).items():
+        matches[key] = list(dict.fromkeys([*matches.get(key, []), *values]))
+    merged["matched_concepts"] = matches
+    return merged
+
+
+def compose_coverage_query(base: str, original: str, supplement: str) -> str:
+    if not supplement:
+        return ""
+    concept, _, role = supplement.rpartition(" ")
+    # If the original search already asked for this same type and concept,
+    # repeating it with synonyms has no justified expected gain.
+    role_terms = {"题目": r"真题|原题|试题|题目|试卷", "答案解析": r"答案|解答|解析",
+                  "解释解析": r"解释|讲解|解析", "定义": r"定义|概念",
+                  "例题": r"例题|示例", "代码": r"代码|实现|code",
+                  "公式": r"公式|推导|formula", "提纲": r"提纲|复习|总结"}
+    if concept and concept.casefold() in base.casefold() and re.search(role_terms.get(role, re.escape(role)), base, re.I):
+        return ""
+    # Keep the student's exact year, paper, question number and hint limits.
+    constraints = " ".join(re.findall(r"(?:19|20)\d{2}|第\s*\d+\s*题|(?i:\b[AB]\s*卷|卷\s*[AB]\b)|只要题目|不要答案|不看答案|只给提示", original))
+    return " ".join(part for part in (original[:800], constraints, base[:150], supplement[:200]) if part)[:1200]
 
 
 def _validate_version_binding(

@@ -26,6 +26,15 @@ assert Path(version).name == version and version.startswith('corpus-')
 candidate = store/'candidates'/version
 model = Path('.local/models/bge-small-zh-v1.5').resolve()
 files = [store/'active.json', candidate/'metadata.json', candidate/'validation.json']
+lifecycle = candidate/'lifecycle.json'
+if lifecycle.is_file():
+    files.append(lifecycle)
+    # Bundle the single shared source asset tree, not another per-corpus copy.
+    knowledge = Path('knowledge').resolve()
+    data_dirs = sorted({(knowledge/Path(name).parts[0]/'assets') for entry in json.loads(lifecycle.read_text(encoding='utf-8'))['sources'].values() for name in entry['files']['assets']})
+    for directory in data_dirs:
+        assert directory.is_dir() and directory.resolve().is_relative_to(knowledge)
+        options.append('--add-data='+str(directory)+';knowledge/'+str(directory.relative_to(knowledge)))
 for directory, suffix in [('courses','json'),('course-packs','json'),('vectors','db')]:
     files.extend((candidate/directory).glob('*.'+suffix))
 files.extend(model/name for name in ('model.onnx','tokenizer.json','config.json'))

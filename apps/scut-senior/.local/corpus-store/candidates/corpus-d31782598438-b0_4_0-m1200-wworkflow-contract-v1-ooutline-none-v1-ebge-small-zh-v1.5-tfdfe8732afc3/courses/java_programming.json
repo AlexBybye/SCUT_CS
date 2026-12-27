@@ -1,0 +1,19 @@
+{
+  "chunks": [],
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "java_programming",
+  "questions": [],
+  "schema_version": "course-index-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "study_index": {
+    "concepts": {},
+    "coverage": {},
+    "metadata": {
+      "kind": {},
+      "role": {},
+      "source_id": {},
+      "year": {}
+    },
+    "parents": {}
+  }
+}

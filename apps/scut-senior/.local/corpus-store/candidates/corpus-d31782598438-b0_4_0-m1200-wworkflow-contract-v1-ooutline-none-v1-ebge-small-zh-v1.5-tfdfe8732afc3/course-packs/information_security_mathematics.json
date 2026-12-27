@@ -1,0 +1,1544 @@
+{
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "information_security_mathematics",
+  "course_pack_version": "course-pack-information_security_mathematics-d31782598438-b0_4_0-wworkflow-contract-v1-ooutline-none-v1",
+  "heading_index": [
+    {
+      "chunk_ids": [
+        "information-security-mathematics-001:r3-8",
+        "information-security-mathematics-001:r28-101",
+        "information-security-mathematics-001:r121-194",
+        "information-security-mathematics-001:r214-287",
+        "information-security-mathematics-001:r307-380",
+        "information-security-mathematics-001:r400-473",
+        "information-security-mathematics-001:r493-566"
+      ],
+      "heading_path": [
+        "05信安A"
+      ],
+      "source_ids": [
+        "information-security-mathematics-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-002:r3-8",
+        "information-security-mathematics-002:r28-101",
+        "information-security-mathematics-002:r121-194",
+        "information-security-mathematics-002:r214-287",
+        "information-security-mathematics-002:r307-380",
+        "information-security-mathematics-002:r400-473",
+        "information-security-mathematics-002:r493-566",
+        "information-security-mathematics-002:r586-659"
+      ],
+      "heading_path": [
+        "06信安A"
+      ],
+      "source_ids": [
+        "information-security-mathematics-002"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-003:r3-8",
+        "information-security-mathematics-003:r28-101",
+        "information-security-mathematics-003:r121-194",
+        "information-security-mathematics-003:r214-287",
+        "information-security-mathematics-003:r307-380",
+        "information-security-mathematics-003:r400-473",
+        "information-security-mathematics-003:r493-566"
+      ],
+      "heading_path": [
+        "06信安B"
+      ],
+      "source_ids": [
+        "information-security-mathematics-003"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-004:r3-8",
+        "information-security-mathematics-004:r28-101",
+        "information-security-mathematics-004:r121-194",
+        "information-security-mathematics-004:r214-287",
+        "information-security-mathematics-004:r307-380",
+        "information-security-mathematics-004:r400-473",
+        "information-security-mathematics-004:r493-566"
+      ],
+      "heading_path": [
+        "07信安A"
+      ],
+      "source_ids": [
+        "information-security-mathematics-004"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-005:r3-8",
+        "information-security-mathematics-005:r28-101",
+        "information-security-mathematics-005:r121-194",
+        "information-security-mathematics-005:r214-287",
+        "information-security-mathematics-005:r307-380",
+        "information-security-mathematics-005:r400-473",
+        "information-security-mathematics-005:r493-566",
+        "information-security-mathematics-005:r586-659"
+      ],
+      "heading_path": [
+        "07信安B"
+      ],
+      "source_ids": [
+        "information-security-mathematics-005"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-006:r3-18",
+        "information-security-mathematics-006:r38-166",
+        "information-security-mathematics-006:r168-237",
+        "information-security-mathematics-006:r239-256",
+        "information-security-mathematics-006:r259-269",
+        "information-security-mathematics-006:r271-292",
+        "information-security-mathematics-006:r294-315",
+        "information-security-mathematics-006:r326-371",
+        "information-security-mathematics-006:r383-413",
+        "information-security-mathematics-006:r415-461",
+        "information-security-mathematics-006:r463-498",
+        "information-security-mathematics-006:r500-564",
+        "information-security-mathematics-006:r566-588",
+        "information-security-mathematics-006:r590-662",
+        "information-security-mathematics-006:r664-681",
+        "information-security-mathematics-006:r683-721",
+        "information-security-mathematics-006:r723-777",
+        "information-security-mathematics-006:r779-803",
+        "information-security-mathematics-006:r805-846",
+        "information-security-mathematics-006:r848-909",
+        "information-security-mathematics-006:r911-948",
+        "information-security-mathematics-006:r950-999",
+        "information-security-mathematics-006:r1001-1053",
+        "information-security-mathematics-006:r1055-1093",
+        "information-security-mathematics-006:r1095-1108",
+        "information-security-mathematics-006:r1110-1137",
+        "information-security-mathematics-006:r1139-1178",
+        "information-security-mathematics-006:r1180-1252",
+        "information-security-mathematics-006:r1254-1310",
+        "information-security-mathematics-006:r1312-1335",
+        "information-security-mathematics-006:r1355-1375",
+        "information-security-mathematics-006:r1377-1382",
+        "information-security-mathematics-006:r1384-1407",
+        "information-security-mathematics-006:r1409-1420",
+        "information-security-mathematics-006:r1422-1464",
+        "information-security-mathematics-006:r1466-1471",
+        "information-security-mathematics-006:r1473-1491",
+        "information-security-mathematics-006:r1493-1516",
+        "information-security-mathematics-006:r1536-1586",
+        "information-security-mathematics-006:r1588-1604",
+        "information-security-mathematics-006:r1606-1651",
+        "information-security-mathematics-006:r1653-1674",
+        "information-security-mathematics-006:r1676-1721",
+        "information-security-mathematics-006:r1723-1776",
+        "information-security-mathematics-006:r1778-1791",
+        "information-security-mathematics-006:r1793-1804",
+        "information-security-mathematics-006:r1806-1817",
+        "information-security-mathematics-006:r1820-1831",
+        "information-security-mathematics-006:r1834-1845",
+        "information-security-mathematics-006:r1848-1859",
+        "information-security-mathematics-006:r1861-1884",
+        "information-security-mathematics-006:r1904-1976",
+        "information-security-mathematics-006:r1978-1991",
+        "information-security-mathematics-006:r1993-2270",
+        "information-security-mathematics-006:r2271-2317",
+        "information-security-mathematics-006:r2318-2359",
+        "information-security-mathematics-006:r2360-2388",
+        "information-security-mathematics-006:r2390-2413",
+        "information-security-mathematics-006:r2433-2456"
+      ],
+      "heading_path": [
+        "信息安全数学基础2025回忆版"
+      ],
+      "source_ids": [
+        "information-security-mathematics-006"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-007:r17-109",
+        "information-security-mathematics-007:r111-135",
+        "information-security-mathematics-007:r137-159",
+        "information-security-mathematics-007:r161-431",
+        "information-security-mathematics-007:r433-668",
+        "information-security-mathematics-007:r670-716",
+        "information-security-mathematics-007:r778-830",
+        "information-security-mathematics-007:r892-1633",
+        "information-security-mathematics-007:r1633-1669",
+        "information-security-mathematics-007:r1731-2247",
+        "information-security-mathematics-007:r2249-2671",
+        "information-security-mathematics-007:r2673-3163",
+        "information-security-mathematics-007:r3163-3668",
+        "information-security-mathematics-007:r3670-4088",
+        "information-security-mathematics-007:r4150-4193"
+      ],
+      "heading_path": [
+        "信息安全数学基础期末试卷"
+      ],
+      "source_ids": [
+        "information-security-mathematics-007"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r17-104",
+        "information-security-mathematics-008:r106-130",
+        "information-security-mathematics-008:r132-146",
+        "information-security-mathematics-008:r148-343",
+        "information-security-mathematics-008:r345-504",
+        "information-security-mathematics-008:r566-597",
+        "information-security-mathematics-008:r659-692",
+        "information-security-mathematics-008:r754-925",
+        "information-security-mathematics-008:r987-1175",
+        "information-security-mathematics-008:r1237-1287",
+        "information-security-mathematics-008:r1349-1394",
+        "information-security-mathematics-008:r1456-1487",
+        "information-security-mathematics-008:r1549-1584",
+        "information-security-mathematics-008:r1646-1678",
+        "information-security-mathematics-008:r1741-1776",
+        "information-security-mathematics-008:r1839-1884",
+        "information-security-mathematics-008:r1947-1971",
+        "information-security-mathematics-008:r2034-2064",
+        "information-security-mathematics-008:r2127-2159",
+        "information-security-mathematics-008:r2222-2251",
+        "information-security-mathematics-008:r2314-2518",
+        "information-security-mathematics-008:r2581-2718",
+        "information-security-mathematics-008:r2781-2977",
+        "information-security-mathematics-008:r3040-3111",
+        "information-security-mathematics-008:r3174-3567",
+        "information-security-mathematics-008:r3630-3675",
+        "information-security-mathematics-008:r3738-3843",
+        "information-security-mathematics-008:r3906-4367",
+        "information-security-mathematics-008:r4369-4884",
+        "information-security-mathematics-008:r4947-5157",
+        "information-security-mathematics-008:r5220-5322",
+        "information-security-mathematics-008:r5385-5429"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "source_ids": [
+        "information-security-mathematics-008"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r17-104",
+        "information-security-mathematics-009:r106-130",
+        "information-security-mathematics-009:r132-146",
+        "information-security-mathematics-009:r148-343",
+        "information-security-mathematics-009:r405-524",
+        "information-security-mathematics-009:r586-617",
+        "information-security-mathematics-009:r679-709",
+        "information-security-mathematics-009:r771-936",
+        "information-security-mathematics-009:r998-1182",
+        "information-security-mathematics-009:r1244-1286",
+        "information-security-mathematics-009:r1348-1382",
+        "information-security-mathematics-009:r1444-1579",
+        "information-security-mathematics-009:r1641-1665",
+        "information-security-mathematics-009:r1728-1758",
+        "information-security-mathematics-009:r1821-1853",
+        "information-security-mathematics-009:r1916-2176",
+        "information-security-mathematics-009:r2239-2616",
+        "information-security-mathematics-009:r2679-2750",
+        "information-security-mathematics-009:r2813-3206",
+        "information-security-mathematics-009:r3269-3362",
+        "information-security-mathematics-009:r3425-3886",
+        "information-security-mathematics-009:r3888-3989",
+        "information-security-mathematics-009:r4052-4259",
+        "information-security-mathematics-009:r4322-4413",
+        "information-security-mathematics-009:r4476-4547",
+        "information-security-mathematics-009:r4610-4706",
+        "information-security-mathematics-009:r4769-4806",
+        "information-security-mathematics-009:r4869-4899"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "source_ids": [
+        "information-security-mathematics-009"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-010:r3-7",
+        "information-security-mathematics-010:r27-100",
+        "information-security-mathematics-010:r120-193",
+        "information-security-mathematics-010:r213-286",
+        "information-security-mathematics-010:r306-379",
+        "information-security-mathematics-010:r399-472",
+        "information-security-mathematics-010:r492-565"
+      ],
+      "heading_path": [
+        "试卷答案"
+      ],
+      "source_ids": [
+        "information-security-mathematics-010"
+      ]
+    }
+  ],
+  "outline_version": "outline-none-v1",
+  "questions": [
+    {
+      "chunk_ids": [
+        "information-security-mathematics-007:r778-830"
+      ],
+      "heading_path": [
+        "信息安全数学基础期末试卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-007-Q1",
+      "source_id": "information-security-mathematics-007",
+      "source_title": "信息安全数学基础期末试卷"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-007:r892-1633",
+        "information-security-mathematics-007:r1633-1669"
+      ],
+      "heading_path": [
+        "信息安全数学基础期末试卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-007-Q2",
+      "source_id": "information-security-mathematics-007",
+      "source_title": "信息安全数学基础期末试卷"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-007:r1731-2247",
+        "information-security-mathematics-007:r2249-2671",
+        "information-security-mathematics-007:r2673-3163",
+        "information-security-mathematics-007:r3163-3668",
+        "information-security-mathematics-007:r3670-4088"
+      ],
+      "heading_path": [
+        "信息安全数学基础期末试卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-007-Q3",
+      "source_id": "information-security-mathematics-007",
+      "source_title": "信息安全数学基础期末试卷"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-007:r4150-4193"
+      ],
+      "heading_path": [
+        "信息安全数学基础期末试卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-007-Q4",
+      "source_id": "information-security-mathematics-007",
+      "source_title": "信息安全数学基础期末试卷"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-007:r433-668"
+      ],
+      "heading_path": [
+        "信息安全数学基础期末试卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q1",
+      "source_id": "information-security-mathematics-007",
+      "source_title": "信息安全数学基础期末试卷"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-007:r111-135",
+        "information-security-mathematics-007:r670-716"
+      ],
+      "heading_path": [
+        "信息安全数学基础期末试卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q2",
+      "source_id": "information-security-mathematics-007",
+      "source_title": "信息安全数学基础期末试卷"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-007:r137-159"
+      ],
+      "heading_path": [
+        "信息安全数学基础期末试卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q3",
+      "source_id": "information-security-mathematics-007",
+      "source_title": "信息安全数学基础期末试卷"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-007:r161-431"
+      ],
+      "heading_path": [
+        "信息安全数学基础期末试卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q4",
+      "source_id": "information-security-mathematics-007",
+      "source_title": "信息安全数学基础期末试卷"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r566-597"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q1",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r1741-1776"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q10",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r1839-1884"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q11",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r1947-1971"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q12",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r2034-2064"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q13",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r2127-2159"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q14",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r2222-2251"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q15",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r2314-2518"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q16",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r2581-2718"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q17",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r2781-2977"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q18",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r3040-3111"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q19",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r659-692"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q2",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r3174-3567"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q20",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r3630-3675"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q21",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r3738-3843"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q22",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r3906-4367",
+        "information-security-mathematics-008:r4369-4884"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q23",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r4947-5157"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q24",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r5220-5322"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q25",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r5385-5429"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q26",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r754-925"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q3",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r987-1175"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q4",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r1237-1287"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q5",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r1349-1394"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q6",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r1456-1487"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q7",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r1549-1584"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q8",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r1646-1678"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-008-Q9",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r345-504"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q1",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r106-130"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q2",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r132-146"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q3",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-008:r148-343"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q4",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r405-524"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q1",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r1728-1758"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q10",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r1821-1853"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q11",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r1916-2176"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q12",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r2239-2616"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q13",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r2679-2750"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q14",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r2813-3206"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q15",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r3269-3362"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q16",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r3425-3886",
+        "information-security-mathematics-009:r3888-3989"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q17",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r4052-4259"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q18",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r4322-4413"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q19",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r586-617"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q2",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r4476-4547"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q20",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r4610-4706"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q21",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r4769-4806"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q22",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r4869-4899"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q23",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r679-709"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q3",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r771-936"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q4",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r998-1182"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q5",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r1244-1286"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q6",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r1348-1382"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q7",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r1444-1579"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q8",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r1641-1665"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "information-security-mathematics-009-Q9",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r106-130"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q2",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r132-146"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q3",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    },
+    {
+      "chunk_ids": [
+        "information-security-mathematics-009:r148-343"
+      ],
+      "heading_path": [
+        "信息安全数学基础试卷-B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q4",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B"
+    }
+  ],
+  "schema_version": "course-pack-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "sources": [
+    {
+      "assets": [
+        "assets/information_security_mathematics/assets/information-security-mathematics-001/page-001.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-001/page-002.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-001/page-003.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-001/page-004.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-001/page-005.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-001/page-006.jpg"
+      ],
+      "chunk_ids": [
+        "information-security-mathematics-001:r3-8",
+        "information-security-mathematics-001:r28-101",
+        "information-security-mathematics-001:r121-194",
+        "information-security-mathematics-001:r214-287",
+        "information-security-mathematics-001:r307-380",
+        "information-security-mathematics-001:r400-473",
+        "information-security-mathematics-001:r493-566"
+      ],
+      "course_id": "information_security_mathematics",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "information_security_mathematics/information-security-mathematics-001.md",
+      "source_id": "information-security-mathematics-001",
+      "source_title": "05信安A",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/information_security_mathematics/assets/information-security-mathematics-002/page-001.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-002/page-002.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-002/page-003.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-002/page-004.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-002/page-005.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-002/page-006.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-002/page-007.jpg"
+      ],
+      "chunk_ids": [
+        "information-security-mathematics-002:r3-8",
+        "information-security-mathematics-002:r28-101",
+        "information-security-mathematics-002:r121-194",
+        "information-security-mathematics-002:r214-287",
+        "information-security-mathematics-002:r307-380",
+        "information-security-mathematics-002:r400-473",
+        "information-security-mathematics-002:r493-566",
+        "information-security-mathematics-002:r586-659"
+      ],
+      "course_id": "information_security_mathematics",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "information_security_mathematics/information-security-mathematics-002.md",
+      "source_id": "information-security-mathematics-002",
+      "source_title": "06信安A",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/information_security_mathematics/assets/information-security-mathematics-003/page-001.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-003/page-002.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-003/page-003.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-003/page-004.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-003/page-005.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-003/page-006.jpg"
+      ],
+      "chunk_ids": [
+        "information-security-mathematics-003:r3-8",
+        "information-security-mathematics-003:r28-101",
+        "information-security-mathematics-003:r121-194",
+        "information-security-mathematics-003:r214-287",
+        "information-security-mathematics-003:r307-380",
+        "information-security-mathematics-003:r400-473",
+        "information-security-mathematics-003:r493-566"
+      ],
+      "course_id": "information_security_mathematics",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "information_security_mathematics/information-security-mathematics-003.md",
+      "source_id": "information-security-mathematics-003",
+      "source_title": "06信安B",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/information_security_mathematics/assets/information-security-mathematics-004/page-001.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-004/page-002.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-004/page-003.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-004/page-004.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-004/page-005.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-004/page-006.jpg"
+      ],
+      "chunk_ids": [
+        "information-security-mathematics-004:r3-8",
+        "information-security-mathematics-004:r28-101",
+        "information-security-mathematics-004:r121-194",
+        "information-security-mathematics-004:r214-287",
+        "information-security-mathematics-004:r307-380",
+        "information-security-mathematics-004:r400-473",
+        "information-security-mathematics-004:r493-566"
+      ],
+      "course_id": "information_security_mathematics",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "information_security_mathematics/information-security-mathematics-004.md",
+      "source_id": "information-security-mathematics-004",
+      "source_title": "07信安A",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/information_security_mathematics/assets/information-security-mathematics-005/page-001.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-005/page-002.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-005/page-003.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-005/page-004.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-005/page-005.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-005/page-006.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-005/page-007.jpg"
+      ],
+      "chunk_ids": [
+        "information-security-mathematics-005:r3-8",
+        "information-security-mathematics-005:r28-101",
+        "information-security-mathematics-005:r121-194",
+        "information-security-mathematics-005:r214-287",
+        "information-security-mathematics-005:r307-380",
+        "information-security-mathematics-005:r400-473",
+        "information-security-mathematics-005:r493-566",
+        "information-security-mathematics-005:r586-659"
+      ],
+      "course_id": "information_security_mathematics",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "information_security_mathematics/information-security-mathematics-005.md",
+      "source_id": "information-security-mathematics-005",
+      "source_title": "07信安B",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "information-security-mathematics-006:r3-18",
+        "information-security-mathematics-006:r38-166",
+        "information-security-mathematics-006:r168-237",
+        "information-security-mathematics-006:r239-256",
+        "information-security-mathematics-006:r259-269",
+        "information-security-mathematics-006:r271-292",
+        "information-security-mathematics-006:r294-315",
+        "information-security-mathematics-006:r326-371",
+        "information-security-mathematics-006:r383-413",
+        "information-security-mathematics-006:r415-461",
+        "information-security-mathematics-006:r463-498",
+        "information-security-mathematics-006:r500-564",
+        "information-security-mathematics-006:r566-588",
+        "information-security-mathematics-006:r590-662",
+        "information-security-mathematics-006:r664-681",
+        "information-security-mathematics-006:r683-721",
+        "information-security-mathematics-006:r723-777",
+        "information-security-mathematics-006:r779-803",
+        "information-security-mathematics-006:r805-846",
+        "information-security-mathematics-006:r848-909",
+        "information-security-mathematics-006:r911-948",
+        "information-security-mathematics-006:r950-999",
+        "information-security-mathematics-006:r1001-1053",
+        "information-security-mathematics-006:r1055-1093",
+        "information-security-mathematics-006:r1095-1108",
+        "information-security-mathematics-006:r1110-1137",
+        "information-security-mathematics-006:r1139-1178",
+        "information-security-mathematics-006:r1180-1252",
+        "information-security-mathematics-006:r1254-1310",
+        "information-security-mathematics-006:r1312-1335",
+        "information-security-mathematics-006:r1355-1375",
+        "information-security-mathematics-006:r1377-1382",
+        "information-security-mathematics-006:r1384-1407",
+        "information-security-mathematics-006:r1409-1420",
+        "information-security-mathematics-006:r1422-1464",
+        "information-security-mathematics-006:r1466-1471",
+        "information-security-mathematics-006:r1473-1491",
+        "information-security-mathematics-006:r1493-1516",
+        "information-security-mathematics-006:r1536-1586",
+        "information-security-mathematics-006:r1588-1604",
+        "information-security-mathematics-006:r1606-1651",
+        "information-security-mathematics-006:r1653-1674",
+        "information-security-mathematics-006:r1676-1721",
+        "information-security-mathematics-006:r1723-1776",
+        "information-security-mathematics-006:r1778-1791",
+        "information-security-mathematics-006:r1793-1804",
+        "information-security-mathematics-006:r1806-1817",
+        "information-security-mathematics-006:r1820-1831",
+        "information-security-mathematics-006:r1834-1845",
+        "information-security-mathematics-006:r1848-1859",
+        "information-security-mathematics-006:r1861-1884",
+        "information-security-mathematics-006:r1904-1976",
+        "information-security-mathematics-006:r1978-1991",
+        "information-security-mathematics-006:r1993-2270",
+        "information-security-mathematics-006:r2271-2317",
+        "information-security-mathematics-006:r2318-2359",
+        "information-security-mathematics-006:r2360-2388",
+        "information-security-mathematics-006:r2390-2413",
+        "information-security-mathematics-006:r2433-2456"
+      ],
+      "course_id": "information_security_mathematics",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "information_security_mathematics/information-security-mathematics-006.md",
+      "source_id": "information-security-mathematics-006",
+      "source_title": "信息安全数学基础2025回忆版",
+      "year": "2025"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "information-security-mathematics-007:r17-109",
+        "information-security-mathematics-007:r111-135",
+        "information-security-mathematics-007:r137-159",
+        "information-security-mathematics-007:r161-431",
+        "information-security-mathematics-007:r433-668",
+        "information-security-mathematics-007:r670-716",
+        "information-security-mathematics-007:r778-830",
+        "information-security-mathematics-007:r892-1633",
+        "information-security-mathematics-007:r1633-1669",
+        "information-security-mathematics-007:r1731-2247",
+        "information-security-mathematics-007:r2249-2671",
+        "information-security-mathematics-007:r2673-3163",
+        "information-security-mathematics-007:r3163-3668",
+        "information-security-mathematics-007:r3670-4088",
+        "information-security-mathematics-007:r4150-4193"
+      ],
+      "course_id": "information_security_mathematics",
+      "document_role": "past_exam",
+      "locator_type": "none",
+      "output_md": "information_security_mathematics/information-security-mathematics-007.md",
+      "source_id": "information-security-mathematics-007",
+      "source_title": "信息安全数学基础期末试卷",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "information-security-mathematics-008:r17-104",
+        "information-security-mathematics-008:r106-130",
+        "information-security-mathematics-008:r132-146",
+        "information-security-mathematics-008:r148-343",
+        "information-security-mathematics-008:r345-504",
+        "information-security-mathematics-008:r566-597",
+        "information-security-mathematics-008:r659-692",
+        "information-security-mathematics-008:r754-925",
+        "information-security-mathematics-008:r987-1175",
+        "information-security-mathematics-008:r1237-1287",
+        "information-security-mathematics-008:r1349-1394",
+        "information-security-mathematics-008:r1456-1487",
+        "information-security-mathematics-008:r1549-1584",
+        "information-security-mathematics-008:r1646-1678",
+        "information-security-mathematics-008:r1741-1776",
+        "information-security-mathematics-008:r1839-1884",
+        "information-security-mathematics-008:r1947-1971",
+        "information-security-mathematics-008:r2034-2064",
+        "information-security-mathematics-008:r2127-2159",
+        "information-security-mathematics-008:r2222-2251",
+        "information-security-mathematics-008:r2314-2518",
+        "information-security-mathematics-008:r2581-2718",
+        "information-security-mathematics-008:r2781-2977",
+        "information-security-mathematics-008:r3040-3111",
+        "information-security-mathematics-008:r3174-3567",
+        "information-security-mathematics-008:r3630-3675",
+        "information-security-mathematics-008:r3738-3843",
+        "information-security-mathematics-008:r3906-4367",
+        "information-security-mathematics-008:r4369-4884",
+        "information-security-mathematics-008:r4947-5157",
+        "information-security-mathematics-008:r5220-5322",
+        "information-security-mathematics-008:r5385-5429"
+      ],
+      "course_id": "information_security_mathematics",
+      "document_role": "past_exam",
+      "locator_type": "none",
+      "output_md": "information_security_mathematics/information-security-mathematics-008.md",
+      "source_id": "information-security-mathematics-008",
+      "source_title": "信息安全数学基础试卷-A",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "information-security-mathematics-009:r17-104",
+        "information-security-mathematics-009:r106-130",
+        "information-security-mathematics-009:r132-146",
+        "information-security-mathematics-009:r148-343",
+        "information-security-mathematics-009:r405-524",
+        "information-security-mathematics-009:r586-617",
+        "information-security-mathematics-009:r679-709",
+        "information-security-mathematics-009:r771-936",
+        "information-security-mathematics-009:r998-1182",
+        "information-security-mathematics-009:r1244-1286",
+        "information-security-mathematics-009:r1348-1382",
+        "information-security-mathematics-009:r1444-1579",
+        "information-security-mathematics-009:r1641-1665",
+        "information-security-mathematics-009:r1728-1758",
+        "information-security-mathematics-009:r1821-1853",
+        "information-security-mathematics-009:r1916-2176",
+        "information-security-mathematics-009:r2239-2616",
+        "information-security-mathematics-009:r2679-2750",
+        "information-security-mathematics-009:r2813-3206",
+        "information-security-mathematics-009:r3269-3362",
+        "information-security-mathematics-009:r3425-3886",
+        "information-security-mathematics-009:r3888-3989",
+        "information-security-mathematics-009:r4052-4259",
+        "information-security-mathematics-009:r4322-4413",
+        "information-security-mathematics-009:r4476-4547",
+        "information-security-mathematics-009:r4610-4706",
+        "information-security-mathematics-009:r4769-4806",
+        "information-security-mathematics-009:r4869-4899"
+      ],
+      "course_id": "information_security_mathematics",
+      "document_role": "past_exam",
+      "locator_type": "none",
+      "output_md": "information_security_mathematics/information-security-mathematics-009.md",
+      "source_id": "information-security-mathematics-009",
+      "source_title": "信息安全数学基础试卷-B",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/information_security_mathematics/assets/information-security-mathematics-010/page-001.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-010/page-002.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-010/page-003.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-010/page-004.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-010/page-005.jpg",
+        "assets/information_security_mathematics/assets/information-security-mathematics-010/page-006.jpg"
+      ],
+      "chunk_ids": [
+        "information-security-mathematics-010:r3-7",
+        "information-security-mathematics-010:r27-100",
+        "information-security-mathematics-010:r120-193",
+        "information-security-mathematics-010:r213-286",
+        "information-security-mathematics-010:r306-379",
+        "information-security-mathematics-010:r399-472",
+        "information-security-mathematics-010:r492-565"
+      ],
+      "course_id": "information_security_mathematics",
+      "document_role": "past_exam_answer",
+      "locator_type": "page",
+      "output_md": "information_security_mathematics/information-security-mathematics-010.md",
+      "source_id": "information-security-mathematics-010",
+      "source_title": "试卷答案",
+      "year": null
+    }
+  ],
+  "statistics": {
+    "chunk_count": 178,
+    "question_count": 64,
+    "source_count": 10
+  },
+  "workflow_version": "workflow-contract-v1"
+}

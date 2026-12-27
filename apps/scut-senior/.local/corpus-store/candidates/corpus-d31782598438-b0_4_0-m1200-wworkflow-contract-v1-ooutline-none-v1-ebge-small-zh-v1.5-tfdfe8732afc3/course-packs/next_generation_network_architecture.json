@@ -1,0 +1,246 @@
+{
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "next_generation_network_architecture",
+  "course_pack_version": "course-pack-next_generation_network_architecture-d31782598438-b0_4_0-wworkflow-contract-v1-ooutline-none-v1",
+  "heading_index": [
+    {
+      "chunk_ids": [
+        "next-generation-network-architecture-001:r3-14"
+      ],
+      "heading_path": [
+        "天地一体化网络最终版2"
+      ],
+      "source_ids": [
+        "next-generation-network-architecture-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "next-generation-network-architecture-001:r3560-3711"
+      ],
+      "heading_path": [
+        "天地一体化网络最终版2",
+        "Part 4:（于智远）"
+      ],
+      "source_ids": [
+        "next-generation-network-architecture-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "next-generation-network-architecture-001:r4345-4429",
+        "next-generation-network-architecture-001:r4451-4778",
+        "next-generation-network-architecture-001:r4800-5029",
+        "next-generation-network-architecture-001:r5051-5188",
+        "next-generation-network-architecture-001:r5210-5463"
+      ],
+      "heading_path": [
+        "天地一体化网络最终版2",
+        "Part 5:(张晨）"
+      ],
+      "source_ids": [
+        "next-generation-network-architecture-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "next-generation-network-architecture-001:r5836-6002",
+        "next-generation-network-architecture-001:r6024-6396",
+        "next-generation-network-architecture-001:r6418-6624",
+        "next-generation-network-architecture-001:r6646-6908"
+      ],
+      "heading_path": [
+        "天地一体化网络最终版2",
+        "国际合作与空间环境问题"
+      ],
+      "source_ids": [
+        "next-generation-network-architecture-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "next-generation-network-architecture-001:r3751-3972",
+        "next-generation-network-architecture-001:r4012-4307"
+      ],
+      "heading_path": [
+        "天地一体化网络最终版2",
+        "天地一体化架构主要应用场景"
+      ],
+      "source_ids": [
+        "next-generation-network-architecture-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "next-generation-network-architecture-001:r51-107",
+        "next-generation-network-architecture-001:r128-321",
+        "next-generation-network-architecture-001:r342-543",
+        "next-generation-network-architecture-001:r564-684",
+        "next-generation-network-architecture-001:r705-842",
+        "next-generation-network-architecture-001:r863-1032",
+        "next-generation-network-architecture-001:r1053-1481",
+        "next-generation-network-architecture-001:r1482-1523",
+        "next-generation-network-architecture-001:r1544-1882",
+        "next-generation-network-architecture-001:r1883-1946",
+        "next-generation-network-architecture-001:r1967-2148",
+        "next-generation-network-architecture-001:r2149-2289",
+        "next-generation-network-architecture-001:r2311-2603",
+        "next-generation-network-architecture-001:r2604-2659",
+        "next-generation-network-architecture-001:r2681-2862",
+        "next-generation-network-architecture-001:r2884-3007",
+        "next-generation-network-architecture-001:r3029-3155",
+        "next-generation-network-architecture-001:r3177-3318",
+        "next-generation-network-architecture-001:r3340-3522"
+      ],
+      "heading_path": [
+        "天地一体化网络最终版2",
+        "天地一体化网络研究报告"
+      ],
+      "source_ids": [
+        "next-generation-network-architecture-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "next-generation-network-architecture-001:r7232-7452",
+        "next-generation-network-architecture-001:r7474-7676"
+      ],
+      "heading_path": [
+        "天地一体化网络最终版2",
+        "摘自张晓凯，郭道省，张邦宁（中国人民解放军陆军工程大学，江苏 南京 210007）《空天地一体化网络研究现状与新技术的应用展望》"
+      ],
+      "source_ids": [
+        "next-generation-network-architecture-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "next-generation-network-architecture-001:r5496-5798"
+      ],
+      "heading_path": [
+        "天地一体化网络最终版2",
+        "网络安全问题"
+      ],
+      "source_ids": [
+        "next-generation-network-architecture-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "next-generation-network-architecture-001:r6940-6963",
+        "next-generation-network-architecture-001:r6985-7141"
+      ],
+      "heading_path": [
+        "天地一体化网络最终版2",
+        "谢谢观看！"
+      ],
+      "source_ids": [
+        "next-generation-network-architecture-001"
+      ]
+    }
+  ],
+  "outline_version": "outline-none-v1",
+  "questions": [],
+  "schema_version": "course-pack-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "sources": [
+    {
+      "assets": [
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-001.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-002.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-003.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-004.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-005.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-006.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-007.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-008.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-009.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-010.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-011.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-012.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-013.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-014.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-015.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-016.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-017.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-018.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-019.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-020.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-021.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-022.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-023.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-024.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-025.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-026.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-027.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-028.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-029.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-030.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-031.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-032.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-033.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-034.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-035.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-036.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-037.jpg",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-038.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-039.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-040.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-041.png",
+        "assets/next_generation_network_architecture/assets/next-generation-network-architecture-001/image-042.png"
+      ],
+      "chunk_ids": [
+        "next-generation-network-architecture-001:r3-14",
+        "next-generation-network-architecture-001:r51-107",
+        "next-generation-network-architecture-001:r128-321",
+        "next-generation-network-architecture-001:r342-543",
+        "next-generation-network-architecture-001:r564-684",
+        "next-generation-network-architecture-001:r705-842",
+        "next-generation-network-architecture-001:r863-1032",
+        "next-generation-network-architecture-001:r1053-1481",
+        "next-generation-network-architecture-001:r1482-1523",
+        "next-generation-network-architecture-001:r1544-1882",
+        "next-generation-network-architecture-001:r1883-1946",
+        "next-generation-network-architecture-001:r1967-2148",
+        "next-generation-network-architecture-001:r2149-2289",
+        "next-generation-network-architecture-001:r2311-2603",
+        "next-generation-network-architecture-001:r2604-2659",
+        "next-generation-network-architecture-001:r2681-2862",
+        "next-generation-network-architecture-001:r2884-3007",
+        "next-generation-network-architecture-001:r3029-3155",
+        "next-generation-network-architecture-001:r3177-3318",
+        "next-generation-network-architecture-001:r3340-3522",
+        "next-generation-network-architecture-001:r3560-3711",
+        "next-generation-network-architecture-001:r3751-3972",
+        "next-generation-network-architecture-001:r4012-4307",
+        "next-generation-network-architecture-001:r4345-4429",
+        "next-generation-network-architecture-001:r4451-4778",
+        "next-generation-network-architecture-001:r4800-5029",
+        "next-generation-network-architecture-001:r5051-5188",
+        "next-generation-network-architecture-001:r5210-5463",
+        "next-generation-network-architecture-001:r5496-5798",
+        "next-generation-network-architecture-001:r5836-6002",
+        "next-generation-network-architecture-001:r6024-6396",
+        "next-generation-network-architecture-001:r6418-6624",
+        "next-generation-network-architecture-001:r6646-6908",
+        "next-generation-network-architecture-001:r6940-6963",
+        "next-generation-network-architecture-001:r6985-7141",
+        "next-generation-network-architecture-001:r7232-7452",
+        "next-generation-network-architecture-001:r7474-7676"
+      ],
+      "course_id": "next_generation_network_architecture",
+      "document_role": "note",
+      "locator_type": "slide",
+      "output_md": "next_generation_network_architecture/next-generation-network-architecture-001.md",
+      "source_id": "next-generation-network-architecture-001",
+      "source_title": "天地一体化网络最终版2",
+      "year": null
+    }
+  ],
+  "statistics": {
+    "chunk_count": 37,
+    "question_count": 0,
+    "source_count": 1
+  },
+  "workflow_version": "workflow-contract-v1"
+}

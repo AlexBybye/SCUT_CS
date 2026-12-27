@@ -1,0 +1,3191 @@
+{
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "data_structure",
+  "course_pack_version": "course-pack-data_structure-d31782598438-b0_4_0-wworkflow-contract-v1-ooutline-none-v1",
+  "heading_index": [
+    {
+      "chunk_ids": [
+        "data-structure-035:r8-239",
+        "data-structure-035:r241-428",
+        "data-structure-035:r430-810",
+        "data-structure-035:r812-1134",
+        "data-structure-035:r1136-1542",
+        "data-structure-035:r1547-1982",
+        "data-structure-035:r1986-2151"
+      ],
+      "heading_path": [
+        "000"
+      ],
+      "source_ids": [
+        "data-structure-035"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-005:r6-106",
+        "data-structure-005:r107-515",
+        "data-structure-005:r516-615",
+        "data-structure-005:r617-1027",
+        "data-structure-005:r1036-1464",
+        "data-structure-005:r1473-1892",
+        "data-structure-005:r1901-2031",
+        "data-structure-005:r2033-2471",
+        "data-structure-005:r2480-2714",
+        "data-structure-029:r6-435",
+        "data-structure-029:r444-516",
+        "data-structure-029:r517-919",
+        "data-structure-029:r920-1340",
+        "data-structure-029:r1345-1742",
+        "data-structure-029:r1751-1924",
+        "data-structure-029:r1926-2366",
+        "data-structure-029:r2372-2797",
+        "data-structure-029:r2798-3235",
+        "data-structure-029:r3236-3599",
+        "data-structure-029:r3601-3763",
+        "data-structure-030:r6-209",
+        "data-structure-030:r210-500",
+        "data-structure-030:r501-654",
+        "data-structure-030:r655-1075",
+        "data-structure-030:r1076-1498",
+        "data-structure-030:r1499-1889",
+        "data-structure-030:r1889-2311",
+        "data-structure-030:r2312-2701",
+        "data-structure-030:r2702-3128",
+        "data-structure-030:r3129-3505",
+        "data-structure-030:r3505-3884",
+        "data-structure-030:r3885-4301",
+        "data-structure-030:r4302-4722",
+        "data-structure-030:r4723-5127",
+        "data-structure-030:r5128-5385",
+        "data-structure-030:r5386-5739",
+        "data-structure-030:r5740-6139",
+        "data-structure-030:r6140-6544",
+        "data-structure-030:r6545-6807",
+        "data-structure-030:r6808-7227",
+        "data-structure-030:r7228-7643",
+        "data-structure-030:r7644-7968",
+        "data-structure-030:r7969-8252",
+        "data-structure-030:r8252-8562",
+        "data-structure-030:r8562-8994",
+        "data-structure-030:r8995-9415",
+        "data-structure-030:r9416-9850",
+        "data-structure-030:r9851-10262",
+        "data-structure-030:r10263-10679",
+        "data-structure-030:r10680-10889",
+        "data-structure-030:r10890-11316",
+        "data-structure-030:r11317-11626",
+        "data-structure-030:r11627-12040",
+        "data-structure-030:r12041-12371",
+        "data-structure-030:r12373-12604",
+        "data-structure-030:r12605-12938",
+        "data-structure-030:r12939-13275",
+        "data-structure-030:r13276-13707",
+        "data-structure-030:r13708-14125",
+        "data-structure-030:r14126-14548",
+        "data-structure-030:r14549-14974",
+        "data-structure-030:r14975-15414",
+        "data-structure-030:r15416-15804",
+        "data-structure-030:r15806-16211",
+        "data-structure-030:r16212-16601",
+        "data-structure-030:r16602-16992",
+        "data-structure-030:r16993-17355",
+        "data-structure-030:r17356-17765",
+        "data-structure-030:r17766-18072",
+        "data-structure-030:r18073-18412",
+        "data-structure-030:r18413-18767",
+        "data-structure-030:r18768-19192",
+        "data-structure-030:r19193-19631",
+        "data-structure-030:r19632-20062",
+        "data-structure-030:r20063-20383",
+        "data-structure-030:r20384-20732",
+        "data-structure-030:r20733-21163",
+        "data-structure-030:r21164-21584",
+        "data-structure-030:r21585-21965",
+        "data-structure-030:r21966-22392",
+        "data-structure-030:r22393-22810",
+        "data-structure-030:r22811-23231",
+        "data-structure-030:r23232-23606",
+        "data-structure-030:r23607-24038",
+        "data-structure-030:r24039-24404",
+        "data-structure-030:r24406-24804",
+        "data-structure-030:r24805-25020",
+        "data-structure-030:r25021-25266",
+        "data-structure-030:r25267-25551",
+        "data-structure-030:r25552-25972",
+        "data-structure-030:r25973-26317",
+        "data-structure-030:r26318-26756",
+        "data-structure-030:r26757-27158",
+        "data-structure-030:r27159-27575",
+        "data-structure-030:r27576-27885",
+        "data-structure-030:r27886-28322",
+        "data-structure-030:r28323-28750",
+        "data-structure-030:r28751-29153",
+        "data-structure-030:r29154-29578",
+        "data-structure-030:r29579-29758",
+        "data-structure-030:r29760-30191",
+        "data-structure-030:r30192-30600",
+        "data-structure-030:r30601-31037",
+        "data-structure-030:r31038-31472",
+        "data-structure-030:r31473-31868",
+        "data-structure-030:r31869-32305",
+        "data-structure-030:r32307-32655",
+        "data-structure-030:r32656-32996",
+        "data-structure-030:r32997-33239",
+        "data-structure-030:r33240-33640",
+        "data-structure-030:r33641-33949",
+        "data-structure-030:r33950-34369",
+        "data-structure-030:r34370-34803",
+        "data-structure-030:r34804-35086",
+        "data-structure-030:r35087-35436",
+        "data-structure-030:r35438-35851",
+        "data-structure-030:r35852-36070",
+        "data-structure-030:r36071-36474",
+        "data-structure-030:r36475-36910",
+        "data-structure-030:r36911-37342",
+        "data-structure-030:r37343-37762",
+        "data-structure-030:r37763-38160",
+        "data-structure-030:r38162-38598",
+        "data-structure-030:r38599-38907",
+        "data-structure-030:r38908-39346",
+        "data-structure-030:r39347-39777",
+        "data-structure-030:r39778-40205",
+        "data-structure-030:r40206-40575",
+        "data-structure-030:r40576-41013",
+        "data-structure-030:r41014-41446",
+        "data-structure-030:r41447-41885",
+        "data-structure-030:r41886-42258",
+        "data-structure-030:r42260-42686",
+        "data-structure-030:r42687-43044",
+        "data-structure-030:r43045-43416",
+        "data-structure-030:r43417-43722",
+        "data-structure-030:r43723-43904",
+        "data-structure-030:r43905-44342",
+        "data-structure-030:r44343-44692",
+        "data-structure-030:r44693-45063",
+        "data-structure-030:r45064-45473",
+        "data-structure-030:r45474-45817",
+        "data-structure-030:r45818-46215",
+        "data-structure-030:r46216-46648",
+        "data-structure-030:r46649-46950",
+        "data-structure-030:r46951-47305",
+        "data-structure-030:r47306-47685",
+        "data-structure-030:r47686-48123",
+        "data-structure-030:r48124-48528",
+        "data-structure-030:r48529-48954",
+        "data-structure-030:r48955-49337",
+        "data-structure-030:r49338-49679",
+        "data-structure-030:r49680-50114",
+        "data-structure-030:r50115-50542",
+        "data-structure-030:r50543-50979",
+        "data-structure-030:r50981-51241",
+        "data-structure-030:r51242-51622",
+        "data-structure-030:r51623-52056",
+        "data-structure-030:r52057-52493",
+        "data-structure-030:r52494-52838",
+        "data-structure-030:r52839-53113",
+        "data-structure-030:r53114-53509",
+        "data-structure-030:r53510-53920",
+        "data-structure-030:r53921-54350",
+        "data-structure-030:r54351-54735",
+        "data-structure-030:r54736-55097",
+        "data-structure-030:r55098-55509",
+        "data-structure-030:r55510-55926",
+        "data-structure-030:r55927-56342",
+        "data-structure-030:r56343-56673",
+        "data-structure-030:r56674-57087",
+        "data-structure-030:r57088-57470",
+        "data-structure-030:r57471-57725",
+        "data-structure-030:r57726-58145",
+        "data-structure-030:r58146-58508",
+        "data-structure-030:r58509-58932",
+        "data-structure-030:r58933-59060"
+      ],
+      "heading_path": [
+        "1"
+      ],
+      "source_ids": [
+        "data-structure-005",
+        "data-structure-029",
+        "data-structure-030"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-006:r6-421",
+        "data-structure-006:r422-573"
+      ],
+      "heading_path": [
+        "2"
+      ],
+      "source_ids": [
+        "data-structure-006"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r20-130",
+        "data-structure-010:r132-155",
+        "data-structure-010:r157-171",
+        "data-structure-010:r173-451",
+        "data-structure-010:r453-516",
+        "data-structure-010:r518-708",
+        "data-structure-010:r710-880",
+        "data-structure-010:r882-1197",
+        "data-structure-010:r1199-1663",
+        "data-structure-010:r1665-2141",
+        "data-structure-010:r2143-2387",
+        "data-structure-010:r2389-2731",
+        "data-structure-010:r2733-3083",
+        "data-structure-010:r3085-3326",
+        "data-structure-010:r3328-3774",
+        "data-structure-010:r3818-4505",
+        "data-structure-010:r4512-5195",
+        "data-structure-010:r5197-5633",
+        "data-structure-010:r5677-5778",
+        "data-structure-010:r5822-5937",
+        "data-structure-010:r5981-6661",
+        "data-structure-010:r6662-6711",
+        "data-structure-010:r6713-7399",
+        "data-structure-010:r7400-7560",
+        "data-structure-010:r7562-8198",
+        "data-structure-010:r8199-8506",
+        "data-structure-010:r8508-9192",
+        "data-structure-010:r9194-9250",
+        "data-structure-010:r9252-9672",
+        "data-structure-010:r9674-9784",
+        "data-structure-010:r9828-9871"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "source_ids": [
+        "data-structure-010"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r19-124",
+        "data-structure-011:r126-150",
+        "data-structure-011:r152-166",
+        "data-structure-011:r168-446",
+        "data-structure-011:r448-511",
+        "data-structure-011:r513-674",
+        "data-structure-011:r676-864",
+        "data-structure-011:r866-1174",
+        "data-structure-011:r1176-1359",
+        "data-structure-011:r1361-1605",
+        "data-structure-011:r1607-1865",
+        "data-structure-011:r1909-2579",
+        "data-structure-011:r2580-3245",
+        "data-structure-011:r3246-3368",
+        "data-structure-011:r3412-4100",
+        "data-structure-011:r4102-4731",
+        "data-structure-011:r4732-5405",
+        "data-structure-011:r5407-5798",
+        "data-structure-011:r5799-6480",
+        "data-structure-011:r6481-7144",
+        "data-structure-011:r7146-7771",
+        "data-structure-011:r7772-8079",
+        "data-structure-011:r8081-8760",
+        "data-structure-011:r8762-9373"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "source_ids": [
+        "data-structure-011"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-012:r17-119",
+        "data-structure-012:r121-144",
+        "data-structure-012:r146-160",
+        "data-structure-012:r162-440",
+        "data-structure-012:r442-1147",
+        "data-structure-012:r1149-1595",
+        "data-structure-012:r1639-2371",
+        "data-structure-012:r2373-3089",
+        "data-structure-012:r3091-3843",
+        "data-structure-012:r3845-4535",
+        "data-structure-012:r4537-4688",
+        "data-structure-012:r4731-4780",
+        "data-structure-012:r4823-5552",
+        "data-structure-012:r5554-6280",
+        "data-structure-012:r6281-7006"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷A"
+      ],
+      "source_ids": [
+        "data-structure-012"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-013:r17-119",
+        "data-structure-013:r121-144",
+        "data-structure-013:r146-160",
+        "data-structure-013:r162-440",
+        "data-structure-013:r442-505",
+        "data-structure-013:r507-776",
+        "data-structure-013:r820-1560",
+        "data-structure-013:r1562-2248",
+        "data-structure-013:r2250-3002",
+        "data-structure-013:r3003-3441",
+        "data-structure-013:r3484-3533",
+        "data-structure-013:r3576-4313",
+        "data-structure-013:r4315-5052",
+        "data-structure-013:r5054-5795",
+        "data-structure-013:r5797-6043"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷B"
+      ],
+      "source_ids": [
+        "data-structure-013"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-014:r19-124",
+        "data-structure-014:r126-150",
+        "data-structure-014:r152-166",
+        "data-structure-014:r168-465",
+        "data-structure-014:r467-530",
+        "data-structure-014:r532-693",
+        "data-structure-014:r695-882",
+        "data-structure-014:r884-1193",
+        "data-structure-014:r1195-1379",
+        "data-structure-014:r1381-1636",
+        "data-structure-014:r1680-2312",
+        "data-structure-014:r2313-2913",
+        "data-structure-014:r2915-3348",
+        "data-structure-014:r3392-4080",
+        "data-structure-014:r4082-4766",
+        "data-structure-014:r4767-5375",
+        "data-structure-014:r5376-5823",
+        "data-structure-014:r5825-6513",
+        "data-structure-014:r6515-7210",
+        "data-structure-014:r7212-7892",
+        "data-structure-014:r7893-8561",
+        "data-structure-014:r8562-9093",
+        "data-structure-014:r9095-9787",
+        "data-structure-014:r9789-9811"
+      ],
+      "heading_path": [
+        "2016数据结构试卷A及答案"
+      ],
+      "source_ids": [
+        "data-structure-014"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r19-173",
+        "data-structure-015:r175-198",
+        "data-structure-015:r200-214",
+        "data-structure-015:r216-490",
+        "data-structure-015:r492-555",
+        "data-structure-015:r557-890",
+        "data-structure-015:r892-1225",
+        "data-structure-015:r1227-1712",
+        "data-structure-015:r1714-1864",
+        "data-structure-015:r1866-2119",
+        "data-structure-015:r2121-2373",
+        "data-structure-015:r2375-2747",
+        "data-structure-015:r2749-2980",
+        "data-structure-015:r2982-3111",
+        "data-structure-015:r3113-3332",
+        "data-structure-015:r3334-3582",
+        "data-structure-015:r3584-4032",
+        "data-structure-015:r4034-4553",
+        "data-structure-015:r4555-4812",
+        "data-structure-015:r4814-5007",
+        "data-structure-015:r5009-5172",
+        "data-structure-015:r5174-5217",
+        "data-structure-015:r5219-5399",
+        "data-structure-015:r5401-5521",
+        "data-structure-015:r5523-5970",
+        "data-structure-015:r5972-6310",
+        "data-structure-015:r6312-6385",
+        "data-structure-015:r6387-6422",
+        "data-structure-015:r6424-6535",
+        "data-structure-015:r6537-6672",
+        "data-structure-015:r6674-7067",
+        "data-structure-015:r7069-7265",
+        "data-structure-015:r7267-7813",
+        "data-structure-015:r7815-8301",
+        "data-structure-015:r8303-8532",
+        "data-structure-015:r8534-8733",
+        "data-structure-015:r8735-9201",
+        "data-structure-015:r9203-9884",
+        "data-structure-015:r9886-9926",
+        "data-structure-015:r9928-10582",
+        "data-structure-015:r10584-11059",
+        "data-structure-015:r11061-11396",
+        "data-structure-015:r11398-12087"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "source_ids": [
+        "data-structure-015"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-016:r3-14",
+        "data-structure-016:r34-432"
+      ],
+      "heading_path": [
+        "2023 级 数据结构"
+      ],
+      "source_ids": [
+        "data-structure-016"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r28-52",
+        "data-structure-017:r54-120",
+        "data-structure-017:r122-162",
+        "data-structure-017:r206-214",
+        "data-structure-017:r258-266",
+        "data-structure-017:r310-332",
+        "data-structure-017:r376-386",
+        "data-structure-017:r430-531",
+        "data-structure-017:r574-641",
+        "data-structure-017:r684-947",
+        "data-structure-017:r990-1386",
+        "data-structure-017:r1430-1512",
+        "data-structure-017:r1556-1687",
+        "data-structure-017:r1732-2393",
+        "data-structure-017:r2395-2590"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "source_ids": [
+        "data-structure-017"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-018:r19-397",
+        "data-structure-018:r399-520",
+        "data-structure-018:r522-671",
+        "data-structure-018:r673-1311",
+        "data-structure-018:r1313-1657",
+        "data-structure-018:r1659-1734",
+        "data-structure-018:r1736-2367",
+        "data-structure-018:r2368-2538",
+        "data-structure-018:r2540-2724",
+        "data-structure-018:r2726-2977",
+        "data-structure-018:r2979-3147",
+        "data-structure-018:r3149-3465",
+        "data-structure-018:r3467-3802",
+        "data-structure-018:r3804-3904",
+        "data-structure-018:r3906-4021",
+        "data-structure-018:r4023-4233",
+        "data-structure-018:r4235-4530",
+        "data-structure-018:r4532-5167",
+        "data-structure-018:r5169-5579"
+      ],
+      "heading_path": [
+        "2023-A-数据结构-初稿"
+      ],
+      "source_ids": [
+        "data-structure-018"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-019:r3-15",
+        "data-structure-019:r35-56",
+        "data-structure-019:r58-72",
+        "data-structure-019:r74-82",
+        "data-structure-019:r84-92",
+        "data-structure-019:r94-99",
+        "data-structure-019:r101-153",
+        "data-structure-019:r155-195",
+        "data-structure-019:r197-240",
+        "data-structure-019:r242-277",
+        "data-structure-019:r279-389"
+      ],
+      "heading_path": [
+        "2023级数据结构回忆版"
+      ],
+      "source_ids": [
+        "data-structure-019"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-020:r16-394",
+        "data-structure-020:r396-517",
+        "data-structure-020:r519-1077",
+        "data-structure-020:r1079-1584",
+        "data-structure-020:r1586-1938",
+        "data-structure-020:r1940-2549",
+        "data-structure-020:r2551-2735",
+        "data-structure-020:r2737-3372",
+        "data-structure-020:r3374-3510",
+        "data-structure-020:r3512-3644",
+        "data-structure-020:r3646-3892",
+        "data-structure-020:r3894-4100",
+        "data-structure-020:r4102-4290",
+        "data-structure-020:r4292-4407",
+        "data-structure-020:r4409-4737",
+        "data-structure-020:r4739-5187",
+        "data-structure-020:r5189-5830",
+        "data-structure-020:r5832-5963",
+        "data-structure-020:r5965-6338",
+        "data-structure-020:r6340-6479",
+        "data-structure-020:r6481-6674"
+      ],
+      "heading_path": [
+        "2024-A-数据结构"
+      ],
+      "source_ids": [
+        "data-structure-020"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-021:r16-402",
+        "data-structure-021:r404-525",
+        "data-structure-021:r527-1187",
+        "data-structure-021:r1188-1629",
+        "data-structure-021:r1631-2206",
+        "data-structure-021:r2208-2854",
+        "data-structure-021:r2855-2894",
+        "data-structure-021:r2896-3080",
+        "data-structure-021:r3082-3714",
+        "data-structure-021:r3716-3912",
+        "data-structure-021:r3914-4416",
+        "data-structure-021:r4418-4533",
+        "data-structure-021:r4535-4794",
+        "data-structure-021:r4796-5059",
+        "data-structure-021:r5061-5485",
+        "data-structure-021:r5487-6153",
+        "data-structure-021:r6155-6638",
+        "data-structure-021:r6640-7165",
+        "data-structure-021:r7167-7404",
+        "data-structure-021:r7406-7550",
+        "data-structure-021:r7552-7965"
+      ],
+      "heading_path": [
+        "2024-B-数据结构"
+      ],
+      "source_ids": [
+        "data-structure-021"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-022:r18-257",
+        "data-structure-022:r259-349",
+        "data-structure-022:r351-399",
+        "data-structure-022:r401-529",
+        "data-structure-022:r531-736",
+        "data-structure-022:r738-936",
+        "data-structure-022:r938-1321",
+        "data-structure-022:r1323-1507",
+        "data-structure-022:r1509-1641",
+        "data-structure-022:r1643-1805",
+        "data-structure-022:r1807-2191",
+        "data-structure-022:r2193-2436",
+        "data-structure-022:r2438-2627",
+        "data-structure-022:r2629-2828",
+        "data-structure-022:r2830-2966",
+        "data-structure-022:r2968-3420",
+        "data-structure-022:r3422-3869",
+        "data-structure-022:r3871-4075"
+      ],
+      "heading_path": [
+        "2025-A（辅修班卷子）"
+      ],
+      "source_ids": [
+        "data-structure-022"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-007:r6-439",
+        "data-structure-007:r440-874",
+        "data-structure-007:r875-1298",
+        "data-structure-007:r1299-1703",
+        "data-structure-007:r1704-2140",
+        "data-structure-007:r2142-2145"
+      ],
+      "heading_path": [
+        "3"
+      ],
+      "source_ids": [
+        "data-structure-007"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-008:r6-406",
+        "data-structure-008:r407-815",
+        "data-structure-008:r816-1249",
+        "data-structure-008:r1250-1647",
+        "data-structure-008:r1648-2051",
+        "data-structure-008:r2052-2475",
+        "data-structure-008:r2476-2901",
+        "data-structure-008:r2902-3133"
+      ],
+      "heading_path": [
+        "4"
+      ],
+      "source_ids": [
+        "data-structure-008"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-033:r8-443",
+        "data-structure-033:r444-835",
+        "data-structure-033:r836-1253",
+        "data-structure-033:r1254-1671",
+        "data-structure-033:r1672-2093",
+        "data-structure-033:r2094-2153"
+      ],
+      "heading_path": [
+        "BST"
+      ],
+      "source_ids": [
+        "data-structure-033"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-031:r19-316",
+        "data-structure-031:r317-715",
+        "data-structure-031:r728-1076",
+        "data-structure-031:r1077-1312",
+        "data-structure-031:r1313-1516",
+        "data-structure-031:r1518-1945",
+        "data-structure-031:r1958-2369",
+        "data-structure-031:r2382-2668"
+      ],
+      "heading_path": [
+        "BST OOperation"
+      ],
+      "source_ids": [
+        "data-structure-031"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-032:r18-298",
+        "data-structure-032:r300-556",
+        "data-structure-032:r558-827",
+        "data-structure-032:r829-1038",
+        "data-structure-032:r1040-1243",
+        "data-structure-032:r1245-1668",
+        "data-structure-032:r1677-2069",
+        "data-structure-032:r2082-2255"
+      ],
+      "heading_path": [
+        "BST operation"
+      ],
+      "source_ids": [
+        "data-structure-032"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-009:r23-35"
+      ],
+      "heading_path": [
+        "ConsoleApplication"
+      ],
+      "source_ids": [
+        "data-structure-009"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-003:r13-450",
+        "data-structure-003:r451-891",
+        "data-structure-003:r892-1327",
+        "data-structure-003:r1328-1743",
+        "data-structure-003:r1744-2149",
+        "data-structure-003:r2150-2590",
+        "data-structure-003:r2591-3028",
+        "data-structure-003:r3029-3448",
+        "data-structure-003:r3449-3679"
+      ],
+      "heading_path": [
+        "contrary"
+      ],
+      "source_ids": [
+        "data-structure-003"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-034:r17-454",
+        "data-structure-034:r455-885",
+        "data-structure-034:r886-1321",
+        "data-structure-034:r1322-1732"
+      ],
+      "heading_path": [
+        "print a tree"
+      ],
+      "source_ids": [
+        "data-structure-034"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-004:r16-177",
+        "data-structure-004:r178-614",
+        "data-structure-004:r620-1041",
+        "data-structure-004:r1054-1476",
+        "data-structure-004:r1477-1532",
+        "data-structure-004:r1534-1956",
+        "data-structure-004:r1961-2319",
+        "data-structure-004:r2328-2603"
+      ],
+      "heading_path": [
+        "sort_faster"
+      ],
+      "source_ids": [
+        "data-structure-004"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-002:r15-452",
+        "data-structure-002:r453-891",
+        "data-structure-002:r892-1083"
+      ],
+      "heading_path": [
+        "sort_times"
+      ],
+      "source_ids": [
+        "data-structure-002"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-023:r10-446",
+        "data-structure-023:r455-855",
+        "data-structure-023:r864-953",
+        "data-structure-023:r955-1385",
+        "data-structure-023:r1387-1820",
+        "data-structure-023:r1825-2236",
+        "data-structure-023:r2247-2595",
+        "data-structure-023:r2597-2784",
+        "data-structure-023:r2786-3174",
+        "data-structure-023:r3176-3498",
+        "data-structure-023:r3500-3933",
+        "data-structure-023:r3938-4349",
+        "data-structure-023:r4360-4600"
+      ],
+      "heading_path": [
+        "作业及分析"
+      ],
+      "source_ids": [
+        "data-structure-023"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-001:r22-664",
+        "data-structure-001:r666-1119",
+        "data-structure-001:r1121-1280",
+        "data-structure-001:r1282-1531",
+        "data-structure-001:r1533-1927",
+        "data-structure-001:r1929-2356",
+        "data-structure-001:r2358-2704",
+        "data-structure-001:r2706-3032",
+        "data-structure-001:r3034-3224",
+        "data-structure-001:r3226-3369",
+        "data-structure-001:r3371-3460"
+      ],
+      "heading_path": [
+        "关于二分双数组—冒泡排序算法的研究"
+      ],
+      "source_ids": [
+        "data-structure-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-024:r3-34",
+        "data-structure-024:r54-498",
+        "data-structure-024:r500-763",
+        "data-structure-024:r783-1224",
+        "data-structure-024:r1226-1496",
+        "data-structure-024:r1516-1953",
+        "data-structure-024:r1955-2314",
+        "data-structure-024:r2334-2779",
+        "data-structure-024:r2781-2937",
+        "data-structure-024:r2957-3396",
+        "data-structure-024:r3398-3639",
+        "data-structure-024:r3659-4105",
+        "data-structure-024:r4107-4344"
+      ],
+      "heading_path": [
+        "拷打数据结构AI，并补充知识不足_20241106211930"
+      ],
+      "source_ids": [
+        "data-structure-024"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-025:r9-64",
+        "data-structure-026:r9-446",
+        "data-structure-026:r447-885",
+        "data-structure-026:r886-1322",
+        "data-structure-026:r1323-1761",
+        "data-structure-026:r1762-2200",
+        "data-structure-026:r2201-2639",
+        "data-structure-026:r2640-3077",
+        "data-structure-026:r3078-3516",
+        "data-structure-026:r3517-3954",
+        "data-structure-026:r3955-4394",
+        "data-structure-026:r4395-4832",
+        "data-structure-026:r4833-5272",
+        "data-structure-026:r5273-5710",
+        "data-structure-026:r5711-6150",
+        "data-structure-026:r6151-6588",
+        "data-structure-026:r6589-7025",
+        "data-structure-026:r7026-7463",
+        "data-structure-026:r7464-7901",
+        "data-structure-026:r7902-8338",
+        "data-structure-026:r8339-8776",
+        "data-structure-026:r8777-8979",
+        "data-structure-026:r8980-9418",
+        "data-structure-026:r9419-9856",
+        "data-structure-026:r9857-10294",
+        "data-structure-026:r10295-10732",
+        "data-structure-026:r10733-11172",
+        "data-structure-026:r11173-11610",
+        "data-structure-026:r11611-12049",
+        "data-structure-026:r12050-12486",
+        "data-structure-026:r12487-12926",
+        "data-structure-026:r12927-13365",
+        "data-structure-026:r13366-13804",
+        "data-structure-026:r13805-14243",
+        "data-structure-026:r14244-14681",
+        "data-structure-026:r14682-15117",
+        "data-structure-026:r15118-15555",
+        "data-structure-026:r15556-15992",
+        "data-structure-026:r15993-16430",
+        "data-structure-026:r16431-16868",
+        "data-structure-026:r16869-17305",
+        "data-structure-026:r17306-17743",
+        "data-structure-026:r17744-17974"
+      ],
+      "heading_path": [
+        "测试结果"
+      ],
+      "source_ids": [
+        "data-structure-025",
+        "data-structure-026"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "data-structure-027:r18-73",
+        "data-structure-028:r18-73"
+      ],
+      "heading_path": [
+        "测试结果3（200000）"
+      ],
+      "source_ids": [
+        "data-structure-027",
+        "data-structure-028"
+      ]
+    }
+  ],
+  "outline_version": "outline-none-v1",
+  "questions": [
+    {
+      "chunk_ids": [
+        "data-structure-010:r518-708"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q1",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r3328-3774"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q10",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r710-880"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q2",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r882-1197"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q3",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r1199-1663"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q4",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r1665-2141"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q5",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r2143-2387"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q6",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r2389-2731"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q7",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r2733-3083"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q8",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r3085-3326"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q9",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r3818-4505",
+        "data-structure-010:r4512-5195",
+        "data-structure-010:r5197-5633"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-010-Q1",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r5677-5778"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-010-Q2",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r5822-5937"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-010-Q3",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r5981-6661",
+        "data-structure-010:r6662-6711",
+        "data-structure-010:r6713-7399",
+        "data-structure-010:r7400-7560",
+        "data-structure-010:r7562-8198",
+        "data-structure-010:r8199-8506",
+        "data-structure-010:r8508-9192",
+        "data-structure-010:r9194-9250",
+        "data-structure-010:r9252-9672",
+        "data-structure-010:r9674-9784"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-010-Q4",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r9828-9871"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-010-Q5",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r132-155"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q2",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r157-171"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q3",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-010:r173-451"
+      ],
+      "heading_path": [
+        "2011级数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q4",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r513-674"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q1",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r676-864"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q2",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r866-1174"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q3",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r1176-1359"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q4",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r1361-1605"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q5",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r1607-1865"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q6",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r1909-2579",
+        "data-structure-011:r2580-3245",
+        "data-structure-011:r3246-3368"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-011-Q1",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r3412-4100",
+        "data-structure-011:r4102-4731",
+        "data-structure-011:r4732-5405",
+        "data-structure-011:r5407-5798",
+        "data-structure-011:r5799-6480",
+        "data-structure-011:r6481-7144",
+        "data-structure-011:r7146-7771",
+        "data-structure-011:r7772-8079",
+        "data-structure-011:r8081-8760",
+        "data-structure-011:r8762-9373"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-011-Q2",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r126-150"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q2",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r152-166"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q3",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-011:r168-446"
+      ],
+      "heading_path": [
+        "2012数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q4",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-012:r1639-2371",
+        "data-structure-012:r2373-3089",
+        "data-structure-012:r3091-3843",
+        "data-structure-012:r3845-4535",
+        "data-structure-012:r4537-4688"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-012-Q1",
+      "source_id": "data-structure-012",
+      "source_title": "2015级数据结构试卷A"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-012:r4731-4780"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-012-Q2",
+      "source_id": "data-structure-012",
+      "source_title": "2015级数据结构试卷A"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-012:r4823-5552",
+        "data-structure-012:r5554-6280",
+        "data-structure-012:r6281-7006"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-012-Q3",
+      "source_id": "data-structure-012",
+      "source_title": "2015级数据结构试卷A"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-012:r442-1147",
+        "data-structure-012:r1149-1595"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q1",
+      "source_id": "data-structure-012",
+      "source_title": "2015级数据结构试卷A"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-012:r121-144"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q2",
+      "source_id": "data-structure-012",
+      "source_title": "2015级数据结构试卷A"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-012:r146-160"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q3",
+      "source_id": "data-structure-012",
+      "source_title": "2015级数据结构试卷A"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-012:r162-440"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷A"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q4",
+      "source_id": "data-structure-012",
+      "source_title": "2015级数据结构试卷A"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-013:r507-776"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q1",
+      "source_id": "data-structure-013",
+      "source_title": "2015级数据结构试卷B"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-013:r820-1560",
+        "data-structure-013:r1562-2248",
+        "data-structure-013:r2250-3002",
+        "data-structure-013:r3003-3441"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-013-Q1",
+      "source_id": "data-structure-013",
+      "source_title": "2015级数据结构试卷B"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-013:r3484-3533"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-013-Q2",
+      "source_id": "data-structure-013",
+      "source_title": "2015级数据结构试卷B"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-013:r3576-4313",
+        "data-structure-013:r4315-5052",
+        "data-structure-013:r5054-5795",
+        "data-structure-013:r5797-6043"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-013-Q3",
+      "source_id": "data-structure-013",
+      "source_title": "2015级数据结构试卷B"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-013:r121-144"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q2",
+      "source_id": "data-structure-013",
+      "source_title": "2015级数据结构试卷B"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-013:r146-160"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q3",
+      "source_id": "data-structure-013",
+      "source_title": "2015级数据结构试卷B"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-013:r162-440"
+      ],
+      "heading_path": [
+        "2015级数据结构试卷B"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q4",
+      "source_id": "data-structure-013",
+      "source_title": "2015级数据结构试卷B"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-014:r532-693"
+      ],
+      "heading_path": [
+        "2016数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q1",
+      "source_id": "data-structure-014",
+      "source_title": "2016数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-014:r695-882"
+      ],
+      "heading_path": [
+        "2016数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q2",
+      "source_id": "data-structure-014",
+      "source_title": "2016数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-014:r884-1193"
+      ],
+      "heading_path": [
+        "2016数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q3",
+      "source_id": "data-structure-014",
+      "source_title": "2016数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-014:r1195-1379"
+      ],
+      "heading_path": [
+        "2016数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q4",
+      "source_id": "data-structure-014",
+      "source_title": "2016数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-014:r1381-1636"
+      ],
+      "heading_path": [
+        "2016数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q5",
+      "source_id": "data-structure-014",
+      "source_title": "2016数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-014:r1680-2312",
+        "data-structure-014:r2313-2913",
+        "data-structure-014:r2915-3348"
+      ],
+      "heading_path": [
+        "2016数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-014-Q1",
+      "source_id": "data-structure-014",
+      "source_title": "2016数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-014:r3392-4080",
+        "data-structure-014:r4082-4766",
+        "data-structure-014:r4767-5375",
+        "data-structure-014:r5376-5823",
+        "data-structure-014:r5825-6513",
+        "data-structure-014:r6515-7210",
+        "data-structure-014:r7212-7892",
+        "data-structure-014:r7893-8561",
+        "data-structure-014:r8562-9093",
+        "data-structure-014:r9095-9787",
+        "data-structure-014:r9789-9811"
+      ],
+      "heading_path": [
+        "2016数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-014-Q2",
+      "source_id": "data-structure-014",
+      "source_title": "2016数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-014:r126-150"
+      ],
+      "heading_path": [
+        "2016数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q2",
+      "source_id": "data-structure-014",
+      "source_title": "2016数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-014:r152-166"
+      ],
+      "heading_path": [
+        "2016数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q3",
+      "source_id": "data-structure-014",
+      "source_title": "2016数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-014:r168-465"
+      ],
+      "heading_path": [
+        "2016数据结构试卷A及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q4",
+      "source_id": "data-structure-014",
+      "source_title": "2016数据结构试卷A及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r557-890",
+        "data-structure-015:r6387-6422"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q1",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r3113-3332",
+        "data-structure-015:r9928-10582",
+        "data-structure-015:r10584-11059"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q10",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r3334-3582",
+        "data-structure-015:r11061-11396",
+        "data-structure-015:r11398-12087"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q11",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r3584-4032"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q12",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r4034-4553"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q13",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r4555-4812"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q14",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r4814-5007"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q15",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r892-1225",
+        "data-structure-015:r5009-5172",
+        "data-structure-015:r5174-5217",
+        "data-structure-015:r6424-6535",
+        "data-structure-015:r6537-6672"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q2",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r1227-1712",
+        "data-structure-015:r5219-5399",
+        "data-structure-015:r5401-5521"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q3",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r1714-1864",
+        "data-structure-015:r5523-5970",
+        "data-structure-015:r5972-6310"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q4",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r1866-2119",
+        "data-structure-015:r6312-6385"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q5",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r2121-2373",
+        "data-structure-015:r6674-7067",
+        "data-structure-015:r7069-7265"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q6",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r2375-2747",
+        "data-structure-015:r7267-7813",
+        "data-structure-015:r7815-8301"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q7",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r2749-2980",
+        "data-structure-015:r8303-8532",
+        "data-structure-015:r8534-8733"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q8",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r2982-3111",
+        "data-structure-015:r8735-9201",
+        "data-structure-015:r9203-9884",
+        "data-structure-015:r9886-9926"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "choice-q9",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r175-198"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q2",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r200-214"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q3",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-015:r216-490"
+      ],
+      "heading_path": [
+        "2016数据结构试卷B及答案"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "q4",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r206-214"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-017-Q1",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r1556-1687"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-017-Q10",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r1732-2393",
+        "data-structure-017:r2395-2590"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-017-Q11",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r258-266"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-017-Q2",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r310-332"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-017-Q3",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r376-386"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-017-Q4",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r430-531"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-017-Q5",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r574-641"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-017-Q6",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r684-947"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-017-Q7",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r990-1386"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-017-Q8",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷"
+    },
+    {
+      "chunk_ids": [
+        "data-structure-017:r1430-1512"
+      ],
+      "heading_path": [
+        "2023-2024-1-数据结构参考答案-A卷"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "data-structure-017-Q9",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷"
+    }
+  ],
+  "schema_version": "course-pack-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "sources": [
+    {
+      "assets": [
+        "assets/data_structure/assets/data-structure-001/image-001.png",
+        "assets/data_structure/assets/data-structure-001/image-002.png",
+        "assets/data_structure/assets/data-structure-001/image-003.png"
+      ],
+      "chunk_ids": [
+        "data-structure-001:r22-664",
+        "data-structure-001:r666-1119",
+        "data-structure-001:r1121-1280",
+        "data-structure-001:r1282-1531",
+        "data-structure-001:r1533-1927",
+        "data-structure-001:r1929-2356",
+        "data-structure-001:r2358-2704",
+        "data-structure-001:r2706-3032",
+        "data-structure-001:r3034-3224",
+        "data-structure-001:r3226-3369",
+        "data-structure-001:r3371-3460"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-001.md",
+      "source_id": "data-structure-001",
+      "source_title": "关于二分双数组—冒泡排序算法的研究",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-002:r15-452",
+        "data-structure-002:r453-891",
+        "data-structure-002:r892-1083"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-002.md",
+      "source_id": "data-structure-002",
+      "source_title": "sort_times",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-003:r13-450",
+        "data-structure-003:r451-891",
+        "data-structure-003:r892-1327",
+        "data-structure-003:r1328-1743",
+        "data-structure-003:r1744-2149",
+        "data-structure-003:r2150-2590",
+        "data-structure-003:r2591-3028",
+        "data-structure-003:r3029-3448",
+        "data-structure-003:r3449-3679"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-003.md",
+      "source_id": "data-structure-003",
+      "source_title": "contrary",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-004:r16-177",
+        "data-structure-004:r178-614",
+        "data-structure-004:r620-1041",
+        "data-structure-004:r1054-1476",
+        "data-structure-004:r1477-1532",
+        "data-structure-004:r1534-1956",
+        "data-structure-004:r1961-2319",
+        "data-structure-004:r2328-2603"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-004.md",
+      "source_id": "data-structure-004",
+      "source_title": "sort_faster",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-005:r6-106",
+        "data-structure-005:r107-515",
+        "data-structure-005:r516-615",
+        "data-structure-005:r617-1027",
+        "data-structure-005:r1036-1464",
+        "data-structure-005:r1473-1892",
+        "data-structure-005:r1901-2031",
+        "data-structure-005:r2033-2471",
+        "data-structure-005:r2480-2714"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-005.md",
+      "source_id": "data-structure-005",
+      "source_title": "1",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-006:r6-421",
+        "data-structure-006:r422-573"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-006.md",
+      "source_id": "data-structure-006",
+      "source_title": "2",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-007:r6-439",
+        "data-structure-007:r440-874",
+        "data-structure-007:r875-1298",
+        "data-structure-007:r1299-1703",
+        "data-structure-007:r1704-2140",
+        "data-structure-007:r2142-2145"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-007.md",
+      "source_id": "data-structure-007",
+      "source_title": "3",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-008:r6-406",
+        "data-structure-008:r407-815",
+        "data-structure-008:r816-1249",
+        "data-structure-008:r1250-1647",
+        "data-structure-008:r1648-2051",
+        "data-structure-008:r2052-2475",
+        "data-structure-008:r2476-2901",
+        "data-structure-008:r2902-3133"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-008.md",
+      "source_id": "data-structure-008",
+      "source_title": "4",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-009:r23-35"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-009.md",
+      "source_id": "data-structure-009",
+      "source_title": "ConsoleApplication",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-010:r20-130",
+        "data-structure-010:r132-155",
+        "data-structure-010:r157-171",
+        "data-structure-010:r173-451",
+        "data-structure-010:r453-516",
+        "data-structure-010:r518-708",
+        "data-structure-010:r710-880",
+        "data-structure-010:r882-1197",
+        "data-structure-010:r1199-1663",
+        "data-structure-010:r1665-2141",
+        "data-structure-010:r2143-2387",
+        "data-structure-010:r2389-2731",
+        "data-structure-010:r2733-3083",
+        "data-structure-010:r3085-3326",
+        "data-structure-010:r3328-3774",
+        "data-structure-010:r3818-4505",
+        "data-structure-010:r4512-5195",
+        "data-structure-010:r5197-5633",
+        "data-structure-010:r5677-5778",
+        "data-structure-010:r5822-5937",
+        "data-structure-010:r5981-6661",
+        "data-structure-010:r6662-6711",
+        "data-structure-010:r6713-7399",
+        "data-structure-010:r7400-7560",
+        "data-structure-010:r7562-8198",
+        "data-structure-010:r8199-8506",
+        "data-structure-010:r8508-9192",
+        "data-structure-010:r9194-9250",
+        "data-structure-010:r9252-9672",
+        "data-structure-010:r9674-9784",
+        "data-structure-010:r9828-9871"
+      ],
+      "course_id": "data_structure",
+      "document_role": "past_exam_answer",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-010.md",
+      "source_id": "data-structure-010",
+      "source_title": "2011级数据结构试卷A及答案",
+      "year": "2011"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-011:r19-124",
+        "data-structure-011:r126-150",
+        "data-structure-011:r152-166",
+        "data-structure-011:r168-446",
+        "data-structure-011:r448-511",
+        "data-structure-011:r513-674",
+        "data-structure-011:r676-864",
+        "data-structure-011:r866-1174",
+        "data-structure-011:r1176-1359",
+        "data-structure-011:r1361-1605",
+        "data-structure-011:r1607-1865",
+        "data-structure-011:r1909-2579",
+        "data-structure-011:r2580-3245",
+        "data-structure-011:r3246-3368",
+        "data-structure-011:r3412-4100",
+        "data-structure-011:r4102-4731",
+        "data-structure-011:r4732-5405",
+        "data-structure-011:r5407-5798",
+        "data-structure-011:r5799-6480",
+        "data-structure-011:r6481-7144",
+        "data-structure-011:r7146-7771",
+        "data-structure-011:r7772-8079",
+        "data-structure-011:r8081-8760",
+        "data-structure-011:r8762-9373"
+      ],
+      "course_id": "data_structure",
+      "document_role": "past_exam_answer",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-011.md",
+      "source_id": "data-structure-011",
+      "source_title": "2012数据结构试卷A及答案",
+      "year": "2012"
+    },
+    {
+      "assets": [
+        "assets/data_structure/assets/data-structure-012/image-005.png",
+        "assets/data_structure/assets/data-structure-012/image-006.jpeg",
+        "assets/data_structure/assets/data-structure-012/image-007.png"
+      ],
+      "chunk_ids": [
+        "data-structure-012:r17-119",
+        "data-structure-012:r121-144",
+        "data-structure-012:r146-160",
+        "data-structure-012:r162-440",
+        "data-structure-012:r442-1147",
+        "data-structure-012:r1149-1595",
+        "data-structure-012:r1639-2371",
+        "data-structure-012:r2373-3089",
+        "data-structure-012:r3091-3843",
+        "data-structure-012:r3845-4535",
+        "data-structure-012:r4537-4688",
+        "data-structure-012:r4731-4780",
+        "data-structure-012:r4823-5552",
+        "data-structure-012:r5554-6280",
+        "data-structure-012:r6281-7006"
+      ],
+      "course_id": "data_structure",
+      "document_role": "past_exam",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-012.md",
+      "source_id": "data-structure-012",
+      "source_title": "2015级数据结构试卷A",
+      "year": "2015"
+    },
+    {
+      "assets": [
+        "assets/data_structure/assets/data-structure-013/image-005.png",
+        "assets/data_structure/assets/data-structure-013/image-006.png",
+        "assets/data_structure/assets/data-structure-013/image-011.png",
+        "assets/data_structure/assets/data-structure-013/image-012.png"
+      ],
+      "chunk_ids": [
+        "data-structure-013:r17-119",
+        "data-structure-013:r121-144",
+        "data-structure-013:r146-160",
+        "data-structure-013:r162-440",
+        "data-structure-013:r442-505",
+        "data-structure-013:r507-776",
+        "data-structure-013:r820-1560",
+        "data-structure-013:r1562-2248",
+        "data-structure-013:r2250-3002",
+        "data-structure-013:r3003-3441",
+        "data-structure-013:r3484-3533",
+        "data-structure-013:r3576-4313",
+        "data-structure-013:r4315-5052",
+        "data-structure-013:r5054-5795",
+        "data-structure-013:r5797-6043"
+      ],
+      "course_id": "data_structure",
+      "document_role": "past_exam",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-013.md",
+      "source_id": "data-structure-013",
+      "source_title": "2015级数据结构试卷B",
+      "year": "2015"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-014:r19-124",
+        "data-structure-014:r126-150",
+        "data-structure-014:r152-166",
+        "data-structure-014:r168-465",
+        "data-structure-014:r467-530",
+        "data-structure-014:r532-693",
+        "data-structure-014:r695-882",
+        "data-structure-014:r884-1193",
+        "data-structure-014:r1195-1379",
+        "data-structure-014:r1381-1636",
+        "data-structure-014:r1680-2312",
+        "data-structure-014:r2313-2913",
+        "data-structure-014:r2915-3348",
+        "data-structure-014:r3392-4080",
+        "data-structure-014:r4082-4766",
+        "data-structure-014:r4767-5375",
+        "data-structure-014:r5376-5823",
+        "data-structure-014:r5825-6513",
+        "data-structure-014:r6515-7210",
+        "data-structure-014:r7212-7892",
+        "data-structure-014:r7893-8561",
+        "data-structure-014:r8562-9093",
+        "data-structure-014:r9095-9787",
+        "data-structure-014:r9789-9811"
+      ],
+      "course_id": "data_structure",
+      "document_role": "past_exam_answer",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-014.md",
+      "source_id": "data-structure-014",
+      "source_title": "2016数据结构试卷A及答案",
+      "year": "2016"
+    },
+    {
+      "assets": [
+        "assets/data_structure/assets/data-structure-015/image-001.png",
+        "assets/data_structure/assets/data-structure-015/image-006.png",
+        "assets/data_structure/assets/data-structure-015/image-007.png",
+        "assets/data_structure/assets/data-structure-015/image-008.png",
+        "assets/data_structure/assets/data-structure-015/image-009.png",
+        "assets/data_structure/assets/data-structure-015/image-011.png",
+        "assets/data_structure/assets/data-structure-015/image-012.png",
+        "assets/data_structure/assets/data-structure-015/image-013.png",
+        "assets/data_structure/assets/data-structure-015/image-014.png",
+        "assets/data_structure/assets/data-structure-015/image-015.png",
+        "assets/data_structure/assets/data-structure-015/image-016.png",
+        "assets/data_structure/assets/data-structure-015/image-019.png",
+        "assets/data_structure/assets/data-structure-015/image-020.png",
+        "assets/data_structure/assets/data-structure-015/image-021.png",
+        "assets/data_structure/assets/data-structure-015/image-022.png"
+      ],
+      "chunk_ids": [
+        "data-structure-015:r19-173",
+        "data-structure-015:r175-198",
+        "data-structure-015:r200-214",
+        "data-structure-015:r216-490",
+        "data-structure-015:r492-555",
+        "data-structure-015:r557-890",
+        "data-structure-015:r892-1225",
+        "data-structure-015:r1227-1712",
+        "data-structure-015:r1714-1864",
+        "data-structure-015:r1866-2119",
+        "data-structure-015:r2121-2373",
+        "data-structure-015:r2375-2747",
+        "data-structure-015:r2749-2980",
+        "data-structure-015:r2982-3111",
+        "data-structure-015:r3113-3332",
+        "data-structure-015:r3334-3582",
+        "data-structure-015:r3584-4032",
+        "data-structure-015:r4034-4553",
+        "data-structure-015:r4555-4812",
+        "data-structure-015:r4814-5007",
+        "data-structure-015:r5009-5172",
+        "data-structure-015:r5174-5217",
+        "data-structure-015:r5219-5399",
+        "data-structure-015:r5401-5521",
+        "data-structure-015:r5523-5970",
+        "data-structure-015:r5972-6310",
+        "data-structure-015:r6312-6385",
+        "data-structure-015:r6387-6422",
+        "data-structure-015:r6424-6535",
+        "data-structure-015:r6537-6672",
+        "data-structure-015:r6674-7067",
+        "data-structure-015:r7069-7265",
+        "data-structure-015:r7267-7813",
+        "data-structure-015:r7815-8301",
+        "data-structure-015:r8303-8532",
+        "data-structure-015:r8534-8733",
+        "data-structure-015:r8735-9201",
+        "data-structure-015:r9203-9884",
+        "data-structure-015:r9886-9926",
+        "data-structure-015:r9928-10582",
+        "data-structure-015:r10584-11059",
+        "data-structure-015:r11061-11396",
+        "data-structure-015:r11398-12087"
+      ],
+      "course_id": "data_structure",
+      "document_role": "past_exam_answer",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-015.md",
+      "source_id": "data-structure-015",
+      "source_title": "2016数据结构试卷B及答案",
+      "year": "2016"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-016:r3-14",
+        "data-structure-016:r34-432"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "data_structure/data-structure-016.md",
+      "source_id": "data-structure-016",
+      "source_title": "2023 级 数据结构",
+      "year": "2023"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-017:r28-52",
+        "data-structure-017:r54-120",
+        "data-structure-017:r122-162",
+        "data-structure-017:r206-214",
+        "data-structure-017:r258-266",
+        "data-structure-017:r310-332",
+        "data-structure-017:r376-386",
+        "data-structure-017:r430-531",
+        "data-structure-017:r574-641",
+        "data-structure-017:r684-947",
+        "data-structure-017:r990-1386",
+        "data-structure-017:r1430-1512",
+        "data-structure-017:r1556-1687",
+        "data-structure-017:r1732-2393",
+        "data-structure-017:r2395-2590"
+      ],
+      "course_id": "data_structure",
+      "document_role": "past_exam_answer",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-017.md",
+      "source_id": "data-structure-017",
+      "source_title": "2023-2024-1-数据结构参考答案-A卷",
+      "year": "2023"
+    },
+    {
+      "assets": [
+        "assets/data_structure/assets/data-structure-018/image-001.png"
+      ],
+      "chunk_ids": [
+        "data-structure-018:r19-397",
+        "data-structure-018:r399-520",
+        "data-structure-018:r522-671",
+        "data-structure-018:r673-1311",
+        "data-structure-018:r1313-1657",
+        "data-structure-018:r1659-1734",
+        "data-structure-018:r1736-2367",
+        "data-structure-018:r2368-2538",
+        "data-structure-018:r2540-2724",
+        "data-structure-018:r2726-2977",
+        "data-structure-018:r2979-3147",
+        "data-structure-018:r3149-3465",
+        "data-structure-018:r3467-3802",
+        "data-structure-018:r3804-3904",
+        "data-structure-018:r3906-4021",
+        "data-structure-018:r4023-4233",
+        "data-structure-018:r4235-4530",
+        "data-structure-018:r4532-5167",
+        "data-structure-018:r5169-5579"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-018.md",
+      "source_id": "data-structure-018",
+      "source_title": "2023-A-数据结构-初稿",
+      "year": "2023"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-019:r3-15",
+        "data-structure-019:r35-56",
+        "data-structure-019:r58-72",
+        "data-structure-019:r74-82",
+        "data-structure-019:r84-92",
+        "data-structure-019:r94-99",
+        "data-structure-019:r101-153",
+        "data-structure-019:r155-195",
+        "data-structure-019:r197-240",
+        "data-structure-019:r242-277",
+        "data-structure-019:r279-389"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "data_structure/data-structure-019.md",
+      "source_id": "data-structure-019",
+      "source_title": "2023级数据结构回忆版",
+      "year": "2023"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-020:r16-394",
+        "data-structure-020:r396-517",
+        "data-structure-020:r519-1077",
+        "data-structure-020:r1079-1584",
+        "data-structure-020:r1586-1938",
+        "data-structure-020:r1940-2549",
+        "data-structure-020:r2551-2735",
+        "data-structure-020:r2737-3372",
+        "data-structure-020:r3374-3510",
+        "data-structure-020:r3512-3644",
+        "data-structure-020:r3646-3892",
+        "data-structure-020:r3894-4100",
+        "data-structure-020:r4102-4290",
+        "data-structure-020:r4292-4407",
+        "data-structure-020:r4409-4737",
+        "data-structure-020:r4739-5187",
+        "data-structure-020:r5189-5830",
+        "data-structure-020:r5832-5963",
+        "data-structure-020:r5965-6338",
+        "data-structure-020:r6340-6479",
+        "data-structure-020:r6481-6674"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-020.md",
+      "source_id": "data-structure-020",
+      "source_title": "2024-A-数据结构",
+      "year": "2024"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-021:r16-402",
+        "data-structure-021:r404-525",
+        "data-structure-021:r527-1187",
+        "data-structure-021:r1188-1629",
+        "data-structure-021:r1631-2206",
+        "data-structure-021:r2208-2854",
+        "data-structure-021:r2855-2894",
+        "data-structure-021:r2896-3080",
+        "data-structure-021:r3082-3714",
+        "data-structure-021:r3716-3912",
+        "data-structure-021:r3914-4416",
+        "data-structure-021:r4418-4533",
+        "data-structure-021:r4535-4794",
+        "data-structure-021:r4796-5059",
+        "data-structure-021:r5061-5485",
+        "data-structure-021:r5487-6153",
+        "data-structure-021:r6155-6638",
+        "data-structure-021:r6640-7165",
+        "data-structure-021:r7167-7404",
+        "data-structure-021:r7406-7550",
+        "data-structure-021:r7552-7965"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-021.md",
+      "source_id": "data-structure-021",
+      "source_title": "2024-B-数据结构",
+      "year": "2024"
+    },
+    {
+      "assets": [
+        "assets/data_structure/assets/data-structure-022/image-001.png",
+        "assets/data_structure/assets/data-structure-022/image-002.png",
+        "assets/data_structure/assets/data-structure-022/image-003.png",
+        "assets/data_structure/assets/data-structure-022/image-004.png"
+      ],
+      "chunk_ids": [
+        "data-structure-022:r18-257",
+        "data-structure-022:r259-349",
+        "data-structure-022:r351-399",
+        "data-structure-022:r401-529",
+        "data-structure-022:r531-736",
+        "data-structure-022:r738-936",
+        "data-structure-022:r938-1321",
+        "data-structure-022:r1323-1507",
+        "data-structure-022:r1509-1641",
+        "data-structure-022:r1643-1805",
+        "data-structure-022:r1807-2191",
+        "data-structure-022:r2193-2436",
+        "data-structure-022:r2438-2627",
+        "data-structure-022:r2629-2828",
+        "data-structure-022:r2830-2966",
+        "data-structure-022:r2968-3420",
+        "data-structure-022:r3422-3869",
+        "data-structure-022:r3871-4075"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-022.md",
+      "source_id": "data-structure-022",
+      "source_title": "2025-A（辅修班卷子）",
+      "year": "2025"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-023:r10-446",
+        "data-structure-023:r455-855",
+        "data-structure-023:r864-953",
+        "data-structure-023:r955-1385",
+        "data-structure-023:r1387-1820",
+        "data-structure-023:r1825-2236",
+        "data-structure-023:r2247-2595",
+        "data-structure-023:r2597-2784",
+        "data-structure-023:r2786-3174",
+        "data-structure-023:r3176-3498",
+        "data-structure-023:r3500-3933",
+        "data-structure-023:r3938-4349",
+        "data-structure-023:r4360-4600"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-023.md",
+      "source_id": "data-structure-023",
+      "source_title": "作业及分析",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-024:r3-34",
+        "data-structure-024:r54-498",
+        "data-structure-024:r500-763",
+        "data-structure-024:r783-1224",
+        "data-structure-024:r1226-1496",
+        "data-structure-024:r1516-1953",
+        "data-structure-024:r1955-2314",
+        "data-structure-024:r2334-2779",
+        "data-structure-024:r2781-2937",
+        "data-structure-024:r2957-3396",
+        "data-structure-024:r3398-3639",
+        "data-structure-024:r3659-4105",
+        "data-structure-024:r4107-4344"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "page",
+      "output_md": "data_structure/data-structure-024.md",
+      "source_id": "data-structure-024",
+      "source_title": "拷打数据结构AI，并补充知识不足_20241106211930",
+      "year": "2024"
+    },
+    {
+      "assets": [
+        "assets/data_structure/assets/data-structure-025/page-001.png"
+      ],
+      "chunk_ids": [
+        "data-structure-025:r9-64"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-025.md",
+      "source_id": "data-structure-025",
+      "source_title": "测试结果",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-026:r9-446",
+        "data-structure-026:r447-885",
+        "data-structure-026:r886-1322",
+        "data-structure-026:r1323-1761",
+        "data-structure-026:r1762-2200",
+        "data-structure-026:r2201-2639",
+        "data-structure-026:r2640-3077",
+        "data-structure-026:r3078-3516",
+        "data-structure-026:r3517-3954",
+        "data-structure-026:r3955-4394",
+        "data-structure-026:r4395-4832",
+        "data-structure-026:r4833-5272",
+        "data-structure-026:r5273-5710",
+        "data-structure-026:r5711-6150",
+        "data-structure-026:r6151-6588",
+        "data-structure-026:r6589-7025",
+        "data-structure-026:r7026-7463",
+        "data-structure-026:r7464-7901",
+        "data-structure-026:r7902-8338",
+        "data-structure-026:r8339-8776",
+        "data-structure-026:r8777-8979",
+        "data-structure-026:r8980-9418",
+        "data-structure-026:r9419-9856",
+        "data-structure-026:r9857-10294",
+        "data-structure-026:r10295-10732",
+        "data-structure-026:r10733-11172",
+        "data-structure-026:r11173-11610",
+        "data-structure-026:r11611-12049",
+        "data-structure-026:r12050-12486",
+        "data-structure-026:r12487-12926",
+        "data-structure-026:r12927-13365",
+        "data-structure-026:r13366-13804",
+        "data-structure-026:r13805-14243",
+        "data-structure-026:r14244-14681",
+        "data-structure-026:r14682-15117",
+        "data-structure-026:r15118-15555",
+        "data-structure-026:r15556-15992",
+        "data-structure-026:r15993-16430",
+        "data-structure-026:r16431-16868",
+        "data-structure-026:r16869-17305",
+        "data-structure-026:r17306-17743",
+        "data-structure-026:r17744-17974"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-026.md",
+      "source_id": "data-structure-026",
+      "source_title": "测试结果",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/data_structure/assets/data-structure-027/page-001.png"
+      ],
+      "chunk_ids": [
+        "data-structure-027:r18-73"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-027.md",
+      "source_id": "data-structure-027",
+      "source_title": "测试结果3（200000）",
+      "year": "2000"
+    },
+    {
+      "assets": [
+        "assets/data_structure/assets/data-structure-028/page-001.png"
+      ],
+      "chunk_ids": [
+        "data-structure-028:r18-73"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-028.md",
+      "source_id": "data-structure-028",
+      "source_title": "测试结果3（200000）",
+      "year": "2000"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-029:r6-435",
+        "data-structure-029:r444-516",
+        "data-structure-029:r517-919",
+        "data-structure-029:r920-1340",
+        "data-structure-029:r1345-1742",
+        "data-structure-029:r1751-1924",
+        "data-structure-029:r1926-2366",
+        "data-structure-029:r2372-2797",
+        "data-structure-029:r2798-3235",
+        "data-structure-029:r3236-3599",
+        "data-structure-029:r3601-3763"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-029.md",
+      "source_id": "data-structure-029",
+      "source_title": "1",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-030:r6-209",
+        "data-structure-030:r210-500",
+        "data-structure-030:r501-654",
+        "data-structure-030:r655-1075",
+        "data-structure-030:r1076-1498",
+        "data-structure-030:r1499-1889",
+        "data-structure-030:r1889-2311",
+        "data-structure-030:r2312-2701",
+        "data-structure-030:r2702-3128",
+        "data-structure-030:r3129-3505",
+        "data-structure-030:r3505-3884",
+        "data-structure-030:r3885-4301",
+        "data-structure-030:r4302-4722",
+        "data-structure-030:r4723-5127",
+        "data-structure-030:r5128-5385",
+        "data-structure-030:r5386-5739",
+        "data-structure-030:r5740-6139",
+        "data-structure-030:r6140-6544",
+        "data-structure-030:r6545-6807",
+        "data-structure-030:r6808-7227",
+        "data-structure-030:r7228-7643",
+        "data-structure-030:r7644-7968",
+        "data-structure-030:r7969-8252",
+        "data-structure-030:r8252-8562",
+        "data-structure-030:r8562-8994",
+        "data-structure-030:r8995-9415",
+        "data-structure-030:r9416-9850",
+        "data-structure-030:r9851-10262",
+        "data-structure-030:r10263-10679",
+        "data-structure-030:r10680-10889",
+        "data-structure-030:r10890-11316",
+        "data-structure-030:r11317-11626",
+        "data-structure-030:r11627-12040",
+        "data-structure-030:r12041-12371",
+        "data-structure-030:r12373-12604",
+        "data-structure-030:r12605-12938",
+        "data-structure-030:r12939-13275",
+        "data-structure-030:r13276-13707",
+        "data-structure-030:r13708-14125",
+        "data-structure-030:r14126-14548",
+        "data-structure-030:r14549-14974",
+        "data-structure-030:r14975-15414",
+        "data-structure-030:r15416-15804",
+        "data-structure-030:r15806-16211",
+        "data-structure-030:r16212-16601",
+        "data-structure-030:r16602-16992",
+        "data-structure-030:r16993-17355",
+        "data-structure-030:r17356-17765",
+        "data-structure-030:r17766-18072",
+        "data-structure-030:r18073-18412",
+        "data-structure-030:r18413-18767",
+        "data-structure-030:r18768-19192",
+        "data-structure-030:r19193-19631",
+        "data-structure-030:r19632-20062",
+        "data-structure-030:r20063-20383",
+        "data-structure-030:r20384-20732",
+        "data-structure-030:r20733-21163",
+        "data-structure-030:r21164-21584",
+        "data-structure-030:r21585-21965",
+        "data-structure-030:r21966-22392",
+        "data-structure-030:r22393-22810",
+        "data-structure-030:r22811-23231",
+        "data-structure-030:r23232-23606",
+        "data-structure-030:r23607-24038",
+        "data-structure-030:r24039-24404",
+        "data-structure-030:r24406-24804",
+        "data-structure-030:r24805-25020",
+        "data-structure-030:r25021-25266",
+        "data-structure-030:r25267-25551",
+        "data-structure-030:r25552-25972",
+        "data-structure-030:r25973-26317",
+        "data-structure-030:r26318-26756",
+        "data-structure-030:r26757-27158",
+        "data-structure-030:r27159-27575",
+        "data-structure-030:r27576-27885",
+        "data-structure-030:r27886-28322",
+        "data-structure-030:r28323-28750",
+        "data-structure-030:r28751-29153",
+        "data-structure-030:r29154-29578",
+        "data-structure-030:r29579-29758",
+        "data-structure-030:r29760-30191",
+        "data-structure-030:r30192-30600",
+        "data-structure-030:r30601-31037",
+        "data-structure-030:r31038-31472",
+        "data-structure-030:r31473-31868",
+        "data-structure-030:r31869-32305",
+        "data-structure-030:r32307-32655",
+        "data-structure-030:r32656-32996",
+        "data-structure-030:r32997-33239",
+        "data-structure-030:r33240-33640",
+        "data-structure-030:r33641-33949",
+        "data-structure-030:r33950-34369",
+        "data-structure-030:r34370-34803",
+        "data-structure-030:r34804-35086",
+        "data-structure-030:r35087-35436",
+        "data-structure-030:r35438-35851",
+        "data-structure-030:r35852-36070",
+        "data-structure-030:r36071-36474",
+        "data-structure-030:r36475-36910",
+        "data-structure-030:r36911-37342",
+        "data-structure-030:r37343-37762",
+        "data-structure-030:r37763-38160",
+        "data-structure-030:r38162-38598",
+        "data-structure-030:r38599-38907",
+        "data-structure-030:r38908-39346",
+        "data-structure-030:r39347-39777",
+        "data-structure-030:r39778-40205",
+        "data-structure-030:r40206-40575",
+        "data-structure-030:r40576-41013",
+        "data-structure-030:r41014-41446",
+        "data-structure-030:r41447-41885",
+        "data-structure-030:r41886-42258",
+        "data-structure-030:r42260-42686",
+        "data-structure-030:r42687-43044",
+        "data-structure-030:r43045-43416",
+        "data-structure-030:r43417-43722",
+        "data-structure-030:r43723-43904",
+        "data-structure-030:r43905-44342",
+        "data-structure-030:r44343-44692",
+        "data-structure-030:r44693-45063",
+        "data-structure-030:r45064-45473",
+        "data-structure-030:r45474-45817",
+        "data-structure-030:r45818-46215",
+        "data-structure-030:r46216-46648",
+        "data-structure-030:r46649-46950",
+        "data-structure-030:r46951-47305",
+        "data-structure-030:r47306-47685",
+        "data-structure-030:r47686-48123",
+        "data-structure-030:r48124-48528",
+        "data-structure-030:r48529-48954",
+        "data-structure-030:r48955-49337",
+        "data-structure-030:r49338-49679",
+        "data-structure-030:r49680-50114",
+        "data-structure-030:r50115-50542",
+        "data-structure-030:r50543-50979",
+        "data-structure-030:r50981-51241",
+        "data-structure-030:r51242-51622",
+        "data-structure-030:r51623-52056",
+        "data-structure-030:r52057-52493",
+        "data-structure-030:r52494-52838",
+        "data-structure-030:r52839-53113",
+        "data-structure-030:r53114-53509",
+        "data-structure-030:r53510-53920",
+        "data-structure-030:r53921-54350",
+        "data-structure-030:r54351-54735",
+        "data-structure-030:r54736-55097",
+        "data-structure-030:r55098-55509",
+        "data-structure-030:r55510-55926",
+        "data-structure-030:r55927-56342",
+        "data-structure-030:r56343-56673",
+        "data-structure-030:r56674-57087",
+        "data-structure-030:r57088-57470",
+        "data-structure-030:r57471-57725",
+        "data-structure-030:r57726-58145",
+        "data-structure-030:r58146-58508",
+        "data-structure-030:r58509-58932",
+        "data-structure-030:r58933-59060"
+      ],
+      "course_id": "data_structure",
+      "document_role": "note",
+      "locator_type": "heading",
+      "output_md": "data_structure/data-structure-030.md",
+      "source_id": "data-structure-030",
+      "source_title": "1",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-031:r19-316",
+        "data-structure-031:r317-715",
+        "data-structure-031:r728-1076",
+        "data-structure-031:r1077-1312",
+        "data-structure-031:r1313-1516",
+        "data-structure-031:r1518-1945",
+        "data-structure-031:r1958-2369",
+        "data-structure-031:r2382-2668"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-031.md",
+      "source_id": "data-structure-031",
+      "source_title": "BST OOperation",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-032:r18-298",
+        "data-structure-032:r300-556",
+        "data-structure-032:r558-827",
+        "data-structure-032:r829-1038",
+        "data-structure-032:r1040-1243",
+        "data-structure-032:r1245-1668",
+        "data-structure-032:r1677-2069",
+        "data-structure-032:r2082-2255"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-032.md",
+      "source_id": "data-structure-032",
+      "source_title": "BST operation",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-033:r8-443",
+        "data-structure-033:r444-835",
+        "data-structure-033:r836-1253",
+        "data-structure-033:r1254-1671",
+        "data-structure-033:r1672-2093",
+        "data-structure-033:r2094-2153"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-033.md",
+      "source_id": "data-structure-033",
+      "source_title": "BST",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-034:r17-454",
+        "data-structure-034:r455-885",
+        "data-structure-034:r886-1321",
+        "data-structure-034:r1322-1732"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-034.md",
+      "source_id": "data-structure-034",
+      "source_title": "print a tree",
+      "year": null
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "data-structure-035:r8-239",
+        "data-structure-035:r241-428",
+        "data-structure-035:r430-810",
+        "data-structure-035:r812-1134",
+        "data-structure-035:r1136-1542",
+        "data-structure-035:r1547-1982",
+        "data-structure-035:r1986-2151"
+      ],
+      "course_id": "data_structure",
+      "document_role": "exercise_solution",
+      "locator_type": "none",
+      "output_md": "data_structure/data-structure-035.md",
+      "source_id": "data-structure-035",
+      "source_title": "000",
+      "year": null
+    }
+  ],
+  "statistics": {
+    "chunk_count": 588,
+    "question_count": 82,
+    "source_count": 35
+  },
+  "workflow_version": "workflow-contract-v1"
+}

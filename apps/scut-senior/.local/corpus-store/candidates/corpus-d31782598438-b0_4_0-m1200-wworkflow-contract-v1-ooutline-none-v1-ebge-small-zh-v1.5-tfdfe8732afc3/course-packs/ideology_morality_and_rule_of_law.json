@@ -1,0 +1,154 @@
+{
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "ideology_morality_and_rule_of_law",
+  "course_pack_version": "course-pack-ideology_morality_and_rule_of_law-d31782598438-b0_4_0-wworkflow-contract-v1-ooutline-none-v1",
+  "heading_index": [
+    {
+      "chunk_ids": [
+        "ideology-morality-and-rule-of-law-001:r19-45",
+        "ideology-morality-and-rule-of-law-001:r108-118",
+        "ideology-morality-and-rule-of-law-001:r181-192",
+        "ideology-morality-and-rule-of-law-001:r255-540",
+        "ideology-morality-and-rule-of-law-001:r603-619",
+        "ideology-morality-and-rule-of-law-001:r682-790"
+      ],
+      "heading_path": [
+        "思政2023级试卷赖怡芳老师"
+      ],
+      "source_ids": [
+        "ideology-morality-and-rule-of-law-001"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "ideology-morality-and-rule-of-law-002:r16-34",
+        "ideology-morality-and-rule-of-law-002:r36-143",
+        "ideology-morality-and-rule-of-law-002:r145-180",
+        "ideology-morality-and-rule-of-law-002:r182-358"
+      ],
+      "heading_path": [
+        "思政题目2024级回忆"
+      ],
+      "source_ids": [
+        "ideology-morality-and-rule-of-law-002"
+      ]
+    }
+  ],
+  "outline_version": "outline-none-v1",
+  "questions": [
+    {
+      "chunk_ids": [
+        "ideology-morality-and-rule-of-law-001:r108-118"
+      ],
+      "heading_path": [
+        "思政2023级试卷赖怡芳老师"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "ideology-morality-and-rule-of-law-001-Q1",
+      "source_id": "ideology-morality-and-rule-of-law-001",
+      "source_title": "思政2023级试卷赖怡芳老师"
+    },
+    {
+      "chunk_ids": [
+        "ideology-morality-and-rule-of-law-001:r181-192"
+      ],
+      "heading_path": [
+        "思政2023级试卷赖怡芳老师"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "ideology-morality-and-rule-of-law-001-Q2",
+      "source_id": "ideology-morality-and-rule-of-law-001",
+      "source_title": "思政2023级试卷赖怡芳老师"
+    },
+    {
+      "chunk_ids": [
+        "ideology-morality-and-rule-of-law-001:r255-540"
+      ],
+      "heading_path": [
+        "思政2023级试卷赖怡芳老师"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "ideology-morality-and-rule-of-law-001-Q3",
+      "source_id": "ideology-morality-and-rule-of-law-001",
+      "source_title": "思政2023级试卷赖怡芳老师"
+    },
+    {
+      "chunk_ids": [
+        "ideology-morality-and-rule-of-law-001:r603-619"
+      ],
+      "heading_path": [
+        "思政2023级试卷赖怡芳老师"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "ideology-morality-and-rule-of-law-001-Q4",
+      "source_id": "ideology-morality-and-rule-of-law-001",
+      "source_title": "思政2023级试卷赖怡芳老师"
+    },
+    {
+      "chunk_ids": [
+        "ideology-morality-and-rule-of-law-001:r682-790"
+      ],
+      "heading_path": [
+        "思政2023级试卷赖怡芳老师"
+      ],
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "question_id": "ideology-morality-and-rule-of-law-001-Q5",
+      "source_id": "ideology-morality-and-rule-of-law-001",
+      "source_title": "思政2023级试卷赖怡芳老师"
+    }
+  ],
+  "schema_version": "course-pack-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "sources": [
+    {
+      "assets": [],
+      "chunk_ids": [
+        "ideology-morality-and-rule-of-law-001:r19-45",
+        "ideology-morality-and-rule-of-law-001:r108-118",
+        "ideology-morality-and-rule-of-law-001:r181-192",
+        "ideology-morality-and-rule-of-law-001:r255-540",
+        "ideology-morality-and-rule-of-law-001:r603-619",
+        "ideology-morality-and-rule-of-law-001:r682-790"
+      ],
+      "course_id": "ideology_morality_and_rule_of_law",
+      "document_role": "past_exam",
+      "locator_type": "none",
+      "output_md": "ideology_morality_and_rule_of_law/ideology-morality-and-rule-of-law-001.md",
+      "source_id": "ideology-morality-and-rule-of-law-001",
+      "source_title": "思政2023级试卷赖怡芳老师",
+      "year": "2023"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "ideology-morality-and-rule-of-law-002:r16-34",
+        "ideology-morality-and-rule-of-law-002:r36-143",
+        "ideology-morality-and-rule-of-law-002:r145-180",
+        "ideology-morality-and-rule-of-law-002:r182-358"
+      ],
+      "course_id": "ideology_morality_and_rule_of_law",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "ideology_morality_and_rule_of_law/ideology-morality-and-rule-of-law-002.md",
+      "source_id": "ideology-morality-and-rule-of-law-002",
+      "source_title": "思政题目2024级回忆",
+      "year": "2024"
+    }
+  ],
+  "statistics": {
+    "chunk_count": 10,
+    "question_count": 5,
+    "source_count": 2
+  },
+  "workflow_version": "workflow-contract-v1"
+}

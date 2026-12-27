@@ -1,0 +1,3741 @@
+{
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "linear_algebra",
+  "course_pack_version": "course-pack-linear_algebra-d31782598438-b0_4_0-wworkflow-contract-v1-ooutline-none-v1",
+  "heading_index": [
+    {
+      "chunk_ids": [
+        "linear-algebra-006:r3-22",
+        "linear-algebra-006:r42-97",
+        "linear-algebra-006:r117-172"
+      ],
+      "heading_path": [
+        "2016-2017年度线性代数期末卷A"
+      ],
+      "source_ids": [
+        "linear-algebra-006"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-007:r3-24",
+        "linear-algebra-007:r44-99",
+        "linear-algebra-007:r119-174",
+        "linear-algebra-007:r194-249",
+        "linear-algebra-007:r269-324",
+        "linear-algebra-007:r344-399"
+      ],
+      "heading_path": [
+        "2016-2017年度线性代数期末卷A答案"
+      ],
+      "source_ids": [
+        "linear-algebra-007"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-008:r3-22",
+        "linear-algebra-008:r42-97",
+        "linear-algebra-008:r117-172",
+        "linear-algebra-008:r192-247"
+      ],
+      "heading_path": [
+        "2017-2018年度线性代数期末卷A"
+      ],
+      "source_ids": [
+        "linear-algebra-008"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-009:r3-24",
+        "linear-algebra-009:r44-99",
+        "linear-algebra-009:r119-174",
+        "linear-algebra-009:r194-249",
+        "linear-algebra-009:r269-324"
+      ],
+      "heading_path": [
+        "2017-2018年度线性代数期末卷A答案"
+      ],
+      "source_ids": [
+        "linear-algebra-009"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-010:r3-22",
+        "linear-algebra-010:r42-97",
+        "linear-algebra-010:r117-172"
+      ],
+      "heading_path": [
+        "2018-2019年度线性代数期末卷B"
+      ],
+      "source_ids": [
+        "linear-algebra-010"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-011:r3-24",
+        "linear-algebra-011:r44-99",
+        "linear-algebra-011:r119-174",
+        "linear-algebra-011:r194-249"
+      ],
+      "heading_path": [
+        "2018-2019年度线性代数期末卷B答案"
+      ],
+      "source_ids": [
+        "linear-algebra-011"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r3-22",
+        "linear-algebra-012:r42-68",
+        "linear-algebra-012:r112-304",
+        "linear-algebra-012:r348-352",
+        "linear-algebra-012:r396-484",
+        "linear-algebra-012:r528-584",
+        "linear-algebra-012:r628-729",
+        "linear-algebra-012:r773-869",
+        "linear-algebra-012:r913-936",
+        "linear-algebra-012:r979-1145",
+        "linear-algebra-012:r1189-1286",
+        "linear-algebra-012:r1306-1462",
+        "linear-algebra-012:r1507-1699",
+        "linear-algebra-012:r1744-2067",
+        "linear-algebra-012:r2112-2225",
+        "linear-algebra-012:r2288-2310",
+        "linear-algebra-012:r2355-2456",
+        "linear-algebra-012:r2501-2545",
+        "linear-algebra-012:r2590-2794",
+        "linear-algebra-012:r2839-3031",
+        "linear-algebra-012:r3076-3167",
+        "linear-algebra-012:r3212-3234",
+        "linear-algebra-012:r3279-3294",
+        "linear-algebra-012:r3339-3377",
+        "linear-algebra-012:r3422-3495"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "source_ids": [
+        "linear-algebra-012"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r3-24",
+        "linear-algebra-013:r44-76",
+        "linear-algebra-013:r120-216",
+        "linear-algebra-013:r259-292",
+        "linear-algebra-013:r336-359",
+        "linear-algebra-013:r402-406",
+        "linear-algebra-013:r450-477",
+        "linear-algebra-013:r521-526",
+        "linear-algebra-013:r570-995",
+        "linear-algebra-013:r1039-1608",
+        "linear-algebra-013:r1670-2364",
+        "linear-algebra-013:r2365-3059",
+        "linear-algebra-013:r3060-3344",
+        "linear-algebra-013:r3407-3920",
+        "linear-algebra-013:r3965-4547",
+        "linear-algebra-013:r4567-5078",
+        "linear-algebra-013:r5123-5392"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "source_ids": [
+        "linear-algebra-013"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r3-22",
+        "linear-algebra-014:r42-73",
+        "linear-algebra-014:r75-97",
+        "linear-algebra-014:r141-239",
+        "linear-algebra-014:r282-384",
+        "linear-algebra-014:r428-732",
+        "linear-algebra-014:r776-894",
+        "linear-algebra-014:r938-1064",
+        "linear-algebra-014:r1108-1234",
+        "linear-algebra-014:r1254-1273",
+        "linear-algebra-014:r1317-1432",
+        "linear-algebra-014:r1476-1544",
+        "linear-algebra-014:r1588-1700",
+        "linear-algebra-014:r1745-1939",
+        "linear-algebra-014:r1984-2032",
+        "linear-algebra-014:r2077-2243",
+        "linear-algebra-014:r2288-2496",
+        "linear-algebra-014:r2559-2871",
+        "linear-algebra-014:r2916-3141",
+        "linear-algebra-014:r3186-3307"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "source_ids": [
+        "linear-algebra-014"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r3-24",
+        "linear-algebra-015:r44-75",
+        "linear-algebra-015:r77-103",
+        "linear-algebra-015:r147-152",
+        "linear-algebra-015:r196-212",
+        "linear-algebra-015:r256-262",
+        "linear-algebra-015:r306-452",
+        "linear-algebra-015:r496-501",
+        "linear-algebra-015:r545-668",
+        "linear-algebra-015:r712-1368",
+        "linear-algebra-015:r1388-2039",
+        "linear-algebra-015:r2083-2524",
+        "linear-algebra-015:r2544-2845",
+        "linear-algebra-015:r2889-3584",
+        "linear-algebra-015:r3585-4084",
+        "linear-algebra-015:r4147-4548",
+        "linear-algebra-015:r4593-5071",
+        "linear-algebra-015:r5072-5211"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "source_ids": [
+        "linear-algebra-015"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r3-22",
+        "linear-algebra-016:r42-73",
+        "linear-algebra-016:r75-97",
+        "linear-algebra-016:r141-245",
+        "linear-algebra-016:r288-407",
+        "linear-algebra-016:r450-555",
+        "linear-algebra-016:r598-698",
+        "linear-algebra-016:r741-899",
+        "linear-algebra-016:r943-989",
+        "linear-algebra-016:r1009-1028",
+        "linear-algebra-016:r1072-1106",
+        "linear-algebra-016:r1150-1312",
+        "linear-algebra-016:r1356-1654",
+        "linear-algebra-016:r1699-1784",
+        "linear-algebra-016:r1829-1880",
+        "linear-algebra-016:r1925-2089",
+        "linear-algebra-016:r2134-2348",
+        "linear-algebra-016:r2393-2700",
+        "linear-algebra-016:r2763-2994",
+        "linear-algebra-016:r3039-3149"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "source_ids": [
+        "linear-algebra-016"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-017:r3-24",
+        "linear-algebra-017:r44-75",
+        "linear-algebra-017:r77-99",
+        "linear-algebra-017:r143-165",
+        "linear-algebra-017:r209-214",
+        "linear-algebra-017:r258-338",
+        "linear-algebra-017:r382-518",
+        "linear-algebra-017:r562-1008",
+        "linear-algebra-017:r1052-1276",
+        "linear-algebra-017:r1296-1810",
+        "linear-algebra-017:r1854-2548",
+        "linear-algebra-017:r2549-2710",
+        "linear-algebra-017:r2730-3052",
+        "linear-algebra-017:r3096-3459",
+        "linear-algebra-017:r3503-3970",
+        "linear-algebra-017:r3972-4061"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B答案"
+      ],
+      "source_ids": [
+        "linear-algebra-017"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r3-22",
+        "linear-algebra-018:r42-74",
+        "linear-algebra-018:r118-141",
+        "linear-algebra-018:r185-371",
+        "linear-algebra-018:r415-539",
+        "linear-algebra-018:r583-766",
+        "linear-algebra-018:r810-932",
+        "linear-algebra-018:r976-1093",
+        "linear-algebra-018:r1137-1160",
+        "linear-algebra-018:r1204-1293",
+        "linear-algebra-018:r1337-1396",
+        "linear-algebra-018:r1441-1639",
+        "linear-algebra-018:r1684-1742",
+        "linear-algebra-018:r1786-1867",
+        "linear-algebra-018:r1930-2227",
+        "linear-algebra-018:r2272-2287",
+        "linear-algebra-018:r2332-2501",
+        "linear-algebra-018:r2546-2588",
+        "linear-algebra-018:r2633-2692",
+        "linear-algebra-018:r2737-2754",
+        "linear-algebra-018:r2799-2902",
+        "linear-algebra-018:r2947-2972",
+        "linear-algebra-018:r3017-3041"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "source_ids": [
+        "linear-algebra-018"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r3-24",
+        "linear-algebra-019:r44-76",
+        "linear-algebra-019:r120-165",
+        "linear-algebra-019:r208-214",
+        "linear-algebra-019:r258-284",
+        "linear-algebra-019:r327-342",
+        "linear-algebra-019:r385-390",
+        "linear-algebra-019:r433-451",
+        "linear-algebra-019:r495-523",
+        "linear-algebra-019:r567-933",
+        "linear-algebra-019:r977-1303",
+        "linear-algebra-019:r1366-2000",
+        "linear-algebra-019:r2045-2380",
+        "linear-algebra-019:r2425-2480",
+        "linear-algebra-019:r2525-2685",
+        "linear-algebra-019:r2748-3418",
+        "linear-algebra-019:r3420-3743",
+        "linear-algebra-019:r3788-4072"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "source_ids": [
+        "linear-algebra-019"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r3-22",
+        "linear-algebra-020:r42-74",
+        "linear-algebra-020:r118-142",
+        "linear-algebra-020:r186-302",
+        "linear-algebra-020:r346-475",
+        "linear-algebra-020:r519-640",
+        "linear-algebra-020:r684-881",
+        "linear-algebra-020:r925-1027",
+        "linear-algebra-020:r1071-1230",
+        "linear-algebra-020:r1250-1499",
+        "linear-algebra-020:r1543-1597",
+        "linear-algebra-020:r1641-1725",
+        "linear-algebra-020:r1770-1972",
+        "linear-algebra-020:r2017-2033",
+        "linear-algebra-020:r2078-2251",
+        "linear-algebra-020:r2296-2390",
+        "linear-algebra-020:r2435-2457",
+        "linear-algebra-020:r2502-2533",
+        "linear-algebra-020:r2578-2680",
+        "linear-algebra-020:r2725-2750",
+        "linear-algebra-020:r2795-2823"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "source_ids": [
+        "linear-algebra-020"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r3-24",
+        "linear-algebra-021:r44-76",
+        "linear-algebra-021:r120-151",
+        "linear-algebra-021:r194-209",
+        "linear-algebra-021:r252-259",
+        "linear-algebra-021:r303-345",
+        "linear-algebra-021:r388-406",
+        "linear-algebra-021:r449-467",
+        "linear-algebra-021:r511-520",
+        "linear-algebra-021:r564-803",
+        "linear-algebra-021:r847-1134",
+        "linear-algebra-021:r1197-1876",
+        "linear-algebra-021:r1878-1990",
+        "linear-algebra-021:r2035-2401",
+        "linear-algebra-021:r2446-2558",
+        "linear-algebra-021:r2603-2615",
+        "linear-algebra-021:r2678-3365",
+        "linear-algebra-021:r3409-3709",
+        "linear-algebra-021:r3754-4063"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "source_ids": [
+        "linear-algebra-021"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-022:r3-22",
+        "linear-algebra-022:r43-706",
+        "linear-algebra-022:r707-1368",
+        "linear-algebra-022:r1369-2026",
+        "linear-algebra-022:r2027-2684",
+        "linear-algebra-022:r2685-3338",
+        "linear-algebra-022:r3339-3998",
+        "linear-algebra-022:r3999-4651",
+        "linear-algebra-022:r4652-4842",
+        "linear-algebra-022:r4863-5521",
+        "linear-algebra-022:r5522-6148",
+        "linear-algebra-022:r6149-6781",
+        "linear-algebra-022:r6782-7446",
+        "linear-algebra-022:r7447-8104",
+        "linear-algebra-022:r8105-8722",
+        "linear-algebra-022:r8723-9387",
+        "linear-algebra-022:r9388-9686"
+      ],
+      "heading_path": [
+        "2022-2023年度线代解几期末卷A"
+      ],
+      "source_ids": [
+        "linear-algebra-022"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-023:r3-24",
+        "linear-algebra-023:r45-737",
+        "linear-algebra-023:r738-1421",
+        "linear-algebra-023:r1422-2112",
+        "linear-algebra-023:r2114-2787",
+        "linear-algebra-023:r2788-3470",
+        "linear-algebra-023:r3471-4122",
+        "linear-algebra-023:r4123-4789",
+        "linear-algebra-023:r4790-5306",
+        "linear-algebra-023:r5327-5991",
+        "linear-algebra-023:r5992-6649",
+        "linear-algebra-023:r6650-7338",
+        "linear-algebra-023:r7339-8004",
+        "linear-algebra-023:r8005-8673",
+        "linear-algebra-023:r8674-9342",
+        "linear-algebra-023:r9343-10006",
+        "linear-algebra-023:r10007-10664",
+        "linear-algebra-023:r10665-11335",
+        "linear-algebra-023:r11336-12007",
+        "linear-algebra-023:r12008-12661",
+        "linear-algebra-023:r12662-13311",
+        "linear-algebra-023:r13312-13969",
+        "linear-algebra-023:r13970-14626"
+      ],
+      "heading_path": [
+        "2022-2023年度线代解几期末卷A答案"
+      ],
+      "source_ids": [
+        "linear-algebra-023"
+      ]
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-024:r7-629",
+        "linear-algebra-024:r631-681",
+        "linear-algebra-025:r7-311",
+        "linear-algebra-026:r7-413",
+        "linear-algebra-026:r415-815",
+        "linear-algebra-027:r7-657",
+        "linear-algebra-028:r7-561"
+      ],
+      "heading_path": [
+        "习题"
+      ],
+      "source_ids": [
+        "linear-algebra-024",
+        "linear-algebra-025",
+        "linear-algebra-026",
+        "linear-algebra-027",
+        "linear-algebra-028"
+      ]
+    }
+  ],
+  "outline_version": "outline-none-v1",
+  "questions": [
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r112-304"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q1",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r1507-1699"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q10",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r1744-2067"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q11",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r2112-2225"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q12",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r2288-2310"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q13",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r2355-2456"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q14",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r2501-2545"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q15",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r2590-2794"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q16",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r2839-3031"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q17",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r3076-3167"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q18",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r3212-3234"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q19",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r348-352"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q2",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r3279-3294"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q20",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r3339-3377"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q21",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r3422-3495"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q22",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r396-484"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q3",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r528-584"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q4",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r628-729"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q5",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r773-869"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q6",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r913-936"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q7",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r979-1145"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q8",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-012:r1189-1286",
+        "linear-algebra-012:r1306-1462"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-012-Q9",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r120-216"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q1",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r3407-3920"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q10",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r3965-4547",
+        "linear-algebra-013:r4567-5078"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 4,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q11",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r5123-5392"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 4,
+      "locator_start": 4,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q12",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r259-292"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q2",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r336-359"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q3",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r402-406"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q4",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r450-477"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q5",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r521-526"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q6",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r570-995"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q7",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r1039-1608"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q8",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-013:r1670-2364",
+        "linear-algebra-013:r2365-3059",
+        "linear-algebra-013:r3060-3344"
+      ],
+      "heading_path": [
+        "2019-2020年度线性代数期末卷A答案"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-013-Q9",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r141-239"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q1",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r1745-1939"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q10",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r1984-2032"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q11",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r2077-2243"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q12",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r2288-2496"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q13",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r2559-2871"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q14",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r2916-3141"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q15",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r3186-3307"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q16",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r282-384"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q2",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r428-732"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q3",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r776-894"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q4",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r938-1064"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q5",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r1108-1234",
+        "linear-algebra-014:r1254-1273"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q6",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r1317-1432"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q7",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r1476-1544"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q8",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-014:r1588-1700"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-014-Q9",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r147-152"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-015-Q1",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r4147-4548"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "locator_end": 4,
+      "locator_start": 4,
+      "locator_type": "page",
+      "question_id": "linear-algebra-015-Q10",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r4593-5071",
+        "linear-algebra-015:r5072-5211"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "locator_end": 4,
+      "locator_start": 4,
+      "locator_type": "page",
+      "question_id": "linear-algebra-015-Q11",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r196-212"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-015-Q2",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r256-262"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-015-Q3",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r306-452"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-015-Q4",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r496-501"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-015-Q5",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r545-668"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-015-Q6",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r712-1368",
+        "linear-algebra-015:r1388-2039"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "locator_end": 2,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-015-Q7",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r2083-2524",
+        "linear-algebra-015:r2544-2845"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "locator_end": 3,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-015-Q8",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-015:r2889-3584",
+        "linear-algebra-015:r3585-4084"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷A答案"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-015-Q9",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r141-245"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q1",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r1699-1784"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q10",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r1829-1880"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q11",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r1925-2089"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q12",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r2134-2348"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q13",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r2393-2700"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q14",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r2763-2994"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q15",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r3039-3149"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q16",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r288-407"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q2",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r450-555"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q3",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r598-698"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q4",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r741-899"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q5",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r943-989",
+        "linear-algebra-016:r1009-1028"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q6",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r1072-1106"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q7",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r1150-1312"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q8",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-016:r1356-1654"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-016-Q9",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-017:r143-165"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-017-Q1",
+      "source_id": "linear-algebra-017",
+      "source_title": "2020-2021年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-017:r209-214"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-017-Q2",
+      "source_id": "linear-algebra-017",
+      "source_title": "2020-2021年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-017:r258-338"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-017-Q3",
+      "source_id": "linear-algebra-017",
+      "source_title": "2020-2021年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-017:r382-518"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-017-Q4",
+      "source_id": "linear-algebra-017",
+      "source_title": "2020-2021年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-017:r562-1008"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-017-Q5",
+      "source_id": "linear-algebra-017",
+      "source_title": "2020-2021年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-017:r1052-1276",
+        "linear-algebra-017:r1296-1810"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B答案"
+      ],
+      "locator_end": 2,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-017-Q6",
+      "source_id": "linear-algebra-017",
+      "source_title": "2020-2021年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-017:r1854-2548",
+        "linear-algebra-017:r2549-2710",
+        "linear-algebra-017:r2730-3052"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B答案"
+      ],
+      "locator_end": 3,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-017-Q7",
+      "source_id": "linear-algebra-017",
+      "source_title": "2020-2021年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-017:r3096-3459"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B答案"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-017-Q8",
+      "source_id": "linear-algebra-017",
+      "source_title": "2020-2021年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-017:r3503-3970",
+        "linear-algebra-017:r3972-4061"
+      ],
+      "heading_path": [
+        "2020-2021年度线代解几期末卷B答案"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-017-Q9",
+      "source_id": "linear-algebra-017",
+      "source_title": "2020-2021年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r118-141"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q1",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r1441-1639"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q10",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r1684-1742"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q11",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r1786-1867"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q12",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r1930-2227"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q13",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r2272-2287"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q14",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r2332-2501"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q15",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r2546-2588"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q16",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r2633-2692"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q17",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r2737-2754"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q18",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r2799-2902"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q19",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r185-371"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q2",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r2947-2972"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q20",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r3017-3041"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q21",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r415-539"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q3",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r583-766"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q4",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r810-932"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q5",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r976-1093"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q6",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r1137-1160"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q7",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r1204-1293"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q8",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-018:r1337-1396"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-018-Q9",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r120-165"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q1",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r1366-2000"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q10",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r2045-2380"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q11",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r2425-2480"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q12",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r2525-2685"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q13",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r2748-3418",
+        "linear-algebra-019:r3420-3743"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q14",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r3788-4072"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q15",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r208-214"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q2",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r258-284"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q3",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r327-342"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q4",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r385-390"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q5",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r433-451"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q6",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r495-523"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q7",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r567-933"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q8",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-019:r977-1303"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷A答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-019-Q9",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r118-142"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q1",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r1770-1972"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q10",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r2017-2033"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q11",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r2078-2251"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q12",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r2296-2390"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q13",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r2435-2457"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q14",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r2502-2533"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q15",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r2578-2680"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q16",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r2725-2750"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q17",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r2795-2823"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q18",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r186-302"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q2",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r346-475"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q3",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r519-640"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q4",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r684-881"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q5",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r925-1027"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q6",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r1071-1230",
+        "linear-algebra-020:r1250-1499"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q7",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r1543-1597"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q8",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-020:r1641-1725"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-020-Q9",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r120-151"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q1",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r1197-1876",
+        "linear-algebra-021:r1878-1990"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q10",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r2035-2401"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q11",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r2446-2558"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q12",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r2603-2615"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q13",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r2678-3365",
+        "linear-algebra-021:r3409-3709"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q14",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r3754-4063"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q15",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r194-209"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q2",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r252-259"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q3",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r303-345"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q4",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r388-406"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q5",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r449-467"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q6",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r511-520"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q7",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r564-803"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q8",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    },
+    {
+      "chunk_ids": [
+        "linear-algebra-021:r847-1134"
+      ],
+      "heading_path": [
+        "2021-2022年度线代解几期末卷B答案"
+      ],
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "question_id": "linear-algebra-021-Q9",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案"
+    }
+  ],
+  "schema_version": "course-pack-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "sources": [
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-006/page-001.jpg",
+        "assets/linear_algebra/assets/linear-algebra-006/page-002.jpg"
+      ],
+      "chunk_ids": [
+        "linear-algebra-006:r3-22",
+        "linear-algebra-006:r42-97",
+        "linear-algebra-006:r117-172"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-006.md",
+      "source_id": "linear-algebra-006",
+      "source_title": "2016-2017年度线性代数期末卷A",
+      "year": "2016"
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-007/page-001.jpg",
+        "assets/linear_algebra/assets/linear-algebra-007/page-002.jpg",
+        "assets/linear_algebra/assets/linear-algebra-007/page-003.jpg",
+        "assets/linear_algebra/assets/linear-algebra-007/page-004.jpg",
+        "assets/linear_algebra/assets/linear-algebra-007/page-005.jpg"
+      ],
+      "chunk_ids": [
+        "linear-algebra-007:r3-24",
+        "linear-algebra-007:r44-99",
+        "linear-algebra-007:r119-174",
+        "linear-algebra-007:r194-249",
+        "linear-algebra-007:r269-324",
+        "linear-algebra-007:r344-399"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam_answer",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-007.md",
+      "source_id": "linear-algebra-007",
+      "source_title": "2016-2017年度线性代数期末卷A答案",
+      "year": "2016"
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-008/page-001.jpg",
+        "assets/linear_algebra/assets/linear-algebra-008/page-002.jpg",
+        "assets/linear_algebra/assets/linear-algebra-008/page-003.jpg"
+      ],
+      "chunk_ids": [
+        "linear-algebra-008:r3-22",
+        "linear-algebra-008:r42-97",
+        "linear-algebra-008:r117-172",
+        "linear-algebra-008:r192-247"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-008.md",
+      "source_id": "linear-algebra-008",
+      "source_title": "2017-2018年度线性代数期末卷A",
+      "year": "2017"
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-009/page-001.jpg",
+        "assets/linear_algebra/assets/linear-algebra-009/page-002.jpg",
+        "assets/linear_algebra/assets/linear-algebra-009/page-003.jpg",
+        "assets/linear_algebra/assets/linear-algebra-009/page-004.jpg"
+      ],
+      "chunk_ids": [
+        "linear-algebra-009:r3-24",
+        "linear-algebra-009:r44-99",
+        "linear-algebra-009:r119-174",
+        "linear-algebra-009:r194-249",
+        "linear-algebra-009:r269-324"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam_answer",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-009.md",
+      "source_id": "linear-algebra-009",
+      "source_title": "2017-2018年度线性代数期末卷A答案",
+      "year": "2017"
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-010/page-001.jpg",
+        "assets/linear_algebra/assets/linear-algebra-010/page-002.jpg"
+      ],
+      "chunk_ids": [
+        "linear-algebra-010:r3-22",
+        "linear-algebra-010:r42-97",
+        "linear-algebra-010:r117-172"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-010.md",
+      "source_id": "linear-algebra-010",
+      "source_title": "2018-2019年度线性代数期末卷B",
+      "year": "2018"
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-011/page-001.jpg",
+        "assets/linear_algebra/assets/linear-algebra-011/page-002.jpg",
+        "assets/linear_algebra/assets/linear-algebra-011/page-003.jpg"
+      ],
+      "chunk_ids": [
+        "linear-algebra-011:r3-24",
+        "linear-algebra-011:r44-99",
+        "linear-algebra-011:r119-174",
+        "linear-algebra-011:r194-249"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam_answer",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-011.md",
+      "source_id": "linear-algebra-011",
+      "source_title": "2018-2019年度线性代数期末卷B答案",
+      "year": "2018"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "linear-algebra-012:r3-22",
+        "linear-algebra-012:r42-68",
+        "linear-algebra-012:r112-304",
+        "linear-algebra-012:r348-352",
+        "linear-algebra-012:r396-484",
+        "linear-algebra-012:r528-584",
+        "linear-algebra-012:r628-729",
+        "linear-algebra-012:r773-869",
+        "linear-algebra-012:r913-936",
+        "linear-algebra-012:r979-1145",
+        "linear-algebra-012:r1189-1286",
+        "linear-algebra-012:r1306-1462",
+        "linear-algebra-012:r1507-1699",
+        "linear-algebra-012:r1744-2067",
+        "linear-algebra-012:r2112-2225",
+        "linear-algebra-012:r2288-2310",
+        "linear-algebra-012:r2355-2456",
+        "linear-algebra-012:r2501-2545",
+        "linear-algebra-012:r2590-2794",
+        "linear-algebra-012:r2839-3031",
+        "linear-algebra-012:r3076-3167",
+        "linear-algebra-012:r3212-3234",
+        "linear-algebra-012:r3279-3294",
+        "linear-algebra-012:r3339-3377",
+        "linear-algebra-012:r3422-3495"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-012.md",
+      "source_id": "linear-algebra-012",
+      "source_title": "2019-2020年度线性代数期末卷A",
+      "year": "2019"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "linear-algebra-013:r3-24",
+        "linear-algebra-013:r44-76",
+        "linear-algebra-013:r120-216",
+        "linear-algebra-013:r259-292",
+        "linear-algebra-013:r336-359",
+        "linear-algebra-013:r402-406",
+        "linear-algebra-013:r450-477",
+        "linear-algebra-013:r521-526",
+        "linear-algebra-013:r570-995",
+        "linear-algebra-013:r1039-1608",
+        "linear-algebra-013:r1670-2364",
+        "linear-algebra-013:r2365-3059",
+        "linear-algebra-013:r3060-3344",
+        "linear-algebra-013:r3407-3920",
+        "linear-algebra-013:r3965-4547",
+        "linear-algebra-013:r4567-5078",
+        "linear-algebra-013:r5123-5392"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam_answer",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-013.md",
+      "source_id": "linear-algebra-013",
+      "source_title": "2019-2020年度线性代数期末卷A答案",
+      "year": "2019"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "linear-algebra-014:r3-22",
+        "linear-algebra-014:r42-73",
+        "linear-algebra-014:r75-97",
+        "linear-algebra-014:r141-239",
+        "linear-algebra-014:r282-384",
+        "linear-algebra-014:r428-732",
+        "linear-algebra-014:r776-894",
+        "linear-algebra-014:r938-1064",
+        "linear-algebra-014:r1108-1234",
+        "linear-algebra-014:r1254-1273",
+        "linear-algebra-014:r1317-1432",
+        "linear-algebra-014:r1476-1544",
+        "linear-algebra-014:r1588-1700",
+        "linear-algebra-014:r1745-1939",
+        "linear-algebra-014:r1984-2032",
+        "linear-algebra-014:r2077-2243",
+        "linear-algebra-014:r2288-2496",
+        "linear-algebra-014:r2559-2871",
+        "linear-algebra-014:r2916-3141",
+        "linear-algebra-014:r3186-3307"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-014.md",
+      "source_id": "linear-algebra-014",
+      "source_title": "2020-2021年度线代解几期末卷A",
+      "year": "2020"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "linear-algebra-015:r3-24",
+        "linear-algebra-015:r44-75",
+        "linear-algebra-015:r77-103",
+        "linear-algebra-015:r147-152",
+        "linear-algebra-015:r196-212",
+        "linear-algebra-015:r256-262",
+        "linear-algebra-015:r306-452",
+        "linear-algebra-015:r496-501",
+        "linear-algebra-015:r545-668",
+        "linear-algebra-015:r712-1368",
+        "linear-algebra-015:r1388-2039",
+        "linear-algebra-015:r2083-2524",
+        "linear-algebra-015:r2544-2845",
+        "linear-algebra-015:r2889-3584",
+        "linear-algebra-015:r3585-4084",
+        "linear-algebra-015:r4147-4548",
+        "linear-algebra-015:r4593-5071",
+        "linear-algebra-015:r5072-5211"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam_answer",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-015.md",
+      "source_id": "linear-algebra-015",
+      "source_title": "2020-2021年度线代解几期末卷A答案",
+      "year": "2020"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "linear-algebra-016:r3-22",
+        "linear-algebra-016:r42-73",
+        "linear-algebra-016:r75-97",
+        "linear-algebra-016:r141-245",
+        "linear-algebra-016:r288-407",
+        "linear-algebra-016:r450-555",
+        "linear-algebra-016:r598-698",
+        "linear-algebra-016:r741-899",
+        "linear-algebra-016:r943-989",
+        "linear-algebra-016:r1009-1028",
+        "linear-algebra-016:r1072-1106",
+        "linear-algebra-016:r1150-1312",
+        "linear-algebra-016:r1356-1654",
+        "linear-algebra-016:r1699-1784",
+        "linear-algebra-016:r1829-1880",
+        "linear-algebra-016:r1925-2089",
+        "linear-algebra-016:r2134-2348",
+        "linear-algebra-016:r2393-2700",
+        "linear-algebra-016:r2763-2994",
+        "linear-algebra-016:r3039-3149"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-016.md",
+      "source_id": "linear-algebra-016",
+      "source_title": "2020-2021年度线代解几期末卷B",
+      "year": "2020"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "linear-algebra-017:r3-24",
+        "linear-algebra-017:r44-75",
+        "linear-algebra-017:r77-99",
+        "linear-algebra-017:r143-165",
+        "linear-algebra-017:r209-214",
+        "linear-algebra-017:r258-338",
+        "linear-algebra-017:r382-518",
+        "linear-algebra-017:r562-1008",
+        "linear-algebra-017:r1052-1276",
+        "linear-algebra-017:r1296-1810",
+        "linear-algebra-017:r1854-2548",
+        "linear-algebra-017:r2549-2710",
+        "linear-algebra-017:r2730-3052",
+        "linear-algebra-017:r3096-3459",
+        "linear-algebra-017:r3503-3970",
+        "linear-algebra-017:r3972-4061"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam_answer",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-017.md",
+      "source_id": "linear-algebra-017",
+      "source_title": "2020-2021年度线代解几期末卷B答案",
+      "year": "2020"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "linear-algebra-018:r3-22",
+        "linear-algebra-018:r42-74",
+        "linear-algebra-018:r118-141",
+        "linear-algebra-018:r185-371",
+        "linear-algebra-018:r415-539",
+        "linear-algebra-018:r583-766",
+        "linear-algebra-018:r810-932",
+        "linear-algebra-018:r976-1093",
+        "linear-algebra-018:r1137-1160",
+        "linear-algebra-018:r1204-1293",
+        "linear-algebra-018:r1337-1396",
+        "linear-algebra-018:r1441-1639",
+        "linear-algebra-018:r1684-1742",
+        "linear-algebra-018:r1786-1867",
+        "linear-algebra-018:r1930-2227",
+        "linear-algebra-018:r2272-2287",
+        "linear-algebra-018:r2332-2501",
+        "linear-algebra-018:r2546-2588",
+        "linear-algebra-018:r2633-2692",
+        "linear-algebra-018:r2737-2754",
+        "linear-algebra-018:r2799-2902",
+        "linear-algebra-018:r2947-2972",
+        "linear-algebra-018:r3017-3041"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-018.md",
+      "source_id": "linear-algebra-018",
+      "source_title": "2021-2022年度线代解几期末卷A",
+      "year": "2021"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "linear-algebra-019:r3-24",
+        "linear-algebra-019:r44-76",
+        "linear-algebra-019:r120-165",
+        "linear-algebra-019:r208-214",
+        "linear-algebra-019:r258-284",
+        "linear-algebra-019:r327-342",
+        "linear-algebra-019:r385-390",
+        "linear-algebra-019:r433-451",
+        "linear-algebra-019:r495-523",
+        "linear-algebra-019:r567-933",
+        "linear-algebra-019:r977-1303",
+        "linear-algebra-019:r1366-2000",
+        "linear-algebra-019:r2045-2380",
+        "linear-algebra-019:r2425-2480",
+        "linear-algebra-019:r2525-2685",
+        "linear-algebra-019:r2748-3418",
+        "linear-algebra-019:r3420-3743",
+        "linear-algebra-019:r3788-4072"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam_answer",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-019.md",
+      "source_id": "linear-algebra-019",
+      "source_title": "2021-2022年度线代解几期末卷A答案",
+      "year": "2021"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "linear-algebra-020:r3-22",
+        "linear-algebra-020:r42-74",
+        "linear-algebra-020:r118-142",
+        "linear-algebra-020:r186-302",
+        "linear-algebra-020:r346-475",
+        "linear-algebra-020:r519-640",
+        "linear-algebra-020:r684-881",
+        "linear-algebra-020:r925-1027",
+        "linear-algebra-020:r1071-1230",
+        "linear-algebra-020:r1250-1499",
+        "linear-algebra-020:r1543-1597",
+        "linear-algebra-020:r1641-1725",
+        "linear-algebra-020:r1770-1972",
+        "linear-algebra-020:r2017-2033",
+        "linear-algebra-020:r2078-2251",
+        "linear-algebra-020:r2296-2390",
+        "linear-algebra-020:r2435-2457",
+        "linear-algebra-020:r2502-2533",
+        "linear-algebra-020:r2578-2680",
+        "linear-algebra-020:r2725-2750",
+        "linear-algebra-020:r2795-2823"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-020.md",
+      "source_id": "linear-algebra-020",
+      "source_title": "2021-2022年度线代解几期末卷B",
+      "year": "2021"
+    },
+    {
+      "assets": [],
+      "chunk_ids": [
+        "linear-algebra-021:r3-24",
+        "linear-algebra-021:r44-76",
+        "linear-algebra-021:r120-151",
+        "linear-algebra-021:r194-209",
+        "linear-algebra-021:r252-259",
+        "linear-algebra-021:r303-345",
+        "linear-algebra-021:r388-406",
+        "linear-algebra-021:r449-467",
+        "linear-algebra-021:r511-520",
+        "linear-algebra-021:r564-803",
+        "linear-algebra-021:r847-1134",
+        "linear-algebra-021:r1197-1876",
+        "linear-algebra-021:r1878-1990",
+        "linear-algebra-021:r2035-2401",
+        "linear-algebra-021:r2446-2558",
+        "linear-algebra-021:r2603-2615",
+        "linear-algebra-021:r2678-3365",
+        "linear-algebra-021:r3409-3709",
+        "linear-algebra-021:r3754-4063"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam_answer",
+      "locator_type": "page",
+      "output_md": "linear_algebra/linear-algebra-021.md",
+      "source_id": "linear-algebra-021",
+      "source_title": "2021-2022年度线代解几期末卷B答案",
+      "year": "2021"
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-022/image-001.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-002.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-003.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-004.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-005.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-006.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-007.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-008.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-009.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-010.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-011.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-012.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-013.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-014.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-015.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-016.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-017.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-018.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-019.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-020.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-021.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-022.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-023.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-024.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-025.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-026.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-027.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-028.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-029.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-030.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-031.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-032.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-033.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-034.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-035.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-036.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-037.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-038.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-039.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-040.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-041.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-042.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-043.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-044.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-045.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-046.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-047.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-048.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-049.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-050.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-051.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-052.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-053.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-054.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-055.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-056.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-057.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-058.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-059.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-060.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-061.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-062.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-063.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-064.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-065.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-066.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-067.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-068.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-069.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-070.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-071.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-072.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-073.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-074.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-075.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-076.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-077.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-078.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-079.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-080.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-081.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-082.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-083.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-084.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-085.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-086.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-087.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-088.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-089.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-090.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-091.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-092.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-093.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-094.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-095.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-096.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-097.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-098.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-099.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-100.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-101.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-102.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-103.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-104.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-105.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-106.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-107.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-108.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-109.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-110.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-111.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-112.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-113.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-114.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-115.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-116.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-117.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-118.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-119.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-120.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-121.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-122.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-123.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-124.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-125.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-126.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-127.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-128.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-129.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-130.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-131.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-132.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-133.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-134.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-135.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-136.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-137.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-138.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-139.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-140.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-141.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-142.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-143.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-144.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-145.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-146.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-147.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-148.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-149.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-150.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-151.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-152.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-153.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-154.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-155.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-156.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-157.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-158.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-159.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-160.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-161.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-162.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-163.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-164.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-165.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-166.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-167.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-168.png",
+        "assets/linear_algebra/assets/linear-algebra-022/image-169.png"
+      ],
+      "chunk_ids": [
+        "linear-algebra-022:r3-22",
+        "linear-algebra-022:r43-706",
+        "linear-algebra-022:r707-1368",
+        "linear-algebra-022:r1369-2026",
+        "linear-algebra-022:r2027-2684",
+        "linear-algebra-022:r2685-3338",
+        "linear-algebra-022:r3339-3998",
+        "linear-algebra-022:r3999-4651",
+        "linear-algebra-022:r4652-4842",
+        "linear-algebra-022:r4863-5521",
+        "linear-algebra-022:r5522-6148",
+        "linear-algebra-022:r6149-6781",
+        "linear-algebra-022:r6782-7446",
+        "linear-algebra-022:r7447-8104",
+        "linear-algebra-022:r8105-8722",
+        "linear-algebra-022:r8723-9387",
+        "linear-algebra-022:r9388-9686"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam",
+      "locator_type": "slide",
+      "output_md": "linear_algebra/linear-algebra-022.md",
+      "source_id": "linear-algebra-022",
+      "source_title": "2022-2023年度线代解几期末卷A",
+      "year": "2022"
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-023/image-001.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-002.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-003.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-004.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-005.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-006.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-007.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-008.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-009.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-010.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-011.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-012.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-013.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-014.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-015.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-016.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-017.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-018.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-019.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-020.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-021.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-022.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-023.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-024.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-025.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-026.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-027.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-028.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-029.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-030.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-031.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-032.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-033.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-034.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-035.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-036.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-037.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-038.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-039.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-040.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-041.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-042.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-043.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-044.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-045.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-046.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-047.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-048.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-049.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-050.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-051.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-052.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-053.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-054.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-055.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-056.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-057.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-058.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-059.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-060.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-061.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-062.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-063.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-064.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-065.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-066.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-067.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-068.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-069.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-070.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-071.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-072.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-073.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-074.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-075.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-076.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-077.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-078.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-079.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-080.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-081.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-082.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-083.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-084.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-085.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-086.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-087.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-088.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-089.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-090.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-091.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-092.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-093.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-094.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-095.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-096.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-097.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-098.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-099.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-100.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-101.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-102.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-103.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-104.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-105.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-106.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-107.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-108.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-109.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-110.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-111.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-112.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-113.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-114.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-115.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-116.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-117.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-118.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-119.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-120.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-121.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-122.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-123.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-124.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-125.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-126.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-127.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-128.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-129.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-130.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-131.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-132.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-133.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-134.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-135.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-136.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-137.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-138.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-139.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-140.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-141.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-142.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-143.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-144.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-145.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-146.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-147.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-148.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-149.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-150.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-151.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-152.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-153.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-154.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-155.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-156.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-157.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-158.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-159.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-160.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-161.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-162.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-163.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-164.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-165.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-166.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-167.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-168.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-169.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-170.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-171.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-172.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-173.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-174.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-175.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-176.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-177.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-178.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-179.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-180.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-181.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-182.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-183.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-184.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-185.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-186.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-187.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-188.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-189.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-190.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-191.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-192.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-193.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-194.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-195.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-196.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-197.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-198.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-199.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-200.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-201.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-202.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-203.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-204.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-205.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-206.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-207.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-208.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-209.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-210.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-211.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-212.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-213.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-214.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-215.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-216.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-217.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-218.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-219.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-220.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-221.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-222.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-223.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-224.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-225.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-226.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-227.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-228.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-229.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-230.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-231.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-232.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-233.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-234.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-235.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-236.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-237.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-238.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-239.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-240.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-241.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-242.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-243.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-244.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-245.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-246.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-247.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-248.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-249.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-250.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-251.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-252.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-253.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-254.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-255.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-256.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-257.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-258.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-259.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-260.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-261.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-262.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-263.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-264.png",
+        "assets/linear_algebra/assets/linear-algebra-023/image-265.png"
+      ],
+      "chunk_ids": [
+        "linear-algebra-023:r3-24",
+        "linear-algebra-023:r45-737",
+        "linear-algebra-023:r738-1421",
+        "linear-algebra-023:r1422-2112",
+        "linear-algebra-023:r2114-2787",
+        "linear-algebra-023:r2788-3470",
+        "linear-algebra-023:r3471-4122",
+        "linear-algebra-023:r4123-4789",
+        "linear-algebra-023:r4790-5306",
+        "linear-algebra-023:r5327-5991",
+        "linear-algebra-023:r5992-6649",
+        "linear-algebra-023:r6650-7338",
+        "linear-algebra-023:r7339-8004",
+        "linear-algebra-023:r8005-8673",
+        "linear-algebra-023:r8674-9342",
+        "linear-algebra-023:r9343-10006",
+        "linear-algebra-023:r10007-10664",
+        "linear-algebra-023:r10665-11335",
+        "linear-algebra-023:r11336-12007",
+        "linear-algebra-023:r12008-12661",
+        "linear-algebra-023:r12662-13311",
+        "linear-algebra-023:r13312-13969",
+        "linear-algebra-023:r13970-14626"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "past_exam_answer",
+      "locator_type": "slide",
+      "output_md": "linear_algebra/linear-algebra-023.md",
+      "source_id": "linear-algebra-023",
+      "source_title": "2022-2023年度线代解几期末卷A答案",
+      "year": "2022"
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-024/image-001.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-002.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-003.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-004.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-005.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-006.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-007.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-008.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-009.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-010.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-011.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-012.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-024/image-013.jpeg"
+      ],
+      "chunk_ids": [
+        "linear-algebra-024:r7-629",
+        "linear-algebra-024:r631-681"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "linear_algebra/linear-algebra-024.md",
+      "source_id": "linear-algebra-024",
+      "source_title": "习题",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-025/image-001.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-025/image-002.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-025/image-003.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-025/image-004.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-025/image-005.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-025/image-006.jpeg"
+      ],
+      "chunk_ids": [
+        "linear-algebra-025:r7-311"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "linear_algebra/linear-algebra-025.md",
+      "source_id": "linear-algebra-025",
+      "source_title": "习题",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-026/image-001.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-002.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-003.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-004.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-005.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-006.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-007.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-008.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-009.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-010.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-011.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-012.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-013.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-014.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-015.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-026/image-016.jpeg"
+      ],
+      "chunk_ids": [
+        "linear-algebra-026:r7-413",
+        "linear-algebra-026:r415-815"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "linear_algebra/linear-algebra-026.md",
+      "source_id": "linear-algebra-026",
+      "source_title": "习题",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-027/image-001.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-002.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-003.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-004.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-005.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-006.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-007.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-008.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-009.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-010.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-011.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-012.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-027/image-013.jpeg"
+      ],
+      "chunk_ids": [
+        "linear-algebra-027:r7-657"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "linear_algebra/linear-algebra-027.md",
+      "source_id": "linear-algebra-027",
+      "source_title": "习题",
+      "year": null
+    },
+    {
+      "assets": [
+        "assets/linear_algebra/assets/linear-algebra-028/image-001.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-028/image-002.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-028/image-003.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-028/image-004.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-028/image-005.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-028/image-006.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-028/image-007.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-028/image-008.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-028/image-009.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-028/image-010.jpeg",
+        "assets/linear_algebra/assets/linear-algebra-028/image-011.jpeg"
+      ],
+      "chunk_ids": [
+        "linear-algebra-028:r7-561"
+      ],
+      "course_id": "linear_algebra",
+      "document_role": "note",
+      "locator_type": "none",
+      "output_md": "linear_algebra/linear-algebra-028.md",
+      "source_id": "linear-algebra-028",
+      "source_title": "习题",
+      "year": null
+    }
+  ],
+  "statistics": {
+    "chunk_count": 269,
+    "question_count": 155,
+    "source_count": 23
+  },
+  "workflow_version": "workflow-contract-v1"
+}

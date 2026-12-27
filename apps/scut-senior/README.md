@@ -87,7 +87,7 @@ PLAN-3 将一期、二期已建立的课程边界、检索与运行时能力扩�
 
 本地语料模式使用 BM25F 与本地 CPU ONNX `bge-small-zh-v1.5` 的 Hybrid Retrieval。dense 向量保留在版本绑定的 SQLite 文件中，在线查询默认使用只读 float32 矩阵缓存做精确余弦搜索；可用 `SCUT_SENIOR_VECTOR_SEARCH_ENGINE=scalar` 回退到历史逐向量扫描。dense 模型文件或向量资产缺失时，检索自动退回 BM25F，不发起网络请求。
 
-源码默认使用 hybrid_v2。BM25F 和 BGE 各自召回候选，按名次、问题覆盖、标题和年份共同排序，再降低近重复片段的优先级。保留明确题号与标题锚点。可配置 SCUT_SENIOR_RETRIEVAL_RANKING_STRATEGY 选择 lexical_first_v1 或 protected_rrf_v1。新策略尚待同配置实测，不能沿用旧检索成绩。
+源码默认使用 hybrid_v2。BM25F、BGE、课程知识点索引和明确元数据分别提供候选，排序结合学习意图、证据角色、局部题段、相关性与重复度，保留明确题号与标题锚点。新语料可按关联关系补充原题、前置条件和解析，并保留各自来源编号；提示或自测请求会避免主动提供答案。旧语料使用内存中的有限兼容索引，其未识别项不能视为资料缺失。可配置 SCUT_SENIOR_RETRIEVAL_RANKING_STRATEGY 选择 lexical_first_v1 或 protected_rrf_v1。新策略尚待同配置实测，不能沿用旧检索成绩。
 
 知识问答会按当前问题从长材料提取原文窗口，保留来源、标题和位置。Model 模式下，普通单课知识问答先判断是否需要材料，再选择直接回应、澄清、查找、回读或补查。Rule 模式不会增加这次模型调用。毕设的 B3 与 A3 共用同一检索配置，实验限定和复现路径见 [毕设源码说明](docs/thesis/README.md)。
 

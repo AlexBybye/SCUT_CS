@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from time import perf_counter
 from typing import Any, Literal, Sequence
@@ -25,7 +25,7 @@ from ..ports import CapabilityUnavailable, RetrievalBatch, RetrievedSource, fing
 from ..query_variants import build_query_variants
 from ..retrieval_anchors import find_exact_anchor_matches
 from ..rule_rerank import hybrid_rank, protected_rrf_rerank, rule_rerank
-from ..study_retrieval import alias_query
+from ..study_retrieval import alias_query, indexed_candidates, legacy_study_index
 from ..vector_store import VectorStore
 from ..vector_search import VectorSnapshotCache, VectorSnapshotKey
 
@@ -44,6 +44,8 @@ class _CourseSearchInput:
     corpus_version: str
     course_pack_version: str
     sources: tuple[RetrievedSource, ...]
+    study_index: dict
+    indexed: bool
 
 
 class LocalCorpusRetrievalGateway:
@@ -101,6 +103,7 @@ class LocalCorpusRetrievalGateway:
         # are immutable, so a cached index stays valid until activation/rollback
         # moves the pointer to a different version).
         self._index_cache: dict[str, tuple[str, BM25FIndex]] = {}
+        self._study_cache: dict[str, tuple[str, dict]] = {}
         # Only hints for fast location; never cache authorization or reuse text.
         self._chunk_hints: dict[str, str] = {}
 
@@ -192,6 +195,12 @@ class LocalCorpusRetrievalGateway:
             if None not in hints and raw["chunk_id"] not in hints:
                 continue
             source = _source_from_chunk(raw, course_id)
+            if (self.ranking_strategy == "hybrid_v2" and not (
+                isinstance(current.get("study_index"), dict) and all(
+                    isinstance(current["study_index"].get(name), dict)
+                    for name in ("parents", "concepts", "coverage", "metadata")))):
+                from scut_senior_worker.structure_index import _role
+                source = replace(source, evidence_role=_role(source.text, {"source_title": source.source_title}))
             key = fingerprint(batch, source)
             if key in wanted:
                 if key in found:
@@ -295,6 +304,7 @@ class LocalCorpusRetrievalGateway:
         )
         details["ranking"] = self.ranking_strategy
         ranks = []
+        study_rows = []
         details["legs"] = ranks
         batches = [
             self._search_course(
@@ -302,7 +312,7 @@ class LocalCorpusRetrievalGateway:
                 query,
                 variants_by_course[item.course_id],
                 vectors_by_query,
-                ranks, original=original,
+                ranks, original=original, study_rows=study_rows,
             )
             for item in inputs
         ]
@@ -318,6 +328,7 @@ class LocalCorpusRetrievalGateway:
             tuple(merged),
             inputs[0].corpus_version,
             inputs[0].course_pack_version,
+            _merge_diagnostics(study_rows) if self.ranking_strategy == "hybrid_v2" else {},
         )
 
     def _prepare_course_input(
@@ -331,6 +342,27 @@ class LocalCorpusRetrievalGateway:
         if not isinstance(raw_chunks, list):
             raise ValueError("invalid chunk collection")
         sources = tuple(_source_from_chunk(chunk, course_id) for chunk in raw_chunks)
+        study_index = course_index.get("study_index")
+        indexed = (isinstance(study_index, dict) and all(
+            isinstance(study_index.get(key), dict)
+            for key in ("parents", "concepts", "coverage", "metadata")
+        ))
+        if self.ranking_strategy == "hybrid_v2" and not indexed:
+            with self._cache_lock:
+                cached = self._study_cache.get(course_id)
+            if cached is None or cached[0] != corpus_version:
+                fallback = legacy_study_index(sources)
+                with self._cache_lock:
+                    self._study_cache[course_id] = (corpus_version, fallback)
+                study_index = fallback
+            else:
+                study_index = cached[1]
+        if not isinstance(study_index, dict):
+            study_index = {}
+        if self.ranking_strategy == "hybrid_v2" and not indexed:
+            # Legacy inferred roles guide retrieval only; coverage is incomplete.
+            role_map = {key: role for role, keys in study_index.get("metadata", {}).get("role", {}).items() for key in keys}
+            sources = tuple(replace(source, evidence_role=role_map.get(source.chunk_id, "other")) for source in sources)
         return _CourseSearchInput(
             course_id=course_id,
             corpus_version=corpus_version,
@@ -338,6 +370,8 @@ class LocalCorpusRetrievalGateway:
                 self.store_root, corpus_version, course_id
             ),
             sources=sources,
+            study_index=study_index,
+            indexed=indexed,
         )
 
     def _embed_request_variants(
@@ -368,7 +402,7 @@ class LocalCorpusRetrievalGateway:
         query: str,
         query_variants: tuple[str, ...],
         vectors_by_query: dict[str, list[float]],
-        ranks: list | None = None, *, original: str = "",
+        ranks: list | None = None, *, original: str = "", study_rows: list | None = None,
     ) -> list[RetrievedSource]:
         sources = list(item.sources)
         bm25f_index = self._load_index(item.course_id, item.corpus_version, sources)
@@ -401,9 +435,20 @@ class LocalCorpusRetrievalGateway:
             anchors = {m.chunk_id for m in find_exact_anchor_matches(original or query, sources)}
             # Original dates take precedence over dates introduced by a rewrite.
             rank_query = (original[:400] + " " + query) if original else query
+            plan = indexed_candidates(rank_query, item.study_index, source_by_id, lexical_ranked, dense_ranked)
             selected_ids = hybrid_rank(
-                rank_query, source_by_id, lexical_ranked, dense_ranked, anchors, self.limit
+                rank_query, source_by_id, lexical_ranked, dense_ranked, anchors, self.limit,
+                concept_rank=plan["concept_rank"], metadata_rank=plan["metadata_rank"],
+                intent=plan["intent"], requested_roles=plan["requested_roles"],
+                matched_concepts=plan["matched_concepts"], hint=plan["hint"],
             )
+            selected_ids = _add_related_evidence(selected_ids, source_by_id, plan, self.limit, anchors)
+            if study_rows is not None:
+                study_rows.append({"intent": plan["intent"], "requested_roles": plan["requested_roles"],
+                    "concepts": plan["concepts"], "coverage": plan["coverage"],
+                    "matched_concepts": {k: plan["matched_concepts"][k] for k in selected_ids if k in plan["matched_concepts"]}, "indexed": item.indexed,
+                    "channels": {"lexical": len(lexical_ranked), "dense": len(dense_ranked),
+                        "concept": len(plan["concept_rank"]), "metadata": len(plan["metadata_rank"])}})
         elif self.ranking_strategy == "protected_rrf_v1":
             protected_ids = {
                 match.chunk_id for match in find_exact_anchor_matches(query, sources)
@@ -579,6 +624,12 @@ def _source_from_chunk(chunk: Any, expected_course_id: str) -> RetrievedSource:
         locator_end=chunk.get("locator_end"),
         question_id=question_id,
         heading_path=tuple(heading_path),
+        parent_id=chunk.get("parent_id") if isinstance(chunk.get("parent_id"), str) else None,
+        evidence_ids=tuple(v for v in chunk.get("evidence_ids", []) if isinstance(v, str)) if isinstance(chunk.get("evidence_ids", []), list) else (),
+        span_start=chunk.get("span_start") if isinstance(chunk.get("span_start"), int) and not isinstance(chunk.get("span_start"), bool) else None,
+        span_end=chunk.get("span_end") if isinstance(chunk.get("span_end"), int) and not isinstance(chunk.get("span_end"), bool) else None,
+        evidence_kind=chunk.get("kind") if isinstance(chunk.get("kind"), str) else "other",
+        evidence_role=chunk.get("role") if isinstance(chunk.get("role"), str) else "other",
     )
 
 
@@ -614,3 +665,84 @@ def _lexical_variants(course_id: str, query: str, original: str, variants: tuple
     if expanded == combined or expanded in variants:
         return variants
     return (*variants[:2], expanded)
+
+
+def _merge_diagnostics(rows: list[dict]) -> dict:
+    if not rows:
+        return {}
+    result = {"intent": rows[0]["intent"], "requested_roles": rows[0]["requested_roles"],
+              "concepts": [], "coverage": {}, "matched_concepts": {},
+              "indexed": all(row["indexed"] for row in rows), "channels": {}}
+    for row in rows:
+        for name in row["concepts"]:
+            if name not in result["concepts"]:
+                result["concepts"].append(name)
+        for name, counts in row["coverage"].items():
+            target = result["coverage"].setdefault(name, {})
+            for role, count in counts.items():
+                if isinstance(count, int) and not isinstance(count, bool) and count >= 0:
+                    target[role] = target.get(role, 0) + count
+        result["matched_concepts"].update(row["matched_concepts"])
+        for channel, count in row["channels"].items():
+            result["channels"][channel] = result["channels"].get(channel, 0) + count
+    return result
+
+
+def _add_related_evidence(selected: list[str], sources: dict[str, RetrievedSource], plan: dict,
+                          limit: int, anchors: set[str]) -> list[str]:
+    """Select at most two explicitly linked, separately citable support chunks."""
+    if not selected or limit < 2:
+        return selected
+    wanted = set(plan["requested_roles"])
+    protected = set(anchors) | {selected[0]}
+    priorities = {role: i for i, role in enumerate(plan["requested_roles"])}
+    candidates = []
+    seen = set(selected)
+    for position, key in enumerate(selected[:3]):
+        source = sources[key]
+        for linked_id in source.evidence_ids:
+            other = sources.get(linked_id)
+            if other is None or linked_id in seen:
+                continue
+            if other.evidence_role == "answer" and (plan["hint"] or "answer" not in wanted):
+                continue
+            same_parent = bool(source.parent_id and source.parent_id == other.parent_id)
+            same_source = source.source_id == other.source_id
+            # Explicit same-source links also cover slides, lab prerequisites,
+            # formulas, and code whose role may be unclassified. Cross-source
+            # links need the requested evidence role (e.g. question/answer).
+            if not same_parent and not same_source and other.evidence_role not in wanted:
+                continue
+            seen.add(linked_id)
+            complement = other.evidence_role in wanted and other.evidence_role != source.evidence_role
+            candidates.append((0 if complement else 1, priorities.get(other.evidence_role, 99),
+                               position, 0 if same_parent else 1, linked_id, key))
+    result = list(selected)
+    added = set()
+    matched = plan.get("matched_concepts", {})
+    for _, _, _, _, linked_id, parent_key in sorted(candidates):
+        if len(added) >= 2:
+            break
+        if parent_key not in result:
+            continue
+        if len(result) < limit:
+            result.append(linked_id)
+        else:
+            def removable_at(i):
+                key = result[i]
+                if key in protected or key in added or key == parent_key:
+                    return False
+                role = sources[key].evidence_role
+                if role in wanted and not any(sources[k].evidence_role == role for j, k in enumerate(result) if j != i):
+                    return False
+                for concept in matched.get(key, ()):
+                    if not any(concept in matched.get(k, ()) for j, k in enumerate(result) if j != i):
+                        return False
+                return True
+            removable = next((i for i in range(len(result) - 1, -1, -1) if removable_at(i)), None)
+            if removable is None:
+                continue
+            result[removable] = linked_id
+        protected.add(parent_key)
+        added.add(linked_id)
+    return result

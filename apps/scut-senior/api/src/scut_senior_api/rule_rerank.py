@@ -88,7 +88,9 @@ def protected_rrf_rerank(
     return result + [chunk_id for _, chunk_id in scored[: limit - len(result)]]
 
 
-def hybrid_rank(query, sources, lexical, dense, protected, limit):
+def hybrid_rank(query, sources, lexical, dense, protected, limit, *,
+                concept_rank=(), metadata_rank=(), intent="general",
+                requested_roles=(), matched_concepts=None, hint=False):
     """Rank the union of the two legs, then greedily cover distinct query terms.
 
     Reciprocal ranks are comparable across BM25F and cosine. Term rarity is
@@ -102,7 +104,12 @@ def hybrid_rank(query, sources, lexical, dense, protected, limit):
 
     lex = {key: i for i, key in enumerate(lexical, 1)}
     vec = {key: i for i, key in enumerate(dense, 1)}
-    pool = (lex.keys() | vec.keys() | set(protected)) & sources.keys()
+    con = {key: i for i, key in enumerate(concept_rank, 1)}
+    meta = {key: i for i, key in enumerate(metadata_rank, 1)}
+    matched_concepts = matched_concepts or {}
+    pool = (lex.keys() | vec.keys() | con.keys() | meta.keys() | set(protected)) & sources.keys()
+    if hint:
+        pool = {key for key in pool if sources[key].evidence_role != "answer"}
     if not pool:
         return []
     asked = set(term_counts(query, max_terms=256))
@@ -139,22 +146,40 @@ def hybrid_rank(query, sources, lexical, dense, protected, limit):
     def rr(index, key):
         return 13 / (12 + index[key]) if key in index else 0.0
 
+    # Intent selects the balance of four independent candidate channels. None
+    # of these inferred scores grants an exact-anchor or citation exemption.
+    channel_weights = {
+        "exam": (0.50, 0.26, 0.18, 0.32),
+        "concept": (0.40, 0.42, 0.28, 0.08),
+        "concept_exam": (0.44, 0.36, 0.30, 0.20),
+        "algorithm": (0.46, 0.36, 0.24, 0.08),
+        "similar": (0.37, 0.46, 0.28, 0.08),
+        "compare": (0.40, 0.40, 0.30, 0.08),
+        "review": (0.38, 0.34, 0.38, 0.08),
+        "followup": (0.40, 0.44, 0.25, 0.08),
+    }.get(intent, (0.50, 0.40, 0.20, 0.08))
+    wl, wd, wc, wm = channel_weights
     base = {
-        k: (0.57 * rr(lex, k) + 0.43 * rr(vec, k)
+        k: (wl * rr(lex, k) + wd * rr(vec, k) + wc * rr(con, k) * (1.0 if k in matched_concepts else 0.2) + wm * rr(meta, k)
             + 0.45 * coverage(hits[k]) + 0.18 * coverage(headings[k])
             + (0.65 * local_score[k] if local_mode else 0) + year_score[k])
         for k in pool
     }
     selected, covered = [], set()
+    covered_roles, covered_concepts = set(), set()
     similarity = dict.fromkeys(pool, 0.0)
     seen_passages = set()
     docs = Counter()
     while pool and len(selected) < limit:
         def order(k):
             duplicate = passage_keys[k] in seen_passages
+            role = sources[k].evidence_role
+            new_role = role in requested_roles and role not in covered_roles
+            new_concepts = set(matched_concepts.get(k, ())) - covered_concepts
+            context_cost = min(0.18, len(sources[k].text) / 24000)
             score = (base[k] + 0.24 * coverage(hits[k] - covered)
-                     - (0.20 if local_mode else 0.48) * similarity[k]
-                     - ((1.5 if duplicate else 0) + 0.12 * docs[sources[k].source_id] if local_mode else 0.055 * docs[sources[k].source_id]))
+                     + (0.18 if new_role else 0) + 0.12 * min(2, len(new_concepts))
+                     - 0.25 * similarity[k] - (1.5 if duplicate else 0) - context_cost)
             return (k not in protected, -score, lex.get(k, 999), vec.get(k, 999), k)
 
         winner = min(pool, key=order)
@@ -162,6 +187,8 @@ def hybrid_rank(query, sources, lexical, dense, protected, limit):
         selected.append(winner)
         covered.update(hits[winner])
         seen_passages.add(passage_keys[winner])
+        covered_roles.add(sources[winner].evidence_role)
+        covered_concepts.update(matched_concepts.get(winner, ()))
         docs[sources[winner].source_id] += 1
         for k in pool:
             a, b = terms[winner], terms[k]

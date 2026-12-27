@@ -1,0 +1,1254 @@
+{
+  "chunks": [
+    {
+      "assets": [],
+      "chunk_id": "electrical-engineering-lab-001:r3-5",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "electrical-engineering-lab-001:parent:3",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-001",
+      "source_title": "实验",
+      "span_end": 5,
+      "span_start": 3,
+      "text": "实验"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-001/page-001.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-001:r25-92",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验"
+      ],
+      "kind": "lab",
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-001:section:25",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-001",
+      "source_title": "实验",
+      "span_end": 92,
+      "span_start": 25,
+      "text": "![page-001.jpg](assets/electrical-engineering-lab-001/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-001/page-002.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-001:r112-179",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验"
+      ],
+      "kind": "lab",
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-001:section:112",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-001",
+      "source_title": "实验",
+      "span_end": 179,
+      "span_start": 112,
+      "text": "![page-002.jpg](assets/electrical-engineering-lab-001/page-002.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-001/page-003.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-001:r199-266",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验"
+      ],
+      "kind": "lab",
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-001:section:199",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-001",
+      "source_title": "实验",
+      "span_end": 266,
+      "span_start": 199,
+      "text": "![page-003.jpg](assets/electrical-engineering-lab-001/page-003.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-001/page-004.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-001:r286-353",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验"
+      ],
+      "kind": "lab",
+      "locator_end": 4,
+      "locator_start": 4,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-001:section:286",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-001",
+      "source_title": "实验",
+      "span_end": 353,
+      "span_start": 286,
+      "text": "![page-004.jpg](assets/electrical-engineering-lab-001/page-004.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-002/page-001.png"
+      ],
+      "chunk_id": "electrical-engineering-lab-002:r24-91",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "微信图片_20250301151417"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "electrical-engineering-lab-002:block:24",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-002",
+      "source_title": "微信图片_20250301151417",
+      "span_end": 91,
+      "span_start": 24,
+      "text": "![page-001.png](assets/electrical-engineering-lab-002/page-001.png)"
+    },
+    {
+      "assets": [],
+      "chunk_id": "electrical-engineering-lab-003:r3-7",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "自选实验"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "electrical-engineering-lab-003:parent:3",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-003",
+      "source_title": "自选实验",
+      "span_end": 7,
+      "span_start": 3,
+      "text": "自选实验"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-003/page-001.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-003:r27-94",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "自选实验"
+      ],
+      "kind": "lab",
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-003:section:27",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-003",
+      "source_title": "自选实验",
+      "span_end": 94,
+      "span_start": 27,
+      "text": "![page-001.jpg](assets/electrical-engineering-lab-003/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-003/page-002.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-003:r114-181",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "自选实验"
+      ],
+      "kind": "lab",
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-003:section:114",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-003",
+      "source_title": "自选实验",
+      "span_end": 181,
+      "span_start": 114,
+      "text": "![page-002.jpg](assets/electrical-engineering-lab-003/page-002.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-003/page-003.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-003:r201-268",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "自选实验"
+      ],
+      "kind": "lab",
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-003:section:201",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-003",
+      "source_title": "自选实验",
+      "span_end": 268,
+      "span_start": 201,
+      "text": "![page-003.jpg](assets/electrical-engineering-lab-003/page-003.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-003/page-004.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-003:r288-355",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "自选实验"
+      ],
+      "kind": "lab",
+      "locator_end": 4,
+      "locator_start": 4,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-003:section:288",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-003",
+      "source_title": "自选实验",
+      "span_end": 355,
+      "span_start": 288,
+      "text": "![page-004.jpg](assets/electrical-engineering-lab-003/page-004.jpg)"
+    },
+    {
+      "assets": [],
+      "chunk_id": "electrical-engineering-lab-004:r3-7",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验7，"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "electrical-engineering-lab-004:parent:3",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-004",
+      "source_title": "实验7，",
+      "span_end": 7,
+      "span_start": 3,
+      "text": "实验7，"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-004/page-001.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-004:r27-94",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验7，"
+      ],
+      "kind": "lab",
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-004:section:27",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-004",
+      "source_title": "实验7，",
+      "span_end": 94,
+      "span_start": 27,
+      "text": "![page-001.jpg](assets/electrical-engineering-lab-004/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-004/page-002.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-004:r114-181",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验7，"
+      ],
+      "kind": "lab",
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-004:section:114",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-004",
+      "source_title": "实验7，",
+      "span_end": 181,
+      "span_start": 114,
+      "text": "![page-002.jpg](assets/electrical-engineering-lab-004/page-002.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-004/page-003.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-004:r201-268",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验7，"
+      ],
+      "kind": "lab",
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-004:section:201",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-004",
+      "source_title": "实验7，",
+      "span_end": 268,
+      "span_start": 201,
+      "text": "![page-003.jpg](assets/electrical-engineering-lab-004/page-003.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-004/page-004.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-004:r288-355",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验7，"
+      ],
+      "kind": "lab",
+      "locator_end": 4,
+      "locator_start": 4,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-004:section:288",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-004",
+      "source_title": "实验7，",
+      "span_end": 355,
+      "span_start": 288,
+      "text": "![page-004.jpg](assets/electrical-engineering-lab-004/page-004.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-004/page-005.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-004:r375-442",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验7，"
+      ],
+      "kind": "lab",
+      "locator_end": 5,
+      "locator_start": 5,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-004:section:375",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-004",
+      "source_title": "实验7，",
+      "span_end": 442,
+      "span_start": 375,
+      "text": "![page-005.jpg](assets/electrical-engineering-lab-004/page-005.jpg)"
+    },
+    {
+      "assets": [],
+      "chunk_id": "electrical-engineering-lab-005:r3-7",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验5，"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "electrical-engineering-lab-005:parent:3",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-005",
+      "source_title": "实验5，",
+      "span_end": 7,
+      "span_start": 3,
+      "text": "实验5，"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-005/page-001.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-005:r27-94",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验5，"
+      ],
+      "kind": "lab",
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-005:section:27",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-005",
+      "source_title": "实验5，",
+      "span_end": 94,
+      "span_start": 27,
+      "text": "![page-001.jpg](assets/electrical-engineering-lab-005/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-005/page-002.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-005:r114-181",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验5，"
+      ],
+      "kind": "lab",
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-005:section:114",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-005",
+      "source_title": "实验5，",
+      "span_end": 181,
+      "span_start": 114,
+      "text": "![page-002.jpg](assets/electrical-engineering-lab-005/page-002.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-005/page-003.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-005:r201-268",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验5，"
+      ],
+      "kind": "lab",
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-005:section:201",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-005",
+      "source_title": "实验5，",
+      "span_end": 268,
+      "span_start": 201,
+      "text": "![page-003.jpg](assets/electrical-engineering-lab-005/page-003.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-005/page-004.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-005:r288-355",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验5，"
+      ],
+      "kind": "lab",
+      "locator_end": 4,
+      "locator_start": 4,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-005:section:288",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-005",
+      "source_title": "实验5，",
+      "span_end": 355,
+      "span_start": 288,
+      "text": "![page-004.jpg](assets/electrical-engineering-lab-005/page-004.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-005/page-005.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-005:r375-442",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验5，"
+      ],
+      "kind": "lab",
+      "locator_end": 5,
+      "locator_start": 5,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-005:section:375",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-005",
+      "source_title": "实验5，",
+      "span_end": 442,
+      "span_start": 375,
+      "text": "![page-005.jpg](assets/electrical-engineering-lab-005/page-005.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-005/page-006.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-005:r462-529",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验5，"
+      ],
+      "kind": "lab",
+      "locator_end": 6,
+      "locator_start": 6,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-005:section:462",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-005",
+      "source_title": "实验5，",
+      "span_end": 529,
+      "span_start": 462,
+      "text": "![page-006.jpg](assets/electrical-engineering-lab-005/page-006.jpg)"
+    },
+    {
+      "assets": [],
+      "chunk_id": "electrical-engineering-lab-006:r3-8",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验20，"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "electrical-engineering-lab-006:parent:3",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-006",
+      "source_title": "实验20，",
+      "span_end": 8,
+      "span_start": 3,
+      "text": "实验20，"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-006/page-001.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-006:r28-95",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验20，"
+      ],
+      "kind": "lab",
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-006:section:28",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-006",
+      "source_title": "实验20，",
+      "span_end": 95,
+      "span_start": 28,
+      "text": "![page-001.jpg](assets/electrical-engineering-lab-006/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-006/page-002.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-006:r115-182",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验20，"
+      ],
+      "kind": "lab",
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-006:section:115",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-006",
+      "source_title": "实验20，",
+      "span_end": 182,
+      "span_start": 115,
+      "text": "![page-002.jpg](assets/electrical-engineering-lab-006/page-002.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-006/page-003.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-006:r202-269",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验20，"
+      ],
+      "kind": "lab",
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-006:section:202",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-006",
+      "source_title": "实验20，",
+      "span_end": 269,
+      "span_start": 202,
+      "text": "![page-003.jpg](assets/electrical-engineering-lab-006/page-003.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-006/page-004.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-006:r289-356",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验20，"
+      ],
+      "kind": "lab",
+      "locator_end": 4,
+      "locator_start": 4,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-006:section:289",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-006",
+      "source_title": "实验20，",
+      "span_end": 356,
+      "span_start": 289,
+      "text": "![page-004.jpg](assets/electrical-engineering-lab-006/page-004.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-006/page-005.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-006:r376-443",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验20，"
+      ],
+      "kind": "lab",
+      "locator_end": 5,
+      "locator_start": 5,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-006:section:376",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-006",
+      "source_title": "实验20，",
+      "span_end": 443,
+      "span_start": 376,
+      "text": "![page-005.jpg](assets/electrical-engineering-lab-006/page-005.jpg)"
+    },
+    {
+      "assets": [],
+      "chunk_id": "electrical-engineering-lab-007:r3-7",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验1，"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "electrical-engineering-lab-007:parent:3",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-007",
+      "source_title": "实验1，",
+      "span_end": 7,
+      "span_start": 3,
+      "text": "实验1，"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-007/page-001.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-007:r27-94",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验1，"
+      ],
+      "kind": "lab",
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-007:section:27",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-007",
+      "source_title": "实验1，",
+      "span_end": 94,
+      "span_start": 27,
+      "text": "![page-001.jpg](assets/electrical-engineering-lab-007/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-007/page-002.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-007:r114-181",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验1，"
+      ],
+      "kind": "lab",
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-007:section:114",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-007",
+      "source_title": "实验1，",
+      "span_end": 181,
+      "span_start": 114,
+      "text": "![page-002.jpg](assets/electrical-engineering-lab-007/page-002.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-007/page-003.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-007:r201-268",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验1，"
+      ],
+      "kind": "lab",
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-007:section:201",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-007",
+      "source_title": "实验1，",
+      "span_end": 268,
+      "span_start": 201,
+      "text": "![page-003.jpg](assets/electrical-engineering-lab-007/page-003.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-007/page-004.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-007:r288-355",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验1，"
+      ],
+      "kind": "lab",
+      "locator_end": 4,
+      "locator_start": 4,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-007:section:288",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-007",
+      "source_title": "实验1，",
+      "span_end": 355,
+      "span_start": 288,
+      "text": "![page-004.jpg](assets/electrical-engineering-lab-007/page-004.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-007/page-005.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-007:r375-442",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验1，"
+      ],
+      "kind": "lab",
+      "locator_end": 5,
+      "locator_start": 5,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-007:section:375",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-007",
+      "source_title": "实验1，",
+      "span_end": 442,
+      "span_start": 375,
+      "text": "![page-005.jpg](assets/electrical-engineering-lab-007/page-005.jpg)"
+    },
+    {
+      "assets": [],
+      "chunk_id": "electrical-engineering-lab-008:r3-8",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验15，"
+      ],
+      "kind": "passage",
+      "locator_end": null,
+      "locator_start": null,
+      "locator_type": "heading",
+      "parent_id": "electrical-engineering-lab-008:parent:3",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-008",
+      "source_title": "实验15，",
+      "span_end": 8,
+      "span_start": 3,
+      "text": "实验15，"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-008/page-001.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-008:r28-95",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验15，"
+      ],
+      "kind": "lab",
+      "locator_end": 1,
+      "locator_start": 1,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-008:section:28",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-008",
+      "source_title": "实验15，",
+      "span_end": 95,
+      "span_start": 28,
+      "text": "![page-001.jpg](assets/electrical-engineering-lab-008/page-001.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-008/page-002.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-008:r115-182",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验15，"
+      ],
+      "kind": "lab",
+      "locator_end": 2,
+      "locator_start": 2,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-008:section:115",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-008",
+      "source_title": "实验15，",
+      "span_end": 182,
+      "span_start": 115,
+      "text": "![page-002.jpg](assets/electrical-engineering-lab-008/page-002.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-008/page-003.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-008:r202-269",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验15，"
+      ],
+      "kind": "lab",
+      "locator_end": 3,
+      "locator_start": 3,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-008:section:202",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-008",
+      "source_title": "实验15，",
+      "span_end": 269,
+      "span_start": 202,
+      "text": "![page-003.jpg](assets/electrical-engineering-lab-008/page-003.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-008/page-004.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-008:r289-356",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验15，"
+      ],
+      "kind": "lab",
+      "locator_end": 4,
+      "locator_start": 4,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-008:section:289",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-008",
+      "source_title": "实验15，",
+      "span_end": 356,
+      "span_start": 289,
+      "text": "![page-004.jpg](assets/electrical-engineering-lab-008/page-004.jpg)"
+    },
+    {
+      "assets": [
+        "assets/electrical_engineering_lab/assets/electrical-engineering-lab-008/page-005.jpg"
+      ],
+      "chunk_id": "electrical-engineering-lab-008:r376-443",
+      "course_id": "electrical_engineering_lab",
+      "evidence_ids": [],
+      "heading_path": [
+        "实验15，"
+      ],
+      "kind": "lab",
+      "locator_end": 5,
+      "locator_start": 5,
+      "locator_type": "page",
+      "parent_id": "electrical-engineering-lab-008:section:376",
+      "question_id": null,
+      "role": "other",
+      "source_id": "electrical-engineering-lab-008",
+      "source_title": "实验15，",
+      "span_end": 443,
+      "span_start": 376,
+      "text": "![page-005.jpg](assets/electrical-engineering-lab-008/page-005.jpg)"
+    }
+  ],
+  "corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "course_id": "electrical_engineering_lab",
+  "questions": [],
+  "schema_version": "course-index-v1",
+  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "study_index": {
+    "concepts": {},
+    "coverage": {},
+    "metadata": {
+      "kind": {
+        "lab": [
+          "electrical-engineering-lab-001:r25-92",
+          "electrical-engineering-lab-001:r112-179",
+          "electrical-engineering-lab-001:r199-266",
+          "electrical-engineering-lab-001:r286-353",
+          "electrical-engineering-lab-003:r27-94",
+          "electrical-engineering-lab-003:r114-181",
+          "electrical-engineering-lab-003:r201-268",
+          "electrical-engineering-lab-003:r288-355",
+          "electrical-engineering-lab-004:r27-94",
+          "electrical-engineering-lab-004:r114-181",
+          "electrical-engineering-lab-004:r201-268",
+          "electrical-engineering-lab-004:r288-355",
+          "electrical-engineering-lab-004:r375-442",
+          "electrical-engineering-lab-005:r27-94",
+          "electrical-engineering-lab-005:r114-181",
+          "electrical-engineering-lab-005:r201-268",
+          "electrical-engineering-lab-005:r288-355",
+          "electrical-engineering-lab-005:r375-442",
+          "electrical-engineering-lab-005:r462-529",
+          "electrical-engineering-lab-006:r28-95",
+          "electrical-engineering-lab-006:r115-182",
+          "electrical-engineering-lab-006:r202-269",
+          "electrical-engineering-lab-006:r289-356",
+          "electrical-engineering-lab-006:r376-443",
+          "electrical-engineering-lab-007:r27-94",
+          "electrical-engineering-lab-007:r114-181",
+          "electrical-engineering-lab-007:r201-268",
+          "electrical-engineering-lab-007:r288-355",
+          "electrical-engineering-lab-007:r375-442",
+          "electrical-engineering-lab-008:r28-95",
+          "electrical-engineering-lab-008:r115-182",
+          "electrical-engineering-lab-008:r202-269",
+          "electrical-engineering-lab-008:r289-356",
+          "electrical-engineering-lab-008:r376-443"
+        ],
+        "passage": [
+          "electrical-engineering-lab-001:r3-5",
+          "electrical-engineering-lab-002:r24-91",
+          "electrical-engineering-lab-003:r3-7",
+          "electrical-engineering-lab-004:r3-7",
+          "electrical-engineering-lab-005:r3-7",
+          "electrical-engineering-lab-006:r3-8",
+          "electrical-engineering-lab-007:r3-7",
+          "electrical-engineering-lab-008:r3-8"
+        ]
+      },
+      "role": {
+        "other": [
+          "electrical-engineering-lab-001:r3-5",
+          "electrical-engineering-lab-001:r25-92",
+          "electrical-engineering-lab-001:r112-179",
+          "electrical-engineering-lab-001:r199-266",
+          "electrical-engineering-lab-001:r286-353",
+          "electrical-engineering-lab-002:r24-91",
+          "electrical-engineering-lab-003:r3-7",
+          "electrical-engineering-lab-003:r27-94",
+          "electrical-engineering-lab-003:r114-181",
+          "electrical-engineering-lab-003:r201-268",
+          "electrical-engineering-lab-003:r288-355",
+          "electrical-engineering-lab-004:r3-7",
+          "electrical-engineering-lab-004:r27-94",
+          "electrical-engineering-lab-004:r114-181",
+          "electrical-engineering-lab-004:r201-268",
+          "electrical-engineering-lab-004:r288-355",
+          "electrical-engineering-lab-004:r375-442",
+          "electrical-engineering-lab-005:r3-7",
+          "electrical-engineering-lab-005:r27-94",
+          "electrical-engineering-lab-005:r114-181",
+          "electrical-engineering-lab-005:r201-268",
+          "electrical-engineering-lab-005:r288-355",
+          "electrical-engineering-lab-005:r375-442",
+          "electrical-engineering-lab-005:r462-529",
+          "electrical-engineering-lab-006:r3-8",
+          "electrical-engineering-lab-006:r28-95",
+          "electrical-engineering-lab-006:r115-182",
+          "electrical-engineering-lab-006:r202-269",
+          "electrical-engineering-lab-006:r289-356",
+          "electrical-engineering-lab-006:r376-443",
+          "electrical-engineering-lab-007:r3-7",
+          "electrical-engineering-lab-007:r27-94",
+          "electrical-engineering-lab-007:r114-181",
+          "electrical-engineering-lab-007:r201-268",
+          "electrical-engineering-lab-007:r288-355",
+          "electrical-engineering-lab-007:r375-442",
+          "electrical-engineering-lab-008:r3-8",
+          "electrical-engineering-lab-008:r28-95",
+          "electrical-engineering-lab-008:r115-182",
+          "electrical-engineering-lab-008:r202-269",
+          "electrical-engineering-lab-008:r289-356",
+          "electrical-engineering-lab-008:r376-443"
+        ]
+      },
+      "source_id": {
+        "electrical-engineering-lab-001": [
+          "electrical-engineering-lab-001:r3-5",
+          "electrical-engineering-lab-001:r25-92",
+          "electrical-engineering-lab-001:r112-179",
+          "electrical-engineering-lab-001:r199-266",
+          "electrical-engineering-lab-001:r286-353"
+        ],
+        "electrical-engineering-lab-002": [
+          "electrical-engineering-lab-002:r24-91"
+        ],
+        "electrical-engineering-lab-003": [
+          "electrical-engineering-lab-003:r3-7",
+          "electrical-engineering-lab-003:r27-94",
+          "electrical-engineering-lab-003:r114-181",
+          "electrical-engineering-lab-003:r201-268",
+          "electrical-engineering-lab-003:r288-355"
+        ],
+        "electrical-engineering-lab-004": [
+          "electrical-engineering-lab-004:r3-7",
+          "electrical-engineering-lab-004:r27-94",
+          "electrical-engineering-lab-004:r114-181",
+          "electrical-engineering-lab-004:r201-268",
+          "electrical-engineering-lab-004:r288-355",
+          "electrical-engineering-lab-004:r375-442"
+        ],
+        "electrical-engineering-lab-005": [
+          "electrical-engineering-lab-005:r3-7",
+          "electrical-engineering-lab-005:r27-94",
+          "electrical-engineering-lab-005:r114-181",
+          "electrical-engineering-lab-005:r201-268",
+          "electrical-engineering-lab-005:r288-355",
+          "electrical-engineering-lab-005:r375-442",
+          "electrical-engineering-lab-005:r462-529"
+        ],
+        "electrical-engineering-lab-006": [
+          "electrical-engineering-lab-006:r3-8",
+          "electrical-engineering-lab-006:r28-95",
+          "electrical-engineering-lab-006:r115-182",
+          "electrical-engineering-lab-006:r202-269",
+          "electrical-engineering-lab-006:r289-356",
+          "electrical-engineering-lab-006:r376-443"
+        ],
+        "electrical-engineering-lab-007": [
+          "electrical-engineering-lab-007:r3-7",
+          "electrical-engineering-lab-007:r27-94",
+          "electrical-engineering-lab-007:r114-181",
+          "electrical-engineering-lab-007:r201-268",
+          "electrical-engineering-lab-007:r288-355",
+          "electrical-engineering-lab-007:r375-442"
+        ],
+        "electrical-engineering-lab-008": [
+          "electrical-engineering-lab-008:r3-8",
+          "electrical-engineering-lab-008:r28-95",
+          "electrical-engineering-lab-008:r115-182",
+          "electrical-engineering-lab-008:r202-269",
+          "electrical-engineering-lab-008:r289-356",
+          "electrical-engineering-lab-008:r376-443"
+        ]
+      },
+      "year": {
+        "2025": [
+          "electrical-engineering-lab-002:r24-91"
+        ]
+      }
+    },
+    "parents": {
+      "electrical-engineering-lab-001:parent:3": [
+        "electrical-engineering-lab-001:r3-5"
+      ],
+      "electrical-engineering-lab-001:section:112": [
+        "electrical-engineering-lab-001:r112-179"
+      ],
+      "electrical-engineering-lab-001:section:199": [
+        "electrical-engineering-lab-001:r199-266"
+      ],
+      "electrical-engineering-lab-001:section:25": [
+        "electrical-engineering-lab-001:r25-92"
+      ],
+      "electrical-engineering-lab-001:section:286": [
+        "electrical-engineering-lab-001:r286-353"
+      ],
+      "electrical-engineering-lab-002:block:24": [
+        "electrical-engineering-lab-002:r24-91"
+      ],
+      "electrical-engineering-lab-003:parent:3": [
+        "electrical-engineering-lab-003:r3-7"
+      ],
+      "electrical-engineering-lab-003:section:114": [
+        "electrical-engineering-lab-003:r114-181"
+      ],
+      "electrical-engineering-lab-003:section:201": [
+        "electrical-engineering-lab-003:r201-268"
+      ],
+      "electrical-engineering-lab-003:section:27": [
+        "electrical-engineering-lab-003:r27-94"
+      ],
+      "electrical-engineering-lab-003:section:288": [
+        "electrical-engineering-lab-003:r288-355"
+      ],
+      "electrical-engineering-lab-004:parent:3": [
+        "electrical-engineering-lab-004:r3-7"
+      ],
+      "electrical-engineering-lab-004:section:114": [
+        "electrical-engineering-lab-004:r114-181"
+      ],
+      "electrical-engineering-lab-004:section:201": [
+        "electrical-engineering-lab-004:r201-268"
+      ],
+      "electrical-engineering-lab-004:section:27": [
+        "electrical-engineering-lab-004:r27-94"
+      ],
+      "electrical-engineering-lab-004:section:288": [
+        "electrical-engineering-lab-004:r288-355"
+      ],
+      "electrical-engineering-lab-004:section:375": [
+        "electrical-engineering-lab-004:r375-442"
+      ],
+      "electrical-engineering-lab-005:parent:3": [
+        "electrical-engineering-lab-005:r3-7"
+      ],
+      "electrical-engineering-lab-005:section:114": [
+        "electrical-engineering-lab-005:r114-181"
+      ],
+      "electrical-engineering-lab-005:section:201": [
+        "electrical-engineering-lab-005:r201-268"
+      ],
+      "electrical-engineering-lab-005:section:27": [
+        "electrical-engineering-lab-005:r27-94"
+      ],
+      "electrical-engineering-lab-005:section:288": [
+        "electrical-engineering-lab-005:r288-355"
+      ],
+      "electrical-engineering-lab-005:section:375": [
+        "electrical-engineering-lab-005:r375-442"
+      ],
+      "electrical-engineering-lab-005:section:462": [
+        "electrical-engineering-lab-005:r462-529"
+      ],
+      "electrical-engineering-lab-006:parent:3": [
+        "electrical-engineering-lab-006:r3-8"
+      ],
+      "electrical-engineering-lab-006:section:115": [
+        "electrical-engineering-lab-006:r115-182"
+      ],
+      "electrical-engineering-lab-006:section:202": [
+        "electrical-engineering-lab-006:r202-269"
+      ],
+      "electrical-engineering-lab-006:section:28": [
+        "electrical-engineering-lab-006:r28-95"
+      ],
+      "electrical-engineering-lab-006:section:289": [
+        "electrical-engineering-lab-006:r289-356"
+      ],
+      "electrical-engineering-lab-006:section:376": [
+        "electrical-engineering-lab-006:r376-443"
+      ],
+      "electrical-engineering-lab-007:parent:3": [
+        "electrical-engineering-lab-007:r3-7"
+      ],
+      "electrical-engineering-lab-007:section:114": [
+        "electrical-engineering-lab-007:r114-181"
+      ],
+      "electrical-engineering-lab-007:section:201": [
+        "electrical-engineering-lab-007:r201-268"
+      ],
+      "electrical-engineering-lab-007:section:27": [
+        "electrical-engineering-lab-007:r27-94"
+      ],
+      "electrical-engineering-lab-007:section:288": [
+        "electrical-engineering-lab-007:r288-355"
+      ],
+      "electrical-engineering-lab-007:section:375": [
+        "electrical-engineering-lab-007:r375-442"
+      ],
+      "electrical-engineering-lab-008:parent:3": [
+        "electrical-engineering-lab-008:r3-8"
+      ],
+      "electrical-engineering-lab-008:section:115": [
+        "electrical-engineering-lab-008:r115-182"
+      ],
+      "electrical-engineering-lab-008:section:202": [
+        "electrical-engineering-lab-008:r202-269"
+      ],
+      "electrical-engineering-lab-008:section:28": [
+        "electrical-engineering-lab-008:r28-95"
+      ],
+      "electrical-engineering-lab-008:section:289": [
+        "electrical-engineering-lab-008:r289-356"
+      ],
+      "electrical-engineering-lab-008:section:376": [
+        "electrical-engineering-lab-008:r376-443"
+      ]
+    }
+  }
+}
