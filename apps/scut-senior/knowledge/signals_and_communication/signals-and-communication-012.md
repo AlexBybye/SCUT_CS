@@ -12,7 +12,7 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/signals-and-communication-012/image-001.png)
+
 - 第0章 绪论
 - 数字信号处理
 
@@ -20,8 +20,8 @@ locator_type: slide
 
 ## 教材与参考书目
 
-![image](assets/signals-and-communication-012/image-002.jpg)
-![image](assets/signals-and-communication-012/image-003.png)
+参考教材：《数字信号处理教程（第五版）》，程佩青 编著，清华大学出版社。封面宣传语：经典教材全新改版，二十多年畅销不衰；累计销售六十万册，七百多所高校选用。
+参考教材：《数字信号处理（第3版）》，Digital Signal Processing。普通高等教育“十一五”国家级规划教材，iCourse·教材。陈后金 主编；陈后金、[一名编著者姓名字形不清]、胡健、李艳凤 编著，高等教育出版社。
 
 <!-- slide: 3 -->
 
@@ -78,9 +78,21 @@ locator_type: slide
 - 图像（二维）
 - 声音（一维）
 - 脑电波（多维）
-![image](assets/signals-and-communication-012/image-004.png)
-![image](assets/signals-and-communication-012/image-005.png)
-![image](assets/signals-and-communication-012/image-006.png)
+![image](../_visuals/a4ec7569a6455f9e07a161133132c9891495effff71d2acadd3db61d0cecda69.png)
+
+数字信号实例：音频波形。横轴 Time, sec.（约0至3.7秒），纵轴 Amplitude（−1至1）；红色实际波形，前段幅度较大、后段呈多组幅度较小的信号活动。右侧扬声器图标为装饰，可省略。
+
+
+![image](../_visuals/3d85d8e4c52200813fac7667dc8d0d6e7ab237c73eb98fe1d89044b622c38244.png)
+
+多通道时变信号示例：并列呈现八条实际波形，底部两条较明显的高频振荡。原始曲线形状保留。
+
+
+![image](../_visuals/d535e09c08163375c43080e94a27e70881c9edac25faf63a3921b64da1226f9f.png)
+
+二维图像信号示例：左侧灰度房屋图像，绿色箭头指向某像素位置，标注 $I(x,y)$。原图用于说明二维空间信号的像素强度。
+
+
 
 <!-- slide: 8 -->
 
@@ -102,7 +114,26 @@ locator_type: slide
 <!-- slide: 10 -->
 
 - 图1-1数字信号处理理论结构
-![image](assets/signals-and-communication-012/image-007.png)
+
+
+## 数字信号处理
+- 信号抽样与采集
+  - 时域采样定理
+  - 频域采样定理
+- 信号分析
+  - Z变换
+  - 离散傅里叶变换及其快速算法（DFT、FFT）
+  - 信号多速率变换（抽取、内插）
+  - Hilbert 变换
+  - 信号时频分析（STFT）、离散余弦变换（DCT）、离散小波变换（DWT）、随机信号谱估计（经典、现代）——研究生课程
+- 数字滤波器设计
+  - 数字滤波器结构（直接型、级联型、并联型、格型）
+  - IIR滤波器设计（脉冲不变法、双线性变换法）
+  - FIR滤波器设计（窗口法、频率取样法、优化法）
+  - 卡尔曼滤波器设计、维纳滤波器设计、自适应滤波器设计——研究生课程
+  - 数字滤波器软硬件实现及有限字长效应
+
+
 
 <!-- slide: 11 -->
 
@@ -139,7 +170,7 @@ locator_type: slide
 
 - 3. 数字信号处理系统构成
 - 前置取样滤波器也称为抗混叠滤波器，将输入信号     中某一频率的分量加以滤除。A/D变换器由模拟信号产生数字信号。数字信号处理器(DSP)按照预定要求，对信号      按一定的要求加工处理（滤波、运算等），得到输出信号    。D/A变换器由一个二进制流产生一个阶梯波形，是形成模拟信号的第一步。后置的模拟滤波器把阶梯波形平滑成预期的模拟信号，以滤除掉不需要的高频分量，生成所需的模拟信号    。
-![image](assets/signals-and-communication-012/image-008.png)
+$y(n)$
 
 <!-- slide: 16 -->
 

@@ -10,4 +10,15 @@ locator_type: none
 
 # 远程登录需要低延迟
 
-![page-001.png](assets/computer-networks-027/page-001.png)
+
+
+7. 单选（2分）以下哪一个服务质量要求对于远程登录比视频点播重要？
+
+- A. 低延迟
+- B. 低丢包
+- C. 高带宽
+- D. 低抖动
+
+图中选中项：A。
+
+

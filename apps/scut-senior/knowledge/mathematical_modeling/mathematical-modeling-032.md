@@ -62,7 +62,17 @@ locator_type: page
 
 -167-
 
-![image](assets/mathematical-modeling-032/image-001.png)
+
+
+选择旅游地：
+
+- 目标层 $O$：选择旅游地。
+- 准则层 $C$：景色、费用、居住、饮食、旅途。
+- 措施层 $P$：$P_1,P_2,P_3$。
+
+目标连接五项准则，每一项准则均连接三个措施。
+
+
 
 <!-- page: 2 -->
 
@@ -605,7 +615,17 @@ jA 的层
 
 -170-
 
-![image](assets/mathematical-modeling-032/image-002.png)
+
+
+|层B／层A|$A_1$|$A_2$|$\cdots$|$A_m$|B层总排序权值|
+|---|---|---|---|---|---|
+|权值|$a_1$|$a_2$|$\cdots$|$a_m$| |
+|$B_1$|$b_{11}$|$b_{12}$|$\cdots$|$b_{1m}$|$\sum_{j=1}^m b_{1j}a_j$|
+|$B_2$|$b_{21}$|$b_{22}$|$\cdots$|$b_{2m}$|$\sum_{j=1}^m b_{2j}a_j$|
+|$\vdots$|$\vdots$|$\vdots$|$\cdots$|$\vdots$|$\vdots$|
+|$B_n$|$b_{n1}$|$b_{n2}$|$\cdots$|$b_{nm}$|$\sum_{j=1}^m b_{nj}a_j$|
+
+
 
 <!-- page: 5 -->
 
@@ -760,7 +780,15 @@ CR
 
 -171-
 
-![image](assets/mathematical-modeling-032/image-003.png)
+
+
+- 目标层 $A$：工作满意程度。
+- 准则层 $B$：$B_1$ 研究课题；$B_2$ 发展前途；$B_3$ 待遇；$B_4$ 同事情况；$B_5$ 地理位置；$B_6$ 单位名气。
+- 方案层 $C$：$C_1$ 工作1、$C_2$ 工作2、$C_3$ 工作3。
+
+目标连接六项准则；各项准则连接三个方案。
+
+
 
 <!-- page: 6 -->
 

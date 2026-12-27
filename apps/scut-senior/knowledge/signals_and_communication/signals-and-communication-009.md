@@ -261,7 +261,11 @@ f
 
 1
 
-![image](assets/signals-and-communication-009/image-001.jpeg)
+![image](../_visuals/55797b119c6cf239bb854f447eb43aa31ace12658838989ddc99fc302c07231a.jpg)
+
+(a) $\{a_n\}$：1,0,1,0,1,1,0；(b) 双极性归零脉冲序列；(c) $s(t)$发送波形；(d) $r(t)$含失真噪声接收波形；(e) $y(t)$接收滤波输出；(f) 采样脉冲；(g) $\{a_n'\}$判决结果：1,0,1,1,1,1,0。图中第四个符号判决错误。各时间轴标有O和t。
+
+
 
 <!-- page: 7 -->
 
@@ -325,7 +329,7 @@ p 结合H(f)评价数字基带传输系统的性能；
 
 8
 
-![image](assets/signals-and-communication-009/image-002.jpeg)
+$$H(f)=G_T(f)\cdot C(f)\cdot G_R(f)$$
 
 <!-- page: 9 -->
 
@@ -641,7 +645,11 @@ f
 
 15
 
-![image](assets/signals-and-communication-009/image-003.jpeg)
+![image](../_visuals/55797b119c6cf239bb854f447eb43aa31ace12658838989ddc99fc302c07231a.jpg)
+
+(a) $\{a_n\}$：1,0,1,0,1,1,0；(b) 双极性归零脉冲序列；(c) $s(t)$发送波形；(d) $r(t)$含失真噪声接收波形；(e) $y(t)$接收滤波输出；(f) 采样脉冲；(g) $\{a_n'\}$判决结果：1,0,1,1,1,1,0。图中第四个符号判决错误。各时间轴标有O和t。
+
+
 
 <!-- page: 16 -->
 
@@ -765,7 +773,11 @@ t
 
 20
 
-![image](assets/signals-and-communication-009/image-004.jpeg)
+![image](../_visuals/10f51f73811ab70821e529dc90fd53626461a548b1ec6b0be5100fc0edde1003.jpg)
+
+从上到下：‘11’波形（0至2Tb高电平）；升余弦脉冲波形（0至Tb及Tb至2Tb分别为一个脉冲）；有延迟和失真的信号波形（两个脉冲展宽并重叠）。时间轴t，0、Tb、2Tb；采样点$t_1$与$t_1+T_b$。
+
+
 
 <!-- page: 21 -->
 
@@ -1025,7 +1037,7 @@ n
 
 
 
-![image](assets/signals-and-communication-009/image-005.jpeg)
+原页标注框：“带宽受限”（带指向箭头）。
 
 <!-- page: 25 -->
 
@@ -1191,9 +1203,9 @@ k
 
 26
 
-![image](assets/signals-and-communication-009/image-006.jpeg)
 
-![image](assets/signals-and-communication-009/image-007.jpeg)
+
+
 
 <!-- page: 27 -->
 
@@ -1233,7 +1245,7 @@ t
 
 27
 
-![image](assets/signals-and-communication-009/image-008.jpeg)
+
 
 <!-- page: 28 -->
 
@@ -1282,7 +1294,11 @@ t
 
 28
 
-![image](assets/signals-and-communication-009/image-009.jpeg)
+![image](../_visuals/dae2094774a17f6838b3cb05c48c79241ea680ee23fa7d1f20fa90ceb4343507.jpg)
+
+两条错位的振荡脉冲曲线，分别用蓝色实线与绿色虚线表示，主瓣与旁瓣错开。
+
+
 
 <!-- page: 29 -->
 
@@ -1432,7 +1448,7 @@ m
 
 30
 
-![image](assets/signals-and-communication-009/image-010.jpeg)
+
 
 <!-- page: 31 -->
 
@@ -1720,7 +1736,7 @@ t<0时就已经存在，它要求系统在输入信号到来之前就必须有�
 
 36
 
-![image](assets/signals-and-communication-009/image-011.jpeg)
+问题的提出
 
 <!-- page: 37 -->
 
@@ -1740,11 +1756,11 @@ t<0时就已经存在，它要求系统在输入信号到来之前就必须有�
 
 37
 
-![image](assets/signals-and-communication-009/image-012.jpeg)
+问题的提出
 
-![image](assets/signals-and-communication-009/image-013.jpeg)
+能否找到频带利用率为
 
-![image](assets/signals-and-communication-009/image-014.jpeg)
+收敛快，实际中又可以实现的传输系统（传输波形）？
 
 <!-- page: 38 -->
 
@@ -1762,17 +1778,17 @@ n 方法：放宽对无码间串扰的要求以提高有效
 
 38
 
-![image](assets/signals-and-communication-009/image-015.jpeg)
+部分响应系统
 
 <!-- page: 39 -->
 
 39
 
-![image](assets/signals-and-communication-009/image-016.jpeg)
+部分响应系统
 
-![image](assets/signals-and-communication-009/image-017.jpeg)
+类部分响应波形
 
-![image](assets/signals-and-communication-009/image-018.jpeg)
+部分响应的一般形式
 
 <!-- page: 40 -->
 
@@ -1792,9 +1808,13 @@ n 思路：利用这样的波形
 
 40
 
-![image](assets/signals-and-communication-009/image-019.jpeg)
+类部分响应波形
 
-![image](assets/signals-and-communication-009/image-020.jpeg)
+![必要图示](../_visuals/da24e855ff23b380399af8dae4ef5779b779bfaaca998bac505697d8ba90831a.png)
+
+两条错开一个码元宽度 $T_b$ 的波形，蓝色实线与绿色虚线。横轴采样点 $-4T_b,-3T_b,-2T_b,-T_b,0,T_b,2T_b,3T_b,4T_b$。
+
+
 
 <!-- page: 41 -->
 
@@ -1866,11 +1886,15 @@ g (t )波形的拖尾幅度与t 2成反比，而sinx/x波形幅度与t成反比�
 
 41
 
-![image](assets/signals-and-communication-009/image-021.jpeg)
+类部分响应波形
 
-![image](assets/signals-and-communication-009/image-022.jpeg)
+用两个间隔为一个码元宽度
 
-![image](assets/signals-and-communication-009/image-023.jpeg)
+![必要图示](../_visuals/82a71101c5b6893c2497be806d12640a855a93334c461ef48286c4b6176de4a6.png)
+
+红、绿虚线表示相移的 $Sa$ 波形，蓝色实线表示叠加波形。左侧原图标记 $Sa(\pi f_b t)$，右侧标记 $Sa[\pi f_b(t$（被截断），纵轴标记1、横轴标记0。
+
+
 
 <!-- page: 42 -->
 
@@ -1941,9 +1965,9 @@ n 频带利用率为=RB/B=2波特／赫，达到基带系统在
 
 42
 
-![image](assets/signals-and-communication-009/image-024.jpeg)
+频谱幅度图：横轴 $f$，纵轴 $|G(f)|$；在 $f=0$ 有最大正值，随频率向右增大而逐渐下降，至 $f_b/2$ 处降到0。图中曲线没有其他刻度或数值。
 
-![image](assets/signals-and-communication-009/image-025.jpeg)
+的频谱
 
 <!-- page: 43 -->
 
@@ -1968,9 +1992,17 @@ n 结论：串扰可控，仍可
 
 43
 
-![image](assets/signals-and-communication-009/image-026.jpeg)
+![必要图示](../_visuals/e873ee850c0620cd9d0aed20bd8a36d7faf072de6505ecc26088cd74ec033db0.png)
 
-![image](assets/signals-and-communication-009/image-027.jpeg)
+红、蓝、绿及深红色相互错开的部分响应波形，包含主瓣、副瓣及相互叠加关系。
+
+
+
+![必要图示](../_visuals/950af1c5f03242516e0dd04c73b11fd8ee3dbcd739996d6e5200c14b71b62bb0.png)
+
+红、绿虚线表示相移的 $Sa$ 波形，蓝色实线表示叠加波形。左侧原图标记 $Sa(\pi f_b t)$，右侧标记 $Sa[\pi f_b(t$（被截断），纵轴标记1、横轴标记0。
+
+
 
 <!-- page: 44 -->
 
@@ -2011,7 +2043,7 @@ ak-1发生差错，则不但造成ak值错误，而且还会影响
 
 44
 
-![image](assets/signals-and-communication-009/image-028.jpeg)
+的初始参考值。
 
 <!-- page: 45 -->
 
@@ -2111,7 +2143,7 @@ n 结论：对接收到的Ck作模2处理后便直接得到发
 
 46
 
-![image](assets/signals-and-communication-009/image-029.jpeg)
+预编码
 
 <!-- page: 47 -->
 
@@ -2293,7 +2325,7 @@ k
 
 47
 
-![image](assets/signals-and-communication-009/image-030.jpeg)
+预编码：举例
 
 <!-- page: 48 -->
 
@@ -2479,9 +2511,9 @@ k
 
 48
 
-![image](assets/signals-and-communication-009/image-031.jpeg)
+预编码：举例
 
-![image](assets/signals-and-communication-009/image-032.jpeg)
+
 
 <!-- page: 49 -->
 
@@ -2545,11 +2577,19 @@ k
 
 49
 
-![image](assets/signals-and-communication-009/image-033.jpeg)
+类部分响应系统组成方框图
 
-![image](assets/signals-and-communication-009/image-034.jpeg)
+![必要图示](../_visuals/ee6b6ef1cc3d95b70a3969a1a492bf265b8ce3f9a13aa2217089e3909b301893.png)
 
-![image](assets/signals-and-communication-009/image-035.jpeg)
+原图中可见部分响应系统框图的组件：+、$\Sigma$、理想低通 $H_c(f)$、判决、两个延时 $T_s$。原图黑色背景处连线不可见，不能补画。
+
+
+
+![必要图示](../_visuals/4b5c7440be88abd6fbb2794badfa89d2b1c3a567de637028298fda85c6f1546d.png)
+
+原图中可见组件：+、$\Sigma$、发送滤波器、信道、接收滤波器、判决、延时 $T_s$。原图黑色背景处连线不可见，不能补画。
+
+
 
 <!-- page: 50 -->
 
@@ -2711,9 +2751,13 @@ mod
 
 51
 
-![image](assets/signals-and-communication-009/image-036.jpeg)
+一般形式的结构框图
 
-![image](assets/signals-and-communication-009/image-037.jpeg)
+![必要图示](../_visuals/d2ccb63c126d7cf455d43fc8a3155ada9bfb0980a59c50ac155ff25f22155c62.png)
+
+原图可见四个延时 $T_b$ 模块、五个乘法节点（×）、求和 $\Sigma$、理想低通 $H_c(f)$。原图黑色背景处连线及系数不可见，不作推断。
+
+
 
 <!-- page: 52 -->
 
@@ -2879,7 +2923,7 @@ n t
 
 57
 
-![image](assets/signals-and-communication-009/image-038.jpeg)
+接收机结构：左侧输入信号与下方输入信号在加法器合成→滤波器 $H(f)$→抽样开关→判决→输出。
 
 <!-- page: 58 -->
 
@@ -2928,7 +2972,7 @@ H(f)
 
 58
 
-![image](assets/signals-and-communication-009/image-039.jpeg)
+接收机结构：左侧输入信号与下方输入信号在加法器合成→滤波器 $H(f)$→抽样开关→判决→输出。
 
 <!-- page: 59 -->
 
@@ -3005,7 +3049,7 @@ n 问题：求线性滤波器是否在某时刻t0上，信号瞬时功率
 
 60
 
-![image](assets/signals-and-communication-009/image-040.jpeg)
+接收机结构：左侧输入信号与下方输入信号在加法器合成→滤波器 $H(f)$→抽样开关→判决→输出。
 
 <!-- page: 61 -->
 
@@ -3426,9 +3470,9 @@ omax
 
 63
 
-![image](assets/signals-and-communication-009/image-041.jpeg)
+图中可见的频域表达式依次为 $P(f)Q(f)$、$P(f)$、$Q(f)$（P项蓝色，Q项红色）。
 
-![image](assets/signals-and-communication-009/image-042.jpeg)
+当 $P(f)=KQ^*(f)$ 时取等号，$K$ 为常数。
 
 <!-- page: 64 -->
 
@@ -3686,9 +3730,9 @@ t
 
 67
 
-![image](assets/signals-and-communication-009/image-043.jpeg)
+接收机结构：左侧输入信号与下方输入信号在加法器合成→滤波器 $H(f)$→抽样开关→判决→输出。
 
-![image](assets/signals-and-communication-009/image-044.jpeg)
+
 
 <!-- page: 68 -->
 
@@ -3795,9 +3839,9 @@ KE
 
 68
 
-![image](assets/signals-and-communication-009/image-045.jpeg)
 
-![image](assets/signals-and-communication-009/image-046.jpeg)
+
+
 
 <!-- page: 69 -->
 
@@ -3877,11 +3921,11 @@ s t n t dt
 
 69
 
-![image](assets/signals-and-communication-009/image-047.jpeg)
 
-![image](assets/signals-and-communication-009/image-048.jpeg)
 
-![image](assets/signals-and-communication-009/image-049.jpeg)
+图中可见乘法器 $\times$ 与积分器 $\int_0^T dt$。
+
+$h(t)=s(T-t),\quad 0\le t\le T$
 
 <!-- page: 70 -->
 
@@ -3896,7 +3940,7 @@ s t n t dt
 
 70
 
-![image](assets/signals-and-communication-009/image-050.jpeg)
+最佳接收机（匹配滤波器方式）：输入 $s(t)$，与噪声 $n(t)$ 相加得 $r(t)$。分为两个分支进入匹配滤波器：上路 $h(t)=s_0(T_b-t),0<t<T_b$，输出 $r_0$；下路 $h(t)=s_1(T_b-t),0<t<T_b$，输出 $r_1$。将 $r_0,r_1$ 输入最佳检测，输出 $\{a'_k\}$。
 
 <!-- page: 71 -->
 
@@ -3909,7 +3953,7 @@ s t n t dt
 
 71
 
-![image](assets/signals-and-communication-009/image-051.jpeg)
+图5-27 相关器方式的最佳接收机结构的一般形式。输入 $s(t)$ 与噪声 $n(t)$ 相加得 $r(t)$。相关接收模块上路乘以 $s_0(t)$ 后积分 $\int_0^{T_b}(\cdot)dt$ 得 $r_0$；下路乘以 $s_1(t)$ 后积分 $\int_0^{T_b}(\cdot)dt$ 得 $r_1$。两路输入最佳检测，输出 $\{a'_k\}$。
 
 <!-- page: 72 -->
 
@@ -4066,7 +4110,7 @@ d
 
 73
 
-![image](assets/signals-and-communication-009/image-052.jpeg)
+二元信号判决的两条概率密度曲线 $f_0(y)$（左）与 $f_1(y)$（右）的峰值分别位于不同 $y$，横轴为 $y$。判决门限 $V_d$ 位于两峰之间、偏左于两曲线交点。门限左侧 $f_1(y)$ 下方青色面积为 $p(0\mid1)$；门限右侧 $f_0(y)$ 下方红色面积为 $p(1\mid0)$。
 
 <!-- page: 74 -->
 
@@ -4121,7 +4165,11 @@ n  基带传输系统特性的眼图观测方法
 
 非理想信道下眼图
 
-![image](assets/signals-and-communication-009/image-053.jpeg)
+![必要图示](../_visuals/9bcc944c859fcfda6269ea85c557606bb0c34c59de6e0dad21a5be0d16c624f6.png)
+
+理想和非理想信道下的眼图对比：(a)(c) 分别绘制理想与非理想信号在 $0,T,\ldots,8T$ 的编号①至⑧波形片段；(b)(d) 分别在同一个 $T$ 时间窗叠加对应波形。理想眼图轮廓整齐，非理想眼图的多条轨迹交错、眼口缩小；保留实际时序曲线与重叠位置。
+
+
 
 <!-- page: 77 -->
 
@@ -4137,7 +4185,11 @@ n  基带传输系统特性的眼图观测方法(续)
 
 大且模糊。
 
-![image](assets/signals-and-communication-009/image-054.jpeg)
+![image](../_visuals/89282be7da8f19d5b03e20fcaa4e3de33b55171626cc1edb74486241a374a8e7.jpg)
+
+眼图参数示意：斜率 $S_S$；最佳抽样时刻（眼图中央竖线）；过零点畸变 $J_T$（右侧水平双箭头）；判决门限（中心水平虚线）；峰值畸变 $D_A$（底部垂直间距）；噪声容限 $M_N$；定时误差容限 $S_T$。图中外眼与内眼的相对开度、交叉区域、抽样线决定参数的几何意义。
+
+
 
 <!-- page: 78 -->
 
@@ -4147,7 +4199,11 @@ n  基带传输系统特性的眼图观测方法(续)
 
   示波器上实际观测到的“眼图”效果
 
-![image](assets/signals-and-communication-009/image-055.jpeg)
+![image](../_visuals/9263152089860f8dde762246fb476eee57ad46fced4b6e7b2d8251d4c9d64fe6.jpg)
+
+眼图实测对比：左图二进制PAM，单层眼开度；右图四进制PAM，多层眼开度，交叉波形更复杂。原始波形形状不可被单句取代。
+
+
 
 <!-- page: 79 -->
 

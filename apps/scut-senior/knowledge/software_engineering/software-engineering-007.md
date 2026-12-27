@@ -328,7 +328,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-004.png)
+参与者“用户”的三种形式：图标(Icon)形式（火柴人图标，下标用户）；标签(Label)形式（矩形内 `<<Actor>>` 与用户）；装饰(Decoration)形式（矩形内用户，右上角小火柴人图标）。
 - 参与者的表示
 
 <!-- slide: 24 -->
@@ -338,7 +338,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-005.png)
+参与者泛化：团体客户、普通客户分别以实线空心三角箭头指向父参与者“客户”。
 - 参与者之间的关系
 - 当几种执行者所扮演的角色可以被泛化时，可以定义一个更抽象的角色。
 - 执行者是一个类,代表一种角色,而不是具体某个人
@@ -377,7 +377,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-007.png)
+参与者“学生”通过实线箭头关联椭圆用例“上网”。
 - 参与者与用例之间的关系
 
 <!-- slide: 28 -->
@@ -388,10 +388,10 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-008.png)
-![image](assets/software-engineering-007/image-009.png)
+参与者泛化：团体客户、普通客户分别以实线空心三角箭头指向父参与者“客户”。
+用例泛化：“现金支付”和“信用卡支付”以实线空心三角箭头分别指向一般用例“付费”。
 - 用例之间的关系(3)
-![image](assets/software-engineering-007/image-010.jpg)
+部门领导以实线关联“审批”用例；“工资调整审批”和“请假审批”分别以实线空心三角箭头指向“审批”。
 
 <!-- slide: 29 -->
 
@@ -424,7 +424,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-012.png)
+客户→订货（关联）。订货通过三条 `<<include>>` 虚线箭头，分别指向提供客户信息、签定合同、支付费用。
 - 用例之间的关系(4)
 
 <!-- slide: 32 -->
@@ -476,7 +476,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-015.png)
+客户→支付费用（关联）。原图中“支付费用”通过虚线箭头 `<<extend>>`、条件 `{现金}` 指向“现金支付”。
 - 用例之间的关系(5)
 - 第一种表示
 
@@ -504,14 +504,24 @@ locator_type: slide
 - <number>
 - 扩展关系有一系列的扩展点名称，其个数与扩展用例中的片断数相等。每个扩展点必须在基用例中定义。
 - 使用扩展关系如下图：
-![image](assets/software-engineering-007/image-017.png)
+BBS --`<<extend>>`--> Browse；ReadNews --`<<extend>>`--> Browse。两条虚线旁各有折角注释框，内容均为 `{}`。
 
 <!-- slide: 39 -->
 
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-018.png)
+
+
+`<<extend>>`
+Dependency Specification for Untitled
+General
+- Name: （空） Class NewClass
+- Stereotype: extend
+- Documentation: （空）
+按钮：OK、Cancel、Apply、Browse▼、Help。
+
+
 
 <!-- slide: 40 -->
 
@@ -628,7 +638,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-026.jpg)
+西门子（SIEMENS）S57 老式按键手机，屏幕显示“西门子 S57”，日期2002.10.24、时间14:30，软键 MMS、菜单。
 - 呼叫某人
 - 接听电话
 - 发送短信
@@ -695,9 +705,9 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-028.png)
-![image](assets/software-engineering-007/image-029.png)
-![image](assets/software-engineering-007/image-030.png)
+书务管理系统：参与者“用户”分别以关联实线连接书目管理、架存管理、图书销售、统计查询、系统维护、联机帮助六个用例。
+公司管理系统：雇员→选择支付方式；雇员→维护考勤卡；雇员→产生雇员报告；维护考勤卡→项目管理数据库；产生雇员报告→项目管理数据库。
+订货管理：采购员→订货系统。订货系统以 `<<include>>` 虚线箭头分别指向提供客户信息、订货、支付费用；订货以 `<<extend>>` 虚线箭头指向签定合同（原图方向）；现金支付及信用卡支付以泛化三角箭头指向支付费用。
 
 <!-- slide: 55 -->
 
@@ -856,8 +866,8 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - １.找出系统外部参与者，确定系统边界和范围。
-![image](assets/software-engineering-007/image-031.png)
-![image](assets/software-engineering-007/image-032.png)
+参与者：管理员、学生。
+矩形参与者标签：`<<Actor>>` 数据库。
 
 <!-- slide: 69 -->
 
@@ -885,7 +895,13 @@ locator_type: slide
 - ② 确定各参与者所期望的系统行为。
 - ③ 把这些系统行为命名为用例。
 - ●
-![image](assets/software-engineering-007/image-033.png)
+
+
+上排：管理员；增加课程、修改课程、删除课程。
+下排：学生；查询课程、选课、网上付费。
+图中尚未画出关联线。
+
+
 
 <!-- slide: 71 -->
 
@@ -895,7 +911,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 确定各角色和用例之间的关系(泛化，包含，扩展)。
-![image](assets/software-engineering-007/image-034.png)
+管理员、学生分别以实线空心三角箭头指向父参与者“人”。
 
 <!-- slide: 72 -->
 
@@ -905,7 +921,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 绘制用例图
-![image](assets/software-engineering-007/image-035.png)
+参与者：人、管理员、学生、`<<Actor>>` 数据库。管理员、学生分别泛化到“人”。管理员→增加课程、修改课程、删除课程；学生→查询课程、选课、网上付费；这6个用例各自通过箭头连接数据库。
 
 <!-- slide: 73 -->
 
@@ -933,7 +949,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-036.png)
+服务员→预订房间、取消预订、登录；经理→登录、调整价格；时间→打印预订情况。预订房间 --`<<include>>`--> 计算预订费用；退还订金 --`<<extend>>`--> 取消预订。
 
 <!-- slide: 75 -->
 
@@ -942,9 +958,37 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-037.png)
-![image](assets/software-engineering-007/image-038.png)
-![image](assets/software-engineering-007/image-039.png)
+
+
+用例编号：UC01；用例名：预订房间；作者：谭火彬。
+用例描述：服务员利用本用例为旅客完成房间预订业务。
+执行者：服务员。
+包含的用例：计算预订费用。
+前置条件（仅标题部分可见）。
+
+
+
+
+基本路径
+1. 用例起始于用户现场需要预订房间。
+2. 服务员按照旅客的要求查询相关的房间信息。
+3. 系统显示所有可预订的房间列表。
+4. 旅客选定所需的房间以及预订的时间和天数。
+5. 包含用例“计算预订费用”。
+6. 旅客现场用现金支付所需的订金。
+7. 系统记录相关的预订信息。
+8. 系统显示预订成功的信息，并打印收据。
+
+
+
+
+用例编号：UC06；用例名：计算预订费用。
+用例描述：通过本用例计算指定房间的预订费用。
+执行者：无（该用例为一被包含的子用例）。
+涉及的用例：预订房间。
+前置条件（仅标题可见）。
+
+
 
 <!-- slide: 76 -->
 
@@ -953,10 +997,44 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-040.png)
-![image](assets/software-engineering-007/image-041.png)
-![image](assets/software-engineering-007/image-042.png)
-![image](assets/software-engineering-007/image-043.png)
+
+
+用例编号：UC02；用例名：取消预订。
+用例描述：服务员利用本系统为旅客取消已经预订的房间。
+执行者：服务员。
+扩展点：<退订金>。
+前置条件（仅标题部分可见）。
+
+
+
+
+基本路径
+1. 用例起始于旅客现场需要取消预订的房间。
+2. 服务员按照旅客提供的信息查询旅客已预…（原图右侧截断）
+3. 系统显示该旅客所有的预订的房间信息。
+4. 旅客确认需要取消预订的房间。
+5. 系统计算所需退还的订金金额。
+6. 旅客同意本次取消业务。
+<退订金>
+7. 服务员确认本次取消业务完成。
+8. 系统显示取消预订成功的相关信息。
+
+
+
+
+非功能需求
+无（关于扩展性的要求转到了扩展用例中）
+
+
+
+
+用例编号：UC07；用例名：退还订金
+用例描述：该用例为旅客退还所交的订金
+执行者：无（该用例为另一用例的扩展用例）
+相关用例：“取消预订”（扩展点为：<退订金>）
+前置条件（下文截断）
+
+
 
 <!-- slide: 77 -->
 
@@ -998,7 +1076,19 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-047.png)
+
+
+角色：Applier（from 市级公司）、DesignEntruster（from 市级公司）、DesignFileManager（from 市级公司）、WorkManager（from 市级公司）、ProgramManager（from 省级公司）、Auditer（from 市级公司）、Contracter（from 市级公司）。
+包：申请、通用、批复、审核、项目、合同；用例：Manage DesignEntrust（from 独立）、Manage DesignFile（from 独立）。
+关系（箭头方向）：
+- Applier ⇢ 申请 ⇢ 批复；ProgramManager ⇢ 批复。
+- DesignEntruster → Manage DesignEntrust；批复 ⇢ Manage DesignEntrust。
+- Manage DesignEntrust → Manage DesignFile；DesignFileManager → Manage DesignFile。
+- Manage DesignFile ⇢ 审核；Manage DesignFile → 项目。
+- WorkManager ⇢ 项目；项目 ⇢ 合同、审核；Contracter ⇢ 合同；合同 ⇢ 审核；Auditer ⇢ 审核。
+- 通用包单独列出。
+
+
 
 <!-- slide: 81 -->
 
@@ -1007,7 +1097,16 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-048.png)
+
+
+角色：Applier（from 市级公司），ApplyChecker（from 市级公司）。
+- Applier → Manage LandApply、Manage ConstructApply、Manage PieceApply。
+- Manage ConstructApply → Manage DocDetail（from 通用） <<extend>>。
+- Manage ConstructApply → Arrange ConstructApply <<communicate>>；Arrange ConstructApply → Deal ConstructApply <<communicate>>；Deal ConstructApply → Manage ProjectReply <<include>>。
+- ApplyChecker → Arrange ConstructApply、Deal ConstructApply、Arrange PieceApply、Deal PieceApply。
+- Manage PieceApply → Arrange PieceApply <<communicate>>；Arrange PieceApply → Deal PieceApply <<communicate>>；Deal PieceApply → Manage PiecePurchase <<include>>。
+
+
 
 <!-- slide: 82 -->
 
@@ -1052,31 +1151,31 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-049.jpg)
-![image](assets/software-engineering-007/image-050.jpg)
-![image](assets/software-engineering-007/image-051.gif)
-![image](assets/software-engineering-007/image-052.gif)
-![image](assets/software-engineering-007/image-053.gif)
-![image](assets/software-engineering-007/image-054.gif)
-![image](assets/software-engineering-007/image-055.gif)
-![image](assets/software-engineering-007/image-056.gif)
-![image](assets/software-engineering-007/image-057.gif)
-![image](assets/software-engineering-007/image-058.gif)
-![image](assets/software-engineering-007/image-059.gif)
-![image](assets/software-engineering-007/image-060.gif)
-![image](assets/software-engineering-007/image-061.gif)
-![image](assets/software-engineering-007/image-063.png)
-![image](assets/software-engineering-007/image-064.gif)
-![image](assets/software-engineering-007/image-066.gif)
-![image](assets/software-engineering-007/image-067.gif)
-![image](assets/software-engineering-007/image-069.gif)
+病人：病床上的患者。
+医生/医务人员在工作站操作计算机、查看检查影像并输出资料。
+指示灯由灰色变为蓝色。
+指示灯由灰色变为蓝色。
+指示灯由灰色变为蓝色。
+指示灯由灰色变为蓝色。
+指示灯由灰色变为蓝色。
+指示灯由灰色变为蓝色。
+指示灯由灰色变为蓝色。
+指示灯由灰色变为蓝色。
+指示灯由灰色变为蓝色。
+指示灯由灰色变为蓝色。
+指示灯由灰色变为蓝色。
+病床上的患者举手，医护场景。
+指示灯由灰色变为红色。
+医生书写并阅读记录。
+处理过程图标：红色中心，三条彩色轨道绕中心转动。
+计算机及键盘鼠标，最后一帧显示器旁出现提示线。
 - 产生
 - 病情报告
 - 监视病情
 - 更新病历
-![image](assets/software-engineering-007/image-070.gif)
-![image](assets/software-engineering-007/image-072.gif)
-![image](assets/software-engineering-007/image-074.gif)
+指示灯由灰色变为红色。
+
+打印机/资料输出。
 - 一、情景分析
 - 经过初步的需求分析，得到系统功能要求：
 - 1、监视病员的病症（血压、体温、脉搏等）
@@ -1328,7 +1427,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-075.png)
+会议管理系统用例图：会议申请者→管理会议申请、获取会议信息、管理会议纪要；参会者→获取会议信息；纪要起草人→管理会议纪要；办公室主任→分配会议室资源；会议办理者→管理会议通知。
 
 <!-- slide: 102 -->
 
@@ -1337,8 +1436,8 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-076.png)
-![image](assets/software-engineering-007/image-077.png)
+会议办理人→管理会议通知；管理会议通知 <<include>> 发送会议通知、收到会议通知确认。
+会议纪要起草人→管理会议纪要；管理会议纪要 <<include>> 起草会议纪要；暂存会议纪要、发送会议纪要分别 <<extend>> 管理会议纪要。
 
 <!-- slide: 103 -->
 
@@ -1347,7 +1446,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-078.png)
+会议申请人→管理会议申请、管理会议纪要、获取会议信息；参会者→获取会议信息。管理会议申请 <<include>> 起草会议申请；修改会议申请、暂存会议申请 <<extend>> 管理会议申请；管理会议纪要 <<include>> 归档会议纪要；获取会议信息 <<include>> 浏览会议信息。
 
 <!-- slide: 104 -->
 
@@ -1356,7 +1455,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-007/image-079.png)
+办公室主任→分配会议资源；分配会议资源 <<include>> 浏览会议申请、审核会议申请；管理会议设备 <<extend>> 分配会议资源。
 
 <!-- slide: 105 -->
 
@@ -1428,4 +1527,4 @@ locator_type: slide
 
 - <number>
 - www.themegallery.com
-![image](assets/software-engineering-007/image-080.png)
+问题？

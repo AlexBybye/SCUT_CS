@@ -204,4 +204,4 @@ correctly.
 
 13
 
-![image](assets/software-testing-018/image-001.jpeg)
+TEST PLAN contains TEST SUITE A, TEST SUITE B, TEST SUITE C. Each suite has three TEST CASEs: A1,A2,A3; B1,B2,B3; C1,C2,C3 respectively. Each test case has a corresponding TEST SCRIPT and TEST DATA.

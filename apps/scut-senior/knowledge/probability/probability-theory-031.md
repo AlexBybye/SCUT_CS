@@ -10,7 +10,7 @@ locator_type: none
 
 # 2014春A卷答案
 
-**![image](assets/probability-theory-031/image-001.png)诚信应考，考试作弊将带来严重后果！**
+**□诚信应考，考试作弊将带来严重后果！**
 
 **华南理工大学本科生期末考试**
 
@@ -42,7 +42,13 @@ $$
 
 解：
 
-![formula-object](assets/probability-theory-031/image-005.png)
+
+
+1) $P(A)=\frac{C_2^1(n-r-1)(n-2)!}{n!}=\frac{2(n-r-1)}{n(n-1)}$
+
+2) $P(A)=\frac{C_{n-2}^r(n-r-2)!r!}{(n-1)!}=\frac1{n-1}$
+
+
 
 **二、（10分）** 甲、乙、丙三车间加工同一产品，加工量分别占总量的25%、35%、40%，次品率分别为0.03、0.02、0.01。现从所有的产品中抽取一个产品，试求
 
@@ -72,37 +78,37 @@ $$
 EY=Eg(X)=\sum_{k=0}^{5}g(k)P\{X=k\}=10\times P\{X=0\}+5\times P\{X=1\}+0\times P\{X=2\}-2\times [P\{X=3\}+P\{X=4\}+P\{X=5\}]=10\times 0.328+5\times 0.410-2\times 0.057=5.216(\text{万元})
 $$
 
-**四、(15分)**  设随机变量![image](assets/probability-theory-031/image-016.png)和![image](assets/probability-theory-031/image-017.png)的联合分布在以点![image](assets/probability-theory-031/image-018.png)为顶点的三角形区域上服从均匀分布,试求 (1)    关于X的边缘密度
+**四、(15分)**  设随机变量$X$和$Y$的联合分布在以点$(0,1),(1,0),(1,1)$为顶点的三角形区域上服从均匀分布,试求 (1)    关于X的边缘密度
 
 <!-- question: probability-theory-031-Q3 -->
 
 (2)  X和Y的协方差
 
-(3)    随机变量![image](assets/probability-theory-031/image-019.png)的方差.
+(3)    随机变量$U=X+Y$的方差.
 
-**解**  三角形区域为![image](assets/probability-theory-031/image-020.png);随机变量![image](assets/probability-theory-031/image-021.png)和![image](assets/probability-theory-031/image-022.png)的联合密度为
+**解**  三角形区域为$G=\{(x,y):0\le x\le1,0\le y\le1,x+y\ \ 1\}$（原图 x+y 与 1 之间无可见关系符号）;随机变量$X$和$Y$的联合密度为
 
-![image](assets/probability-theory-031/image-023.png)
+$f(x,y)=\begin{cases}2,&\text{当 }(x,y)\in G\\0,&\text{当 }(x,y)\notin G\end{cases}$
 
-以![image](assets/probability-theory-031/image-024.png)表示![image](assets/probability-theory-031/image-025.png)的概率密度,则当![image](assets/probability-theory-031/image-026.png)或![image](assets/probability-theory-031/image-027.png)时, ![image](assets/probability-theory-031/image-028.png);当![image](assets/probability-theory-031/image-029.png)时,有
+以$f_1(x)$表示$X$的概率密度,则当$x\le0$或$x\ \ 1$（原图中间无可见关系符号）时, $f_1(x)=0$;当$0<x<1$时,有
 
-![image](assets/probability-theory-031/image-030.png)
+$f_1(x)=\int_{-\infty}^{\infty}f(x,y)\,dy=\int_{1-x}^12\,dy=2x$
 
-因此                 ![image](assets/probability-theory-031/image-031.png)
+因此                 $EX=\int_0^12x^2\,dx=\frac23,\quad EX^2=\int_0^12x^3\,dx=\frac12$
 
-![image](assets/probability-theory-031/image-032.png)
+$$DX=EX^2-(EX)^2=\frac12-\frac49=\frac1{18}$$
 
-同理可得, ![image](assets/probability-theory-031/image-033.png).
+同理可得, $$EY=\frac23,DY=\frac1{18}$$.
 
-现在求![image](assets/probability-theory-031/image-034.png)和![image](assets/probability-theory-031/image-035.png)的协方差
+现在求$X$和$Y$的协方差
 
-![image](assets/probability-theory-031/image-036.png)
+$$EXY=\iint_G2xy\,dxdy=2\int_0^1x\,dx\int_{1-x}^1y\,dy=\frac5{12}$$
 
-![image](assets/probability-theory-031/image-037.png)
+$$\operatorname{cov}(X,Y)=EXY-EX\cdot EY=\frac5{12}-\frac49=-\frac1{36}$$
 
-于是      ![image](assets/probability-theory-031/image-038.png)
+于是      $$DU=D(X+Y)=DX+DY+2\operatorname{cov}(X,Y)=\frac1{18}+\frac1{18}-\frac2{36}=\frac1{18}$$
 
-**五、（12）**向一目标射击，目标中心为坐标原点，已知命中点的横坐标![image](assets/probability-theory-031/image-039.png)和纵坐标![image](assets/probability-theory-031/image-040.png)相互独立，且均服从$N(0,2^{2})$分布.  求
+**五、（12）**向一目标射击，目标中心为坐标原点，已知命中点的横坐标$X$和纵坐标$Y$相互独立，且均服从$N(0,2^{2})$分布.  求
 
 <!-- question: probability-theory-031-Q4 -->
 
@@ -112,19 +118,19 @@ $$
 
 （2）命中点到目标中心距离$Z=\sqrt{X^{2}+Y^{2}}$的数学期望.
 
-解：                  （1）![image](assets/probability-theory-031/image-044.png)
+解：                  （1）$$P\{X,Y)\in D\}=\iint_D f(x,y)\,dxdy$$
 
-![image](assets/probability-theory-031/image-045.png)
+$$=\iint_D\frac1{2\pi\cdot4}e^{-\frac{x^2+y^2}8}\,dxdy=\frac1{8\pi}\int_0^{2\pi}\int_1^2 e^{-\frac{r^2}8}r\,drd\theta$$
 
-![image](assets/probability-theory-031/image-046.png)
+$$=-\int_1^2e^{-\frac{r^2}8}d(-\frac{r^2}8)=\left.-e^{-\frac{r^2}8}\right|_1^2=e^{-\frac18}-e^{-\frac12}$$
 
 <!-- question: probability-theory-031-Q6 -->
 
-（2）![image](assets/probability-theory-031/image-047.png)
+（2）$$EZ=E(\sqrt{X^2+Y^2})=\int_{-\infty}^{+\infty}\int_{-\infty}^{+\infty}\sqrt{x^2+y^2}\cdot\frac1{8\pi}e^{-\frac{x^2+y^2}8}\,dxdy$$
 
-![image](assets/probability-theory-031/image-048.png)
+$$=\frac1{8\pi}\int_0^{2\pi}\int_0^{+\infty}re^{-\frac{r^2}8}r\,drd\theta=\frac14\int_0^{+\infty}e^{-\frac{r^2}8}r^2\,dr$$
 
-![image](assets/probability-theory-031/image-049.png).
+$$=\left.-re^{-\frac{r^2}8}\right|_0^{+\infty}+\int_0^{+\infty}e^{-\frac{r^2}8}dr=\frac{\sqrt{2\pi}}2\int_{-\infty}^{+\infty}\frac1{\sqrt{2\pi}}e^{-\frac{r^2}8}dr=\sqrt{2\pi}$$.
 
 **六、（10分）**某种电子器件的寿命(小时)具有数学期望$mu$(未知),方差$\sigma^2=400$.为了估计$mu$,随机地取$n$只这种器件,在时刻$t=0$投入测试(设测试是相互独立的)直到失败,测得寿命为$X_1,X_2,...,X_n$,以$\overline{X}=\frac{1}{n}\sum_{i=1}^{n}X_i$作为$mu$的估计,为了使$P\{\vert\bar{X}-\mu\vert<1\}0.95$,问$n$至少为多少?
 
@@ -146,7 +152,7 @@ $$
 
 **七、（10分）**
 
-**(1)** 设某机器生产的零件长度（单位：cm）![image](assets/probability-theory-031/image-068.png)，今抽取容量为16的样本，测得样本均值![image](assets/probability-theory-031/image-069.png)，样本方差![image](assets/probability-theory-031/image-070.png). 求![image](assets/probability-theory-031/image-071.png)的置信度为0.95的置信区间.
+**(1)** 设某机器生产的零件长度（单位：cm）$X\sim N(\mu,\sigma^2)$，今抽取容量为16的样本，测得样本均值$\bar x=10$，样本方差$s^2=0.16$. 求$\mu$的置信度为0.95的置信区间.
 
 **(2)** 某涤纶厂的生产的维尼纶的纤度（纤维的粗细程度）在正常生产的条件下，服从正态分布N(1.405 , 0.0482)，某日随机地抽取5根纤维，测得纤度为
 
@@ -154,7 +160,7 @@ $$
 
 问一天涤纶纤度总体X的均方差是否正常（α=0.05）**?**
 
-解：（1）![image](assets/probability-theory-031/image-072.png)的置信度为![image](assets/probability-theory-031/image-073.png)下的置信区间为
+解：（1）$\mu$的置信度为$1-\alpha$下的置信区间为
 
 $$
 \left(\bar{X}-\frac{S}{\sqrt{n-1}}t_{\frac{\alpha}{2}}(n-1),\quad\bar{X}+\frac{S}{\sqrt{n-1}}t_{\frac{\alpha}{2}}(n-1)\right)
@@ -164,7 +170,7 @@ $$
 x=10,s=0.4,n=16,a=0.05,t_{0.975}(15)=2.132
 $$
 
-所以![image](assets/probability-theory-031/image-076.png)的置信度为0.95的置信区间为（9.7868，10.2132）
+所以$\mu$的置信度为0.95的置信区间为（9.7868，10.2132）
 
 (2)
 

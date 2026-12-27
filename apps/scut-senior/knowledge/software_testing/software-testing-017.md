@@ -58,7 +58,33 @@ Experience of Static Testing
 
 4
 
-![image](assets/software-testing-017/image-001.jpeg)
+
+
+- Raytheon
+  - Reduced "rework" from 41% of cost to 20% of cost
+  - Reduced effort to fix integration problems by 80%
+- Paulk et al.: cost to fix a defect in space shuttle software
+  - $1 if found in inspection
+  - $13 during system test
+  - $92 after delivery
+- IBM
+  - 1 hour of inspection saved 20 hours of testing
+  - Saved 82 hours of rework if defects in released product
+- IBM Santa Teresa Lab
+  - 3.5 hours to find bug with inspection, 15-25 through testing
+- C. Jones
+  - Design/code inspections remove 50-70% of defects
+  - Testing removes 35%
+- R. Grady, efficiency data from HP
+  - System use: 0.21 defects/hour
+  - Black box: 0.28 defects/hour
+  - White box: 0.32 defects/hour
+  - Reading/inspect: 1.06 defects/hour
+- Your mileage may vary
+  - Studies give different answers
+  - These results show what is possible
+
+
 
 <!-- page: 5 -->
 
@@ -335,7 +361,16 @@ addresses) versus big (the opposite of little) endian?
 
 18
 
-![image](assets/software-testing-017/image-002.jpeg)
+
+
+Process intervention, testing, and inspection yield first-order software quality improvement.
+
+Additional technology and tools are needed to close the gap.
+
+Graph: vertical axis Software Quality; horizontal axis Process Rigor, Cost. CMM: 1, 2, 3, 4, 5. S&S, Agile, RUP, etc: less rigorous … more rigorous.
+Software-quality curve rises and gradually levels off below the dashed Critical Systems Acceptability threshold; red double-arrow marks gap between curve and threshold near CMM 5. Higher dashed line: Perfection (unattainable).
+
+
 
 <!-- page: 19 -->
 
@@ -430,7 +465,23 @@ program Crash, exit, restart, execution of unauthorized code or command
 
 22
 
-![image](assets/software-testing-017/image-003.jpeg)
+
+
+File: /smalivm/src/main/java/org/cf/smalivm/context/ExecutionNode.java
+```java
+148 this.parent = parent;
+149 if (parent != null) {
+150     parent.addChild(this);
+151 }
+152 getContext().setParent(parent.getContext());
+153 }
+```
+1. Condition "parent != null", taking false branch
+2. Comparing "parent" to null implies that "parent" might be null.
+CID 33615: Null pointer dereferences FORWARD_NULL
+3. Calling a method on null object "parent".
+
+
 
 <!-- page: 23 -->
 
@@ -441,7 +492,25 @@ DoS attacks, sensitive data leaks, resource consumption
 
 23
 
-![image](assets/software-testing-017/image-004.jpeg)
+
+
+File: /home/travis/build/kortemik/OpenTechBFG/neo/swf/SWF_Image.cpp
+1. Condition "bitstream->Length() == 0", taking false branch
+```cpp
+402 if( bitstream.Length() == 0 )
+403 {
+404     // no clue why this happens
+405     return;
+406 }
+407 int width, height;
+408 jpeg.Load( bitstream.ReadData( bitstream.Length() ), bitstream.Length(), width, height );
+409 }
+```
+2. Storage is returned from allocation function "Load".
+CID 35785: Resource leaks RESOURCE_LEAK
+3. Ignoring storage allocated by "this->jpeg.Load(bitstream->ReadData(bitstream->Length()), bitstream->Le… [原图右端截断]
+
+
 
 <!-- page: 24 -->
 
@@ -452,7 +521,29 @@ Unexpected output values, program logic errors, runtime errors
 
 24
 
-![image](assets/software-testing-017/image-005.jpeg)
+
+
+File: /home/travis/build/kortemik/OpenTechBFG/neo/renderer/OpenGL/gl_Image.cpp
+```cpp
+76 assert( x + width <= padW && y + height <= padH );
+77 // upload the non-aligned value, OpenGL understands that there
+78 // will be padding
+79 if( x + width > opts.width )
+80 {
+81     width = opts.width - x;
+82 }
+83 if( y + height > opts.height )
+84 {
+85     height = opts.height - x;
+86 }
+87 }
+```
+"this->opts.width - x" looks like the original copy.
+CID 35766: Incorrect expression COPY_PASTE_ERROR
+"x" in "this->opts.height - x" looks like a copy-paste error.
+Should it say "y" instead?
+
+
 
 <!-- page: 25 -->
 
@@ -463,7 +554,22 @@ Result in incorrect program logic, incorrect data, program crash
 
 25
 
-![image](assets/software-testing-017/image-006.jpeg)
+
+
+File: /home/travis/build/msoos/cryptominisat/python/pycryptosat.cpp
+[上方条件诊断被裁断]
+```cpp
+283 while ((lit = PyIter_Next(iterator)) != NULL) {
+284     long var;
+285     bool sign;
+286     int ret = convert_lit_to_sign_and_var(lit, var, sign);
+287     Py_DECREF(lit);
+```
+3. Declaring variable "var" without initializer.
+CID 1306224: Uninitialized variables UNINIT
+4. Using uninitialized value "var" when calling "convert_lit_to_sign_and_var".
+
+
 
 <!-- page: 26 -->
 
@@ -475,7 +581,27 @@ Memory - illegal accesses,  Program Crash, exit, restart,
 
 26
 
-![image](assets/software-testing-017/image-007.jpeg)
+
+
+File: /wazuh_modules/wmodules.c
+```c
+53 void wm_destroy() {
+54     wmodule *cur_module;
+55     wmodule *next_module;
+57     for (cur_module = wmodules; cur_module; wmodules = next_module) {
+58         next_module = cur_module->next;
+59         cur_module->context->destroy(cur_module->data);
+60         free(cur_module);
+61     }
+```
+1. Condition "cur_module", taking true branch
+4. Condition "cur_module", taking true branch
+CID 117766: Memory - illegal accesses USE_AFTER_FREE
+5. Dereferencing freed pointer "cur_module".
+2. "free" frees "cur_module".
+3. Jumping back to the beginning of the loop
+
+
 
 <!-- page: 27 -->
 
@@ -487,7 +613,23 @@ Memory - illegal accesses,  Program Crash, exit, restart,
 
 resource consumption                                                    27
 
-![image](assets/software-testing-017/image-008.jpeg)
+
+
+File: /engines/tinsel/dialogs.cpp
+13. Condition "Tinsel::g_objArray[i]", taking true branch
+14. Condition "i < 21", taking true branch
+16. Condition "Tinsel::g_objArray[i]", taking true branch
+17. Condition "i < 21", taking true branch
+18. Checking "i < 21" implies that "i" may be up to 20 on the true branch.
+20. Incrementing "i". The value of "i" may now be up to 21.
+CID 1003944: Memory - illegal accesses OVERRUN
+21. Overrunning array "Tinsel::g_objArray" of 21 8-byte elements at element index 21 (byte offset 1… [右端截断]
+```cpp
+3742 for (i = 0; g_objArray[i] && i < MAX_WCOMP; i++) {
+3743     MultiMoveRelXY(g_objArray[i], x - center, deltay);
+```
+
+
 
 <!-- page: 28 -->
 
@@ -581,7 +723,42 @@ info leak
 
 <!-- page: 31 -->
 
-![image](assets/software-testing-017/image-009.jpeg)
+
+
+```java
+package com.google.devtools.staticanalysis;
+
+public class Test {
+    public boolean foo() {
+        return getString() == "foo".toString();
+    }
+    public String getString() {
+        return new String("foo");
+    }
+}
+```
+Lint — Java — 1:02 AM, Aug 21: Missing a Javadoc comment. Please fix / Not useful.
+ErrorProne — StringEquality — 1:03 AM, Aug 21: String comparison using reference equality instead of value equality (see http://code.google.com/p/error-prone/wiki/StringEquality). Please fix / Not useful. Suggested fix attached: show.
+
+File: //depot/google3/java/com/google/devtools/staticanalysis/Test.java.
+Suggested fix diff: add the import, replace == expression.
+```java
+package com.google.devtools.staticanalysis;
+
+import java.util.Objects;
+
+public class Test {
+    public boolean foo() {
+        return Objects.equals(getString(), "foo".toString());
+    }
+    public String getString() {
+        return new String("foo");
+    }
+}
+```
+Apply / Cancel. (c) 2021 J. Aldrich, C. Le Goues, R. Padhye.
+
+
 
 <!-- page: 32 -->
 
@@ -656,7 +833,24 @@ Analysis
 
 36
 
-![image](assets/software-testing-017/image-010.jpeg)
+
+
+| |Error exists|No error exists|
+|---|---|---|
+|Error Reported|True positive (correct analysis result)|False positive|
+|No Error Reported|False negative|True negative (correct analysis result)|
+
+Sound Analysis:
+- reports all defects
+- -> no false negatives
+- typically overapproximated
+
+Complete Analysis:
+- every reported defect is an actual defect
+- -> no false positives
+- typically underapproximated
+
+
 
 <!-- page: 37 -->
 
@@ -747,7 +941,23 @@ That is what your IDE and compiler are doing
 
 2015 (c) C. Le Goues                                                39                                                                                                      39
 
-![image](assets/software-testing-017/image-011.jpeg)
+
+
+Abstract Syntax Trees
+```c
+int result = 1;
+int i = 2;
+while (i < n) {
+    result *= i;
+    i++;
+}
+return result;
+```
+抽象语法树：Program → 三个子节点 =、...、while；= → result、1；while → <、block；< → i、n；block → ...。
+That is what your IDE and compiler are doing.
+2015 (c) C. Le Goues. 39.
+
+
 
 <!-- page: 39 -->
 
@@ -773,7 +983,22 @@ Abstraction Control-Flow Graph
 
 40
 
-![image](assets/software-testing-017/image-012.jpeg)
+
+
+Abstraction Control-Flow Graph
+```c
+1. void foo() {
+2.     ...
+3.     cli();
+4.     if (a) {
+5.         restore_flags();
+6.     }
+7. }
+```
+图中控制流：(entry) → 3. cli(); → 4. if (rv > 0)；条件分支一进入 5. restore_flags(); → (exit)，另一分支直接进入 (exit)。原图代码用 if(a)，图节点用 if(rv > 0)，照原样转录。
+40.
+
+
 
 <!-- page: 40 -->
 
@@ -838,7 +1063,27 @@ return z + x.intVal();
 
 42
 
-![image](assets/software-testing-017/image-013.jpeg)
+
+
+In graph form ...
+```java
+1. int foo() {
+2.     Integer x = new Integer(6);
+3.     Integer y = bar();
+4.     int z;
+5.     if (y != null)
+6.         z = x.intVal() + y.intVal();
+7.     } else {
+8.         z = x.intVal();
+9.         y = x;
+10.        x = null;
+11.    }
+12.    return z + x.intVal();
+13. }
+```
+图节点顺序：Integer x = new Integer(6); → Integer y = bar(); → int z; → if (y != null)。左分支：z = x.intVal() + y.intVal();；右分支：z = x.intVal(); y = x; x = null;。两分支合并至 return z + x.intVal();。42.
+
+
 
 <!-- page: 42 -->
 
@@ -960,4 +1205,31 @@ Which one to use when?
 
 <!-- page: 46 -->
 
-![image](assets/software-testing-017/image-014.jpeg)
+
+
+## facebook Engineering
+
+Open Source / Platforms / Infrastructure Systems / Physical Infrastructure / Video Engineering
+
+POSTED ON MAY 2, 2018 TO DEVELOPER TOOLS, OPEN SOURCE
+### Sapienz: Intelligent automated software testing at scale
+sapienz
+By Ke Mao
+Sapienz technology leverages automated test design to make the testing process faster, more comprehensive, and more effective.
+
+## facebook Engineering
+POSTED ON SEP 13, 2018 TO AI RESEARCH, DEVELOPER TOOLS, OPEN SOURCE, PRODUCTION ENGINEERING
+### Finding and fixing software bugs automatically with SapFix and Sapienz
+
+Workflow (Generation): Sapienz Auto Triage → (Bug Detected) Trigger Patch Generator → (Triggers) Fix Patch Generator → Validated Revision. Fix Patch Generator has four choices: Revert Full Diff, Revert Partial Diff, Templates, Mutation.
+By Yue Jia, Ke Mao, Mark Harman
+
+Debugging code is drudgery. But SapFix, a new AI hybrid tool created by Facebook engineers, can significantly reduce the amount of time engineers spend on debugging, while also speeding up the process of rolling out new software. SapFix can automatically generate fixes for specific bugs, and then propose them to engineers for approval and deployment to production.
+
+SapFix has been used to accelerate the process of shipping robust, stable code updates to millions of devices using the Facebook Android app — the first such use of AI-powered testing and debugging tools in production at this scale. We intend to share SapFix with the engineering community, as it is the next step in the evolution of automating debugging, with the potential to boost the production and stability of new code for a wide range of companies and research organizations.
+
+SapFix is designed to operate as an independent tool, able to run either with or without Sapienz, Facebook's intelligent automated software testing tool, which was announced at F8 and has already been deployed to production. In its current, proof-of-concept state, [原图底部截断]
+
+(c) 2021 J. Aldrich, C. Le Goues, R. Padhye. 10.
+
+

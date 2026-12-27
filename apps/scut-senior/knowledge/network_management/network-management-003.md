@@ -10,4 +10,4 @@ locator_type: none
 
 # 1781600428002
 
-![page-001.png](assets/network-management-003/page-001.png)
+PC11、PC12、PC13 分别连接交换机 S1；S1 — R1(F0/0)；R1(F0/1) — R2(F0/1)；R2(F0/0) — S2；交换机 S2 分别连接 PC21、PC22、PC23。

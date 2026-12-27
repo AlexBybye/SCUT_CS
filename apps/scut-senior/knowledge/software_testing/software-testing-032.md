@@ -716,12 +716,12 @@ locator_type: slide
   - 功能部件中常常有交互作用，功能测试很容易遗漏它们
   - 交互作用：继承特性与新增特性的交互点
   - 功能交互分析工程方法
-![image](assets/software-testing-032/image-001.png)
-![image](assets/software-testing-032/image-002.png)
-![image](assets/software-testing-032/image-003.png)
+插画：一头黄色和棕色花纹的牛。
+插画：一名穿棕色西装、站立的男子。
+插画：一只展开双翼飞行的鹰。
 - No Waste
-![image](assets/software-testing-032/image-004.png)
-![image](assets/software-testing-032/image-005.png)
+插画：一棵枝繁叶茂的绿树。
+两个相交的集合：左侧“新特性”，右侧“继承特性”，二者重叠阴影区标记“交互点”。
 
 <!-- slide: 65 -->
 
@@ -1153,7 +1153,12 @@ locator_type: slide
 ## 软件测试类型－讨论
 
 - 108
-![image](assets/software-testing-032/image-006.png)
+
+
+Number of Defects（图中缺陷数红色曲线上升）。
+对话：“Are we losing control?” “We need more information!”
+
+
 
 <!-- slide: 109 -->
 

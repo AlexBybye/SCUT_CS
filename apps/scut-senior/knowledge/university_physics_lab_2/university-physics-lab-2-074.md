@@ -111,9 +111,13 @@ AB 于目镜的物方焦点处。当与眼睛联用时，在眼睛
 
 237
 
-![image](assets/university-physics-lab-2-074/image-001.jpeg)
+![image](../_visuals/e8507a045d802b7ee905fd697cec5036aee2764387eb2d3b4436ba219ddbaa3c.jpg)
 
-![image](assets/university-physics-lab-2-074/image-002.jpeg)
+显微镜成像光路：左侧物体 AB 经物镜 O₁ 成中间实像 A′B′，再通过目镜形成放大虚像 A″B″（图中左方虚线平面）；射向右侧眼瞳。
+
+
+
+$$\Gamma=\beta_{\text{物}}\Gamma_{\text{目}}=-\frac{\Delta}{f'_{\text{物}}}\times\frac{250}{f'_{\text{目}}}.$$
 
 <!-- page: 2 -->
 
@@ -250,7 +254,11 @@ AB 于目镜的物方焦点处。当与眼睛联用时，在眼睛
 
 238
 
-![image](assets/university-physics-lab-2-074/image-003.jpeg)
+![image](../_visuals/8487a827aa8ae98dde8932e0f524465e97e57fd939049a309550ae68b1ad7652.jpg)
+
+显微镜放大率比较光路：左端微尺经物镜及目镜，通过半透半反镜进入眼睛；物镜前后焦点 F₁、F₁′，目镜前后焦点 F₂、F₂′。标尺置于下方、经半透半反镜反射，与显微镜出射光同向观察；标尺距离标为25 cm。
+
+
 
 <!-- page: 3 -->
 

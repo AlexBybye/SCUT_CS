@@ -68,11 +68,11 @@ GDS-1102B型数字示波器、SP33520A型函数信号发生器等。
 
 将实验室提供的压电传感器装置与示波器连接，调节示波器的相关旋钮。把压电传感装置紧贴个人脉搏跳动明显处，观察示波器相关脉搏信号，测量脉搏周期和心率。
 
-![image](assets/university-physics-lab-2-001/image-001.jpeg)五、数据记录及处理
+GW INSTEK 正弦波实测图：CH1黄色近正弦、约3.8周期，频率38.0000 kHz，峰峰值4.08 V；CH1 1 V/div，水平10 μs/div，触发0 V，DC，10k pts，100 MSa/s，Trig'd。五、数据记录及处理
 
-![image](assets/university-physics-lab-2-001/image-002.jpeg)![image](assets/university-physics-lab-2-001/image-003.jpeg)
+正弦波实测图（垂直光标）：时间光标 −6.49 μs、20.3 μs、Δ26.8 μs；电压光标 2.06 V、−2.00 V，Δ4.06 V，dV/dt=−151 kV/s。CH1峰峰值4.16 V，频率37.9999 kHz；1 V/div，10 μs/div，100 MSa/s，10k pts，Trig'd。正弦波实测图（水平光标）：时间光标 −6.49 μs、20.3 μs、Δ26.8 μs；对应电压 −2.12 V、−2.08 V，Δ40.0 mV，dV/dt=1.49 kV/s。CH1峰峰值4.36 V，频率38.0000 kHz；1 V/div，10 μs/div，100 MSa/s，10k pts。
 
-![image](assets/university-physics-lab-2-001/image-004.jpeg)
+Measurement Summary（CH1）：峰峰值4.16 V；最大值2.12 V，最小值−2.04 V；振幅4.16 V；高值2.12 V、低值−2.04 V；平均34.1 mV；周期平均37.1 mV；均方根值1.44 V，周期均方根1.42 V；区域3.41 μVs，周期区域976 nVs；上升过激−11.54%，下降过激0.00%，上升前激0.00%，下降前激?。频率38.02 kHz，周期26.30 μs，上升时间8.152 μs，下降时间8.092 μs，正向脉宽13.21 μs，负向脉宽13.09 μs，占空比50.23%；正脉冲个数3，负脉冲个数2，上升边沿个数3，下降边沿个数4。
 
 六、实验感想
 

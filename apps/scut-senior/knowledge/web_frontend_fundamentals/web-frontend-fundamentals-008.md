@@ -27,14 +27,22 @@ locator_type: slide
 
 - HTTP是无状态协议; 它只是简单地允许浏览器从服务器上请求一个单文档
 - 在下面的幻灯片中, 我们会了解到用于解决这问题的cookie,  它同时也是客户端和服务端之间的高级session.
-![image](assets/web-frontend-fundamentals-008/image-001.png)
+
+
+Amazon.com: Online Shopping for E…（截图标题截断）
+`http://www.amazon.com/`
+amazon.com，Hello, MARTIN D STEPP. We have…（个性化欢迎语）
+Browse — Books, Music & Movies — Books — DVD & VHS
+More to Explore — You looked at（已浏览过的商品，示例封面 The Simpsons）。
+
+
 - 像amazon.com这样的网站似乎”知道我是谁”. 它们是如何做到的? 用户如何让服务器识别它自己?服务器又如何向每一个用户提供特定的内容?
 
 <!-- slide: 4 -->
 
 ## Cookie是什么?
 
-![image](assets/web-frontend-fundamentals-008/image-002.jpg)
+
 - cookie: 少量的由服务器发送给浏览器的信息,并且会在未来的页面请求时发送回服务器.
 - cookie有很多用处:
   - 验证
@@ -49,7 +57,16 @@ locator_type: slide
 - 当浏览器请求页面时,服务器可能会同时返回一个cookie
 - 如果服务器之前传递了cookie给浏览器,浏览器会在随后的请求中把它们传回去
 - 可替换的模型: 客户端的JS代码能够设置/获取cookie
-![image](assets/web-frontend-fundamentals-008/image-003.png)
+
+
+Web browser（浏览器）与 server（服务器）：
+1. browser requests a Web page（浏览器 → 服务器，请求网页）。
+2. server sends page+cookie（服务器 → 浏览器，返回网页和 cookie）。
+3. browser requests another page（浏览器 → 服务器，再次请求网页时随请求发送 cookie）。
+
+示例网页：MediaWiki，Manual:Parameters to index.php。顶部 Tizla、my talk、my preferences、my watchlist、my contributions、log out；manual、discussion、edit、history；导航 Main page、Community portal、Forum、Support desk。正文可见：“This page is a partial list of the parameters to index.php, the main script of the MediaWiki software. Most of these arguments are usually”（截图截断）。“Note: The information on this page is not complete”。
+
+
 
 <!-- slide: 6 -->
 
@@ -87,7 +104,24 @@ locator_type: slide
   - 每一个保存为.txt文件, 与网站的域名相似
 - Firefox: %APPDATA%\Mozilla\Firefox\???.default\cookies.txt (cookies.sqlite)
   - 查看Firefox中的cookie: Privacy, Show Cookies...
-![image](assets/web-frontend-fundamentals-008/image-004.png)
+
+
+Cookies
+| Site | Cookie Name |
+|---|---|
+| 2o7.net | |
+| 3pintracking.com | |
+| a.answers.com | |
+
+Name: <no cookie selected>
+Content: <no cookie selected>
+Host: <no cookie selected>
+Path: <no cookie selected>
+Expires: <no cookie selected>
+
+按钮：Remove Cookies；Remove All Cookies；Close。
+
+
 
 <!-- slide: 9 -->
 
@@ -96,8 +130,15 @@ locator_type: slide
 - JS 有一个全局 document.cookie 字段(字符串)
 - 你可以从这个字段中手动设定/获取cookie数据(以;分隔), 并把它保存到浏览器上
 - 你不能删除一个cookie, 但你能令它过期, 为什么?
-![image](assets/web-frontend-fundamentals-008/image-005.png)
-![image](assets/web-frontend-fundamentals-008/image-006.png)
+
+
+```javascript
+document.cookie = "username=smith;password=12345";
+```
+注：此处为课件原例，并非推荐将密码明文存放在Cookie中。
+
+
+DELETE COOKIES?!（删除Cookie？！）
 
 <!-- slide: 10 -->
 
@@ -106,7 +147,16 @@ locator_type: slide
 - setcookie 使你的脚本传递一个cookie到用户的浏览器
 - setcookie 必须在所有输出语句之前调用(HTML块, print, 或者 echo)
 - 你能够为每个用户设定多个cookies(20-50), 每个最多3-4K bytes
-![image](assets/web-frontend-fundamentals-008/image-007.png)
+
+
+```php
+setcookie("name", "value");
+
+setcookie("username", "martay");
+setcookie("favoritecolor", "blue");
+```
+
+
 
 <!-- slide: 11 -->
 
@@ -114,7 +164,22 @@ locator_type: slide
 
 - 所有从客户端传递的cookie保存在 $_COOKIES 关联数组
 - 使用 isset 函数检查一个给定的cookie名是否存在
-![image](assets/web-frontend-fundamentals-008/image-008.png)
+
+
+```php
+$variable = $_COOKIE["name"];   # retrieve value of the cookie
+
+if (isset($_COOKIE["username"])) {
+    $username = $_COOKIE["username"];
+    print("Welcome back, $username.\n");
+} else {
+    print("Never heard of you.\n");
+}
+print("All cookies received:\n");
+print_r($_COOKIE);
+```
+
+
 
 <!-- slide: 12 -->
 
@@ -123,14 +188,32 @@ locator_type: slide
 - 为了设定一个长期的cookie, 传递第三个参数作为它的生存时间,以秒为单位
 - time 函数以秒的形式返回当前时间
   - date 函数能够把一个以秒为单位的时间转换为一个可读的日期
-![image](assets/web-frontend-fundamentals-008/image-009.png)
+
+
+```php
+setcookie("name", "value", timeout);
+
+$expireTime = time() + 60*60*24*7;   # 1 week from now
+setcookie("CouponNumber", "389752", $expireTime);
+setcookie("CouponValue", "100.00", $expireTime);
+```
+
+
 
 <!-- slide: 13 -->
 
 ## 删除一个长期的cookie
 
 - 如果服务器想要移除一个长期的cookie, 它应该通过传递一个先于现在的时间作为其生存时间
-![image](assets/web-frontend-fundamentals-008/image-010.png)
+
+
+```php
+setcookie("name", "", time() - 1);
+
+setcookie("CouponNumber", "", time() - 1);
+```
+
+
 
 <!-- slide: 14 -->
 
@@ -160,7 +243,18 @@ locator_type: slide
 - 服务器记录客户的IP地址/浏览器, 保存一些本地会话数据, 并且返回会话ID给客户
 - 客户在未来的请求中传递相同的会话ID回服务器
 - 服务器使用会话ID获取用户的会话数据, 就像一张可以进入换衣房的票
-![image](assets/web-frontend-fundamentals-008/image-011.png)
+
+
+参与者：Web Browser、Web Server、Session Store。
+
+1. 浏览器 → 服务器：`GET /welcome.php?name=William`。
+2. 服务器 → Session Store：保存 `name=William`。
+3. 服务器 → 浏览器：`201 OK`（原图标注），`Set-Cookie: PHPSESSID=12345`。
+4. 浏览器 → 服务器：`GET /next.php`，携带 `Cookie: PHPSESSID=12345`。
+5. Session Store → 服务器：取出此前会话数据。
+6. 服务器 → 浏览器：`200 OK`，`<html>...Hi William...</html>`。
+
+
 
 <!-- slide: 17 -->
 
@@ -173,7 +267,13 @@ locator_type: slide
   - 否则, 已存在的session数据将会装载进 $_SESSION 关联数组
   - 你可以把数据存放在$_SESSION并在将来的页面上获取它
 - PHP的session函数完整列表
-![image](assets/web-frontend-fundamentals-008/image-012.png)
+
+
+```php
+session_start();
+```
+
+
 
 <!-- slide: 18 -->
 
@@ -215,7 +315,23 @@ session_module_name — 获取/设置会话模块名称
 
 - $_SESSION 关联数据读取/储存所有session数据
 - 使用 isset 函数查看一个给定的值是否在session中
-![image](assets/web-frontend-fundamentals-008/image-013.png)
+
+
+```php
+$_SESSION["name"] = value;       # store session data
+$variable = $_SESSION["name"];  # read session data
+if (isset($_SESSION["name"])) {  # check for session data
+
+if (isset($_SESSION["points"])) {
+    $points = $_SESSION["points"];
+    print("You've earned $points points.\n");
+} else {
+    $_SESSION["points"] = 0;  # default
+}
+```
+第一段为用法片段，原图未给出其 if 的闭合部分。
+
+
 
 <!-- slide: 21 -->
 
@@ -225,7 +341,16 @@ session_module_name — 获取/设置会话模块名称
 - 在服务器上, 会话数据保存为形如/tmp/sess_fcc17f071 的临时文件
 - 你可以使用session_save_path函数找到(改变)会话数据存放的文件夹
 - 对于大型的应用,会话数据可以保存在SQL数据库(或其它目标路径)中而不是使用session_set_save_handler函数
-![image](assets/web-frontend-fundamentals-008/image-014.png)
+
+
+Cookies：Site = localhost（展开），Cookie Name = PHPSESSID；另列 login.live.com。
+Name: PHPSESSID
+Content: b88c25f16cf9874222364844f30e2f1f
+Host: localhost
+Expires: at end of session
+按钮：Remove Cookie、Remove All Cookies、Close。
+
+
 
 <!-- slide: 22 -->
 
@@ -234,7 +359,17 @@ session_module_name — 获取/设置会话模块名称
 - 如果客户的浏览器不支持cookie, 它仍然可以以查询字符串参数的形式传递一个会话, 这个参数的名字是PHPSESSID
   - 这是自动完成的; session_start 探测浏览器是否支持cookie并选择恰当的方法
 - 当需要时 (例如在页面上建立一个链接的URL), 服务器可以使用session_id函数找到客户的会话ID
-![image](assets/web-frontend-fundamentals-008/image-015.png)
+
+
+```php
+session_start();   # same as usual
+
+# Generate a URL to link to one of our site's pages
+# (you probably won't ever need to do this)
+$orderUrl = "/order.php?PHPSESSID=" . session_id();
+```
+
+
 
 <!-- slide: 23 -->
 
@@ -288,5 +423,14 @@ session_module_name — 获取/设置会话模块名称
 
 <!-- slide: 27 -->
 
-![image](assets/web-frontend-fundamentals-008/image-016.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - 谢谢!

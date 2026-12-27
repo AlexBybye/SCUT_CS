@@ -10,4 +10,15 @@ locator_type: none
 
 # 电话服务不用高带宽
 
-![page-001.png](assets/computer-networks-023/page-001.png)
+
+
+6. 单选（2分）对于电话服务，以下哪一个服务质量要求是不必要的？
+
+- A. 低延时
+- B. 低抖动
+- C. 低丢包
+- D. 高带宽
+
+图中选中项：D。
+
+

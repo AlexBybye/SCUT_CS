@@ -10,4 +10,9 @@ locator_type: none
 
 # Pasted image 20260416131924
 
-![page-001.png](assets/computing-methods-023/page-001.png)
+
+
+# 练习与思考
+1. 给定函数$y=\sin x$的函数表如表2-21所示，请分别用Lagrange和Newton插值公式求出$y=\sin x$在$x=1.75$处的函数近似值，并进行误差估计。
+
+

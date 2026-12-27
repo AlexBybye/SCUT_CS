@@ -154,7 +154,11 @@ x −x0
 2024/3/18
 5 / 24
 
-![image](assets/engineering-mathematical-analysis-2-009/image-001.png)
+![必要图示](../_visuals/4303836af71fc249cd14e188c0fcc3b38e846c8fe7af984736d24417767ce947.png)
+
+空间曲线（蓝色）在点$M$处与红色直线、绿色平面相交，示意曲线的切线/平面几何位置。
+
+
 
 <!-- page: 6 -->
 
@@ -514,7 +518,7 @@ F[x(t), y(t), z(t)] ⌘0.
 2024/3/18
 13 / 24
 
-![image](assets/engineering-mathematical-analysis-2-009/image-002.png)
+曲面$\Sigma$上曲线$\Gamma$（红色），曲线经过点$M(x_0,y_0,z_0)$，以此讨论曲面在该点处的切向关系。
 
 <!-- page: 14 -->
 
@@ -540,7 +544,11 @@ Fz(x0, y0, z0))) 与曲线Γ在M处的切向
 2024/3/18
 14 / 24
 
-![image](assets/engineering-mathematical-analysis-2-009/image-003.png)
+![必要图示](../_visuals/c4622125889961a6907d4e306af2ec5264dedaca3efab00f77cc44d135379203.png)
+
+曲面$\Sigma$上曲线$\Gamma$经过$M(x_0,y_0,z_0)$，在$M$处示意切向量$\vec T$（蓝色）及法向量$\vec n$（红色）。
+
+
 
 <!-- page: 15 -->
 
@@ -571,7 +579,11 @@ Fz(x0, y0, z0).
 2024/3/18
 15 / 24
 
-![image](assets/engineering-mathematical-analysis-2-009/image-004.png)
+![必要图示](../_visuals/cec80429a04ea7e700bb9b8e4333c71e63a8897054a5d3f79a65d15a63c81e26.png)
+
+曲面$\Sigma$在$M(x_0,y_0,z_0)$处的切平面；经过M的不同曲线与其切向量均在切平面内，红色法向量$\vec n$垂直切平面。
+
+
 
 <!-- page: 16 -->
 

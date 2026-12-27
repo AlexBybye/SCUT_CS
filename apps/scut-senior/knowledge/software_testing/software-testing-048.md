@@ -48,13 +48,45 @@ A systematic approach to  **judge quality and discover bugs**.
 
 上课的顺序和原本课本的行文思路是不一样的
 
-![image](assets/software-testing-048/image-001.png)
+
+
+## Software Testing Principles and Practice
+1. Introduction to Software Testing (Chapter 1)
+2. Testing in the software Process (Chapter 9)
+3. Black-Box Testing (Chapter 2&3)
+4. White-Box Testing (Chapter 2&3)
+5. Test Team & Test Documentation
+6. Unit Testing (Chapter 3,4&5)
+7. Integration Testing (Chapter 6)
+8. System Testing (Chapter 7)
+9. Software Test Automation (Chapter 8)
+10. Software Maintenance
+
+教材封面：软件测试 原理与实践 / SOFTWARE TESTING Principles and Practices, Second Edition。
+
+
 
 **Ch1-1 Introduction**
 
 **序、软件工程知识体系：SWEBOK**
 
-![image](assets/software-testing-048/image-002.png)
+
+
+| Software Foundations | Software Management |
+|---|---|
+| Computing Foundations | Software Maintenance |
+| Mathematical Foundations | Configuration Management |
+| Engineering Foundations | Engineering Management |
+| | Engineering Process |
+
+| Software Development | Software Professional Practices |
+|---|---|
+| Software Requirements | Engineering Economics |
+| Software Design | Software Quality |
+| Software Construction | Engineering Methods |
+| Software Testing | Professional Practices |
+
+
 
 软件工程知识体系：SWEBOK  https://www.ieee.org/about/ieee-india/ieee-computer-society-india/swebok.html
 
@@ -86,7 +118,17 @@ A systematic approach to  **judge quality and discover bugs**.
 
 §  **用户文档**，解释了如何使用系统和网站，供用户下载最近的产品信息
 
-![image](assets/software-testing-048/image-003.png)
+
+
+## Early Days of Software
+- Computer-based systems were developed using hardware-oriented management
+  - Project managers focused on hardware
+  - Project managers applied the controls, methods, and tools that we recognize as hardware engineering
+- Programming was viewed as an art form
+  - The programmer often learned his craft by trial and error
+  - The software world was undisciplined
+
+
 - 软件定义行为（服务器、存储、网络路由、交换网络、其他基础架构）
 - 今天的软件市场更大、竞争更多、用户更多
 - 嵌入式控制软件越来越多（飞机航空、航天飞船、手表、烤炉、远程控制器）
@@ -152,13 +194,50 @@ subcharacteristics)
 
 Ø 适用于所有软件产品和计算机系统
 
-![image](assets/software-testing-048/image-004.png)
+
+
+## 1) Quality in use
+- Effectiveness
+- Efficiency
+- Satisfaction: Usefulness; Trust; Pleasure; Comfort
+- Freedom from risk: Economic risk mitigation; Health and safety risk mitigation; Environmental risk mitigation
+- Context coverage: Context completeness; Flexibility
+
+## 2) Product Quality — (Sub)Characteristic
+- Functional suitability: Functional completeness; Functional correctness; Functional appropriateness
+- Performance efficiency: Time behaviour; Resource utilization; Capacity
+- Compatibility: Co-existence; Interoperability
+- Usability: Appropriateness recognizability; Learnability; Operability; User error protection; User interface aesthetics; Accessibility
+- Reliability: Maturity; Availability; Fault tolerance; Recoverability
+- Security: Confidentiality; Integrity; Non-repudiation; Accountability; Authenticity
+- Maintainability: Modularity; Reusability; Analysability; Modifiability; Testability
+- Portability: Adaptability; Installability; Replaceability
+
+
 
 **1.2 什么是 BUG？**
 
 BUG 是非正式的统称
 
-![image](assets/software-testing-048/image-005.png)
+
+
+Bugs a.k.a. …
+- Defect
+- Fault
+- Problem
+- Error
+- Incident
+- Anomaly
+- Variance
+- Failure
+- Inconsistency
+- Product Anomaly
+- Product Incidence
+- Feature :-)
+
+The term Bug is used informally.
+
+
 
 **🌟 1.3 Fault（故障）Error（错误） Failure（失效）**
 
@@ -170,7 +249,16 @@ BUG 是非正式的统称
 
 **Error 错误 错误的内部状态（内部 ROR）**
 
-![image](assets/software-testing-048/image-006.png)
+
+
+## 1.3 Fault, Error and Failure
+Use Terms that have precise, defined, and unambiguous meanings.
+
+- Software Fault: A static defect in the software. 手写：软件故障；静态缺陷；Fault: static。
+- Software Failure: External, incorrect behavior with respect to the requirements or other description of the expected behavior. 手写：软件失效；外部的、错误的行为；Failure: external & incorrect。
+- Software Error: An incorrect internal state that is the manifestation of some fault. 手写：软件错误；错误的中间内部状态；Error: incorrect & internal。
+
+
 
 Software Fault（软件故障）：A static defect in the software 软件的静态缺陷
 
@@ -324,7 +412,35 @@ An error may not be propagated to the output !（错误可能不会传播到输�
 | Java  public static double computeMean (int[] arr) {     // Effects: If arr is null throw NullPointerException     // else return the number of occurrences of 0 in arr      *int length = arr.length - 1; // Fault（静态）：应该被设置为数组长度 arr.length*          double mean, sum;     sum = 0.0;      for (int i = 0; i < length; i++)      {         sum += arr[i];     }     mean = sum / (double) length;     return mean;  } |
 |---|
 
-![image](assets/software-testing-048/image-007.png)
+
+
+## Another Concrete Example
+```java
+public static double computeMean (int [ ] arr)
+{  // Effects: If arr is null throw NullPointerException
+   // else return the mean of arr
+   int length = arr.length -1 ;
+   double mean, sum;
+   sum = 0.0;
+   for (int i = 0; i < length; i++)
+   {
+       sum += numbers [i]
+   }
+   mean = sum/(double)length
+   return mean;
+}
+```
+（原图保留 numbers[i] 以及缺少分号的写法。）Fault: Should be set "arr.length"（错误写在程序中，客观存在）。手写在 mean、sum 附近标注「感染」「返回」。
+
+| Test | Input | Expected | Actual | Error / Failure |
+|---|---|---:|---:|---|
+| Test 1 | [3,-3,0] | 0 | 0 | NO Error: sum is 0; NO Failure |
+| Test 2 | [3,5,4] | 4 | 4 | Error: sum is 8, not 12; NO Failure |
+| Test 3 | [3,4,5] | 4 | 3.5 | Error: sum is 7, not 12; Error propagates to mean; Failure: wrong mean 3.5 |
+
+手写：Test 1 末尾为0；fault√ error× failure×。Test 2 末尾是 avg(num[:-1])；fault√ error√ failure×；中间态。Test 3 fault√ error√ failure√；结果。
+
+
 
 **参考答案**
 
@@ -370,7 +486,14 @@ The software is difficult to understand, hard to use, slow ...
 
 软件太慢太难用/理解
 
-![image](assets/software-testing-048/image-008.png)
+
+
+## Validation & Verification (IEEE)
+Figure 1.4: Verification in the Development Process. From user to User Requirements → Software Specification → Software Design → Implementation. Verification is represented by feedback checks from each successive phase to the preceding phase (过程导向，满足需求).
+
+Figure 1.5: Validation in the Development Process. User Requirements → Software Specification → Software Design → Implementation; the validation arrow returns from Implementation to the user (结果导向，符合预期).
+
+
 
 Very - Verification - 过程导向
 
@@ -432,11 +555,24 @@ Verification 和 Validation 虽然都以 "V" 开头，但核心差异在于**焦
 
 **2.2 Software Testing Axioms / 测试公理（公理无需证明）**
 
-![image](assets/software-testing-048/image-009.png)
+
+
+## 2.2 Software Testing Axioms（手写：软件测试九公理）
+1. It is impossible to test a program completely.（不可能完全测试。）
+2. Software testing is a risk-based exercise.（高风险。）
+3. Testing cannot show the absence of bugs.（尚无bug ≠ 无bug。）
+4. The more bugs you find, the more bugs there are.（bug越多，潜在bug越多。）
+5. Not all bugs found will be fixed.（不是所有被发现的bug都应被修复。）
+6. It is difficult to say when a bug is indeed a bug.（难以定义。）
+7. Specifications are never final.（需求永远不终结。）
+8. Software testers are not the most popular members of a project.（测试人员是绿叶。）
+9. Software testing is a disciplined and technical profession.（有职业精神。）
+
+
 1. 输入太大、输出太大、路径太多、定义开放
 1. 既然无法穷举测试，无论怎么测，都会有经济风险、安全风险。所以这门课的目的是教软件测开的工作人员如何在不破产的前提下尽量降低风险
 
-![image](assets/software-testing-048/image-010.png)
+横轴 Amount of Testing，纵轴 Quantity。Number of Missed Bugs 曲线随着测试量增加而下降；Cost of Testing 曲线随着测试量增加而升高；两曲线交点为 Testing Equilibrium。交点左侧 Under Testing，右侧 Over Testing。
 1. Dijkstra 老爷子的原话，不解释
 1. 杀虫剂效应（如果程序员在某个点粗心，那么很有可能在一片代码都会粗心犯错，所以 bug 很有可能只是冰山一角，需要持续的写新的、不同的测试用例）
 1. 没时间了、不一定是 BUG（万一是定义出错了呢？）、修复风险太大、不值得修
@@ -444,7 +580,19 @@ Verification 和 Validation 虽然都以 "V" 开头，但核心差异在于**焦
 1. 软件工程的目标是“移动的、快速变化的”，但是传统工程是谋定而后动
 1. 测试人员是绿叶，做好三件事：发现bug，尽早发现bug，确保bug被修复
 
-![image](assets/software-testing-048/image-011.png)
+
+
+## Axiom 8 软件测试人员不是项目中最受欢迎的成员
+- 软件测试者的目标
+  - 查找漏洞
+  - 尽早发现错误
+  - 确保错误得到修复
+- 避免不受欢迎的提示
+  - 尽早发现错误
+  - 冷静你的热情……以专业的方式行事
+  - 不要只报道坏消息
+
+
 1. 如果软件 BUG 太多，积重难返成本就太高了，所以要有职业精神
 
 **2.3 Goals of a Software Tester / 软件测试人员的目标**
@@ -469,7 +617,7 @@ To  **identify the ideal test**  – that is, the  **minimum test data**  requir
 
 通常任何人第一次“看到”该计划的机会是在测试完成后的最后。
 
-![image](assets/software-testing-048/image-012.jpeg)
+需求收集 SOFTWARE REQUIREMENTS → 需求分析 ANALYSIS → 编程设计 PROGRAM DESIGN → 编码 CODING → 测试 TESTING → 操作 OPERATIONS。
 
 | 优势 | If time is spent early on making sure that the requirements and design are absolutely correct, then this will save much time and effort later.（如果早期设计是**完全正确**的，那么之后能节约很多时间）<br>There is an emphasis on documentation which keeps all knowledge in a central repository and can be referenced easily by new members joining the team.（重点是文档，它将所有知识保存在一个中央存储库中，并且可以很容易地被加入团队的新成员引用。） |
 |---|---|
@@ -486,9 +634,33 @@ To  **identify the ideal test**  – that is, the  **minimum test data**  requir
 1. 开发 & 测试
 1. 计划下一轮迭代
 
-![image](assets/software-testing-048/image-013.png)
 
-![image](assets/software-testing-048/image-014.png)
+
+## 2. Spiral Model
+- Risk-driven development process
+- Combination of waterfall model and Rapid Prototype Iteration model
+- Begins with a design goal and ends with the client reviewing the progress.
+
+Spiral Model diagram: expanding clockwise spiral, 4 quadrants: 1 Determine Objectives (upper left), 2 Identify Risks (upper right), 3 Development and Test (lower right), 4 Plan the Next Iteration (lower left). Upward radial axis Cumulative Cost, angular arrow Progress. Left horizontal axis Review, release at bottom.
+- Planning side: Concept of operation; Requirements plan; Development plan; Test plan.
+- Prototype side, inner to outer: Prototype 1, Prototype 2, Operational prototype.
+- Development side: Concept of requirements; Requirements; Draft; Detailed design; Code; Integration; Test; Implementation; Verification & Validation (appears twice on inner iterations).
+- The enclosing loops show cumulative cost and development progressing through repeated objective, risk, development/test and planning cycles.
+
+
+
+
+
+## Spiral Model – Strength& Weakness
+| Strength | Weakness |
+|---|---|
+|Additional functionality or changes can be done at a later stage|Risk of not meeting the schedule or budget|
+|Cost estimation becomes easy as the prototype building is done in small fragments|Spiral development works best for large projects only also demands risk assessment expertise|
+|Continuous or repeated development helps in risk management|For its smooth operation spiral model protocol needs to be followed strictly|
+|Development is fast and features are added in a systematic way in Spiral development|Documentation is more as it has intermediate phases|
+|There is always a space for customer feedback|Spiral software development is not advisable for smaller project, it might cost them a lot|
+
+
 
 优势：功能更改可适当推后、成本估计简单、风险管理有效、开发快、有用户反馈空间
 
@@ -496,7 +668,17 @@ To  **identify the ideal test**  – that is, the  **minimum test data**  requir
 
 **🌟 V Model**
 
-![image](assets/software-testing-048/image-015.jpeg)
+
+
+V 模型（左侧自上而下，右侧自下而上，底部编码 Code）：
+|开发阶段|中间文档|对应测试阶段|
+|---|---|---|
+|需求收集 Requirements Gathering|URS 用户需求说明|验收测试 Acceptance ~|
+|分析 Analysis|SRS 系统需求说明|系统测试 System ~|
+|设计 Design|SDS 系统设计说明|集成测试 Integration ~|
+|确认 Specification|DDS 细节设计确认|单元测试 Unit ~|
+
+
 
 这是瀑布模型的扩展
 
@@ -506,7 +688,23 @@ To  **identify the ideal test**  – that is, the  **minimum test data**  requir
 
 **从单元测试开始，然后测试层级逐步提高，直到验收测试完成。**
 
-![image](assets/software-testing-048/image-016.png)
+
+
+## V Model
+Requirements Gathering → URS → Acceptance Testing;
+Analysis → SS → System Testing;
+Design → SDS → Integration Testing;
+Specification → DDS → Unit Testing.
+Left branch descends to Code, right branch ascends from Code.
+
+Each document produced is associated with pairs of phases in the model.
+- (a) the User Requirements Specification, URS
+- (b) the System Requirements Specification, SRS
+- (c) the System Design Specifications, SDS
+- (d) Detailed Design Specifications, DDS
+（原图第二行框内为SS，下方说明为SRS。）
+
+
 
 | 优势 | It is simple and  **easy to manage**  due to the rigidity of the model. （由于模型的刚性，它简单易管理）<br>It encourages  **verification and validation**  at all phases. （它鼓励在所有阶段进行验证和校验）<br>Each phase has specific deliverables and a review process. （每个阶段都有**特定的可交付成果和审查流程**）<br>It gives  **equal weight to testing**  alongside development rather than treating it as an afterthought at the end.（它将**测试与开发同等重视**，而不是在最后将其视为事后的想法） |
 |---|---|
@@ -514,7 +712,17 @@ To  **identify the ideal test**  – that is, the  **minimum test data**  requir
 
 **🌟 W Model**
 
-![image](assets/software-testing-048/image-017.jpeg)
+
+
+W模型示意：两条下降、两条上升的箭头形成W形；阶段按横排从左至右：
+|开发/需求|测试准备|构建/安装|执行测试|
+|---|---|---|---|
+|需求收集 Requirements Gathering|测试需求 Test the Requirements|系统安装 Install System|验收测试 Acceptance ~|
+|需求说明 Specification|测试说明 Test the Specifications|系统搭建 System Software|系统测试 System ~|
+|软件设计 Design|测试设计 Test the Design|软件搭建 Build Software|集成测试 Integration ~|
+| |编码 Code|单元测试 Unit ~| |
+
+
 
 别名：V 模型拓展 / 双 V 模型
 
@@ -528,7 +736,16 @@ To  **identify the ideal test**  – that is, the  **minimum test data**  requir
 
 在去年的 SA 学习中，我们对敏捷模型已经有了一定的理解，详情：[SA 讲义（四）Chapter 15 ~ 17](https://a1npn29y3xu.feishu.cn/wiki/Kxggw6yRZixCWIkbdsfcW2Pcn3f?from=from_copylink)
 
-![image](assets/software-testing-048/image-018.png)
+
+
+## Extreme Programming (XP)
+- Exploration: Stories; Architectural Spikes → System Metaphor → Spikes.
+- Iteration Planning: Stories; Estimates and Spikes form a bidirectional cycle.
+- Iteration: Pair Programming (Development, Testing) → Continuous Integration → Collective Codebase → Test → Pair Programming.
+- Customer Approval → Acceptance Tests (also fed by Iteration).
+- Small Releases: Acceptance Tests → Release.
+
+
 
 **极限编程的理念**
 - 迭代和增量开发
@@ -542,7 +759,24 @@ To  **identify the ideal test**  – that is, the  **minimum test data**  requir
 
 **极限编程的价值**
 
-![image](assets/software-testing-048/image-019.png)
+
+
+**Communication:**
+- XP programmers communicate with their customers and fellow programmers
+
+**Simplicity**
+- they keep their design simple and clean
+
+**Feedback:**
+- Get feedback by software testing from the start
+
+**Courage:**
+- Deliver the system to customers as early as possible
+- Implement changes as suggested, responding with courage to changing requirements
+
+同心环实践：外圈 Whole Team、Planning Game、Small Releases、Customer Tests；中圈 Collective Ownership、Coding Standard、Sustainable Pace、Continuous Integration；内圈 Test-Driven-Development、Refactoring、Simple Design、Pair Programming。
+
+
 
 **Communication:**
 - XP programmers communicate with their customers and fellow programmers
@@ -593,7 +827,7 @@ To  **identify the ideal test**  – that is, the  **minimum test data**  requir
 
 开始 —— 编写测试 —— 编译 —— 修复编译错误 —— 运行代码观察其失败 —— 编写代码 —— 运行代码观察其通过 —— 根据需求重构代码 —— 重复编写测试
 
-![image](assets/software-testing-048/image-020.jpeg)
+Start 开始 → Write a test for new capacity 为新需求编写测试 → Compile 编译 → Fix Compile Errors 修复编译错误 → Run the test And see it fail 运行测试并且观测它失效 → Write the code 写代码 → Run the test And see it pass 运行测试并且观测它通过 → Refactor as needed 根据需求重构代码 → 返回 Write a test for new capacity。
 
 **实现细节**
 
@@ -623,7 +857,16 @@ To  **identify the ideal test**  – that is, the  **minimum test data**  requir
 
 **好处**
 
-![image](assets/software-testing-048/image-021.png)
+
+
+## Advantages
+- The unit tests actually get written
+- Programmer satisfaction leading to more consistent test writing
+- Clarification of detailed interface and behavior
+- Provable, repeatable, automated verification
+- The confidence to change things
+
+
 1. **单元测试**实际上被编写了
 1. 程序员的满意能让测试用例编写变得更有持续性
 1. 让**接口和行为**的细节更加清晰
@@ -651,7 +894,12 @@ Use daily builds and continuous integration (CI 持续集成) to automate tests
 
 测试金字塔（自顶向下）UI 测试 → 集成测试 → 单元测试
 
-![image](assets/software-testing-048/image-022.png)
+
+
+## Test Pyramid
+三层自底到顶：Unit tests（底层、宽度最大），Integration Tests（中层），UI Tests（顶层、宽度最小）。水平双箭头标 # of tests；左侧竖直双箭头标 Fidelity、Execution time、Maintenance、Debugging。
+
+
 
 Fidelity Execution time Maintenance Debugging / 准确性、执行时间、维护、调试
 
@@ -675,7 +923,7 @@ Top: Fewer end-to-end (UI) tests (simulate user workflows, costly but critical f
 |---|---|---|
 | 是否需要<br>执行代码？ | ✖ | ✅ |
 | 怎么做的？ | Reading through the code (straightforward)<br>直接通读代码 | Executing<br>执行代码 |
-| 包含步骤 | static analysis, code reviews, checks against coding standards and guidelines, and other techniques<br>静态分析、代码审查、根据编码标准和指南进行检查以及其他技术 | ![image](assets/software-testing-048/image-023.png) |
+| 包含步骤 | static analysis, code reviews, checks against coding standards and guidelines, and other techniques<br>静态分析、代码审查、根据编码标准和指南进行检查以及其他技术 | Test Input Data分别送至 Real System（产生 Actual Output）和 Ideal System（产生 Expected Output）；两个输出送到 Compare，生成 Test Result。 |
 
 静态验证
 
@@ -693,7 +941,24 @@ Actual Outputs are compared with the Expected Outputs.
 
 **3.2 🌟 对比黑盒测试和白盒测试（部分内容移动到讲义二和三里）**
 
-![image](assets/software-testing-048/image-024.png)
+
+
+## Compare Black and White Box Testing
+黑盒测试：在未知代码的情况下进行测试。完全依赖程序需求书，目标是检验程序是否符合规定的需求。
+白盒测试：在已知代码的情况下进行测试。根据软件的实现生成测试用例，测试被设计用于检验一些程序代码的切片。
+
+| Black-Box Testing | White-Box Testing |
+|---|---|
+|Tests are only dependent on the specification.|Tests are dependent on both the implementation and the specification.|
+|Tests can be re-used if the code is updated to fix a fault, or additional functionality is added.|Tests are generally invalidated by any changes to the code.|
+|Tests only require the specification to be developed.|Tests require that the code is written prior to developing the tests.|
+|Tests do not ensure that all the code components have been exercised however, and thus are liable to missing “errors of commission” where extra functionality has been added to the code that is not in the specification.|Tests ensure that all the (selected) components have been exercised, however they do not ensure that the specification has been fully covered. They are thus liable to missing “errors of omission” where required functionality has not been implemented.|
+|In general, it is difficult to automate measuring the effectiveness of Black-Box tests (i.e. how much of the specification has been covered).|In general, it is relatively easy to automate measurement of the effectiveness of White-Box tests (i.e. how much of the implementation has been covered).|
+
+- White box testing does not find faults related to missing functionality. These are errors of omission.（没完成的功能无法发现错误；遗漏错误。）
+- Black box testing does not find faults related to extra functionality. These are errors of commission.（新增的功能无法发现错误；委任错误。）
+
+
 
 |  | 黑盒测试 | 白盒测试 |
 |---|---|---|
@@ -712,10 +977,46 @@ Actual Outputs are compared with the Expected Outputs.
 
 **3.3 错误注入与测试制品（仅供了解）**
 
-![image](assets/software-testing-048/image-025.png)
 
-![image](assets/software-testing-048/image-026.png)
 
-![image](assets/software-testing-048/image-027.png)
+## Fault Insertion（故障注入）
+手写：①设计输入→运行→设计输出；②人为制造故障，排查漏洞；Server层插入、Network层插入、Code插入。Chaos Monkey。Mutation Testing（变异测试）。
+- The most common technique is referred to as Mutation Testing where faults (or “mutations”) are inserted into the source code, and the code checked to see if the mutant produces a different output.
+- In Strong Mutation Testing this check is carried out by executing the code.
 
-![image](assets/software-testing-048/image-028.png)
+
+
+
+
+- AOR（算术运算符替换）：用另一个算术运算符替换其中一个算术运算符
+- LCR（逻辑连接器替换）：将其中一个逻辑运算符替换为另一个
+- ROR（关系运算符替换）：将其中一个关系运算符替换为另一个
+- UOI（一元运算符插入）：在表达式之前插入一元运算符
+
+
+
+
+
+## Offut’s 5 sufficient mutations
+- ABS: `-ABS(), ABS(), 0`
+- AOR: `+ - * / %`
+- LCR: `(a && b) or (a || b) -> (a other-op b), (a), (b), (a op true), (a op false), (true op b), (false op b)`
+- ROR: `(a cmp b) -> a [< <= > >= != ==] b, true, false`
+- UOI: insert `! - ++ --` before expression
+
+AOR (arithmetic operator replacement): Replace one of the arithmetic operators by one of the others.
+LCR (logical connector replacement): Replace one of the logical operators by one of the others.
+ROR (Relational operator replacement): Replace one of the relational operators by one of the others.
+UOI (unary operator insertion): Insert a unary operator before the expression.
+
+
+
+
+
+Test Cases → Test Data → Test → Test Log. Test Cases and Test Data are grouped under Test Specifications; Test under Code; Test Log under Results.
+
+|ID|Test Cases Covered|Inputs (parameter names here)|Expected Output (parameter names here)|
+|---|---|---|---|
+|(ID) etc|(List here)|(Values here)|(Values here)|
+
+

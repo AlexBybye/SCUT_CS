@@ -30,7 +30,7 @@ locator_type: none
 
 （1）嵌入式系统硬件组成：
 
-![image](assets/embedded-systems-021/image-001.png)
+嵌入式处理器通过总线连接程序存储器和数据存储器。处理器还连接：ADC/DAC、LCD、键盘、处理器支持电路（复位、晶振等）、扩展输入/输出（USB等）、网络与通信接口（串口、网口等）、多媒体接口（语音、图像）。
 
 1）基本电路：电源、重启电路和时钟电路
 
@@ -72,7 +72,11 @@ locator_type: none
 
 1）Cortex-M3内核特点，采用什么体系架构，大致了解。
 
-![image](assets/embedded-systems-021/image-002.png)
+![image](../_visuals/981b160e05cb8c1317d972ca35b03632dd42ec785af4e19220dac34f34ca530c.png)
+
+Cortex-M3（CM3Core）内核模块包括 NVIC、SYSTICK（接NMI及中断）、MPU、ETM Trigger、TPIU、DWT、ITM、FPB、ROM Table。调试接口由SWJ-DP/SW-DP接口与AHB-AP组成。指令与数据总线连至AHB主机侧；AHB互连（总线矩阵）连接AHB从机侧，向外提供 I-Code指令总线、D-Code数据总线、系统总线，并经AHB-to-APB Bridge连接APB私有外设总线；内部私有外设总线包括AHB和APB。ETM/TPIU通往跟踪输出，其他调试组件与内部总线相连。
+
+
 
 Cortex-M3有哪四种总线：I-Code总线，D-Code总线，系统总线和外部私有外设总线，它们的各自主要功能是什么？
 
@@ -80,11 +84,33 @@ Cortex-M3有哪四种总线：I-Code总线，D-Code总线，系统总线和外�
 
 特殊功能寄存器CPSR。CPSR中包含条件码标志、中断禁止位、当前处理器模式以及其他状态和控制信息。知道当一些运算操作时，会影响条件码标志位（N,Z,C,V）怎么改变。
 
-![image](assets/embedded-systems-021/image-003.png)
+
+
+ARM程序状态寄存器：高位N、Z、C、V为条件码标志位，依次表示Negative、Zero、Carry、Overflow；中间为保留位；低位为控制位 I、F、T、M[4:0]。
+- I：IRQ中断禁止位，1=禁止，0=允许。
+- F：FIQ中断禁止位，1=禁止，0=允许。
+- T：工作状态位，1=Thumb，0=ARM。
+
+|M[4:0]|模式|
+|---|---|
+|0b10000|用户|
+|0b10001|FIQ|
+|0b10010|IRQ|
+|0b10011|管理|
+|0b10111|中止|
+|0b11011|未定义|
+|0b11111|系统|
+
+
 
 2）Cortex-M3处理器支持两种处理器的操作模式，还支持两级特权操作。两种操作模式分别为：处理者模式(handler mode)和线程模式（thread mode）。
 
-![image](assets/embedded-systems-021/image-004.png)
+
+
+- 处理模式：始终特权访问。
+- 线程模式：分为特权访问和用户访问。
+
+
 
 了解处理模式，线程模式，特权访问以及用户访问，说明ARM 体系结构采用这些模式的目的。
 
@@ -134,13 +160,21 @@ xPSR：所有处理器模式下都可访问当前程序状态寄存器CPSR。在
 
 (2)了解系统结构
 
-![image](assets/embedded-systems-021/image-005.png)
+Cortex-M3内核（DMA主机1）：I-BUS总线直接连接Flash控制器及Flash组织，D-BUS总线、系统总线接总线矩阵；通用DMA单元（DMA主机2）接总线矩阵。总线矩阵连接Flash控制器、SRAM、AHB-APB2与AHB-APB1桥（有仲裁器）；AHB-APB2通过APB2连接APB2总线外设；AHB-APB1通过APB1连接APB1总线外设。
 
 （3）STM32启动设置
 
 STM32有哪三种启动方式？
 
-![image](assets/embedded-systems-021/image-006.png)
+
+
+|启动模式|说明|
+|---|---|
+|主闪存存储器|主闪存存储器被选为启动区域，这是正常的工作模式|
+|系统存储器|系统存储器被选为启动区域，这种模式启动的程序功能由厂家设置|
+|内置SRAM|内置SRAM被选为启动区域，这种模式可以用于调试|
+
+
 
 （4）STM32芯片下载模式。
 
@@ -150,7 +184,11 @@ STM32有哪三种启动方式？
 
 电源、Reset和时钟电路。认识电源电路，Reset电路，时钟电路，了解STM32 芯片的时钟源种类。
 
-**![image](assets/embedded-systems-021/image-007.png)**
+**![image](../_visuals/b6b95501250aac49ad72e34e67477ca4a4573d4697f112e4a6fa4126f5e71030.png)
+
+STM32F103RB最小系统：OSC_IN/OUT外部8MHz晶振Y1，PC14/15接32.768kHz晶振Y2，BO0/BOOT0选择、NRST复位按钮、VBAT纽扣电池CR1221、VDD和VDDA供电及滤波/去耦，原理图保留连接、端子与元件标号。
+
+**
 
 （6）低功耗模式
 

@@ -82,7 +82,7 @@ The design and Analysis of Computer Algorithms Final Exam
 
 Page 1 of 18
 
-![image](assets/algorithm-design-and-analysis-003/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -206,7 +206,23 @@ The design and Analysis of Computer Algorithms Final Exam
 
 Page 3 of 18
 
-![image](assets/algorithm-design-and-analysis-003/image-002.jpeg)
+
+
+无向图顶点 A、B、C、D、E、F；加权边如下：
+
+| 边 | 权重 |
+|---|---:|
+| A–B | 1 |
+| A–D | 3 |
+| B–C | 6 |
+| B–D | 5 |
+| B–E | 1 |
+| D–E | 1 |
+| E–C | 5 |
+| E–F | 4 |
+| C–F | 2 |
+
+
 
 <!-- page: 4 -->
 
@@ -310,11 +326,25 @@ The design and Analysis of Computer Algorithms Final Exam
 
 Page 5 of 18
 
-![image](assets/algorithm-design-and-analysis-003/image-003.jpeg)
+依赖关系：$J_1\to J_4,\ J_2\to J_4,\ J_2\to J_5,\ J_3\to J_5$。
 
-![image](assets/algorithm-design-and-analysis-003/image-004.jpeg)
+![image](../_visuals/177cf72900b581b41368d5669c9150aa4d0de1c74f3efc1d154ba04530cd0685.jpg)
 
-![image](assets/algorithm-design-and-analysis-003/image-005.jpeg)
+手绘分支树。
+
+
+
+
+
+| Jobs / Persons | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| 1 | 29 | 19 | 17 | 12 | 10 |
+| 2 | 32 | 30 | 26 | 28 | 22 |
+| 3 | 3 | 21 | 7 | 9 | 8 |
+| 4 | 18 | 13 | 10 | 15 | 16 |
+| 5 | 6 | 23 | 12 | 20 | 33 |
+
+
 
 <!-- page: 6 -->
 
@@ -372,7 +402,18 @@ The design and Analysis of Computer Algorithms Final Exam
 
 Page 6 of 18
 
-![image](assets/algorithm-design-and-analysis-003/image-006.jpeg)
+
+
+| Jobs / Persons | 1 | 2 | 3 | 4 | 5 | （未标注附列） |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 19 | 6 | 7 | 0 | 0 | 10 |
+| 2 | 12 | 5 | 4 | 4 | 0 | 22 |
+| 3 | 0 | 15 | 4 | 4 | 5 | 3 |
+| 4 | 8 | 0 | 0 | 3 | 6 | 10 |
+| 5 | 0 | 14 | 6 | 12 | 27 | 6 |
+|  |  | 3 |  | 2 |  |  |
+
+
 
 <!-- page: 7 -->
 
@@ -480,9 +521,15 @@ The design and Analysis of Computer Algorithms Final Exam
 
 Page 9 of 18
 
-![image](assets/algorithm-design-and-analysis-003/image-007.jpeg)
 
-![image](assets/algorithm-design-and-analysis-003/image-008.jpeg)
+
+$$
+m(i,j)=\begin{cases}0,&i=j\\\min_{i\le k\le j-1}\{m(i,k)+m(k+1,j)+p_{i-1}p_kp_j\},&i<j\end{cases}
+$$
+
+
+
+依赖关系：$m(1,2)\to m(1,3),\ m(2,3)\to m(1,3),\ m(2,3)\to m(2,4),\ m(3,4)\to m(2,4),\ m(1,3)\to m(1,4),\ m(2,4)\to m(1,4),\ m(1,2)\to m(1,4),\ m(3,4)\to m(1,4)$。
 
 <!-- page: 10 -->
 
@@ -948,9 +995,27 @@ The design and Analysis of Computer Algorithms Final Exam
 
 Page 17 of 18
 
-![image](assets/algorithm-design-and-analysis-003/image-009.jpeg)
 
-![image](assets/algorithm-design-and-analysis-003/image-010.jpeg)
+
+| 起点 | 终点 | 边标记 | 权重 | 备注 |
+|---|---|---|---:|---|
+| S | V1 | a | 2 | |
+| S | V2 | c | 3 | |
+| S | V3 | b | 4 | |
+| V1 | V2 | e | 3 | |
+| V1 | V4 | d | 2 | |
+| V1 | T | | 4 | 灰色 |
+| V2 | V4 | k | 2 | |
+| V2 | V5 | f | 2 | |
+| V3 | V2 | | 2 | 灰色 |
+| V3 | V5 | g | 2 | |
+| V4 | V5 | h | 1 | |
+| V4 | T | i | 3 | |
+| V5 | T | j | 5 | |
+
+
+
+根节点 $R$：$R\to A$（a，权重2），$R\to B$（b，权重4），$R\to C$（c，权重3）。
 
 <!-- page: 18 -->
 

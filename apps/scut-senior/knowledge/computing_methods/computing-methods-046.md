@@ -231,9 +231,19 @@ Mean Value Theorem
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-046/image-001.png)
 
-![image](assets/computing-methods-046/image-002.png)
+
+For any function that is continuous on [a, b] and differentiable on (a, b) there exists some c in the interval (a, b) such that the secant joining the endpoints of the interval [a, b] is parallel to the tangent at c.
+示意：曲线$y=f(x)$在a、b两点的割线（Secant）与c处切线（Tangent at c）平行，即 $f'(c)=\frac{f(b)-f(a)}{b-a}$。
+
+
+
+
+
+If a real-valued function f is continuous on a closed interval [a, b], differentiable on the open interval (a, b), and f(a)=f(b), then there exists a c in the open interval (a, b) such that $f'(c)=0$.
+图示：$y=f(x)$两端满足$f(a)=f(b)$，区间内部c点切线水平。
+
+
 
 <!-- page: 9 -->
 
@@ -735,7 +745,15 @@ o 差商直接计算公式：
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-046/image-003.png)
+
+
+$$f[x_0]=f(x_0)$$
+$$f[x_0,x_1]=\frac{f(x_0)}{x_0-x_1}+\frac{f(x_1)}{x_1-x_0}$$
+$$f[x_0,x_1,x_2]=\frac{f(x_0)}{(x_0-x_1)(x_0-x_2)}+\frac{f(x_1)}{(x_1-x_0)(x_1-x_2)}+\frac{f(x_2)}{(x_2-x_0)(x_2-x_1)}$$
+$$f[x_0,x_1,x_2,x_3]=\frac{f(x_0)}{(x_0-x_1)(x_0-x_2)(x_0-x_3)}+\frac{f(x_1)}{(x_1-x_0)(x_1-x_2)(x_1-x_3)}+\frac{f(x_2)}{(x_2-x_0)(x_2-x_1)(x_2-x_3)}+\frac{f(x_3)}{(x_3-x_0)(x_3-x_1)(x_3-x_2)}$$
+$$f[x_0,\ldots,x_n]=\sum_{i=0}^n\frac{f(x_i)}{\prod_{j\in\{0,\ldots,n\},\,j\ne i}(x_i-x_j)}$$
+
+
 
 <!-- page: 24 -->
 
@@ -899,7 +917,11 @@ n 绿色：𝑝-(𝑥)
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-046/image-004.png)
+![image](../_visuals/ca67ca02925da7c43fb2e438d31dcb9a3809d5d7abbcb73c5ff2e7db6b38b6d9.png)
+
+三条插值/逼近曲线在区间[-1,1]的对照。红曲线呈关于0对称的峰形，峰值约1；蓝曲线较平缓，中心峰约0.57，在两端附近略低于0；绿色曲线中心峰约0.86，在接近端点处明显振荡产生约−0.25的负值。三曲线在两端取值接近0.04。
+
+
 
 <!-- page: 30 -->
 
@@ -1612,7 +1634,7 @@ o 三次样条插值
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-046/image-005.jpeg)
+曲线板示例：三块用于描绘不同曲率平滑曲线的法式曲线尺（French curves）。
 
 <!-- page: 49 -->
 
@@ -2534,4 +2556,4 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-046/image-006.jpeg)
+

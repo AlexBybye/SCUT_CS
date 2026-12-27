@@ -48,7 +48,13 @@ understanding behavior of molecule.
 
 3
 
-![image](assets/algorithm-design-and-analysis-022/image-001.png)
+![image](../_visuals/7aa28131eac16e3f8435b9d1de6a618c9a0e587f20eb63f568c224ced081589a.png)
+
+RNA secondary structure for GUCGAUUGAGCGAAUGUAACAACGUGGCUACGGCGAGA
+
+图中指出 base（碱基）及 base pair（碱基对）。
+
+
 
 <!-- page: 4 -->
 
@@ -78,7 +84,19 @@ Examples.
 
 5
 
-![image](assets/algorithm-design-and-analysis-022/image-002.png)
+
+
+base pair in secondary structure（RNA 二级结构中的碱基对，以序列的 1-based 位置表示配对）
+
+| 图 | 序列（从左到右） | 图示配对 | 说明 |
+|---|---|---|---|
+| 左 | A U G U G G C C A U | (1,10), (2,9), (3,8) | OK；三条黑色嵌套弧 |
+| 中 | A U G G G G C A U | (1,9), (2,8), (3,7) | sharp turn (≤4 intervening bases)；最内层 (3,7) 为红弧 |
+| 右 | A G U U G G C C A U | (1,10), (2,8), (3,9) | crossing；(2,8)、(3,9) 为红色交叉弧 |
+
+上方的折线/虚线图表示相同的碱基序列与配对。
+
+
 
 <!-- page: 6 -->
 
@@ -179,7 +197,20 @@ Return 𝑀[1, 𝑛].
 
 10
 
-![image](assets/algorithm-design-and-analysis-022/image-003.png)
+
+
+Initial values
+
+| $i\backslash j$ | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|
+| 4 | 0 | 0 | 0 | — |
+| 3 | 0 | 0 | — | — |
+| 2 | 0 | — | — | — |
+| 1 | — | — | — | — |
+
+“—”表示原图空白。
+
+
 
 <!-- page: 11 -->
 
@@ -191,7 +222,56 @@ RNA sequence. A  C  C G  G U  A  G  U
 
 11
 
-![image](assets/algorithm-design-and-analysis-022/image-004.png)
+
+
+“—”表示原图空白。
+
+**Initial values**
+
+| $i\backslash j$ | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|
+| 4 | 0 | 0 | 0 | — |
+| 3 | 0 | 0 | — | — |
+| 2 | 0 | — | — | — |
+| 1 | — | — | — | — |
+
+**Filling in the values for $k=5$**
+
+| $i\backslash j$ | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|
+| 4 | 0 | 0 | 0 | 0 |
+| 3 | 0 | 0 | 1 | — |
+| 2 | 0 | 0 | — | — |
+| 1 | 1 | — | — | — |
+
+**Filling in the values for $k=6$**
+
+| $i\backslash j$ | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|
+| 4 | 0 | 0 | 0 | 0 |
+| 3 | 0 | 0 | 1 | 1 |
+| 2 | 0 | 0 | 1 | — |
+| 1 | 1 | 1 | — | — |
+
+**Filling in the values for $k=7$**
+
+| $i\backslash j$ | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|
+| 4 | 0 | 0 | 0 | 0 |
+| 3 | 0 | 0 | 1 | 1 |
+| 2 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 1 | — |
+
+**Filling in the values for $k=8$**
+
+| $i\backslash j$ | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|
+| 4 | 0 | 0 | 0 | 0 |
+| 3 | 0 | 0 | 1 | 1 |
+| 2 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 1 | 2 |
+
+
 
 <!-- page: 12 -->
 
@@ -203,7 +283,34 @@ edge weights or cost 𝑐𝑣𝑤, find cheapest path from node 𝑠to node
 
 12
 
-![image](assets/algorithm-design-and-analysis-022/image-005.png)
+
+
+有向加权图：source s = 0，destination t = 6。
+
+| 边 | 权重 |
+|---|---:|
+| $0\to1$ | 5 |
+| $0\to7$ | 8 |
+| $0\to4$ | 9 |
+| $1\to3$ | -3 |
+| $1\to7$ | 4 |
+| $1\to2$ | 12 |
+| $7\to2$ | 7 |
+| $7\to5$ | -1 |
+| $4\to7$ | 5 |
+| $4\to5$ | -3 |
+| $4\to6$ | 10 |
+| $5\to2$ | 1 |
+| $5\to6$ | 13 |
+| $2\to3$ | -5 |
+| $2\to6$ | 11 |
+| $3\to6$ | 9 |
+
+粗黑箭头为路径 $0\to4\to5\to2\to6$。
+
+cost of path = $9-3+1+11=18$
+
+
 
 <!-- page: 13 -->
 
@@ -226,7 +333,13 @@ weight is negative.
 
 14
 
-![image](assets/algorithm-design-and-analysis-022/image-006.png)
+
+
+六个未标名顶点按图中位置记作 $a,b,c$（上排从左至右），$d,e,f$（下排从左至右）。粗黑箭头及权重：$a\to b:5,\ b\to f:-3,\ f\to e:-4,\ e\to d:4,\ d\to a:-3$。淡灰箭头无权重标注：$b\to d,\ e\to b,\ c\to b,\ c\to f$。
+
+a negative cycle $W$: $c(W)=\sum_{e\in W}c_e<0$。
+
+
 
 <!-- page: 15 -->
 
@@ -279,7 +392,13 @@ weights 𝑐𝑣𝑤, find a negative cycle (if one exists).
 
 18
 
-![image](assets/algorithm-design-and-analysis-022/image-007.png)
+
+
+图左 **shortest-paths tree**：六个节点按位置记为 $a,b,c$（上排），$d,e,t$（下排；仅 $t$ 为原图标号）。粗黑箭头及权重：$a\to b:1,\ d\to a:4,\ e\to b:2,\ b\to t:-3,\ c\to t:5$；淡灰箭头（权重未标）：$c\to b,\ b\to d,\ e\to d,\ t\to e$。
+
+图右 **negative cycle**：六个未标名顶点按图中位置记作 $a,b,c$（上排从左至右），$d,e,f$（下排从左至右）。粗黑箭头及权重：$a\to b:5,\ b\to f:-3,\ f\to e:-4,\ e\to d:4,\ d\to a:-3$。淡灰箭头无权重标注：$b\to d,\ e\to b,\ c\to b,\ c\to f$。
+
+
 
 <!-- page: 19 -->
 
@@ -354,7 +473,24 @@ For each edge (𝑣, 𝑤) ∈𝐸
 𝑀𝑖, 𝑣←min{𝑀𝑖, 𝑣, 𝑀𝑖−1, 𝑤+ 𝑐𝑣𝑤}.
 21
 
-![image](assets/algorithm-design-and-analysis-022/image-008.png)
+
+
+顶点：$a,b,c,d,e,t$。
+
+| 有向边 | 权重 |
+|---|---:|
+| $a\to b$ | -4 |
+| $a\to t$ | -3 |
+| $d\to a$ | 6 |
+| $b\to d$ | -1 |
+| $b\to e$ | -2 |
+| $c\to b$ | 8 |
+| $e\to c$ | -3 |
+| $d\to t$ | 4 |
+| $e\to t$ | 2 |
+| $c\to t$ | 3 |
+
+
 
 <!-- page: 22 -->
 
@@ -368,9 +504,37 @@ from a node to 𝑡, as we allow the path to
 use an increasing number of edges
 22
 
-![image](assets/algorithm-design-and-analysis-022/image-009.png)
 
-![image](assets/algorithm-design-and-analysis-022/image-010.png)
+
+顶点：$a,b,c,d,e,t$。
+
+| 有向边 | 权重 |
+|---|---:|
+| $a\to b$ | -4 |
+| $a\to t$ | -3 |
+| $d\to a$ | 6 |
+| $b\to d$ | -1 |
+| $b\to e$ | -2 |
+| $c\to b$ | 8 |
+| $e\to c$ | -3 |
+| $d\to t$ | 4 |
+| $e\to t$ | 2 |
+| $c\to t$ | 3 |
+
+
+
+
+
+| 顶点/迭代 | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| $t$ | 0 | 0 | 0 | 0 | 0 | 0 |
+| $a$ | $\infty$ | −3 | −3 | −4 | −6 | −6 |
+| $b$ | $\infty$ | $\infty$ | 0 | −2 | −2 | −2 |
+| $c$ | $\infty$ | 3 | 3 | 3 | 3 | 3 |
+| $d$ | $\infty$ | 4 | 3 | 3 | 2 | 0 |
+| $e$ | $\infty$ | 2 | 0 | 0 | 0 | 0 |
+
+
 
 <!-- page: 23 -->
 
@@ -382,7 +546,25 @@ one exists).
 
 23
 
-![image](assets/algorithm-design-and-analysis-022/image-011.png)
+
+
+按图中位置临时命名：上排从左到右 $A,B,C$，下排从左到右 $D,E,F$。
+
+| 有向边 | 权重 | 颜色 |
+|---|---:|---|
+| $A\to B$ | 5 | 粗黑 |
+| $C\to B$ | 6 | 灰 |
+| $B\to D$ | 2 | 灰 |
+| $B\to E$ | 4 | 灰 |
+| $B\to F$ | −3 | 粗黑 |
+| $C\to F$ | −3 | 灰 |
+| $F\to E$ | −4 | 粗黑 |
+| $E\to D$ | 4 | 粗黑 |
+| $D\to A$ | −3 | 粗黑 |
+
+粗黑回路 $A\to B\to F\to E\to D\to A$，总权重 $5-3-4+4-3=-1$。
+
+
 
 <!-- page: 24 -->
 
@@ -395,7 +577,11 @@ Remark. Fastest algorithm very valuable!
 
 24
 
-![image](assets/algorithm-design-and-analysis-022/image-012.jpeg)
+![image](../_visuals/557f12d44bfde0835d1827420c868ce634da5b0425f9abee83065b400cab2223.jpg)
+
+五种货币顶点分布：上方 EUR，左方 USD，右方 GBP，左下 CAD，右下 CHF。各顶点之间用双向汇率边相连。黑色高亮的兑换回路为 USD $\xrightarrow{0.741}$ EUR $\xrightarrow{1.366}$ CAD $\xrightarrow{0.995}$ USD。图左上算式：$$0.741\times1.366\times0.995=1.00714497.$$ 其余浅灰汇率边保留原图，以免误配方向。
+
+
 
 <!-- page: 25 -->
 
@@ -444,7 +630,23 @@ Ex. ocurrance & occurrence.
 
 27
 
-![image](assets/algorithm-design-and-analysis-022/image-013.png)
+
+
+```text
+ocurrance-
+occurrence
+6 mismatches, 1 gap
+
+oc-urrance
+occurrence
+1 mismatch, 1 gap
+
+oc-urr-ance
+occurre-nce
+0 mismatches, 3 gaps
+```
+
+
 
 <!-- page: 28 -->
 
@@ -473,7 +675,19 @@ each item occurs in at most one pair and no crossings (𝑥𝑖−𝑦𝑗and
 
 29
 
-![image](assets/algorithm-design-and-analysis-022/image-014.png)
+
+
+An alignment of CTACCG and TACATG:
+
+| 上列索引 | $x_1$ | $x_2$ | $x_3$ | $x_4$ | $x_5$ | — | $x_6$ |
+|---|---|---|---|---|---|---|---|
+| 上序列 | C | T | A | C | C | − | G |
+| 下序列 | − | T | A | C | A | T | G |
+| 下列索引 | — | $y_1$ | $y_2$ | $y_3$ | $y_4$ | $y_5$ | $y_6$ |
+
+$$M=\{x_2-y_1,x_3-y_2,x_4-y_3,x_5-y_4,x_6-y_6\}.$$
+
+
 
 <!-- page: 30 -->
 
@@ -639,7 +853,25 @@ construct the alignment.
 
 35
 
-![image](assets/algorithm-design-and-analysis-022/image-015.png)
+
+
+横向列从左至右 $-,n,a,m,e$，纵向行从下至上 $-,m,e,a,n$（图中上至下如下表）。
+
+| 行/列 | − | n | a | m | e |
+|---|---:|---:|---:|---:|---:|
+| n | 8 | 6 | 5 | 4 | 6 |
+| a | 6 | 5 | 3 | 5 | 5 |
+| e | 4 | 3 | 2 | 4 | 4 |
+| m | 2 | 1 | 3 | 4 | 6 |
+| − | 0 | 2 | 4 | 6 | 8 |
+
+箭头以（行，列）表示起点及终点：
+- 底行 $(-,-)\to(-,n)\to(-,a)\to(-,m)\to(-,e)$；左列 $(-,-)\to(m,-)\to(e,-)\to(a,-)\to(n,-)$。
+- 向上箭头：$(m,n)\to(e,n)\to(a,n)$，$(a,a)\to(n,a)$。
+- 向右箭头：$(m,n)\to(m,a)$，$(m,m)\to(m,e)$，$(e,a)\to(e,m)$，$(n,m)\to(n,e)$。
+- 斜向右上箭头：$(-,-)\to(m,n)$，$(-,a)\to(m,m)$，$(m,n)\to(e,a)$，$(m,m)\to(e,e)$，$(e,n)\to(a,a)$，$(e,a)\to(a,m)$，$(e,m)\to(a,e)$，$(a,-)\to(n,n)$，$(a,a)\to(n,m)$。
+
+
 
 <!-- page: 36 -->
 

@@ -10,4 +10,8 @@ locator_type: none
 
 # Obj
 
-![page-001.png](assets/intelligent-algorithms-035/page-001.png)
+![page-001.png](../_visuals/f82274557b29f046f21b4f816ae0c477abe8f3450022f3459f78a5a979eba58a.png)
+
+Obj数值随Terrain变化。横轴 Terrain；纵轴 Obj数值。图例：BBO_EACO、DE、PSO、SHADE、CMAES、Random_search。
+
+

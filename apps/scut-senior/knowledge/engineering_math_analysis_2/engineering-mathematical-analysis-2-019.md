@@ -39,7 +39,7 @@ locator_type: none
 
 1.  设$u=yf\left(\frac{x}{y}\right)+xg\left(\frac{y}{x}\right),$其中$f,g$具有二阶连续偏导数，求$x\frac{\partial^{2}u}{\partial x^{2}}+y\frac{\partial^{2}u}{\partial x\partial y}.$
 
-2.    计算三重积分$I=\iiint_{\Omega}\left(x^2+y^2\right)dxdydz,$，其中![formula-object](assets/engineering-mathematical-analysis-2-019/image-015.png)是由圆锥面面$z=\sqrt{x^{2}+y^{2}}$与平面$z=1$所围成的区域。
+2.    计算三重积分$I=\iiint_{\Omega}\left(x^2+y^2\right)dxdydz,$，其中$\Omega$是由圆锥面面$z=\sqrt{x^{2}+y^{2}}$与平面$z=1$所围成的区域。
 
 3.  计算曲线积分$I=\int_L\cos(x+y^2)dx+\left[2y\cos(x+y^2)-\frac{1}{\sqrt{1+y^4}}\right]dy$，其中$L:\begin{cases}x=a(t-\sin t)\\y=a(1-\cos t)\end{cases}$上从$O(0,0)$到$A(2\pi a,0)$的有向曲线弧段。
 

@@ -10,4 +10,15 @@ locator_type: none
 
 # Pasted image 20250331190819
 
-![page-001.png](assets/intelligent-algorithms-020/page-001.png)
+
+
+## Back to step 2: Regularization
+$$y=b+\sum_iw_ix_i$$
+$$L=\sum_n\left(\hat y^n-(b+\sum_i w_ix_i)\right)^2+\lambda\sum_i(w_i)^2.$$
+The functions with smaller $w_i$ are better.
+- Why smooth functions are preferred?
+$y=b+\sum_iw_ix_i$；输入 $x_i$ 增加 $\Delta x_i$，输出增加 $w_i\Delta x_i$。
+- If some noises corrupt input $x_i$ when testing.
+A smoother function has less influence.
+
+

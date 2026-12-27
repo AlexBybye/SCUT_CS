@@ -61,7 +61,11 @@ locator_type: slide
 	上式称为无码间串扰的时域条件。 
 	也就是说，若h(t)的抽样值除了在t = 0时不为零外，在其他所有抽样点上均为零，就不存在码间串扰。
 
-![image](assets/signals-and-communication-021/image-001.png)
+![image](../_visuals/fac1aa239abfc68457eed49fba1505da515e1bca1be9e511bfe3744b8d0c36b7.png)
+
+脉冲响应 $h(t)$，横轴标记 $-2T,-T,0,T,2T,3T$，$h(0)=1$，在图示其他整数 T 采样点与零轴相交。
+
+
 
 <!-- slide: 7 -->
 
@@ -108,4 +112,8 @@ locator_type: slide
 
 ## 例：
 
-![image](assets/signals-and-communication-021/image-002.png)
+![必要图示](../_visuals/58f293e76066869b3cbaccf68c64f259879c66bc32a8084392edc3242fb5a556.png)
+
+频谱 $H(\omega)$ 峰值 $T_s$；横轴 $-3\pi/T_s,-2\pi/T_s,-\pi/T_s,0,\pi/T_s,2\pi/T_s,3\pi/T_s$。左侧分段展示中心频谱及两侧移位频谱，右侧求和得到矩形频谱：$\sum_i H(\omega+\frac{2\pi i}{T_s}),\quad|\omega|\le\frac{\pi}{T_s}$。
+
+

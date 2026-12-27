@@ -127,7 +127,22 @@ H (k)=(k+3)%10
 
 (2) List the order in which the edges are visited when running Kruskal’s MST algorithm. Each time an edge is added to the MST.
 
-![image](assets/data-structure-018/image-001.png)
+
+
+无向带权图：V={1,2,3,4,5,6}。
+| 边 | 权值 |
+|---|---:|
+| 1-2 | 8 |
+| 1-4 | 20 |
+| 1-6 | 2 |
+| 2-3 | 3 |
+| 2-4 | 5 |
+| 3-5 | 15 |
+| 4-5 | 11 |
+| 4-6 | 10 |
+| 5-6 | 3 |
+
+
 
 5. (1) Run the BuildHeap function to Build a min-heap on the following values stored in an array. Show the Min-heap.
 

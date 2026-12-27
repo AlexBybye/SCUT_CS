@@ -16,7 +16,7 @@ locator_type: slide
 
 - 什么是软件工程?
 - (软件学：关于软件的科学)
-![image](assets/software-engineering-011/image-001.jpg)
+《软件工程（第4版）》；英文书名 Software Engineering: Theory and Practice (Fourth Edition)；封面为桥梁。作者 Shari Lawrence Pfleeger、Joanne M. Atlee（封面小字）。
 
 <!-- slide: 2 -->
 
@@ -102,15 +102,15 @@ locator_type: slide
 ## 1.1 什么是软件工程?问题求解 (continued)
 
 - 分析的过程
-![image](assets/software-engineering-011/image-002.jpg)
-![image](assets/software-engineering-011/image-003.jpg)
+Problem → 将问题划分为模块 → Subproblem 1、Subproblem 2、Subproblem 3、Subproblem 4。
+问题 → 分解 → 子问题1、子问题2、子问题3、子问题4。
 
 <!-- slide: 10 -->
 
 ## 1.1 什么是软件工程?问题求解 (continued)
 
 - 合成的过程
-![image](assets/software-engineering-011/image-004.jpg)
+解决方案1、解决方案2、解决方案3、解决方案4 → 组合各部分 → 解决方案。
 
 <!-- slide: 11 -->
 
@@ -133,7 +133,7 @@ locator_type: slide
 ## 1.1 什么是软件工程?
 
 - 计算机科学与软件工程之间的关系
-![image](assets/software-engineering-011/image-005.jpg)
+计算机科学 → 理论、计算机功能；客户 → 问题；三者均输入软件工程 → 问题求解的工具和技术。
 
 <!-- slide: 14 -->
 
@@ -151,7 +151,7 @@ locator_type: slide
 - 错误: 当人们在进行软件开发活动的过程中出错时。例如：设计人员错误理解用户需求。
 - 故障：非正常或非期望的工作状态。
 - 失效: 是指系统违背了它应有的行为。
-![image](assets/software-engineering-011/image-006.jpg)
+人为错误 → 可能导致 → 故障 → 可能导致 → 失效。
 
 <!-- slide: 16 -->
 
@@ -206,7 +206,7 @@ locator_type: slide
 ## 1.4软件工程设计的人员(continued)
 
 - 软件开发中的参与者
-![image](assets/software-engineering-011/image-007.jpg)
+客户发起系统开发，向开发人员提供需要的资金，开发人员向客户提供合同契约；用户使用系统，向开发人员提出需要，开发人员向用户提供软件系统；开发人员构建系统。
 
 <!-- slide: 22 -->
 
@@ -259,7 +259,11 @@ locator_type: slide
 ## 1.7开发团队的成员(continued)
 
 - 开发团队中成员的角色
-![image](assets/software-engineering-011/image-008.jpg)
+![必要图示](../_visuals/c711f2bb79a7d4a9482cce0ea07dfadcfa85693991c9327411f391577a76611d.png)
+
+SOFTWARE DEVELOPMENT STEPS: Requirements Analysis and Definition; System Design; Program Design; Program Implementation; Unit Testing; Integration Testing; System Testing; System Delivery; Maintenance. DEVELOPER ROLES: ANALYST, DESIGNER, PROGRAMMER, TESTER, TRAINER. 多角色负责不同阶段并与维护相连，原图保留多条重合线以明确对应。
+
+
 
 <!-- slide: 27 -->
 

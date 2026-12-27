@@ -10,7 +10,36 @@ locator_type: heading
 
 # 计算方法Unit6书后题
 
-![[Pasted image 20260602001242.png]]
+
+
+## 练习与思考（同教材第6章，第141–142页回源文字）
+
+1. 用简单迭代法、Seidel 迭代法和取 $\omega=1.46$ 的超松弛迭代法解方程组
+   $$\begin{bmatrix}2&-1&0&0\\-1&2&-1&0\\0&-1&2&-1\\0&0&-1&2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}=\begin{bmatrix}1\\0\\1\\0\end{bmatrix}$$
+   并写出相应的迭代矩阵。
+2. 已知方程组
+   $$\begin{bmatrix}10&-2&-2\\-2&10&-1\\-1&-2&3\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}1\\0.5\\1\end{bmatrix}$$
+   （1）构造简单迭代法和 Seidel 迭代法的迭代格式；（2）讨论这些迭代格式的收敛性。
+3. 设有系数矩阵
+   $$A=\begin{bmatrix}1&2&-2\\1&1&1\\2&2&1\end{bmatrix},\quad B=\begin{bmatrix}2&-1&1\\1&1&1\\1&1&-2\end{bmatrix}.$$
+   证明：（1）对系数矩阵 $A$，简单迭代法收敛，而 Seidel 迭代法不收敛；
+   （2）对系数矩阵 $B$，简单迭代法不收敛，而 Seidel 迭代法收敛。
+4. 设常数 $a\ne0$，试求 $a$ 的取值范围，使得方程组
+   $$\begin{bmatrix}a&1&3\\1&a&2\\-3&2&a\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}b_1\\b_2\\b_3\end{bmatrix}$$
+   的简单迭代法关于任何初始向量均收敛。
+5. 设 $B\in\mathbb R^{n\times n},\rho(B)>1$，但 $B$ 有一个特征值满足 $|\lambda|<1$。试证明存在初始向量 $x^{(0)}$，使得简单迭代
+   $$X^{(k+1)}=BX^{(k)}+f\quad(k=0,1,2,\cdots)$$
+   关于此初始向量收敛。
+6. 设 $A\in\mathbb R^{n\times n}$，且对称正定，其最小特征值和最大特征值分别是 $\lambda_1,\lambda_n$。试证迭代法
+   $$X^{(k+1)}=X^{(k)}+\alpha(b-AX^{(k)})$$
+   收敛的充要条件是 $0<\alpha<2/\lambda_n$。又问参数取何值时迭代矩阵的谱半径最小？
+7. 对方程组
+   $$\begin{bmatrix}1&2\\0.3&1\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}1\\2\end{bmatrix}$$
+   拟用迭代法
+   $$X^{(k+1)}=X^{(k)}+\alpha(AX^{(k)}-b)$$
+   求解。试确定一个 $\alpha$ 的取值范围，使得上述迭代公式收敛。
+
+
 ## 第2题
 
 **【题目】** 已知方程组

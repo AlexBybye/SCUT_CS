@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-043/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -42,7 +42,7 @@ locator_type: page
 
 其它：CIDR、NAT、ARP、ICMP、DHCP、QoS…….
 
-![image](assets/computer-networks-043/image-002.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -52,15 +52,49 @@ locator_type: page
 
 计科1：91%
 
-![image](assets/computer-networks-043/image-003.jpeg)
 
-![image](assets/computer-networks-043/image-004.jpeg)
 
-![image](assets/computer-networks-043/image-005.jpeg)
+总人数：76；已完成：60；已查看：4；未查看：12。
 
-![image](assets/computer-networks-043/image-006.jpeg)
+总人数：91；已完成：80；已查看：3；未查看：8。
 
-![image](assets/computer-networks-043/image-007.jpeg)
+
+
+第6章 传输…（雨课堂统计）
+主观题第1题：100%，82%，平均分10/10。
+
+客观题：
+| 题号 | 正确率 | 答题率 | 平均分 |
+|---|---:|---:|---|
+| 1 | 40% | 83% | 0.8/2 |
+| 2 | 79% | 83% | 1.6/2 |
+| 3 | 62% | 83% | 1.2/2 |
+| 4 | 81% | 83% | 1.6/2 |
+| 5 | 87% | 83% | 1.7/2 |
+
+课件数据：1点不懂页数（底部裁切）。
+温馨提示：网页版（changjiang.yuketang.cn）批改主观题更便捷。
+
+
+
+
+
+第6章 传输…（雨课堂统计）
+主观题第1题：100%，90%，平均分10/10。
+
+客观题：
+| 题号 | 正确率 | 答题率 | 平均分 |
+|---|---:|---:|---|
+| 1 | 59% | 91% | 1.2/2 |
+| 2 | 87% | 91% | 1.7/2 |
+| 3 | 69% | 91% | 1.4/2 |
+| 4 | 81% | 91% | 1.6/2 |
+| 5 | 93% | 91% | 1.9/2 |
+
+课件数据：1点不懂页数（底部裁切）。
+温馨提示：网页版（changjiang.yuketang.cn）批改主观题更便捷。
+
+
 
 <!-- page: 4 -->
 
@@ -80,9 +114,20 @@ locator_type: page
 网络接口卡
 。。。。。。。
 
-![image](assets/computer-networks-043/image-008.jpeg)
 
-![image](assets/computer-networks-043/image-009.jpeg)
+
+
+
+## Comparing TCP/IP with OSI
+| TCP/IP Model | OSI Model |
+|---|---|
+| Application | Application、Presentation、Session |
+| Transport | Transport |
+| Internet | Network |
+| Network Access | Data Link、Physical |
+TCP/IP：Application和Transport归于Protocols；Internet和Network Access归于Networks。OSI：前三层为Application Layers；Transport、Network、Data Link、Physical为Data Flow Layers。
+
+
 
 <!-- page: 5 -->
 
@@ -94,15 +139,41 @@ locator_type: page
 
 应用到应用（application to application）
 
-![image](assets/computer-networks-043/image-010.jpeg)
 
-![image](assets/computer-networks-043/image-011.jpeg)
+
+
+
+传输层：
+- 基本概念
+- 用户数据报协议UDP
+- 传输控制协议TCP
+- 二者的比较（UDP与TCP）
+
+
 
 <!-- page: 6 -->
 
-![image](assets/computer-networks-043/image-012.jpeg)
 
-![image](assets/computer-networks-043/image-013.jpeg)
+
+
+
+### 传输层
+- 基本概念
+  - 基本功能：端到端
+  - 通信五元组〔星标〕
+  - 端口号〔星标〕
+- 用户数据报协议UDP
+  - 特点之关键词：无连接〔星标〕、不可靠、简洁、高效〔星标〕、实时
+  - 数据段：端口号〔星标〕、长度、校验和（可选）
+- 传输控制协议TCP
+  - TCP连接建立：三次握手〔星标〕、初始序列号
+  - TCP数据段：端口号、序列号：字节、确认号〔星标〕、窗口尺寸〔星标〕、控制位〔星标〕、校验和
+  - TCP连接释放：双向释放
+  - 可靠数据传输保证：肯定确认重传〔星标〕、滑动窗口、拥塞窗口（慢启动〔星标〕、快速重传、快速恢复）、优化〔旗标〕（发方：Nagle算法；收方：Clark解决方案）
+  - TCP定时器：重传定时器、持续定时器〔星标〕、保活定时器
+- UDP与TCP二者的比较
+
+
 
 <!-- page: 7 -->
 
@@ -112,9 +183,9 @@ locator_type: page
 
 服务提供者
 
-![image](assets/computer-networks-043/image-014.jpeg)
 
-![image](assets/computer-networks-043/image-015.jpeg)
+
+主机1、主机2均由应用层（或会话层）、传输层实体和网络层构成。传输实体在应用层/传输层接口处使用传输层地址，在传输层/网络层接口处使用网络层地址。主机1的传输实体按照传输层协议发送段到主机2的传输实体；主机2的多个应用层接口可以连接同一传输实体。
 
 <!-- page: 8 -->
 
@@ -141,9 +212,17 @@ Segment Size
 
 MTU
 
-![image](assets/computer-networks-043/image-016.jpeg)
 
-![image](assets/computer-networks-043/image-017.jpeg)
+
+
+
+数据封装结构：
+`[Frame header][Packet header][TPDU header][TPDU payload]`
+- TPDU = TPDU header + TPDU payload
+- Packet payload = TPDU header + TPDU payload
+- Frame payload = Packet header + Packet payload
+
+
 
 <!-- page: 9 -->
 
@@ -168,9 +247,17 @@ No.1 得分率 40% vs 59%
 
 网络层
 
-![image](assets/computer-networks-043/image-018.jpeg)
 
-![image](assets/computer-networks-043/image-019.jpeg)
+
+
+
+No.1 在接收数据的计算机中，UDP实体从哪里接收协议数据单元的数据？
+A 应用层
+B 网络层
+C 传输层
+D 数据链路层
+
+
 
 <!-- page: 10 -->
 
@@ -194,7 +281,7 @@ End Point
 
 Destination port
 
-![image](assets/computer-networks-043/image-020.jpeg)
+
 
 <!-- page: 11 -->
 
@@ -218,7 +305,7 @@ RFC 6335
 
 动态的随机端口
 
-![image](assets/computer-networks-043/image-021.jpeg)
+
 
 <!-- page: 12 -->
 
@@ -232,7 +319,7 @@ RFC 6335
 
 是哪个！
 
-![image](assets/computer-networks-043/image-022.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -240,9 +327,19 @@ RFC 6335
 
 用来调用服务的接口
 
-![image](assets/computer-networks-043/image-023.jpeg)
 
-![image](assets/computer-networks-043/image-024.png)
+
+
+
+| 原语 | 发生的包 | 含义 |
+|---|---|---|
+| LISTEN | (none) | 阻塞，直到某个进程试图与之连接。 |
+| CONNECT | CONNECTIONREQ. | 主动尝试建立一个连接。 |
+| SEND | DATA | 发送信息。 |
+| RECEIVE | (none) | 阻塞，直到到达一个DATA包。 |
+| DISCONNECT | DISCONNECTION REQ. | 请求释放连接。 |
+
+
 
 <!-- page: 14 -->
 
@@ -256,7 +353,7 @@ RFC 6335
 
 Transport control protocol
 
-![image](assets/computer-networks-043/image-025.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -270,21 +367,91 @@ User Datagram Protocol (6.4.1)P421
 
 应用。。。。。
 
-![image](assets/computer-networks-043/image-026.jpeg)
 
-![image](assets/computer-networks-043/image-027.jpeg)
+
+
+
+UDP header（每行32 Bits）：
+| 16 Bits | 16 Bits |
+|---|---|
+| Source port | Destination port |
+| UDP length | UDP checksum |
+UDP头长度为8字节。
+
+
 
 <!-- page: 16 -->
 
 两个UDP数据段的例子
 
-![image](assets/computer-networks-043/image-028.jpeg)
 
-![image](assets/computer-networks-043/image-029.png)
 
-![image](assets/computer-networks-043/image-030.png)
 
-![image](assets/computer-networks-043/image-031.png)
+
+Filter: udp
+
+| No. | Time | Source | Destination | Protocol | Info（可见部分） |
+|---:|---:|---|---|---|---|
+| 81 | 40.334302 | 111.161.88.30 | 192.168.1.102 | OICQ | OICQ Protocol |
+| 82 | 40.558564 | 111.161.88.30 | 192.168.1.102 | OICQ | OICQ Protocol |
+| 83 | 41.027405 | 192.168.1.102 | 211.66.86.115 | SNMP | get-request 1. |
+| 84 | 44.189050 | 111.161.88.30 | 192.168.1.102 | OICQ | OICQ Protocol |
+| 85 | 48.600584 | 192.168.1.102 | 202.38.193.33 | DNS | Standard query |
+| 86 | 48.604147 | 202.38.193.33 | 192.168.1.102 | DNS | Standard query |
+| 104 | 51.716553 | 192.168.1.102 | 211.66.86.115 | SNMP | get-request 1. |
+| 105 | 56.397374 | 192.168.1.102 | 111.161.88.30 | OICQ | OICQ Protocol |
+| 106 | 56.462765 | 111.161.88.30 | 192.168.1.102 | OICQ | OICQ Protocol |
+| 107 | 56.483084 | 192.168.1.102 | 111.161.88.30 | OICQ | OICQ Protocol |
+| 108 | 56.542930 | 111.161.88.30 | 192.168.1.102 | OICQ | OICQ Protocol |
+| 109 | 56.544982 | 192.168.1.102 | 111.161.88.30 | OICQ | OICQ Protocol |
+| 110 | 56.612704 | 111.161.88.30 | 192.168.1.102 | OICQ | OICQ Protocol |
+| 111 | 56.626124 | 192.168.1.102 | 111.161.88.30 | OICQ | OICQ Protocol |
+| 112 | 56.687199 | 111.161.88.30 | 192.168.1.102 | OICQ | OICQ Protocol |
+| 113 | 56.707338 | 192.168.1.102 | 111.161.88.30 | OICQ | OICQ Protocol |
+| 114 | 56.775153 | 111.161.88.30 | 192.168.1.102 | OICQ | OICQ Protocol |
+| 115 | 56.788224 | 192.168.1.102 | 111.161.88.30 | OICQ | OICQ Protocol |
+
+
+
+
+
+```text
+Frame 85 (89 bytes on wire, 89 bytes captured)
+Ethernet II, Src: 6c:71:d9:6f:33:3e (6c:71:d9:6f:33:3e), Dst: 9c:21:6a:63…
+Internet Protocol, Src: 192.168.1.102 (192.168.1.102), Dst: 202.38.193.33…
+User Datagram Protocol, Src Port: 65476 (65476), Dst Port: domain (53)
+  Source port: 65476 (65476)
+  Destination port: domain (53)
+  Length: 55
+  Checksum: 0x710e [validation disabled]
+Domain Name System (query)
+  [Response In: 86]
+  Transaction ID: 0x78e0
+  Flags: 0x0100 (Standard query)
+```
+原图右侧与底部截断。
+
+
+
+
+
+```text
+Frame 107 (81 bytes on wire, 81 bytes captured)
+Ethernet II, Src: 6c:71:d9:6f:33:3e (6c:71:d9:6f:33:3e), Dst: 9c:21:6a:63:a4:72…
+Internet Protocol, Src: 192.168.1.102 (192.168.1.102), Dst: 111.161.88.30 (111.161.88.30)
+User Datagram Protocol, Src Port: terabase (4000), Dst Port: irdmi (8000)
+  Source port: terabase (4000)
+  Destination port: irdmi (8000)
+  Length: 47
+  Checksum: 0xa9a9 [validation disabled]
+OICQ - IM software, popular in China
+  Flag: Oicq packet (0x02)
+  Version: 0x350b
+  Command: Get friend online (39)
+  Sequence: 19822
+```
+
+
 
 <!-- page: 17 -->
 
@@ -298,9 +465,17 @@ No.3 62 %vs 69%
 
 简洁、高效
 
-![image](assets/computer-networks-043/image-032.jpeg)
 
-![image](assets/computer-networks-043/image-033.jpeg)
+
+
+
+No.3 UDP提供了下面哪个功能？
+A 主机到主机（host-to-host）的通信
+B 进程到进程（process-to-process）的通信
+C 端到端的可靠数据传输
+D 所有上述功能
+
+
 
 <!-- page: 18 -->
 
@@ -316,11 +491,35 @@ No.4 69% vs 81%
 
 例子：主机访问新浪（用nslookup查找IP地址）
 
-![image](assets/computer-networks-043/image-034.jpeg)
 
-![image](assets/computer-networks-043/image-035.png)
 
-![image](assets/computer-networks-043/image-036.jpeg)
+
+
+```text
+> www.sina.com.cn
+服务器:  scutsv33.scut.edu.cn
+Address: 202.38.193.33
+
+非权威应答:
+名称:    spool.grid.sinaedge.com
+Addresses: 2400:89c0:1132:158::26:1
+           2400:89c0:1132:158::27:1
+           58.205.212.26
+           58.205.212.27
+Aliases:   www.sina.com.cn
+```
+
+
+
+
+
+No.4 服务端程序通常由下面哪项定义？
+A 临时端口号
+B IP地址
+C 知名端口号
+D 物理地址
+
+
 
 <!-- page: 19 -->
 
@@ -340,9 +539,16 @@ checksum字段
 
 IP伪头部，为什么需要？
 
-![image](assets/computer-networks-043/image-037.jpeg)
 
-![image](assets/computer-networks-043/image-038.jpeg)
+
+
+
+UDP伪首部（每行32位）：
+1. 源地址（32位）
+2. 目标地址（32位）
+3. `00000000`（8位）｜协议号=17（8位）｜UDP长度（16位）
+
+
 
 <!-- page: 20 -->
 
@@ -364,7 +570,7 @@ E3   4F： 1 1 1 0  0 0 1 1  0 1 0 0  1 1 1 1
 
 取   反：0 0 0 1  1 0 1 0   1 1 1 1  1 1 1 1     （1A FF）
 
-![image](assets/computer-networks-043/image-039.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -389,7 +595,7 @@ E3  4F： 1 1 1 0  0 0 1 1  0 1 0 0  1 1 1 1
 取   反：0 0 0 0  0 0 0 0
 0 0 0 0 0 0 0 0
 
-![image](assets/computer-networks-043/image-040.jpeg)
+
 
 <!-- page: 22 -->
 
@@ -403,7 +609,7 @@ E3  4F： 1 1 1 0  0 0 1 1  0 1 0 0  1 1 1 1
 
 的参数，并且当有错误的时候，能够足够健壮
 
-![image](assets/computer-networks-043/image-041.jpeg)
+
 
 <!-- page: 23 -->
 
@@ -423,15 +629,26 @@ TCP 协议   6.5.3 P432
 
 太网载荷大小）
 
-![image](assets/computer-networks-043/image-042.jpeg)
+
 
 <!-- page: 24 -->
 
 TCP 数据段（TPDU）格式 P434
 
-![image](assets/computer-networks-043/image-043.jpeg)
 
-![image](assets/computer-networks-043/image-044.jpeg)
+
+
+
+TCP数据段结构（每行32位）：
+1. 源端口（16位）｜目标端口（16位）
+2. 序号（32位）
+3. 确认号（32位）
+4. TCP头长度（4位）｜保留区（4位）｜控制位 CWR、ECE、URG、ACK、PSH、RST、SYS（原图标注，应为SYN）、FIN（各1位）｜窗口大小（16位）
+5. 校验和（16位）｜紧急指针（16位）
+6. 选项（0个或多个32位字）
+7. 数据（可选）
+
+
 
 <!-- page: 25 -->
 
@@ -441,9 +658,21 @@ TCP 连接的建立（P436）
 
 同步，交换初始序列号！
 
-![image](assets/computer-networks-043/image-045.jpeg)
 
-![image](assets/computer-networks-043/image-046.jpeg)
+
+
+
+Host 1 与 Host 2 的 TCP 连接建立时序（时间自上而下）：
+(a) 常规连接：
+1. Host 1 → Host 2: SYN (SEQ = x)
+2. Host 2 → Host 1: SYN (SEQ = y, ACK = x + 1)
+3. Host 1 → Host 2: (SEQ = x + 1, ACK = y + 1)
+
+(b) 同时打开连接：
+1. Host 1 → Host 2: SYN (SEQ = x)，同时 Host 2 → Host 1: SYN (SEQ = y)，两条消息在途交叉。
+2. Host 2 → Host 1: SYN (SEQ = y, ACK = x + 1)，同时 Host 1 → Host 2: SYN (SEQ = x, ACK = y + 1)，两条消息在途交叉。
+
+
 
 <!-- page: 26 -->
 
@@ -455,33 +684,136 @@ TCP 连接的建立（P436）
 
 在WireShark中停止抓包
 
-![image](assets/computer-networks-043/image-047.jpeg)
 
-![image](assets/computer-networks-043/image-048.png)
+
+
+
+~~~text
+PS C:\WINDOWS\system32> nslookup
+默认服务器:  orange.gznet.edu.cn
+Address:  202.112.17.33
+
+> www.sohu.com
+服务器:  orange.gznet.edu.cn
+Address:  202.112.17.33
+
+非权威应答:
+名称:    fgztx.a.sohu.com
+Address:  111.230.159.21
+Aliases:  www.sohu.com
+          gs.a.sohu.com
+~~~
+
+
 
 <!-- page: 27 -->
 
 第一次握手信息：SYN=1 ACK=0
 
-![image](assets/computer-networks-043/image-049.jpeg)
 
-![image](assets/computer-networks-043/image-050.png)
+
+
+
+```text
+Transmission Control Protocol, Src Port: 54669, Dst Port: 80, Seq: 0, Len: 0
+Source Port: 54669
+Destination Port: 80
+[Stream index: 10]
+[TCP Segment Len: 0]
+Sequence number: 0 (relative sequence number)
+[Next sequence number: 0 (relative sequence number)]
+Acknowledgment number: 0
+1000 .... = Header Length: 32 bytes (8)
+Flags: 0x002 (SYN)
+Window size value: 64240
+[Calculated window size: 64240]
+Checksum: 0xdf78 [unverified]
+[Checksum Status: Unverified]
+Urgent pointer: 0
+Options: (12 bytes)
+  TCP Option - Maximum segment size: 1460 bytes
+  TCP Option - No-Operation (NOP)
+  TCP Option - Window scale: 8 (multiply by 256)
+  TCP Option - No-Operation (NOP)
+  TCP Option - No-Operation (NOP)
+  TCP Option - SACK permitted
+[Timestamps]
+  [Time since first frame in this TCP stream: 0.000000000 seconds]
+```
+
+
 
 <!-- page: 28 -->
 
 第二次握手信息：SYN=1，ACK=1
 
-![image](assets/computer-networks-043/image-051.jpeg)
 
-![image](assets/computer-networks-043/image-052.png)
+
+
+
+```text
+Transmission Control Protocol, Src Port: 80, Dst Port: 54669, Seq: 0, Ack: 1, Len: 0
+Source Port: 80
+Destination Port: 54669
+[Stream index: 10]
+[TCP Segment Len: 0]
+Sequence number: 0 (relative sequence number)
+[Next sequence number: 0 (relative sequence number)]
+Acknowledgment number: 1 (relative ack number)
+1000 .... = Header Length: 32 bytes (8)
+Flags: 0x012 (SYN, ACK)
+Window size value: 42340
+[Calculated window size: 42340]
+Checksum: 0xcb8c [unverified]
+[Checksum Status: Unverified]
+Urgent pointer: 0
+Options: (12 bytes)
+  TCP Option - Maximum segment size: 1460 bytes
+  TCP Option - No-Operation (NOP)
+  TCP Option - No-Operation (NOP)
+  TCP Option - SACK permitted
+  TCP Option - No-Operation (NOP)
+  TCP Option - Window scale: 10 (multiply by 1024)
+[SEQ/ACK analysis]
+[Timestamps]
+```
+原图时间戳后内容被裁切。
+
+
 
 <!-- page: 29 -->
 
 第三次握手信息：SYN=0，ACK=1
 
-![image](assets/computer-networks-043/image-053.jpeg)
 
-![image](assets/computer-networks-043/image-054.png)
+
+
+
+```text
+Transmission Control Protocol, Src Port: 54669, Dst Port: 80, Seq…
+Source Port: 54669
+Destination Port: 80
+[Stream index: 10]
+[TCP Segment Len: 0]
+Sequence number: 1 (relative sequence number)
+[Next sequence number: 1 (relative sequence number)]
+Acknowledgment number: 1 (relative ack number)
+0101 .... = Header Length: 20 bytes (5)
+Flags: 0x010 (ACK)
+Window size value: 256
+[Calculated window size: 65536]
+[Window size scaling factor: 256]
+Checksum: 0xb0c6 [unverified]
+[Checksum Status: Unverified]
+Urgent pointer: 0
+[SEQ/ACK analysis]
+  [This is an ACK to the segment in frame: 68]
+  [The RTT to ACK the segment was: 0.000121000 seconds]
+  [iRTT: 0.301991000 seconds]
+[Timestamps]
+```
+
+
 
 <!-- page: 30 -->
 
@@ -512,19 +844,56 @@ D
 
 提交
 
-![image](assets/computer-networks-043/image-055.jpeg)
+
 
 <!-- page: 31 -->
 
 Len=？
 
-![image](assets/computer-networks-043/image-056.jpeg)
 
-![image](assets/computer-networks-043/image-057.png)
 
-![image](assets/computer-networks-043/image-058.png)
 
-![image](assets/computer-networks-043/image-059.png)
+
+~~~text
+192.168.1.151 → 182.61.200.7 TCP 66 50095 → 443 [SYN] Seq=0 Win=65535 Len=0 MSS=[右侧截断]
+182.61.200.7 → 192.168.1.151 TCP 66 443 → 50095 [SYN, ACK] Seq=0 Ack=1 Win=8192 [右侧截断]
+192.168.1.151 → 182.61.200.7 TCP 54 50095 → 443 [ACK] Seq=1 Ack=1 Win=262144 [右侧截断]
+~~~
+最下面另有一行被裁切，不能完整辨认。
+
+
+
+
+
+~~~text
+C:\Users\drhyuan>nslookup
+默认服务器: orange.gznet.edu.cn
+Address: 202.112.17.33
+
+> www.baidu.com
+服务器: orange.gznet.edu.cn
+Address: 202.112.17.33
+
+非权威应答:
+名称: www.a.shifen.com
+Addresses: 182.61.200.6
+           182.61.200.7
+Aliases: www.baidu.com
+~~~
+
+
+
+
+
+Transmission Control Protocol:
+- Source Port: 50095；Destination Port: 443。
+- Stream index: 4；TCP Segment Len: 0。
+- Sequence number: 0 (relative sequence number)；Next sequence number: 0 (relative sequence number)；Acknowledgment number: 0。
+- 1000 .... = Header Length: 32 bytes (8)。
+- Flags: 0x002 (SYN)。Reserved、Nonce、Congestion Window Reduced (CWR)、ECN-Echo、Urgent、Acknowledgment、Push、Reset、Fin均未设置；Syn: Set。
+- TCP Flags: .........S.；Window size value: 65535。
+
+
 
 <!-- page: 32 -->
 
@@ -561,7 +930,7 @@ ACK No
 3
 ？
 
-![image](assets/computer-networks-043/image-060.jpeg)
+
 
 <!-- page: 33 -->
 
@@ -606,7 +975,7 @@ ACK No
 
 作答
 
-![image](assets/computer-networks-043/image-061.jpeg)
+
 
 <!-- page: 34 -->
 
@@ -618,9 +987,9 @@ ACK No
 包头
 包头
 
-![image](assets/computer-networks-043/image-062.jpeg)
 
-![image](assets/computer-networks-043/image-063.png)
+
+字节序号示例：ISN+1=1001、ISN+2=1002、ISN+101=1101。每个TCP packet含TCP首部（TCP）和TCP Payload。Packet 1有效载荷字节范围1001–1100，Packet 2范围1101–1300，Packet 3范围1301–1600；之后数据序号为1601、1602、1603。
 
 <!-- page: 35 -->
 
@@ -641,17 +1010,33 @@ TCP 数据段
 释放连接
 另一方最终会注意到连接的对方已经不在了，超时后连接释放
 
-![image](assets/computer-networks-043/image-064.jpeg)
 
-![image](assets/computer-networks-043/image-065.jpeg)
+
+
+
+~~~text
+116.57.99.127 → 182.61.200.109 TCP 54 52487 → 443 [FIN, ACK] Seq=13797 Ack=382608 Win=132096 Len=0
+182.61.200.109 → 116.57.99.127 TCP 60 443 → 52487 [ACK] Seq=382608 Ack=13798 Win=103808 Len=0
+~~~
+
+
 
 <!-- page: 36 -->
 
 四次握手释放连接
 
-![image](assets/computer-networks-043/image-066.jpeg)
 
-![image](assets/computer-networks-043/image-067.png)
+
+
+
+~~~text
+192.168.1.151 → 182.61.200.7 TCP 54 50095 → 443 [FIN, ACK] Seq=1 Ack=1 Win=262144 [右侧截断]
+182.61.200.7 → 192.168.1.151 TCP 60 443 → 50095 [ACK] Seq=1 Ack=2 Win=29312 Len=0
+182.61.200.7 → 192.168.1.151 TCP 60 443 → 50095 [FIN, ACK] Seq=1 Ack=2 Win=29312 [右侧截断]
+192.168.1.151 → 182.61.200.7 TCP 54 50095 → 443 [ACK] Seq=2 Ack=2 Win=262144 Len=0
+~~~
+
+
 
 <!-- page: 37 -->
 
@@ -671,9 +1056,36 @@ TCP连接管理
 
 细线是不常发生的事件
 
-![image](assets/computer-networks-043/image-068.jpeg)
 
-![image](assets/computer-networks-043/image-069.jpeg)
+
+
+
+TCP连接状态转换图（ESTABLISHED为数据传输状态；箭头标签为事件/响应）：
+|起始状态|事件/动作|目的状态|
+|---|---|---|
+|CLOSED|CONNECT/SYN（三步握手第1步）|SYN SENT|
+|CLOSED|LISTEN/-|LISTEN|
+|LISTEN|CLOSE/-|CLOSED|
+|SYN SENT|CLOSE/-|CLOSED|
+|LISTEN|SYN/SYN+ACK（三步握手第2步）|SYN RCVD|
+|SYN RCVD|RST/-|LISTEN|
+|LISTEN|SEND/SYN|SYN SENT|
+|SYN SENT|SYN/SYN+ACK（同时打开）|SYN RCVD|
+|SYN RCVD|ACK/-|ESTABLISHED|
+|SYN SENT|SYN+ACK/ACK（三步握手第3步）|ESTABLISHED|
+|SYN RCVD|CLOSE/FIN|FIN WAIT 1|
+|ESTABLISHED|CLOSE/FIN（主动关闭）|FIN WAIT 1|
+|FIN WAIT 1|ACK/-|FIN WAIT 2|
+|FIN WAIT 1|FIN/ACK|CLOSING|
+|FIN WAIT 1|FIN+ACK/ACK|TIMED WAIT|
+|FIN WAIT 2|FIN/ACK|TIMED WAIT|
+|CLOSING|ACK/-|TIMED WAIT|
+|TIMED WAIT|超时/-|CLOSED|
+|ESTABLISHED|FIN/ACK（被动关闭）|CLOSE WAIT|
+|CLOSE WAIT|CLOSE/FIN|LAST ACK|
+|LAST ACK|ACK/-|CLOSED|
+
+
 
 <!-- page: 38 -->
 
@@ -682,9 +1094,36 @@ TCP连接管理
 
 事件/动作
 
-![image](assets/computer-networks-043/image-070.jpeg)
 
-![image](assets/computer-networks-043/image-071.jpeg)
+
+
+
+TCP连接状态转换图（ESTABLISHED为数据传输状态；箭头标签为事件/响应）：
+|起始状态|事件/动作|目的状态|
+|---|---|---|
+|CLOSED|CONNECT/SYN（三步握手第1步）|SYN SENT|
+|CLOSED|LISTEN/-|LISTEN|
+|LISTEN|CLOSE/-|CLOSED|
+|SYN SENT|CLOSE/-|CLOSED|
+|LISTEN|SYN/SYN+ACK（三步握手第2步）|SYN RCVD|
+|SYN RCVD|RST/-|LISTEN|
+|LISTEN|SEND/SYN|SYN SENT|
+|SYN SENT|SYN/SYN+ACK（同时打开）|SYN RCVD|
+|SYN RCVD|ACK/-|ESTABLISHED|
+|SYN SENT|SYN+ACK/ACK（三步握手第3步）|ESTABLISHED|
+|SYN RCVD|CLOSE/FIN|FIN WAIT 1|
+|ESTABLISHED|CLOSE/FIN（主动关闭）|FIN WAIT 1|
+|FIN WAIT 1|ACK/-|FIN WAIT 2|
+|FIN WAIT 1|FIN/ACK|CLOSING|
+|FIN WAIT 1|FIN+ACK/ACK|TIMED WAIT|
+|FIN WAIT 2|FIN/ACK|TIMED WAIT|
+|CLOSING|ACK/-|TIMED WAIT|
+|TIMED WAIT|超时/-|CLOSED|
+|ESTABLISHED|FIN/ACK（被动关闭）|CLOSE WAIT|
+|CLOSE WAIT|CLOSE/FIN|LAST ACK|
+|LAST ACK|ACK/-|CLOSED|
+
+
 
 <!-- page: 39 -->
 
@@ -692,9 +1131,9 @@ TCP连接管理
 
 THANKS
 
-![image](assets/computer-networks-043/image-072.jpeg)
 
-![image](assets/computer-networks-043/image-073.jpeg)
+
+
 
 <!-- page: 40 -->
 
@@ -712,7 +1151,7 @@ THANKS
 
 UDP segment：UDP段
 
-![image](assets/computer-networks-043/image-074.jpeg)
+
 
 <!-- page: 41 -->
 
@@ -730,12 +1169,12 @@ Important terms(update)
 
 Timer：定时器
 
-![image](assets/computer-networks-043/image-075.jpeg)
+
 
 <!-- page: 42 -->
 
 THANKS
 
-![image](assets/computer-networks-043/image-076.jpeg)
 
-![image](assets/computer-networks-043/image-077.jpeg)
+
+

@@ -125,7 +125,17 @@ Client-side Metrics
 
 6
 
-![image](assets/software-testing-005/image-001.jpeg)
+
+
+| S.No | Metric | Description |
+|---|---|---|
+|1|Transaction Response Time|Response time of pages during the steady state of the performance test|
+|2|Throughput|The amount of data that the VUsers received from the server over time|
+|3|Hits/second|The number of HTTP requests made by VUsers to the Web server during the scenario run|
+|4|Number of Passed/Failed Transactions|Total number of transactions that Passed and Failed during the test execution|
+|5|Transaction Error Rate|The Percentage of transactions that failed during the test execution|
+
+
 
 <!-- page: 7 -->
 
@@ -136,9 +146,18 @@ Performance Metrics
 
 7
 
-![image](assets/software-testing-005/image-002.jpeg)
 
-![image](assets/software-testing-005/image-003.jpeg)
+
+| Resource | Parameter |
+|---|---|
+| Server Box Statistics | Details of CPU Usage; Details of Memory Usage; Details of Disk Usage; Details of Cache Usage; Processor Queue Length |
+| Application Server Resources | Heap Size; JDBC Connection Pool |
+| Database Resources | Wait events; Top SQL queries; Transaction profiling; Database Locks; Call Commits; Call Rollbacks; Full Table Scans; Average Wait Time; DB Calls |
+| Network Statistics | Band Usage; Network Latency |
+
+
+
+性能指标词云：Page, memory, sessions, connection, Memory, locks, Response, Disk, output, waits, time, segment, total, pages/second, second, Rollback, Processor, interrupts, Hit, Garbage, Maximum, ratios, bytes, Hits, queue, use, of, Throughput, Network, Top, Bandwidth, faults/second, length, Amount, Database, Committed, pooling, Private, Thread, collection, counts, active, Usage, CPU。较大词包括 second、Memory、Disk、bytes、queue、Network、length。
 
 <!-- page: 8 -->
 
@@ -217,13 +236,29 @@ leaks and mismanagement of memory etc.
 
 12
 
-![image](assets/software-testing-005/image-004.jpeg)
+
+
+| | Performance Testing | Load testing | Stress testing |
+|---|---|---|---|
+|Domain|Superset of load and stress testing|A subset of performance testing.|A subset of performance testing.|
+|Scope|Very wide scope. Includes - Load Testing, Stress Testing, capacity testing, volume testing, endurance testing, spike testing, scalability testing and reliability testing, etc.|Narrower scope as compared to performance testing. Includes volume testing and endurance testing.|Narrower scope as compared to performance testing. Includes soak testing and spike testing.|
+|Major goal|To set the benchmark and standards for the application.|To identify the upper limit of the system, set SLA of the app and see how the system handles heavy load volumes.|To identify how the system behaves under intense loads and how it recovers from failure. Basically, to prepare your app for the unexpected traffic spike.|
+
+
 
 <!-- page: 12 -->
 
 13
 
-![image](assets/software-testing-005/image-005.jpeg)
+
+
+| | Performance Testing | Load testing | Stress testing |
+|---|---|---|---|
+|Load Limit|Both - below and above the threshold of a break.|Till the threshold of break|Above the threshold of break|
+|Attributes studied|Resource usage, reliability, scalability, resource usage, response time, throughput, speed, etc.|peak performance, server throughput, response time under various load levels (**below the threshold of break**), adequacy of H/W environment, the number of user app can handle, load balancing requirements, etc.|Stability beyond bandwidth capacity, response time (**above the threshold of break**), etc.|
+|Issues identified through this testing type|All performance bugs including runtime bloat, the scope for optimization, issues related to speed, latency, throughput, etc. Basically - anything related to performance!|Load balancing problems, bandwidth issues, system capacity issues, poor response time, throughput issues, etc.|Security loopholes with overload, data corruption issues at overload situation, slowness, memory leaks, etc.|
+
+
 
 <!-- page: 13 -->
 
@@ -237,7 +272,13 @@ performance levels like response time and server throughput are monitored.
 
 14
 
-![image](assets/software-testing-005/image-006.jpeg)
+
+
+| Volume testing | Load testing | Stress testing |
+|---|---|---|
+| A huge amount of data | A huge number of users | Too many users, too much data, towards system crash. |
+
+
 
 <!-- page: 14 -->
 
@@ -257,7 +298,7 @@ project specifications will not include a wide enough variety of performance ben
 
 15
 
-![image](assets/software-testing-005/image-007.jpeg)
+Identify Test Environment → Determine Performance Criteria → Plan & Design → Configure Test Environment → Implement Test Design → Run Tests → Analyze, finetune & Re-test.
 
 <!-- page: 15 -->
 
@@ -281,7 +322,7 @@ you may have the consider option of increasing CPU power.
 
 16
 
-![image](assets/software-testing-005/image-008.jpeg)
+Identify Test Environment → Determine Performance Criteria → Plan & Design → Configure Test Environment → Implement Test Design → Run Tests → Analyze, finetune & Re-test.
 
 <!-- page: 16 -->
 
@@ -289,7 +330,7 @@ Performance Tuning
 
 17
 
-![image](assets/software-testing-005/image-009.jpeg)
+Clients（客户端）→ internet → Web服务器 → 应用服务器 → 数据库服务器。左侧响应时间曲线展示客户端响应时间慢（平稳基线中出现若干峰值）；右侧数据库响应时间曲线出现多次峰值，后段峰值更大。图注：“客户端响应时间慢”“假如定位在数据库响应时间长”。旨在演示沿应用架构逐层定位性能瓶颈。
 
 <!-- page: 17 -->
 
@@ -305,7 +346,13 @@ making changes in test data (wherever required)
 
 18
 
-![image](assets/software-testing-005/image-010.jpeg)
+
+
+自动化性能测试系统拓扑：Load Generator（负载发生器）↔ Network（网络）；Performance Testing（性能测试端）↔ Network；Network ↔ Application Server, remote Datacentre（远程数据中心应用服务器）；Application Server ↔ Backoffice Application（后台应用）、Distribution Server（分发服务器）；Backoffice Application ↔ Distribution Server。
+
+原页顶部文本框讲述自动化测试优点：同一测试脚本可借助修改测试数据反复执行；执行时间比人工短；结果一致。这三项原文已在该页正文。
+
+
 
 <!-- page: 18 -->
 
@@ -322,7 +369,7 @@ LoadRunner Architecture Diagram
 
 19
 
-![image](assets/software-testing-005/image-011.jpeg)
+LoadRunner 架构图：Controller→VUGEN、Controller→ANALYZE、Controller→AGENT MACHINE（内有5个代理图标）；AGENT MACHINE→被测应用（amazon.com），由 WEB SERVER、APPLICATION SERVER、DATABASE SERVER 组成。图中 APPLICATION SERVER→WEB SERVER，APPLICATION SERVER→DATABASE SERVER。
 
 <!-- page: 19 -->
 
@@ -361,7 +408,25 @@ Controls the Load simulation by managing, for example:
 
 21
 
-![image](assets/software-testing-005/image-012.jpeg)
+
+
+Scenario Schedule
+- Schedule Name: Schedule 1
+- Schedule by: Scenario
+- Run Mode: Real-world schedule（Basic schedule 未选）
+- Global Schedule: Total: 10 Vusers
+
+| Action | Properties |
+|---|---|
+| Initialize | Initialize each Vuser just before it runs |
+| Start Vusers | Start 10 Vusers: 2 every 00:00:15 (HH:MM:SS) |
+| Duration | Run for 00:05:00 (HH:MM:SS) |
+| Stop Vusers | Stop all Vusers: 5 every 00:00:30 (HH:MM:SS) |
+
+Interactive Schedule Graph: y-axis Vusers (0–12), x-axis Time (00:00:00–00:07:00). Global Schedule ramps by 2 Vusers every 15 seconds to 10 at 00:01:00, holds until 00:06:00, drops to 5, then 0 at about 00:06:30.
+Caption: How to use Controller in LoadRunner.
+
+
 
 <!-- page: 21 -->
 
@@ -409,4 +474,4 @@ creating a bottleneck
 
 23
 
-![image](assets/software-testing-005/image-013.jpeg)
+Throughput：纵轴 Bytes per Second，0–100,000；横轴 Elapsed scenario time mm:ss。两条近似重叠折线（红、绿），读取近似数据：00:00接近0；00:05约65,000；00:10接近0；00:15约1,000–2,000；00:20约14,000–15,000；00:25红线约100,000、绿线约93,000；00:30约45,000–47,000；00:35约14,000–16,000；00:40约2,000；00:45接近0。

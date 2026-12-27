@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-033/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -44,9 +44,19 @@ locator_type: page
 
 2
 
-![image](assets/computer-networks-033/image-002.jpeg)
 
-![image](assets/computer-networks-033/image-003.jpeg)
+
+
+
+6 个协议的演进关系：
+- 协议1：无限发、收。
+- 收方能力受限 → 协议2：停、等。
+- 信道出错 → 协议3：肯定确认、重传。
+- 效率不高 → 协议4：滑动窗口。
+- 协议4 遇到部分出错 → 协议5：回退到出错帧开始重传。
+- 协议4 遇到部分出错 → 协议6：只重传出错帧。
+
+
 
 <!-- page: 3 -->
 
@@ -70,9 +80,9 @@ locator_type: page
 
 3
 
-![image](assets/computer-networks-033/image-004.jpeg)
 
-![image](assets/computer-networks-033/image-005.png)
+
+发送端与接收端的时序图：第一次由发送端向接收端发送数据，发送时启动计时器；接收端接收出错。随后发送端再次向接收端发送数据，并再次启动计时器。两条箭头均由发送端指向接收端。
 
 <!-- page: 4 -->
 
@@ -97,7 +107,7 @@ locator_type: page
 
 4
 
-![image](assets/computer-networks-033/image-006.jpeg)
+
 
 <!-- page: 5 -->
 
@@ -105,9 +115,17 @@ locator_type: page
 
 5
 
-![image](assets/computer-networks-033/image-007.jpeg)
 
-![image](assets/computer-networks-033/image-008.jpeg)
+
+
+
+No.4 若 A 向 B 发送了一帧后，却没收到接收端发送的对该帧的确认帧，则下面哪些情况是可能的？
+A. A发出的帧丢失了
+B. 确认帧在回来的路上丢失了
+C. B并没有发送对该帧的确认帧
+D. 上面选项都不可能
+
+
 
 <!-- page: 6 -->
 
@@ -128,9 +146,20 @@ locator_type: page
 
 6
 
-![image](assets/computer-networks-033/image-009.jpeg)
 
-![image](assets/computer-networks-033/image-010.png)
+
+
+
+Sender 和 Receiver 的圆形序号表均为 0、1、2、3、4、5、6、7（循环）。阴影扇区表示窗口所覆盖的序号，四个阶段如下：
+
+|阶段|Sender|Receiver|
+|---|---|---|
+|(a)|指针位于序号0起始边界，无阴影|序号0为阴影|
+|(b)|序号0为阴影|序号0为阴影|
+|(c)|序号0为阴影|序号1为阴影|
+|(d)|指针移至序号1起始边界，无阴影|序号1为阴影|
+
+
 
 <!-- page: 7 -->
 
@@ -150,7 +179,7 @@ locator_type: page
 
 7
 
-![image](assets/computer-networks-033/image-011.jpeg)
+
 
 <!-- page: 8 -->
 
@@ -166,7 +195,7 @@ locator_type: page
 
 8
 
-![image](assets/computer-networks-033/image-012.jpeg)
+
 
 <!-- page: 9 -->
 
@@ -188,7 +217,7 @@ D：单边延迟/时间；R：来回延迟/时间
 
 9
 
-![image](assets/computer-networks-033/image-013.jpeg)
+
 
 <!-- page: 10 -->
 
@@ -220,7 +249,7 @@ D
 提交
 10
 
-![image](assets/computer-networks-033/image-014.jpeg)
+
 
 <!-- page: 11 -->
 
@@ -230,7 +259,7 @@ D
 
 11
 
-![image](assets/computer-networks-033/image-015.jpeg)
+
 
 <!-- page: 12 -->
 
@@ -244,7 +273,7 @@ D
 
 12
 
-![image](assets/computer-networks-033/image-016.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -260,7 +289,7 @@ D
 
 13
 
-![image](assets/computer-networks-033/image-017.jpeg)
+
 
 <!-- page: 14 -->
 
@@ -288,7 +317,7 @@ P186：停-等式协
 
 14
 
-![image](assets/computer-networks-033/image-018.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -308,7 +337,7 @@ P186：停-等式协
 
 15
 
-![image](assets/computer-networks-033/image-019.jpeg)
+
 
 <!-- page: 16 -->
 
@@ -330,7 +359,7 @@ P186：停-等式协
 
 16
 
-![image](assets/computer-networks-033/image-020.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -338,9 +367,17 @@ P186：停-等式协
 
 17
 
-![image](assets/computer-networks-033/image-021.jpeg)
 
-![image](assets/computer-networks-033/image-022.png)
+
+
+
+滑动窗口模拟界面（初始状态）：
+- Buttons: Send New, Pause, Faster, Slower, Kill Packet/Ack, Reset.
+- Sender (Send Window Size = 5): base = 0, nextseqnum = 0. 序号从0至19，发送窗口覆盖0至4；均未着色。
+- Receiver (Send Window Size = 1): 序号从0至19，接收窗口覆盖0；均未着色。
+- Legend: Packet（浅蓝）、Received（红）、Ack（黄）、Ack Received（蓝）、Selected（绿）。
+
+
 
 <!-- page: 18 -->
 
@@ -356,9 +393,17 @@ P186：停-等式协
 
 18
 
-![image](assets/computer-networks-033/image-023.jpeg)
 
-![image](assets/computer-networks-033/image-024.png)
+
+
+
+滑动窗口模拟界面（初始状态）：
+- Buttons: Send New, Pause, Faster, Slower, Kill Packet/Ack, Reset.
+- Sender (Send Window Size = 5): base = 0, nextseqnum = 0. 序号从0至19，发送窗口覆盖0至4；均未着色。
+- Receiver (Send Window Size = 1): 序号从0至19，接收窗口覆盖0；均未着色。
+- Legend: Packet（浅蓝）、Received（红）、Ack（黄）、Ack Received（蓝）、Selected（绿）。
+
+
 
 <!-- page: 19 -->
 
@@ -376,9 +421,17 @@ ack=4，累计
 
 19
 
-![image](assets/computer-networks-033/image-025.jpeg)
 
-![image](assets/computer-networks-033/image-026.png)
+
+
+
+滑动窗口模拟界面（初始状态）：
+- Buttons: Send New, Pause, Faster, Slower, Kill Packet/Ack, Reset.
+- Sender (Send Window Size = 5): base = 0, nextseqnum = 0. 序号从0至19，发送窗口覆盖0至4；均未着色。
+- Receiver (Send Window Size = 1): 序号从0至19，接收窗口覆盖0；均未着色。
+- Legend: Packet（浅蓝）、Received（红）、Ack（黄）、Ack Received（蓝）、Selected（绿）。
+
+
 
 <!-- page: 20 -->
 
@@ -386,9 +439,18 @@ ack=4，累计
 
 20
 
-![image](assets/computer-networks-033/image-027.jpeg)
 
-![image](assets/computer-networks-033/image-028.jpeg)
+
+
+
+**单选题 2分**
+No.5 数据链路层采用后退N帧（GBN）协议，发送方已经发送了编号为0~7的帧。当计时器超时时，若发送方只收到0.2.3号帧的确认，则发送方需要重发的帧数是？
+A. 3
+B. 4
+C. 5
+D. 8
+
+
 
 <!-- page: 21 -->
 
@@ -396,9 +458,17 @@ ack=4，累计
 
 21
 
-![image](assets/computer-networks-033/image-029.jpeg)
 
-![image](assets/computer-networks-033/image-030.jpeg)
+
+
+
+滑动窗口模拟界面（初始状态）：
+- Buttons: Send New, Pause, Faster, Slower, Kill Packet/Ack, Reset.
+- Sender (Send Window Size = 5): base = 0, nextseqnum = 0. 序号从0至19，发送窗口覆盖0至4；均未着色。
+- Receiver (Send Window Size = 5): 序号从0至19，接收窗口覆盖0至4；均未着色。
+- Legend: Packet（浅蓝）、Received（红）、Ack（黄）、Ack Received（蓝）、Selected（绿）、Buffered（灰）。Made By TangNan.
+
+
 
 <!-- page: 22 -->
 
@@ -420,9 +490,17 @@ ack=4，累计
 
 22
 
-![image](assets/computer-networks-033/image-031.jpeg)
 
-![image](assets/computer-networks-033/image-032.png)
+
+
+
+滑动窗口模拟界面（初始状态）：
+- Buttons: Send New, Pause, Faster, Slower, Kill Packet/Ack, Reset.
+- Sender (Send Window Size = 5): base = 0, nextseqnum = 0. 序号从0至19，发送窗口覆盖0至4；均未着色。
+- Receiver (Send Window Size = 5): 序号从0至19，接收窗口覆盖0至4；均未着色。
+- Legend: Packet（浅蓝）、Received（红）、Ack（黄）、Ack Received（蓝）、Selected（绿）、Buffered（灰）。Made By TangNan.
+
+
 
 <!-- page: 23 -->
 
@@ -440,9 +518,17 @@ ack2！
 
 23
 
-![image](assets/computer-networks-033/image-033.jpeg)
 
-![image](assets/computer-networks-033/image-034.png)
+
+
+
+滑动窗口模拟界面（初始状态）：
+- Buttons: Send New, Pause, Faster, Slower, Kill Packet/Ack, Reset.
+- Sender (Send Window Size = 5): base = 0, nextseqnum = 0. 序号从0至19，发送窗口覆盖0至4；均未着色。
+- Receiver (Send Window Size = 5): 序号从0至19，接收窗口覆盖0至4；均未着色。
+- Legend: Packet（浅蓝）、Received（红）、Ack（黄）、Ack Received（蓝）、Selected（绿）、Buffered（灰）。Made By TangNan.
+
+
 
 <!-- page: 24 -->
 
@@ -470,7 +556,7 @@ D
 提交
 24
 
-![image](assets/computer-networks-033/image-035.jpeg)
+
 
 <!-- page: 25 -->
 
@@ -505,7 +591,7 @@ D
 
 25
 
-![image](assets/computer-networks-033/image-036.jpeg)
+
 
 <!-- page: 26 -->
 
@@ -513,7 +599,7 @@ D
 
 26
 
-![image](assets/computer-networks-033/image-037.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -531,7 +617,7 @@ w=2BD+2
 
 27
 
-![image](assets/computer-networks-033/image-038.jpeg)
+
 
 <!-- page: 28 -->
 
@@ -555,7 +641,7 @@ w=2BD+2
 
 28
 
-![image](assets/computer-networks-033/image-039.jpeg)
+
 
 <!-- page: 29 -->
 
@@ -593,7 +679,7 @@ D
 
 29
 
-![image](assets/computer-networks-033/image-040.jpeg)
+
 
 <!-- page: 30 -->
 
@@ -613,7 +699,7 @@ D
 
 30
 
-![image](assets/computer-networks-033/image-041.jpeg)
+
 
 <!-- page: 31 -->
 
@@ -637,7 +723,7 @@ D
 
 接收窗口：W= (MAX_SEQ + 1) / 2 ；发送窗口小于接收窗口
 
-![image](assets/computer-networks-033/image-042.jpeg)
+
 
 <!-- page: 32 -->
 
@@ -702,7 +788,7 @@ Seq = 7
 第二个窗口发送的数
 据帧全部出错丢弃。
 
-![image](assets/computer-networks-033/image-043.jpeg)
+
 
 <!-- page: 33 -->
 
@@ -764,7 +850,7 @@ Seq = 5
 第二个窗口发送的
 数据帧全部重发。
 
-![image](assets/computer-networks-033/image-044.jpeg)
+
 
 <!-- page: 34 -->
 
@@ -804,7 +890,7 @@ Seq = 5
 5
 6
 
-![image](assets/computer-networks-033/image-045.jpeg)
+
 
 <!-- page: 35 -->
 
@@ -859,7 +945,7 @@ D6
 
 发送帧0~6等待确认。
 
-![image](assets/computer-networks-033/image-046.jpeg)
+
 
 <!-- page: 36 -->
 
@@ -916,7 +1002,7 @@ D6
 
 帧0超时，被重传。
 
-![image](assets/computer-networks-033/image-047.jpeg)
+
 
 <!-- page: 37 -->
 
@@ -982,7 +1068,7 @@ D12
 5
 D13
 
-![image](assets/computer-networks-033/image-048.jpeg)
+
 
 <!-- page: 38 -->
 
@@ -998,9 +1084,20 @@ W = 4
 新老窗口重叠
 新老窗口不重叠
 
-![image](assets/computer-networks-033/image-049.jpeg)
 
-![image](assets/computer-networks-033/image-050.jpeg)
+
+
+
+Sender、Receiver 的序号均为 0、1、2、3、4、5、6、7。矩形框标出的窗口如下：
+
+|阶段|Sender 框内序号|Receiver 框内序号|
+|---|---|---|
+|(a)|0,1,2,3,4,5,6|0,1,2,3,4,5,6|
+|(b)|0,1,2,3,4,5,6|0,1,2,3,4,5 及单独的 7（6 在框外）|
+|(c)|0,1,2,3|0,1,2,3|
+|(d)|0,1,2,3|4,5,6,7|
+
+
 
 <!-- page: 39 -->
 
@@ -1045,7 +1142,7 @@ D3
 
 发送帧0~3等待确认。
 
-![image](assets/computer-networks-033/image-051.jpeg)
+
 
 <!-- page: 40 -->
 
@@ -1070,7 +1167,7 @@ size of receiving window= (MAX_SEQ+1)/2
 
 40
 
-![image](assets/computer-networks-033/image-052.jpeg)
+
 
 <!-- page: 41 -->
 
@@ -1090,7 +1187,7 @@ size of receiving window= (MAX_SEQ+1)/2
 
 41
 
-![image](assets/computer-networks-033/image-053.jpeg)
+
 
 <!-- page: 42 -->
 
@@ -1115,7 +1212,7 @@ size of receiving window= (MAX_SEQ+1)/2
 还记得选择性重传有哪些关键点？
 42
 
-![image](assets/computer-networks-033/image-054.jpeg)
+
 
 <!-- page: 43 -->
 
@@ -1127,9 +1224,9 @@ size of receiving window= (MAX_SEQ+1)/2
 
 43
 
-![image](assets/computer-networks-033/image-055.jpeg)
 
-![image](assets/computer-networks-033/image-056.png)
+
+Internet云中有两个路由器R，每个R各连接一台外部网络路由器R；各外部网络由一个R连接交换机S，再由S分别连接四台PC。两个局域网通过各自路由器接入Internet。
 
 <!-- page: 44 -->
 
@@ -1155,7 +1252,7 @@ size of receiving window= (MAX_SEQ+1)/2
 
 44
 
-![image](assets/computer-networks-033/image-057.jpeg)
+
 
 <!-- page: 45 -->
 
@@ -1165,9 +1262,14 @@ SONET帧上的数据包P195
 
 45
 
-![image](assets/computer-networks-033/image-058.jpeg)
 
-![image](assets/computer-networks-033/image-059.jpeg)
+
+
+
+(a) 协议栈：两端路由器内部自上而下为IP、PPP、SONET，SONET层通过光纤相连。
+(b) 帧关系：IP包封装为PPP帧；图示PPP帧与两个SONET有效载荷相对应。
+
+
 
 <!-- page: 46 -->
 
@@ -1183,9 +1285,23 @@ SONET帧上的数据包P195
 
 46
 
-![image](assets/computer-networks-033/image-060.jpeg)
 
-![image](assets/computer-networks-033/image-061.jpeg)
+
+
+
+PPP帧格式（字段按发送顺序排列）：
+
+| 字段 | 字节数 | 固定值（若有） |
+|---|---:|---|
+| Flag（标志） | 1 | 01111110 |
+| Address（地址） | 1 | 11111111 |
+| Control（控制） | 1 | 00000011 |
+| Protocol（协议） | 1或2 | |
+| Payload（有效载荷） | 可变 | |
+| Checksum（校验和） | 2或4 | |
+| Flag（标志） | 1 | 01111110 |
+
+
 
 <!-- page: 47 -->
 
@@ -1225,7 +1341,7 @@ PPP
 
 47
 
-![image](assets/computer-networks-033/image-062.jpeg)
+
 
 <!-- page: 48 -->
 
@@ -1261,7 +1377,7 @@ Magic Number
 Multilink
 Protocol (MP)
 
-![image](assets/computer-networks-033/image-063.jpeg)
+
 
 <!-- page: 49 -->
 
@@ -1285,7 +1401,7 @@ PPP 会话建立
 
 PPP两种认证协议：PAP and CHAP
 
-![image](assets/computer-networks-033/image-064.jpeg)
+
 
 <!-- page: 50 -->
 
@@ -1316,7 +1432,7 @@ Password: boardwalk
 
 远端节点控制重试频率和次数
 
-![image](assets/computer-networks-033/image-065.jpeg)
+
 
 <!-- page: 51 -->
 
@@ -1347,7 +1463,7 @@ Password: boardwalk
 
 使用 “secret” ，只有认证者和远端节点知道
 
-![image](assets/computer-networks-033/image-066.jpeg)
+
 
 <!-- page: 52 -->
 
@@ -1367,7 +1483,7 @@ PAP的特点
 
 免受到第三方攻击的保障措施。
 
-![image](assets/computer-networks-033/image-067.jpeg)
+
 
 <!-- page: 53 -->
 
@@ -1391,7 +1507,7 @@ CHAP的特点
 
 方冒充远程客户（remote client impersonation）进行攻击。
 
-![image](assets/computer-networks-033/image-068.jpeg)
+
 
 <!-- page: 54 -->
 
@@ -1411,7 +1527,7 @@ CHAP的特点
 
 54
 
-![image](assets/computer-networks-033/image-069.jpeg)
+
 
 <!-- page: 55 -->
 
@@ -1421,11 +1537,25 @@ PPP的帧格式 P191
 
 55
 
-![image](assets/computer-networks-033/image-070.jpeg)
 
-![image](assets/computer-networks-033/image-071.png)
 
-![image](assets/computer-networks-033/image-072.jpeg)
+
+
+PPP帧格式（字段按发送顺序排列）：
+
+| 字段 | 字节数 | 固定值（若有） |
+|---|---:|---|
+| Flag（标志） | 1 | 01111110 |
+| Address（地址） | 1 | 11111111 |
+| Control（控制） | 1 | 00000011 |
+| Protocol（协议） | 1或2 | |
+| Payload（有效载荷） | 可变 | |
+| Checksum（校验和） | 2或4 | |
+| Flag（标志） | 1 | 01111110 |
+
+
+
+Don’t reinvent the wheel（不要重复发明轮子）。
 
 <!-- page: 56 -->
 
@@ -1443,9 +1573,23 @@ PPP Frame Format(cont’d)
 
 56
 
-![image](assets/computer-networks-033/image-073.jpeg)
 
-![image](assets/computer-networks-033/image-074.jpeg)
+
+
+
+PPP帧格式（字段按发送顺序排列）：
+
+| 字段 | 字节数 | 固定值（若有） |
+|---|---:|---|
+| Flag（标志） | 1 | 01111110 |
+| Address（地址） | 1 | 11111111 |
+| Control（控制） | 1 | 00000011 |
+| Protocol（协议） | 1或2 | |
+| Payload（有效载荷） | 可变 | |
+| Checksum（校验和） | 2或4 | |
+| Flag（标志） | 1 | 01111110 |
+
+
 
 <!-- page: 57 -->
 
@@ -1474,7 +1618,7 @@ P195的填充注释
 
 57
 
-![image](assets/computer-networks-033/image-075.jpeg)
+
 
 <!-- page: 58 -->
 
@@ -1498,9 +1642,23 @@ PPP的帧格式(续)
 
 58
 
-![image](assets/computer-networks-033/image-076.jpeg)
 
-![image](assets/computer-networks-033/image-077.jpeg)
+
+
+
+PPP帧格式（字段按发送顺序排列）：
+
+| 字段 | 字节数 | 固定值（若有） |
+|---|---:|---|
+| Flag（标志） | 1 | 01111110 |
+| Address（地址） | 1 | 11111111 |
+| Control（控制） | 1 | 00000011 |
+| Protocol（协议） | 1或2 | |
+| Payload（有效载荷） | 可变 | |
+| Checksum（校验和） | 2或4 | |
+| Flag（标志） | 1 | 01111110 |
+
+
 
 <!-- page: 59 -->
 
@@ -1528,7 +1686,7 @@ D
 提交
 59
 
-![image](assets/computer-networks-033/image-078.jpeg)
+
 
 <!-- page: 60 -->
 
@@ -1550,7 +1708,7 @@ PPP的链路控制协议 LCP
 
 60
 
-![image](assets/computer-networks-033/image-079.jpeg)
+
 
 <!-- page: 61 -->
 
@@ -1572,7 +1730,7 @@ NCP帧，以选择和配置一个或多个网络协议
 
 61
 
-![image](assets/computer-networks-033/image-080.jpeg)
+
 
 <!-- page: 62 -->
 
@@ -1594,7 +1752,7 @@ NCP帧，以选择和配置一个或多个网络协议
 
 62
 
-![image](assets/computer-networks-033/image-081.jpeg)
+
 
 <!-- page: 63 -->
 
@@ -1602,9 +1760,23 @@ PPP工作状态图P203
 
 63
 
-![image](assets/computer-networks-033/image-082.jpeg)
 
-![image](assets/computer-networks-033/image-083.jpeg)
+
+
+
+## PPP连接状态转换
+| 起始状态 | 条件 | 目的状态 |
+|---|---|---|
+| DEAD | 检测到载波 | ESTABLISH |
+| ESTABLISH | 双方同意选项 | AUTHENTICATE |
+| ESTABLISH | 失败 | DEAD |
+| AUTHENTICATE | 成功认证 | NETWORK |
+| AUTHENTICATE | 失败 | TERMINATE |
+| NETWORK | NCP配置 | OPEN |
+| OPEN | 完成传输 | TERMINATE |
+| TERMINATE | 关闭载波 | DEAD |
+
+
 
 <!-- page: 64 -->
 
@@ -1618,9 +1790,15 @@ ADSLP192
 
 64
 
-![image](assets/computer-networks-033/image-084.jpeg)
 
-![image](assets/computer-networks-033/image-085.jpeg)
+
+
+
+### DSL接入网络协议栈
+Customer’s home（用户家庭）：PC通过Ethernet连接DSL modem。调制解调器顶部为IP层；一侧为Ethernet；另一侧自上而下为PPP、AAL5、ATM、ADSL。
+DSL modem经Local loop（本地环路）连至ISP’s office（ISP局端）的DSLAM（with router）。DSLAM顶部为IP，一侧自上而下为PPP、AAL5、ATM、ADSL；另一侧Link连Internet。
+
+
 
 <!-- page: 65 -->
 
@@ -1636,9 +1814,22 @@ PPPoA
 
 65
 
-![image](assets/computer-networks-033/image-086.jpeg)
 
-![image](assets/computer-networks-033/image-087.jpeg)
+
+
+
+### AAL5封装的PPP帧
+| 字段 | 长度（Bytes） |
+|---|---:|
+| PPP protocol | 1 or 2 |
+| PPP payload | Variable |
+| Pad | 0 to 47 |
+| Unused | 2 |
+| Length | 2 |
+| CRC | 4 |
+AAL5 payload包括PPP protocol与PPP payload；Pad为填充；AAL5 trailer包括Unused、Length、CRC。
+
+
 
 <!-- page: 66 -->
 
@@ -1661,9 +1852,9 @@ PPPoE使用方式1
 66
 3.5 数据链路协议实例
 
-![image](assets/computer-networks-033/image-088.jpeg)
 
-![image](assets/computer-networks-033/image-089.jpeg)
+
+PPPoE网络拓扑：客户端设备（Host A、Host B、Host C）通过同一局域网连接Router A（PPPoE Client），Router A连接Modem；Modem连接运营商设备DSLAM；DSLAM连接Router B（PPPoE Server）；Router B连接Internet。
 
 <!-- page: 67 -->
 
@@ -1684,9 +1875,9 @@ Client，每个主机有一个帐号，方便
 67
 3.5 数据链路协议实例
 
-![image](assets/computer-networks-033/image-090.jpeg)
 
-![image](assets/computer-networks-033/image-091.jpeg)
+
+Host A、Host B各为PPPoE Client，分别连接同一网络链路；该链路连接Router（PPPoE Server），服务器端路由器连至Internet。
 
 <!-- page: 68 -->
 
@@ -1706,7 +1897,7 @@ Client，每个主机有一个帐号，方便
 
 68
 
-![image](assets/computer-networks-033/image-092.jpeg)
+
 
 <!-- page: 69 -->
 
@@ -1714,6 +1905,6 @@ Client，每个主机有一个帐号，方便
 
 69
 
-![image](assets/computer-networks-033/image-093.jpeg)
 
-![image](assets/computer-networks-033/image-094.jpeg)
+
+

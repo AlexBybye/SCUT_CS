@@ -172,7 +172,18 @@ When filling D, we only look if the two letters in the strings are
 equal and if they are we add one to the element to the left and
 up.
 
-![image](assets/algorithm-design-and-analysis-009/image-001.png)
+
+
+| | - | E | L | G | A | T | O |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| - | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| G | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| A | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| T | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
+| E | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| R | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+
 
 <!-- page: 10 -->
 
@@ -185,7 +196,7 @@ which has n rows and m columns.
 
 10
 
-![image](assets/algorithm-design-and-analysis-009/image-002.png)
+$$\displaystyle A=\begin{bmatrix}a[1,1]&a[1,2]&\cdots&a[1,m-1]&a[1,m]\\a[2,1]&a[2,2]&\cdots&a[2,m-1]&a[2,m]\\\vdots&\vdots&&\vdots&\vdots\\a[n,1]&a[n,2]&\cdots&a[n,m-1]&a[n,m]\end{bmatrix},$$
 
 <!-- page: 11 -->
 
@@ -200,7 +211,7 @@ the total procedure takes Θ(pqr) time.
 
 11
 
-![image](assets/algorithm-design-and-analysis-009/image-003.png)
+$$c[i,j]=\sum_{k=1}^{q}a[i,k]b[k,j],\quad\text{for }1\leq i\leq p\text{ and }1\leq j\leq r$$
 
 <!-- page: 12 -->
 
@@ -339,7 +350,20 @@ S0: Initialization
 
 19
 
-![image](assets/algorithm-design-and-analysis-009/image-004.jpeg)
+
+
+矩阵链维度：$p_0=5,p_1=4,p_2=6,p_3=2,p_4=7$。$A_1:5\times4$，$A_2:4\times6$，$A_3:6\times2$，$A_4:2\times7$。
+
+表中为 $m[i,j]$；“—”表示图中未填入或不适用的单元格。
+
+| $i\backslash j$ | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| 1 | 0 | — | — | — |
+| 2 | — | 0 | — | — |
+| 3 | — | — | 0 | — |
+| 4 | — | — | — | 0 |
+
+
 
 <!-- page: 20 -->
 
@@ -357,7 +381,20 @@ min
 
 20
 
-![image](assets/algorithm-design-and-analysis-009/image-005.jpeg)
+
+
+矩阵链维度：$p_0=5,p_1=4,p_2=6,p_3=2,p_4=7$。$A_1:5\times4$，$A_2:4\times6$，$A_3:6\times2$，$A_4:2\times7$。
+
+表中为 $m[i,j]$；“—”表示图中未填入或不适用的单元格。
+
+| $i\backslash j$ | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| 1 | 0 | 120 | — | — |
+| 2 | — | 0 | — | — |
+| 3 | — | — | 0 | — |
+| 4 | — | — | — | 0 |
+
+
 
 <!-- page: 21 -->
 
@@ -375,7 +412,20 @@ min
 
 21
 
-![image](assets/algorithm-design-and-analysis-009/image-006.jpeg)
+
+
+矩阵链维度：$p_0=5,p_1=4,p_2=6,p_3=2,p_4=7$。$A_1:5\times4$，$A_2:4\times6$，$A_3:6\times2$，$A_4:2\times7$。
+
+表中为 $m[i,j]$；“—”表示图中未填入或不适用的单元格。
+
+| $i\backslash j$ | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| 1 | 0 | 120 | — | — |
+| 2 | — | 0 | 48 | — |
+| 3 | — | — | 0 | — |
+| 4 | — | — | — | 0 |
+
+
 
 <!-- page: 22 -->
 
@@ -393,7 +443,20 @@ min
 
 22
 
-![image](assets/algorithm-design-and-analysis-009/image-007.jpeg)
+
+
+矩阵链维度：$p_0=5,p_1=4,p_2=6,p_3=2,p_4=7$。$A_1:5\times4$，$A_2:4\times6$，$A_3:6\times2$，$A_4:2\times7$。
+
+表中为 $m[i,j]$；“—”表示图中未填入或不适用的单元格。
+
+| $i\backslash j$ | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| 1 | 0 | 120 | — | — |
+| 2 | — | 0 | 48 | — |
+| 3 | — | — | 0 | 84 |
+| 4 | — | — | — | 0 |
+
+
 
 <!-- page: 23 -->
 
@@ -416,7 +479,20 @@ min 𝑚[1,1] + 𝑚[2,3] + 𝑝0𝑝1𝑝3
 
 23
 
-![image](assets/algorithm-design-and-analysis-009/image-008.jpeg)
+
+
+矩阵链维度：$p_0=5,p_1=4,p_2=6,p_3=2,p_4=7$。$A_1:5\times4$，$A_2:4\times6$，$A_3:6\times2$，$A_4:2\times7$。
+
+表中为 $m[i,j]$；“—”表示图中未填入或不适用的单元格。
+
+| $i\backslash j$ | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| 1 | 0 | 120 | 88 | — |
+| 2 | — | 0 | 48 | — |
+| 3 | — | — | 0 | 84 |
+| 4 | — | — | — | 0 |
+
+
 
 <!-- page: 24 -->
 
@@ -438,7 +514,20 @@ min 𝑚[2,2] + 𝑚[3,4] + 𝑝1𝑝2𝑝4
 
 24
 
-![image](assets/algorithm-design-and-analysis-009/image-009.jpeg)
+
+
+矩阵链维度：$p_0=5,p_1=4,p_2=6,p_3=2,p_4=7$。$A_1:5\times4$，$A_2:4\times6$，$A_3:6\times2$，$A_4:2\times7$。
+
+表中为 $m[i,j]$；“—”表示图中未填入或不适用的单元格。
+
+| $i\backslash j$ | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| 1 | 0 | 120 | 88 | — |
+| 2 | — | 0 | 48 | 104 |
+| 3 | — | — | 0 | 84 |
+| 4 | — | — | — | 0 |
+
+
 
 <!-- page: 25 -->
 
@@ -463,7 +552,20 @@ min
 
 25
 
-![image](assets/algorithm-design-and-analysis-009/image-010.jpeg)
+
+
+矩阵链维度：$p_0=5,p_1=4,p_2=6,p_3=2,p_4=7$。$A_1:5\times4$，$A_2:4\times6$，$A_3:6\times2$，$A_4:2\times7$。
+
+表中为 $m[i,j]$；“—”表示图中未填入或不适用的单元格。
+
+| $i\backslash j$ | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| 1 | 0 | 120 | 88 | 158 |
+| 2 | — | 0 | 48 | 104 |
+| 3 | — | — | 0 | 84 |
+| 4 | — | — | — | 0 |
+
+
 
 <!-- page: 26 -->
 
@@ -473,4 +575,26 @@ Matrix-Chain(p, n): // l is length of sub-chain
 
 26
 
-![image](assets/algorithm-design-and-analysis-009/image-011.png)
+
+
+```text
+for i = 1 to n do m[i,i] = 0;
+;
+for l = 2 to n do
+    for i = 1 to n - l + 1 do
+        j = i + l - 1;
+        m[i,j] = ∞;
+        for k = i to j - 1 do
+            q = m[i,k] + m[k + 1,j] + p[i - 1] * p[k] * p[j];
+            if q < m[i,j] then
+                m[i,j] = q;
+                s[i,j] = k;
+            end
+        end
+    end
+end
+return m and s;
+```
+(Optimum in $m[1,n]$)
+
+

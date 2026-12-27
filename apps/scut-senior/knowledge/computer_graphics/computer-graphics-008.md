@@ -18,7 +18,7 @@ locator_type: page
 Email: chhxian@scut.edu.cn
 华南理工大学计算机科学与工程学院
 
-![image](assets/computer-graphics-008/image-001.png)
+
 
 <!-- page: 2 -->
 
@@ -31,9 +31,9 @@ Email: chhxian@scut.edu.cn
 • 办公室：B3-202-2
 • 课程QQ群（见二维码）
 
-![image](assets/computer-graphics-008/image-002.png)
 
-![image](assets/computer-graphics-008/image-003.png)
+
+课程 QQ 群：2025计算机图形学@SCUT；群号：134660465。
 
 <!-- page: 3 -->
 
@@ -103,7 +103,7 @@ Surface Removal):
 
 5
 
-![image](assets/computer-graphics-008/image-004.jpeg)
+消隐示例：木椅和桌面的三维构件相互遮挡，近处的桌面遮住椅子的部分结构，远处被挡住的面不应绘制。
 
 <!-- page: 6 -->
 
@@ -119,11 +119,11 @@ Surface Removal):
 
 6
 
-![image](assets/computer-graphics-008/image-005.jpeg)
 
-![image](assets/computer-graphics-008/image-006.png)
 
-![image](assets/computer-graphics-008/image-007.jpeg)
+线框绘制示例：由屋顶、柱和台阶形成的柱廊建筑，只绘制几何边线，保留轮廓及结构。
+
+线框绘制示例：汽车车体、车轮和内部边线均用橙色线条绘制，未做消隐时前后边线同时可见。
 
 <!-- page: 7 -->
 
@@ -141,11 +141,15 @@ C
 
 7
 
-![image](assets/computer-graphics-008/image-008.png)
+![image](../_visuals/638258fc752110f52f5e0517c571abf8f5d76f1f6e85a27ae3a5ba0b8d42a756.png)
 
-![image](assets/computer-graphics-008/image-009.png)
+(a) Cube wireframe（立方体线框，所有边均可见）；(b) B is the nearest（B最近，另一侧隐线删除）；(c) C is the nearest（C最近，隐线删除结果与b不同）。同一线框产生两种深度解释。
 
-![image](assets/computer-graphics-008/image-010.jpeg)
+
+
+原图重复对比(b) B为最近面与(c) C为最近面两种立方体消隐结果。
+
+蓝色立方体表面不同朝向具有不同明暗和高光，提供三维深度线索。
 
 <!-- page: 8 -->
 
@@ -159,9 +163,9 @@ C
 
 8
 
-![image](assets/computer-graphics-008/image-011.jpeg)
 
-![image](assets/computer-graphics-008/image-012.jpeg)
+
+青蛙实物图与局部低多边形网格叠加，说明三维建模可用有限个多边形近似复杂物体表面，在几何精细程度与计算效率间权衡。
 
 <!-- page: 9 -->
 
@@ -253,7 +257,7 @@ Viewport trans.
 
 11
 
-![image](assets/computer-graphics-008/image-013.jpeg)
+由大量相邻三角面构成的三维地形线框：相邻的点、线、面在可见性方面可能具有相似性质，可利用空间相干性提高消隐效率。
 
 <!-- page: 12 -->
 
@@ -267,9 +271,9 @@ Viewport trans.
 
 12
 
-![image](assets/computer-graphics-008/image-014.png)
+线消隐输出线框图：杯形曲面模型只显示可见轮廓线和曲面网格；被遮挡的背面边线不显示。
 
-![image](assets/computer-graphics-008/image-015.jpeg)
+面消隐输出着色图：与前图相同的杯形曲面涂为蓝色并显示表面明暗，可见网格形成表面的结构，隐藏面被遮挡。
 
 <!-- page: 13 -->
 
@@ -287,7 +291,7 @@ in object space)
 
 13
 
-![image](assets/computer-graphics-008/image-016.jpeg)
+画家算法的示例场景：多个不同颜色的杯子前后排列并发生遮挡，按由远到近的顺序完成绘制。
 
 <!-- page: 14 -->
 
@@ -329,9 +333,13 @@ in object space)
 
 15
 
-![image](assets/computer-graphics-008/image-017.png)
+![image](../_visuals/3057b473a5462f423d773d3efa0ca1cdb8b02c039143ac79064724fd2744aa8e.png)
 
-![image](assets/computer-graphics-008/image-018.jpeg)
+标注：视点、投影平面、视窗及x、y、z三轴。从视点沿z轴方向观察，橙色圆柱与绿色立方体位于前后不同位置，向同一视窗投影后发生重叠，按沿视线的交点确定可见物体。
+
+
+
+
 
 <!-- page: 16 -->
 
@@ -715,7 +723,11 @@ Z
 
 19
 
-![image](assets/computer-graphics-008/image-019.png)
+![image](../_visuals/8ef5fca63ee87d3b7a738b897d27255e037dbfa615fef698b751dc53122728be.png)
+
+黄色、灰色三角形形成重叠，矩形框表示待处理的屏幕区域；区域内需逐像素判断图元覆盖并处理前后关系。
+
+
 
 <!-- page: 20 -->
 
@@ -741,7 +753,16 @@ b)如果𝑧(𝑥, 𝑦) < 𝑧𝑏𝑢𝑓𝑓𝑒𝑟(𝑥, 𝑦)，那么
 
 20
 
-![image](assets/computer-graphics-008/image-020.jpeg)
+
+
+Visualising the z-buffer — N Stewart, RMIT SCSIT, 14th January 2002。
+1. Frame Buffer Initialisation（初始化帧缓冲区）。
+2. Rasterise first object（光栅化第一个物体）。
+3. Update RGB and z-buffer（更新RGB及Z缓冲）。
+4. Rasterise second object（光栅化第二个物体）。
+5. Update RGB and z-buffer using z-less test（使用z值比较测试更新RGB和Z缓冲）。
+
+
 
 <!-- page: 21 -->
 
@@ -789,9 +810,13 @@ fBuffer(x,y) = polygon’s color;
 
 22
 
-![image](assets/computer-graphics-008/image-021.jpeg)
+二维颜色缓冲示例：多个人像前后叠加时，近处人像遮住远处人像的部分区域，最终每个像素显示可见人像的颜色。
 
-![image](assets/computer-graphics-008/image-022.jpeg)
+![image](../_visuals/585e4d1ec841dc4c2bdcfa3cdc85dea4ab4ff754ed550fae5c92d8040f4bb93f.jpg)
+
+左图为颜色缓冲：四颗彩色球前后排列于地面，带阴影和颜色；右图为深度缓冲：同一几何场景用不同灰阶表示深度，近处球更亮，远处球更暗，背景为黑色。
+
+
 
 <!-- page: 23 -->
 
@@ -835,7 +860,11 @@ Maximum / minimum)
 
 24
 
-![image](assets/computer-graphics-008/image-023.jpeg)
+![image](../_visuals/585e4d1ec841dc4c2bdcfa3cdc85dea4ab4ff754ed550fae5c92d8040f4bb93f.jpg)
+
+左图为颜色缓冲：四颗彩色球前后排列于地面，带阴影和颜色；右图为深度缓冲：同一几何场景用不同灰阶表示深度，近处球更亮，远处球更暗，背景为黑色。
+
+
 
 <!-- page: 25 -->
 
@@ -855,7 +884,7 @@ Z-buffer算法的优缺点
 
 25
 
-![image](assets/computer-graphics-008/image-024.jpeg)
+透明物体示例：玻璃板前后景物同时可见，简单Z-buffer仅显示最近表面的颜色，难以直接处理透明物体；需考虑颜色混合。
 
 <!-- page: 26 -->
 
@@ -871,9 +900,9 @@ of Utah, 1974.
 
 26
 
-![image](assets/computer-graphics-008/image-025.jpeg)
+A SUBDIVISION ALGORITHM FOR COMPUTER DISPLAY OF CURVED SURFACES — EDWIN EARL CATMULL.
 
-![image](assets/computer-graphics-008/image-026.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -908,7 +937,11 @@ Agenda
 
 28
 
-![image](assets/computer-graphics-008/image-027.png)
+![image](../_visuals/3057b473a5462f423d773d3efa0ca1cdb8b02c039143ac79064724fd2744aa8e.png)
+
+标注：视点、投影平面、视窗及x、y、z三轴。从视点沿z轴方向观察，橙色圆柱与绿色立方体位于前后不同位置，向同一视窗投影后发生重叠，按沿视线的交点确定可见物体。
+
+
 
 <!-- page: 29 -->
 
@@ -927,7 +960,11 @@ Agenda
 
 29
 
-![image](assets/computer-graphics-008/image-028.png)
+![image](../_visuals/3057b473a5462f423d773d3efa0ca1cdb8b02c039143ac79064724fd2744aa8e.png)
+
+标注：视点、投影平面、视窗及x、y、z三轴。从视点沿z轴方向观察，橙色圆柱与绿色立方体位于前后不同位置，向同一视窗投影后发生重叠，按沿视线的交点确定可见物体。
+
+
 
 <!-- page: 30 -->
 
@@ -986,9 +1023,9 @@ NV0:   可见
 
 31
 
-![image](assets/computer-graphics-008/image-029.png)
+背面剔除示意：N为多边形外法向，V为由表面指向视点的向量。三种情况：$\theta>90^\circ$ 时 $N\cdot V<0$；$\theta=90^\circ$ 时 $N\cdot V=0$；$\theta<90^\circ$ 时 $N\cdot V>0$。
 
-![image](assets/computer-graphics-008/image-030.jpeg)
+背面剔除示例：灰白色奶牛模型由多边形面片组成，观察者看到朝向视点的表面。模型的外形与部分棱面明暗变化均可辨认。
 
 <!-- page: 32 -->
 
@@ -1002,7 +1039,11 @@ NV0:   可见
 
 32
 
-![image](assets/computer-graphics-008/image-031.png)
+![image](../_visuals/d4627fd6cdc5ebce4e6029b32e9d714ef78b4f225c3b2187bc43c81ed49dd21a.png)
+
+背面剔除不能完整处理遮挡关系：左图由阶梯状堆叠方块线框构成，右图为其面渲染效果。中间的蓝、绿色表面虽然朝向观察者，仍可能被前面的方块遮挡，因此仅需判断面朝向的简单背面剔除不能实现完全消隐。
+
+
 
 <!-- page: 33 -->
 
@@ -1064,7 +1105,7 @@ Agenda
 
 35
 
-![image](assets/computer-graphics-008/image-032.jpeg)
+Painter's algorithm（油画家算法）按从远至近顺序覆盖绘制：第一步绘制远处雪山，第二步绘制中景的绿色丘陵和草地，第三步绘制近景树木；后绘制的近处物体覆盖远处物体。
 
 <!-- page: 36 -->
 
@@ -1074,7 +1115,7 @@ Agenda
 
 36
 
-![image](assets/computer-graphics-008/image-033.jpeg)
+深度排序示例：红、绿、蓝、黄、紫等彩色多边形分别相互重叠，中央以不同多边形拼接/覆盖构成组合；算法要确定它们之间的遮挡关系。
 
 <!-- page: 37 -->
 
@@ -1372,7 +1413,7 @@ x
 
 44
 
-![image](assets/computer-graphics-008/image-034.jpeg)
+飞行模拟应用示例：驾驶舱有仪表板、座椅和窗外显示画面；飞行时视点持续变化，因此需实时更新三维场景遮挡关系。
 
 <!-- page: 45 -->
 
@@ -1434,11 +1475,11 @@ shaded picture problem. Proceedings of the ACM, 1973.
 
 47
 
-![image](assets/computer-graphics-008/image-035.jpeg)
+BSP空间分割示例：plane 0 为竖直线，划分左右区域。左区域由水平 plane 1a 再分为上B（棕色星形）与下A（绿色椭圆）。右区域由水平 plane 1b 分成下C和上方区域；上方再由竖直 plane 2 切成D（紫红不规则形状）和E（黄色三角形）。C区域包含橙色长方形及E三角形跨越 plane 1b 的下部。
 
-![image](assets/computer-graphics-008/image-036.jpeg)
+BSP树：根0→左1a、右1b；1a→叶A、B；1b→叶C、内部节点2；2→叶D、E。叶A含绿色椭圆；B含棕色星形；C含橙色长方形及三角形被切出的部分；D含紫红色不规则图形；E含黄色三角形其余部分。
 
-![image](assets/computer-graphics-008/image-037.jpeg)
+背面剔除示例：灰白色奶牛模型由多边形面片组成，观察者看到朝向视点的表面。模型的外形与部分棱面明暗变化均可辨认。
 
 <!-- page: 48 -->
 
@@ -1472,9 +1513,13 @@ Tree Structures.” ACM Computer Graphics, pp 124–133. July 1980.
 
 49
 
-![image](assets/computer-graphics-008/image-038.png)
+![image](../_visuals/0ac65d78ce23415df28b0a864930f4a5b282b7dfe596094f710587708995ccc4.png)
 
-![image](assets/computer-graphics-008/image-039.png)
+BSP树生成示例：箭头表示多边形正侧。选择斜线段1作为分割平面；2位于其正侧，3和5位于负侧，水平线段4被延长的分割线1剖分为4a（正侧）与4b（负侧）。
+
+
+
+BSP初步分割：以1为根；正侧（+）子集合为{2,4a}，负侧（−）子集合为{3,4b,5}。
 
 <!-- page: 50 -->
 
@@ -1489,9 +1534,9 @@ Tree Structures.” ACM Computer Graphics, pp 124–133. July 1980.
 
 50
 
-![image](assets/computer-graphics-008/image-040.png)
+BSP树：根1的正侧（+）子节点为2，负侧（−）为3；2的正侧为叶4a；3的正侧为叶4b、负侧为叶5。
 
-![image](assets/computer-graphics-008/image-041.png)
+进一步BSP分割示意：保留线段1将4分为4a、4b的切分线；线段2向其两端延长形成左子树分割线；线段3向左右延长形成右子树分割线。4a位于2的正侧；4b位于3的正侧，5位于3的负侧。
 
 <!-- page: 51 -->
 
@@ -1552,11 +1597,15 @@ Tree Structures.” ACM Computer Graphics, pp 124–133. July 1980.
 
 52
 
-![image](assets/computer-graphics-008/image-042.png)
+![image](../_visuals/b9aa45f2587389283fcd1962da0e344010332d09f3a009853d212aa19ed5670e.png)
 
-![image](assets/computer-graphics-008/image-043.png)
+另一种BSP树生成方式：选线段3为根分割平面，其延长线将线段1剖分为1a、1b。根3的正侧（+）为4，负侧（−）为1a；4的负侧为叶1b；1a的正侧为叶2、负侧为叶5。
 
-![image](assets/computer-graphics-008/image-044.png)
+
+
+采用线段1为首个分割平面：其斜向延长线将4切为4a与4b；随后用线段2和3延长线分别对两侧空间递归切分。
+
+根1：正侧（+）→2，负侧（−）→3。节点2：正侧（+）→4a。节点3：正侧（+）→4b，负侧（−）→5。
 
 <!-- page: 53 -->
 
@@ -1606,9 +1655,9 @@ CombineBSPTree(PositiveBranch, PartitionPolygon, NegativeBranch);
 
 54
 
-![image](assets/computer-graphics-008/image-045.png)
+以3为根时，沿线段3的虚线延长线将线段1分成1a（负侧）和1b（正侧）；线段4位于3的正侧；线段2和5分居1a所在分割线的两侧。
 
-![image](assets/computer-graphics-008/image-046.png)
+根3的正侧（+）→4、负侧（−）→1a；4的负侧（−）→1b；1a的正侧（+）→2、负侧（−）→5。
 
 <!-- page: 55 -->
 
@@ -1633,9 +1682,9 @@ showBSP(back subtree of T);
 
 55
 
-![image](assets/computer-graphics-008/image-047.png)
+根1的BSP空间分割示意：1将4分成4a和4b，2和3的虚线延长线进一步分割根1的正、负子空间；随后可依据观察点在各分割面正侧或负侧决定递归遍历次序。
 
-![image](assets/computer-graphics-008/image-048.png)
+根1：正侧（+）子节点2，负侧（−）子节点3；节点2的正侧→4a；节点3的正侧→4b、负侧→5。
 
 <!-- page: 56 -->
 
@@ -1663,7 +1712,7 @@ Academic Award of the National Computer Graphics Association.
 
 56
 
-![image](assets/computer-graphics-008/image-049.jpeg)
+
 
 <!-- page: 57 -->
 

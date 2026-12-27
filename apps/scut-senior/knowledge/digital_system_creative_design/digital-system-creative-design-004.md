@@ -720,7 +720,28 @@ main(cfg)
 
 并在当前目录下生成ckpt文件夹，里面保存有训练模型文件yolov3-70_15.ckpt 。​
 
-![image](assets/digital-system-creative-design-004/image-001.png)
+
+
+```text
+Start create dataset!
+The mindrecord file had exists!
+The epoch size: 15
+Create dataset done!
+Start train YOLOv3, the first epoch will be slower because of the graph compilation.
+```
+日志显示2022-11-21 10:40:01至10:40:02期间反复出现DEVICE警告：`support int64, reduce precision from int64 to int32.`（同类重复警告共12次，日志的文件路径被截图右侧截断）。10:40:38.915377另有数据管线警告：`batch of data from dataset pipeline, which might result 'GetNext' timeout problem.`
+
+| epoch | step | loss |
+|---:|---:|---:|
+| 10 | 15 | 229.93710327148438 |
+| 20 | 15 | 155.15582275390625 |
+| 30 | 15 | 94.1351318359375 |
+| 40 | 15 | 80.75923919677734 |
+| 50 | 15 | 64.22588348388672 |
+| 60 | 15 | 57.5994873046875 |
+| 70 | 15 | 52.01573181152344 |
+
+
 
 <!-- page: 7 -->
 
@@ -1390,7 +1411,19 @@ mask_detection.rar
 
 附录2.yolov3网络结构​
 
-![image](assets/digital-system-creative-design-004/image-002.jpeg)
+![必要图示](../_visuals/9aa6208367b0c0e904d41783967f5cc064437f52ef5cacbe401dede37d09db2f.png)
+
+```text
+The mindrecord file had exists!
+Start Eval!
+Load Checkpoint!
+========================================
+total images num: 8
+Processing, please wait a moment.
+```
+下方两幅室外行人照片为检测结果（保留子图区）：两图纵轴为像素位置0～1000、横轴约0～1750；红色矩形框标出检测目标，蓝色文字标出相应分类/置信度。第一图有数名近处行人，第二图为校园道路入口处的多名行人。具体检测框位置和真实效果为模型结果的关键视觉证据。
+
+
 
 <!-- page: 12 -->
 
@@ -1420,7 +1453,29 @@ YOLOv3相比YOLOv2最大的改进点在于借鉴了SSD的多尺度判别，即�
 
 图再经过上采样和52 x 52的特征图拼接。​
 
-![image](assets/digital-system-creative-design-004/image-003.jpeg)
+
+
+YOLOv3结构示意，start→输入层→卷积层→残差网络进行特征提取。主干网络Darknet-53依次经过：
+
+| 层 | 输出形状 |
+|---|---|
+| Inputs | (batch_size,416,416,3) |
+| Conv2D 32×3×3 | (batch_size,416,416,32) |
+| Residual Block 1×64 | (batch_size,208,208,64) |
+| Residual Block 2×128 | (batch_size,104,104,128) |
+| Residual Block 8×256 | (batch_size,52,52,256) |
+| Residual Block 8×512 | (batch_size,26,26,512) |
+| Residual Block 4×1024 | (batch_size,13,13,1024) |
+
+三组预测路径：
+
+1. 13×13×1024主干特征→Conv2D Block 5L 1024（batch_size,13,13,1024）→Conv2D 3×3+Conv2D 1×1，输出(batch_size,13,13,75)。
+2. 上述13×13卷积块特征→Conv2D+UpSampling2D（batch_size,26,26,256），与26×26×512主干特征通过Concat合并成(batch_size,26,26,768)→Conv2D Block 5L 256（batch_size,26,26,256）→Conv2D 3×3+Conv2D 1×1，输出(batch_size,26,26,75)。
+3. 26×26卷积块特征→Conv2D+UpSampling2D（batch_size,52,52,128），与52×52×256主干特征通过Concat合并成(batch_size,52,52,384)→Conv2D Block 5L 128（batch_size,52,52,128）→Conv2D 3×3+Conv2D 1×1，输出(batch_size,52,52,75)。
+
+最后得出的三个预测结果分别为52×52×75、26×26×75、13×13×75。
+
+
 
 <!-- page: 13 -->
 

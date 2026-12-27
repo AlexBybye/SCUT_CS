@@ -10,4 +10,14 @@ locator_type: none
 
 # 期末题目构成
 
-![page-001.png](assets/computer-networks-002/page-001.png)
+
+
+## 期末考试题型
+
+期末考试题型和构成：
+
+- 选择填空（40%）
+- 判断对错（10%）
+- 计算、综合分析题、简答（50%）
+
+

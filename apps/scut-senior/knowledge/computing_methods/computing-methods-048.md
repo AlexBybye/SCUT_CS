@@ -53,7 +53,7 @@ $"%& 𝑑𝑡=?
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-048/image-001.png)
+函数图像：$y=f(t)=\frac{t^3}{e^t-1}$。横轴t从0到7，纵轴y从0到1.5。曲线从接近0上升，在t约2.8处达峰值约1.42，再逐渐下降；在t=1、2、3、4、5处画出竖线表示分点。
 
 <!-- page: 3 -->
 
@@ -2068,4 +2068,4 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-048/image-002.jpeg)
+

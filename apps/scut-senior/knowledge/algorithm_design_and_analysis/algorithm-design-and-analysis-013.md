@@ -309,7 +309,15 @@ If 𝑇(𝑛) satisfies the following recurrence, then
 
 12
 
-![image](assets/algorithm-design-and-analysis-013/image-001.png)
+
+
+$$\begin{aligned}T(n)&\le T(n_1)+T(n_2)+n\\&\le n_1\lceil\log_2 n_1\rceil+n_2\lceil\log_2 n_2\rceil+n\\&\le n_1\lceil\log_2 n_2\rceil+n_2\lceil\log_2 n_2\rceil+n\\&=n\lceil\log_2 n_2\rceil+n\\&\le n(\lceil\log_2 n\rceil-1)+n\\&=n\lceil\log_2 n\rceil.\end{aligned}$$
+
+右侧理由：
+$$\begin{aligned}n_2&=\lceil n/2\rceil\\&\le\left\lceil 2^{\lceil\log_2 n\rceil}/2\right\rceil\\&=2^{\lceil\log_2 n\rceil}/2,\end{aligned}$$
+故 $\log_2 n_2\le\lceil\log_2 n\rceil-1$。
+
+
 
 <!-- page: 13 -->
 
@@ -329,7 +337,21 @@ power of 2
 
 13
 
-![image](assets/algorithm-design-and-analysis-013/image-002.png)
+
+
+根节点 $T(n)$，每个节点递归分成两个规模减半的子问题，递归树高度为 $\log_2 n$。
+
+| 层 | 子问题 | 每层总开销 |
+|---|---|---|
+| 0 | 1 个 $T(n)$ | $n=n$ |
+| 1 | 2 个 $T(n/2)$ | $2(n/2)=n$ |
+| 2 | 4 个 $T(n/4)$ | $4(n/4)=n$ |
+| 3 | 8 个 $T(n/8)$ | $8(n/8)=n$ |
+| … | … | … |
+
+图中求和结果：$T(n)=n\log_2 n$。
+
+
 
 <!-- page: 14 -->
 
@@ -541,7 +563,19 @@ Geometric Series
 
 23
 
-![image](assets/algorithm-design-and-analysis-013/image-003.png)
+
+
+**Fact 1.** For $r\ne 1$,
+$$1+r+r^2+r^3+\cdots+r^{k-1}=\frac{1-r^k}{1-r}.$$
+**Fact 2.** For $r=1$,
+$$1+r+r^2+r^3+\cdots+r^{k-1}=k.$$
+**Fact 3.** For $r<1$,
+$$1+r+r^2+r^3+\cdots=\frac{1}{1-r}.$$
+
+面积示意：一个大矩形先以面积 1 的蓝色正方形覆盖左半部分；右侧余下区域继续交替划分为面积 $1/2$、$1/4$、$1/8$、$1/16$、$1/32$ 等更小的矩形，填充同一大矩形。图下结论：
+$$1+1/2+1/4+1/8+\cdots=2.$$
+
+
 
 <!-- page: 24 -->
 

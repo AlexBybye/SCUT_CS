@@ -20,13 +20,13 @@ locator_type: page
 
 陈伟能
 
-![image](assets/swarm-intelligence-008/image-001.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-002.jpeg)
 
-![image](assets/swarm-intelligence-008/image-003.jpeg)
 
-![image](assets/swarm-intelligence-008/image-004.jpeg)
+
+
+
 
 <!-- page: 2 -->
 
@@ -37,7 +37,7 @@ Outline
 
 三、强化学习与多智能体强化学习
 
-![image](assets/swarm-intelligence-008/image-005.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 3 -->
 
@@ -48,11 +48,11 @@ Outline
 
 3
 
-![image](assets/swarm-intelligence-008/image-006.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-007.png)
 
-![image](assets/swarm-intelligence-008/image-008.jpeg)
+
+
 
 <!-- page: 4 -->
 
@@ -75,11 +75,11 @@ Agent与环境的交互：感知环境，通过执行动作作用于环境。
 环境
 智能体
 
-![image](assets/swarm-intelligence-008/image-009.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-010.jpeg)
+自然环境示意：山脉、草地、湖泊和植被。
 
-![image](assets/swarm-intelligence-008/image-011.jpeg)
+卡通机器人示意。
 
 <!-- page: 5 -->
 
@@ -108,15 +108,15 @@ Agent应该能够在交互过程中逐步适应环境，自主学习，自主进
 
 5
 
-![image](assets/swarm-intelligence-008/image-012.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-013.jpeg)
+自主性
 
-![image](assets/swarm-intelligence-008/image-014.jpeg)
+反应性
 
-![image](assets/swarm-intelligence-008/image-015.jpeg)
+社会性
 
-![image](assets/swarm-intelligence-008/image-016.jpeg)
+进化性
 
 <!-- page: 6 -->
 
@@ -142,9 +142,9 @@ Agent程序，并把执行的结果传送到效应
 
 6
 
-![image](assets/swarm-intelligence-008/image-017.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-018.jpeg)
+卡通机器人示意。
 
 <!-- page: 7 -->
 
@@ -156,9 +156,15 @@ Agent程序，并把执行的结果传送到效应
 
 7
 
-![image](assets/swarm-intelligence-008/image-019.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-020.png)
+
+
+Agent 内部：条件-作用规则、作用决策、世界现状、执行器、传感器。环境在 Agent 虚线边界之外。
+
+条件-作用规则 → 作用决策；作用决策 → 世界现状 → 传感器；作用决策 → 执行器 → 环境 → 传感器。
+
+
 
 <!-- page: 8 -->
 
@@ -171,9 +177,15 @@ Agent程序，并把执行的结果传送到效应
 
 8
 
-![image](assets/swarm-intelligence-008/image-021.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-022.png)
+
+
+Agent 内部：目标、知识库、状态、作用决策、规划、信息融合、执行器、传感器；环境在 Agent 虚线边界之外。
+
+目标→作用决策；知识库→规划；状态→信息融合。信息融合→规划→作用决策→执行器→环境→传感器→信息融合。
+
+
 
 <!-- page: 9 -->
 
@@ -186,9 +198,23 @@ Agent程序，并把执行的结果传送到效应
 
 9
 
-![image](assets/swarm-intelligence-008/image-023.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-024.png)
+
+
+Agent 内部：通信、决策生成、规划、建模、执行器、反射、感知器；Agent 外部：环境、其他Agent。
+
+- 其他Agent ↔ 通信
+- 通信 ↔ 决策生成（协作与协商）
+- 决策生成 → 规划
+- 建模 → 决策生成（预测）
+- 决策生成 → 执行器（请求/应答信息）
+- 感知器 → 建模（一般情况）
+- 感知器 → 反射（紧急和简单情况）
+- 反射 → 执行器（动作）
+- 执行器 → 环境 → 感知器
+
+
 
 <!-- page: 10 -->
 
@@ -212,15 +238,15 @@ Agent程序，并把执行的结果传送到效应
 
 10
 
-![image](assets/swarm-intelligence-008/image-025.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-026.jpeg)
+自主性
 
-![image](assets/swarm-intelligence-008/image-027.jpeg)
+分布式
 
-![image](assets/swarm-intelligence-008/image-028.jpeg)
+协调性
 
-![image](assets/swarm-intelligence-008/image-029.jpeg)
+异构性
 
 <!-- page: 11 -->
 
@@ -264,15 +290,15 @@ Belief
 
 11
 
-![image](assets/swarm-intelligence-008/image-030.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-031.jpeg)
+信念
 
-![image](assets/swarm-intelligence-008/image-032.jpeg)
+Belief
 
-![image](assets/swarm-intelligence-008/image-033.jpeg)
+Desire
 
-![image](assets/swarm-intelligence-008/image-034.jpeg)
+Intention
 
 <!-- page: 12 -->
 
@@ -287,9 +313,9 @@ Belief
 
 12
 
-![image](assets/swarm-intelligence-008/image-035.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-036.jpeg)
+卡通机器人示意。
 
 <!-- page: 13 -->
 
@@ -324,9 +350,9 @@ Belief
 
 13
 
-![image](assets/swarm-intelligence-008/image-037.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-038.jpeg)
+卡通机器人示意。
 
 <!-- page: 14 -->
 
@@ -338,11 +364,11 @@ Belief
 
 14
 
-![image](assets/swarm-intelligence-008/image-039.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-040.jpeg)
+卡通机器人示意。
 
-![image](assets/swarm-intelligence-008/image-041.jpeg)
+自然环境示意：山脉、草地、湖泊和植被。
 
 <!-- page: 15 -->
 
@@ -371,9 +397,9 @@ Belief
 
 15
 
-![image](assets/swarm-intelligence-008/image-042.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-043.jpeg)
+卡通机器人示意。
 
 <!-- page: 16 -->
 
@@ -384,7 +410,7 @@ Outline
 
 三、强化学习与多智能体强化学习
 
-![image](assets/swarm-intelligence-008/image-044.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 17 -->
 
@@ -408,7 +434,7 @@ l 活锁指多个Agent不断工作却无任何进展。
 
 17
 
-![image](assets/swarm-intelligence-008/image-045.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 18 -->
 
@@ -428,9 +454,9 @@ l 特别适用于环境和任务相对固定、动态行为集可预计和
 
 18
 
-![image](assets/swarm-intelligence-008/image-046.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-047.jpeg)
+卡通机器人示意。
 
 <!-- page: 19 -->
 
@@ -453,13 +479,13 @@ l 特别适用于环境和任务相对固定、动态行为集可预计和
 
 19
 
-![image](assets/swarm-intelligence-008/image-048.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-049.png)
 
-![image](assets/swarm-intelligence-008/image-050.jpeg)
 
-![image](assets/swarm-intelligence-008/image-051.jpeg)
+优势
+
+缺点
 
 <!-- page: 20 -->
 
@@ -493,9 +519,9 @@ l 特别适用于环境和任务相对固定、动态行为集可预计和
 
 20
 
-![image](assets/swarm-intelligence-008/image-052.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-053.jpeg)
+卡通机器人示意。
 
 <!-- page: 21 -->
 
@@ -518,13 +544,13 @@ l 特别适用于环境和任务相对固定、动态行为集可预计和
 
 21
 
-![image](assets/swarm-intelligence-008/image-054.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-055.jpeg)
+优势
 
-![image](assets/swarm-intelligence-008/image-056.jpeg)
+缺点
 
-![image](assets/swarm-intelligence-008/image-057.jpeg)
+5G CLOUD / MasterLink 示意：智能化生产线，工厂生产设备、机器与云端网络相连，屏幕展示生产管理数据和状态。
 
 <!-- page: 22 -->
 
@@ -548,9 +574,9 @@ Agent
 
 22
 
-![image](assets/swarm-intelligence-008/image-058.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-059.jpeg)
+卡通机器人示意。
 
 <!-- page: 23 -->
 
@@ -575,13 +601,13 @@ AlphaGO围棋Agent
 
 23
 
-![image](assets/swarm-intelligence-008/image-060.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-061.jpeg)
+优势
 
-![image](assets/swarm-intelligence-008/image-062.jpeg)
+缺点
 
-![image](assets/swarm-intelligence-008/image-063.jpeg)
+AlphaGo：机器人与人类棋手面对面进行围棋对弈的示意插画。
 
 <!-- page: 24 -->
 
@@ -600,11 +626,11 @@ AlphaGO围棋Agent
 
 24
 
-![image](assets/swarm-intelligence-008/image-064.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-065.jpeg)
+卡通机器人示意。
 
-![image](assets/swarm-intelligence-008/image-066.jpeg)
+自然环境示意：山脉、草地、湖泊和植被。
 
 <!-- page: 25 -->
 
@@ -626,13 +652,13 @@ AlphaGO围棋Agent
 
 25
 
-![image](assets/swarm-intelligence-008/image-067.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-068.jpeg)
+优势
 
-![image](assets/swarm-intelligence-008/image-069.jpeg)
+缺点
 
-![image](assets/swarm-intelligence-008/image-070.jpeg)
+道路交通信号照片：独立左转红灯、直行绿灯、右转绿灯；倒计时37，蓝色标志“待转区”；远处限速40。
 
 <!-- page: 26 -->
 
@@ -660,7 +686,7 @@ AlphaGO围棋Agent
 
 26
 
-![image](assets/swarm-intelligence-008/image-071.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 27 -->
 
@@ -701,9 +727,15 @@ min
 
 27
 
-![image](assets/swarm-intelligence-008/image-072.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-073.jpeg)
+
+
+无向网络图：节点1至7分别标注 $(f_1,x),(f_2,x),(f_3,x),(f_4,x),(f_5,x),(f_6,x),(f_7,x)$。
+
+边集合：1–2，1–5，1–7，2–3，2–5，2–7，3–4，4–5，4–6，5–6，6–7。
+
+
 
 <!-- page: 28 -->
 
@@ -744,7 +776,7 @@ min
 
 28
 
-![image](assets/swarm-intelligence-008/image-074.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 29 -->
 
@@ -774,9 +806,9 @@ Agent j 在k步的结果
 求解次梯度
 更新解
 
-![image](assets/swarm-intelligence-008/image-075.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-076.jpeg)
+$$x_{(i)}^{k+1}=\sum_{j=1}^n w_{ij}x_{(j)}^k-\alpha_k\nabla f_i(x_{(i)}^k)$$
 
 <!-- page: 30 -->
 
@@ -796,15 +828,21 @@ Agent j 在k步的结果
 步⻓太⼩，收敛慢
 步⻓太⼤，错过最优点
 
-![image](assets/swarm-intelligence-008/image-077.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-078.png)
+$$x_{k+1}=x_k-t_k\nabla f(x_k),\quad k=0,1,\ldots$$
 
-![image](assets/swarm-intelligence-008/image-079.jpeg)
 
-![image](assets/swarm-intelligence-008/image-080.jpeg)
 
-![image](assets/swarm-intelligence-008/image-081.jpeg)
+1. $f$ convex 且可导，$\operatorname{dom}f=\mathbb{R}^n$
+2. $\nabla f$ 关于2范数 L-Lipschitz continuous
+3. 最优解有限且可取
+
+
+
+蓝色曲线 $f(y)$ 在蓝点 $(x,f(x))$ 处与倾斜红色虚线相切；另有红色上凸开口向上的抛物线状近似曲线，在该点附近与蓝线重合，远离时高于蓝线。
+
+两幅双谷目标函数示意。左图从左上开始，多个红色迭代点逐渐下降到第一个蓝色谷底（局部/图示较深最小点）；右图从左坡红点跨越中间谷峰，沿黑箭头跳到第二谷右侧红点，错过第一谷的蓝色最小点。说明下降步长不适当可能越过较优谷底。
 
 <!-- page: 31 -->
 
@@ -817,17 +855,27 @@ Agent j 在k步的结果
 
 次梯度g实际上也是下水平集的一个支撑超平面
 
-![image](assets/swarm-intelligence-008/image-082.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-083.jpeg)
+$$\partial f(x)=\{g\mid f(y)\ge f(x)+g^T(y-x),\ \forall y\in\operatorname{dom}f\}$$
 
-![image](assets/swarm-intelligence-008/image-084.jpeg)
+蓝色凸函数曲线，点 $(x,f(x))$ 处红色直线与曲线相切，红箭头垂直于切线指向右下，标记法向量 $\begin{bmatrix}\nabla f(x)\\-1\end{bmatrix}$。
 
-![image](assets/swarm-intelligence-008/image-085.png)
+蓝色凸函数 $f(y)$ 在 $x_1$ 有折角，在 $x_2$ 光滑。过 $x_1$ 的两条红色支撑直线为 $f(x_1)+g_1^T(y-x_1)$ 和 $f(x_1)+g_2^T(y-x_1)$，斜率不同而均不高于函数；在 $x_2$ 红色切线为 $f(x_2)+g_3^T(y-x_2)$。
 
-![image](assets/swarm-intelligence-008/image-086.jpeg)
 
-![image](assets/swarm-intelligence-008/image-087.png)
+
+对于任意的下水平集 $\{y\mid f(y)\le f(x)\}$，都有
+$$f(y)\le f(x)\Longrightarrow g^T(y-x)\le0$$
+
+
+
+
+
+次梯度下降的一般形式为
+$$x^{(k)}=x^{(k-1)}-t_kg^{(k-1)},\quad k=1,2,\ldots\quad g\in\partial f(x^{(k-1)})$$
+
+
 
 <!-- page: 32 -->
 
@@ -842,13 +890,32 @@ https://epubs.siam.org/doi/abs/10.1137/14096668X）
 
 较慢，EXTRA可以在固定步⻓下精确收敛到最优
 
-![image](assets/swarm-intelligence-008/image-088.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-089.png)
 
-![image](assets/swarm-intelligence-008/image-090.jpeg)
 
-![image](assets/swarm-intelligence-008/image-091.png)
+EXTRA的迭代过程为：
+$$\begin{aligned}
+\mathbf{x}^{k+2}&=W\mathbf{x}^{k+1}-\alpha\nabla\mathbf{f}(\mathbf{x}^{k+1}),\\
+\mathbf{x}^{k+1}&=\widetilde W\mathbf{x}^{k}-\alpha\nabla\mathbf{f}(\mathbf{x}^{k}),
+\end{aligned}\tag{4}$$
+其中 $\widetilde W=\frac{I+W}{2}$
+
+
+
+
+
+ALGORITHM 1. EXTRA.
+Choose $\alpha>0$ and mixing matrices $W\in\mathbb{R}^{n\times n}$ and $\widetilde W\in\mathbb{R}^{n\times n}$;
+Pick any $\mathbf{x}^0\in\mathbb{R}^{n\times p}$;
+1. $\mathbf{x}^1\leftarrow W\mathbf{x}^0-\alpha\nabla\mathbf{f}(\mathbf{x}^0)$;
+2. **for** $k=0,1,\ldots$ **do**
+   $$\mathbf{x}^{k+2}\leftarrow(I+W)\mathbf{x}^{k+1}-\widetilde W\mathbf{x}^k-\alpha[\nabla\mathbf{f}(\mathbf{x}^{k+1})-\nabla\mathbf{f}(\mathbf{x}^k)];$$
+   **end for**
+
+
+
+$$\mathbf{x}^{k+2}-\mathbf{x}^{k+1}=W\mathbf{x}^{k+1}-\widetilde W\mathbf{x}^{k}-\alpha\nabla\mathbf{f}(\mathbf{x}^{k+1})+\alpha\nabla\mathbf{f}(\mathbf{x}^{k})$$
 
 <!-- page: 33 -->
 
@@ -896,9 +963,9 @@ v! = 𝜑𝑟'𝑣! + 5
 
 将现有理论优势互补，提出多智能体系统下新型粒子群学习机制
 
-![image](assets/swarm-intelligence-008/image-092.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-093.png)
+四个智能体 Agent 1: $f_1$、Agent 2: $f_2$、Agent 3: $f_3$、Agent 4: $f_4$。每个Agent $i$ 含个体 $p_{i,1},p_{i,2},p_{i,3},\ldots,p_{i,m}$ 纵向排列。红色竖直双向虚线标 Internal Learning，代表同一Agent内学习；黑色横向和斜向双箭头标 External Learning，代表Agent间相同个体编号的连接。图中Agent连接环为1↔2↔3↔4↔1，各个体编号1、2、3、…、m在相邻Agent间对应连接；不同个体编号的横向学习层分别用不同浅色带突出。
 
 <!-- page: 34 -->
 
@@ -917,13 +984,35 @@ v! = 𝜑𝑟'𝑣! + 5
 34
 在两种基本情形下，算法的系统共识得到理论保证
 
-![image](assets/swarm-intelligence-008/image-094.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-095.png)
 
-![image](assets/swarm-intelligence-008/image-096.png)
 
-![image](assets/swarm-intelligence-008/image-097.png)
+## IV. PROOF OF CONSENSUS
+In this section, we give a theoretical analysis of the system consensus of MASOIE. In distributed optimization, it is important and necessary for a multi-agent system to reach a consensus about solutions. Therefore, a population-based distributed optimization algorithm not only requires the population of each agent converges (that is, $x^*_{i,a}=x^*_{i,b}\ \forall 1\le a,b\le\|\mathcal{P}\|$), but also requires all agents have a same solution finally (that is, $x^*_{i,a}=x^*_{j,a}\ \forall1\le i,j\le n$). In the following analysis, we discuss the deterministic implementation of MASOIE, where $r_1,r_2,r_3$ and $r_4$ is set to their expected value $\frac12$. Besides, $\phi$ and $\varphi$ are set to 1.
+
+1) Theorem 1: Given a connected graph $G=<V,E>$ and a stochastic matrix $W$, where $W_{i,j}>0$ if $(i,j)\in E$ or $i=j$. When internal learning is performed once per iteration in the deterministic implementation of MASOIE, the distributed system can finally reach a consensus on the solution.
+
+
+
+
+
+$$V_i(t+1)=\frac12 WV_i(t)+\frac12(W-I)(M_i(t)+N_i(t))$$
+$$X_i(t+1)=\frac12(W+I)V_i(t)+\frac12 W(M_i(t)+N_i(t))$$
+
+
+
+
+
+Because $x_1^Tx_1+x_2^Tx_2=1$, let $\cos\theta=\|x_1\|$ and $\sin\theta=\|x_2\|$, then we have:
+$$\begin{aligned}
+\lambda\le\frac14\big[&\sqrt{-8\sin^2\theta\cos^2\theta\cos^2\alpha+(-2+6\sin^2\theta)\cos\theta\sin\theta\cos\alpha+1+3\sin^2\theta}\\
+&+\cos^2\theta+4\cos\theta\sin\theta\cos\alpha\big]
+\end{aligned}\tag{S9}$$
+where $\theta\in[0,\frac{\pi}{2}]$.
+The right-side of the inequality is a function of two variables $\theta$ and $\alpha$. It reaches maximum when $\alpha=0$ and $\theta\approx0.9757$. The maximum value is about 0.9231. Thus, $\lambda<1$.
+
+
 
 <!-- page: 35 -->
 
@@ -949,11 +1038,80 @@ Tai-You Chen, Wei-Neng Chen（通讯作者), et al., “Multi-Agent Swarm Optimi
 and External Learning for Complex Consensus-Based Distributed Optimization”, IEEE Transactions on
 Evolutionary Computation, 2024.
 
-![image](assets/swarm-intelligence-008/image-098.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-099.png)
 
-![image](assets/swarm-intelligence-008/image-100.jpeg)
+
+|Function|Statistic|MASOIE|GFPDO|RGF|DPSO|DA-PSO|
+|---|---|---|---|---|---|---|
+|F1|mean|**6.23E+04**|2.44E+06|4.58E+08|1.42E+07|1.10E+07|
+|F1|median|6.12E+04|2.34E+06|4.50E+08|1.40E+07|9.52E+06|
+|F1|std|7.78E+03|6.97E+05|1.96E+07|4.55E+06|4.39E+06|
+|F1|p-value|-|7.08e-10#|7.08e-10#|7.08e-10#|7.08e-10#|
+|F2|mean|**6.49E+04**|1.57E+07|1.45E+08|1.02E+08|7.02E+07|
+|F2|median|6.18E+04|1.46E+07|1.45E+08|1.04E+08|6.94E+07|
+|F2|std|8.48E+03|7.22E+06|0.00E+00|2.53E+07|8.22E+06|
+|F2|p-value|-|7.08e-10#|4.86e-11#|7.08e-10#|7.08e-10#|
+|F3|mean|**9.70E+03**|2.60E+09|3.57E+07|4.53E+04|4.02E+08|
+|F3|median|9.58E+03|2.53E+09|3.54E+07|4.53E+04|4.06E+08|
+|F3|std|2.36E+03|2.23E+08|7.68E+05|3.64E+02|7.01E+07|
+|F3|p-value|-|7.08e-10#|6.83e-10#|7.08e-10#|7.08e-10#|
+|F4|mean|2.42E+01|**1.56E+01**|2.80E+01|2.93E+02|3.46E+01|
+|F4|median|2.41E+01|1.56E+01|2.79E+01|2.93E+02|3.52E+01|
+|F4|std|1.06E+00|3.50E-01|1.88E+00|0.00E+00|3.15E+00|
+|F4|p-value|-|7.08e-10*|8.20e-09#|4.86e-11#|7.08e-10#|
+|F5|mean|**1.98E+07**|5.39E+08|1.81E+09|3.56E+10|6.52E+08|
+|F5|median|1.97E+07|5.32E+08|1.81E+09|8.52E+09|6.73E+08|
+|F5|std|1.56E+06|3.78E+07|9.19E+06|6.64E+10|1.07E+08|
+|F5|p-value|-|7.08e-10#|7.08e-10#|7.08e-10#|7.08e-10#|
+|F6|mean|**2.09E+06**|2.77E+09|2.98E+09|9.19E+10|1.82E+09|
+|F6|median|1.99E+06|2.84E+09|2.99E+09|7.88E+10|1.80E+09|
+|F6|std|6.27E+05|2.17E+08|2.71E+07|5.54E+10|3.18E+08|
+|F6|p-value|-|7.08e-10#|7.08e-10#|7.08e-10#|7.08e-10#|
+|F7|mean|**1.83E+05**|2.31E+09|2.82E+09|1.83E+11|2.05E+09|
+|F7|median|1.94E+05|2.32E+09|2.82E+09|1.55E+11|1.89E+09|
+|F7|std|7.53E+04|1.75E+08|0.00E+00|6.54E+10|4.62E+08|
+|F7|p-value|-|7.08e-10#|4.86e-11#|7.08e-10#|7.08e-10#|
+|F8|mean|4.50E+07|4.41E+08|1.52E+09|**4.16E+06**|1.51E+09|
+|F8|median|4.49E+07|4.42E+08|1.54E+09|3.92E+06|1.42E+09|
+|F8|std|3.84E+06|2.09E+07|2.55E+08|1.32E+06|5.19E+08|
+|F8|p-value|-|7.08e-10#|7.08e-10#|7.08e-10*|7.08e-10#|
+|F9|mean|**2.02E+05**|3.64E+07|4.46E+07|5.39E+07|3.31E+08|
+|F9|median|2.00E+05|3.50E+07|2.71E+07|5.15E+07|1.93E+08|
+|F9|std|1.93E+04|1.20E+07|5.71E+07|1.15E+07|3.70E+08|
+|F9|p-value|-|7.08e-10#|7.08e-10#|7.08e-10#|7.08e-10#|
+|F10|mean|1.02E+07|2.30E+09|2.46E+09|**2.27E+04**|5.52E+09|
+|F10|median|9.27E+06|2.30E+09|2.42E+09|2.27E+04|5.26E+09|
+|F10|std|3.02E+06|9.69E+07|5.15E+08|1.25E+02|9.95E+08|
+|F10|p-value|-|7.08e-10#|7.08e-10#|7.08e-10*|7.08e-10#|
+|F11|mean|**7.14E+05**|9.28E+12|4.85E+07|6.66E+07|1.30E+08|
+|F11|median|7.06E+05|9.20E+12|4.85E+07|6.50E+07|1.23E+08|
+|F11|std|3.01E+04|1.31E+12|0.00E+00|1.80E+07|4.83E+07|
+|F11|p-value|-|1.42e-09#|9.73e-11#|1.42e-09#|1.42e-09#|
+|F12|mean|**2.00E+04**|4.89E+11|5.05E+08|3.08E+04|3.39E+09|
+|F12|median|1.98E+04|4.89E+11|5.05E+08|3.05E+04|3.49E+09|
+|F12|std|3.25E+03|1.24E+10|2.92E+06|3.08E+02|8.85E+08|
+|F12|p-value|-|1.42e-09#|8.34e-10#|1.41e-09#|1.42e-09#|
+|F13|mean|**2.36E+04**|8.67E+04|1.98E+05|8.25E+05|1.90E+07|
+|F13|median|2.48E+04|8.60E+04|1.96E+05|8.03E+05|1.85E+07|
+|F13|std|4.49E+03|1.17E+04|2.37E+04|7.65E+04|2.25E+06|
+|F13|p-value|-|1.42e-09#|1.42e-09#|1.42e-09#|1.42e-09#|
+|F14|mean|**3.69E+04**|8.54E+07|1.45E+08|3.98E+04|6.69E+06|
+|F14|median|3.69E+04|8.42E+07|1.43E+08|4.00E+04|6.45E+06|
+|F14|std|2.93E+03|6.34E+06|8.47E+06|7.01E+02|1.34E+06|
+|F14|p-value|-|1.42e-09#|1.42e-09#|3.88e-06#|1.42e-09#|
+|F15|mean|**4.21E+04**|1.98E+05|6.16E+05|2.29E+05|2.01E+05|
+|F15|median|4.15E+04|1.97E+05|6.06E+05|2.31E+05|1.98E+05|
+|F15|std|3.87E+03|4.18E+03|6.99E+04|2.70E+04|1.49E+04|
+|F15|p-value|-|1.42e-09#|1.42e-09#|1.42e-09#|1.42e-09#|
+
+
+
+![image](../_visuals/751fa8544fcd24ac45b7fa47ce54ec6724d580ff8b8960af948f47035c64d2eb.jpg)
+
+横轴 Evaluations Numbers，0–800000；纵轴 disagreement，对数刻度约 $10^1,10^{-2},10^{-5},10^{-8},10^{-11},10^{-14}$。图例 ring（红）、grid（蓝）、smallworld（绿）、rand（紫）。grid约260000次评估降至10^-13；ring和rand约400000次，smallworld约780000次达到相近量级。各曲线带浅色波动区域。
+
+
 
 <!-- page: 36 -->
 
@@ -1003,7 +1161,7 @@ Evolutionary Computation, 2024.
 
 设计激励目标引导节点协同优化
 
-![image](assets/swarm-intelligence-008/image-101.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 37 -->
 
@@ -1050,9 +1208,9 @@ Evolutionary Computation, 2024.
 
 适应性调整：只在节点冲突时进行目标激励
 
-![image](assets/swarm-intelligence-008/image-102.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-103.png)
+三条凸曲线：f1 蓝实线、f2 橙实线、F=f1+f2 黄虚线。横轴可见 -150、-100、0。在 -150 和 -100 处分别画蓝虚线竖线；f1两个蓝点均位于下降段，箭头指向右下；f2在 -150 处红点右下箭头，在 -100 处红点邻近自身谷底且向左箭头；总函数F谷底位置在 -100 右侧。表示不同局部函数的梯度方向及联合目标的最小点并不相同。
 
 <!-- page: 38 -->
 
@@ -1070,9 +1228,69 @@ Tai-You Chen, Wei-Neng Chen（通讯作者), et al., “A Multi-Agent Co-evoluti
 Objective for Network-Based Distributed Optimization”, IEEE Transactions on Systems, Man and Cybernetics:
 Systems, 2024.
 
-![image](assets/swarm-intelligence-008/image-104.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-105.png)
+
+
+## Embedded EC: LLSO
+|Function|Statistic|MACPO|MACPO-NC|MAC-CC|MAC-FEA|DPSO|GFPDO|
+|---|---|---|---|---|---|---|---|
+|F1|mean|**1.75E+08**|2.14E+08|4.41E+08|1.16E+09|2.90E+11|8.46E+08|
+|F1|median|1.77E+08|2.05E+08|4.01E+08|1.02E+09|2.90E+11|8.29E+08|
+|F1|std|1.62E+07|3.62E+07|1.74E+08|3.10E+08|1.55E+09|8.46E+07|
+|F1|p-value|-|5.66e-03#|1.24e-05#|2.73e-06#|5.46e-06#|5.46e-06#|
+|F2|mean|**7.65E+05**|9.00E+05|1.25E+07|8.07E+07|1.27E+14|9.43E+06|
+|F2|median|7.64E+05|9.01E+05|1.65E+06|3.88E+07|1.23E+14|9.26E+06|
+|F2|std|6.64E+04|4.72E+04|1.68E+07|1.15E+08|1.60E+13|4.13E+06|
+|F2|p-value|-|3.84e-04#|2.73e-06#|2.73e-06#|5.46e-06#|5.46e-06#|
+|F3|mean|**2.13E+10**|2.31E+10|7.11E+10|1.18E+11|3.07E+12|5.86E+10|
+|F3|median|2.13E+10|2.26E+10|7.21E+10|1.14E+11|3.07E+12|5.83E+10|
+|F3|std|8.53E+08|1.52E+09|4.29E+09|1.36E+10|9.34E+08|4.22E+09|
+|F3|p-value|-|2.29e-03#|2.73e-06#|2.73e-06#|5.37e-06#|5.46e-06#|
+|F4|mean|**2.70E+07**|4.01E+07|8.91E+07|8.43E+09|1.89E+14|4.53E+08|
+|F4|median|2.54E+07|3.62E+07|8.78E+07|2.93E+09|1.89E+14|4.67E+08|
+|F4|std|5.78E+06|1.34E+07|2.58E+07|1.94E+10|4.10E+10|6.74E+07|
+|F4|p-value|-|7.01e-03#|2.73e-06#|2.73e-06#|5.43e-06#|5.46e-06#|
+|F5|mean|6.58E+08|**5.42E+08**|2.17E+09|1.02E+10|1.76E+12|2.11E+10|
+|F5|median|5.34E+08|4.86E+08|1.99E+09|9.83E+09|1.77E+12|2.05E+10|
+|F5|std|3.20E+08|2.15E+08|7.41E+08|1.90E+09|2.67E+10|2.24E+09|
+|F5|p-value|-|2.40E-01|3.86e-06#|2.73e-06#|5.46e-06#|5.46e-06#|
+|F6|mean|2.39E+08|**2.12E+08**|5.91E+09|7.82E+09|4.86E+15|4.00E+10|
+|F6|median|2.17E+08|2.04E+08|4.17E+09|5.42E+09|4.86E+15|3.93E+10|
+|F6|std|7.20E+07|4.75E+07|4.21E+09|7.01E+09|5.60E+10|4.31E+09|
+|F6|p-value|-|1.90E-01|2.73e-06#|2.73e-06#|5.39e-06#|5.46e-06#|
+|w/t/l||-|4/2/0|6/0/0|6/0/0|6/0/0|6/0/0|
+
+## Embedded EC: CSO
+|Function|Statistic|MACPO|MACPO-NC|MAC-CC|MAC-FEA|DPSO|GFPDO|
+|---|---|---|---|---|---|---|---|
+|F1|mean|**3.42E+08**|3.87E+08|1.11E+09|1.83E+09|2.91E+11|2.06E+10|
+|F1|median|3.27E+08|3.76E+08|1.05E+09|1.70E+09|2.91E+11|2.06E+10|
+|F1|std|6.52E+07|9.29E+07|2.53E+08|6.81E+08|2.31E+09|3.15E+09|
+|F1|p-value|-|2.60E-01|9.13e-05#|9.13e-05#|5.46e-06#|5.46e-06#|
+|F2|mean|**1.41E+06**|1.46E+06|1.91E+07|1.43E+08|8.83E+15|2.37E+09|
+|F2|median|1.46E+06|1.47E+06|2.17E+06|6.63E+07|1.40E+14|7.07E+08|
+|F2|std|1.11E+05|1.41E+05|4.99E+07|2.13E+08|3.27E+16|4.34E+09|
+|F2|p-value|-|2.10E-01|6.57e-04#|9.13e-05#|5.46e-06#|5.46e-06#|
+|F3|mean|**2.08E+10**|2.22E+10|6.60E+10|1.55E+11|3.07E+12|1.04E+11|
+|F3|median|2.07E+10|2.22E+10|6.54E+10|1.53E+11|3.07E+12|1.03E+11|
+|F3|std|6.64E+08|1.07E+09|8.87E+09|2.88E+10|1.19E+09|3.92E+09|
+|F3|p-value|-|8.53e-04#|9.13e-05#|9.13e-05#|5.46e-06#|5.46e-06#|
+|F4|mean|**1.02E+08**|1.24E+08|4.98E+08|1.45E+09|1.89E+14|8.62E+09|
+|F4|median|8.95E+07|1.35E+08|4.46E+08|1.49E+09|1.89E+14|7.43E+09|
+|F4|std|2.42E+07|2.37E+07|2.80E+08|4.29E+08|6.90E+11|3.16E+09|
+|F4|p-value|-|3.20e-02#|9.13e-05#|9.13e-05#|5.45e-06#|5.46e-06#|
+|F5|mean|**3.31E+08**|3.97E+08|5.45E+09|2.53E+10|1.78E+12|5.60E+10|
+|F5|median|3.27E+08|3.85E+08|5.81E+09|2.41E+10|1.77E+12|5.57E+10|
+|F5|std|3.51E+07|6.25E+07|1.30E+09|6.79E+09|4.25E+10|3.77E+09|
+|F5|p-value|-|4.55e-03#|9.13e-05#|9.13e-05#|5.46e-06#|5.46e-06#|
+|F6|mean|**1.61E+08**|2.69E+08|4.82E+10|1.23E+11|8.47E+15|5.23E+10|
+|F6|median|1.52E+08|2.41E+08|4.31E+10|1.20E+11|5.16E+15|5.22E+10|
+|F6|std|3.04E+07|1.06E+08|2.35E+10|3.93E+10|9.72E+15|4.16E+09|
+|F6|p-value|-|5.66e-03#|9.13e-05#|9.13e-05#|5.46e-06#|5.46e-06#|
+|w/t/l||-|4/2/0|6/0/0|6/0/0|6/0/0|6/0/0|
+
+
 
 <!-- page: 39 -->
 
@@ -1083,7 +1301,7 @@ Outline
 
 三、强化学习与多智能体强化学习
 
-![image](assets/swarm-intelligence-008/image-106.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 40 -->
 
@@ -1095,11 +1313,11 @@ Outline
 
 40
 
-![image](assets/swarm-intelligence-008/image-107.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-108.jpeg)
+AlphaGo示意图：一台人形机器人与一名棋手相对坐在围棋桌旁，桌上标 AlphaGo，背景为棋盘与黑白棋子。
 
-![image](assets/swarm-intelligence-008/image-109.jpeg)
+海洋馆中驯养海豚从水池跃起表演，训导人员在池边；用于生物学习/强化学习相关概念举例。
 
 <!-- page: 41 -->
 
@@ -1131,15 +1349,15 @@ Outline
 
 41
 
-![image](assets/swarm-intelligence-008/image-110.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-111.jpeg)
+有监督学习
 
-![image](assets/swarm-intelligence-008/image-112.jpeg)
+无监督学习
 
-![image](assets/swarm-intelligence-008/image-113.jpeg)
+半监督学习
 
-![image](assets/swarm-intelligence-008/image-114.jpeg)
+强化学习
 
 <!-- page: 42 -->
 
@@ -1243,7 +1461,7 @@ Tesauro成功将强
 
 42
 
-![image](assets/swarm-intelligence-008/image-115.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 43 -->
 
@@ -1257,15 +1475,19 @@ Tesauro成功将强
 
 自动驾驶
 
-![image](assets/swarm-intelligence-008/image-116.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-117.jpeg)
+![image](../_visuals/a85ddcdd1693834e4b18b9da149b0ebe7a26a33c4b1f251169d409413f4d2946.jpg)
 
-![image](assets/swarm-intelligence-008/image-118.jpeg)
+AlphaStar、MaNa 游戏画面对比，下部以 Raw Observations、Spatial Network Activations 等可见标签展示空间特征激活及预测图。原图分辨率较低，其他小字不清晰。
 
-![image](assets/swarm-intelligence-008/image-119.jpeg)
 
-![image](assets/swarm-intelligence-008/image-120.jpeg)
+
+
+
+
+
+
 
 <!-- page: 44 -->
 
@@ -1285,13 +1507,13 @@ Tesauro成功将强
 回顾：智能体的概念
 强化学习的基本要素
 
-![image](assets/swarm-intelligence-008/image-121.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-122.jpeg)
+自然环境示意：山脉、草地、湖泊和植被。
 
-![image](assets/swarm-intelligence-008/image-123.jpeg)
+卡通机器人示意。
 
-![image](assets/swarm-intelligence-008/image-124.jpeg)
+智能体（Agent）接收状态 $S_t$、奖励 $R_t$，向环境（Environment）发出动作 $A_t$；环境返回下一时刻状态 $S_{t+1}$ 和奖励 $R_{t+1}$，智能体据此继续交互。
 
 <!-- page: 45 -->
 
@@ -1319,9 +1541,9 @@ Tesauro成功将强
 
 定反馈就是Reward
 
-![image](assets/swarm-intelligence-008/image-125.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-126.jpeg)
+智能体（Agent）接收状态 $S_t$、奖励 $R_t$，向环境（Environment）发出动作 $A_t$；环境返回下一时刻状态 $S_{t+1}$ 和奖励 $R_{t+1}$，智能体据此继续交互。
 
 <!-- page: 46 -->
 
@@ -1351,11 +1573,15 @@ Tesauro成功将强
 
 坏变化的反馈
 
-![image](assets/swarm-intelligence-008/image-127.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-128.jpeg)
+智能体（Agent）接收状态 $S_t$、奖励 $R_t$，向环境（Environment）发出动作 $A_t$；环境返回下一时刻状态 $S_{t+1}$ 和奖励 $R_{t+1}$，智能体据此继续交互。
 
-![image](assets/swarm-intelligence-008/image-129.png)
+![image](../_visuals/ba1cbe52261b8db37a116dc2a850480088cb127130ab27a79b1c7fff8d331fe4.png)
+
+黑白棋子分布于围棋格点，作为强化学习环境的棋盘状态例图。
+
+
 
 <!-- page: 47 -->
 
@@ -1385,7 +1611,7 @@ Tesauro成功将强
 
 Action有关，只回溯一步。
 
-![image](assets/swarm-intelligence-008/image-130.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 48 -->
 
@@ -1403,7 +1629,7 @@ Action有关，只回溯一步。
 
 Ø Agent执⾏动作后，会对后续的数据产⽣影响
 
-![image](assets/swarm-intelligence-008/image-131.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 49 -->
 
@@ -1427,7 +1653,7 @@ Action有关，只回溯一步。
 
 Ø 短期回报：智能体着眼于较短期（轨迹）后获得的期望回报 （贪⼼，交易评估）
 
-![image](assets/swarm-intelligence-008/image-132.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 50 -->
 
@@ -1449,9 +1675,9 @@ Action有关，只回溯一步。
 
 给定起始状态分布ρ0 和策略π，⻢尔可夫决策过程中⼀个T步⻓的轨迹的发⽣概率
 
-![image](assets/swarm-intelligence-008/image-133.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-134.png)
+$$p(\tau\mid\pi)=\rho_0(S_0)\prod_{t=0}^{T-1}p(S_{t+1}\mid S_t,A_t)\pi(A_t\mid S_t)$$
 
 <!-- page: 51 -->
 
@@ -1463,7 +1689,7 @@ Action有关，只回溯一步。
 
 Ø 强化学习优化的⽬标是，改进策略，从⽽最⼤化期望回报，即
 
-![image](assets/swarm-intelligence-008/image-135.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 52 -->
 
@@ -1478,11 +1704,11 @@ Action有关，只回溯一步。
 
 例如：评价一个棋局在某状态S下执行下子动作a的价值
 
-![image](assets/swarm-intelligence-008/image-136.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-137.png)
+$$=\mathbb{E}_{A_t\sim\pi(\cdot\mid S_t)}\left[\sum_{t=0}^{\infty}\gamma^tR(S_t,A_t)\mid S_0=s\right]$$
 
-![image](assets/swarm-intelligence-008/image-138.jpeg)
+$$\begin{aligned}Q^\pi(s,a)&=\mathbb{E}_{\tau\sim\pi}[R(\tau)\mid S_0=s,A_0=a]\\&=\mathbb{E}_{A_t\sim\pi(\cdot\mid S_t)}\left[\sum_{t=0}^{\infty}\gamma^tR(S_t,A_t)\mid S_0=s,A_0=a\right]\end{aligned}$$
 
 <!-- page: 53 -->
 
@@ -1500,11 +1726,11 @@ Action有关，只回溯一步。
 
 Rt+1
 
-![image](assets/swarm-intelligence-008/image-139.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-140.jpeg)
+$$\begin{aligned}v(s)&=\mathbb{E}[G_t\mid S_t=s]\\&=\mathbb{E}[R_{t+1}+\gamma R_{t+2}+\gamma^2R_{t+3}+\cdots\mid S_t=s]\\&=\mathbb{E}[R_{t+1}+\gamma(R_{t+2}+\gamma R_{t+3}+\cdots)\mid S_t=s]\\&=\mathbb{E}[R_{t+1}+\gamma G_{t+1}\mid S_t=s]\\&=\mathbb{E}[R_{t+1}+\gamma v(S_{t+1})\mid S_t=s]\end{aligned}$$
 
-![image](assets/swarm-intelligence-008/image-141.jpeg)
+$$v(s)=\mathbb{E}[R_{t+1}+\gamma v(S_{t+1})\mid S_t=s]$$
 
 <!-- page: 54 -->
 
@@ -1516,11 +1742,29 @@ Rt+1
 
 Goal
 
-![image](assets/swarm-intelligence-008/image-142.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-143.png)
 
-![image](assets/swarm-intelligence-008/image-144.jpeg)
+
+Start、Goal 迷宫。8列6行，`#`为黑色墙、`.`为白色通道，S起点、G目标，外侧另有黑色边框：
+```text
+#......#
+S.##.#.#
+#..##..#
+##..#.##
+#.#.#..#
+#....#.G
+```
+
+
+
+
+
+- Rewards: -1 per time-step
+- Actions: N, E, S, W
+- States: Agent's location
+
+
 
 <!-- page: 55 -->
 
@@ -1529,11 +1773,36 @@ Goal
 智能体应该采⽤的策略Policy
 定义智能体在每种状态下的价值Value
 
-![image](assets/swarm-intelligence-008/image-145.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-146.jpeg)
 
-![image](assets/swarm-intelligence-008/image-147.jpeg)
+
+Start 在第2行第1列；Goal 在第6行第8列右端。墙用`#`表示；各白格中的策略方向依次为：
+```text
+# → → → → → ↓ #
+→ ↑ # # ↑ # ↓ #
+# ↑ ← # # ↓ ← #
+# # ↑ ← # ↓ # #
+# ↓ # ↑ # → ↓ #
+# → → ↑ ← # → →
+```
+
+
+
+
+
+Start 在第2行第1列，Goal 在第6行第8列右端。墙用—表示，白格数值为状态价值：
+
+| c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 |
+|---|---|---|---|---|---|---|---|
+| —|-14|-13|-12|-11|-10|-9|—|
+| -16|-15|—|—|-12|—|-8|—|
+| —|-16|-17|—|—|-6|-7|—|
+| —|—|-18|-19|—|-5|—|—|
+| —|-24|—|-20|—|-4|-3|—|
+| —|-23|-22|-21|-22|—|-2|-1|
+
+
 
 <!-- page: 56 -->
 
@@ -1547,11 +1816,24 @@ Goal
 
 环境的交互来获取经验数据并进⾏优化
 
-![image](assets/swarm-intelligence-008/image-148.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-149.jpeg)
 
-![image](assets/swarm-intelligence-008/image-150.jpeg)
+
+Start 在第2行第1列，Goal 在第6行第8列右端。墙用—表示，白格数值为状态价值：
+
+| c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 |
+|---|---|---|---|---|---|---|---|
+| —|-14|-13|-12|-11|-10|-9|—|
+| -16|-15|—|—|-12|—|-8|—|
+| —|-16|-17|—|—|-6|-7|—|
+| —|—|-18|-19|—|-5|—|—|
+| —|-24|—|-20|—|-4|-3|—|
+| —|-23|-22|-21|-22|—|-2|-1|
+
+
+
+
 
 <!-- page: 57 -->
 
@@ -1573,11 +1855,11 @@ Goal
 
 直接依赖模型来计算价值和选择动作
 
-![image](assets/swarm-intelligence-008/image-151.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-152.jpeg)
+强化学习方法：Value Function（左圆）、Policy（右圆）、Model（下圆）。Value-Based 对应价值函数区域；Policy-Based 对应策略区域；Actor Critic 位于价值函数和策略交叠处；上方共同区域标记 Model-Free，下方与模型交叠处标记 Model-Based。
 
-![image](assets/swarm-intelligence-008/image-153.jpeg)
+$$v_\pi(s)=\mathbb{E}_\pi[R_{t+1}+\gamma R_{t+2}+\gamma^2 R_{t+3}+\cdots\mid S_t=s]$$
 
 <!-- page: 58 -->
 
@@ -1600,17 +1882,24 @@ Goal
 
 种特性的书（环境）
 
-![image](assets/swarm-intelligence-008/image-154.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-155.jpeg)
+神农尝百草的传说。
 
 <!-- page: 59 -->
 
 强化学习的基本分类
 
-![image](assets/swarm-intelligence-008/image-156.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-157.jpeg)
+
+
+序贯决策问题→马尔科夫决策过程 MDP $(S,A,P,R,\gamma)$。
+
+- 已知 $(S,A,P,R,\gamma)$：基于模型的动态规划方法→策略迭代、值迭代、策略搜索。
+- $(S,A,P?,R?,\gamma?)$：无模型的强化学习方法→策略迭代（online/offline）、值迭代（online/offline）、策略搜索（online/offline）。
+
+
 
 <!-- page: 60 -->
 
@@ -1634,7 +1923,7 @@ Goal
 
 (One-Step Full Backup)找到任意⼀个初始状态s的解
 
-![image](assets/swarm-intelligence-008/image-158.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 61 -->
 
@@ -1654,17 +1943,71 @@ Goal
 
 定义每次移动得到的回报为-1，仅当到了终止格价值为0，例如
 
-![image](assets/swarm-intelligence-008/image-159.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-160.jpeg)
 
-![image](assets/swarm-intelligence-008/image-161.jpeg)
 
-![image](assets/swarm-intelligence-008/image-162.jpeg)
+4×4状态格子，左上、右下为蓝色终止状态：
 
-![image](assets/swarm-intelligence-008/image-163.jpeg)
+| 终止 | 1 | 2 | 3 |
+|---|---|---|---|
+| 4 | 5 | 6 | 7 |
+| 8 | 9 | 10 | 11 |
+| 12 | 13 | 14 | 终止 |
 
-![image](assets/swarm-intelligence-008/image-164.jpeg)
+
+
+
+
+$v_k$ for the Random Policy；Greedy Policy w.r.t. $v_k$。
+
+$k=0$:
+$$v_0=\begin{bmatrix}0.0&0.0&0.0&0.0\\0.0&0.0&0.0&0.0\\0.0&0.0&0.0&0.0\\0.0&0.0&0.0&0.0\end{bmatrix}$$
+Greedy policy（*表示四方向均可，T表示终止）：
+```text
+T * * *
+* * * *
+* * * *
+* * * T
+```
+$k=1$:
+$$v_1=\begin{bmatrix}0.0&-1.0&-1.0&-1.0\\-1.0&-1.0&-1.0&-1.0\\-1.0&-1.0&-1.0&-1.0\\-1.0&-1.0&-1.0&0.0\end{bmatrix}$$
+Greedy policy：
+```text
+T ← * *
+↑ * * *
+* * * ↓
+* * → T
+```
+
+
+
+
+
+$k=2$:
+$$v_2=\begin{bmatrix}0.0&-1.7&-2.0&-2.0\\-1.7&-2.0&-2.0&-2.0\\-2.0&-2.0&-2.0&-1.7\\-2.0&-2.0&-1.7&0.0\end{bmatrix}$$
+Greedy policy（*表示四方向，T表示终止，双箭头表示两个并列选项）：
+```text
+T ← ← *
+↑ ←↑ * ↓
+↑ * →↓ ↓
+* → → T
+```
+$k=3$:
+$$v_3=\begin{bmatrix}0.0&-2.4&-2.9&-3.0\\-2.4&-2.9&-3.0&-2.9\\-2.9&-3.0&-2.9&-2.4\\-3.0&-2.9&-2.4&0.0\end{bmatrix}$$
+Greedy policy：
+```text
+T ← ← ←↓
+↑ ←↑ ←↓ ↓
+↑ ↑→ →↓ ↓
+↑→ → → T
+```
+
+
+
+$$v_1^{(31)}=\frac14\times(-1+0)+\frac14\times(-1+0)+\frac14\times(-1+0)+\frac14\times(-1+0)=-1$$
+
+$$v_2^{(31)}=\frac14\times(-1-1)+\frac14\times(-1-1)+\frac14\times(-1-1)+\frac14\times(-1-1)=-2$$
 
 <!-- page: 62 -->
 
@@ -1696,9 +2039,40 @@ V3,1
 
 多次迭代至收敛。
 
-![image](assets/swarm-intelligence-008/image-165.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-166.jpeg)
+
+
+**$v_k$ for the Random Policy** 
+
+$k=10$
+
+$$\begin{bmatrix}
+0.0&-6.1&-8.4&-9.0\\
+-6.1&-7.7&-8.4&-8.4\\
+-8.4&-8.4&-7.7&-6.1\\
+-9.0&-8.4&-6.1&0.0
+\end{bmatrix}$$
+
+$k=\infty$
+
+$$\begin{bmatrix}
+0.0&-14.&-20.&-22.\\
+-14.&-18.&-20.&-20.\\
+-20.&-20.&-18.&-14.\\
+-22.&-20.&-14.&0.0
+\end{bmatrix}$$
+
+**Greedy Policy w.r.t. $v_k$** (both $k=10$ and $k=\infty$):
+
+| | | | |
+|---|---|---|---|
+| terminal | ← | ← | ←↓ |
+| ↑ | ↑← | ←↓ | ↓ |
+| ↑ | ↑→ | ↓→ | ↓ |
+| ↑→ | → | → | terminal |
+
+
 
 <!-- page: 63 -->
 
@@ -1713,9 +2087,19 @@ V3,1
 
 根据Q表得到最优策略
 
-![image](assets/swarm-intelligence-008/image-167.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-168.jpeg)
+
+
+输入：MDP五元组：$\mathcal S,\mathcal A,P,r,\gamma$；
+1. 初始化：$\forall s\in\mathcal S,V(s)=0$；
+2. **repeat**
+3. $\forall s,V(s)\leftarrow\max_a\mathbb E_{s'}[r(s,a,s')+\gamma V(s')]$；
+4. **until** $\forall s,V(s)$ 收敛；
+5. 根据公式 $Q^\pi(s,a)=\mathbb E_{s'}[r(s,a,s')+\gamma V^\pi(s')]$ 计算 $Q(s,a)$；
+6. $\forall s,\pi(s)=\arg\max_a Q(s,a)$；
+
+
 
 <!-- page: 64 -->
 
@@ -1737,9 +2121,15 @@ mean return）。随着样本越来越多，这个平均
 
 ⽤蒙特卡洛⽅法估计圆周率
 
-![image](assets/swarm-intelligence-008/image-169.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-170.jpeg)
+
+
+$$n=30000\ (\pi\approx3.1436)$$
+
+Monte Carlo 散点分布图：横轴、纵轴均在[0,1]，刻度为0.2；以(0,0)为圆心的单位四分之一圆内是红色点，圆外的正方形部分为蓝色点。
+
+
 
 <!-- page: 65 -->
 
@@ -1777,11 +2167,31 @@ Every-visit⽤每⼀次出现后的returns
 
 ⾏更新
 
-![image](assets/swarm-intelligence-008/image-171.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-172.jpeg)
 
-![image](assets/swarm-intelligence-008/image-173.jpeg)
+
+Initialize:
+- $\pi\leftarrow$ policy to be evaluated
+- $V\leftarrow$ an arbitrary state-value function
+- $Returns(s)\leftarrow$ an empty list, for all $s\in S$
+
+Repeat forever:
+- (a) Generate an episode using $\pi$
+- (b) For each state $s$ appearing in the episode:
+  - $G\leftarrow$ return following the first occurrence of $s$
+  - Append $G$ to $Returns(s)$
+  - $V(s)\leftarrow average(Returns(s))$
+
+
+
+
+
+$$N(S_t)\leftarrow N(S_t)+1$$
+
+$$V(S_t)\leftarrow V(S_t)+\frac{1}{N(S_t)}(G_t-V(S_t))$$
+
+
 
 <!-- page: 66 -->
 
@@ -1804,13 +2214,13 @@ Every-visit⽤每⼀次出现后的returns
 
 时序差分学习
 
-![image](assets/swarm-intelligence-008/image-174.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-175.jpeg)
+动态规划
 
-![image](assets/swarm-intelligence-008/image-176.jpeg)
+蒙特卡洛
 
-![image](assets/swarm-intelligence-008/image-177.jpeg)
+时序差分学习
 
 <!-- page: 67 -->
 
@@ -1833,13 +2243,25 @@ Every-visit⽤每⼀次出现后的returns
 
 一步估计：即从状态St转换到St+1获得的即时回报+当前状态价值的折扣值
 
-![image](assets/swarm-intelligence-008/image-178.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-179.jpeg)
 
-![image](assets/swarm-intelligence-008/image-180.jpeg)
 
-![image](assets/swarm-intelligence-008/image-181.jpeg)
+$$N(S_t)\leftarrow N(S_t)+1$$
+
+$$V(S_t)\leftarrow V(S_t)+\frac{1}{N(S_t)}(G_t-V(S_t))$$
+
+
+
+$$V(S_t)\leftarrow V(S_t)+\alpha[G_t-V(S_t)]$$
+
+
+
+$$V(S_t)\leftarrow V(S_t)+\alpha[R_{t+1}+\gamma V(S_t)-V(S_t)]$$
+
+（原图两个 $V(S_t)$ 均如此。）
+
+
 
 <!-- page: 68 -->
 
@@ -1849,13 +2271,29 @@ Sarsa
 
 值进⾏评估，即Sarsa⽅法。
 
-![image](assets/swarm-intelligence-008/image-182.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-183.jpeg)
+$$Q(S_t,A_t)\leftarrow Q(S_t,A_t)+\alpha[R_{T+1}+\gamma Q(S_{t+1},A_{t+1})-Q(S_t,A_t)]$$
 
-![image](assets/swarm-intelligence-008/image-184.jpeg)
+价值函数在每一次行为状态转换之后进行更新，如果 $S_{t+1}$ 是终止状态，那么我们就将 $Q(S_{t+1},A_{t+1})$ 定义为0。
 
-![image](assets/swarm-intelligence-008/image-185.jpeg)
+
+
+**Sarsa (on-policy TD control) for estimating $Q\approx q_*$**
+
+Initialize $Q(s,a)$, for all $s\in\mathcal S,a\in\mathcal A(s)$, arbitrarily, and $Q(terminal-state,\cdot)=0$.
+
+Repeat (for each episode):
+- Initialize $S$
+- Choose $A$ from $S$ using policy derived from $Q$ (e.g., $\epsilon$-greedy)
+- Repeat (for each step of episode):
+  - Take action $A$, observe $R,S'$
+  - Choose $A'$ from $S'$ using policy derived from $Q$ (e.g., $\epsilon$-greedy)
+  - $Q(S,A)\leftarrow Q(S,A)+\alpha[R+\gamma Q(S',A')-Q(S,A)]$
+  - $S\leftarrow S';A\leftarrow A';$
+- until $S$ is terminal
+
+
 
 <!-- page: 69 -->
 
@@ -1869,13 +2307,28 @@ Sarsa⽅法
 
 Q-学习⽅法
 
-![image](assets/swarm-intelligence-008/image-186.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-187.jpeg)
+$$Q(S_t,A_t)\leftarrow Q(S_t,A_t)+\alpha[R_{T+1}+\gamma\max_a Q(S_{t+1},a)-Q(S_t,A_t)]$$
 
-![image](assets/swarm-intelligence-008/image-188.jpeg)
 
-![image](assets/swarm-intelligence-008/image-189.jpeg)
+
+**Q-learning (off-policy TD control) for estimating $\pi\approx\pi_*$**
+
+Initialize $Q(s,a)$, for all $s\in\mathcal S,a\in\mathcal A(s)$, arbitrarily, and $Q(terminal-state,\cdot)=0$.
+
+Repeat (for each episode):
+- Initialize $S$
+- Repeat (for each step of episode):
+  - Choose $A$ from $S$ using policy derived from $Q$ (e.g., $\epsilon$-greedy)
+  - Take action $A$, observe $R,S'$
+  - $Q(S,A)\leftarrow Q(S,A)+\alpha[R+\gamma\max_a Q(S',a)-Q(S,A)]$
+  - $S\leftarrow S'$
+- until $S$ is terminal
+
+
+
+$$Q(S_t,A_t)\leftarrow Q(S_t,A_t)+\alpha[R_{T+1}+\gamma Q(S_{t+1},A_{t+1})-Q(S_t,A_t)]$$
 
 <!-- page: 70 -->
 
@@ -1898,11 +2351,42 @@ Sarsa与Q-Learning的比较
 有执⾏），更新值函数，然后再通过ε-
 greedy策略选择动作。
 
-![image](assets/swarm-intelligence-008/image-190.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-191.jpeg)
 
-![image](assets/swarm-intelligence-008/image-192.jpeg)
+
+**Sarsa (on-policy TD control) for estimating $Q\approx q_*$**
+
+Initialize $Q(s,a)$, for all $s\in\mathcal S,a\in\mathcal A(s)$, arbitrarily, and $Q(terminal-state,\cdot)=0$.
+
+Repeat (for each episode):
+- Initialize $S$
+- Choose $A$ from $S$ using policy derived from $Q$ (e.g., $\epsilon$-greedy)
+- Repeat (for each step of episode):
+  - Take action $A$, observe $R,S'$
+  - Choose $A'$ from $S'$ using policy derived from $Q$ (e.g., $\epsilon$-greedy)
+  - $Q(S,A)\leftarrow Q(S,A)+\alpha[R+\gamma Q(S',A')-Q(S,A)]$
+  - $S\leftarrow S';A\leftarrow A';$
+- until $S$ is terminal
+
+
+
+
+
+**Q-learning (off-policy TD control) for estimating $\pi\approx\pi_*$**
+
+Initialize $Q(s,a)$, for all $s\in\mathcal S,a\in\mathcal A(s)$, arbitrarily, and $Q(terminal-state,\cdot)=0$.
+
+Repeat (for each episode):
+- Initialize $S$
+- Repeat (for each step of episode):
+  - Choose $A$ from $S$ using policy derived from $Q$ (e.g., $\epsilon$-greedy)
+  - Take action $A$, observe $R,S'$
+  - $Q(S,A)\leftarrow Q(S,A)+\alpha[R+\gamma\max_a Q(S',a)-Q(S,A)]$
+  - $S\leftarrow S'$
+- until $S$ is terminal
+
+
 
 <!-- page: 71 -->
 
@@ -1925,13 +2409,53 @@ Q(1,1) ⟵ Q(1,1) + 0.1 × [-0.4 + 0.5 × (0) – 0] = 0.04
 
 折现率0.5
 
-![image](assets/swarm-intelligence-008/image-193.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-194.jpeg)
 
-![image](assets/swarm-intelligence-008/image-195.jpeg)
 
-![image](assets/swarm-intelligence-008/image-196.jpeg)
+| 行\列 |1|2|3|4|
+|---|---|---|---|---|
+|1|S|F|F|F|
+|2|F|H|F|H|
+|3|F|F|F|H|
+|4|H|F|F|G|
+
+S灰色，F蓝色，H橙色，G绿色。
+
+| State | Value |
+|---|---:|
+|(1,1)|0|
+|(1,2)|0|
+|(1,3)|0|
+|...|0|
+|(4,4)|0|
+
+
+
+
+
+| 行\列 |1|2|3|4|
+|---|---|---|---|---|
+|1|S|F|F|F|
+|2|F|H|F|H|
+|3|F|F|F|H|
+|4|H|F|F|G|
+
+S灰色，F蓝色，H橙色，G绿色。
+
+Right: (1,1)→(1,2).
+
+| State | Value |
+|---|---:|
+|(1,1)|-0.04|
+|(1,2)|0|
+|(1,3)|0|
+|...|0|
+|(4,4)|0|
+
+
+
+$$Q(S_t,A_t)\leftarrow Q(S_t,A_t)+\alpha[R_{T+1}+\gamma Q(S_{t+1},A_{t+1})-Q(S_t,A_t)]$$
 
 <!-- page: 72 -->
 
@@ -1949,11 +2473,54 @@ Q((3,2)down)=Q((3,2)down)+0.1×(−0.4+0.5×(Q((4,2)down))−Q((3,2),down）
 
 Sarsa会随机选一个action,比如这里选择的是(Q(4,2),down)
 
-![image](assets/swarm-intelligence-008/image-197.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-198.jpeg)
 
-![image](assets/swarm-intelligence-008/image-199.jpeg)
+
+| 行\列 |1|2|3|4|
+|---|---|---|---|---|
+|1|S|F|F|F|
+|2|F|H|F|H|
+|3|F|F|F|H|
+|4|H|F|F|G|
+
+S灰色，F蓝色，H橙色，G绿色。
+
+Right: (1,2)→(1,3).
+
+| State | Value |
+|---|---:|
+|(1,1)|-0.04|
+|(1,2)|-0.04|
+|(1,3)|0|
+|...|0|
+|(4,4)|0|
+
+
+
+
+
+| 行\列 |1|2|3|4|
+|---|---|---|---|---|
+|1|S|F|F|F|
+|2|F|H|F|H|
+|3|F|F|F|H|
+|4|H|F|F|G|
+
+S灰色，F蓝色，H橙色，G绿色。
+
+Arrow Down from circled (3,2)→(4,2).
+
+| State | Action | Value |
+|---|---|---:|
+|(3,2)|Left|0.2|
+|(3,2)|Right|0.4|
+|(3,2)|Down|0.6|
+|(4,2)|Up|0.2|
+|(4,2)|Down|0.4|
+|(4,2)|Right|0.6|
+
+
 
 <!-- page: 73 -->
 
@@ -1968,11 +2535,54 @@ Q((3,2)down)=Q((3,2)down)+0.1×(−0.4+0.5×max[Q((4,2)action)]−Q((3,2),down�
 
 Q((3,2),down)=0.6+0.1×(−0.4+0.5×max[0.2,0.4,0.6]–0.6)=0.53
 
-![image](assets/swarm-intelligence-008/image-200.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-201.jpeg)
 
-![image](assets/swarm-intelligence-008/image-202.jpeg)
+
+| 行\列 |1|2|3|4|
+|---|---|---|---|---|
+|1|S|F|F|F|
+|2|F|H|F|H|
+|3|F|F|F|H|
+|4|H|F|F|G|
+
+S灰色，F蓝色，H橙色，G绿色。
+
+Arrow Down from circled (3,2)→(4,2).
+
+| State | Action | Value |
+|---|---|---:|
+|(3,2)|Left|0.2|
+|(3,2)|Right|0.4|
+|(3,2)|Down|0.6|
+|(4,2)|Up|0.2|
+|(4,2)|Down|0.4|
+|(4,2)|Right|0.6|
+
+
+
+
+
+| 行\列 |1|2|3|4|
+|---|---|---|---|---|
+|1|S|F|F|F|
+|2|F|H|F|H|
+|3|F|F|F|H|
+|4|H|F|F|G|
+
+S灰色，F蓝色，H橙色，G绿色。
+
+Left: (1,3)→(1,2).
+
+| State | Value |
+|---|---:|
+|(1,1)|-0.04|
+|(1,2)|-0.04|
+|(1,3)|-0.042|
+|...|0|
+|(4,4)|0|
+
+
 
 <!-- page: 74 -->
 
@@ -1994,11 +2604,19 @@ Q-Learning⽅法
 
 况。
 
-![image](assets/swarm-intelligence-008/image-203.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-204.jpeg)
 
-![image](assets/swarm-intelligence-008/image-205.jpeg)
+
+Transition tuple $\langle s,a,r,s'\rangle$.
+
+$$S\overset{a,\epsilon\text{-greedy策略}}{\longrightarrow}S'\overset{a',greedy策略}{\longrightarrow}\cdots$$
+
+第一步采用 $\epsilon$-greedy 策略，动作 a；第二步采用 greedy 策略，动作 a'。
+
+
+
+SARSA 状态转移示意：$s\xrightarrow{a}s'\xrightarrow{a'}\cdots$。在状态$s$根据$\varepsilon$-greedy策略选择动作$a$，在状态$s'$同样根据$\varepsilon$-greedy策略选择动作$a'$。记录五元组 $\langle s,a,r,s',a'\rangle$。
 
 <!-- page: 75 -->
 
@@ -2021,9 +2639,17 @@ Sarsa和Q-Learning⽅法⼀般只能处理离散、较⼩规模状态空间
 
 表，则得到深度Q⽹络⽅法（Deep Q Network，DQN）。
 
-![image](assets/swarm-intelligence-008/image-206.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-207.jpeg)
+
+
+| 所有可能状态 / 所有可能动作 | a1 | a2 | a3 |
+|---|---|---|---|
+|s1|Q(s1,a1)|Q(s1,a2)|Q(s1,a3)|
+|s2|Q(s2,a1)|...|...|
+|s3|Q(s3,a1)|...|...|
+
+
 
 <!-- page: 76 -->
 
@@ -2031,9 +2657,9 @@ Sarsa和Q-Learning⽅法⼀般只能处理离散、较⼩规模状态空间
 
 DQN的流程
 
-![image](assets/swarm-intelligence-008/image-208.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-209.jpeg)
+Agent：state $s$→DNN（parameter $\theta$）→policy $\pi_\theta(s,a)$。Agent向 Environment 发出 Take action $a$；Environment 向 Agent 返回 Reward $r$，并经 Observe state $s$ 返回状态输入。
 
 <!-- page: 77 -->
 
@@ -2052,13 +2678,18 @@ DQN的流程
 
 Ø挑战：⾮独⽴同分布，因此通过经验回放等机制进⾏训练
 
-![image](assets/swarm-intelligence-008/image-210.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-211.jpeg)
+深度网络控制游戏摇杆示意：游戏图像输入→Convolution→非线性激活→Convolution→非线性激活→Fully connected→非线性激活→Fully connected→18种离散摇杆动作输出：No input；↑、↗、→、↘、↓、↙、←、↖；仅红色按钮；↑+按钮、↗+按钮、→+按钮、↘+按钮、↓+按钮、↙+按钮、←+按钮、↖+按钮。
 
-![image](assets/swarm-intelligence-008/image-212.jpeg)
 
-![image](assets/swarm-intelligence-008/image-213.jpeg)
+
+$$L(\theta)=\mathrm{E}\left((R+\gamma\max_a(s,a,\theta)-Q(s,a,\theta))^2\right)$$
+（公式照原图，max后未另写Q。）
+
+
+
+$$Q(S_t,A_t)\leftarrow Q(S_t,A_t)+\alpha[R_{T+1}+\gamma\max_a Q(S_{t+1},a)-Q(S_t,A_t)]$$
 
 <!-- page: 78 -->
 
@@ -2080,15 +2711,20 @@ l 起始状态，⽤于有开始和结束状态情况
 
 l ⽆论哪种形式的⽬标函数，其对策略参数的梯度值在形式上都是⼀致的
 
-![image](assets/swarm-intelligence-008/image-214.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-215.jpeg)
+状态$s$输入神经网络，输出执行动作$a_1$的概率、执行动作$a_2$的概率、……、执行动作$a_n$的概率。
 
-![image](assets/swarm-intelligence-008/image-216.jpeg)
+$$V(S_t)\leftarrow V(S_t)+\alpha[G_t-V(S_t)]$$
 
-![image](assets/swarm-intelligence-008/image-217.jpeg)
 
-![image](assets/swarm-intelligence-008/image-218.png)
+
+$$L(\pi)=\lim_{n\to+\infty}\frac{1}{n}\mathrm{E}[r_1+r_2+\cdots+r_n\mid\pi]$$
+$$=\sum_s p_\pi(s)\sum_a\pi(a\mid s)R(a,s)$$
+
+
+
+$$L(\pi)=\mathrm{E}\left[\sum_{t=1}^{+\infty}\gamma^t r_t\mid s_0,\pi\right]$$
 
 <!-- page: 79 -->
 
@@ -2098,9 +2734,9 @@ Critic（评论家）⽅法（如Q-Learning）：计算当前状态 s, 采取某
 
 动作 a 后会获得的未来的奖励的期望，这个值就是 Q(s,a)
 
-![image](assets/swarm-intelligence-008/image-219.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-220.png)
+Environment → Critic（state、reward）；Critic 输出多个 Q-value；Pick action 根据 Q-value 选择动作；action 回到 Environment。
 
 <!-- page: 80 -->
 
@@ -2110,9 +2746,9 @@ Actor（演员）⽅法（如策略梯度⽅法）：根据当前状态，直接
 
 一个动作是什么或下一个动作的概率分布是什么
 
-![image](assets/swarm-intelligence-008/image-221.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-222.png)
+Environment → Actor（state、reward）；Actor 输出多个 Action probability；Pick action 选择动作；action 回到 Environment。
 
 <!-- page: 81 -->
 
@@ -2120,17 +2756,32 @@ Actor-Critic方法
 
 Actor-Critic（演员-评论家）⽅法：将上述两者结合
 
-![image](assets/swarm-intelligence-008/image-223.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-224.jpeg)
+Actor-Critic 架构：Environment 将 State 分别输入 Actor 网络及 Critic 网络；Actor 输出 action 并送回 Environment；Critic 输出 value；Environment 的 reward、Actor 的策略输出与 Critic 的 value 共同输入 Update。图中更新式：$$\sum\log\pi_\theta(s_t,a_t)(r+V(s_{t+1})-V(s_t))$$
 
 <!-- page: 82 -->
 
 Actor-Critic方法
 
-![image](assets/swarm-intelligence-008/image-225.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-226.jpeg)
+
+
+输入：迭代轮数 T，状态特征维度 n，动作集 A，步长 $\alpha,\beta$，衰减因子 $\gamma$，探索率 $\epsilon$，Critic 网络结构和 Actor 网络结构。
+
+输出：Actor 网络参数 $\theta$，Critic 网络参数 $w$。
+
+1. 随机初始化所有的状态和动作对应的价值 Q；
+2. for i from 1 to T，进行迭代：
+   1. 初始化 S 为当前状态序列的第一个状态，拿到其特征向量 $\phi(S)$。
+   2. 在 Actor 网络中使用 $\phi(S)$ 作为输入，输出动作 A，基于动作 A 得到新的状态 S'，反馈 R；
+   3. 在 Critic 网络中分别使用 $\phi(S)$，$\phi(S')$ 作为输入，得到 Q 值输出 V(S), V(S')；
+   4. 计算 TD 误差 $\delta=R+\gamma V(S')-V(S)$。
+   5. 使用均方差损失函数 $\sum(R+\gamma V(S')-V(S,w))^2$ 作 Critic 网络参数 w 的梯度更新；
+   6. 更新 Actor 网络参数 $\theta$：$\theta=\theta+\alpha\nabla_\theta\log\pi_\theta(S_t,A)\delta$。
+
+
 
 <!-- page: 83 -->
 
@@ -2158,7 +2809,7 @@ l A3C 算法，使⽤了多线程的⽅式，⼀个主线程负责更新 Actor �
 
 定期从主线程更新⽹络参数。这些辅线程起到了类似 DQN 中经验回放的作⽤。
 
-![image](assets/swarm-intelligence-008/image-227.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 84 -->
 
@@ -2216,9 +2867,9 @@ rn
 
 84
 
-![image](assets/swarm-intelligence-008/image-228.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-229.jpeg)
+$$ (n,\mathcal{S},\mathcal{A}_1,\mathcal{A}_2,\ldots,\mathcal{A}_n,T,r_1,r_2,\ldots,r_n,\gamma) $$
 
 <!-- page: 85 -->
 
@@ -2245,11 +2896,11 @@ l 若在矩阵博弈中，如果联结策略                 满⾜
 
 85
 
-![image](assets/swarm-intelligence-008/image-230.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-231.jpeg)
+$$ (n,A_1,A_2,\ldots,A_n,R_1,R_2,\ldots,R_n) $$
 
-![image](assets/swarm-intelligence-008/image-232.jpeg)
+$$V_i(\pi_1^*,\ldots,\pi_i^*,\ldots,\pi_n^*)\ge V_i(\pi_1^*,\ldots,\pi_i,\ldots,\pi_n^*),\ \forall\pi_i\in\Pi_i,i=1,\ldots,n$$
 
 <!-- page: 86 -->
 
@@ -2306,7 +2957,7 @@ l 纳什均衡：⽯头、剪⼑和布都以1/3概率
 
 86
 
-![image](assets/swarm-intelligence-008/image-233.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 87 -->
 
@@ -2338,9 +2989,17 @@ l 但实际最优结果是都抵赖（-1，-1），但除
 
 87
 
-![image](assets/swarm-intelligence-008/image-234.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-235.jpeg)
+
+
+囚徒困境，行表示甲、列表示乙；表内为甲、乙刑期。
+| | defect | cooperate |
+|---|---|---|
+|defect|two years in jail；two years in jail|free；three years in jail|
+|cooperate|three years in jail；free|one year in jail；one year in jail|
+
+
 
 <!-- page: 88 -->
 
@@ -2397,7 +3056,7 @@ l 纳什均衡：⽯头、剪⼑和布都以1/3概率
 
 88
 
-![image](assets/swarm-intelligence-008/image-236.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 89 -->
 
@@ -2427,7 +3086,7 @@ l ⼀般和博弈是指任何类型的矩阵博弈，包括完全对抗博弈、
 
 89
 
-![image](assets/swarm-intelligence-008/image-237.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 90 -->
 
@@ -2443,15 +3102,15 @@ l ⼀般和博弈是指任何类型的矩阵博弈，包括完全对抗博弈、
 
 90
 
-![image](assets/swarm-intelligence-008/image-238.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-239.jpeg)
+多智能体协同工业应用示意：多台工业机械臂在汽车车身生产线上协同工作。
 
-![image](assets/swarm-intelligence-008/image-240.jpeg)
+多智能体机器人互动应用示意：红色、蓝色两个机器人相互对抗或竞技。
 
-![image](assets/swarm-intelligence-008/image-241.jpeg)
+多智能体应用示意：多个人形机器人在球场中参与机器人足球比赛。
 
-![image](assets/swarm-intelligence-008/image-242.jpeg)
+多智能体应用示意：金融交易市场中的行情数字、折线趋势与柱状图叠加插画（无特定时间、资产或数据集标注）。
 
 <!-- page: 91 -->
 
@@ -2481,7 +3140,7 @@ l 在⼤规模的多智能体系统中，就会涉及到⾼维度的状态和动
 
 91
 
-![image](assets/swarm-intelligence-008/image-243.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 92 -->
 
@@ -2493,9 +3152,9 @@ l 在⼤规模的多智能体系统中，就会涉及到⾼维度的状态和动
 
 92
 
-![image](assets/swarm-intelligence-008/image-244.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-245.jpeg)
+单智能体学习 vs 多智能体学习：单智能体学习由一个模型和数据之间的学习目标双向连接；多智能体学习由多个模型共同与数据建立学习目标双向联系，模型之间也存在相互连接。
 
 <!-- page: 93 -->
 
@@ -2519,7 +3178,7 @@ l 在⼤规模的多智能体系统中，就会涉及到⾼维度的状态和动
 
 93
 
-![image](assets/swarm-intelligence-008/image-246.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 94 -->
 
@@ -2541,9 +3200,9 @@ l 在⼤规模的多智能体系统中，就会涉及到⾼维度的状态和动
 
 缺点：动作空间组合爆炸，无法处理智能体非合作的任务
 
-![image](assets/swarm-intelligence-008/image-247.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-248.jpeg)
+多智能体机器人足球应用示意：多个小型人形机器人在足球场上围绕足球互动。
 
 <!-- page: 95 -->
 
@@ -2559,13 +3218,32 @@ Minimax剪枝：本⽅——希望最⼤化收益，对⽅——希望最⼩化�
 
 95
 
-![image](assets/swarm-intelligence-008/image-249.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-250.jpeg)
+$$V_i^*(s)=\max_{\pi_i(s,\cdot)}\min_{a_{-i}\in A_{-i}}\sum_{a_i\in A_i} Q_i^*(s,a_i,a_{-i})\pi_i(s,a_i),\ i=1,2$$
 
-![image](assets/swarm-intelligence-008/image-251.jpeg)
+井字棋（Tic-tac-toe）博弈树：根节点为空的3×3棋盘；第一层X可落在九个位置，按(行,列)依次为(1,1)、(1,2)、(1,3)、(2,1)、(2,2)、(2,3)、(3,1)、(3,2)、(3,3)。图中展开 X=(1,1) 分支，O可选择(1,2)、(1,3)、(2,1)等；进一步展开 O=(1,2) 分支，X可选择(1,3)、(2,1)、(2,2)等。省略号表示其余合法分支，博弈树可继续展开。
 
-![image](assets/swarm-intelligence-008/image-252.jpeg)
+
+
+极大极小搜索树：深度0、1、2、3、4；0→1与2→3为 Max（红色选边），1→2与3→4为 Min（蓝色选边）。叶节点及节点值如下（括号内为对应子节点，*为图中彩色选边）：
+- 根（深度0）：−7 → [−10, −7*]
+- 深度1左 −10 → [10, −10*]；右 −7 → [5, −7*]
+- 深度2：
+  - 10 → [10*,5]
+  - −10 → [−10*]
+  - 5 → [5*,−∞]
+  - −7 → [−7*]
+- 深度3六节点到深度4：
+  - 10 → [10*,+∞]
+  - 5 → [5*]
+  - −10 → [−10*]
+  - 5 → [7,5*]
+  - −∞ → [−∞*]
+  - −7 → [−7*,−5]
+根值为−7。
+
+
 
 <!-- page: 96 -->
 
@@ -2592,7 +3270,7 @@ Learning的时序差分⽅法来学习
 
 96
 
-![image](assets/swarm-intelligence-008/image-253.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
 <!-- page: 97 -->
 
@@ -2611,11 +3289,18 @@ Nash Q-Learning算法：⽤于⼀般和博弈
 
 97
 
-![image](assets/swarm-intelligence-008/image-254.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-255.jpeg)
+$$V_i^\pi(s)=V_i(s;\pi)=\sum_{t=0}^\infty \gamma^t\mathbb{E}_{\pi,p}[r_i^t\mid s_0=s]$$
 
-![image](assets/swarm-intelligence-008/image-256.jpeg)
+
+
+$$\pi^*=[\pi_1^*,\pi_2^*,\ldots,\pi_N^*]$$
+如果没有任何一个智能体有动机去进一步修改它的策略：
+$$V_i^{\pi^*}(s)=V_i(s;\pi^*)=V_i(s;\pi_i^*,\pi_{-i}^*)\ge V_i(s;\pi_i,\pi_{-i}^*)\quad\text{for }\forall\pi_i$$
+$$\pi_{-i}^*=[\pi_1^*,\pi_2^*,\ldots,\pi_{i-1}^*,\pi_{i+1}^*,\ldots,\pi_N^*]$$
+
+
 
 <!-- page: 98 -->
 
@@ -2631,13 +3316,26 @@ Nash Q-Learning算法
 
 98
 
-![image](assets/swarm-intelligence-008/image-257.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-258.jpeg)
 
-![image](assets/swarm-intelligence-008/image-259.jpeg)
 
-![image](assets/swarm-intelligence-008/image-260.jpeg)
+Initialize $Q(s,a)$ arbitrarily; Initialize $s$.
+**loop**
+- $a_i\leftarrow$ probabilistic outcome of Nash policy derived from $Q(s,a)$, for player $i$ {Mixed with exploration policy}.
+- Take action $a_i$, observe reward $r$, next state $s'$ and the joint action of other players $a_{-i}$.
+- **for** $i=1\ldots n$ **do**
+$$Q_i(s,\langle a_i,a_{-i}\rangle)\leftarrow Q_i(s,\langle a_i,a_{-i}\rangle)+\alpha(r_i+\gamma V_i(s')-Q_i(s,\langle a_i,a_{-i}\rangle))$$
+- **end for**
+- where $V(s)=Nash([Q(s,a)])$，代替Q学习中的 $\max_a$ 操作。
+- $s\leftarrow s'$
+**end loop**
+
+
+
+状态1 → 动作1 → 状态2 → 动作2 → 状态3 → 动作3 → ……
+
+状态1 → 博弈1（矩阵） → 状态2 → 博弈2（矩阵） → 状态3 → 博弈3（矩阵） → ……
 
 <!-- page: 99 -->
 
@@ -2653,9 +3351,15 @@ Nash Q-Learning算法
 
 99
 
-![image](assets/swarm-intelligence-008/image-261.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-262.jpeg)
+
+
+对智能体 $i$，建设其他智能体策略是不变（但未知）的，直接做Q学习（原图「建设」）：
+$$Q_i(s,a_i)\leftarrow Q_i(s,a_i)+\alpha\left(r(s,a_i,a_{-i})+\gamma\max_{a_i'}Q_i(s',a_i')-Q_i(s,a_i)\right)$$
+环境给出的奖励信号实际基于联合动作。
+
+
 
 <!-- page: 100 -->
 
@@ -2665,9 +3369,9 @@ Nash Q-Learning算法
 
 100
 
-![image](assets/swarm-intelligence-008/image-263.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-264.jpeg)
+集中训练、分布执行示意。虚线外框为训练，内框为执行：策略1、策略i、策略N 各自感知自身状态并决策自身动作。三个状态/动作模块分别将信息通过交叉连接传入所有价值评估（价值评估1、价值评估i、价值评估N）；价值评估向对应策略提供指导。原图注释：策略感知环境并执行动作决策时使用自身信息；策略获得的评估指导使用了全局的信息。
 
 <!-- page: 101 -->
 
@@ -2679,9 +3383,26 @@ MADDPG（Multi-agent Deep Deterministic Policy Gradient）
 
 101
 
-![image](assets/swarm-intelligence-008/image-265.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-266.jpeg)
+
+
+- 随机初始化每个智能体的Actor网络和Critic网络
+- **for** 序列 $e=1\to E$ **do**
+  - 初始化一个随机过程 $N$ 用于动作探索；
+  - 获取所有智能体的初始观测 $\mathbf{x}$；
+  - **for** $t=1\to T$ **do**:
+    - 对于每个智能体 $i$，用当前的策略选择一个动作 $a_i=\mu_{\theta_i}(o_i)+\mathcal N_t$；
+    - 执行动作 $a=(a_1,\ldots,a_N)$ 并且获得奖励 $r$ 和新的观测 $\mathbf{x}'$；
+    - 把 $(\mathbf{x},a,r,\mathbf{x}')$ 存到经验回放池 $\mathcal D$ 中；
+    - 从 $\mathcal D$ 中随机采样一些数据；
+    - 对于每个智能体 $i$，中心化训练Critic网络
+    - 对于每个智能体 $i$，训练自身的Actor网络
+    - 对于每个智能体 $i$，更新目标Actor网络和目标Critic网络
+  - **end for**
+- **end for**
+
+
 
 <!-- page: 102 -->
 
@@ -2698,9 +3419,9 @@ https://gym.openai.com/
 
 102
 
-![image](assets/swarm-intelligence-008/image-267.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。
 
-![image](assets/swarm-intelligence-008/image-268.jpeg)
+强化学习实验环境拼图：小车沿山谷坡道移动并以山顶旗帜为目标；终端围棋（To play: black，Move 14，Komi 0.0，Handicap 0，Captures B:0 W:0，9×9棋盘）；蓝色背景街机飞行/射击游戏（200分）；探测器在崎岖地面两旗之间降落；序列输入/输出磁带任务（Total length of input instance: 4, step: 3；Observation Tape: BBA；Output Tape: BA；Targets: BA；Current reward 1.000；Cumulative reward 2.010）；棋盘格地面上的人形机器人；第一人称游戏场景；框内蓝色机械臂与红色目标点。各截图用作任务类型示例。
 
 <!-- page: 103 -->
 
@@ -2728,4 +3449,4 @@ l 大语言模型Agent是什么，为什么需要大语言
 
 模型之间协作？
 
-![image](assets/swarm-intelligence-008/image-269.jpeg)
+华南理工大学 SOUTH CHINA UNIVERSITY OF TECHNOLOGY 1934。

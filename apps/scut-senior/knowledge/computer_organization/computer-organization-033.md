@@ -49,8 +49,26 @@ locator_type: slide
 
 <!-- slide: 4 -->
 
-![image](assets/computer-organization-033/image-001.jpg)
-![image](assets/computer-organization-033/image-002.jpg)
+
+
+[例1] x=+1011111
+
+- 原码为 01011111
+- 补码为 01011111
+- 反码为 01011111
+- 移码为 11011111
+
+
+
+
+[例2] x=−1011111
+
+- 原码为 11011111
+- 补码为 10100001
+- 反码为 10100000
+- 移码为 00100001
+
+
 - 数值的机器码表示
 - 机器数的形式：原码，补码，移码，反码 。
 - 机器数： 计算机内部编码表示的数，称为机 器数(机器码)；
@@ -58,8 +76,43 @@ locator_type: slide
 
 <!-- slide: 5 -->
 
-![image](assets/computer-organization-033/image-003.png)
-![image](assets/computer-organization-033/image-004.png)
+
+
+## 6. 原码、补码、反码的性质归纳
+
+(5) 原码表示法便于输入输出，有利于乘除，不利于加减运算；补码表示法有利于加减运算，乘除也有较好的算法，比较多用；反码表示法有利于形成代码，但运算复杂且速度慢，比较少用。
+
+原图数轴以 $n$ 为数值位数（以下位串保留原图省略号）：
+
+| 表示法 | 最小值编码 | -1编码 | 零编码 | +1编码 | 最大值编码 |
+|---|---|---|---|---|---|
+| 原码 | $-(2^n-1)$：11…1 | 10…01 | 10…0 或 00…0 | 00…01 | $+(2^n-1)$：01…1 |
+| 反码 | $-(2^n-1)$：10…0 | 11…10 | 11…1 或 00…0 | 00…01 | $+(2^n-1)$：01…1 |
+| 补码 | $-2^n$：10…0，$-(2^n-1)$：10…01 | 11…1 | 00…0 | 00…01 | $+(2^n-1)$：01…1 |
+
+
+
+
+Figure 8.2 Geometric Depiction of Twos Complement Integers（二进制补码整数的几何描述）。
+
+(a) 4-bit numbers（4位整数）
+
+| 补码 | 值 | 补码 | 值 |
+|---|---:|---|---:|
+| 0000 | 0 | 1000 | -8 |
+| 0001 | 1 | 1001 | -7 |
+| 0010 | 2 | 1010 | -6 |
+| 0011 | 3 | 1011 | -5 |
+| 0100 | 4 | 1100 | -4 |
+| 0101 | 5 | 1101 | -3 |
+| 0110 | 6 | 1110 | -2 |
+| 0111 | 7 | 1111 | -1 |
+
+圆周上顺时针是加正数（addition of positive numbers），逆时针是减正数（subtraction of positive numbers），最大正数7与最小负数−8相邻，产生模回绕。下方实际数轴表示范围−8至7，边界外为−9与8、9。
+
+(b) n-bit numbers（n位整数）：同样按模 $2^n$ 循环，0对应000…0，$-1$对应111…1，$2^{n-2}$对应010…0，$-2^{n-2}$对应110…0；最大正数 $2^{n-1}-1$ 对应011…1，最小负数 $-2^{n-1}$ 对应100…0。实际可表示范围为 $[-2^{n-1},2^{n-1}-1]$。
+
+
 
 <!-- slide: 6 -->
 
@@ -124,7 +177,12 @@ locator_type: slide
 
 <!-- slide: 10 -->
 
-![image](assets/computer-organization-033/image-005.png)
+
+
+2）带符号的阵列乘法器 $(n+1)\times(n+1)$ 位。
+输入A、B的数值位分别为$a_{n-1}\dots a_1a_0$、$b_{n-1}\dots b_1b_0$，符号位为$a_n$、$b_n$。两组数值位分别经n位算前求补器（受各自符号位控制），送入n位乘n位不带符号的乘法阵列（核心部分）。两个符号位经异或门得到结果符号$P_{2n}$，同时控制2n位算后求补器；无符号乘积经算后求补器得到结果的数值位$P_{2n-1}\dots P_1P_0$。最终乘积$P=P_{2n}P_{2n-1}\dots P_1P_0$。
+
+
 - [BN]补
 - | BN |
 - |AN×BN|
@@ -302,7 +360,7 @@ locator_type: slide
 - （2）一位全加器的逻辑图和符号表示
 - Ci+1=Ai·Bi+ (Ai⊕Bi)·Ci
 - Fi = Ai⊕ Bi⊕Ci
-![image](assets/computer-organization-033/image-007.png)
+全加器FA以$A_i$、$B_i$、$C_i$为输入，以和位$F_i$、进位$C_{i+1}$为输出。
 
 <!-- slide: 20 -->
 
@@ -366,17 +424,33 @@ locator_type: slide
 
 ## 串行加法器
 
-![image](assets/computer-organization-033/image-008.png)
-![image](assets/computer-organization-033/image-009.png)
-![image](assets/computer-organization-033/image-010.png)
+![image](../_visuals/bec8151cc2be4e7da0e8eea2605af51fca868588630d7de9c8de8a444c56f7e6.png)
+
+门电路实验图：红色数码管、D2（LED-RED）与OR、XOR、AND门构成四组运算单元。图示可见U41、U38、U40、U36、U17、U28、U15、U12、U14、U10、U7、U9、U39、U37、U18、U16、U13、U11、U8、U2等器件，信号含S_A_C和Cin；具体接线见图。
+
+
+![image](../_visuals/206dca59011f59381cdf537d71d39811e15498c5447d415ec355dd8e56017929.png)
+
+4个XOR门U21、U20、U19、U6。垂直网络对分别标为BUS_7/BUS_3、BUS_6/BUS_2、BUS_5/BUS_1、BUS_4/BUS_0，四个异或门的一端共接控制信号M。
+
+
+两个单刀双掷开关SW7、SW2（SW-SPDT）构成逻辑控制电路。SW7的公共端输出M；SW2的公共端输出低有效SW_BUS。两开关各自的一个触点共接高电平电源，另一触点共接地（逻辑0）。图中两开关均接通地端。
 
 <!-- slide: 23 -->
 
 ## 并行加法器
 
-![image](assets/computer-organization-033/image-011.png)
-![image](assets/computer-organization-033/image-012.png)
-![image](assets/computer-organization-033/image-013.png)
+两个单刀双掷开关SW7、SW2（SW-SPDT）构成逻辑控制电路。SW7的公共端输出M；SW2的公共端输出低有效SW_BUS。两开关各自的一个触点共接高电平电源，另一触点共接地（逻辑0）。图中两开关均接通地端。
+![image](../_visuals/1d590b2fb6b5d185ee8dd83e066a422e385777da8d93f10431056edac09c6244.png)
+
+4个XOR门U1、U3、U4、U5；垂直总线标注BUS_7/BUS_3、BUS_6/BUS_2、BUS_5/BUS_1、BUS_4/BUS_0；共同控制线标为M。每个XOR门另一输入连接相应总线。
+
+
+![image](../_visuals/477e9a1b03c2daf91dc1c02e425905ed9794905a3b0a56c1974d58c23152566e.png)
+
+四位运算门电路实验截图，含绿色7段显示器、D1 LED-GREEN、NOT门U63及多组XOR、AND、OR/复合逻辑门；真实节点布线、信号网络和器件标识以图为准。
+
+
 
 <!-- slide: 24 -->
 
@@ -423,7 +497,18 @@ locator_type: slide
 
 <!-- slide: 27 -->
 
-![image](assets/computer-organization-033/image-014.jpg)
+
+
+【例2】将数$(20.59375)_{10}$转换成754标准的32位浮点数的二进制存储格式。
+解：首先分别将整数和分数部分转换成二进制数：
+$$20.59375=10100.10011$$
+然后移动小数点，使其在第1、2位之间：
+$$10100.10011=1.010010011\times 2^4$$
+e=4于是得到：S=0，E=4+127=131，M=010010011。
+最后得到32位浮点数的二进制存储格式为：
+$$01000001101001001100000000000000=(41A4C000)_{16}$$
+
+
 
 <!-- slide: 28 -->
 

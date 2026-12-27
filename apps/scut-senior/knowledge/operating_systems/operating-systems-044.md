@@ -12,7 +12,7 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/operating-systems-044/image-001.png)
+
 - 操 作 系 统
 - Operation System
 - 杨 灿
@@ -25,12 +25,12 @@ locator_type: slide
 
 <!-- slide: 2 -->
 
-![image](assets/operating-systems-044/image-002.jpg)
+
 - 操 作 系 统
 - 钟竞辉
 - 办公室：B3-515
 - 电子邮箱：jinghuizhong@scut.edu.cn
-![image](assets/operating-systems-044/image-003.png)
+
 
 <!-- slide: 3 -->
 
@@ -41,7 +41,7 @@ locator_type: slide
 - 正常使用主观题需2.0以上版本雨课堂
 - 主观题
 - 10分
-![image](assets/operating-systems-044/image-004.png)
+
 
 <!-- slide: 4 -->
 
@@ -71,7 +71,7 @@ locator_type: slide
 - 一个程序P的用户空间为16K,存储管理采用请求式分页系统，每个页面大小为2K，存在以下的页表，其中，有效位＝1表示页面在内存；0表示页面不在内存。请将虚地址0x060C，0x1502，0x1d71，0x2c27，0x4000转换为物理地址。 （每个10分）
 - 主观题
 - 10分
-![image](assets/operating-systems-044/image-005.png)
+
 
 <!-- slide: 6 -->
 
@@ -122,7 +122,26 @@ locator_type: slide
 
 - 文件扩展名的例子
 - 14
-![image](assets/operating-systems-044/image-006.png)
+
+
+|Extension|Meaning|
+|---|---|
+|.bak|Backup file|
+|.c|C source program|
+|.gif|Compuserve Graphical Interchange Format image|
+|.hlp|Help file|
+|.html|World Wide Web HyperText Markup Language document|
+|.jpg|Still picture encoded with the JPEG standard|
+|.mp3|Music encoded in MPEG layer 3 audio format|
+|.mpg|Movie encoded with the MPEG standard|
+|.o|Object file (compiler output, not yet linked)|
+|.pdf|Portable Document Format file|
+|.ps|PostScript file|
+|.tex|Input for the TEX formatting program|
+|.txt|General text file|
+|.zip|Compressed archive|
+
+
 
 <!-- slide: 10 -->
 
@@ -155,7 +174,12 @@ locator_type: slide
 
 - 文件结构
 - 16
-![image](assets/operating-systems-044/image-007.png)
+
+
+(a) 可执行文件结构：Header包含Magic number、Text size、Data size、BSS size、Symbol table size、Entry point、保留区（斜线）、Flags；其后是Text、Data、Relocation bits、Symbol table。
+(b) 归档文件由多组Header、Object module重复构成。Header展开：Module name、Date、Owner、Protection、Size。
+
+
 - Figure 4-3. (a) An executable file. (b) An archive
 - 可执行文件中的几个主要段
 
@@ -181,7 +205,16 @@ BSS 是 Block Started by Symbol 的缩写。
 - [字符设备文件、块设备文件、管道、套接字，文件链接]
 - 普通文件一般分为：纯文本文件、二进制文件、和其他特定数据格式的文件。
 - 16
-![image](assets/operating-systems-044/image-008.png)
+
+
+|数据段名称|对应的Windows结构体定义|大小(Byte)|
+|---|---|---|
+|bmp文件头|BITMAPFILEHEADER|14|
+|位图信息头|BITMAPINFOHEADER|40|
+|调色板||由颜色索引数决定|
+|位图数据||由图像尺寸决定|
+
+
 - BMP文件格式
 
 <!-- slide: 13 -->
@@ -226,7 +259,32 @@ BSS 是 Block Started by Symbol 的缩写。
 - 文件属性
 - 操作系统会保存与文件相关的信息
 - 18
-![image](assets/operating-systems-044/image-009.png)
+
+
+|Attribute|Meaning|
+|---|---|
+|Protection|Who can access the file and in what way|
+|Password|Password needed to access the file|
+|Creator|ID of the person who created the file|
+|Owner|Current owner|
+|Read-only flag|0 for read/write; 1 for read only|
+|Hidden flag|0 for normal; 1 for do not display in listings|
+|System flag|0 for normal files; 1 for system file|
+|Archive flag|0 for has been backed up; 1 for needs to be backed up|
+|ASCII/binary flag|0 for ASCII file; 1 for binary file|
+|Random access flag|0 for sequential access only; 1 for random access|
+|Temporary flag|0 for normal; 1 for delete file on process exit|
+|Lock flags|0 for unlocked; nonzero for locked|
+|Record length|Number of bytes in a record|
+|Key position|Offset of the key within each record|
+|Key length|Number of bytes in the key field|
+|Creation time|Date and time the file was created|
+|Time of last access|Date and time the file was last accessed|
+|Time of last change|Date and time the file was last changed|
+|Current size|Number of bytes in the file|
+|Maximum size|Number of bytes the file may grow to|
+
+
 
 <!-- slide: 17 -->
 
@@ -258,11 +316,57 @@ BSS 是 Block Started by Symbol 的缩写。
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-044/image-010.png)
+
 
 <!-- slide: 19 -->
 
-![image](assets/operating-systems-044/image-011.png)
+
+
+```c
+/* File copy program. Error checking and reporting is minimal. */
+
+#include <sys/types.h>             /* include necessary header files */
+#include <fcntl.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+int main(int argc, char *argv[]);  /* ANSI prototype */
+
+#define BUF_SIZE 4096              /* use a buffer size of 4096 bytes */
+#define OUTPUT_MODE 0700           /* protection bits for output file */
+
+int main(int argc, char *argv[])
+{
+    int in_fd, out_fd, rd_count, wt_count;
+    char buffer[BUF_SIZE];
+
+    if (argc != 3) exit(1);       /* syntax error if argc is not 3 */
+
+    /* Open the input file and create the output file */
+    in_fd = open(argv[1], O_RDONLY);   /* open the source file */
+    if (in_fd < 0) exit(2);            /* if it cannot be opened, exit */
+    out_fd = creat(argv[2], OUTPUT_MODE); /* create the destination file */
+    if (out_fd < 0) exit(3);           /* if it cannot be created, exit */
+
+    /* Copy loop */
+    while (TRUE) {
+        rd_count = read(in_fd, buffer, BUF_SIZE); /* read a block of data */
+        if (rd_count <= 0) break;         /* if end of file or error, exit loop */
+        wt_count = write(out_fd, buffer, rd_count); /* write data */
+        if (wt_count <= 0) exit(4);       /* wt_count <= 0 is an error */
+    }
+
+    /* Close the files */
+    close(in_fd);
+    close(out_fd);
+    if (rd_count == 0)               /* no error on last read */
+        exit(0);
+    else
+        exit(5);                     /* error on last read */
+}
+```
+
+
 - 使用文件系统调用的示例程序
 - 21
 
@@ -270,7 +374,53 @@ BSS 是 Block Started by Symbol 的缩写。
 
 - 使用文件系统调用的示例程序
 - 22
-![image](assets/operating-systems-044/image-012.png)
+
+
+```c
+/* File copy program. Error checking and reporting is minimal. */
+
+#include <sys/types.h>             /* include necessary header files */
+#include <fcntl.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+int main(int argc, char *argv[]);  /* ANSI prototype */
+
+#define BUF_SIZE 4096              /* use a buffer size of 4096 bytes */
+#define OUTPUT_MODE 0700           /* protection bits for output file */
+
+int main(int argc, char *argv[])
+{
+    int in_fd, out_fd, rd_count, wt_count;
+    char buffer[BUF_SIZE];
+
+    if (argc != 3) exit(1);       /* syntax error if argc is not 3 */
+
+    /* Open the input file and create the output file */
+    in_fd = open(argv[1], O_RDONLY);   /* open the source file */
+    if (in_fd < 0) exit(2);            /* if it cannot be opened, exit */
+    out_fd = creat(argv[2], OUTPUT_MODE); /* create the destination file */
+    if (out_fd < 0) exit(3);           /* if it cannot be created, exit */
+
+    /* Copy loop */
+    while (TRUE) {
+        rd_count = read(in_fd, buffer, BUF_SIZE); /* read a block of data */
+        if (rd_count <= 0) break;         /* if end of file or error, exit loop */
+        wt_count = write(out_fd, buffer, rd_count); /* write data */
+        if (wt_count <= 0) exit(4);       /* wt_count <= 0 is an error */
+    }
+
+    /* Close the files */
+    close(in_fd);
+    close(out_fd);
+    if (rd_count == 0)               /* no error on last read */
+        exit(0);
+    else
+        exit(5);                     /* error on last read */
+}
+```
+
+
 
 <!-- slide: 21 -->
 
@@ -288,7 +438,7 @@ BSS 是 Block Started by Symbol 的缩写。
 - *******
 - EOF
 - 23
-![image](assets/operating-systems-044/image-013.png)
+Linux Shell→输入vi命令→命令模式；命令模式→输入:wq或者:q等命令→Linux Shell；命令模式→输入a、i或者o等命令→编辑模式；编辑模式→按Esc键→命令模式。
 
 <!-- slide: 22 -->
 
@@ -304,24 +454,43 @@ BSS 是 Block Started by Symbol 的缩写。
 - 一级目录系统
 - 该一级目录包含4个文件，文件属于3个不同的用户 A, B, and C
 - 25
-![image](assets/operating-systems-044/image-014.jpg)
+单层目录：Root directory（根目录）直接包含四个文件A、A、B、C。
 
 <!-- slide: 24 -->
 
 - 二级目录系统
 - 26
-![image](assets/operating-systems-044/image-015.jpg)
+两层目录：Root directory下有User directory A、B、C；A目录内有两个A文件，B目录内有一个B文件，C目录内有三个C文件。
 
 <!-- slide: 25 -->
 
 - 多级目录系统
 - 27
-![image](assets/operating-systems-044/image-016.jpg)
+
+
+树形目录：方框为目录、圆形为文件。Root directory的三个User directory为A、B、C。
+- A目录：A文件。
+- B目录：B子目录1（含B文件）、B文件、B子目录2（未列出文件）。
+- C目录：C子目录、C文件；C子目录下有两个C用户子目录（User subdirectories），二者各含两个C文件（User file）。
+
+
 - Figure 4-7. A hierarchical directory system.
 
 <!-- slide: 26 -->
 
-![image](assets/operating-systems-044/image-017.png)
+
+
+Root directory (/):
+- bin → bin 目录
+- etc → etc 目录
+- lib → lib 目录
+- usr → usr 目录（ast、jim、lib）
+  - ast → /usr/ast
+  - jim → /usr/jim
+  - lib → /usr/lib（dict.）
+- tmp → tmp 目录
+
+
 - 树形层次结构
 - 28
 - Linux  文件系统的顶层结构
@@ -460,7 +629,7 @@ BSS 是 Block Started by Symbol 的缩写。
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-044/image-018.png)
+
 
 <!-- slide: 32 -->
 
@@ -508,7 +677,21 @@ BSS 是 Block Started by Symbol 的缩写。
 - Unix中 的FCB 称为 i-node
   - (详见后文)
 - 34
-![image](assets/operating-systems-044/image-019.png)
+
+
+目录项字段布局（Bytes，自左向右）：
+|Field|Bytes|
+|---|---:|
+|File name|8|
+|Extension|3|
+|Attributes|1|
+|Reserved|10|
+|Time|2|
+|Date|2|
+|First block number|2|
+|Size|4|
+
+
 - FCB结构类似 The MS-DOS directory entry.
 
 | 项目 | FCB | Directory Entry |
@@ -534,7 +717,7 @@ BSS 是 Block Started by Symbol 的缩写。
   - 每个分区需要16个字节描述，其中4个字节为总扇区数，
   - 因此磁盘容量最大为2TB。
 - 36
-![image](assets/operating-systems-044/image-020.png)
+整个磁盘：MBR → 分区表 → 多个磁盘分区。单个磁盘分区从左到右：引导块 → 超级块 → 空闲空间管理 → i节点 → 根目录 → 文件和目录。
 - “磁盘最大 2 TB” 这个说法并不是硬盘本身的物理极限，而是由 旧的寻址方式（Addressing Scheme） 决定的。
 - MBR（Master Boot Record，主引导记录）分区表的寻址限制：在传统的 MBR 分区表 中：
 - 每个分区起始地址和长度字段各占 32 位（bit）
@@ -677,7 +860,12 @@ sudo dumpe2fs /dev/sda1 | grep -A5 "Group 0"
 - 📦 举例： 假设文件 F 被分配了以下块：
 - F → [块 #101][块 #225][块 #14][块 #305] ...
 - 这些块可以分布在磁盘任何地方，文件系统通过 i-node 或 FAT 表 维护这种映射关系。
-![image](assets/operating-systems-044/image-021.png)
+
+
+(a) 连续分配磁盘块：File A (4 blocks) → File B (3 blocks) → File C (6 blocks) → File D (5 blocks) → File E (12 blocks) → File F (6 blocks) → File G (3 blocks) → …
+(b) 删除 D、F 后：File A (4 blocks) → File B (3 blocks) → File C (6 blocks) → 5 Free blocks → File E (12 blocks) → 6 Free blocks → File G (3 blocks) → …
+
+
 
 > 备注：Figure 4-10. (a) Contiguous allocation of disk space for seven files. 
 (b) The state of the disk after files D and F have been removed.
@@ -770,7 +958,12 @@ Extent3: 块 #20000 ~ #20128
 - 连续分配- 每个文件作为一连串连续的数据块存储。
 - 4
 - 缺点： 外碎片
-![image](assets/operating-systems-044/image-022.png)
+
+
+(a) 连续分配磁盘块：File A (4 blocks) → File B (3 blocks) → File C (6 blocks) → File D (5 blocks) → File E (12 blocks) → File F (6 blocks) → File G (3 blocks) → …
+(b) 删除 D、F 后：File A (4 blocks) → File B (3 blocks) → File C (6 blocks) → 5 Free blocks → File E (12 blocks) → 6 Free blocks → File G (3 blocks) → …
+
+
 - Figure 4-10. (a) Contiguous allocation of disk space for seven files.
 - (b) The state of the disk after files D and F have been removed.
 
@@ -782,7 +975,12 @@ Extent3: 块 #20000 ~ #20128
 - 随机访问的速度慢；
 - 每个物理块中存储的数据不是2的整数幂次方。
 - 5
-![image](assets/operating-systems-044/image-023.jpg)
+
+
+文件 A：逻辑文件块0、1、2、3、4分别对应物理块4、7、2、10、12；链式连接 4→7→2→10→12→0（终止指针）。
+文件 B：逻辑文件块0、1、2、3分别对应物理块6、3、11、14；链式连接6→3→11→14→0（终止指针）。
+
+
 - 缺点： 随机访问 慢
 
 <!-- slide: 45 -->
@@ -796,14 +994,37 @@ Extent3: 块 #20000 ~ #20128
 - 缺点
 - 需要占用大量内存.
 - 对于一个200GB的磁盘， 需要600M ~ 800 M大小的额外内存 来存储该表.
-![image](assets/operating-systems-044/image-024.jpg)
+
+
+物理块（Physical block）0–15的链式分配表：
+|块号|内容/下块号|
+|---|---|
+|0|空|
+|1|空|
+|2|10|
+|3|11|
+|4|7（File A starts here）|
+|5|空|
+|6|3（File B starts here）|
+|7|2|
+|8|空|
+|9|空|
+|10|12|
+|11|14|
+|12|-1|
+|13|空|
+|14|-1|
+|15|空（Unused block）|
+文件A链：4→7→2→10→12→−1；文件B链：6→3→11→14→−1。
+
+
 - 缺点： 额外的内存开销
 
 <!-- slide: 46 -->
 
 - 实现文件的  I-nodes
 - 10
-![image](assets/operating-systems-044/image-025.png)
+文件属性及磁盘块指针（依序）：File Attributes；Address of disk block 0；Address of disk block 1；Address of disk block 2；Address of disk block 3；Address of disk block 4；Address of disk block 5；Address of disk block 6；Address of disk block 7；Address of block of pointers → Disk block containing additional disk addresses。
 - Figure 4-13. An example i-node.
 - Implementing Files  I-nodes
 - 问题： 如果每个i-node只能存储固定数量的磁盘块地址，那么当一个文件所含的磁盘块的数量超过了i-node描述的磁盘块的数量，怎么办？
@@ -816,7 +1037,15 @@ Extent3: 块 #20000 ~ #20128
 
 - i-node 结构
 - I-node (index-node) 记录了文件的属性以及文件内容的存储地址。
-![image](assets/operating-systems-044/image-026.png)
+
+
+i节点：属性、磁盘地址。
+- 直接磁盘地址 → 数据块。
+- 一次间接块 → 数据块地址。
+- 二次间接块 → 若干一次间接块 → 数据块地址。
+- 三次间接块 → 若干二次间接块 → 若干一次间接块 → 数据块地址。
+
+
 - inode 是文件系统中用于**描述文件元数据（metadata）**的结构体，每个文件（包括目录、设备文件、管道等）都有一个唯一的 i-node。
 - 其他目录和文件的 inode 号（比如 /home、/etc）由文件系统在创建时动态分配，取决于磁盘上的空闲 inode 表或分配策略。
 - inode 号分配遵循 文件系统标准：
@@ -859,7 +1088,7 @@ Extent3: 块 #20000 ~ #20128
 - 目录的实现
 - 问题：哪里来存放文件的属性？目录 or i节点？
 - 11
-![image](assets/operating-systems-044/image-027.jpg)
+目录属性存储的两种方式：(a) 目录项直接保存文件名与 attributes：games | attributes；mail | attributes；news | attributes；work | attributes。(b) 目录项 games、mail、news、work 各保存独立指针，指向 Data structure containing the attributes。
 - (a) 简单目录 – MS-DOS/Windows
 - 目录项大小固定，目录中存储文件属性和地址；
 - (b) Linux/Unix 引用i-节点的目录
@@ -871,10 +1100,32 @@ Extent3: 块 #20000 ~ #20128
 - 文件系统的实现 - Directory Entry 目录项
 - 37
 - Figure 4-30. The MS-DOS directory entry.
-![image](assets/operating-systems-044/image-028.png)
+
+
+目录项字段布局（Bytes，自左向右）：
+|Field|Bytes|
+|---|---:|
+|File name|8|
+|Extension|3|
+|Attributes|1|
+|Reserved|10|
+|Time|2|
+|Date|2|
+|First block number|2|
+|Size|4|
+
+
 - Figure 4-32. A UNIX V7 directory entry.
-![image](assets/operating-systems-044/image-029.png)
-![image](assets/operating-systems-044/image-030.png)
+目录项（Bytes）：I-node number 2 bytes；File name 14 bytes。
+
+
+I-node：Attributes、Disk addresses。
+- Direct addresses → data blocks.
+- Single indirect block → addresses of data blocks.
+- Double indirect block → single indirect blocks → addresses of data blocks.
+- Triple indirect block → double indirect blocks → single indirect blocks → addresses of data blocks.
+
+
 - Figure 4-33. A UNIX i-node
 
 <!-- slide: 52 -->
@@ -882,7 +1133,44 @@ Extent3: 块 #20000 ~ #20128
 - 文件系统的实现 - Unix 文件查找步骤示意图
 - 37
 - Figure 4-34. The steps in looking up /usr/ast/mbox.
-![image](assets/operating-systems-044/image-031.png)
+
+
+路径 /usr/ast/mbox 查找过程：
+|Root directory inode|Name|
+|---|---|
+|1|.|
+|1|..|
+|4|bin|
+|7|dev|
+|14|lib|
+|9|etc|
+|6|usr|
+|8|tmp|
+
+Looking up usr yields i-node 6. I-node 6 is for /usr, contains Mode, size, times, and block 132. I-node 6 says that /usr is in block 132.
+|Block 132 is /usr directory: inode|Name|
+|---|---|
+|6|.|
+|1|..|
+|19|dick|
+|30|erik|
+|51|jim|
+|26|ast|
+|45|bal|
+
+/usr/ast is i-node 26. I-node 26 is for /usr/ast, contains Mode, size, times, and block 406. I-node 26 says that /usr/ast is in block 406.
+|Block 406 is /usr/ast directory: inode|Name|
+|---|---|
+|26|.|
+|6|..|
+|64|grants|
+|92|books|
+|60|mbox|
+|81|minix|
+|17|src|
+/usr/ast/mbox is i-node 60.
+
+
 - Unix 文件路径分级查找： /usr/ast/mbox
 
 <!-- slide: 53 -->
@@ -949,7 +1237,12 @@ Unicode 文件名片段（13 个字符）；
 - 浪费空间
 - 删除文件产生空隙
 - 管理堆需要额外开销
-![image](assets/operating-systems-044/image-032.jpg)
+
+
+(a) 每个文件的目录项（Entry for one file）：File 1 entry length、File 1 attributes、文件名 project-budget、结束标记；File 2 entry length、File 2 attributes、文件名 personnel、结束标记；File 3 entry length、File 3 attributes、文件名 foo、结束标记；…
+(b) 目录项各包含 Pointer to file 1's name、File 1 attributes；Pointer to file 2's name、File 2 attributes；Pointer to file 3's name、File 3 attributes。三个名称 project-budget、personnel、foo 依次存放在 Heap 中，各以结束标记分隔。
+
+
 
 | 文件系统 | 文件名最大长度 | 特性 |
 |---|---|---|
@@ -1089,7 +1382,15 @@ data.csv → inode 26
 - 文件系统是一个有向无环图Directed Acyclic Graph (DAG)。
 - 目录与共享文件的联系称为链接。
 - 16
-![image](assets/operating-systems-044/image-033.jpg)
+
+
+共享文件目录图（方框为目录，圆形为文件）：Root directory → A目录、B目录、C目录。
+- A目录 → A文件。
+- B目录 → B目录1、B文件、B目录2；B目录1 → B文件及共享文件（?）；B目录2无子项。
+- C目录 → C目录1及C文件；C目录1 → C目录2、C目录3；C目录2 → 共享文件（?）及C文件；C目录3 → 两个C文件。
+Shared file（?）同时由B目录1和C目录2指向。
+
+
 - 共享文件的本质就是 通过多个目录项（硬链接或符号链接）指向同一份数据或目标路径，让文件在不同目录中出现而不复制数据。
 - 共享文件的核心意义
 - ——让同一份文件数据通过 多个名字 出现在不同目录下，而不复制数据本身。
@@ -1112,8 +1413,14 @@ data.csv → inode 26
 - 修改文件内容时：
   - 操作的是 inode 指向的数据块
   - 所有指向同一 inode 的硬链接看到的内容都变
-![image](assets/operating-systems-044/image-034.png)
-![image](assets/operating-systems-044/image-035.png)
+Wang用户文件目录中的 Test r 与 Lee用户文件目录中的 Test r 共同指向同一索引结点（count=2，文件物理地址），索引结点指向文件 Test。
+
+
+链接前：C的目录 → 文件索引结点 (owner=c, count=1) → 文件。
+建立链接后：B的目录及C的目录均指向同一索引结点 (owner=c, count=2) → 文件。
+拥有者删除文件后：B的目录仍指向索引结点 (owner=c, count=1) → 文件。
+
+
 
 <!-- slide: 61 -->
 
@@ -1237,7 +1544,7 @@ data.csv → inode 26
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-044/image-036.png)
+
 - 如果当前工作目录是/usr/jim,则相对路径名为
 - ../ast/x的文件的绝对路径是 [填空1] 。 （10 分）
 
@@ -1255,7 +1562,7 @@ data.csv → inode 26
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-044/image-037.png)
+
 
 <!-- slide: 67 -->
 
@@ -1275,12 +1582,12 @@ data.csv → inode 26
 - 答案解析
 - 多选题
 - 1分
-![image](assets/operating-systems-044/image-038.png)
+
 
 <!-- slide: 68 -->
 
 - 作答
-![image](assets/operating-systems-044/image-039.png)
+
 - KDE / GNOME/Windows/MacOS GUI  中的“共享”功能与 ln 命令没有直接关系。
   - ln 是文件系统级别的本地链接机制（基于 i-node）。
   - GUI的“共享”是网络级别远程访问机制（基于 Samba/NFS 协议）。

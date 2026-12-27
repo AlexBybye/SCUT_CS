@@ -22,9 +22,9 @@ locator_type: page
 
 1
 
-![image](assets/computer-networks-029/image-001.jpeg)
 
-![image](assets/computer-networks-029/image-002.jpeg)
+
+穿针引线
 
 <!-- page: 2 -->
 
@@ -40,7 +40,7 @@ locator_type: page
 
 2
 
-![image](assets/computer-networks-029/image-003.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -51,9 +51,9 @@ locator_type: page
 3
 通信（现代汉语大词典）：信息通过介质从一点传到另外一点。
 
-![image](assets/computer-networks-029/image-004.jpeg)
 
-![image](assets/computer-networks-029/image-005.jpeg)
+
+发送进程从发方依次通过应用层 → 传输层 → 网络层 → 网络接入层；数据穿过中间的网络（通信子网）后，收方从网络接入层 → 网络层 → 传输层 → 应用层逆向解封装。图中发送侧向下标注“封装”，接收侧向上标注“解封装”。
 
 <!-- page: 4 -->
 
@@ -103,7 +103,7 @@ WiFi发展为新版本WiFi6，那么WiFi6是
 
 4
 
-![image](assets/computer-networks-029/image-006.jpeg)
+
 
 <!-- page: 5 -->
 
@@ -146,7 +146,7 @@ TCP/IP 4层模型
 
 5
 
-![image](assets/computer-networks-029/image-007.jpeg)
+
 
 <!-- page: 6 -->
 
@@ -172,7 +172,7 @@ TCP/IP 4层模型
 
 6
 
-![image](assets/computer-networks-029/image-008.jpeg)
+
 
 <!-- page: 7 -->
 
@@ -190,7 +190,7 @@ TCP/IP 4层模型
 
 7
 
-![image](assets/computer-networks-029/image-009.jpeg)
+
 
 <!-- page: 8 -->
 
@@ -200,9 +200,9 @@ TCP/IP 4层模型
 
 8
 
-![image](assets/computer-networks-029/image-010.jpeg)
 
-![image](assets/computer-networks-029/image-011.jpeg)
+
+两端主机均有 Layer k+1、Layer k、Layer k−1。每一端相邻层通过双向接口交互，Layer k 向 Layer k+1 提供服务（Service provided by layer k）；两端的 Layer k 通过虚线双向关联表示 Protocol（协议）。
 
 <!-- page: 9 -->
 
@@ -220,7 +220,7 @@ TCP/IP 4层模型
 
 9
 
-![image](assets/computer-networks-029/image-012.jpeg)
+
 
 <!-- page: 10 -->
 
@@ -240,7 +240,7 @@ Interconnection Reference Model”. (1983 ISO, 1995 修订)
 
 10
 
-![image](assets/computer-networks-029/image-013.jpeg)
+
 
 <!-- page: 11 -->
 
@@ -268,9 +268,23 @@ Interconnection Reference Model”. (1983 ISO, 1995 修订)
 
 11
 
-![image](assets/computer-networks-029/image-014.jpeg)
 
-![image](assets/computer-networks-029/image-015.jpeg)
+
+
+
+**The 7 Layers of the OSI Model**
+
+|Layer|Name|Function|
+|---|---|---|
+|7|Application|Network Processes to Applications|
+|6|Presentation|Data Representation|
+|5|Session|Interhost Communication|
+|4|Transport|End-to-end Connections|
+|3|Network|Address and Best Path|
+|2|Data Link|Access to Media|
+|1|Physical|Binary Transmission — Wires, connectors, voltages, data rates|
+
+
 
 <!-- page: 12 -->
 
@@ -282,9 +296,18 @@ No.2 正确率
 
 12
 
-![image](assets/computer-networks-029/image-016.jpeg)
 
-![image](assets/computer-networks-029/image-017.jpeg)
+
+
+
+**单选题 2分**
+No.2：OSI 模型中物理层的功能是以下哪个？
+A. 将每一个分组从源机送达目的机
+B. 透明的比特流传输
+C. 提供介质访问服务
+D. 通信主机间的端到端连接
+
+
 
 <!-- page: 13 -->
 
@@ -304,9 +327,23 @@ No.2 正确率
 
 13
 
-![image](assets/computer-networks-029/image-018.jpeg)
 
-![image](assets/computer-networks-029/image-019.png)
+
+
+
+发送进程依次通过应用层、表示层、会话层、传输层、网络层、数据链路层、物理层，实际数据传输路径从发送侧下行至物理层再到接收侧，上行直至接收进程。各对等层的协议与数据格式如下：
+
+|层|对等协议/格式|
+|---|---|
+|应用层|应用协议；AH + 数据|
+|表示层|表示协议；PH + 数据|
+|会话层|会话协议；SH + 数据|
+|传输层|传输协议；TH + 数据|
+|网络层|网络协议；NH + 数据|
+|数据链路层|DH + 数据 + DT|
+|物理层|bits|
+
+
 
 <!-- page: 14 -->
 
@@ -328,9 +365,25 @@ PDU及对应的名字P32~35
 
 14
 
-![image](assets/computer-networks-029/image-020.jpeg)
 
-![image](assets/computer-networks-029/image-021.jpeg)
+
+
+
+主机 A 与主机 B 均包含 7 层，之间经过通信子网的两台路由器（每台包含网络层、数据链路层和物理层）。
+
+|层号|层名|对等协议/交换单元名称|
+|---|---|---|
+|7|应用|应用协议 / APDU|
+|6|表示|表示协议 / PPDU|
+|5|会话|会话协议 / SPDU|
+|4|传输|传输协议 / TPDU|
+|3|网络|网络层主机-路由器协议 / 分组|
+|2|数据链路|数据链路层主机-路由器协议 / 帧|
+|1|物理|物理层主机-路由器协议 / 比特|
+
+应用、表示、会话、传输协议在主机 A 与主机 B 的同层之间直接用虚线表示。网络、数据链路、物理协议逐段连接主机和路由器以及路由器之间；通信子网边界包围中间的两台路由器，内部标注“通信子网协议”。
+
+
 
 <!-- page: 15 -->
 
@@ -342,9 +395,18 @@ No.3 正确率
 
 15
 
-![image](assets/computer-networks-029/image-022.jpeg)
 
-![image](assets/computer-networks-029/image-023.jpeg)
+
+
+
+**多选题 2分**
+No.3：关于 PDU，下面哪些说法是正确的？
+A. PDU 是协议数据单元
+B. PDU 是传输层处理的数据单元
+C. PDU 在每层上都有一个专有的名称
+D. PDU 是待传输的数据
+
+
 
 <!-- page: 16 -->
 
@@ -358,9 +420,25 @@ No.3 正确率
 
 16
 
-![image](assets/computer-networks-029/image-024.jpeg)
 
-![image](assets/computer-networks-029/image-025.jpeg)
+
+
+
+**Peer-to-Peer Communications**
+
+Host A and Host B have peer layers:
+
+|Host A ↔ Host B|Data unit|
+|---|---|
+|Application|Data|
+|Presentation|Data|
+|Session|Data|
+|Transport|Segments|
+|Network|Packets|
+|Data Link|Frames|
+|Physical|Bits|
+
+
 
 <!-- page: 17 -->
 
@@ -459,7 +537,7 @@ hello
 不同层对应协议数据单元（PDU Protocol Data Unit）
 17
 
-![image](assets/computer-networks-029/image-026.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -497,7 +575,7 @@ TCP，UDP
 
 SMTP ...
 
-![image](assets/computer-networks-029/image-027.jpeg)
+
 
 <!-- page: 19 -->
 
@@ -523,7 +601,7 @@ TCP/IP的沙漏模型
 
 19
 
-![image](assets/computer-networks-029/image-028.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -576,7 +654,7 @@ TCP/IP 4层模型
 
 20
 
-![image](assets/computer-networks-029/image-029.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -623,7 +701,7 @@ OSI的失败：糟糕的时机、技术、实现、政策
 
 21
 
-![image](assets/computer-networks-029/image-030.jpeg)
+
 
 <!-- page: 22 -->
 
@@ -678,7 +756,7 @@ TCP/IP 4层模型
 
 22
 
-![image](assets/computer-networks-029/image-031.jpeg)
+
 
 <!-- page: 23 -->
 
@@ -702,7 +780,7 @@ ITU-D是发展部门，ITU-T负责电信
 
 23
 
-![image](assets/computer-networks-029/image-032.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -730,9 +808,20 @@ Engineers) 是世界上最大的专业技术团体
 
 24
 
-![image](assets/computer-networks-029/image-033.jpeg)
 
-![image](assets/computer-networks-029/image-034.jpeg)
+
+
+
+**THE EVOLUTION OF WIFI**
+
+|Generation|Designation|Illustrated usage|
+|---|---|---|
+|3rd GEN|11a/11g|Email; a single seated user|
+|4th GEN|11n|Email, Web; multiple seated users|
+|5th GEN|11ac|Email, Web, video; multiple seated and standing users|
+|6th GEN|11ax WiFi|Email, Web, video, phone, sharing, virtual reality and audio; many concurrent users|
+
+
 
 <!-- page: 25 -->
 
@@ -757,7 +846,7 @@ RFC 791 - Internet Protocol （IP）
 
 25
 
-![image](assets/computer-networks-029/image-035.jpeg)
+
 
 <!-- page: 26 -->
 
@@ -787,7 +876,7 @@ David Clark @ MIT
 
 26
 
-![image](assets/computer-networks-029/image-036.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -858,7 +947,7 @@ IETF的核心权利机构
 
 27
 
-![image](assets/computer-networks-029/image-037.jpeg)
+
 
 <!-- page: 28 -->
 
@@ -922,7 +1011,7 @@ WG
 28
 https://www.iab.org
 
-![image](assets/computer-networks-029/image-038.jpeg)
+
 
 <!-- page: 29 -->
 
@@ -956,9 +1045,9 @@ TC7：网络管理与运营支撑
 
 29
 
-![image](assets/computer-networks-029/image-039.jpeg)
 
-![image](assets/computer-networks-029/image-040.jpeg)
+
+中国通信标准化协会（China Communications Standards Association）
 
 <!-- page: 30 -->
 
@@ -980,9 +1069,18 @@ TC7：网络管理与运营支撑
 
 30
 
-![image](assets/computer-networks-029/image-041.jpeg)
 
-![image](assets/computer-networks-029/image-042.png)
+
+
+
+| Body | Area | Examples |
+| --- | --- | --- |
+| ITU | Telecommunications | G.992, ADSL; H.264, MPEG4 |
+| IEEE | Communications | 802.3, Ethernet; 802.11, WiFi |
+| IETF | Internet | RFC 2616, HTTP/1.1; RFC 1034/1035, DNS |
+| W3C | Web | HTML5 standard; CSS standard |
+
+
 
 <!-- page: 31 -->
 
@@ -990,9 +1088,36 @@ IEEE 802 标准
 
 31
 
-![image](assets/computer-networks-029/image-043.jpeg)
 
-![image](assets/computer-networks-029/image-044.jpeg)
+
+
+
+|Number|Topic|
+|---|---|
+|802.1|Overview and architecture of LANs|
+|802.2|Logical link control|
+|802.3 *|Ethernet|
+|802.4 †|Token bus (was briefly used in manufacturing plants)|
+|802.5 †|Token ring (IBM's entry into the LAN world)|
+|802.6 †|Dual queue dual bus (early metropolitan area network)|
+|802.7 †|Technical advisory group on broadband technologies|
+|802.8 †|Technical advisory group on fiber-optic technologies|
+|802.9 †|Isochronous LANs (for real-time applications)|
+|802.10 †|Virtual LANs and security|
+|802.11 *|Wireless LANs (WiFi)|
+|802.12 †|Demand priority (Hewlett-Packard's AnyLAN)|
+|802.13|Unlucky number; nobody wanted it|
+|802.14 †|Cable modems (defunct: an industry consortium got there first)|
+|802.15 *|Personal area networks (Bluetooth, Zigbee)|
+|802.16 †|Broadband wireless (WiMAX)|
+|802.17 †|Resilient packet ring|
+|802.18|Technical advisory group on radio regulatory issues|
+|802.19|Technical advisory group on coexistence of all these standards|
+|802.20|Mobile broadband wireless (similar to 802.16)|
+|802.21|Media independent handoff (for roaming over technologies)|
+|802.22|Wireless regional area network|
+
+
 
 <!-- page: 32 -->
 
@@ -1005,7 +1130,7 @@ https://en.wikipedia.org/wiki/Bob_Kahn
 
 32
 
-![image](assets/computer-networks-029/image-045.jpeg)
+
 
 <!-- page: 33 -->
 
@@ -1027,7 +1152,7 @@ https://en.wikipedia.org/wiki/Bob_Kahn
 
 33
 
-![image](assets/computer-networks-029/image-046.jpeg)
+
 
 <!-- page: 34 -->
 
@@ -1044,7 +1169,7 @@ https://en.wikipedia.org/wiki/Bob_Kahn
 
 34
 
-![image](assets/computer-networks-029/image-047.jpeg)
+
 
 <!-- page: 35 -->
 
@@ -1076,7 +1201,7 @@ D
 提交
 35
 
-![image](assets/computer-networks-029/image-048.jpeg)
+
 
 <!-- page: 36 -->
 
@@ -1123,7 +1248,7 @@ D
 
 36
 
-![image](assets/computer-networks-029/image-049.jpeg)
+
 
 <!-- page: 37 -->
 
@@ -1182,7 +1307,7 @@ D
 
 37
 
-![image](assets/computer-networks-029/image-050.jpeg)
+
 
 <!-- page: 38 -->
 
@@ -1222,7 +1347,7 @@ PDU：？
 
 38
 
-![image](assets/computer-networks-029/image-051.jpeg)
+
 
 <!-- page: 39 -->
 
@@ -1230,9 +1355,9 @@ PDU：？
 
 39
 
-![image](assets/computer-networks-029/image-052.jpeg)
 
-![image](assets/computer-networks-029/image-053.jpeg)
+
+
 
 <!-- page: 40 -->
 
@@ -1252,7 +1377,7 @@ PDU：？
 
 40
 
-![image](assets/computer-networks-029/image-054.jpeg)
+
 
 <!-- page: 41 -->
 
@@ -1276,7 +1401,7 @@ PDU：？
 
 41
 
-![image](assets/computer-networks-029/image-055.jpeg)
+
 
 <!-- page: 42 -->
 
@@ -1305,4 +1430,4 @@ PDU：？
 对等通信（虚拟通信）
 42
 
-![image](assets/computer-networks-029/image-056.jpeg)
+

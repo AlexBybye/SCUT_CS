@@ -104,18 +104,22 @@ locator_type: slide
 - 独立测试小组
 - 独立测试机构
 - SQA
-![image](assets/software-testing-031/image-001.jpg)
-![image](assets/software-testing-031/image-002.jpg)
-![image](assets/software-testing-031/image-003.jpg)
-![image](assets/software-testing-031/image-004.png)
-![image](assets/software-testing-031/image-005.png)
+
+
+
+
+
 - 定义测试标准和质量控制过程
 
 <!-- slide: 7 -->
 
 ## 回顾－软件开发与测试过程
 
-![image](assets/software-testing-031/image-006.jpg)
+![image](../_visuals/ad0ba9675efdd71b87bcb0004664eae8613c70f50b82fd1b199dad27f7fdef8e.jpg)
+
+开发：需求规范、设计、编码、集成、系统。测试：测试计划与用例设计、单元测试、集成测试、系统测试。开发和测试两行箭头同向并行，测试计划与用例设计与早期需求、设计重叠，单元测试、集成测试、系统测试随后错开排列。
+
+
 
 <!-- slide: 8 -->
 
@@ -124,9 +128,9 @@ locator_type: slide
 - 对象－模块
 - 依据－软件设计规格说明
 - 方法－白盒为主
-![image](assets/software-testing-031/image-007.png)
-![image](assets/software-testing-031/image-008.png)
-![image](assets/software-testing-031/image-009.png)
+
+
+
 - 被测模块
 - 测试用例
 - 结果
@@ -181,7 +185,7 @@ locator_type: slide
 - 边界条件
 - 独立执行路径
 - 错误处理的路径
-![image](assets/software-testing-031/image-010.png)
+
 - 测试用例
 - …
 
@@ -202,7 +206,7 @@ locator_type: slide
 - 边界条件
 - 独立执行路径
 - 错误处理的路径
-![image](assets/software-testing-031/image-011.png)
+
 - 测试用例
 
 <!-- slide: 14 -->
@@ -224,7 +228,7 @@ locator_type: slide
 - 边界条件
 - 独立执行路径
 - 错误处理的路径
-![image](assets/software-testing-031/image-012.png)
+
 - 测试用例
 
 <!-- slide: 15 -->
@@ -242,7 +246,7 @@ locator_type: slide
 - 边界条件
 - 独立执行路径
 - 错误处理的路径
-![image](assets/software-testing-031/image-013.png)
+
 - 测试用例
 
 <!-- slide: 16 -->
@@ -265,7 +269,7 @@ locator_type: slide
 - 边界条件
 - 独立执行路径
 - 错误处理的路径
-![image](assets/software-testing-031/image-014.png)
+
 - 测试用例
 
 <!-- slide: 17 -->
@@ -289,7 +293,7 @@ locator_type: slide
 - 边界条件
 - 独立执行路径
 - 错误处理的路径
-![image](assets/software-testing-031/image-015.png)
+
 - 测试用例
 
 <!-- slide: 18 -->
@@ -300,7 +304,7 @@ locator_type: slide
 - 驱动模块
 - (googletest,Junit …)
 - 结果
-![image](assets/software-testing-031/image-016.png)
+
 - 测试用例
 - 模块接口
 - 局部数据结构
@@ -333,7 +337,12 @@ locator_type: slide
 - 方法
   - 基于规格说明的测试
   - 等价类划分
-![image](assets/software-testing-031/image-017.png)
+
+
+## 冒烟测试
+这一术语源自硬件行业。对一个硬件或硬件组件进行更改或修复后，直接给设备加电。如果没有冒烟，则该组件就通过了测试。在软件中，“冒烟测试”这一术语描述的是在将代码更改嵌入到产品的源树中之前对这些更改进行验证的过程。在检查了代码后，冒烟测试是确定和修复软件缺陷的最经济有效的方法。冒烟测试设计用于确认代码中的更改会按预期运行，且不会破坏整个版本的稳定性。
+
+
 
 <!-- slide: 21 -->
 
@@ -424,7 +433,25 @@ locator_type: slide
 
 ## 单元测试－实现及原始测试代码
 
-![image](assets/software-testing-031/image-018.png)
+
+
+```cpp
+double ComputeSquareRoot(double num)
+{
+    if (num < 0)
+    {
+        std::cout << "Square root error - negative input" << std::endl;
+        return -1;
+    }
+    else
+    {
+        double ans = std::sqrt(num);
+        return ans;
+    }
+}
+```
+
+
 - Code/UnitTest-Primitive/ UnitTest-Primitive/primitive.cpp
 
 <!-- slide: 29 -->
@@ -467,15 +494,62 @@ locator_type: slide
 ## 单元测试－等价类划分设计
 
 - Code/UnitTest-Primitive/ UnitTest-Primitive/primitive.cpp
-![image](assets/software-testing-031/image-019.png)
-![image](assets/software-testing-031/image-020.png)
+
+
+```cpp
+void ECPTestCase1()
+{
+    double num = 4;
+    double ans = ComputeSquareRoot(num);
+    if (ans == 2)
+    {
+        std::cout << "ECPTestCase1 - Test Right" << std::endl;
+    }
+    else
+    {
+        std::cout << "ECPTestCase1 - Test Wrong" << std::endl;
+    }
+}
+```
+
+
+
+
+```cpp
+void ECPTestCase2()
+{
+    double num = -10;
+    double ans = ComputeSquareRoot(num);
+    if (ans == -1)
+    {
+        std::cout << "ECPTestCase2 - Test Right" << std::endl;
+    }
+    else
+    {
+        std::cout << "ECPTestCase2 - Test Wrong" << std::endl;
+    }
+}
+```
+
+
 
 <!-- slide: 33 -->
 
 ## 单元测试－等价类划分设计
 
 - Code/UnitTest-Primitive/ UnitTest-Primitive/primitive.cpp
-![image](assets/software-testing-031/image-021.png)
+
+
+```cpp
+int main()
+{
+    ECPTestCase1();
+    ECPTestCase2();
+    return 0;
+}
+```
+
+
 
 <!-- slide: 34 -->
 
@@ -508,32 +582,157 @@ locator_type: slide
 
 ## 单元测试－边界值分析设计
 
-![image](assets/software-testing-031/image-022.png)
+
+
+```cpp
+void BVATestCase2()
+{
+    double num = -1;
+    double ans = ComputeSquareRoot(num);
+    if (ans == -1)
+    {
+        std::cout << "BVATestCase2 - Test Right" << std::endl;
+    }
+    else
+    {
+        std::cout << "BVATestCase2 - Test Wrong" << std::endl;
+    }
+}
+```
+
+
 - Code/UnitTest-Primitive/ UnitTest-Primitive/primitive.cpp
-![image](assets/software-testing-031/image-023.png)
+
+
+```cpp
+void BVATestCase1()
+{
+    double num = -1e10;
+    double ans = ComputeSquareRoot(num);
+    if (ans == -1)
+    {
+        std::cout << "BVATestCase1 - Test Right" << std::endl;
+    }
+    else
+    {
+        std::cout << "BVATestCase1 - Test Wrong" << std::endl;
+    }
+}
+```
+
+
 
 <!-- slide: 37 -->
 
 ## 单元测试－边界值分析设计
 
-![image](assets/software-testing-031/image-024.png)
+
+
+```cpp
+void BVATestCase4()
+{
+    double num = 1;
+    double ans = ComputeSquareRoot(num);
+    if (ans == 1)
+    {
+        std::cout << "BVATestCase4 - Test Right" << std::endl;
+    }
+    else
+    {
+        std::cout << "BVATestCase4 - Test Wrong" << std::endl;
+    }
+}
+```
+
+
 - Code/UnitTest-Primitive/ UnitTest-Primitive/primitive.cpp
-![image](assets/software-testing-031/image-025.png)
+
+
+```cpp
+void BVATestCase3()
+{
+    double num = 0;
+    double ans = ComputeSquareRoot(num);
+    if (ans == 0)
+    {
+        std::cout << "BVATestCase3 - Test Right" << std::endl;
+    }
+    else
+    {
+        std::cout << "BVATestCase3 - Test Wrong" << std::endl;
+    }
+}
+```
+
+
 
 <!-- slide: 38 -->
 
 ## 单元测试－边界值分析设计
 
-![image](assets/software-testing-031/image-026.png)
+
+
+```cpp
+int main()
+{
+    ECPTestCase1();
+    ECPTestCase2();
+
+    BVATestCase1();
+    BVATestCase2();
+    BVATestCase3();
+    BVATestCase4();
+    BVATestCase5();
+
+    return 0;
+}
+```
+
+
 - Code/UnitTest-Primitive/ UnitTest-Primitive/primitive.cpp
-![image](assets/software-testing-031/image-027.png)
+
+
+```cpp
+void BVATestCase5()
+{
+    double num = 1e10;
+    double ans = ComputeSquareRoot(num);
+    if (ans == 1e5)
+    {
+        std::cout << "BVATestCase5 - Test Right" << std::endl;
+    }
+    else
+    {
+        std::cout << "BVATestCase5 - Test Wrong" << std::endl;
+    }
+}
+```
+
+
 
 <!-- slide: 39 -->
 
 ## 单元测试－边界值分析设计
 
 - Code/UnitTest-Primitive/ UnitTest-Primitive/primitive.cpp
-![image](assets/software-testing-031/image-028.png)
+
+
+控制台（C:\WINDOWS\system32\cmd.exe）：
+```text
+ECPTestCase1 - Test Right
+Square root error - negative input
+ECPTestCase2 - Test Right
+Square root error - negative input
+BVATestCase1 - Test Right
+Square root error - negative input
+BVATestCase2 - Test Right
+BVATestCase3 - Test Right
+BVATestCase4 - Test Right
+BVATestCase5 - Test Right
+请按任意键继续. . .
+```
+
+
 
 <!-- slide: 40 -->
 
@@ -581,8 +780,8 @@ locator_type: slide
 - 下载 http://code.google.com/p/googletest/
 - 安装
   - 以MSVC为例
-![image](assets/software-testing-031/image-029.png)
-![image](assets/software-testing-031/image-030.png)
+Visual Studio 解决方案资源管理器：项目 gtest、gtest_main（选中）、gtest_prod…、gtest_unitt…（后两项被菜单遮挡）。右键 gtest_main，选择 **生成(U)**。菜单依次为：生成(U)、重新生成(E)、清理(N)、查看(W)、分析(Z)、仅用于项目(J)、重定 SDK 版本目标、限定为此范围(S)、新建解决方案资源管理器视图(N)、生成依赖项(B)、添加(D)、类向导(Z)…（Ctrl+Shift+X）、管理 NuGet 程序包(N)…、设为启动项目(A)、调试(G)、源代码管理(S)、剪切(T)（Ctrl+X）、粘贴(P)（Ctrl+V，禁用）、移除(V)（Del）、重命名(M)（F2）、卸载项目(L)、重新扫描解决方案(S)、在文件资源管理器中打开文件夹(X)、属性(R)。
+选中 Visual Studio 14 解决方案文件 `gtest.sln`。
 - googletest-master\googletest\include
 - googletest-master\googletest\msvc
 - \gtest\Debug\gtestd.lib
@@ -596,7 +795,7 @@ locator_type: slide
 - 建立新的测试项目
   - 以MSVC为例
 - 首先建立被测项目
-![image](assets/software-testing-031/image-031.png)
+Visual Studio「新建项目」：.NET Framework 4.5.2，排序依据：默认值。已安装 → 模板 → Visual C++ → Win32。选中「Win32 控制台应用程序」（类型：Visual C++，用于创建 Win32 控制台应用程序的项目）；另有「Win32 项目」。名称：UnitTest-Google；位置：C:\Users\nyw\Documents\DOC\开始讲课\软件测试中文材料\教学课件一次整理\code\；解决方案名称：UnitTest-Google。勾选「为解决方案创建目录(D)」，未勾选「添加到源代码管理(U)」。按钮：浏览、确定、取消。
 
 <!-- slide: 45 -->
 
@@ -605,7 +804,35 @@ locator_type: slide
 - 建立新的测试项目
   - 以MSVC为例
 - 首先建立被测项目
-![image](assets/software-testing-031/image-032.png)
+
+
+文件 google.cpp（UnitTest-Google）：
+```cpp
+#include <iostream>
+
+using namespace std;
+
+double ComputeSquareRoot(double num)
+{
+    if (num < 0)
+    {
+        std::cout << "Square root error - negative input" << std::endl;
+        return -1;
+    }
+    else
+    {
+        double ans = std::sqrt(num);
+        return ans;
+    }
+}
+
+int main()
+{
+    return 0;
+}
+```
+
+
 
 <!-- slide: 46 -->
 
@@ -616,7 +843,7 @@ locator_type: slide
 - 首先建立被测项目
 - 添加Google Test环境
   - 添加include文件夹
-![image](assets/software-testing-031/image-033.png)
+UnitTest-Google 属性页：配置「活动(Debug)」，平台「活动(Win32)」。配置属性 → VC++ 目录 → 常规 → **包含目录**。其值以 C:\Users\nyw\Documents\DOC\开始讲课\软件测试中文材料\教学课件一次整理\Code… 开头（末端被界面裁切）。其他条目：可执行文件目录、引用目录、库目录、Windows 运行库目录、源目录、排除目录。说明：生成 VC++ 项目期间，搜索包含文件时使用的路径。与环境变量 INCLUDE 相对应。
 
 <!-- slide: 47 -->
 
@@ -628,7 +855,7 @@ locator_type: slide
 - 添加Google Test环境
   - 添加include文件夹
   - 添加lib文件夹
-![image](assets/software-testing-031/image-034.png)
+UnitTest-Google 属性页：活动(Debug)，活动(Win32)，配置属性 → VC++ 目录 → 常规 → **库目录**，值以 C:\Users\nyw\Documents\DOC\开始讲课\软件测试中文材料\教学课件一次整理\Code… 开头（末端被界面裁切）。引用目录：$(ReferencePath)；Windows 运行库目录：$(WindowsSDK_MetadataPath)；源目录：$(VC_SourcePath)。说明：生成 VC++ 项目期间，搜索库文件时使用的路径。与环境变量 LIB 相对应。
 
 <!-- slide: 48 -->
 
@@ -641,7 +868,7 @@ locator_type: slide
   - 添加include文件夹
   - 添加lib文件夹
   - 添加附加依赖项（即：gtestd.lib）
-![image](assets/software-testing-031/image-035.png)
+UnitTest-Google 属性页：活动(Debug)，活动(Win32)。配置属性 → 链接器 → 输入 → 附加依赖项：`gtestd.lib;%(AdditionalDependencies)`。说明：指定要添加到链接命令行的附加项。（例如 kernel32.lib）。
 
 <!-- slide: 49 -->
 
@@ -655,7 +882,7 @@ locator_type: slide
   - 添加lib文件夹
   - 添加附加依赖项（即：gtestd.lib）
   - 可能需要设置运行库
-![image](assets/software-testing-031/image-036.png)
+UnitTest-Google 属性页：活动(Debug)，活动(Win32)。配置属性 → C/C++ → 代码生成 → **运行库**：多线程调试 (/MTd)。下拉选项：多线程 (/MT)、多线程调试 (/MTd)、多线程 DLL (/MD)、多线程调试 DLL (/MDd)、<从父级或项目默认设置继承>。说明：指定运行库以进行链接。（/MT、/MTd、/MD、/MDd）。
 
 <!-- slide: 50 -->
 
@@ -663,9 +890,35 @@ locator_type: slide
 
 - 用Google Test进行测试
   - 非常简单和方便！！！
-![image](assets/software-testing-031/image-037.png)
-![image](assets/software-testing-031/image-038.png)
-![image](assets/software-testing-031/image-039.png)
+
+
+```cpp
+#include <gtest\gtest.h>
+```
+
+
+
+
+```cpp
+int main(int argc, char * argv[])
+{
+    testing::InitGoogleTest(&argc, argv);
+    RUN_ALL_TESTS();
+    return 0;
+}
+```
+
+
+
+
+```cpp
+TEST(ComputeSquareRoot, HelloTest)
+{
+    EXPECT_EQ(2, ComputeSquareRoot(4));
+}
+```
+
+
 
 <!-- slide: 51 -->
 
@@ -673,7 +926,23 @@ locator_type: slide
 
 - 用Google Test进行测试
   - 非常简单和方便！！！
-![image](assets/software-testing-031/image-040.png)
+
+
+```text
+[==========] Running 1 test from 1 test case.
+[----------] Global test environment set-up.
+[----------] 1 test from ComputeSquareRoot
+[ RUN      ] ComputeSquareRoot.HelloTest
+[       OK ] ComputeSquareRoot.HelloTest (0 ms)
+[----------] 1 test from ComputeSquareRoot (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test case ran. (2 ms total)
+[  PASSED  ] 1 test.
+请按任意键继续. . .
+```
+
+
 
 <!-- slide: 52 -->
 
@@ -682,7 +951,26 @@ locator_type: slide
 - 用Google Test进行测试
   - 非常简单和方便！！！
   - 7个用例
-![image](assets/software-testing-031/image-041.png)
+
+
+```cpp
+TEST(ComputeSquareRoot, ECP)
+{
+    EXPECT_EQ(2, ComputeSquareRoot(4));
+    EXPECT_EQ(-1, ComputeSquareRoot(-10));
+}
+
+TEST(ComputeSquareRoot, BVC)
+{
+    EXPECT_EQ(-1, ComputeSquareRoot(-1e10));
+    EXPECT_EQ(-1, ComputeSquareRoot(-1));
+    EXPECT_EQ(0, ComputeSquareRoot(0));
+    EXPECT_EQ(1, ComputeSquareRoot(1));
+    EXPECT_EQ(1e5, ComputeSquareRoot(1e10));
+}
+```
+
+
 
 <!-- slide: 53 -->
 
@@ -692,13 +980,51 @@ locator_type: slide
   - 非常简单和方便！！！
   - 7个用例
   - 与原始测试代码的比较
-![image](assets/software-testing-031/image-042.png)
+
+
+```text
+[==========] Running 2 tests from 1 test case.
+[----------] Global test environment set-up.
+[----------] 2 tests from ComputeSquareRoot
+[ RUN      ] ComputeSquareRoot.ECP
+Square root error - negative input
+[       OK ] ComputeSquareRoot.ECP (0 ms)
+[ RUN      ] ComputeSquareRoot.BVC
+Square root error - negative input
+Square root error - negative input
+[       OK ] ComputeSquareRoot.BVC (2 ms)
+[----------] 2 tests from ComputeSquareRoot (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test case ran. (3 ms total)
+[  PASSED  ] 2 tests.
+请按任意键继续. . .
+```
+
+
 
 | 原始测试代码 | 基于Google Test的测试代码 |
 |---|---|
 | 140行 | 40行 |
 
-![image](assets/software-testing-031/image-043.png)
+
+
+控制台（C:\WINDOWS\system32\cmd.exe）：
+```text
+ECPTestCase1 - Test Right
+Square root error - negative input
+ECPTestCase2 - Test Right
+Square root error - negative input
+BVATestCase1 - Test Right
+Square root error - negative input
+BVATestCase2 - Test Right
+BVATestCase3 - Test Right
+BVATestCase4 - Test Right
+BVATestCase5 - Test Right
+请按任意键继续. . .
+```
+
+
 
 <!-- slide: 54 -->
 
@@ -711,8 +1037,48 @@ locator_type: slide
 - TEST宏
   - TEST宏，有两个参数，官方的对这两个参数的解释为：[TestCaseName，TestName]
   - 针对同一系列的test cases，可以有多个TEST宏，一个TEST宏包含多个断言
-![image](assets/software-testing-031/image-044.png)
-![image](assets/software-testing-031/image-045.png)
+
+
+```cpp
+TEST(ComputeSquareRoot, ECP)
+{
+    EXPECT_EQ(2, ComputeSquareRoot(4));
+    EXPECT_EQ(-1, ComputeSquareRoot(-10));
+}
+
+TEST(ComputeSquareRoot, BVC)
+{
+    EXPECT_EQ(-1, ComputeSquareRoot(-1e10));
+    EXPECT_EQ(-1, ComputeSquareRoot(-1));
+    EXPECT_EQ(0, ComputeSquareRoot(0));
+    EXPECT_EQ(1, ComputeSquareRoot(1));
+    EXPECT_EQ(1e5, ComputeSquareRoot(1e10));
+}
+```
+
+
+
+
+```text
+[==========] Running 2 tests from 1 test case.
+[----------] Global test environment set-up.
+[----------] 2 tests from ComputeSquareRoot
+[ RUN      ] ComputeSquareRoot.ECP
+Square root error - negative input
+[       OK ] ComputeSquareRoot.ECP (0 ms)
+[ RUN      ] ComputeSquareRoot.BVC
+Square root error - negative input
+Square root error - negative input
+[       OK ] ComputeSquareRoot.BVC (2 ms)
+[----------] 2 tests from ComputeSquareRoot (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test case ran. (3 ms total)
+[  PASSED  ] 2 tests.
+请按任意键继续. . .
+```
+
+
 
 <!-- slide: 56 -->
 
@@ -720,7 +1086,26 @@ locator_type: slide
 
 - 断言(assertion)：使用Google Test，其实就是写断言(assertions)，即判断某条件是否为真
   - 采用断言来判断程序的行为是否正确
-![image](assets/software-testing-031/image-046.png)
+
+
+```cpp
+TEST(ComputeSquareRoot, ECP)
+{
+    EXPECT_EQ(2, ComputeSquareRoot(4));
+    EXPECT_EQ(-1, ComputeSquareRoot(-10));
+}
+
+TEST(ComputeSquareRoot, BVC)
+{
+    EXPECT_EQ(-1, ComputeSquareRoot(-1e10));
+    EXPECT_EQ(-1, ComputeSquareRoot(-1));
+    EXPECT_EQ(0, ComputeSquareRoot(0));
+    EXPECT_EQ(1, ComputeSquareRoot(1));
+    EXPECT_EQ(1e5, ComputeSquareRoot(1e10));
+}
+```
+
+
 
 <!-- slide: 57 -->
 
@@ -731,28 +1116,69 @@ locator_type: slide
   - EXPECT_* 	       返回success或nonfatal failure（TEST宏继续执行）
   - ASSERT_*          返回success或fatal failure（立刻退出TEST宏（可能导致内存泄漏））
 - Basic Assertions
-![image](assets/software-testing-031/image-047.png)
+
+
+| Fatal assertion | Nonfatal assertion | Verifies |
+|---|---|---|
+| `ASSERT_TRUE(condition);` | `EXPECT_TRUE(condition);` | condition is true |
+| `ASSERT_FALSE(condition);` | `EXPECT_FALSE(condition);` | condition is false |
+
+
 
 <!-- slide: 58 -->
 
 ## Google Test－断言
 
   - Binary Comparison
-![image](assets/software-testing-031/image-048.png)
+
+
+| Fatal assertion | Nonfatal assertion | Verifies |
+|---|---|---|
+| `ASSERT_EQ(val1, val2);` | `EXPECT_EQ(val1, val2);` | `val1 == val2` |
+| `ASSERT_NE(val1, val2);` | `EXPECT_NE(val1, val2);` | `val1 != val2` |
+| `ASSERT_LT(val1, val2);` | `EXPECT_LT(val1, val2);` | `val1 < val2` |
+| `ASSERT_LE(val1, val2);` | `EXPECT_LE(val1, val2);` | `val1 <= val2` |
+| `ASSERT_GT(val1, val2);` | `EXPECT_GT(val1, val2);` | `val1 > val2` |
+| `ASSERT_GE(val1, val2);` | `EXPECT_GE(val1, val2);` | `val1 >= val2` |
+
+
 
 <!-- slide: 59 -->
 
 ## Google Test－断言
 
 - String Comparison
-![image](assets/software-testing-031/image-049.png)
+
+
+| Fatal assertion | Nonfatal assertion | Verifies |
+|---|---|---|
+| `ASSERT_STREQ(str1, str2);` | `EXPECT_STREQ(str1, str_2);` | the two C strings have the same content |
+| `ASSERT_STRNE(str1, str2);` | `EXPECT_STRNE(str1, str2);` | the two C strings have different content |
+| `ASSERT_STRCASEEQ(str1, str2);` | `EXPECT_STRCASEEQ(str1, str2);` | the two C strings have the same content, ignoring case |
+| `ASSERT_STRCASENE(str1, str2);` | `EXPECT_STRCASENE(str1, str2);` | the two C strings have different content, ignoring case |
+
+（第一行 EXPECT_STREQ 的参数 str_2 按截图原样。）
+
+
 
 <!-- slide: 60 -->
 
 ## Google Test－断言
 
 - 当断言失败时，Google Test打印失败断言所在源文件、行数，并给出失败原因：
-![image](assets/software-testing-031/image-050.png)
+
+
+```text
+[ RUN      ] ComputeSquareRoot.ECP
+Square root error - negative input
+c:\users\nyw\documents\doc\开始讲课\软件测试中文材料\教学课件一次整理\code\unittest-google\unittest-google\google.cpp(22): error:    Expected: 2
+To be equal to: ComputeSquareRoot(4)
+      Which is: -1
+Square root error - negative input
+[  FAILED  ] ComputeSquareRoot.ECP (5 ms)
+```
+
+
 
 <!-- slide: 61 -->
 
@@ -782,8 +1208,31 @@ locator_type: slide
 
 - 测试对象为阶乘函数：
 - 测试用例可为：
-![image](assets/software-testing-031/image-051.png)
-![image](assets/software-testing-031/image-052.png)
+
+
+```cpp
+int Factorial(int n); // Returns the factorial of n
+```
+
+
+
+
+```cpp
+// Tests factorial of 0.
+TEST(FactorialTest, HandlesZeroInput) {
+    EXPECT_EQ(1, Factorial(0));
+}
+
+// Tests factorial of positive numbers.
+TEST(FactorialTest, HandlesPositiveInput) {
+    EXPECT_EQ(1, Factorial(1));
+    EXPECT_EQ(2, Factorial(2));
+    EXPECT_EQ(6, Factorial(3));
+    EXPECT_EQ(40320, Factorial(8));
+}
+```
+
+
 
 <!-- slide: 64 -->
 
@@ -791,22 +1240,127 @@ locator_type: slide
 
 - Google Test采用test fixture机制实现面向对象的测试
 - 举例说明：
-![image](assets/software-testing-031/image-053.png)
+
+
+```cpp
+template <typename E> // E is the element type.
+class Queue {
+ public:
+    Queue();
+    void Enqueue(const E& element);
+    E* Dequeue(); // Returns NULL if the queue is empty.
+    size_t size() const;
+    ...
+};
+```
+
+
 
 <!-- slide: 65 -->
 
 ## Google Test－test fixture
 
-![image](assets/software-testing-031/image-054.png)
-![image](assets/software-testing-031/image-055.png)
+
+
+```cpp
+template <typename E> // E is the element type.
+class Queue {
+ public:
+    Queue();
+    void Enqueue(const E& element);
+    E* Dequeue(); // Returns NULL if the queue is empty.
+    size_t size() const;
+    ...
+};
+```
+
+
+
+
+```cpp
+class QueueTest : public ::testing::Test {
+ protected:
+  virtual void SetUp() {
+    q1_.Enqueue(1);
+    q2_.Enqueue(2);
+    q2_.Enqueue(3);
+  }
+
+  // virtual void TearDown() {}
+
+  Queue<int> q0_;
+  Queue<int> q1_;
+  Queue<int> q2_;
+};
+```
+
+
 
 <!-- slide: 66 -->
 
 ## Google Test－test fixture
 
-![image](assets/software-testing-031/image-056.png)
-![image](assets/software-testing-031/image-057.png)
-![image](assets/software-testing-031/image-058.png)
+
+
+```cpp
+template <typename E> // E is the element type.
+class Queue {
+ public:
+    Queue();
+    void Enqueue(const E& element);
+    E* Dequeue(); // Returns NULL if the queue is empty.
+    size_t size() const;
+    ...
+};
+```
+
+
+
+
+```cpp
+class QueueTest : public ::testing::Test {
+ protected:
+  virtual void SetUp() {
+    q1_.Enqueue(1);
+    q2_.Enqueue(2);
+    q2_.Enqueue(3);
+  }
+
+  // virtual void TearDown() {}
+
+  Queue<int> q0_;
+  Queue<int> q1_;
+  Queue<int> q2_;
+};
+```
+
+
+
+
+```cpp
+TEST_F(QueueTest, IsEmptyInitially) {
+    EXPECT_EQ(0, q0_.size());
+}
+
+TEST_F(QueueTest, DequeueWorks) {
+    int* n = q0_.Dequeue();
+    EXPECT_EQ(NULL, n);
+
+    n = q1_.Dequeue();
+    ASSERT_TRUE(n != NULL);
+    EXPECT_EQ(1, *n);
+    EXPECT_EQ(0, q1_.size());
+    delete n;
+
+    n = q2_.Dequeue();
+    ASSERT_TRUE(n != NULL);
+    EXPECT_EQ(2, *n);
+    EXPECT_EQ(1, q2_.size());
+    delete n;
+}
+```
+
+
 
 <!-- slide: 67 -->
 
@@ -821,7 +1375,26 @@ locator_type: slide
   - 执行测试
   - 析构test fixture对象
   - 删除该对象
-![image](assets/software-testing-031/image-059.png)
+
+
+```cpp
+class QueueTest : public ::testing::Test {
+ protected:
+  virtual void SetUp() {
+    q1_.Enqueue(1);
+    q2_.Enqueue(2);
+    q2_.Enqueue(3);
+  }
+
+  // virtual void TearDown() {}
+
+  Queue<int> q0_;
+  Queue<int> q1_;
+  Queue<int> q2_;
+};
+```
+
+
 
 <!-- slide: 68 -->
 
@@ -850,8 +1423,39 @@ locator_type: slide
 ## Google Test－More Assertions
 
 - 异常检查
-![image](assets/software-testing-031/image-060.png)
-![image](assets/software-testing-031/image-061.png)
+
+
+| Fatal assertion | Nonfatal assertion | Verifies |
+|---|---|---|
+| `ASSERT_THROW(statement, exception_type);` | `EXPECT_THROW(statement, exception_type);` | statement throws an exception of the given type |
+| `ASSERT_ANY_THROW(statement);` | `EXPECT_ANY_THROW(statement);` | statement throws an exception of any type |
+| `ASSERT_NO_THROW(statement);` | `EXPECT_NO_THROW(statement);` | statement doesn't throw any exception |
+
+
+
+
+例如：
+```cpp
+int Foo(int a, int b)
+{
+    if (a == 0 || b == 0)
+    {
+        throw "don't do that";
+    }
+    int c = a % b;
+    if (c == 0)
+        return b;
+    return Foo(b, c);
+}
+
+TEST(FooTest, HandleZeroInput)
+{
+    EXPECT_ANY_THROW(Foo(10, 0));
+    EXPECT_THROW(Foo(0, 5), char*);
+}
+```
+
+
 
 <!-- slide: 71 -->
 
@@ -859,9 +1463,40 @@ locator_type: slide
 
 - Predicate（谓语） Assertions
   - 在使用EXPECT_TRUE或ASSERT_TRUE时，有时希望能够输出更加详细的信息，比如检查一个函数的返回值TRUE还是FALSE时，希望能够输出传入的参数是什么，以便失败后好跟踪。因此提供了如下的断言：
-![image](assets/software-testing-031/image-062.png)
-![image](assets/software-testing-031/image-063.png)
-![image](assets/software-testing-031/image-064.png)
+
+
+| Fatal assertion | Nonfatal assertion | Verifies |
+|---|---|---|
+| `ASSERT_PRED1(pred1, val1);` | `EXPECT_PRED1(pred1, val1);` | pred1(val1) returns true |
+| `ASSERT_PRED2(pred2, val1, val2);` | `EXPECT_PRED2(pred2, val1, val2);` | pred2(val1, val2) returns true |
+| ... | ... | ... |
+
+
+
+
+```cpp
+bool MutuallyPrime(int m, int n)
+{
+    return Foo(m , n) > 1;
+}
+
+TEST(PredicateAssertionTest, Demo)
+{
+    int m = 5, n = 6;
+    EXPECT_PRED2(MutuallyPrime, m, n);
+}
+```
+
+
+
+
+```text
+error: MutuallyPrime(m, n) evaluates to false, where
+m evaluates to 5
+n evaluates to 6
+```
+
+
 
 <!-- slide: 72 -->
 
@@ -869,31 +1504,100 @@ locator_type: slide
 
 - Predicate Assertions
   - 如果对这样的输出不满意的话，还可以自定义输出格式，通过如下：
-![image](assets/software-testing-031/image-065.png)
-![image](assets/software-testing-031/image-066.png)
+
+
+| Fatal assertion | Nonfatal assertion | Verifies |
+|---|---|---|
+| `ASSERT_PRED_FORMAT1(pred_format1, val1);` | `EXPECT_PRED_FORMAT1(pred_format1, val1);` | pred_format1(val1) is successful |
+| `ASSERT_PRED_FORMAT2(pred_format2, val1, val2);` | `EXPECT_PRED_FORMAT2(pred_format2, val1, val2);` | pred_format2(val1, val2) is successful |
+| ... | ... | |
+
+
+
+
+```cpp
+testing::AssertionResult AssertFoo(const char* m_expr, const char* n_expr, const char* k_expr, int m, int n, int k) {
+    if (Foo(m, n) == k)
+        return testing::AssertionSuccess();
+    testing::Message msg;
+    msg << m_expr << " 和 " << n_expr << " 的最大公约数应该是：" << Foo(m, n) << " 而不是：" << k_expr;
+    return testing::AssertionFailure(msg);
+}
+
+TEST(AssertFooTest, HandleFail)
+{
+    EXPECT_PRED_FORMAT3(AssertFoo, 3, 6, 2);
+}
+```
+
+
 
 <!-- slide: 73 -->
 
 ## Google Test－More Assertions
 
 - 浮点型检查
-![image](assets/software-testing-031/image-067.png)
-![image](assets/software-testing-031/image-068.png)
+
+
+| Fatal assertion | Nonfatal assertion | Verifies |
+|---|---|---|
+| `ASSERT_FLOAT_EQ(expected, actual);` | `EXPECT_FLOAT_EQ(expected, actual);` | the two float values are almost equal |
+| `ASSERT_DOUBLE_EQ(expected, actual);` | `EXPECT_DOUBLE_EQ(expected, actual);` | the two double values are almost equal |
+
+
+
+
+| Fatal assertion | Nonfatal assertion | Verifies |
+|---|---|---|
+| `ASSERT_NEAR(val1, val2, abs_error);` | `EXPECT_NEAR(val1, val2, abs_error);` | the difference between val1 and val2 doesn't exceed the given absolute error |
+
+
 
 <!-- slide: 74 -->
 
 ## Google Test－More Assertions
 
 - Windows HRESULT assertions
-![image](assets/software-testing-031/image-069.png)
-![image](assets/software-testing-031/image-070.png)
+
+
+| Fatal assertion | Nonfatal assertion | Verifies |
+|---|---|---|
+| `ASSERT_HRESULT_SUCCEEDED(expression);` | `EXPECT_HRESULT_SUCCEEDED(expression);` | expression is a success HRESULT |
+| `ASSERT_HRESULT_FAILED(expression);` | `EXPECT_HRESULT_FAILED(expression);` | expression is a failure HRESULT |
+
+
+
+
+```cpp
+CComPtr shell;
+ASSERT_HRESULT_SUCCEEDED(shell.CoCreateInstance(L"Shell.Application"));
+CComVariant empty;
+ASSERT_HRESULT_SUCCEEDED(shell->ShellExecute(CComBSTR(url), empty, empty, empty, empty));
+```
+
+
 
 <!-- slide: 75 -->
 
 ## Google Test－More Assertions
 
 - 类型检查
-![image](assets/software-testing-031/image-071.png)
+
+
+```cpp
+template <typename T> class FooType {
+public:
+    void Bar() { testing::StaticAssertTypeEq<int, T>(); }
+};
+
+TEST(TypeAssertionTest, Demo)
+{
+    FooType<bool> fooType;
+    fooType.Bar();
+}
+```
+
+
 
 <!-- slide: 76 -->
 
@@ -913,8 +1617,36 @@ locator_type: slide
     - SetUp()方法在所有案例执行前执行
     - TearDown()方法在所有案例执行后执行
   - 接下里，在main函数中通过testing::AddGlobalTestEnvironment方法添加这个全局事件
-![image](assets/software-testing-031/image-072.png)
-![image](assets/software-testing-031/image-073.png)
+
+
+```cpp
+class FooEnvironment : public testing::Environment
+{
+public:
+    virtual void SetUp()
+    {
+        std::cout << "Foo FooEnvironment SetUP" << std::endl;
+    }
+    virtual void TearDown()
+    {
+        std::cout << "Foo FooEnvironment TearDown" << std::endl;
+    }
+};
+```
+
+
+
+
+```cpp
+int _tmain(int argc, _TCHAR* argv[])
+{
+    testing::AddGlobalTestEnvironment(new FooEnvironment);
+    testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+}
+```
+
+
 
 <!-- slide: 78 -->
 
@@ -925,8 +1657,38 @@ locator_type: slide
     - SetUpTestCase() 方法在第一个TestCase之前执行
     - TearDown()方法在所有案例执行后执行
   - 在编写测试案例时，使用TEST_F宏，第一个参数必须是上面的类的名字，代表一个TestSuite
-![image](assets/software-testing-031/image-074.png)
-![image](assets/software-testing-031/image-075.png)
+
+
+```cpp
+class FooTest : public testing::Test {
+ protected:
+  static void SetUpTestCase() {
+    shared_resource_ = new ...;
+  }
+  static void TearDownTestCase() {
+    delete shared_resource_;
+    shared_resource_ = NULL;
+  }
+  // Some expensive resource shared by all tests.
+  static T* shared_resource_;
+};
+```
+
+
+
+
+```cpp
+TEST_F(FooTest, Test1)
+{
+   // you can refer to shared_resource here ...
+}
+TEST_F(FooTest, Test2)
+{
+   // you can refer to shared_resource here ...
+}
+```
+
+
 
 <!-- slide: 79 -->
 
@@ -936,7 +1698,36 @@ locator_type: slide
   - TestCase事件是挂在每个案例执行前后的，实现方式和上面的几乎一样，不过需要实现的是SetUp方法和TearDown方法：
     - SetUp()方法在每个TestCase之前执行
     - TearDown()方法在每个TestCase之后执行
-![image](assets/software-testing-031/image-076.png)
+
+
+```cpp
+class FooCalcTest:public testing::Test
+{
+protected:
+    virtual void SetUp()
+    {
+        m_foo.Init();
+    }
+    virtual void TearDown()
+    {
+        m_foo.Finalize();
+    }
+
+    FooCalc m_foo;
+};
+
+TEST_F(FooCalcTest, HandleNoneZeroInput)
+{
+    EXPECT_EQ(4, m_foo.Calc(12, 16));
+}
+
+TEST_F(FooCalcTest, HandleNoneZeroInput_Error)
+{
+    EXPECT_EQ(5, m_foo.Calc(12, 16));
+}
+```
+
+
 
 <!-- slide: 80 -->
 
@@ -944,8 +1735,49 @@ locator_type: slide
 
 - 在设计测试案例时，经常需要考虑给被测函数传入不同的值的情况。
   - 例如：
-![image](assets/software-testing-031/image-077.png)
-![image](assets/software-testing-031/image-078.png)
+
+
+```cpp
+// Returns true iff n is a prime number.
+bool IsPrime(int n)
+{
+    // Trivial case 1: small numbers
+    if (n <= 1) return false;
+
+    // Trivial case 2: even numbers
+    if (n % 2 == 0) return n == 2;
+
+    // Now, we have that n is odd and n >= 3.
+
+    // Try to divide n by every odd number i, starting from 3
+    for (int i = 3; ; i += 2) {
+        // We only have to try i up to the squre root of n
+        if (i > n/i) break;
+
+        // Now, we have i <= n/i < n.
+        // If n is divisible by i, n is not prime.
+        if (n % i == 0) return false;
+    }
+    // n has no integer factor in the range (1, n), and thus is prime.
+    return true;
+}
+```
+
+
+
+
+```cpp
+TEST(IsPrimeTest, HandleTrueReturn)
+{
+    EXPECT_TRUE(IsPrime(3));
+    EXPECT_TRUE(IsPrime(5));
+    EXPECT_TRUE(IsPrime(11));
+    EXPECT_TRUE(IsPrime(23));
+    EXPECT_TRUE(IsPrime(17));
+}
+```
+
+
 
 <!-- slide: 81 -->
 
@@ -954,8 +1786,27 @@ locator_type: slide
 - 参数化解决方案
   - 添加一个类，继承testing::TestWithParam<T>，其中T就是需要参数化的参数类型，比如上面的例子，需要参数化一个int型的参数
   - 使用一个新的宏：TEST_P，关于这个“P”的含义，可以理解为”parameterized" 或者 "pattern"。在TEST_P宏里，使用GetParam()获取当前的参数的具体值
-![image](assets/software-testing-031/image-079.png)
-![image](assets/software-testing-031/image-080.png)
+
+
+```cpp
+class IsPrimeParamTest : public::testing::TestWithParam<int>
+{
+
+};
+```
+
+
+
+
+```cpp
+TEST_P(IsPrimeParamTest, HandleTrueReturn)
+{
+    int n = GetParam();
+    EXPECT_TRUE(IsPrime(n));
+}
+```
+
+
 
 <!-- slide: 82 -->
 
@@ -966,7 +1817,13 @@ locator_type: slide
   - 第一个参数是测试案例的前缀，可以任意取。
   - 第二个参数是测试案例的名称，需要和之前定义的参数化的类的名称相同，如：IsPrimeParamTest
   - 第三个参数是可以理解为参数生成器，上面的例子使用test::Values表示使用括号内的参数。Google提供了一系列的参数生成的函数：
-![image](assets/software-testing-031/image-081.png)
+
+
+```cpp
+INSTANTIATE_TEST_CASE_P(TrueReturn, IsPrimeParamTest, testing::Values(3, 5, 11, 23, 17));
+```
+
+
 
 | Range(begin, end[, step]) | 范围在begin~end之间，步长为step，不包括end |
 |---|---|
@@ -987,7 +1844,7 @@ locator_type: slide
 - 驱动模块
 - (googletest,Junit …)
 - 结果
-![image](assets/software-testing-031/image-082.png)
+
 - 测试用例
 - 模块接口
 - 局部数据结构

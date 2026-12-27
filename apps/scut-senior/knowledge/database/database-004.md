@@ -198,7 +198,15 @@ C. AGE = NULL          D. NOT (AGE IS NULL)
 
 《 数据库系统概论 》试卷第 2 页 共 5 页
 
-![image](assets/database-004/image-001.png)
+
+
+|步骤|T1|T2|
+|---|---|---|
+|①|读 A=100；A=A*2 写回||
+|②||读 A=200|
+|③|ROLLBACK；恢复 A=100||
+
+
 
 <!-- page: 3 -->
 

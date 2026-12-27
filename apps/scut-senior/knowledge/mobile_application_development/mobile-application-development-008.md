@@ -19,9 +19,9 @@ locator_type: page
 zhjing@scut.edu.cn
 教案及提交作业：lms.scutnc.cn
 
-![image](assets/mobile-application-development-008/image-001.jpeg)
 
-![image](assets/mobile-application-development-008/image-002.png)
+
+
 
 <!-- page: 2 -->
 
@@ -33,7 +33,7 @@ zhjing@scut.edu.cn
 
 • 3. 了解基本的 UI 元素使⽤
 
-![image](assets/mobile-application-development-008/image-003.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -53,15 +53,15 @@ zhjing@scut.edu.cn
 
 • 运⾏ Android 某官⽅案例，并分析其结构
 
-![image](assets/mobile-application-development-008/image-004.jpeg)
+
 
 <!-- page: 4 -->
 
 1. Android 开发环境
 
-![image](assets/mobile-application-development-008/image-005.jpeg)
 
-![image](assets/mobile-application-development-008/image-006.png)
+
+
 
 <!-- page: 5 -->
 
@@ -79,15 +79,15 @@ developer.android.com
 
 • 3. 创建并运⾏ HelloWorld App
 
-![image](assets/mobile-application-development-008/image-007.jpeg)
+
 
 <!-- page: 6 -->
 
 Project WriteNumberGame
 
-![image](assets/mobile-application-development-008/image-008.jpeg)
 
-![image](assets/mobile-application-development-008/image-009.png)
+
+
 
 <!-- page: 7 -->
 
@@ -106,11 +106,19 @@ Project WriteNumberGame
 
 来⾃<<Android项⽬开发实战⼊⻔>>
 
-![image](assets/mobile-application-development-008/image-010.jpeg)
 
-![image](assets/mobile-application-development-008/image-011.jpeg)
 
-![image](assets/mobile-application-development-008/image-012.png)
+![image](../_visuals/fd9ddf04d7e23df88ad2e7ef1dc8cc2d6071c8bb3791d92347b6451be858283f.jpg)
+
+《欢乐写数字》启动画面视觉素材：粉底，彩色标题「欢乐写数字」，图中数字1、2、3、7、8、9，云朵、雨滴及底部小装饰。
+
+
+
+![image](../_visuals/0c19c300afd967bc53afdbab99375dbfeee5cae7ede8e500958f78b63a6ddfab.png)
+
+《欢乐写数字》主菜单效果：橙色背景；黄色主题面板，标题「欢乐写数字」，数字2、3、4和彩笔图案；下方居中播放（开始）按钮，左下静音按钮、右下音乐图标按钮。
+
+
 
 <!-- page: 8 -->
 
@@ -122,9 +130,9 @@ Project WriteNumberGame
 
 • 3. 使 activity 全屏.
 
-![image](assets/mobile-application-development-008/image-013.jpeg)
 
-![image](assets/mobile-application-development-008/image-014.png)
+
+
 
 <!-- page: 9 -->
 
@@ -135,9 +143,9 @@ Project WriteNumberGame
 
 • copy+paste
 
-![image](assets/mobile-application-development-008/image-015.jpeg)
 
-![image](assets/mobile-application-development-008/image-016.png)
+
+Android Studio 项目树 `app` → `res`；右键 New → Android resource directory（选中）。菜单中的其他选项：Kotlin File/Class、Android resource file、Sample Data directory；上层另有 Link C++ Project with Gradle、Cut。编辑器显示 MainActivity / onCreate()。
 
 <!-- page: 10 -->
 
@@ -160,9 +168,22 @@ play_btn.xml，⽂件中的btn_play*.png 在⽬录res/mipmap下
     <item android:drawable="@mipmap/btn_play2" android:state_focused="false" android:state_pressed="true" />
 </selector>
 
-![image](assets/mobile-application-development-008/image-017.jpeg)
 
-![image](assets/mobile-application-development-008/image-018.png)
+
+
+
+资源树：
+```text
+res/
+  drawable/
+    about_btn.xml
+    ic_launcher_background.xml
+    ic_launcher_foreground.xml
+    ic_search_black_24dp.xml
+    play_btn.xml
+```
+
+
 
 <!-- page: 11 -->
 
@@ -176,17 +197,66 @@ play_btn.xml，⽂件中的btn_play*.png 在⽬录res/mipmap下
 
 • LinearLayout
 
-![image](assets/mobile-application-development-008/image-019.jpeg)
 
-![image](assets/mobile-application-development-008/image-020.png)
+
+
+
+布局 XML 截图（第一行命名空间右边缘截断）：
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="h[右端截断]"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@mipmap/start_bg"
+    tools:context="com.example.jan.gamenumber.MainActivity">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World!"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+</android.support.constraint.ConstraintLayout>
+```
+
+
 
 <!-- page: 12 -->
 
 3. 检查 Manifest ⽂件
 
-![image](assets/mobile-application-development-008/image-021.jpeg)
 
-![image](assets/mobile-application-development-008/image-022.png)
+
+
+
+AndroidManifest.xml 可见片段：
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.jan.gamenumber">
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="GameNumber"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".MainActivity"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+```
+（图片底部截断。）
+
+
 
 <!-- page: 13 -->
 
@@ -196,9 +266,9 @@ play_btn.xml，⽂件中的btn_play*.png 在⽬录res/mipmap下
 
 • 5. 设计对应的 layout.
 
-![image](assets/mobile-application-development-008/image-023.jpeg)
 
-![image](assets/mobile-application-development-008/image-024.png)
+
+
 
 <!-- page: 14 -->
 
@@ -212,23 +282,63 @@ play_btn.xml，⽂件中的btn_play*.png 在⽬录res/mipmap下
 
 • 确保模拟器上运⾏⽆误
 
-![image](assets/mobile-application-development-008/image-025.jpeg)
+
 
 <!-- page: 15 -->
 
-![image](assets/mobile-application-development-008/image-026.jpeg)
 
-![image](assets/mobile-application-development-008/image-027.png)
 
-![image](assets/mobile-application-development-008/image-028.png)
+
+
+```java
+public class MainActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        Timer timer = new Timer();
+        TimerTask timerTask = new TimerTask() {
+            @Override
+            public void run() {
+                startActivity(new Intent(MainActivity.this, Main2Activity.class));
+                finish();
+            }
+        };
+        timer.schedule(timerTask, 5000);
+    }
+```
+截图中的 packageContext: 和 delay: 是 IDE 参数名称提示，并非 Java 源码。
+
+
+
+在 Android Studio 的 `app/java/com.example.jan.gamenumber` 包上右键 → New → Activity → Empty Activity（高亮）。可见 Activity 模板还包括 Gallery、Android TV Activity、Android Things Empty Activity、Android Things Peripheral Activity、Basic Activity、Blank Wear Activity、Bottom Navigation Activity、Fullscreen Activity、Login Activity、Master/Detail Flow、Navigation Drawer Activity、Scrolling Activity、Settings Activity、Tabbed Activity。New 菜单还包括 Java Class、Kotlin File/Class、Android resource file/directory、Sample Data directory、File、Scratch File、Package、C++ Class、C/C++ Source File、C/C++ Header File、Image Asset、Vector Asset、Singleton、Edit File Templates、AIDL、Android Auto。
 
 <!-- page: 16 -->
 
-![image](assets/mobile-application-development-008/image-029.jpeg)
 
-![image](assets/mobile-application-development-008/image-030.png)
 
-![image](assets/mobile-application-development-008/image-031.png)
+
+
+## TimerTask
+```java
+public abstract class TimerTask extends Object implements Runnable
+```
+继承：java.lang.Object → java.util.TimerTask。
+A task that can be scheduled for one-time or repeated execution by a Timer.
+
+
+
+
+
+## Summary
+Protected constructors:
+- `TimerTask()` — Creates a new timer task.
+
+Public methods:
+- `boolean cancel()` — Cancels this timer task.
+- `abstract void run()` — The action to be performed by this timer task.
+
+
 
 <!-- page: 17 -->
 
@@ -248,7 +358,7 @@ play_btn.xml，⽂件中的btn_play*.png 在⽬录res/mipmap下
 
 • button-3: (onMusic) ⽤于 Play or Stop ⾳乐.
 
-![image](assets/mobile-application-development-008/image-032.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -287,9 +397,13 @@ play_btn.xml，⽂件中的btn_play*.png 在⽬录res/mipmap下
         android:onClick="onAbout" />
 </RelativeLayout>
 
-![image](assets/mobile-application-development-008/image-033.jpeg)
 
-![image](assets/mobile-application-development-008/image-034.png)
+
+![image](../_visuals/4ea434a674f438ab0ecfd6cea7e2d9f82b490813a846e6c25249035d2245ed2e.png)
+
+主菜单布局设计预览：与橙色《欢乐写数字》界面一致，顶部黄色标题面板、开始按钮、下方音乐图标；画面额外叠加绿色对角约束/辅助线和中心标记，展示编辑界面的布局关系。
+
+
 
 <!-- page: 19 -->
 
@@ -305,9 +419,9 @@ play_btn.xml，⽂件中的btn_play*.png 在⽬录res/mipmap下
 
 • 11. 在项⽬⾥播放⾳乐.
 
-![image](assets/mobile-application-development-008/image-035.jpeg)
 
-![image](assets/mobile-application-development-008/image-036.png)
+
+
 
 <!-- page: 20 -->
 
@@ -317,9 +431,9 @@ play_btn.xml，⽂件中的btn_play*.png 在⽬录res/mipmap下
 
 • ⽤ Empty Activity 模板创建  AboutActivity
 
-![image](assets/mobile-application-development-008/image-037.jpeg)
 
-![image](assets/mobile-application-development-008/image-038.png)
+
+项目 Java 类结构：`app/java/com.example.jan.gamenumber/` 包含 `AboutActivity`、`Main2Activity`、`MainActivity`、`SelectActivity`。
 
 <!-- page: 21 -->
 
@@ -336,9 +450,9 @@ layout:
 
 • 加⼊各种需要的控件
 
-![image](assets/mobile-application-development-008/image-039.jpeg)
 
-![image](assets/mobile-application-development-008/image-040.png)
+
+布局文件 `res/layout/`：`activity_about.xml`、`activity_main.xml`、`activity_main2.xml`、`activity_select.xml`。
 
 <!-- page: 22 -->
 
@@ -363,7 +477,7 @@ public void onPlay(View view) {
 … …
 }
 
-![image](assets/mobile-application-development-008/image-041.jpeg)
+
 
 <!-- page: 23 -->
 
@@ -377,7 +491,7 @@ public void onPlay(View view) {
 
 • 2. 当⽤户启动项⽬，⾃动播放⾳乐。
 
-![image](assets/mobile-application-development-008/image-042.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -414,7 +528,7 @@ public void onMusic(View view) {
 … …
 }
 
-![image](assets/mobile-application-development-008/image-043.jpeg)
+
 
 <!-- page: 25 -->
 
@@ -424,9 +538,20 @@ public void onMusic(View view) {
 
 • 4. 当主界⾯出现，重新播放⾳乐
 
-![image](assets/mobile-application-development-008/image-044.jpeg)
 
-![image](assets/mobile-application-development-008/image-045.png)
+
+
+
+```java
+private void PlayMusic() { // 播放背景音乐方法
+    // 创建音乐播放器对象并加载播放音乐文件
+    mediaPlayer = MediaPlayer.create(this, R.raw.start_music);
+    mediaPlayer.setLooping(true); // 设置音乐循环播放
+    mediaPlayer.start(); // 启动播放音乐
+}
+```
+
+
 
 <!-- page: 26 -->
 
@@ -466,13 +591,24 @@ Activity LifeCycle
 … …
 }
 
-![image](assets/mobile-application-development-008/image-046.jpeg)
+
 
 <!-- page: 27 -->
 
-![image](assets/mobile-application-development-008/image-047.jpeg)
 
-![image](assets/mobile-application-development-008/image-048.png)
+
+
+
+## MediaPlayer
+added in API level 1
+```java
+public class MediaPlayer extends Object implements VolumeAutomation
+```
+继承：java.lang.Object → android.media.MediaPlayer。
+Summary: Nested Classes | Constants | Fields | Ctors | Methods | Protected Methods | Inherited Methods.
+MediaPlayer class can be used to control playback of audio/video files and streams. An example on how to use the methods in this class can be found in VideoView.
+
+
 
 <!-- page: 28 -->
 
@@ -486,4 +622,4 @@ Activity LifeCycle
 
 • 4. 界⾯之间的数据传递
 
-![image](assets/mobile-application-development-008/image-049.jpeg)
+

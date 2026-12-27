@@ -12,11 +12,11 @@ locator_type: none
 
 **一、** **填空题（每小题3分，共18分）**
 
-1．设随机变量![image](assets/probability-theory-032/image-001.png)和![image](assets/probability-theory-032/image-002.png)的数学期望分别为![image](assets/probability-theory-032/image-003.png)和2,方差分别为1和4,而相关系数为![image](assets/probability-theory-032/image-004.png),则根据契比雪夫不等式![image](assets/probability-theory-032/image-005.png)       .
+1．设随机变量$X$和$Y$的数学期望分别为$-2$和2,方差分别为1和4,而相关系数为$-0.5$,则根据契比雪夫不等式$P\{|X+Y|\quad 6\}\le$       .
 
-2．设总体![image](assets/probability-theory-032/image-006.png)服从正态分布![image](assets/probability-theory-032/image-007.png),而![image](assets/probability-theory-032/image-008.png)是来自总体![image](assets/probability-theory-032/image-009.png)的简单随机样本,则随机变量
+2．设总体$X$服从正态分布$N(0,2^2)$,而$X_1,X_2,\ldots,X_{15}$是来自总体$X$的简单随机样本,则随机变量
 
-![image](assets/probability-theory-032/image-010.png)
+$$Y=\frac{X_1^2+X_2^2+\cdots+X_{10}^2}{2(X_{11}^2+X_{12}^2+\cdots+X_{15}^2)}$$
 
 服从        分布,参数为         ..
 
@@ -26,7 +26,7 @@ locator_type: none
 
 5．设随机变量$X$的分布函数$F(x)=\begin{cases}0,&x<0\\\frac{1}{2},&0\leq x<1\\1-e^{-x},&x\geq 1\end{cases}$，则$P\{X=1\}=$.
 
-6．设随机变量$X$服从参数为1的泊松分布，则$P\left\{X=EX^2\right\}=$![formula-object](assets/probability-theory-032/image-027.png).
+6．设随机变量$X$服从参数为1的泊松分布，则$P\left\{X=EX^2\right\}=$____.
 
 **二、单项选择题（每小题3分，共18分）**
 
@@ -36,11 +36,11 @@ locator_type: none
 
 (C)  $\sum_{i=1}^{n}X_i^2\sim\chi^2(2n)$                       (D)  $\bar{X}/S\sim t(n-1)$
 
-2．设随机变量![image](assets/probability-theory-032/image-036.png)和![image](assets/probability-theory-032/image-037.png)都服从标准正态分布,则(    ).
+2．设随机变量$X$和$Y$都服从标准正态分布,则(    ).
 
-(A)![image](assets/probability-theory-032/image-038.png)服从正态分布                        (B)![image](assets/probability-theory-032/image-039.png)服从![image](assets/probability-theory-032/image-040.png)分布
+(A)$X+Y$服从正态分布                        (B)$X^2+Y^2$服从$\chi^2$分布
 
-(C)![image](assets/probability-theory-032/image-041.png)和![image](assets/probability-theory-032/image-042.png)都服从![image](assets/probability-theory-032/image-043.png)分布                  (D)![image](assets/probability-theory-032/image-044.png)服从![image](assets/probability-theory-032/image-045.png)分布
+(C)$X^2$和$Y^2$都服从$\chi^2$分布                  (D)$X^2/Y^2$服从$F$分布
 
 3．设随机事件A，B满足$A\subset B$且$0<P(A)<1$，则必有（  ）
 

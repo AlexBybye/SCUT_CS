@@ -32,31 +32,39 @@ LC发射线圈与LC接收线圈有一个M关系，为发射线圈和接收线圈
 
 磁耦合谐振式无线电能传输原理，如下图所示。
 
-![image](assets/university-physics-lab-2-028/image-001.png)
+![image](../_visuals/df82679817602edf677c1225107a12b7e94bd2f4c102717fec5327010174c011.png)
 
-![image](assets/university-physics-lab-2-028/image-002.png)发射端
+发射/接收线圈耦合电路：发射端电源 $U$、电阻 $R_s$，发射线圈 $L$ 串内部电阻 $R$ 后与电容 $C$ 并联，电流 $I_1$ 向下。两线圈互感 $M$，同名端在上方。接收端线圈 $L$ 串 $R$，与 $C'$ 和负载 $R_L$ 并联，电流 $I_2$ 向下。
 
-![image](assets/university-physics-lab-2-028/image-003.png)
 
-![image](assets/university-physics-lab-2-028/image-004.png)谐振（虚部为0）
 
-![image](assets/university-physics-lab-2-028/image-005.png)接收端
+$Z_1=R_s+Z_C\parallel Z_L$发射端
 
-![image](assets/university-physics-lab-2-028/image-006.png)
+$$Z_1\approx\frac{1}{R_s C/L+j(\omega C-1/(\omega L))}.$$
 
-![image](assets/university-physics-lab-2-028/image-007.png)谐振
+$$\omega L=\frac{1}{\omega C}.$$谐振（虚部为0）
 
-![image](assets/university-physics-lab-2-028/image-008.png)
+$$Z_2=Z_L+Z_{C'}\parallel R_L.$$接收端
 
-![image](assets/university-physics-lab-2-028/image-009.png)
+$$Z_2=\frac{R_L}{1+\omega^2R_L^2C'^2}+j\left[\omega L-\frac{\omega R_L^2C'}{1+\omega^2R_L^2C'^2}\right].$$
+
+$$C'=\frac{R_LC+\sqrt{R_L^2C^2+4LC}}{2R_L}.$$谐振
+
+$$P_o=\frac{U_R^2}{R_L}=\frac{U^2}{\left[\frac{L\sqrt{R_L}}{M(1+\omega^2R_L^2C'^2)}+\frac{\omega^2MC(R_s+R_L)}{\sqrt{R_L}}\right]^2}.$$
+
+$$\eta=\frac{P_o}{P_{\text{输入}}}\times100\%\approx\frac{L}{RC\left[\frac{L\sqrt{R_L}}{M(1+\omega^2R_L^2C'^2)}+\frac{\omega^2MC(R_s+R_L)}{\sqrt{R_L}}\right]^2}.$$
 
 实验测量示意图
 
-![image](assets/university-physics-lab-2-028/image-010.png)![image](assets/university-physics-lab-2-028/image-011.png)
+![image](../_visuals/eacc987fcf4f3264eb6c3bf2a6c78de9c0e4283e7b6c32214fe3481344bb5cbc.png)
+
+实验测量电路：线圈 $L$、电容 $C'$ 及负载支路并联；负载支路 $R_L$ 与1 Ω电阻串联，支路电流 $I_R$ 向下，电压 $U_R$ 标在支路。示波器 OSCP：CH1探头接负载支路上端，CH2探头接 $R_L$ 与1 Ω间的中点，两通道蓝色地线共同连接支路下端；由1 Ω电阻电压表示电流。
+
+黑色恒压源显示三行红色读数：08.2、0.14、1.14。原图未清晰显示单位，正文指出输入功率读取恒压源功率示数；第三行1.14为该读数。
 
 输入功率为：黑色恒压源上功率示数；输出功率为：CH1信号(IR)与CH2(UR)信号相乘对时间的积分除以时间即：
 
-![image](assets/university-physics-lab-2-028/image-012.png)
+$$P_O=\frac{1}{T_t}\int_0^{T_t}U_R\cdot I_R\,dt=\frac{W}{T_t}.$$
 
 四、实验内容与主要步骤
 

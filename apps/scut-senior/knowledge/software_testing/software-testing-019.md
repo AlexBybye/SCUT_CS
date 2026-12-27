@@ -38,7 +38,19 @@ Automated Unit Testing
 
 3
 
-![image](assets/software-testing-019/image-001.jpeg)
+
+
+Context of use contains System. System contains two Subsystems, whose boundary is Integration. One subsystem includes two Units. The system interfaces with Sensor, Affector, Sensor (three blocks across subsystem/system boundary).
+
+**Examples of systems in context**
+- Mars rover
+- Cell phone
+- Clothes washing machine
+- Point of sale system
+- Telecom switch
+- Software development tool
+
+
 
 <!-- page: 4 -->
 
@@ -46,7 +58,14 @@ What do we test? - 一 the Focus of Concern
 
 4
 
-![image](assets/software-testing-019/image-002.jpeg)
+
+
+Context of use contains System; inside System, two Subsystems meet at Integration boundary, one subsystem contains two Units, and three interfaces are Sensor, Affector, Sensor.
+
+**Levels of Testing**
+- User testing, field testing
+
+
 
 <!-- page: 5 -->
 
@@ -54,9 +73,15 @@ What do we test? - 一 the Focus of Concern
 
 5
 
-![image](assets/software-testing-019/image-003.jpeg)
+System contains two Subsystems with a boundary labeled Integration. Right subsystem contains two Unit blocks. Three blocks crossing subsystem boundaries are Sensor, Affector, Sensor.
 
-![image](assets/software-testing-019/image-004.jpeg)
+
+
+**Levels of Testing**
+- User testing, field testing
+- System testing
+
+
 
 <!-- page: 6 -->
 
@@ -64,9 +89,16 @@ What do we test? - 一 the Focus of Concern
 
 6
 
-![image](assets/software-testing-019/image-005.jpeg)
+System contains two Subsystems separated by Integration boundary; right subsystem contains two Units. (No sensor/affector blocks in this figure.)
 
-![image](assets/software-testing-019/image-006.jpeg)
+
+
+**Levels of Testing**
+- User testing, field testing
+- System testing
+  - With or without hardware
+
+
 
 <!-- page: 7 -->
 
@@ -74,9 +106,17 @@ What do we test? - 一 the Focus of Concern
 
 7
 
-![image](assets/software-testing-019/image-007.jpeg)
 
-![image](assets/software-testing-019/image-008.jpeg)
+
+**Levels of Testing**
+- User testing, field testing
+- System testing
+  - With or without hardware
+- Integration testing
+
+
+
+Two Subsystems meet at a boundary labeled Integration; the right subsystem contains two Units.
 
 <!-- page: 8 -->
 
@@ -84,7 +124,16 @@ What do we test? - 一 the Focus of Concern
 
 8
 
-![image](assets/software-testing-019/image-009.jpeg)
+
+
+**Levels of Testing**
+- User testing, field testing
+- System testing
+  - With or without hardware
+- Integration testing
+- Unit testing
+
+
 
 <!-- page: 9 -->
 
@@ -138,7 +187,7 @@ Unit Test and Scaffolding
 
 11
 
-![image](assets/software-testing-019/image-010.jpeg)
+Back end services — Unit — Client. The Unit is placed between the back end services and the client.
 
 <!-- page: 12 -->
 
@@ -146,7 +195,14 @@ Scaffolding
 
 12
 
-![image](assets/software-testing-019/image-011.jpeg)
+
+
+Back end services — Unit — Client.
+- Unit: Code to be tested.
+- Back end services examples: Database, Network, Interconnected systems.
+- Client example: Network client with GUI.
+
+
 
 <!-- page: 13 -->
 
@@ -154,7 +210,7 @@ Unit Test and Scaffolding
 
 13
 
-![image](assets/software-testing-019/image-012.jpeg)
+Stub — Unit — Driver. Unit is Code to be tested; Stub and Driver are Substitute: Test support code.
 
 <!-- page: 14 -->
 
@@ -162,7 +218,22 @@ Techniques for Unit Testing : Scaffolding
 
 14
 
-![image](assets/software-testing-019/image-013.jpeg)
+
+
+- Use “scaffold” to simulate external code
+- External code – scaffold points
+  1. Client code
+  2. Underlying service code
+
+1. Client API
+- Model the software client for the service being tested
+- Create a **test driver**
+- Object-oriented approach:
+  - Test individual calls and sequences of calls
+
+Testers write driver code. Unit — Driver (illustrative diagram).
+
+
 
 <!-- page: 15 -->
 
@@ -170,7 +241,31 @@ Techniques for Unit Testing : Scaffolding
 
 15
 
-![image](assets/software-testing-019/image-014.jpeg)
+
+
+- Use “scaffold” to simulate external code
+- External code – scaffold points
+  1. Client code
+  2. Underlying service code
+
+2. Service code
+- Underlying services
+  - Communication services
+    - Model behavior through a communications interface
+    - Database queries and transactions
+  - Network/web transactions
+  - Device interfaces
+    - Simulate device behavior and failure modes
+  - File system
+    - Create file data sets
+    - Simulate file system corruption
+  - *Etc*
+- Create a set of **stub** services or **mock** objects
+  - *Minimal representations* of APIs for these services
+
+Testers write stub code. Stub — Unit.
+
+
 
 <!-- page: 16 -->
 
@@ -316,7 +411,16 @@ Martin Fowler《Refactoring: Improving the Design of Existing Code》
 
 24
 
-![image](assets/software-testing-019/image-015.jpeg)
+
+
+| Refactoring | Description |
+|---|---|
+|Extract Method|Transform a long method into a shorter one by factoring out a portion into a private helper method.|
+|Extract Constant|Replace a literal constant with a constant variable.|
+|Introduce Explaining Variable (specialization of Extract Local Variable)|Put the result of the expression, or parts of the expression, in a temporary variable with a name that explains the purpose.|
+|Replace Constructor Call with Factory Method|In Java, for example, replace using the *new* operator and constructor call with invoking a helper method that creates the object (hiding the details).|
+
+
 
 <!-- page: 23 -->
 
@@ -344,25 +448,61 @@ Tests can be run in any order and they will still work.
 
 30
 
-![image](assets/software-testing-019/image-016.jpeg)
+
+
+## What is xUnit?
+- A set of “Frameworks” for programming and automated execution of test-cases
+- X stands for programming language
+  - Most Famous is J-UNIT for Java
+  - But exists for almost all programming languages
+  - C-unit, Cpp-Unit, DUnit, JUnit NUnit, ...
+- A framework is a collection of classes, procedures, and macros
+
+
 
 <!-- page: 25 -->
 
 31
 
-![image](assets/software-testing-019/image-017.jpeg)
+
+
+## Basic Use of FrameWork
+Inputs: cunit.lib, myUnit.c, myUnitTests.c → C-compiler → myUnitTests.exe → Test-report.xml.
+
+
 
 <!-- page: 26 -->
 
 32
 
-![image](assets/software-testing-019/image-018.jpeg)
+
+
+## Concepts
+- Assertions
+  - Boolean expression that compares expected and actual results
+  - The basic and smallest building-block
+  - General: ASSERT (expected, actual)
+- Test Case
+  - A class that extends “TestCase”s
+  - A composition of concrete test procedures
+  - May contain several assertions and test for several test objectives
+  - E.g all test of a particular function
+- Test Suite
+  - Collection of related test cases
+  - Can be executed automatically in a single command
+
+
 
 <!-- page: 27 -->
 
 33
 
-![image](assets/software-testing-019/image-019.jpeg)
+
+
+## xUnit
+Object → YourClass (methods SomeMethod1, SomeMethod2). TestCase (setUp, tearDown) → TestYourClass. YourClass → TestYourClass. TestYourClass has tests: Test SomeMethod1; Test SomeMethod2; Test SomeMethod1 and SomeMethod2.
+
+
 
 <!-- page: 28 -->
 
@@ -372,4 +512,16 @@ http://www.junit.org/
 
 34
 
-![image](assets/software-testing-019/image-020.jpeg)
+
+
+- Features
+  - One click runs all tests
+  - Visual confirmation of success or failure.
+  - Source of failure is immediately obvious.
+- JUnit framework interface
+  - `@Test` annotation marks a test for the harness.
+  - `org.junit.Assert` contains functions to check results.
+
+Screenshots: toolbar tooltip Rerun Last Test; successful run green bar: Runs: 6/6, Errors: 0, Failures: 0; failed run red bar: Runs: 7/7, Errors: 0, Failures: 1. Test tree includes `edu.calpoly.csc435.othello.test.options.Construc…`, `edu.calpoly.csc435.othello.test.options.CloneTes…`, `doneDefaultOptions` (pass), `doneChangedOptions` (failure, selected), `edu.calpoly.csc435.othello.test.othelloboard.App…` (names clipped at image boundary).
+
+

@@ -36,7 +36,26 @@ locator_type: slide
 
 - 网页中的元素被插入到一个由对象组成的树状结构中– DOM树
   - DOM 拥有遍历该树的属性跟方法
-![image](assets/web-frontend-fundamentals-004/image-001.png)
+
+
+```text
+html
+├── head
+│   ├── title
+│   ├── meta
+│   └── meta
+└── body
+    ├── h1
+    ├── p
+    │   └── a
+    └── ul
+        ├── li
+        ├── li
+        └── li
+```
+DOM 树
+
+
 
 <!-- slide: 5 -->
 
@@ -49,11 +68,30 @@ locator_type: slide
   - 文本/属性 是元素节点中的子节点
   - 不可以拥有子节点或属性
   - 在绘制DOM树的时候通常不画出来
-![image](assets/web-frontend-fundamentals-004/image-002.png)
-![image](assets/web-frontend-fundamentals-004/image-003.png)
-![image](assets/web-frontend-fundamentals-004/image-004.png)
-![image](assets/web-frontend-fundamentals-004/image-005.png)
-![image](assets/web-frontend-fundamentals-004/image-006.png)
+元素节点（HTML标签）：灰色直角矩形符号。
+文本节点：白色圆角矩形符号。
+属性节点（属性/值对）：灰色圆形符号。
+
+
+```text
+p
+├── 文本节点: "This is a paragraph node of text with a"
+├── a
+│   └── 文本节点: "link in it"
+└── 文本节点: "."
+```
+
+
+
+
+```html
+<p>
+  This is a paragraph of text with a
+  <a href="/path/page.html">link in it</a>.
+</p>
+```
+
+
 
 <!-- slide: 6 -->
 
@@ -74,8 +112,32 @@ locator_type: slide
 
 ## DOM 树遍历示例
 
-![image](assets/web-frontend-fundamentals-004/image-007.png)
-![image](assets/web-frontend-fundamentals-004/image-008.png)
+
+
+```html
+<p id="foo">This is a paragraph of text with a
+  <a href="/path/to/another/page.html">link</a>.</p>
+```
+
+
+
+
+DOM 树节点属性关系：
+```text
+p
+├── 文本节点: "This is a paragraph node of text with a"
+├── a
+│   └── 文本节点: "link"
+└── 文本节点: "."
+```
+- p.firstChild → 第一文本节点
+- p.lastChild → "." 文本节点
+- 第一文本节点.parentNode → p
+- 第一文本节点.nextSibling → a
+- "." 文本节点.previousSibling → a
+- a.firstChild 及 a.lastChild → "link" 文本节点。
+
+
 
 <!-- slide: 8 -->
 
@@ -86,7 +148,18 @@ locator_type: slide
   - 元素节点<p>
   - 两个 文本节点  “\n\t” (在段落的前/后 )
 - Q: 该段落具有多少个子节点? 那个a 标签呢?
-![image](assets/web-frontend-fundamentals-004/image-009.png)
+
+
+```html
+<div>
+  <p>
+    This is a paragraph of text with a
+    <a href="page.html">link</a>.
+  </p>
+</div>
+```
+
+
 
 <!-- slide: 9 -->
 
@@ -118,7 +191,20 @@ locator_type: slide
 
 - Prototype 去除了不需要的文本
 - 注意，这些都是方法, 因此你需要加上括号()
-![image](assets/web-frontend-fundamentals-004/image-010.png)
+
+
+```javascript
+// alter siblings of "main" that do not contain "Sun"
+var sibs = $("main").siblings();
+for (var i = 0; i < sibs.length; i++) {
+  if (sibs[i].innerHTML.indexOf("Sun") < 0) {
+    sibs[i].innerHTML += " Sunshine";
+  }
+}
+```
+图中标注：DOM element
+
+
 
 | 方法 | 描述 |
 |---|---|
@@ -142,14 +228,46 @@ locator_type: slide
 ## 选择特定类型的所有元素
 
 - 高亮本文档中的所有段落 :
-![image](assets/web-frontend-fundamentals-004/image-011.png)
+
+
+```javascript
+var allParas = document.getElementsByTagName("p");
+for (var i = 0; i < allParas.length; i++) {
+  allParas[i].style.backgroundColor = "yellow";
+}
+```
+```html
+<body>
+  <p>This is the first paragraph</p>
+  <p>This is the second paragraph</p>
+  <p>You get the idea...</p>
+</body>
+```
+
+
 
 <!-- slide: 14 -->
 
 ## 与getElementById联合使用
 
 - 高亮这部分中所有ID为"address"的段落  :
-![image](assets/web-frontend-fundamentals-004/image-012.png)
+
+
+```javascript
+var addrParas = $("address").getElementsByTagName("p");
+for (var i = 0; i < addrParas.length; i++) {
+  addrParas[i].style.backgroundColor = "yellow";
+}
+```
+```html
+<p>This won't be returned!</p>
+<div id="address">
+  <p>1234 Street</p>
+  <p>Atlanta, GA</p>
+</div>
+```
+
+
 
 <!-- slide: 15 -->
 
@@ -161,7 +279,16 @@ locator_type: slide
 |---|---|
 | select | 匹配给定CSS 选择器的元素的数组，例如"div#sidebar ul.news > li" |
 
-![image](assets/web-frontend-fundamentals-004/image-013.png)
+
+
+```javascript
+var gameButtons = $("game").select("button.control");
+for (var i = 0; i < gameButtons.length; i++) {
+  gameButtons[i].style.color = "yellow";
+}
+```
+
+
 
 <!-- slide: 16 -->
 
@@ -175,7 +302,16 @@ locator_type: slide
 | document.createElement( "tag") | 创造并返回一个具有该类型的元素的空的DOM 节点 |
 | document.createTextNode("text") | 创造并返回包含给定文本的文本节点 |
 
-![image](assets/web-frontend-fundamentals-004/image-014.png)
+
+
+```javascript
+// create a new <h2> node
+var newHeading = document.createElement("h2");
+newHeading.innerHTML = "This is a heading";
+newHeading.style.color = "green";
+```
+
+
 
 <!-- slide: 17 -->
 
@@ -190,7 +326,20 @@ locator_type: slide
 | removeChild(node) | 在该节点的子节点列表中，删除指定的节点 |
 | replaceChild(new, old) | 用新的子节点将旧的子节点替换掉 |
 
-![image](assets/web-frontend-fundamentals-004/image-015.png)
+
+
+```javascript
+var p = document.createElement("p");
+p.innerHTML = "A paragraph!";
+$("main").appendChild(p);
+```
+输出：
+
+A paragraph!
+
+A paragraph!
+
+
 
 <!-- slide: 18 -->
 
@@ -198,7 +347,20 @@ locator_type: slide
 
 - 每一个 DOM 对象有一个removeChild方法，用于从网页中删除它的子节点
 - Prototype 为节点添加了 remove 方法来删除它本身
-![image](assets/web-frontend-fundamentals-004/image-016.png)
+
+
+```javascript
+function slideClick() {
+  var bullets = document.getElementsByTagName("li");
+  for (var i = 0; i < bullets.length; i++) {
+    if (bullets[i].innerHTML.indexOf("children") >= 0) {
+      bullets[i].remove();
+    }
+  }
+}
+```
+
+
 
 <!-- slide: 19 -->
 
@@ -209,8 +371,27 @@ locator_type: slide
   - 丑陋的 : 在许多层面上是不好的编程风格 (e.g. JS嵌入在HTML代码中)
   - 易出错 : 必须仔细辨别"和  '
   - 只能在子节点列表的开始跟结尾处 ，不能在中间添加
-![image](assets/web-frontend-fundamentals-004/image-017.png)
-![image](assets/web-frontend-fundamentals-004/image-018.png)
+
+
+```javascript
+function slideClick() {
+  $("thisslide").innerHTML += "<p>A paragraph!</p>";
+}
+```
+
+
+
+
+```javascript
+function slideClick() {
+  this.innerHTML += "<p style='color: red; " +
+       "margin-left: 50px;' " +
+       "onclick='myOnClick();'>" +
+       "A paragraph!</p>";
+}
+```
+
+
 
 <!-- slide: 20 -->
 
@@ -218,7 +399,24 @@ locator_type: slide
 
 - style 属性允许你对一个元素的所有CSS样式进行设置
 - 问题: 你(通常)不能用它来读取存在的样式
-![image](assets/web-frontend-fundamentals-004/image-019.png)
+
+
+```html
+<button id="clickme">Click Me</button>
+```
+```javascript
+window.onload = function() {
+  $("clickme").onclick = biggerFont;
+};
+function biggerFont() {
+  var size = parseInt($("clickme").style.fontSize);
+  size += 4;
+  $("clickMe").style.fontSize = size + "pt";
+}
+```
+输出：按钮 Click Me。截图最后一行使用 clickMe，大小写按原图保留；红色强调 parseInt($("clickme").style.fontSize)。
+
+
 
 <!-- slide: 21 -->
 
@@ -226,7 +424,18 @@ locator_type: slide
 
 - 将getStyle 函数添加到DOM对象里，能访问存在的样式
 - addClassName, removeClassName, hasClassName 操纵CSS的class属性
-![image](assets/web-frontend-fundamentals-004/image-020.png)
+
+
+```javascript
+function biggerFont() {
+  // turn text yellow and make it bigger
+  var size = parseInt($("clickme").getStyle("font-size"));
+  $("clickme").style.fontSize = (size + 4) + "pt";
+}
+```
+输出：按钮 Click Me。
+
+
 
 <!-- slide: 22 -->
 
@@ -234,8 +443,20 @@ locator_type: slide
 
 - 例如用上面的例子计算. “200px” + 100 + “px” , 会得到"200px100px"
 - 正确的方法:
-![image](assets/web-frontend-fundamentals-004/image-021.png)
-![image](assets/web-frontend-fundamentals-004/image-022.png)
+
+
+原图以红色删除线标明错误写法：
+
+~~`this.style.top = this.getStyle("top") + 100 + "px";`~~
+
+
+
+
+```javascript
+this.style.top = parseInt(this.getStyle("top")) + 100 + "px";
+```
+
+
 
 <!-- slide: 23 -->
 
@@ -243,7 +464,18 @@ locator_type: slide
 
 - addClassName, removeClassName, hasClassName操纵CSS的class属性
 - 与DOM 现有的className属性类似, 但不用手动地用空格进行分隔
-![image](assets/web-frontend-fundamentals-004/image-023.png)
+
+
+```javascript
+function highlightField() {
+    // turn text yellow and make it bigger
+    if (!$("text").hasClassName("invalid")) {
+        $("text").addClassName("highlight");
+    }
+}
+```
+
+
 
 <!-- slide: 24 -->
 
@@ -281,5 +513,14 @@ locator_type: slide
 
 <!-- slide: 27 -->
 
-![image](assets/web-frontend-fundamentals-004/image-024.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - Thank you!

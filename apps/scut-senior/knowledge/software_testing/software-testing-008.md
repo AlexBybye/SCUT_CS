@@ -242,7 +242,15 @@ Bug life cycle covers all possible status
 
 13
 
-![image](assets/software-testing-008/image-001.jpeg)
+
+
+Defect found in New status → Open → Assigned → Is it a issue?
+- No → Rejected。
+- Yes → Fixed → To be verified → Issue fixed?
+  - No → Re-opened → Open（循环）。
+  - Yes → Verified/Closed。
+
+
 
 <!-- page: 14 -->
 
@@ -260,7 +268,7 @@ close & archive the reports.
 
 14
 
-![image](assets/software-testing-008/image-002.jpeg)
+Bug → Bug Report → A Bug Reporting Software（将发现的 Bug 编成报告，由缺陷报告软件集中管理多份报告）。
 
 <!-- page: 15 -->
 
@@ -270,7 +278,22 @@ Such as:  QC(Quality center)、禅道、Mantis 、JIRA 、TestLink 、Bugzilla
 
 15
 
-![image](assets/software-testing-008/image-003.jpeg)
+![image](../_visuals/dfee345cda8002da3792ec71b503b43893e8a3e4d5d08a445198a7591bff3f97.jpg)
+
+Bug 50861（BugID）。Title：公共卡下单时，保存订单后修改收货地址时不填写手机信息，保存时再补充手机等信息，系统无法保存并且一直处于刷新状态。
+- STATUS: Assigned To: LWW（指派给开发负责人）；State: Active；Reason: New；Resolved Reason: 空。
+- CLASSIFICATION: Area: `ChinaDev\ROM\HH`（项目目录）；Iteration: `ChinaDev\ReadyQA`；Tester: Emily（测试人员）；Dev. Comp. Date、Est.Dev Hours 空。
+- PLANNING: Stack Rank 空；Priority: 2（列表1、2、3、4）；Severity: 1 - Critical（1 - Critical、2 - High、3 - Medium、4 - Low）。
+- DETAILS / SYSTEM INFO / TEST CASES / ALL LINKS / ATTACHMENTS：bug相关图片可以以附件形式上传。
+- Steps to Reproduce（bug重现步骤与结果）：公共卡下单时，保存订单后修改收货地址时不填写手机信息，保存时再补充手机等信息，系统无法保存并且一直处于刷新状态。
+  1. 公共卡下单保存
+  2. 点击修改收货人信息修改地址，不输入手机等信息
+  3. 再次点击保存时，弹出需要输入收货人信息
+  4. 输入手机信息等内容点击确认信息
+  结果：无法保存，一直处于刷新页面。
+- History（修改记录）：请在此处键入注释。仅限讨论 / 所有更改。已更改 Repro Steps（3项，14:15 的星期五，显示全部更改）；已创建 Bug（14:13 的星期五，显示全部更改）。
+
+
 
 <!-- page: 16 -->
 
@@ -278,7 +301,25 @@ Bug reporting system
 
 16
 
-![image](assets/software-testing-008/image-004.jpeg)
+
+
+MantisBT；项目 mantisbt；anonymous。My View / View Issues / Change Log / Roadmap / Wiki / Repositories。Anonymous；Login；Signup for a new account；Issue # 搜索。
+
+Unassigned (1 - 6 / 2304)，View Issues：
+- 0027484 Cannot upgrade Mantis with PHP7.4 (migration - 2020-11-11 11:44)
+- 0027489 REST API Returns Only 50 Issues (api rest - 2020-11-11 11:06)
+- 0021734 Resolving issues having a target version should set the fixed in version by default (bugtracker - 2020-11-11 11:00)
+- 0024745 Add feature to copy an issue to multiple projects (bugtracker - 2020-11-11 11:00)
+- 0009072 Not possible to create a clone in a different project (feature - 2020-11-11 11:00)
+- 0026481 Errors in API documentation (api rest - 2020-11-09 11:26)
+
+Resolved (1 - 6 / 63)，View Issues：
+- 0027490 Number of times the problem was reassigned (performance - 2020-11-11 11:20)
+- 0027465 Declaring a required parameter after an optional one is deprecated in PHP 8 (code cleanup - 2020-11-08 05:41)
+
+Timeline (Prev; 2020-11-04 ... 2020-11-11)：atrol closed issue 0027440、0027441、0027442、0027443、0027420（均 2020-11-11 16:32）；dregad commented on issue 0027484 (2020-11-11 11:44)。
+
+
 
 <!-- page: 17 -->
 
@@ -286,9 +327,41 @@ Bug reporting system
 
 17
 
-![image](assets/software-testing-008/image-005.jpeg)
 
-![image](assets/software-testing-008/image-006.jpeg)
+
+MantisBT → View Issue Details；Wiki / Jump to Notes / Jump to History。
+- ID: 0026481; Project: mantisbt; Category: api rest; View Status: public; Date Submitted: 2019-12-18 06:56; Last Update: 2020-11-09 11:26
+- Reporter: squin; Assigned To: (blank)
+- Priority: normal; Severity: minor; Reproducibility: always
+- Status: feedback; Resolution: open
+- Product Version: 2.23.0
+- Summary: 0026481: Errors in API documentation
+- Description:
+
+I have been using the documents at this location:
+
+https://documenter.getpostman.com/view/29959/mantis-bug-tracker-rest-api/7Lt6zkP?version=latest#intro
+
+There are a couple issues. This command:
+
+GET Get an issue
+`{{url}}/api/rest/issues/:issue_id`
+
+is incorrect in that the colon is not required. I am not the only one to get confused by this. Also the example commands to get an issue and get all files attached to an issue seem to be the same. The only difference is the issue number.
+
+
+
+
+
+## Issue History
+| Date Modified | Username | Field | Change |
+|---|---|---|---|
+|2019-12-18 06:56|squin|New Issue||
+|2019-12-18 11:51|dregad|Status|new => feedback|
+|2019-12-18 11:51|dregad|Note Added: 0063313||
+|2020-11-09 11:26|wutsdis|Note Added: 0064618||
+
+
 
 <!-- page: 18 -->
 
@@ -370,9 +443,18 @@ Defect Ageing etc.. Charts/Graphs can be attached for better visual representati
 
 21
 
-![image](assets/software-testing-008/image-007.jpeg)
+Test Cases Pass vs Fail：TCs Pass 93%（蓝），TCs Failed 7%（红）。
 
-![image](assets/software-testing-008/image-008.jpeg)
+
+
+- No. of test cases planned vs executed
+- No. of test cases passed/failed
+
+| Test cases planned | Test cases executed | TCs Pass | Tcs Failed |
+|---:|---:|---:|---:|
+|80|75|70|5|
+
+
 
 <!-- page: 22 -->
 
@@ -380,10 +462,40 @@ What Test Summary Report Contains?
 
 22
 
-![image](assets/software-testing-008/image-009.jpeg)
+Defects Distribution-Module Wise：Registration 26%（蓝），Booking 34%（红），Payment 15%（绿），Reports 25%（紫）。
 
-![image](assets/software-testing-008/image-010.jpeg)
 
-![image](assets/software-testing-008/image-011.jpeg)
 
-![image](assets/software-testing-008/image-012.jpeg)
+Defects Severity & Status。蓝色 Closed，红色 Open。纵轴刻度 0、5、10、15、20、25；按柱高读取约值（图无数据标签）：
+|Severity|Closed|Open|
+|---|---:|---:|
+|Critical|25|0|
+|Major|15|0|
+|Medium|20|0|
+|Cosmetic|0|5|
+
+
+
+
+
+## Defects distribution – module wise
+|Severity|Registration|Booking|Payment|Reports|Total|
+|---|---:|---:|---:|---:|---:|
+|Critical|6|7|5|7|25|
+|Major|4|5|2|4|15|
+|Medium|6|8|2|4|20|
+|Cosmetic|1|2|1|1|5|
+|Total-->|17|22|10|16|65|
+
+
+
+
+
+## No of defects identified and their Status & Severity
+|Status|Critical|Major|Medium|Cosmetic|Total|
+|---|---:|---:|---:|---:|---:|
+|Closed|25|15|20|0|60|
+|Open|0|0|0|5|5|
+||||||65|
+
+

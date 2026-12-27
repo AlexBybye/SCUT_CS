@@ -12,7 +12,7 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/software-engineering-027/image-001.jpg)
+
 - 软件工程
 - （Software Engineering）
 - 计算机科学与工程学院
@@ -456,4 +456,4 @@ locator_type: slide
 
 <!-- slide: 42 -->
 
-![image](assets/software-engineering-027/image-002.png)
+

@@ -12,13 +12,13 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/operating-systems-042/image-001.jpg)
+
 - 操 作 系 统
 - 钟竞辉
 - 办公室：B3-515
 - 电子邮箱：jinghuizhong@scut.edu.cn
-![image](assets/operating-systems-042/image-002.png)
-![image](assets/operating-systems-042/image-003.png)
+
+
 
 <!-- slide: 2 -->
 
@@ -36,7 +36,24 @@ locator_type: slide
 
 - 3
 - Bell-La Padula多级安全模型
-![image](assets/operating-systems-042/image-004.png)
+
+
+安全级别（Security level）示意。图例：圆形为 Process（进程），方形为 Object（客体），实线箭头客体→进程表示 Read，虚线箭头进程→客体表示 Write。
+|级别|进程|客体|
+|---|---|---|
+|4|E|5、6|
+|3|C、D|3、4|
+|2|B|2|
+|1|A|1|
+|进程|读取客体（Read）|写入客体（Write）|
+|---|---|---|
+|A|1|1、2、4|
+|B|1、2|2、3|
+|C|2、3、4|3、4、5|
+|D|4|4、6|
+|E|5、6|5、6|
+
+
 - 为管理军方安全系统而设计，亦被用于其他机构。
 - 进程可以下读上写，但不可颠倒
 - （收集情报）
@@ -82,7 +99,7 @@ locator_type: slide
 ## 隐蔽信道
 
 - 8
-![image](assets/operating-systems-042/image-005.png)
+隐蔽信道（Covert channel）示意。(a) 同一 Kernel（内核）之上有三个进程 Client（客户）、Server（服务器）、Collaborator（协作者）。(b) Server 被圈起成为 Encapsulated server（封装的服务器），虚线弧仍经内核边界附近与 Collaborator 相连，标注 Covert channel（隐蔽信道）。
 - 客户机, 服务器和协作进程
 - 封装后的服务器可以通过隐通道向协作程序泄漏信息
 
@@ -90,15 +107,23 @@ locator_type: slide
 
 - 9
 - 使用文件锁的隐通道
-![image](assets/operating-systems-042/image-006.png)
+隐蔽信道示例：上方 Server，下方 Collaborator，时间 Time 从左向右。Server locks file to send 1（锁定文件发送1）；Server unlocks file to send 0（解锁文件发送0）。锁定状态用交叉阴影方框表示，不锁定用空方框表示。图中 Bit stream sent（发送的比特流）依次为 `1 1 0 1 0 1 0 0`。
 - 隐蔽信道
 
 <!-- slide: 10 -->
 
 - 10
 - 图片看起来一样，右边的图片有5部莎士比亚戏剧已加密,插入在颜色字的最低位
-![image](assets/operating-systems-042/image-007.jpg)
-![image](assets/operating-systems-042/image-008.jpg)
+![image](../_visuals/b8c8c5d6436ff47abd5e10f04e183135cac4f6da430e7293a353f98908188655.jpg)
+
+隐写术的图片视觉实例：蓝天、草原、树木与三匹斑马。需保存原图及像素，不裁剪或重编码，以免丢失低位视觉/隐写信息。
+
+
+![image](../_visuals/b8c8c5d6436ff47abd5e10f04e183135cac4f6da430e7293a353f98908188655.jpg)
+
+隐写术的图片视觉实例：蓝天、草原、树木与三匹斑马。需保存原图及像素，不裁剪或重编码，以免丢失低位视觉/隐写信息。
+
+
 - 斑马
 - 哈姆雷特，麦克白，罗密欧与朱
 - 利叶，威尼斯商人，李尔王
@@ -118,7 +143,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-042/image-009.png)
+
 
 <!-- slide: 12 -->
 
@@ -134,7 +159,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-042/image-010.png)
+
 
 <!-- slide: 13 -->
 
@@ -150,16 +175,16 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-042/image-011.png)
+
 
 <!-- slide: 14 -->
 
 - 作答
 - 正常使用主观题需2.0以上版本雨课堂
-![image](assets/operating-systems-042/image-012.png)
+采用各种压缩算法ASCII文件里的自然语言可被压缩至少50%。如果采用在1600×1200图片中每个像素低位插入ASCII文本的方法，隐写术可写入的容量大小为多少个字节？图片尺寸将增加到多少（假设没有加密数据也没有由加密带来的扩展）？这种方法的效率即负载/(所传送的字节)多大？
 - 主观题
 - 1分
-![image](assets/operating-systems-042/image-013.png)
+
 
 <!-- slide: 15 -->
 
@@ -181,13 +206,31 @@ locator_type: slide
 
 - 17
 - UNICS (Uniplexed Information and Computing Service,单路信息与计算服务)，1969，汇编语言
-![image](assets/operating-systems-042/image-014.jpg)
+历史照片：UNIX/C语言发展史相关人物合影，图片来源标记中关村在线（ZOL.COM.CN）。
 - Keb Thompson（左）与 Dennis M.Ritchie（右）
 
 <!-- slide: 18 -->
 
 - Tiobe发布的2024最新一期（5月份）编程语言欢迎度榜单
-![image](assets/operating-systems-042/image-015.png)
+
+
+## 2024年5月编程语言排行榜（TIOBE）
+|排名|编程语言|流行度|对比上月|年度明星|
+|---|---|---|---|---|
+|1|Python|16.33%|-0.08%|2021,2020|
+|2|C|9.98%|-0.23%|2019,2017|
+|3|C++|9.53%|-0.23%|2022,2003|
+|4|Java|8.69%|-0.25%|2015,2005|
+|5|C#|6.49%|-0.28%|2023|
+|6|JavaScript|3.01%|+0.12%|2014|
+|7|Visual Basic|2.01%|+0.31%|-|
+|8|Go|1.60%|-0.25%|2016,2009|
+|9|SQL|1.44%|-0.17%|-|
+|10|Fortran|1.24%|-0.23%|-|
+|11|Delphi/Object Pa…|1.24%|-0.23%|-|
+|12|Assembly language|1.07%|-0.23%|-|
+
+
 
 <!-- slide: 19 -->
 
@@ -236,7 +279,23 @@ locator_type: slide
 
 ## 开源许可证
 
-![image](assets/operating-systems-042/image-016.jpg)
+
+
+开源许可证选择流程（原图为简化流程，仅转录）
+- 他人修改源码后，是否可以闭源？
+  - No：新增代码是否采用同样许可证？
+    - Yes：GPL许可证。
+    - No：是否需要对源码的修改之处，提供说明文档？
+      - No：LGPL许可证。
+      - Yes：Mozilla许可证。
+  - Yes：每一个修改过的文件，是否都必须放置版权说明？
+    - Yes：Apache许可证。
+    - No：衍生软件的广告，是否可以用你的名字促销？
+      - No：BSD许可证。
+      - Yes：MIT许可证。
+http://www.ruanyifeng.com/blog/　Cc-By-3.0 / 2011.5.2
+
+
 
 <!-- slide: 25 -->
 
@@ -284,7 +343,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-042/image-017.png)
+
 
 <!-- slide: 30 -->
 
@@ -300,7 +359,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-042/image-018.png)
+
 
 <!-- slide: 31 -->
 
@@ -316,7 +375,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-042/image-019.png)
+
 
 <!-- slide: 32 -->
 
@@ -335,7 +394,7 @@ locator_type: slide
 - 单选题
 - 1分
 - 答案解析
-![image](assets/operating-systems-042/image-020.png)
+
 
 <!-- slide: 33 -->
 
@@ -382,7 +441,15 @@ locator_type: slide
 - Linux 的内核结构
 - 内核坐落在硬件之上，包含三个主要部件：
 - I/O部件、内存管理部件和进程管理部件
-![image](assets/operating-systems-042/image-021.png)
+
+
+系统调用
+- I/O组件：虚拟文件系统；终端→线描述子→字符设备驱动；套接字→网络协议→网络设备驱动；文件系统→通用块层→I/O调度→块设备驱动。
+- 内存管理组件：虚拟内存、页面置换、页面缓存。
+- 进程管理组件：信号处理、进程/线程创建、终止、CPU调度。
+底层：中断、分配器。
+
+
 
 <!-- slide: 36 -->
 
@@ -404,7 +471,7 @@ locator_type: slide
 - 正常使用主观题需2.0以上版本雨课堂
 - 主观题
 - 1分
-![image](assets/operating-systems-042/image-022.png)
+
 
 <!-- slide: 38 -->
 
@@ -445,7 +512,20 @@ locator_type: slide
 
 - 40
 - Linux 中进程的创建
-![image](assets/operating-systems-042/image-023.png)
+
+
+```c
+pid = fork();               /* if the fork succeeds, pid > 0 in the parent */
+if (pid < 0) {
+    handle_error();         /* fork failed (e.g., memory or some table is full) */
+} else if (pid > 0) {
+                            /* parent code goes here. */
+} else {
+                            /* child code goes here. */
+}
+```
+
+
 - 系统调用fork创建一个与原始进程（父进程）完全相同的副本（子进程）；进程以其PID来命名与区分。
 
 <!-- slide: 41 -->
@@ -537,7 +617,12 @@ locator_type: slide
 - 特性
   - 当q区域无穷大时  FIFO
   - 当q较小时  会导致浪费大量的资源用于进程切换
-![image](assets/operating-systems-042/image-024.jpg)
+
+
+(a) Current process=B，Next process=F；就绪队列 B→F→D→G→A。
+(b) Current process=F；队列 F→D→G→A→B。
+
+
 - 当前进程
 - 当前进程
 - 下一进程
@@ -606,4 +691,4 @@ locator_type: slide
 - Linux线程调度基于多级队列
 - 基于优先级的调度策略，考虑线程的类别（即实时 FIFO、实时 RR、普通分时）；
 - 高优先级的进程拥有较长的时间片；
-![image](assets/operating-systems-042/image-025.png)
+每个CPU运行队列：Flags、CPU、Static_pio、<…>、激活、失效、<…>、Array[0]、Array[1]。激活、失效指针指向两组优先级数组；各组自优先级0至139，优先级对应多个进程P的链式队列，图示有单个、2个和3个P的队列。

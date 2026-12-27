@@ -10,7 +10,11 @@ locator_type: heading
 
 # AI导论
 
-![[人工智能复习题-2024.docx]]
+
+
+关联原课程资料：《人工智能复习题-2024》（source_id: artificial-intelligence-intro-047）；该资料独立收录原题，本篇《AI导论》给出答案与解析，不重复正文。
+
+
 ## **一、选择题答案**  
 1. **D** 编译原理  
 2. **D** 陈述句  
@@ -178,7 +182,7 @@ locator_type: heading
 
 ### **三、分析计算题答案**  
 #### 1. α-β剪枝  
-![](assets/artificial-intelligence-intro-043/remote-25.png)  
+  
 - **剪枝位置**：节点B的右侧子节点（值≤3 < α=5）。  
 
 #### 2. 贝叶斯网络计算 P(¬C | ¬E)  

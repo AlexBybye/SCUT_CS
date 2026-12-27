@@ -379,9 +379,29 @@ ln
 
 3
 
-![image](assets/university-physics-3-2-009/image-001.jpeg)
+![image](../_visuals/0affbf0c06b6652cc4e2f4f14779bd104509f54449fdbf15f2f4cb640004440d.jpg)
 
-![image](assets/university-physics-3-2-009/image-002.png)
+边长为 $l$ 的正方形线圈，分别用图示两种方式通以电流 $I$（其中 $ab,cd$ 与正方形共面），在这两种情况下，线圈在其中心产生的磁感强度的大小分别为：
+- (A) $B_1=0,\ B_2=0$。
+- (B) $B_1=0,\ B_2=\frac{2\sqrt2\mu_0 I}{\pi l}$。
+- (C) $B_1=\frac{2\sqrt2\mu_0 I}{\pi l},\ B_2=0$。
+- (D) $B_1=\frac{2\sqrt2\mu_0 I}{\pi l},\ B_2=\frac{2\sqrt2\mu_0 I}{\pi l}$。 [　　]
+
+图中第一线圈为顺时针电流I；第二线圈电流从左上斜线 $a$ 到角 $b$，沿上→右及左→下两支到右下角 $c$ 后沿斜线流向 $d$。
+
+
+
+
+
+有一无限长通电流的扁平铜片，宽度为 $a$，厚度不计，电流 $I$ 在铜片上均匀分布，在铜片外与铜片共面，离铜片右边缘为 $b$ 处的 $P$ 点（如图）的磁感强度 $\vec B$ 的大小为
+- (A) $\frac{\mu_0I}{2\pi(a+b)}$
+- (B) $\frac{\mu_0I}{2\pi a}\ln\frac{a+b}{b}$
+- (C) $\frac{\mu_0I}{2\pi b}\ln\frac{a+b}{b}$
+- (D) $\frac{\mu_0I}{\pi(a+2b)}$。 [　　]
+
+图：铜片长方向竖直，电流 $I$ 向上，宽度 $a$ 水平，$P$ 位于右边缘外水平距离 $b$ 处。
+
+
 
 <!-- page: 4 -->
 
@@ -474,7 +494,15 @@ m
 
 4
 
-![image](assets/university-physics-3-2-009/image-003.png)
+
+
+有一半径为 $R$ 的单匝圆线圈，通以电流 $I$，若将该导线弯成匝数 $N=2$ 的平面圆线圈，导线长度不变，并通以同样的电流，则线圈中心的磁感强度和线圈的磁矩分别是原来的
+- (A) 4倍和1/8。
+- (B) 4倍和1/2。
+- (C) 2倍和1/4。
+- (D) 2倍和1/2。 [　　]
+
+
 
 <!-- page: 5 -->
 
@@ -594,9 +622,27 @@ bc
 
 6
 
-![image](assets/university-physics-3-2-009/image-004.png)
+![image](../_visuals/efd91a314634674f5bda08da1037ed99360e58091980cf5b1dbf1d361bca2c1a.png)
 
-![image](assets/university-physics-3-2-009/image-005.png)
+如图，流出纸面的电流为 $2I$，流进纸面的电流为 $I$，则下述各式中哪一个是正确的？
+- (A) $\oint_{L_1}\vec H\cdot d\vec l=2I$。
+- (B) $\oint_{L_2}\vec H\cdot d\vec l=I$
+- (C) $\oint_{L_3}\vec H\cdot d\vec l=-I$。
+- (D) $\oint_{L_4}\vec H\cdot d\vec l=-I$。
+图：左侧 $2I$（⊙），右侧 $I$（⊗）。$L_1$围左侧电流，$L_2$围右侧电流，$L_3,L_4$均围两电流且绕向相反；具体箭头依原图。
+
+
+
+![image](../_visuals/6abe63008ed8af6c61cd94c05adaaf006d7ce790992da5996039f9ed40faaff6.png)
+
+如图，两根直导线 $ab$ 和 $cd$ 沿半径方向被接到一个截面处处相等的铁环上，稳恒电流 $I$ 从 $a$ 端流入而从 $d$ 端流出，则磁感强度 $\vec B$ 沿图中闭合路径 $L$ 的积分 $\oint_L\vec B\cdot d\vec l$ 等于
+- (A) $\mu_0 I$。
+- (B) $\frac13\mu_0 I$。
+- (C) $\mu_0I/4$。
+- (D) $2\mu_0I/3$。 [　　]
+图：铁环截面均匀，右上 $b$、右下 $c$ 两接点半径夹角120°；闭合路径 $L$ 绕右侧铁环截面。
+
+
 
 <!-- page: 7 -->
 
@@ -608,9 +654,21 @@ bc
 
 7
 
-![image](assets/university-physics-3-2-009/image-006.png)
+长直电缆由一个圆柱导体和一共轴圆筒状导体组成，两导体中有等值反向均匀电流 $I$ 通过，其间充满磁导率为 $\mu$ 的均匀磁介质。介质中离中心轴距离为 $r$ 的某点处的磁感强度的大小 $B=$________。
 
-![image](assets/university-physics-3-2-009/image-007.jpeg)
+
+
+## 例题3
+有两个半径分别为 $R_1$ 和 $R_2$ 的“无限长”同轴圆筒形导体，在它们之间充以相对磁导率为 $\mu_r$ 的磁介质。当两圆筒通有相反方向的电流 $I$ 时，试求磁感强度。
+解：
+- $d<R_1,\ I=0,\ B=0$
+- $R_1<d<R_2,\quad \oint_l\vec H\cdot d\vec l=I,\quad 2\pi dH=I$
+  $$B=\mu H=\frac{\mu_0\mu_r I}{2\pi d}$$
+- $d>R_2,\quad \oint_l\vec H\cdot d\vec l=I-I=0$
+  $$2\pi dH=0,\quad H=0,\quad B=\mu H=0$$
+图：半径 $R_1<R_2$ 的同轴圆筒，内部圆筒电流向上、外部圆筒向下，中间充有相对磁导率 $\mu_r$ 的磁介质；半径 $d$ 的同轴圆形安培环路在二者之间。
+
+
 
 <!-- page: 8 -->
 
@@ -781,7 +839,7 @@ v
 
 10
 
-![image](assets/university-physics-3-2-009/image-008.png)
+如图，一个电荷为 $+q$、质量为 $m$ 的质点，以速度 $\vec v$ 沿 $x$ 轴射入磁感强度为 $B$ 的均匀磁场中，磁场方向垂直纸面向里，其范围从 $x=0$ 延伸到无限远，如果质点在 $x=0$ 和 $y=0$ 处进入磁场，则它将以速度 $-\vec v$ 从磁场中某一点出来，这点坐标是 $x=0$ 和____。图示：原点O，磁场在y轴右侧，正电荷从左向右射入。
 
 <!-- page: 11 -->
 
@@ -851,9 +909,16 @@ B
 
 11
 
-![image](assets/university-physics-3-2-009/image-009.jpeg)
+19.（本题3分）一根导线长为0.2m，载有电流3A，放在磁感应强度为10T的均匀磁场中，并与磁场成30°角，则导线受到的磁力为____N。
 
-![image](assets/university-physics-3-2-009/image-010.png)
+
+
+5.（本题3分）如图，无限长直载流导线与正三角形载流线圈在同一平面内，若长直导线固定不动，则载流三角形线圈将
+(A) 向着长直导线平移。 (B) 离开长直导线平移。
+(C) 转动。 (D) 不动。 [ ]
+图示：直导线竖直，电流 $I_1$ 向上；三角形位于其右方，竖直边平行于直线、顶点向右，线圈电流 $I_2$ 沿靠近直导线的竖直边向上，顺时针绕流。
+
+
 
 <!-- page: 12 -->
 
@@ -923,9 +988,13 @@ R
 
 12
 
-![image](assets/university-physics-3-2-009/image-011.png)
+![image](../_visuals/d5ca3c672effdd0fe04e20f03ab77e9bc2b4cc0fc5deeb39ec62316b30d4de8b.png)
 
-![image](assets/university-physics-3-2-009/image-012.png)
+两个在同一平面内的同心圆线圈，大圆半径为 $R$，通有电流 $I_1$，小圆半径为 $r$，通有电流 $I_2$，电流方向如图，且 $r\ll R$。那么小线圈从图示位置转到两线圈平面相互垂直位置的过程中，磁力矩所作的功为____。
+
+
+
+将一个通过电流为 $I$ 的闭合回路置于均匀磁场中，回路所围面积的法线方向与磁场方向的夹角为 $\alpha$。若均匀磁场通过此回路的磁通量为 $\Phi$，则回路所受磁力矩的大小为____。
 
 <!-- page: 13 -->
 
@@ -1065,7 +1134,7 @@ R
 
 14
 
-![image](assets/university-physics-3-2-009/image-013.png)
+半径为 $r$ 的小绝缘圆环，置于半径为 $R$ 的大导线圆环中心，二者在同一平面内，且 $r\ll R$。在大导线环中通有电流 $I=t$ 安培，其中 $t$ 为时间，则任一时刻小线环中感应电动势的大小为____。图示两个共心圆，半径分别为R和r。
 
 <!-- page: 15 -->
 
@@ -1121,7 +1190,7 @@ n V
 
 15
 
-![image](assets/university-physics-3-2-009/image-014.png)
+真空中两只长直螺线管1和2，长度相等，单层密绕匝数相同，直径之比 $d_1/d_2=1/4$。当它们通以相同电流时，两螺线管贮存的磁能之比 $W_1/W_2=$____。
 
 <!-- page: 16 -->
 
@@ -1131,4 +1200,4 @@ n V
 
 16
 
-![image](assets/university-physics-3-2-009/image-015.jpeg)
+IMAGINATION IS MORE IMPORTANT THAN KNOWLEDGE. KNOWLEDGE IS LIMITED; IMAGINATION ENCIRCLES THE WORLD.

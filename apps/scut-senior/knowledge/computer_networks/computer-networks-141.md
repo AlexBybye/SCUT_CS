@@ -10,4 +10,11 @@ locator_type: none
 
 # UDP和TCP的区别
 
-![page-001.png](assets/computer-networks-141/page-001.png)
+
+
+用户数据报协议UDP（User Datagram Protocol）与传输控制协议TCP（Transmission Control Protocol）：
+- UDP端点经因特网直接进行数据传输，无连接建立和释放阶段。
+- TCP端点经因特网先进行“三报文握手”建立连接，再进行数据传输，最后“四报文挥手”释放连接。
+这里所谓的连接是指逻辑连接关系。
+
+

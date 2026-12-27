@@ -28,7 +28,7 @@ locator_type: none
 
 16.  $\frac{\mu_0Iv}{2\pi}\ln2$            17.   0.5      18.   2     19.  3     20.  5
 
-**![image](assets/university-physics-3-2-005/image-006.png)**
+**以 $O$ 为原点的 $Oxy$ 坐标系，半径为 $R$ 的上半圆位于 $y\ge0$，直径沿 $x$ 轴，圆心在 $O$；第一象限从原点指向圆弧的半径 $R$ 与正 $x$ 轴夹角为 $\theta$。**
 
 **三、计算题**
 

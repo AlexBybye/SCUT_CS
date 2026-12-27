@@ -126,7 +126,13 @@ accessibility for disabilities ： 无效处理的辅助功能
 - HTML
 - <meta http-equiv="Content-Type" content="text/html; charset=gbk" />
 - HTML
-![image](assets/web-frontend-fundamentals-012/image-001.png)
+
+
+**编码**：将字符转换为二进制码的过程称为编码。
+
+**解码**：将二进制码转换为字符的过程称为解码。
+
+
 - 在HTML解析的过程中进行处理
 
 > 备注：although the charset is also specify by the header of http 
@@ -215,7 +221,13 @@ UTF-32：采用4字节。
   - 示例: 加粗文本, 代码片段 , 图像
   - 浏览器允许多个内联元素出现在同一行
   - 必须嵌在块元素里面
-![image](assets/web-frontend-fundamentals-012/image-002.png)
+
+
+浏览器窗口内一个 `p` 容器，包含两行内联区域：
+- 第一行：text、em、text
+- 第二行：text、a、text
+
+
 
 > 备注：Block Element: block vs. inline
 
@@ -355,7 +367,7 @@ Semantic HTML strictly separates the concern of structure and appearance. It mak
 - <img src="imges/gollum.jpg" alt="Gollum form LOTR" />
 - HTML
 - output
-![image](assets/web-frontend-fundamentals-012/image-003.jpg)
+输出：在网页中显示 Gollum（《指环王》角色）图片，示例 alt="Gollum form LOTR"（按课件拼写）。
 
 <!-- slide: 21 -->
 
@@ -369,7 +381,7 @@ Semantic HTML strictly separates the concern of structure and appearance. It mak
 - </a>
 - HTML
 - output
-![image](assets/web-frontend-fundamentals-012/image-004.png)
+输出：显示 Gandalf（甘道夫）图片；图像作为超链接，title 提示为“You shall not pass!”。
 
 <!-- slide: 22 -->
 
@@ -548,7 +560,7 @@ Other modules include applet, image, forms and basic forms.
 - </p>
 - HTML
 - output
-![image](assets/web-frontend-fundamentals-012/image-005.png)
+W3C XHTML 1.1 ✓
 
 <!-- slide: 32 -->
 
@@ -650,7 +662,7 @@ Other modules include applet, image, forms and basic forms.
 - output
 - RGB 格式: 指定红, 绿, 蓝 基色的值， 取值从0 (none) 到255 (full)
 - 十六进制格式: 从00 (0, none) 到FF (255, full)的16进制RGB值
-![image](assets/web-frontend-fundamentals-012/image-006.png)
+color names: aqua, black, blue, fuchsia, gray, green, lime, maroon, navy, olive, purple, red, silver, teal, (white), yellow
 
 <!-- slide: 38 -->
 
@@ -882,5 +894,14 @@ Hybrid languages: Makefiles, for example, specify dependencies in a declarative 
 
 <!-- slide: 49 -->
 
-![image](assets/web-frontend-fundamentals-012/image-007.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - Thank you!

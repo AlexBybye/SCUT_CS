@@ -10,4 +10,9 @@ locator_type: none
 
 # 微信图片_20260607143244
 
-![page-001.jpg](assets/machine-learning-004/page-001.jpg)
+
+
+C. 信息增益（Information Gain）
+D. 均方误差（MSE）
+
+

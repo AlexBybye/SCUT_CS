@@ -113,7 +113,7 @@ events
 
 6
 
-![image](assets/software-testing-004/image-001.jpeg)
+Test Tool → Inputs to SUT → SUT；SUT → Outputs from SUT → Test Tool. SUT resides within the Interface.
 
 <!-- page: 7 -->
 
@@ -127,11 +127,11 @@ Direct Web Test Model
 
 7
 
-![image](assets/software-testing-004/image-002.jpeg)
+Test Tool sends GUI events (mouse, buttons, keyboard, gestures...) to Web Server (within Browser); Web Server returns GUI actions (windows, menus, text, graphics...) to Test Tool.
 
-![image](assets/software-testing-004/image-003.jpeg)
+Test Tool sends GUI events (mouse, buttons, keyboard, gestures...) to APP (within Windowing System); APP returns GUI actions (windows, menus, text, graphics...) to Test Tool.
 
-![image](assets/software-testing-004/image-004.jpeg)
+Test Tool sends Requests to Internet Server via sockets; Internet Server returns Responses (Protocol packets or data streams) to Test Tool.
 
 <!-- page: 8 -->
 
@@ -173,7 +173,13 @@ the interface.
 
 9
 
-![image](assets/software-testing-004/image-005.jpeg)
+
+
+## Functional vs. Nonfunctional
+Functional testing concerns *what* the software does.
+Nonfunctional testing concerns *how* it does it.
+
+
 
 <!-- page: 10 -->
 
@@ -289,7 +295,12 @@ this is literally running tests again after a change.
 
 14
 
-![image](assets/software-testing-004/image-006.jpeg)
+
+
+### The Need for Regression Testing
+It's common to introduce new bugs while changing existing code, whether fixing an earlier bug or adding a new feature.
+
+
 
 <!-- page: 15 -->
 
@@ -544,7 +555,26 @@ Microsoft’s  accessibility  website
 
 25
 
-![image](assets/software-testing-004/image-007.jpeg)
+
+
+Microsoft | Accessibility | Products | Our approach | Stories | Resources | Blog | Support | All Microsoft | Search | Cart | Sign in
+
+## Microsoft accessibility features
+There is no limit to what people can achieve when technology reflects the diversity of all who use it. Across Microsoft, we are dedicated to providing accessibility tools and features that help people achieve more at home, school, and work.
+
+### Windows
+Windows 11 was inclusively designed to support productivity, creativity, and ease of use for people with disabilities. With a robust set of built-in and third-party accessibility features, Windows adapts to you.
+Accessibility in Windows 11 >
+
+### Microsoft 365
+Microsoft 365 provides accessible apps and cloud services to help people and organizations create, communicate, and collaborate from any device. Find out how Microsoft 365 helps make everyone more inclusive and independent.
+Accessibility in Microsoft 365 >
+
+### Xbox
+Nothing should come between you and the games you love. Xbox strives to eliminate barriers, and to empower gamers to play the way they play.
+Accessibility in Xbox >
+
+
 
 <!-- page: 27 -->
 

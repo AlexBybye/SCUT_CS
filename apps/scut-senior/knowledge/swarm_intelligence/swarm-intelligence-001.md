@@ -88,15 +88,31 @@ MTC策略是一种基于最大通行量原则的交通信号控制方法，其�
 
 训练收敛性： 从训练进度图中可以观察到，无论是济南还是杭州的路网场景，算法都展现出了良好的收敛特性。济南场景中，平均行程时间从初始的约480秒逐步下降到370秒左右；杭州场景中，该指标从569秒降低到463秒左右。两个场景都在大约150个训练回合后达到了相对稳定的状态，表明算法具有较好的学习能力和稳定性。特别值得注意的是，在训练初期，算法表现出较快的学习速度，这段时期平均行程时间曲线呈现明显的下降趋势，这说明算法能够快速捕获和适应交通控制的关键特征。
 
-![image](assets/swarm-intelligence-001/image-001.png)
+![image](../_visuals/4f496db4414a0be76ff5c457d2488c02a769c321e696abcee9ce33d78e2d4d5f.png)
 
-![image](assets/swarm-intelligence-001/image-002.png)
+Training Progress(Hangzhou)；纵轴 Avg travel time(s)，横轴 Episode 0–200；曲线从约575 s 降至约463 s，前约50回合下降快，后期趋缓。
+
+
+
+![image](../_visuals/64637df354392d12769ad322b827c6947e3aac29d0cccb0465bcdb246e362daf.png)
+
+Training Progress(Jinan)；Avg travel time(s) 对 Episode 0–200；曲线初期约470–484 s，后降至约370 s。
+
+
 
 损失函数分析： 从Critic Loss和Actor Loss的变化趋势来看，两个损失函数都呈现出持续下降的特征，这表明网络参数在不断优化。Critic Loss从初始的11.64左右降低到0.08，并向0逼近，Actor Loss从2.23左右降低到0.24附近，这种显著的损失下降说明模型在训练过程中成功学习到了有效的控制策略。值得注意的是，损失函数的下降趋势与平均行程时间的改善趋势高度一致，这验证了算法设计的合理性。
 
-![image](assets/swarm-intelligence-001/image-003.png)
+![image](../_visuals/e8d0e502ffd1c8261d55cb0720d52a0dcc403aa5bdc6b9a1a14484d033369a44.png)
 
-![image](assets/swarm-intelligence-001/image-004.png)
+Actor Loss；Loss vs Episode 0–200；约2.1–2.25下降至0.17，前期波动明显，后期趋于平稳。
+
+
+
+![image](../_visuals/a9e710ec90d55ee9d5f8b96b966813fdd7c329c82cb992a80847c5ab340c7783.png)
+
+Critic Loss；Loss vs Episode 0–200；初始约12，约100回合处降到0.4左右，最终接近0.1–0.2。
+
+
 
 性能对比分析： 济南和杭州两个场景的最终性能改善幅度分别达到了约23%和21%。考虑到这两个城市具有不同的路网结构和交通特征，算法能够在不同场景下都取得相近的改善比例，这说明该方法具有良好的泛化能力和适应性。相比传统的固定时间配时方案和简单的自适应控制方法，这种改善幅度是显著的。
 
@@ -130,7 +146,52 @@ MTC策略是一种基于最大通行量原则的交通信号控制方法，其�
 
 **基于多智能体的自动驾驶车辆路径规划问题的研究（个人）**
 
-我的贡献分为三个阶段，在**文献阅读阶段**，我负责阅读后写文献综述方便后续具体领域的展开，具体文献综述鉴于篇幅不便展开，以图片形式展示于此：![image](assets/swarm-intelligence-001/image-005.png)
+我的贡献分为三个阶段，在**文献阅读阶段**，我负责阅读后写文献综述方便后续具体领域的展开，具体文献综述鉴于篇幅不便展开，以图片形式展示于此：
+
+## 1. 多智能体系统在交通优化中的应用
+收获：多智能体系统（MAS）为自动驾驶车辆的路径规划提供了一个强有力的框架。在该系统中，每辆车被视为一个独立的智能体，能够通过车车协同（V2V）和车路协同（V2I）获取实时交通信息，动态调整行驶路径。这种方法不仅能够优化单车的行为，还能通过智能体之间的协同合作，显著提升整个交通网络的运行效率。
+
+延伸拓展：
+车联网（V2X）技术：车联网技术是实现车车协同和车路协同的关键技术。通过 V2X 技术，车辆可以与周围车辆及基础设施（如交通信号灯）进行实时通信，获取更全面的交通信息，从而做出更为合理的驾驶决策。
+分布式优化算法：在多智能体系统中，分布式优化算法（如分布式强化学习、分布式博弈论）可以用于解决大规模交通网络中的路径规划和信号控制问题。这些算法能够在保证局部最优的同时，实现全局优化。
+
+## 2. CityFlow 模拟器的使用与优势
+收获：CityFlow 是一款高效的微观交通模拟器，专为大规模城市交通场景设计。它通过优化数据结构和算法，支持多线程计算，显著提升了模拟速度。CityFlow 的 Python 接口为多智能体强化学习提供了便利，使得研究者能够在大规模交通网络中训练和测试算法。
+延伸拓展：
+模拟器校准与验证：为了确保模拟结果的准确性，模拟器的参数需要根据真实世界的交通数据进行校准。未来可以引入机器学习方法，通过从真实交通数据中学习，进一步提升模拟器的精度。
+多模态交通模拟：除了车辆，未来的交通模拟器还可以支持行人、自行车等多种交通参与者的模拟，从而更真实地反映城市交通的复杂性。
+
+## 3. 交通信号控制策略的优化
+收获：Max Throughput Control（MTC）是一种贪心策略，通过定期检查交叉口的车辆数量，选择能够使最多车辆通行的相位。MTC 策略能够有效减少车辆的等待时间，提升交通网络的吞吐量。
+延伸拓展：
+自适应信号控制：未来的交通信号控制系统可以结合实时交通数据，采用自适应信号控制策略。例如，基于强化学习的信号控制系统能够根据实时交通流量动态调整信号灯的相位和时长，进一步提升交通效率。
+多目标优化：除了最大化吞吐量，交通信号控制还可以考虑其他目标，如最小化车辆排放、减少行人等待时间等。多目标优化算法可以用于平衡这些目标，实现更全面的交通优化。
+
+## 4. 基因表达式编程（GEP）在交通分配中的应用
+收获：基因表达式编程（GEP）是一种符号优化方法，能够生成车辆的导航规则。通过 GEP，车辆可以根据局部信息动态选择路线，从而实现交通流的优化。
+延伸拓展：
+符号回归与可解释性：GEP 生成的导航规则具有较高的可解释性，能够为交通管理者提供直观的决策支持。未来可以探索其他符号回归方法（如遗传编程）在交通优化中的应用。
+多目标 GEP：传统的 GEP 主要用于单目标优化，未来可以扩展为多目标 GEP，同时优化多个交通指标（如行驶时间、能耗、排放等）。
+
+## 5. 强化学习在交通优化中的潜力
+收获：强化学习（RL）在交通信号控制和车辆路径规划中表现出巨大的潜力。通过 RL，智能体能够从与环境的交互中学习最优策略，适应动态变化的交通环境。
+延伸拓展：
+多智能体强化学习（MARL）：在多智能体系统中，每个智能体（车辆或信号灯）可以作为一个独立的 RL 智能体，通过协作学习实现全局优化。MARL 能够有效处理大规模交通网络中的复杂决策问题。
+深度强化学习（DRL）：结合深度学习的强化学习方法（如 DQN、PPO）可以用于处理高维状态空间和动作空间，进一步提升交通优化的效果。
+
+## 6. 未来研究方向
+混合交通流优化：未来的交通网络将包含自动驾驶车辆、传统车辆、行人、自行车等多种交通参与者。如何在这种混合交通流中实现高效的路径规划和信号控制是一个重要的研究方向。
+实时交通数据的应用：通过引入实时交通数据（如交通摄像头、车载传感器数据），可以进一步提升交通优化算法的实时性和准确性。
+交通网络的弹性与鲁棒性：未来的交通系统需要具备应对突发事件（如交通事故、天气变化）的能力。研究如何提升交通网络的弹性和鲁棒性，是一个重要的研究方向。
+
+## 总结
+通过阅读这两篇文献，我们深入理解了多智能体系统、CityFlow 模拟器、交通信号控制策略以及基因表达式编程在交通优化中的应用。这些知识不仅为我们解决自动驾驶车辆路径规划问题提供了理论基础和技术支持，还为未来的研究提供了丰富的拓展方向。结合实时交通数据、强化学习和多目标优化算法，未来的交通系统将更加智能、高效和可持续。
+
+## 参考文献
+[1] Zhang, Huichu, et al. "Cityflow: A multi-agent reinforcement learning environment for large scale city traffic scenario." The world wide web conference. 2019.
+[2] Liao, Xiao-Cheng, et al. "Combining traffic assignment and traffic signal control for online traffic flow optimization." International Conference on Neural Information Processing. Singapore: Springer Nature Singapore, 2022.
+
+
 
 在**代码编写阶段**，我的队友编程能力很强，只交给我MTC部分的策略设计与实现，也让我体会到团队协作的重要性，在编写了 MTC 策略的核心代码（包括信号相位的遍历、车辆通行数的计算、调用时间的调整等）时为了提高代码的可读性和可维护性，我对代码进行了模块化设计，将 MTC 策略的核心逻辑封装成独立的函数，便于后续的扩展和优化。完成基本要求后我想到了**优化**的方案，针对**MTC内部**，使用了多线程并行计算，将每个交叉口的 MTC 策略计算任务分配给不同的线程，针对**MTC外部**的调用采用动态调用时间：根据Sum_car/Sum_cross=Ave_cc(路口平均车流量）然后当这个路口车流是n倍的Ave_cc时，我们就把这个路口MTC调用时间变成：e^(-k(n-1))*默认时间。但是在合并阶段发现似乎本大作业要求是固定时间，加之多线程其他部分代码较难实现，优化方案采用最原始方案。
 
@@ -152,19 +213,150 @@ MTC策略是一种基于最大通行量原则的交通信号控制方法，其�
 
 1：距离计算三函数
 
-![image](assets/swarm-intelligence-001/image-006.png)
+
+
+```cpp
+//距离计算
+double distance(const City& a, const City& b) {
+    return sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+}
+double totalDistance(const std::vector<int>& tour, const std::vector<City>& cities) {
+    double sum = 0;
+    for (size_t i = 0; i < tour.size(); ++i) {
+        sum += distance(cities[tour[i]], cities[tour[(i + 1) % tour.size()]]);
+    }
+    return sum;
+}
+void initializeParticles(std::vector<Particle>& particles, const std::vector<City>& cities, const PSOParams& params) {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    for (Particle& particle : particles) {
+        particle.tour.resize(cities.size());
+        particle.velocity.resize(cities.size(), 0);
+        particle.bestTour = particle.tour;
+        std::iota(particle.tour.begin(), particle.tour.end(), 0); // 初始化为0到n-1
+        std::shuffle(particle.tour.begin(), particle.tour.end(), gen); // 随机洗牌
+        particle.distance = totalDistance(particle.tour, cities);
+        if (particle.distance < particle.bestDistance) {
+            particle.bestDistance = particle.distance;
+            particle.bestTour = particle.tour;
+        }
+    }
+}
+```
+
+
 
 2：更新城市以及速度信息函数
 
-![image](assets/swarm-intelligence-001/image-007.png)
+
+
+```cpp
+//更新信息
+void updateVelocityAndPosition(std::vector<Particle>& particles, const PSOParams& params, const Particle& globalBest, const std::vector<City>& cities) {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_real_distribution<> dis(0.0, 1.0);
+    for (Particle& particle : particles) {
+        for (size_t i = 0; i < particle.tour.size(); ++i) {
+            int city1 = particle.tour[i];
+            int city2 = particle.bestTour[i];
+            int globalCity = globalBest.bestTour[i];
+            double r1 = dis(gen);
+            double r2 = dis(gen);
+            particle.velocity[i] = params.w * particle.velocity[i] +
+                params.c1 * r1 * (city2 - city1) +
+                params.c2 * r2 * (globalCity - city1);
+        }
+        // 更新路径
+        for (size_t i = 0; i < particle.tour.size(); ++i) {
+            int nextCity = particle.tour[i] + static_cast<int>(particle.velocity[i]);
+            particle.tour[i] = (nextCity + particle.tour.size()) % particle.tour.size();
+        }
+        particle.distance = totalDistance(particle.tour, cities);
+        if (particle.distance < particle.bestDistance) {
+            particle.bestDistance = particle.distance;
+            particle.bestTour = particle.tour;
+        }
+    }
+}
+```
+
+
 
 3：打开文件kroA100.tsp函数（文件接口）
 
-![image](assets/swarm-intelligence-001/image-008.png)
+
+
+```cpp
+//打开文件的接口
+void loadCities(const std::string& filename, std::vector<City>& cities) {
+    std::ifstream file(filename);
+    std::string line;
+    if (file.is_open()) {
+        getline(file, line); // 忽略第一行
+        while (getline(file, line)) {
+            std::istringstream iss(line);
+            City city;
+            iss >> city.x >> city.y;
+            cities.push_back(city);
+        }
+        file.close();
+    }
+    else {
+        std::cerr << "Unable to open file: " << filename << std::endl;
+    }
+}
+```
+
+
 
 4：主干main函数
 
-![image](assets/swarm-intelligence-001/image-009.png)
+
+
+```cpp
+int main() {
+    std::vector<City> cities;
+    loadCities("kroA100.tsp", cities);
+    if (cities.empty()) {
+        std::cerr << "Failed to load cities." << std::endl;
+        return 1;
+    }
+    PSOParams params = {115, 0.6, 2.4, 1.6, 20000};
+    std::vector<Particle> particles(params.numParticles);
+    initializeParticles(particles, cities, params);
+    Particle globalBest = particles[0];
+    globalBest.bestDistance = std::numeric_limits<double>::max();
+    // 获取起始时间点
+    auto start = std::chrono::high_resolution_clock::now();
+    for (int i = 0; i < params.maxIterations; ++i) {
+        bool globalBestUpdated = false;
+        for (Particle& particle : particles) {
+            if (particle.bestDistance < globalBest.bestDistance) {
+                globalBest = particle;
+                globalBestUpdated = true;
+            }
+        }
+        if (globalBestUpdated) {
+            std::cout << "Iteration " << i << ": Best distance improved to " << globalBest.bestDistance << std::endl;
+        }
+        else {
+            std::cout << "Iteration " << i << ": Best distance unchanged at " << globalBest.bestDistance << std::endl;
+        }
+        updateVelocityAndPosition(particles, params, globalBest, cities);
+    }
+    std::cout << "Final best distance: " << globalBest.bestDistance << std::endl;
+    // 获取结束时间点
+    auto end = std::chrono::high_resolution_clock::now();
+    // 计算持续时间
+    std::chrono::duration<double> elapsed = end - start;
+    std::cout << "Time elapsed: " << elapsed.count() << " s" << std::endl;
+    return 0;
+}
+```
+
+
 
 实验分析：
 
@@ -188,7 +380,61 @@ MTC策略是一种基于最大通行量原则的交通信号控制方法，其�
 
 在发现控制台仅保存10000条遍历数据后，（这应该是个stack，还带弹出的哈哈）我写了输出文本的代码，更新如下：
 
-![image](assets/swarm-intelligence-001/image-010.png)
+
+
+```cpp
+int main() {
+    std::vector<City> cities;
+    loadCities("kroA100.tsp", cities);
+    if (cities.empty()) {
+        std::cerr << "Failed to load cities." << std::endl;
+        return 1;
+    }
+    PSOParams params = {115, 0.6, 2.6, 1.4, 15000};
+    std::vector<Particle> particles(params.numParticles);
+    initializeParticles(particles, cities, params);
+    Particle globalBest = particles[0];
+    globalBest.bestDistance = std::numeric_limits<double>::max();
+    // 打开文件用于写入
+    std::ofstream outFile("pso_results.txt");
+    if (!outFile.is_open()) {
+        std::cerr << "Failed to open file for writing." << std::endl;
+        return 1;
+    }
+    // 获取起始时间点
+    auto start = std::chrono::high_resolution_clock::now();
+    for (int i = 0; i < params.maxIterations; ++i) {
+        bool globalBestUpdated = false;
+        for (Particle& particle : particles) {
+            if (particle.bestDistance < globalBest.bestDistance) {
+                globalBest = particle;
+                globalBestUpdated = true;
+            }
+        }
+        if (globalBestUpdated) {
+            std::cout << "Iteration " << i << ": Best distance improved to " << globalBest.bestDistance << std::endl;
+            outFile << "Iteration " << i << ": Best distance improved to " << globalBest.bestDistance << std::endl;
+        }
+        else {
+            std::cout << "Iteration " << i << ": Best distance unchanged at " << globalBest.bestDistance << std::endl;
+            outFile << "Iteration " << i << ": Best distance unchanged at " << globalBest.bestDistance << std::endl;
+        }
+        updateVelocityAndPosition(particles, params, globalBest, cities);
+    }
+    std::cout << "Final best distance: " << globalBest.bestDistance << std::endl;
+    outFile << "Final best distance: " << globalBest.bestDistance << std::endl;
+    // 获取结束时间点
+    auto end = std::chrono::high_resolution_clock::now();
+    // 计算持续时间
+    std::chrono::duration<double> elapsed = end - start;
+    std::cout << "Time elapsed: " << elapsed.count() << " s" << std::endl;
+    outFile << "Time elapsed: " << elapsed.count() << " s" << std::endl;
+    // 关闭文件
+    outFile.close();
+```
+[原截图在此截断]
+
+
 
 这样我们就可以不用担心数据被弹飞了...
 
@@ -260,27 +506,248 @@ DQN是一种结合了深度学习和强化学习的算法，用于解决具有�
 
 ①：引入相关软件包及相关参数解析（1-30 lines）
 
-![image](assets/swarm-intelligence-001/image-011.png)
+
+
+```python
+import sys
+import time
+import logging
+import argparse
+import itertools
+from six import StringIO
+from random import sample, randint
+
+import gymnasium as gym
+from gymnasium import spaces
+from gymnasium.utils import seeding
+import numpy as np
+import torch
+import torch.nn as nn
+from PIL import Image, ImageDraw, ImageFont
+from IPython import display
+import matplotlib
+import matplotlib.pyplot as plt
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--learning_rate", type=float, default=0.001) # 学习率
+parser.add_argument("--gamma", type=float, default=0.99) # 经验折扣率
+parser.add_argument("--epochs", type=int, default=3000) # 迭代多少局数
+parser.add_argument("--buffer_size", type=int, default=10000) # replaybuffer大小
+parser.add_argument("--batch_size", type=int, default=128) # batchsize大小
+parser.add_argument("--pre_train_model", type=str, default=None) # 是否加载预训练模型
+parser.add_argument("--use_nature_dqn", type=bool, default=True) # 是否采用nature dqn
+parser.add_argument("--target_update_freq", type=int, default=250) # 如果采用nature dqn, target模型更新频率
+parser.add_argument("--epsilon", type=float, default=0.9) # 探索epsilon取值
+args, _ = parser.parse_known_args()
+```
+
+
 
 ②：2048游戏环境逻辑搭建（59-192lines）
 
-![image](assets/swarm-intelligence-001/image-012.png)
+
+
+```python
+class Game2048Env(gym.Env):
+    def render(self, mode='human'):
+        # [截图滚动，省去146–163行]
+            grid_size = self.grid_size
+            # Render with Pillow
+            pil_board = Image.new("RGB", (grid_size * 4, grid_size * 4))
+            draw = ImageDraw.Draw(pil_board)
+            draw.rectangle([0, 0, 4 * grid_size, 4 * grid_size], grey)
+            fnt = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.  # [右侧截断]
+            for y in range(4):
+                for x in range(4):
+                    o = self.get(y, x)
+                    if o:
+                        draw.rectangle([x * grid_size, y * grid_size, (x + 1) * grid_size  # [右侧截断]
+                                       tile_colour_map[o])
+                        (text_x_size, text_y_size) = draw.textsize(str(o), font=fnt)
+                        draw.text((x * grid_size + (grid_size - text_x_size) // 2,
+                                   y * grid_size + (grid_size - text_y_size) // 2), str(o),  # [右侧截断]
+                        assert text_x_size < grid_size
+                        assert text_y_size < grid_size
+            return np.asarray(pil_board)
+        outfile = StringIO() if mode == 'ansi' else sys.stdout
+        s = 'Score: {}\n'.format(self.score)
+        s += 'Highest: {}\n'.format(self.highest())
+        npa = np.array(self.Matrix)
+        grid = npa.reshape((self.size, self.size))
+        s += "{}\n".format(grid)
+        outfile.write(s)
+        return outfile
+```
+
+
 
 ③：神经网络模型搭建（346-362lines）【卷积神经网络】
 
-![image](assets/swarm-intelligence-001/image-013.png)
+
+
+```python
+class Net(nn.Module):
+    # obs是状态空间输入，available_actions_count为动作输出维度
+    def __init__(self, obs, available_actions_count):
+        super(Net, self).__init__()
+        self.conv1 = nn.Conv2d(obs, 128, kernel_size=2, stride=1)
+        self.conv2 = nn.Conv2d(128, 64, kernel_size=2, stride=1)
+        self.conv3 = nn.Conv2d(64, 16, kernel_size=2, stride=1)
+        self.fc1 = nn.Linear(16, available_actions_count)
+        self.relu = nn.ReLU(inplace=True)
+    def forward(self, x):
+        x = x.permute(0, 3, 1, 2)
+        x = self.relu(self.conv1(x))
+        x = self.relu(self.conv2(x))
+        x = self.relu(self.conv3(x))
+        x = self.fc1(x.view(x.shape[0], -1))
+        return x
+```
+
+
 
 ④：DQN智能体搭建（365-429lines)
 
-![image](assets/swarm-intelligence-001/image-014.png)
 
-⑤经验回放缓冲区（432-460lines）![image](assets/swarm-intelligence-001/image-015.png)
 
-![image](assets/swarm-intelligence-001/image-016.png)⑥输出数据录入文件方便后续excel统计（471-511lines)
+```python
+class DQN:
+    def learn(self, buffer):
+        # [截图滚动省略386–399行]
+        if args.use_nature_dqn:
+            q = self.target_model(s2).detach()
+        else:
+            q = self.behaviour_model(s2)
+        # 每个动作的q值=r+gamma*(1-0或1)*q_max
+        target_q = r + torch.FloatTensor(args.gamma * (1 - done)).to(device) * q.max(1)[0]
+        target_q = target_q.view(args.batch_size, 1)
+        eval_q = self.behaviour_model(s1).gather(1, torch.reshape(a, shape=(a.size()[0], -1)))
+        # 计算损失函数
+        loss = self.criterion(eval_q, target_q)
+        self.optimizer.zero_grad()
+        loss.backward()
+        self.optimizer.step()
+    def get_action(self, state, explore=True):
+        # 判断是否探索，如果探索，则采用贪婪探索策略决定行为
+        if explore:
+            if np.random.uniform() >= args.epsilon:
+                action = randint(0, self.action_dim - 1)
+            else:
+                # Choose the best action according to the network.
+                q = self.behaviour_model(torch.FloatTensor(state).to(device))
+                m, index = torch.max(q, 1)
+                action = index.data.cpu().numpy()[0]
+        else:
+            q = self.behaviour_model(torch.FloatTensor(state).to(device))
+            m, index = torch.max(q, 1)
+            action = index.data.cpu().numpy()[0]
+        return action
+```
+
+
+
+⑤经验回放缓冲区（432-460lines）
+
+```python
+class ReplayBuffer:
+    def __init__(self, buffer_size, obs_space):
+        self.s1 = np.zeros(obs_space, dtype=np.float32)
+        self.s2 = np.zeros(obs_space, dtype=np.float32)
+        self.a = np.zeros(buffer_size, dtype=np.int32)
+        self.r = np.zeros(buffer_size, dtype=np.float32)
+        self.done = np.zeros(buffer_size, dtype=np.float32)
+        # replaybuffer大小
+        self.buffer_size = buffer_size
+        self.size = 0
+        self.pos = 0
+    # 不断将数据存入buffer
+    def add_transition(self, s1, action, s2, done, reward):
+        self.s1[self.pos] = s1
+        self.a[self.pos] = action
+        if not done:
+            self.s2[self.pos] = s2
+        self.done[self.pos] = done
+        self.r[self.pos] = reward
+        self.pos = (self.pos + 1) % self.buffer_size
+        self.size = min(self.size + 1, self.buffer_size)
+    # 随机采样一个batchsize
+    def get_sample(self, sample_size):
+        i = sample(range(0, self.size), sample_size)
+        return self.s1[i], self.a[i], self.s2[i], self.done[i], self.r[i]
+```
+
+
+
+
+
+```python
+print('\ntraining...')
+begin_t = time.time()
+for i_episode in range(args.epochs):
+    # 每局开始，重置环境
+    s = env.reset()
+    # 累计奖励值
+    ep_r = 0
+    while True:
+        # 计算动作
+        a = dqn.get_action(np.expand_dims(s, axis=0))
+        # 执行动作
+        s_, r, done, info = env.step(a)
+        # 存储信息
+        memory.add_transition(s, a, s_, done, r)
+        ep_r += r
+        # 学习优化过程
+        dqn.learn(memory)
+        if done:
+            # 检查是否更新了最大奖励
+            if ep_r > max_reward:
+                max_reward = ep_r
+                # 将更新后的最大奖励和回合编号写入文件
+                with open('rewards.txt', 'a') as file: # 使用'a'模式追加内容
+                    file.write(f'Episode: {i_episode}, Current Max Reward: {max_reward}\n')
+                print(f'Ep: {i_episode}, Current Max Reward: {max_reward}')
+            # 重置最大奖励更新标志
+            max_reward = max(ep_r, max_reward)
+            break
+        s = s_
+print("finish! time cost is {}s".format(time.time() - begin_t))
+```
+
+⑥输出数据录入文件方便后续excel统计（471-511lines)
 
 3. 实验分析
 
-![image](assets/swarm-intelligence-001/image-017.png)在实验中，我们使用GYM平台的Game2048Env环境来测试DQN算法。通过多次运行实验，我们观察到智能体通过调整参数和网络结构，可以优化智能体的性能，使其在游戏中获得更高的分数。实验结果表明，随着训练的进行，智能体的奖励逐渐增加，表明其学习效果在提升。
+
+
+machine study；training...
+|Ep|Current Max Reward|
+|---:|---:|
+|8|40.0|
+|40|84.0|
+|41|104.0|
+|75|112.0|
+|80|208.0|
+|96|388.0|
+|158|400.0|
+|159|536.0|
+|181|560.0|
+|224|776.0|
+|251|928.0|
+|279|940.0|
+|381|1144.0|
+|537|1236.0|
+|594|1280.0|
+|621|1384.0|
+|777|1856.0|
+|872|1876.0|
+|1060|2000.0|
+|1172|2056.0|
+|1858|2456.0|
+|2304|2632.0|
+finish! time cost is 860.2513554096222s
+进程已结束，退出代码为0。
+
+在实验中，我们使用GYM平台的Game2048Env环境来测试DQN算法。通过多次运行实验，我们观察到智能体通过调整参数和网络结构，可以优化智能体的性能，使其在游戏中获得更高的分数。实验结果表明，随着训练的进行，智能体的奖励逐渐增加，表明其学习效果在提升。
 
 全程860s
 

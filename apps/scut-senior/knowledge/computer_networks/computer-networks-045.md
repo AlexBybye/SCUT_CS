@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-045/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -42,9 +42,9 @@ locator_type: page
 
 TCP的持续定时器用来做什么？
 
-![image](assets/computer-networks-045/image-002.jpeg)
 
-![image](assets/computer-networks-045/image-003.jpeg)
+
+TCP/IP Model：自上而下为Application、Transport、Internet、Network Access。图右侧将上两层归入Protocols，下两层归入Networks。
 
 <!-- page: 3 -->
 
@@ -54,15 +54,39 @@ locator_type: page
 
 网工班：80%
 
-![image](assets/computer-networks-045/image-004.jpeg)
 
-![image](assets/computer-networks-045/image-005.jpeg)
 
-![image](assets/computer-networks-045/image-006.jpeg)
 
-![image](assets/computer-networks-045/image-007.jpeg)
 
-![image](assets/computer-networks-045/image-008.jpeg)
+第7章 应用…；主观题1：100%，答题率76%，平均分10/10。温馨提示：网页版（changjiang.yuketang.cn）批改主观题更便捷。
+|客观题号|正确率|答题率|平均分|
+|---|---:|---:|---:|
+|1|87%|80%|1.7/2|
+|2|67%|79%|1.3/2|
+|3|63%|79%|1.3/2|
+|4|80%|79%|1.6/2|
+|5|55%|79%|1.1/2|
+|6|95%|79%|1.9/2|
+
+
+
+总人数91；已完成70，已查看4，未查看17。
+
+总人数76；已完成57，已查看4，未查看15。
+
+
+
+第7章 应用…；主观题1：100%，答题率80%，平均分10/10。
+|客观题号|正确率|答题率|平均分|
+|---|---:|---:|---:|
+|1|97%|81%|1.9/2|
+|2|74%|81%|1.5/2|
+|3|58%|81%|1.2/2|
+|4|82%|81%|1.6/2|
+|5|77%|81%|1.5/2|
+|6|95%|80%|1.9/2|
+
+
 
 <!-- page: 4 -->
 
@@ -86,9 +110,20 @@ locator_type: page
 
 ……
 
-![image](assets/computer-networks-045/image-009.jpeg)
 
-![image](assets/computer-networks-045/image-010.jpeg)
+
+
+
+**Comparing TCP/IP with OSI**
+
+|TCP/IP Model|Category|OSI Model (corresponding layers)|
+|---|---|---|
+|Application|Protocols|Application, Presentation, Session (Application Layers)|
+|Transport|Protocols|Transport (Data Flow Layers)|
+|Internet|Networks|Network (Data Flow Layers)|
+|Network Access|Networks|Data Link, Physical (Data Flow Layers)|
+
+
 
 <!-- page: 5 -->
 
@@ -96,7 +131,7 @@ locator_type: page
 
 为什么需要域名系统?（弹幕）
 
-![image](assets/computer-networks-045/image-011.jpeg)
+
 
 <!-- page: 6 -->
 
@@ -106,9 +141,21 @@ locator_type: page
 
 大63个字符
 
-![image](assets/computer-networks-045/image-012.jpeg)
 
-![image](assets/computer-networks-045/image-013.jpeg)
+
+
+
+DNS域名树示例（由根向下）：
+- 通用顶级域：aero、com、edu、gov、museum、org、net、…。
+  - com → cisco → eng。
+  - edu → uchicago → cs、eng；cs → noise。
+  - org → acm、ieee；acm → jack、jill。
+- 国家或地区顶级域：au、jp、uk、us、nl、…。
+  - au → edu → edu（原图标注）。
+  - jp → ac、co；ac → keio → cs；co → nec → csl。
+  - nl → vu、oce；vu → cs、law；cs → filts、fluit。
+
+
 
 <!-- page: 7 -->
 
@@ -148,7 +195,7 @@ cs.scut.edu.cn.
 
 Name，部分合格域名，也叫相对域名
 
-![image](assets/computer-networks-045/image-014.jpeg)
+
 
 <!-- page: 8 -->
 
@@ -160,9 +207,9 @@ Name，部分合格域名，也叫相对域名
 
 来自：Behrouz A.Forouzan/Sophia C. Fegan《TCP/IP Protocol Suite》
 
-![image](assets/computer-networks-045/image-015.jpeg)
 
-![image](assets/computer-networks-045/image-016.jpeg)
+
+DNS域（Domain）与区（Zone）示意：Root下有顶级域com等分支；com的完整子树构成Domain（图中虚线大边界）。com节点及其未委派部分由独立Zone管理；其下的mhhe子树另划为一个Zone，其边界与该子域的Domain重合（Zone and domain）。
 
 <!-- page: 9 -->
 
@@ -182,7 +229,7 @@ Name，部分合格域名，也叫相对域名
 
 缓存记录：不权威（具有时效）
 
-![image](assets/computer-networks-045/image-017.jpeg)
+
 
 <!-- page: 10 -->
 
@@ -198,9 +245,24 @@ AAAA类型）
 
 迭代/反复（iterative）
 
-![image](assets/computer-networks-045/image-018.jpeg)
 
-![image](assets/computer-networks-045/image-019.jpeg)
+
+
+
+|Type|Meaning|Value|
+|---|---|---|
+|SOA|Start of authority|Parameters for this zone|
+|A|IPv4 address of a host|32-Bit integer|
+|AAAA|IPv6 address of a host|128-Bit integer|
+|MX|Mail exchange|Priority, domain willing to accept email|
+|NS|Name server|Name of a server for this domain|
+|CNAME|Canonical name|Domain name|
+|PTR|Pointer|Alias for an IP address|
+|SPF|Sender policy framework|Text encoding of mail sending policy|
+|SRV|Service|Host that provides it|
+|TXT|Text|Descriptive ASCII text|
+
+
 
 <!-- page: 11 -->
 
@@ -215,9 +277,23 @@ Flits.cs.vu.nl 想查询 noise.cs.uchicago.edu的IP地址
 化
 ？
 
-![image](assets/computer-networks-045/image-020.jpeg)
 
-![image](assets/computer-networks-045/image-021.jpeg)
+
+
+
+发起方 flits.cs.vu.nl 向本地名称服务器 cs.vu.nl 查询 noise.cs.uchicago.edu。流程：
+1. 发起方→本地服务器：noise.cs.uchicago.edu。
+2. 本地服务器→根名称服务器 a.root-servers.net：query。
+3. 根服务器→本地服务器：edu。
+4. 本地服务器→edu名称服务器 a.edu-servers.net：query。
+5. edu服务器→本地服务器：uchicago.edu。
+6. 本地服务器→芝加哥大学名称服务器：query。
+7. 芝加哥大学服务器→本地服务器：cs.uchicago.edu。
+8. 本地服务器→芝加哥大学计算机系名称服务器：query。
+9. 计算机系服务器→本地服务器：128.135.24.19。
+10. 本地服务器→发起方：128.135.24.19。
+
+
 
 <!-- page: 12 -->
 
@@ -233,7 +309,7 @@ galah. cs.uchicago.edu ，则可直接发送到权威域名服务器得到权威
 
 缺点：缓存中的内容不具有权威性
 
-![image](assets/computer-networks-045/image-022.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -256,7 +332,7 @@ query
 
 Reply(512Byte)
 
-![image](assets/computer-networks-045/image-023.jpeg)
+
 
 <!-- page: 14 -->
 
@@ -274,15 +350,25 @@ Reply(512Byte)
 
 进行批量数据流传输
 
-![image](assets/computer-networks-045/image-024.jpeg)
 
-![image](assets/computer-networks-045/image-025.jpeg)
+
+
+
+DNS报文头长12字节，每行32位（前16位为0～15，后16位为16～31）。
+|前16位|后16位|
+|---|---|
+|标识|标志|
+|问题数|资源记录数|
+|授权资源记录数|额外资源记录数|
+其后可变长字段依次为：查询问题；回答（资源记录数可变）；授权（资源记录数可变）；额外信息（资源记录数可变）。
+
+
 
 <!-- page: 15 -->
 
 弹幕讨论：查询丢了怎么办？
 
-![image](assets/computer-networks-045/image-026.jpeg)
+
 
 <!-- page: 16 -->
 
@@ -290,7 +376,7 @@ Reply(512Byte)
 
 DNS解析哪个IP地址？
 
-![image](assets/computer-networks-045/image-027.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -308,9 +394,9 @@ DNS是否存在不安全的因素？
 
 可能的攻击点：泛洪查询、伪造应答、缓存。。。。。
 
-![image](assets/computer-networks-045/image-028.jpeg)
 
-![image](assets/computer-networks-045/image-029.jpeg)
+
+
 
 <!-- page: 18 -->
 
@@ -320,9 +406,18 @@ No.3习题58% 和 63%
 
 Web服务器在scut三级域名下
 
-![image](assets/computer-networks-045/image-030.jpeg)
 
-![image](assets/computer-networks-045/image-031.jpeg)
+
+
+
+单选题（2分）
+No.3 在域名“www.scut.edu.cn”中，下面哪个是域名树上最低级的域名标签？
+A. cn
+B. scut
+C. www
+D. edu
+
+
 
 <!-- page: 19 -->
 
@@ -364,7 +459,7 @@ I
 
 提交
 
-![image](assets/computer-networks-045/image-032.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -388,9 +483,20 @@ I
 
 ……
 
-![image](assets/computer-networks-045/image-033.jpeg)
 
-![image](assets/computer-networks-045/image-034.jpeg)
+
+
+
+**Comparing TCP/IP with OSI**
+
+|TCP/IP Model|Category|OSI Model (corresponding layers)|
+|---|---|---|
+|Application|Protocols|Application, Presentation, Session (Application Layers)|
+|Transport|Protocols|Transport (Data Flow Layers)|
+|Internet|Networks|Network (Data Flow Layers)|
+|Network Access|Networks|Data Link, Physical (Data Flow Layers)|
+
+
 
 <!-- page: 21 -->
 
@@ -408,9 +514,14 @@ MIME
 
 UA
 
-![image](assets/computer-networks-045/image-035.jpeg)
 
-![image](assets/computer-networks-045/image-036.jpeg)
+
+
+
+电子邮件传输：发送方用户代理 → 消息传输代理 → 接收方消息传输代理（邮箱） → 接收方用户代理。
+三个阶段：1. 邮件提交；2. 消息传输（SMTP）；3. 最后投递。
+
+
 
 <!-- page: 22 -->
 
@@ -428,17 +539,42 @@ MTA之间
 
 服务端口：25/110
 
-![image](assets/computer-networks-045/image-037.jpeg)
 
-![image](assets/computer-networks-045/image-038.jpeg)
+
+
+
+发件人用户代理的SMTP客户经TCP连接，使用SMTP向发送方邮件服务器的SMTP服务器发送邮件；发送方邮件服务器另有SMTP客户，经TCP连接以SMTP将邮件发至接收方邮件服务器的SMTP服务器。接收方邮件服务器有POP3服务器，由收件人用户代理的POP3客户经TCP连接读取邮件。
+
+下图1～6步：1 发件人在用户代理撰写/提交邮件；2 通过SMTP发送给发送方邮件服务器；3 邮件缓存；4 通过SMTP发送至接收方邮件服务器；5 将邮件存于用户邮箱；6 接收者通过POP3读取邮件。
+
+
 
 <!-- page: 23 -->
 
 POP3 vs. IMAP
 
-![image](assets/computer-networks-045/image-039.jpeg)
 
-![image](assets/computer-networks-045/image-040.jpeg)
+
+
+
+|Feature|POP3|IMAP|
+|---|---|---|
+|Where is protocol defined|RFC 1939|RFC 2060|
+|TCP port used|110|143|
+|Where is e-mail stored|User's PC|Server|
+|Where is e-mail read|Off-line|On-line|
+|Connect time required|Little|Much|
+|Use of server resources|Minimal|Extensive|
+|Multiple mailboxes|No|Yes|
+|Who backs up mailboxes|User|ISP|
+|Good for mobile users|No|Yes|
+|User control over downloading|Little|Great|
+|Partial message downloads|No|Yes|
+|Are disk quotas a problem|No|Could be in time|
+|Simple to implement|Yes|No|
+|Widespread support|Yes|Growing|
+
+
 
 <!-- page: 24 -->
 
@@ -450,9 +586,9 @@ Webmail  P499
 
 容量有限
 
-![image](assets/computer-networks-045/image-041.jpeg)
 
-![image](assets/computer-networks-045/image-042.jpeg)
+
+Web邮件示例：华南理工大学电子邮箱登录页面，浏览器通过Web访问邮件系统，网页包含用户名、密码输入和登录按钮。左侧为学校六十周年校庆宣传图片。
 
 <!-- page: 25 -->
 
@@ -460,9 +596,18 @@ No.5的正确率：77% & 55%
 
 考察点：IMAP的特点
 
-![image](assets/computer-networks-045/image-043.jpeg)
 
-![image](assets/computer-networks-045/image-044.jpeg)
+
+
+
+单选题（2分）
+No.5 电子邮件系统中，如果客户经常移动办公，需要随时读取邮件，客户和服务器之间更适合采用下面哪个协议？
+A. SMTP
+B. IMAP
+C. POP3
+D. MIME
+
+
 
 <!-- page: 26 -->
 
@@ -486,9 +631,20 @@ No.5的正确率：77% & 55%
 
 ……
 
-![image](assets/computer-networks-045/image-045.jpeg)
 
-![image](assets/computer-networks-045/image-046.jpeg)
+
+
+
+**Comparing TCP/IP with OSI**
+
+|TCP/IP Model|Category|OSI Model (corresponding layers)|
+|---|---|---|
+|Application|Protocols|Application, Presentation, Session (Application Layers)|
+|Transport|Protocols|Transport (Data Flow Layers)|
+|Internet|Networks|Network (Data Flow Layers)|
+|Network Access|Networks|Data Link, Physical (Data Flow Layers)|
+
+
 
 <!-- page: 27 -->
 
@@ -524,7 +680,7 @@ WWW
 
 Hash防篡改
 
-![image](assets/computer-networks-045/image-047.jpeg)
+
 
 <!-- page: 28 -->
 
@@ -534,9 +690,9 @@ Web的体系结构 P504
 
 服务器
 
-![image](assets/computer-networks-045/image-048.jpeg)
 
-![image](assets/computer-networks-045/image-049.jpeg)
+
+Web浏览示意：Web浏览器向Web服务器发出HTTPS请求，并接收HTTPS响应，呈现Web页面。网页所需的对象可以来自其他服务器（如fonts.gstatic.com），这些对象可涉及文档、程序、数据库；浏览器也可能与广告、跟踪器等服务（如google-analytics.com）交换数据。
 
 <!-- page: 29 -->
 
@@ -554,9 +710,9 @@ HTTP请求和应答
 
 请求和响应（只需要一根tcp连接）
 
-![image](assets/computer-networks-045/image-050.jpeg)
 
-![image](assets/computer-networks-045/image-051.jpeg)
+
+HTTP非持久连接时序：万维网客户端发起TCP连接，与万维网服务器完成一次往返（RTT）；随后客户端发送HTTP请求报文，再经过一次RTT取得HTTP响应报文，之后花费传输文档的时间，直到整个文档收到。总耗时示意为2 RTT加文档传输时间。
 
 <!-- page: 30 -->
 
@@ -568,9 +724,9 @@ HTTP请求和应答
 
 外挂程序（轻装，只需要调用）
 
-![image](assets/computer-networks-045/image-052.jpeg)
 
-![image](assets/computer-networks-045/image-053.jpeg)
+
+图7-20：(a) 浏览器插件：插件位于浏览器进程内部；(b) 辅助应用程序：浏览器与辅助应用程序作为彼此连接的两个独立进程。
 
 <!-- page: 31 -->
 
@@ -578,9 +734,9 @@ HTTP请求和应答
 
 头端 承受 压力
 
-![image](assets/computer-networks-045/image-054.jpeg)
 
-![image](assets/computer-networks-045/image-055.jpeg)
+
+多线程Web服务器结构：客户发送请求到服务器前端模块；前端模块将请求分配给多个处理模块（线程），每个处理线程与共享缓存双向连接；缓存再与一个或多个磁盘双向连接。处理结果由前端模块返回给客户。
 
 <!-- page: 32 -->
 
@@ -592,9 +748,15 @@ HTTP请求和应答
 
 答可以直接向客户端发送 (b)
 
-![image](assets/computer-networks-045/image-056.jpeg)
 
-![image](assets/computer-networks-045/image-057.jpeg)
+
+
+
+服务器前端与处理节点的通信模式：
+(a) 1 From client→Front end；2 Front end→Processing node；3 Processing node→Front end；4 Front end→To client。
+(b) 1 From client→Front end；2 Front end→Processing node；3 Processing node直接→To client。
+
+
 
 <!-- page: 33 -->
 
@@ -612,7 +774,7 @@ HTTP请求和应答
 
 不可行
 
-![image](assets/computer-networks-045/image-058.jpeg)
+
 
 <!-- page: 34 -->
 
@@ -632,7 +794,7 @@ Cookie P518
 
 同学问：cookie和session有什么区别？
 
-![image](assets/computer-networks-045/image-059.jpeg)
+
 
 <!-- page: 35 -->
 
@@ -658,7 +820,7 @@ R2
 
 都经过这条链路
 
-![image](assets/computer-networks-045/image-060.jpeg)
+
 
 <!-- page: 36 -->
 
@@ -681,7 +843,7 @@ R2
 
 同学问：web代理与CDN有什么不同？（小节7.5.3）
 
-![image](assets/computer-networks-045/image-061.jpeg)
+
 
 <!-- page: 37 -->
 
@@ -689,9 +851,9 @@ CDN（7.5.3）
 
 内容分发网络（CDN，Content Delivery Network）
 
-![image](assets/computer-networks-045/image-062.jpeg)
 
-![image](assets/computer-networks-045/image-063.jpeg)
+
+CDN结构：CDN源服务器把内容分发到悉尼、波士顿、阿姆斯特丹等CDN节点。悉尼节点向两个全球客户提供页面，波士顿节点向四个客户提供页面，阿姆斯特丹节点向三个客户提供页面。客户从CDN节点获取页面，而无需每次访问源服务器。
 
 <!-- page: 38 -->
 
@@ -709,9 +871,9 @@ CDN（7.5.3）
 
 翻墙又是…….
 
-![image](assets/computer-networks-045/image-064.jpeg)
 
-![image](assets/computer-networks-045/image-065.jpeg)
+
+
 
 <!-- page: 39 -->
 
@@ -731,7 +893,7 @@ CDN（7.5.3）
 
 中国移动飞信
 
-![image](assets/computer-networks-045/image-066.jpeg)
+
 
 <!-- page: 40 -->
 
@@ -739,41 +901,53 @@ CDN（7.5.3）
 
 Source from Open MASH Multicast Workshop
 
-![image](assets/computer-networks-045/image-067.jpeg)
 
-![image](assets/computer-networks-045/image-068.png)
+
+
+
+多媒体网络协议栈：
+- application，应用层：
+  - signaling（信令）：H.323→TCP；MGCP/Megaco→TCP或UDP；SDP/SIP→TCP（虚线）或UDP；RTSP→TCP（虚线）或UDP。
+  - quality of service（服务质量）：reservation（预留）RSVP→UDP；measurement（测量）RTCP→UDP。
+  - media transport（媒体传输）：media encaps. (H.261, MPEG)→RTP→UDP。
+- transport（传输层）：TCP、UDP。
+- network（网络层）：IPv4、IPv6，接受TCP与UDP。
+- link（链路层）及physical（物理层）：IPv4/IPv6→PPP→Sonet；→AAL3/4→ATM；→AAL5→ATM；→Ethernet；→PPP→V.34。
+图右侧将应用层标为application daemon，其下协议层标为kernel。
+
+
 
 <!-- page: 41 -->
 
 CiscoTele-Presence
 
-![image](assets/computer-networks-045/image-069.jpeg)
 
-![image](assets/computer-networks-045/image-070.jpeg)
+
+远程视频会议实物示例：会议室有环形桌、多块大屏显示其他地点的参会者，现场参会者可通过视频及音频与远程会议室交互。
 
 <!-- page: 42 -->
 
 华为智真
 
-![image](assets/computer-networks-045/image-071.jpeg)
 
-![image](assets/computer-networks-045/image-072.jpeg)
+
+视频会议室示例：前方多块大屏同步显示远端会议成员，桌面有终端显示设备和控制设备，供本地参会者进行远程多媒体通信。
 
 <!-- page: 43 -->
 
 基于H.323标准的视频会议
 
-![image](assets/computer-networks-045/image-073.jpeg)
 
-![image](assets/computer-networks-045/image-074.png)
+
+集中式多媒体会议：会议终端T3的媒体通过R3、R1所在IP网络传往MCU（多点控制单元），红色虚线标注From T3 to MCU。MCU接收/转发，将数据通过R1/R2等转发至T1、T2与T4。图中通往T1的上方虚线标作From MCU to T2，通往T2的下方虚线标作From MCU to T1（二者为原图标注交叉）；T4方向标作From MCU to T4。
 
 <!-- page: 44 -->
 
 基于组播/MBone的视频会议
 
-![image](assets/computer-networks-045/image-075.jpeg)
 
-![image](assets/computer-networks-045/image-076.png)
+
+IP组播会议：会议主席连接会议终端T1，图中文字“创建会议组G，T1和T3加入G”。T3经R3向组地址G发送数据（From T3 to G），组内通过IP网络广播/组播，虚线显示R3向R1及R2分发；图中各终端分支T1、T2、T4亦标注From T3 to G（按图保留，不额外推断成员资格）。
 
 <!-- page: 45 -->
 
@@ -793,7 +967,7 @@ CiscoTele-Presence
 
 real
 
-![image](assets/computer-networks-045/image-077.jpeg)
+
 
 <!-- page: 46 -->
 
@@ -815,9 +989,9 @@ P2P应用  P554
 
 非结构化
 
-![image](assets/computer-networks-045/image-078.jpeg)
 
-![image](assets/computer-networks-045/image-079.jpeg)
+
+BitTorrent / 对等节点交换过程：1. 获得种子文件；2. 从跟踪器处获得对等节点；3. 对等节点之间交易块。图中多个对等节点通过多条双向数据连接形成P2P网络；种子对等节点拥有内容源，可提供文件块；还标注非抑制的对等节点和内容源。
 
 <!-- page: 47 -->
 
@@ -839,10 +1013,10 @@ P2P应用  P554
 
 P2P应用
 
-![image](assets/computer-networks-045/image-080.jpeg)
+
 
 <!-- page: 48 -->
 
 Thanks！
 
-![image](assets/computer-networks-045/image-081.jpeg)
+

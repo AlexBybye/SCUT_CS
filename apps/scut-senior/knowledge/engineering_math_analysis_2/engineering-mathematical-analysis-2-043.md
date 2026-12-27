@@ -12,7 +12,23 @@ locator_type: page
 
 <!-- page: 1 -->
 
-![image](assets/engineering-mathematical-analysis-2-043/image-001.png)
+
+
+# 《工科数学分析（二）》2023—2024学年第二学期期末考试试卷（B）卷
+注意事项：1. 开考前请将密封线内各项信息填写清楚；2. 所有答案请直接答在试卷上；3. 考试形式：闭卷；4. 本试卷共五个大题，满分100分，考试时间120分钟。
+## 一、填空题（共5小题，每小题2分，共10分）
+1. 方程 $y'+y\tan x=\cos x$ 的通解为______；
+2. 设 $z=e^{xy},\vec n=(\cos\frac\pi4,\sin\frac\pi4)$。则 $\left.\frac{\partial z}{\partial \vec n}\right|_{(1,1)}=$______；
+3. $\int_0^1dx\int_0^{\sqrt{1-x^2}}x^3dy=$______；
+4. 设曲线的参数方程为 $x=at,y=\frac a2t^2,z=\frac a3t^3\ (0\le t\le1)$，且其密度函数为 $\sqrt{\frac{2y}a}$。则曲线的质量为______；
+5. 设 $f(x)$ 是以 $2\pi$ 为周期的函数，它在 $[-\pi,\pi)$ 上的表达式是 $f(x)=x$。则 $f(x)$ 的 Fourier 级数中 $\sin3x$ 的系数是______。
+
+## 二、计算题（共4小题，每小题9分，共36分）
+1. 求方程 $y''+y=3xe^x$ 的通解。
+
+《工科数学分析（二）》试卷 第1页 共6页
+
+
 
 <!-- page: 2 -->
 
@@ -95,7 +111,11 @@ locator_type: page
 
 《  工科数学分析（二） 》试卷 第 4 页 共 6 页
 
-![image](assets/engineering-mathematical-analysis-2-043/image-002.jpeg)
+![image](../_visuals/bdb4de3a2c79fcfd30705eb87ca9a488bc7923caf2350f907072f484aa314cc0.jpg)
+
+三维坐标轴x、y、z，三角形曲面Σ的顶点为三个正轴上的1，图中标出边界方向及法向量n。
+
+
 
 <!-- page: 5 -->
 

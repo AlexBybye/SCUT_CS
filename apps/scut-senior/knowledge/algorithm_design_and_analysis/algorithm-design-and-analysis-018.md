@@ -41,7 +41,34 @@ Problem. Given a digraph 𝐺= 𝑉, 𝐸, edge lengths 𝑙𝑒≥0,
 source 𝑠∈𝑉, and destination 𝑡∈𝑉, find a shortest directed path
 from 𝑠 to 𝑡.
 
-![image](assets/algorithm-design-and-analysis-018/image-001.png)
+
+
+有向加权图：顶点 0（source s）、1、2、3、4、5、6、7。
+
+| 边 | 权重 |
+|---|---:|
+| $0\to1$ | 5 |
+| $0\to7$ | 8 |
+| $0\to4$ | 9 |
+| $1\to3$ | 15 |
+| $1\to7$ | 4 |
+| $1\to2$ | 12 |
+| $7\to2$ | 7 |
+| $7\to5$ | 6 |
+| $4\to7$ | 5 |
+| $4\to5$ | 4 |
+| $4\to6$ | 20 |
+| $5\to2$ | 1 |
+| $5\to6$ | 13 |
+| $2\to3$ | 3 |
+| $2\to6$ | 11 |
+| $3\to6$ | 9 |
+
+6 = destination t。粗黑箭头为路径 $0\to4\to5\to2\to6$。
+
+length of path = $9+4+1+11=25$
+
+
 
 <!-- page: 4 -->
 
@@ -50,7 +77,32 @@ Single-Source Shortest Path Problem
 Problem. Given a digraph 𝐺= 𝑉, 𝐸, edge lengths 𝑙𝑒≥0,
 source 𝑠∈𝑉, find a shortest directed path from 𝑠 to every node.
 
-![image](assets/algorithm-design-and-analysis-018/image-002.png)
+
+
+有向加权图：顶点 0（source s）、1、2、3、4、5、6、7。
+
+| 边 | 权重 |
+|---|---:|
+| $0\to1$ | 5 |
+| $0\to7$ | 8 |
+| $0\to4$ | 9 |
+| $1\to3$ | 15 |
+| $1\to7$ | 4 |
+| $1\to2$ | 12 |
+| $7\to2$ | 7 |
+| $7\to5$ | 6 |
+| $4\to7$ | 5 |
+| $4\to5$ | 4 |
+| $4\to6$ | 20 |
+| $5\to2$ | 1 |
+| $5\to6$ | 13 |
+| $2\to3$ | 3 |
+| $2\to6$ | 11 |
+| $3\to6$ | 9 |
+
+shortest-paths tree（粗黑箭头）：$0\to1,\ 0\to7,\ 0\to4,\ 4\to5,\ 5\to2,\ 2\to3,\ 2\to6$。
+
+
 
 <!-- page: 5 -->
 
@@ -58,7 +110,7 @@ Car Navigation
 
 Single-destination shortest paths problem.
 
-![image](assets/algorithm-design-and-analysis-018/image-003.jpeg)
+图为 Mio 车载 GPS 导航设备的地图和路线指引示例。屏幕显示道路网络与橙色导航路线，车辆位置箭头、前方转向及车道提示，以及停车（P）、餐饮等地点标记。界面可见提示：Left: Bird Ave；250yd；DTG 1.9 mi；55；185 West San Carlos Street (CA-82)。地图标注 Bird Ave、Sunol-Midtown、W Santa Clara St、Almaden Blvd、CA-87、280。
 
 <!-- page: 6 -->
 
@@ -78,7 +130,13 @@ The length of a shortest path from 𝒔
 to some node 𝒖 in explored part 𝑺,
 followed by a single edge 𝒆= 𝒖, 𝒗.
 
-![image](assets/algorithm-design-and-analysis-018/image-004.png)
+
+
+有向图中顶点 $s,u,v$ 有原标号；其余节点以辅助字母记为 $a,b,c,d,e,t$。边：$s\to a,\ s\to b,\ a\to u,\ b\to c,\ b\to d,\ u\to c,\ u\to v,\ c\to v,\ c\to t,\ d\to e,\ e\to t,\ v\to t$。
+
+图中蓝色区域是集合 $S=\{s,a,b,u,c,d\}$，$v,e,t$ 在区域外。标记 $d[u]$ 在 $u$ 上，边 $u\to v$ 标记为 $\ell_e$。
+
+
 
 <!-- page: 7 -->
 
@@ -99,7 +157,13 @@ followed by a single edge 𝒆= 𝒖, 𝒗.
 
 • To recover path, set 𝑝𝑟𝑒𝑑𝑣←𝑒 that achieves min.
 
-![image](assets/algorithm-design-and-analysis-018/image-005.png)
+
+
+有向图中顶点 $s,u,v$ 有原标号；其余节点以辅助字母记为 $a,b,c,d,e,t$。边：$s\to a,\ s\to b,\ a\to u,\ b\to c,\ b\to d,\ u\to c,\ u\to v,\ c\to v,\ c\to t,\ d\to e,\ e\to t,\ v\to t$。
+
+蓝色区域扩展至 $S=\{s,a,b,u,c,d,v\}$；$e,t$ 在区域外。边 $u\to v$ 以粗蓝箭头高亮并标记为 $\ell_e$；$u,v$ 上方分别标记 $d[u],d[v]$。
+
+
 
 <!-- page: 8 -->
 
@@ -137,7 +201,7 @@ hypothesis
 Definition of
 𝜋𝑦
 
-![image](assets/algorithm-design-and-analysis-018/image-006.png)
+蓝色阴影区域为集合 $S$，含 $s,x,u$；$y,v$ 在区域外。黑实线表示 $s\rightsquigarrow u\to v$。橙色虚线表示路径 $P$，其从 $s\rightsquigarrow x$ 的前段标为 $P'$，跨出 $S$ 的边 $x\to y$ 标为 $e$，再沿虚线从 $y\rightsquigarrow v$。
 
 <!-- page: 9 -->
 
@@ -155,7 +219,25 @@ from 𝑠to some node u in
 explored part 𝑆, followed by
 a single edge 𝑒= 𝑢, 𝑣.
 
-![image](assets/algorithm-design-and-analysis-018/image-007.png)
+
+
+六顶点有向图（仅 $s$ 为原图标号；转写时将左下、中上、中下、右上、右下依次记为 $a,b,c,d,e$）。边为 $s\to b$, $s\to a$, $s\to c$, $a\to c$, $c\to b$, $c\to e$, $b\to d$, $e\to b$, $e\to d$。
+
+| 边 | 权重 |
+|---|---:|
+| $s\to b$ | 16 |
+| $s\to a$ | 4 |
+| $s\to c$ | 8 |
+| $a\to c$ | 3 |
+| $c\to b$ | 7 |
+| $c\to e$ | 1 |
+| $b\to d$ | 2 |
+| $e\to b$ | 5 |
+| $e\to d$ | 6 |
+
+图中标记 $d[s]\to0$，$S\to s$（仅 $s$ 在蓝色集合中）。
+
+
 
 <!-- page: 10 -->
 
@@ -173,7 +255,15 @@ from 𝑠to some node u in
 explored part 𝑆, followed by
 a single edge 𝑒= 𝑢, 𝑣.
 
-![image](assets/algorithm-design-and-analysis-018/image-008.png)
+
+
+六顶点有向图（仅 $s$ 为原图标号；转写时将左下、中上、中下、右上、右下依次记为 $a,b,c,d,e$）。边为 $s\to b$, $s\to a$, $s\to c$, $a\to c$, $c\to b$, $c\to e$, $b\to d$, $e\to b$, $e\to d$。
+
+标记 $d[s]\to0$，$S\to s$；蓝色集合仅有 $s$。本步图中标注的边权为 $s\to b:16$, $s\to a:4$, $s\to c:8$，其他边权本图未标。
+
+计算候选：$b:0+16=16$；$a:0+4=4$（4 被红圈标出）；$c:0+8=8$。
+
+
 
 <!-- page: 11 -->
 
@@ -191,7 +281,15 @@ from 𝑠to some node u in
 explored part 𝑆, followed by
 a single edge 𝑒= 𝑢, 𝑣.
 
-![image](assets/algorithm-design-and-analysis-018/image-009.png)
+
+
+六顶点有向图（仅 $s$ 为原图标号；转写时将左下、中上、中下、右上、右下依次记为 $a,b,c,d,e$）。边为 $s\to b$, $s\to a$, $s\to c$, $a\to c$, $c\to b$, $c\to e$, $b\to d$, $e\to b$, $e\to d$。
+
+本步左下节点原图标为 $v$（即上文辅助字母 $a$），蓝色集合 $S=\{s,v\}$。蓝色粗箭头 $s\to v$ 标注 $pred[v]$；$s$ 的距离为0，$v$ 的距离为4。
+
+本步图中标注的边权：$s\to b:16$, $s\to c:8$, $v\to c:3$。计算候选：$b:0+16=16$；$c:4+3=7$（7 被红圈标出），$0+8=8$。
+
+
 
 <!-- page: 12 -->
 
@@ -209,7 +307,15 @@ from 𝑠to some node u in
 explored part 𝑆, followed by
 a single edge 𝑒= 𝑢, 𝑣.
 
-![image](assets/algorithm-design-and-analysis-018/image-010.png)
+
+
+六顶点有向图（仅 $s$ 为原图标号；转写时将左下、中上、中下、右上、右下依次记为 $a,b,c,d,e$）。边为 $s\to b$, $s\to a$, $s\to c$, $a\to c$, $c\to b$, $c\to e$, $b\to d$, $e\to b$, $e\to d$。
+
+蓝色集合 $S=\{s,a,c\}$，蓝色粗箭头为 $s\to a\to c$。集合内距离：$d[s]=0,d[a]=4,d[c]=7$。
+
+本步标注的边权：$s\to b:16$, $c\to b:7$, $c\to e:1$；候选距离：$b:0+16=16,\ 7+7=14$；$e:7+1=8$（8 被红圈标出）。
+
+
 
 <!-- page: 13 -->
 
@@ -227,7 +333,15 @@ from 𝑠to some node u in
 explored part 𝑆, followed by
 a single edge 𝑒= 𝑢, 𝑣.
 
-![image](assets/algorithm-design-and-analysis-018/image-011.png)
+
+
+六顶点有向图（仅 $s$ 为原图标号；转写时将左下、中上、中下、右上、右下依次记为 $a,b,c,d,e$）。边为 $s\to b$, $s\to a$, $s\to c$, $a\to c$, $c\to b$, $c\to e$, $b\to d$, $e\to b$, $e\to d$。
+
+蓝色集合 $S=\{s,a,c,e\}$，蓝色粗箭头为 $s\to a\to c\to e$。集合内距离 $d[s]=0,d[a]=4,d[c]=7,d[e]=8$。
+
+本步标注的边权：$s\to b:16$, $c\to b:7$, $e\to b:5$, $e\to d:6$；候选距离：$b:0+16=16,\ 7+7=14,\ 8+5=13$（13 被红圈标出）；$d:8+6=14$。
+
+
 
 <!-- page: 14 -->
 
@@ -245,7 +359,13 @@ from 𝑠to some node u in
 explored part 𝑆, followed by
 a single edge 𝑒= 𝑢, 𝑣.
 
-![image](assets/algorithm-design-and-analysis-018/image-012.png)
+
+
+约定图中六个顶点：上排从左至右 $s,a,b$；下排从左至右 $v,c,d$（未标字母者为便于文字表示而临时命名）。有向边为 $s\to a,s\to v,s\to c,v\to c,c\to a,c\to d,d\to a,a\to b,d\to b$。
+
+蓝色集合 $S=\{s,v,c,d,a\}$，各顶点红色距离为 $s:0,v:4,c:7,d:8,a:13$；$b$ 尚未加入。蓝色已选有向边：$s\to v, v\to c,c\to d,d\to a$。到 $b$ 的两条候选边为 $a\to b$（权重 2）和 $d\to b$（权重 6）。比较 $13+2=15$ 与 $8+6=14$，选择被圈出的较小值 $14$。
+
+
 
 <!-- page: 15 -->
 
@@ -263,7 +383,13 @@ from 𝑠to some node u in
 explored part 𝑆, followed by
 a single edge 𝑒= 𝑢, 𝑣.
 
-![image](assets/algorithm-design-and-analysis-018/image-013.png)
+
+
+约定图中六个顶点：上排从左至右 $s,a,b$；下排从左至右 $v,c,d$（未标字母者为便于文字表示而临时命名）。有向边为 $s\to a,s\to v,s\to c,v\to c,c\to a,c\to d,d\to a,a\to b,d\to b$。
+
+蓝色集合 $S$ 已覆盖六个顶点。最终顶点距离：$s:0,a:13,b:14,v:4,c:7,d:8$。蓝色选中有向边为 $s\to v,v\to c,c\to d,d\to a,d\to b$；其余边均为灰色。
+
+
 
 <!-- page: 16 -->
 
@@ -324,7 +450,25 @@ Initialization.
 • For all 𝑣≠𝑠: 𝑝𝑟𝑒𝑑[𝑣] ←𝑛𝑢𝑙𝑙.
 • S ←∅ and 𝜋[𝑠] ←0.
 
-![image](assets/algorithm-design-and-analysis-018/image-014.png)
+
+
+约定图中六个顶点：上排从左至右 $s,a,b$；下排从左至右 $v,c,d$（未标字母者为便于文字表示而临时命名）。有向边为 $s\to a,s\to v,s\to c,v\to c,c\to a,c\to d,d\to a,a\to b,d\to b$。
+
+图左上初始标注 $\pi[s]\longrightarrow 0$。各有向边权重：
+
+| 边 | 权重 |
+|---|---:|
+| $s\to a$ | 16 |
+| $s\to v$ | 4 |
+| $s\to c$ | 8 |
+| $v\to c$ | 3 |
+| $c\to a$ | 7 |
+| $c\to d$ | 1 |
+| $d\to a$ | 5 |
+| $a\to b$ | 2 |
+| $d\to b$ | 6 |
+
+
 
 <!-- page: 19 -->
 
@@ -337,7 +481,25 @@ Basic step. Choose unexplored node 𝑢≠𝑠with minimum 𝜋[𝑢].
 - 𝜋[𝑣] ←𝜋𝑢+ 𝑙𝑒.
 - 𝑝𝑟𝑒𝑑[𝑣] ←𝑒.
 
-![image](assets/algorithm-design-and-analysis-018/image-015.png)
+
+
+约定图中六个顶点：上排从左至右 $s,a,b$；下排从左至右 $v,c,d$（未标字母者为便于文字表示而临时命名）。有向边为 $s\to a,s\to v,s\to c,v\to c,c\to a,c\to d,d\to a,a\to b,d\to b$。
+
+图左上初始标注 $\pi[s]\longrightarrow 0$。各有向边权重：
+
+| 边 | 权重 |
+|---|---:|
+| $s\to a$ | 16 |
+| $s\to v$ | 4 |
+| $s\to c$ | 8 |
+| $v\to c$ | 3 |
+| $c\to a$ | 7 |
+| $c\to d$ | 1 |
+| $d\to a$ | 5 |
+| $a\to b$ | 2 |
+| $d\to b$ | 6 |
+
+
 
 <!-- page: 20 -->
 
@@ -350,7 +512,13 @@ Basic step. Choose unexplored node 𝑢≠𝑠with minimum 𝜋[𝑢].
 - 𝜋[𝑣] ←𝜋𝑢+ 𝑙𝑒.
 - 𝑝𝑟𝑒𝑑[𝑣] ←𝑒.
 
-![image](assets/algorithm-design-and-analysis-018/image-016.png)
+
+
+约定图中六个顶点：上排从左至右 $s,a,b$；下排从左至右 $v,c,d$（未标字母者为便于文字表示而临时命名）。有向边为 $s\to a,s\to v,s\to c,v\to c,c\to a,c\to d,d\to a,a\to b,d\to b$。
+
+蓝色覆盖所有顶点，红色距离标签依次为 $s:0,a:13,b:14,v:4,c:7,d:8$，其中 $b$ 的 14 被圈出。蓝色边：$s\to v,v\to c,c\to d,d\to a,d\to b$；其余边为灰色。
+
+
 
 <!-- page: 21 -->
 
@@ -361,7 +529,13 @@ nodes.
 Def. A cycle is a path with no repeated nodes or edges other than
 the starting and ending nodes.
 
-![image](assets/algorithm-design-and-analysis-018/image-017.png)
+
+
+图为八顶点无向图，顶点编号 1–8。完整边集为 $E=\{(1,2),(2,3),(3,4),(4,5),(5,6),(6,1),(1,7),(6,7),(7,8),(5,8),(4,8),(5,7),(6,3),(5,3)\}$。
+
+红色加亮回路（cycle） $C=\{(1,2),(2,3),(3,4),(4,5),(5,6),(6,1)\}$，即 $1\to2\to3\to4\to5\to6\to1$。
+
+
 
 <!-- page: 22 -->
 
@@ -372,7 +546,13 @@ and 𝑉−𝑆.
 Def. The cutset determined by a cut is the set of edges that have
 one endpoint in each subset of the partition.
 
-![image](assets/algorithm-design-and-analysis-018/image-018.png)
+
+
+图为八顶点无向图，顶点编号 1–8。完整边集为 $E=\{(1,2),(2,3),(3,4),(4,5),(5,6),(6,1),(1,7),(6,7),(7,8),(5,8),(4,8),(5,7),(6,3),(5,3)\}$。
+
+黑色顶点为割 $S=\{4,5,8\}$，另一侧为 $V\setminus S=\{1,2,3,6,7\}$。蓝色为所有跨越该割的边，cutset $D=\{(3,4),(3,5),(5,6),(5,7),(8,7)\}$。
+
+
 
 <!-- page: 23 -->
 
@@ -381,7 +561,15 @@ Cycle-Cut Intersection
 Proposition. A cycle and a cutset intersect in an even number of
 edges.
 
-![image](assets/algorithm-design-and-analysis-018/image-019.png)
+
+
+图为八顶点无向图，顶点编号 1–8。完整边集为 $E=\{(1,2),(2,3),(3,4),(4,5),(5,6),(6,1),(1,7),(6,7),(7,8),(5,8),(4,8),(5,7),(6,3),(5,3)\}$。
+
+黑色顶点 $S=\{4,5,8\}$；蓝色割集（cutset） $D=\{(3,4),(3,5),(5,6),(5,7),(8,7)\}$；红色回路（cycle） $C=\{(1,2),(2,3),(3,4),(4,5),(5,6),(6,1)\}$。
+
+intersection $C\cap D=\{(3,4),(5,6)\}$。
+
+
 
 <!-- page: 24 -->
 
@@ -391,7 +579,13 @@ Def. Let 𝐻= (𝑉, 𝑇) be a subgraph of an undirected graph 𝐺=
 (𝑉, 𝐸). 𝐻 is a spanning tree of 𝐺 if 𝐻 is both acyclic and
 connected.
 
-![image](assets/algorithm-design-and-analysis-018/image-020.png)
+
+
+约定顶点 $A$ 为最左端，$B$ 为左上，$C$ 为左中，$D$ 为左下，$E$ 为中央，$F$ 为右中，$G$ 为右上，$H$ 为右下。
+
+原图 graph $G=(V,E)$，其中 $V=\{A,B,C,D,E,F,G,H\}$，$E=\{AB,AC,AD,BG,CD,CE,CG,DE,DH,EF,EG,EH,FG,FH\}$。粗黑边组成 spanning tree $H=(V,T)$，$T=\{AB,AC,CD,CE,EF,FG,FH\}$；其余为细灰边。
+
+
 
 <!-- page: 25 -->
 
@@ -412,7 +606,13 @@ Proposition. Let 𝐻= (𝑉, 𝑇) be a subgraph of an undirected graph 𝐺=
 •
 𝐻is maximally acyclic: addition of any edge creates a cycle.
 
-![image](assets/algorithm-design-and-analysis-018/image-021.png)
+
+
+约定顶点 $A$ 为最左端，$B$ 为左上，$C$ 为左中，$D$ 为左下，$E$ 为中央，$F$ 为右中，$G$ 为右上，$H$ 为右下。
+
+原图 graph $G=(V,E)$，其中 $V=\{A,B,C,D,E,F,G,H\}$，$E=\{AB,AC,AD,BG,CD,CE,CG,DE,DH,EF,EG,EH,FG,FH\}$。粗黑边组成 spanning tree $H=(V,T)$，$T=\{AB,AC,CD,CE,EF,FG,FH\}$；其余为细灰边。
+
+
 
 <!-- page: 26 -->
 
@@ -422,7 +622,30 @@ Def. Given a connected, undirected graph 𝐺= (𝑉, 𝐸) with edge
 costs 𝑐𝑒, a minimum spanning tree (𝑉, 𝑇) is a spanning tree of 𝐺
 such that the sum of the edge costs in 𝑇 is minimized.
 
-![image](assets/algorithm-design-and-analysis-018/image-022.png)
+
+
+约定顶点 $A$ 为最左端，$B$ 为左上，$C$ 为左中，$D$ 为左下，$E$ 为中央，$F$ 为右中，$G$ 为右上，$H$ 为右下。
+
+| 边 | 权重 | 是否为粗黑选中边 |
+|---|---:|---|
+| AB | 4 | 是 |
+| AC | 6 | 是 |
+| AD | 16 | 否 |
+| BG | 24 | 否 |
+| CD | 8 | 是 |
+| CE | 5 | 是 |
+| CG | 23 | 否 |
+| DE | 10 | 否 |
+| DH | 21 | 否 |
+| EF | 11 | 是 |
+| EG | 18 | 否 |
+| EH | 14 | 否 |
+| FG | 9 | 是 |
+| FH | 7 | 是 |
+
+MST cost = $50=4+6+8+5+11+9+7$。
+
+
 
 <!-- page: 27 -->
 
@@ -435,7 +658,13 @@ Repeat 𝑛−1 times:
 
 Theorem. Prim’s algorithm computes an MST.
 
-![image](assets/algorithm-design-and-analysis-018/image-023.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{B,C,D,F,G,H\}$，$A,E$ 在集合外。粗蓝色选中边为 $BC,CD,DH,HG,GF$（即沿上排向右、右侧向下、再沿下排向左的路径）；其余边为灰色。
+
+
 
 <!-- page: 28 -->
 
@@ -474,7 +703,21 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-024.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+| 边 | 权重 | 边 | 权重 |
+|---|---:|---|---:|
+| $AB$ | 7 | $BC$ | 3 |
+| $CD$ | 11 | $EF$ | 4 |
+| $FG$ | 13 | $GH$ | 2 |
+| $AE$ | 1 | $BF$ | 8 |
+| $CG$ | 5 | $DH$ | 9 |
+| $AF$ | 6 | $BG$ | 12 |
+| $DG$ | 10 | | |
+
+
 
 <!-- page: 30 -->
 
@@ -509,7 +752,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-025.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{B,C\}$，当前蓝色已选边 $BC$。
+
+图示跨越集合边界的候选边（括号为权重）：$AB(7),CD(11),BF(8),BG(12),CG(5)$。
+
+
 
 <!-- page: 33 -->
 
@@ -522,7 +773,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-026.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{B,C\}$，当前蓝色已选边 $BC$。
+
+本图深蓝色加亮下一条待加入的边：$CG$（权重 5），另一端顶点尚不在阴影集合中。
+
+
 
 <!-- page: 34 -->
 
@@ -535,7 +794,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-027.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{B,C,G\}$，当前蓝色已选边 $BC,CG$。
+
+图示跨越集合边界的候选边（括号为权重）：$AB(7),CD(11),BF(8),DG(10),FG(13),GH(2)$。
+
+
 
 <!-- page: 35 -->
 
@@ -548,7 +815,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-028.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{B,C,G\}$，当前蓝色已选边 $BC,CG$。
+
+本图深蓝色加亮下一条待加入的边：$GH$（权重 2），另一端顶点尚不在阴影集合中。
+
+
 
 <!-- page: 36 -->
 
@@ -561,7 +836,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-029.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{B,C,G,H\}$，当前蓝色已选边 $BC,CG,GH$。
+
+图示跨越集合边界的候选边（括号为权重）：$AB(7),CD(11),BF(8),DG(10),FG(13),DH(9)$。
+
+
 
 <!-- page: 37 -->
 
@@ -574,7 +857,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-030.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{B,C,G,H\}$，当前蓝色已选边 $BC,CG,GH$。
+
+本图深蓝色加亮下一条待加入的边：$AB$（权重 7），另一端顶点尚不在阴影集合中。
+
+
 
 <!-- page: 38 -->
 
@@ -587,7 +878,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-031.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{A,B,C,G,H\}$，当前蓝色已选边 $AB,BC,CG,GH$。
+
+图示跨越集合边界的候选边（括号为权重）：$AE(1),AF(6),BF(8),CD(11),DG(10),FG(13),DH(9)$。
+
+
 
 <!-- page: 39 -->
 
@@ -600,7 +899,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-032.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{A,B,C,G,H\}$，当前蓝色已选边 $AB,BC,CG,GH$。
+
+本图深蓝色加亮下一条待加入的边：$AE$（权重 1），另一端顶点尚不在阴影集合中。
+
+
 
 <!-- page: 40 -->
 
@@ -613,7 +920,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-033.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{A,B,C,E,G,H\}$，当前蓝色已选边 $AE,AB,BC,CG,GH$。
+
+图示跨越集合边界的候选边（括号为权重）：$AF(6),BF(8),EF(4),FG(13),CD(11),DG(10),DH(9)$。
+
+
 
 <!-- page: 41 -->
 
@@ -626,7 +941,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-034.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{A,B,C,E,G,H\}$，当前蓝色已选边 $AE,AB,BC,CG,GH$。
+
+本图深蓝色加亮下一条待加入的边：$EF$（权重 4），另一端顶点尚不在阴影集合中。
+
+
 
 <!-- page: 42 -->
 
@@ -639,7 +962,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-035.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{A,B,C,E,F,G,H\}$，当前蓝色已选边 $AE,AB,BC,CG,GH,EF$。
+
+图示跨越集合边界的候选边（括号为权重）：$CD(11),DG(10),DH(9)$。
+
+
 
 <!-- page: 43 -->
 
@@ -652,7 +983,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-036.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{A,B,C,E,F,G,H\}$，当前蓝色已选边 $AE,AB,BC,CG,GH,EF$。
+
+本图深蓝色加亮下一条待加入的边：$DH$（权重 9），另一端顶点尚不在阴影集合中。
+
+
 
 <!-- page: 44 -->
 
@@ -665,7 +1004,15 @@ Add to T a min-weight edge with one endpoint in S.
 •
 Add new node to S.
 
-![image](assets/algorithm-design-and-analysis-018/image-037.png)
+
+
+约定同一矩形图上排从左至右为 $A,B,C,D$，下排为 $E,F,G,H$（原图未命名）。图中有水平边 $AB,BC,CD,EF,FG,GH$；竖直边 $AE,BF,CG,DH$；斜边 $AF,BG,DG$。
+
+蓝色阴影集合 $S=\{A,B,C,D,E,F,G,H\}$，当前蓝色已选边 $AE,AB,BC,CG,GH,EF,DH$。
+
+所有顶点已纳入生成树，7 条选中边的权重为 $3,5,2,7,1,4,9$，总权重 $31$。
+
+
 
 <!-- page: 45 -->
 

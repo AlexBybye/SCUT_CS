@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-044/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -42,7 +42,7 @@ locator_type: page
 
 TCP连接建立中的第一次握手信息怎么识别？
 
-![image](assets/computer-networks-044/image-002.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -63,7 +63,7 @@ SWND=min{CWND,RWND}
 
 Socket编程及大作业
 
-![image](assets/computer-networks-044/image-003.jpeg)
+
 
 <!-- page: 4 -->
 
@@ -81,7 +81,7 @@ TCP传输策略：发送方和接收方
 
  延迟窗口变更信息，使接收缓冲区足够大
 
-![image](assets/computer-networks-044/image-004.jpeg)
+
 
 <!-- page: 5 -->
 
@@ -99,9 +99,9 @@ TCP拥塞控制 P440
 
 超时的情况来判断是否出现问题
 
-![image](assets/computer-networks-044/image-005.jpeg)
 
-![image](assets/computer-networks-044/image-006.jpeg)
+
+拥塞与吞吐量关系：纵轴为实际吞吐量（包/秒）；容量为一条水平上限。低负载时吞吐量近似线性增长；理想响应随负载继续增加逐渐趋近容量。发生拥塞崩溃时，实际吞吐量在临界点附近达到峰值后迅速下降。
 
 <!-- page: 6 -->
 
@@ -121,7 +121,7 @@ TCP 拥塞控制 (P446)
 
 SWND=min{CWND,RWND}
 
-![image](assets/computer-networks-044/image-007.jpeg)
+
 
 <!-- page: 7 -->
 
@@ -178,15 +178,15 @@ Threshold14=20K
 
 关键参数（临界值，接收窗口，拥塞窗口）
 
-![image](assets/computer-networks-044/image-008.jpeg)
+
 
 <!-- page: 8 -->
 
 看得更仔细一点：指数增长
 
-![image](assets/computer-networks-044/image-009.jpeg)
 
-![image](assets/computer-networks-044/image-010.jpeg)
+
+TCP慢启动示意，TCP发送端向TCP接收端发送数据，接收端返回确认。第1个RTT：cwnd=1，1个包；第2个RTT：cwnd=2，2个包；第3个RTT：接收确认后cwnd依次增加到3、4，发送4个包；第4个RTT：cwnd依次增加到5、6、7、8，管道达到满载，图示仍为1 RTT、4个包。
 
 <!-- page: 9 -->
 
@@ -202,7 +202,7 @@ Threshold14=20K
 
 注入到网络中的分组数。
 
-![image](assets/computer-networks-044/image-011.jpeg)
+
 
 <!-- page: 10 -->
 
@@ -218,7 +218,7 @@ MSS 大小，使拥塞窗口缓慢增大，以防止网络过早出现拥塞。
 
 上述两种情况合起来叫  “乘减加增”（AIMD）
 
-![image](assets/computer-networks-044/image-012.jpeg)
+
 
 <!-- page: 11 -->
 
@@ -232,7 +232,7 @@ MSS 大小，使拥塞窗口缓慢增大，以防止网络过早出现拥塞。
 
 全避免网络拥塞还是不可能的。
 
-![image](assets/computer-networks-044/image-013.jpeg)
+
 
 <!-- page: 12 -->
 
@@ -252,7 +252,7 @@ MSS 大小，使拥塞窗口缓慢增大，以防止网络过早出现拥塞。
 
 更早地重传丢失的报文段。
 
-![image](assets/computer-networks-044/image-014.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -298,7 +298,7 @@ t
 
 t
 
-![image](assets/computer-networks-044/image-015.jpeg)
+
 
 <!-- page: 14 -->
 
@@ -316,7 +316,7 @@ t
 
 （“加法增大”），使拥塞窗口缓慢地线性增大。
 
-![image](assets/computer-networks-044/image-016.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -381,7 +381,7 @@ TCP Tahoe 版本
 0
 0
 
-![image](assets/computer-networks-044/image-017.jpeg)
+
 
 <!-- page: 16 -->
 
@@ -403,7 +403,7 @@ Threshold0和cwnd0
 
 同学问：如果第一次发出段，就超时了，会怎样？
 
-![image](assets/computer-networks-044/image-018.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -413,7 +413,7 @@ Threshold0和cwnd0
 
 给TCP传输实体 ，则这个事件被当作超时对待
 
-![image](assets/computer-networks-044/image-019.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -436,15 +436,22 @@ MTU
 
 MSS
 
-![image](assets/computer-networks-044/image-020.jpeg)
+
 
 <!-- page: 19 -->
 
 RFC879      P431
 
-![image](assets/computer-networks-044/image-021.jpeg)
 
-![image](assets/computer-networks-044/image-022.jpeg)
+
+
+
+## 3. The TCP Maximum Segment Size Option
+TCP provides an option that may be used at the time a connection is established (only) to indicate the maximum size TCP segment that can be accepted on that connection. This Maximum Segment Size (MSS) announcement (often mistakenly called a negotiation) is sent from the data receiver to the data sender and says "I can accept TCP segments up to size X". The size (X) may be larger or smaller than the default. The MSS can be used completely independently in each direction of data flow. The result may be quite different maximum sizes in the two directions.
+
+The MSS counts only data octets in the segment, it does not count the TCP header or the IP header.
+
+
 
 <!-- page: 20 -->
 
@@ -479,7 +486,7 @@ D
 
 提交
 
-![image](assets/computer-networks-044/image-023.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -501,7 +508,7 @@ TCP可靠传输的保证
 
 快速重传、快速恢复
 
-![image](assets/computer-networks-044/image-024.jpeg)
+
 
 <!-- page: 22 -->
 
@@ -509,9 +516,9 @@ TCP可靠传输的保证
 
 TCP在进行窗口尝试的过程中，可能会出现问题吗？（弹幕）
 
-![image](assets/computer-networks-044/image-025.jpeg)
 
-![image](assets/computer-networks-044/image-026.jpeg)
+
+央视新闻：虎门大桥｜记者直击：虎门大桥今早9点恢复交通 专家回应抖动原因。（原课件新闻截图标题）
 
 <!-- page: 23 -->
 
@@ -533,9 +540,9 @@ TCP主要用到的4个计时器
 
 Time-waited Timer
 
-![image](assets/computer-networks-044/image-027.jpeg)
 
-![image](assets/computer-networks-044/image-028.jpeg)
+
+15 min（15分钟）。
 
 <!-- page: 24 -->
 
@@ -557,7 +564,7 @@ SRTT =α SRTT + (1 −α) R
 
 改进：Karn算法
 
-![image](assets/computer-networks-044/image-029.jpeg)
+
 
 <!-- page: 25 -->
 
@@ -577,7 +584,7 @@ B等待A
 窗口更新丢失
 导致死锁！
 
-![image](assets/computer-networks-044/image-030.jpeg)
+
 
 <!-- page: 26 -->
 
@@ -597,7 +604,7 @@ B等待A
 
 Probe
 
-![image](assets/computer-networks-044/image-031.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -615,7 +622,7 @@ Probe
 
 打开
 
-![image](assets/computer-networks-044/image-032.jpeg)
+
 
 <!-- page: 28 -->
 
@@ -625,7 +632,7 @@ Probe
 
 （弹幕）
 
-![image](assets/computer-networks-044/image-033.jpeg)
+
 
 <!-- page: 29 -->
 
@@ -641,7 +648,7 @@ Probe
 
 保活计时器 来拯救
 
-![image](assets/computer-networks-044/image-034.jpeg)
+
 
 <!-- page: 30 -->
 
@@ -659,7 +666,7 @@ Probe
 
 释放TCP连接
 
-![image](assets/computer-networks-044/image-035.jpeg)
+
 
 <!-- page: 31 -->
 
@@ -669,9 +676,25 @@ Probe
 
 时间值：2倍最大数据段生存时间。
 
-![image](assets/computer-networks-044/image-036.jpeg)
 
-![image](assets/computer-networks-044/image-037.jpeg)
+
+
+
+TCP连接关闭状态转换：
+|起始状态|事件/动作|目的状态|
+|---|---|---|
+|ESTABLISHED|CLOSE/FIN (Active close)|FIN WAIT 1|
+|ESTABLISHED|FIN/ACK (Passive close)|CLOSE WAIT|
+|FIN WAIT 1|FIN/ACK|CLOSING|
+|FIN WAIT 1|ACK/-|FIN WAIT 2|
+|FIN WAIT 1|FIN+ACK/ACK|TIME WAIT|
+|FIN WAIT 2|FIN/ACK|TIME WAIT|
+|CLOSING|ACK/-|TIME WAIT|
+|TIME WAIT|Timeout/-|CLOSED|
+|CLOSE WAIT|CLOSE/FIN|LAST ACK|
+|LAST ACK|ACK/-|CLOSED (Go back to start)|
+
+
 
 <!-- page: 32 -->
 
@@ -700,7 +723,7 @@ D
 
 提交
 
-![image](assets/computer-networks-044/image-038.jpeg)
+
 
 <!-- page: 33 -->
 
@@ -722,7 +745,7 @@ UDP
 ✓
 
 
-![image](assets/computer-networks-044/image-039.jpeg)
+
 
 <!-- page: 34 -->
 
@@ -744,7 +767,7 @@ UDP
 
 一对多方式，必须使用UDP（TCP限于一对一的传送），如视频传播
 
-![image](assets/computer-networks-044/image-040.jpeg)
+
 
 <!-- page: 35 -->
 
@@ -768,7 +791,7 @@ UDP
 
 各种定时器
 
-![image](assets/computer-networks-044/image-041.jpeg)
+
 
 <!-- page: 36 -->
 
@@ -788,7 +811,7 @@ UDP
 
 《WINDOWS网络编程》微软
 
-![image](assets/computer-networks-044/image-042.jpeg)
+
 
 <!-- page: 37 -->
 
@@ -806,7 +829,7 @@ UDP
 
 Windows：Win Socket ，也称winsock，与BS很类似的接口
 
-![image](assets/computer-networks-044/image-043.jpeg)
+
 
 <!-- page: 38 -->
 
@@ -824,9 +847,9 @@ UDP
 
 一个对应的套接字与通信。
 
-![image](assets/computer-networks-044/image-044.jpeg)
 
-![image](assets/computer-networks-044/image-045.png)
+
+Application（应用层）：My Program通过Sockets API与传输层（Transport）的TCP或UDP进行双向通信。TCP和UDP均连接Network (Internet)层的IP；IP通过双向接口与Data-link (Host-to-Network)层交互。
 
 <!-- page: 39 -->
 
@@ -846,7 +869,7 @@ UDP
 
 应的服务。
 
-![image](assets/computer-networks-044/image-046.jpeg)
+
 
 <!-- page: 40 -->
 
@@ -866,7 +889,7 @@ UDP
 
  int s=socket(PF_INET,SOCK_DGRAM,IPPROTO_UDP);
 
-![image](assets/computer-networks-044/image-047.jpeg)
+
 
 <!-- page: 41 -->
 
@@ -884,7 +907,7 @@ UDP
 
 5. 关闭服务器
 
-![image](assets/computer-networks-044/image-048.jpeg)
+
 
 <!-- page: 42 -->
 
@@ -900,7 +923,7 @@ UDP
 
 3. 请求结束后关闭通信通道并终止
 
-![image](assets/computer-networks-044/image-049.jpeg)
+
 
 <!-- page: 43 -->
 
@@ -929,7 +952,7 @@ Close()关闭套接字
 
 服务结束
 
-![image](assets/computer-networks-044/image-050.jpeg)
+
 
 <!-- page: 44 -->
 
@@ -945,7 +968,7 @@ Socket监听来自客户端的请求。只要系统运行，该服务进程
 
 一直存在，直到正常或强迫终止（daemon）。
 
-![image](assets/computer-networks-044/image-051.jpeg)
+
 
 <!-- page: 45 -->
 
@@ -973,7 +996,7 @@ Socket监听来自客户端的请求。只要系统运行，该服务进程
 int connect()
 连接到服务器
 
-![image](assets/computer-networks-044/image-052.jpeg)
+
 
 <!-- page: 46 -->
 
@@ -983,9 +1006,20 @@ UDP套接字工作流程
 
 无须建立连接
 
-![image](assets/computer-networks-044/image-053.jpeg)
 
-![image](assets/computer-networks-044/image-054.jpeg)
+
+
+
+UDP通信流程：
+|顺序|SERVER|CLIENT|消息|
+|---|---|---|---|
+|1|socket()|socket()||
+|2|bind()||| 
+|3|recvfrom|sendto()|request（客户端→服务器）|
+|4|sendto()|recvfrom|response（服务器→客户端）|
+|5|close()|close()||
+
+
 
 <!-- page: 47 -->
 
@@ -1009,7 +1043,7 @@ UDP套接字工作流程
 
 封装的Socket（如Java类库，MFC等）
 
-![image](assets/computer-networks-044/image-055.jpeg)
+
 
 <!-- page: 48 -->
 
@@ -1032,7 +1066,7 @@ Windows平台下只能使用Winsock (winsock.h)
 
 请勿使用其它高层封装的Socket库（如Java类库，MFC等）
 
-![image](assets/computer-networks-044/image-056.jpeg)
+
 
 <!-- page: 49 -->
 
@@ -1054,15 +1088,15 @@ Windows平台下只能使用Winsock (winsock.h)
 
 请大家有问题多互相讨论、群内讨论
 
-![image](assets/computer-networks-044/image-057.jpeg)
+
 
 <!-- page: 50 -->
 
 Thank you！
 
-![image](assets/computer-networks-044/image-058.jpeg)
 
-![image](assets/computer-networks-044/image-059.jpeg)
+
+
 
 <!-- page: 51 -->
 
@@ -1070,9 +1104,9 @@ Thank you！
 
 THANKS
 
-![image](assets/computer-networks-044/image-060.jpeg)
 
-![image](assets/computer-networks-044/image-061.jpeg)
+
+
 
 <!-- page: 52 -->
 
@@ -1090,7 +1124,7 @@ Important terms
 
 UDP segment
 
-![image](assets/computer-networks-044/image-062.jpeg)
+
 
 <!-- page: 53 -->
 
@@ -1108,4 +1142,4 @@ Important terms(update)
 
 Timer：定时器
 
-![image](assets/computer-networks-044/image-063.jpeg)
+

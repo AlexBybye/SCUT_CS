@@ -10,4 +10,12 @@ locator_type: none
 
 # 微信图片_20260607143246
 
-![page-001.jpg](assets/machine-learning-005/page-001.jpg)
+
+
+6. 下列关于 K 近邻（KNN）算法的说法，错误的是（）。
+A. KNN 是一种惰性学习（Lazy Learning）算法。
+B. K 值的选择对模型性能有显著影响。
+C. KNN 具有显式的训练过程。
+D. 距离度量方式（如欧氏距离）会影响分类结果。
+
+

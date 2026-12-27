@@ -22,7 +22,7 @@ locator_type: page
 
 华南理工大学计算机科学与工程学院
 
-![image](assets/computer-networks-030/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -52,7 +52,7 @@ locator_type: page
 2
 2023/6/19
 
-![image](assets/computer-networks-030/image-002.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -74,7 +74,7 @@ locator_type: page
 10110001
 01010010
 
-![image](assets/computer-networks-030/image-003.jpeg)
+
 
 <!-- page: 4 -->
 
@@ -83,9 +83,19 @@ locator_type: page
 4
 2023/6/19
 
-![image](assets/computer-networks-030/image-004.jpeg)
 
-![image](assets/computer-networks-030/image-005.jpeg)
+
+
+
+## 物理层
+- 做什么？进行透明的比特流传输。
+- 怎么共享信道？复用技术：时分多路复用TDM；频分多路复用FDM；码分多路复用CDMA。
+- 怎么传？两类传输方案：基带传输（线路编码）；通带传输（调制技术）。
+- 传输速率跟什么有关？物理带宽。
+- 用什么传？传输介质：光纤；铜介质。
+- 有什么设备？物理层设备。
+
+
 
 <!-- page: 5 -->
 
@@ -112,7 +122,7 @@ locator_type: page
 5
 2023/6/19
 
-![image](assets/computer-networks-030/image-006.jpeg)
+
 
 <!-- page: 6 -->
 
@@ -121,13 +131,13 @@ locator_type: page
 6
 2023/6/19
 
-![image](assets/computer-networks-030/image-007.jpeg)
 
-![image](assets/computer-networks-030/image-008.jpeg)
 
-![image](assets/computer-networks-030/image-009.jpeg)
+双绞线实物：外护套中包含四对不同颜色的绝缘导线，每对两根导线互相绞合。
 
-![image](assets/computer-networks-030/image-010.jpeg)
+屏蔽双绞线（STP）从外向内包括Outer Jacket（外护套）、Overall Shield（整体屏蔽层）、Pair Shields（各线对屏蔽层）、Twisted Pair（双绞线）；每根导线具有Color-Coded Plastic Insulation（不同色标的塑料绝缘层）。图示配套STP Connector（STP连接器）。
+
+原图四类架空高压线示意标注：220千伏—6米；110千伏—4米；35千伏—3米；10千伏—1米。以上仅转录原课件插图标值，不作为实际电力作业或安全距离依据。
 
 <!-- page: 7 -->
 
@@ -146,9 +156,9 @@ locator_type: page
 7
 2023/6/19
 
-![image](assets/computer-networks-030/image-011.jpeg)
 
-![image](assets/computer-networks-030/image-012.jpeg)
+
+
 
 <!-- page: 8 -->
 
@@ -173,7 +183,7 @@ locator_type: page
 8
 2023/6/19
 
-![image](assets/computer-networks-030/image-013.jpeg)
+
 
 <!-- page: 9 -->
 
@@ -212,7 +222,7 @@ locator_type: page
 2023/6/19
 9
 
-![image](assets/computer-networks-030/image-014.jpeg)
+
 
 <!-- page: 10 -->
 
@@ -237,13 +247,13 @@ UTP及UTP的使用
 10
 2023/6/19
 
-![image](assets/computer-networks-030/image-015.jpeg)
 
-![image](assets/computer-networks-030/image-016.jpeg)
 
-![image](assets/computer-networks-030/image-017.png)
+PC—PC交叉接线示意：一端针脚1、2、3、4、5、6、7、8，另一端同样编号。Pair 2 与 Pair 3 交叉；1↔3，2↔6，3↔1，6↔2；Pair 1对应4、5，Pair 4对应7、8，两者保持直连。
 
-![image](assets/computer-networks-030/image-018.jpeg)
+PC—HUB直通接线示意：两端针脚1–8依次一一对应（1↔1，2↔2，3↔3，4↔4，5↔5，6↔6，7↔7，8↔8）；Pair 2为1、2，Pair 3为3、6，Pair 1为4、5，Pair 4为7、8。
+
+
 
 <!-- page: 11 -->
 
@@ -256,9 +266,20 @@ UTP的类别
 2023/6/19
 11
 
-![image](assets/computer-networks-030/image-019.jpeg)
 
-![image](assets/computer-networks-030/image-020.png)
+
+
+
+| 类别 | 带宽（MHz） | 典型应用 |
+|---|---:|---|
+| 3 | 16 | 低速网络，如模拟电话网 |
+| 4 | 20 | 短距离的以太网，如10BASE-T |
+| 5 | 100 | 10BASE-T以太网；某些100BASE-T快速以太网 |
+| 5E（超5类） | 100 | 100BASE-T快速以太网；某些1000BASE-T吉比特以太网 |
+| 6 | 250 | 1000BASE-T吉比特以太网，ATM网 |
+| 7 | 600 | 可用于10吉比特以太网（只使用STP） |
+
+
 
 <!-- page: 12 -->
 
@@ -285,11 +306,26 @@ EIA/TIA568A
 
 EIA/TIA568B
 
-![image](assets/computer-networks-030/image-021.jpeg)
 
-![image](assets/computer-networks-030/image-022.jpeg)
 
-![image](assets/computer-networks-030/image-023.jpeg)
+
+
+EIA/TIA568A：水晶头塑料弹片突起的一面朝下，棕线在最右边。
+| PIN | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| 颜色 | 白绿 | 绿 | 白橙 | 蓝 | 白蓝 | 橙 | 白棕 | 棕 |
+图中文字：PIN 1；Crossover Cable Order。
+
+
+
+
+
+EIA/TIA568B：水晶头塑料弹片突起的一面朝下，棕线在最右边。
+| PIN | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| 颜色 | 白橙 | 橙 | 白绿 | 蓝 | 白蓝 | 绿 | 白棕 | 棕 |
+
+
 
 <!-- page: 13 -->
 
@@ -314,9 +350,9 @@ EIA/TIA568B
 2023/6/19
 13
 
-![image](assets/computer-networks-030/image-024.jpeg)
 
-![image](assets/computer-networks-030/image-025.jpeg)
+
+同轴电缆从中心轴线向外依次为：铜芯、绝缘材料、编织导体、塑料保护套。
 
 <!-- page: 14 -->
 
@@ -327,9 +363,9 @@ EIA/TIA568B
 2023/6/19
 14
 
-![image](assets/computer-networks-030/image-026.jpeg)
 
-![image](assets/computer-networks-030/image-027.jpeg)
+
+电力线通信示意：两台电子设备分别经插座接入同一电力线；电力线同时传输低频电源信号和高频数据信号，通过频率区分两类信号。
 
 <!-- page: 15 -->
 
@@ -344,9 +380,9 @@ EIA/TIA568B
 15
 2023/6/19
 
-![image](assets/computer-networks-030/image-028.jpeg)
 
-![image](assets/computer-networks-030/image-029.jpeg)
+
+
 
 <!-- page: 16 -->
 
@@ -373,11 +409,11 @@ Father of fiber optic comm.
 16
 2023/6/19
 
-![image](assets/computer-networks-030/image-030.jpeg)
 
-![image](assets/computer-networks-030/image-031.jpeg)
 
-![image](assets/computer-networks-030/image-032.jpeg)
+
+
+
 
 <!-- page: 17 -->
 
@@ -404,13 +440,18 @@ Father of fiber optic comm.
 2023/6/19
 17
 
-![image](assets/computer-networks-030/image-033.jpeg)
 
-![image](assets/computer-networks-030/image-034.jpeg)
 
-![image](assets/computer-networks-030/image-035.png)
 
-![image](assets/computer-networks-030/image-036.png)
+
+(a) Air/silica boundary（空气—二氧化硅界面）：下部为Silica，上部为Air；从二氧化硅射向空气，依次展示入射角α₁、α₂、α₃与折射角β₁、β₂、β₃。入射角增大时折射光更接近界面；当入射角超过临界角时全反射。
+(b) Light source（光源）从左端进入光纤，光线在上下界面反复发生Total internal reflection（全内反射），沿光纤向右传播。
+
+
+
+单模光纤传播示意：光线沿纤芯轴线近似直线传播，图中箭头指向光纤右端。
+
+多模光纤传播示意：多条光线以不同角度入射，在纤芯上下边界作折线式反射，沿不同路径到达另一端；中间虚线为纤芯中心轴。
 
 <!-- page: 18 -->
 
@@ -423,9 +464,20 @@ Father of fiber optic comm.
 2023/6/19
 18
 
-![image](assets/computer-networks-030/image-037.jpeg)
 
-![image](assets/computer-networks-030/image-038.jpeg)
+
+
+
+| 比较项目 | LED | 半导体激光 |
+|---|---|---|
+| 数据率 | 低 | 高 |
+| 光纤类型 | 多模 | 多模/单模 |
+| 距离 | 短 | 长 |
+| 寿命 | 长 | 短 |
+| 温度敏感性 | 低 | 高 |
+| 成本 | 低 | 高 |
+
+
 
 <!-- page: 19 -->
 
@@ -448,11 +500,11 @@ Father of fiber optic comm.
 2023/6/19
 19
 
-![image](assets/computer-networks-030/image-039.jpeg)
 
-![image](assets/computer-networks-030/image-040.png)
 
-![image](assets/computer-networks-030/image-041.jpeg)
+光缆横截面的组成：最外层外护套，内有包带层；包带内中央为加强芯，上下各有一根远供电源线，左右各有一块填充物，四个斜向间隙分布光纤及其包层。
+
+24芯单模铠装地埋光缆，型号GYTA53，双层涂塑扎纹钢（原图标注）；外护套、金属铠装及内部彩色光纤束依次露出。
 
 <!-- page: 20 -->
 
@@ -473,11 +525,11 @@ Father of fiber optic comm.
 20
 2023/6/19
 
-![image](assets/computer-networks-030/image-042.jpeg)
 
-![image](assets/computer-networks-030/image-043.jpeg)
 
-![image](assets/computer-networks-030/image-044.jpeg)
+光信号1（蓝线）、光信号2（红线）：两条光线由左端进入弯曲光纤，经不同路径在纤芯界面连续反射，并沿弯曲的光纤传出。原图©2001 HowStuffWorks。
+
+
 
 <!-- page: 21 -->
 
@@ -494,9 +546,23 @@ Father of fiber optic comm.
 21
 2023/6/19
 
-![image](assets/computer-networks-030/image-045.jpeg)
 
-![image](assets/computer-networks-030/image-046.jpeg)
+
+
+
+课程讨论摘录（按原图顺序）：
+
+1. 传输介质除了常见的有线传输的双绞线、光纤之外，还有无线传输的无线与卫星通信信道。通信卫星可以被想象为空中一个大型的微波中继器。它包含几个转发器，每个转发器侦听频谱中的某一个部分，对入境信号进行放大；然后在另一个频率上将放大的信号重新广播出去。出境信号采用不同的频率可以避免与入境信号相互干扰。这种操作模式称为弯管，还可以将数字化处理添加到分频处理级，或者把数据流重新定向到整个波段，甚至在卫星接收数字信息后再重新广播。以这种方式重新生成的信号相比弯管性能更好，因为卫星没有将上行信号中的噪声放大。
+2. 塑料光纤。它的特点是制造成本低廉，相对来说芯径较大，与光源的耦合效率高，耦合进光纤的光功率大，使用方便。
+3. 塑料光纤，相比传统光纤材料便宜，制造成本低，具备光纤材料通信容量大、抗电磁干扰、保密性能较好、重量轻的特点。
+4. 塑料光纤，以其质轻、柔软、力学性能好等优点已逐渐成为一种新型的网络传输媒介。
+5. 以高分子材料为介质的塑料光纤。如今由于技术原因，我国的光纤一般为石英光纤。
+6. 塑料光纤能降低光纤制造成本，同时，相比传统光纤，它还具有提高带宽、降低传输损耗的特点。塑料光纤在很久以前就被提出，但由于技术限制，塑料光纤一直没有得到广泛的应用。
+7. 与双绞线类似，同轴电缆由两个铜导体组成，两个导体同心，其在电视电缆系统中很普遍，其能够被用作导引型共享媒体。卫星无线电信道通常使用同步卫星、近地轨道卫星，现如今近地轨道卫星所组成的低轨道通信系统还在研制中。
+
+以上为课程讨论区学生发言的原意转录，而非对相关观点正确性或时效的额外核实。
+
+
 
 <!-- page: 22 -->
 
@@ -519,9 +585,9 @@ Father of fiber optic comm.
 22
 2023/6/19
 
-![image](assets/computer-networks-030/image-047.jpeg)
 
-![image](assets/computer-networks-030/image-048.jpeg)
+
+光纤熔合示例：便携式光纤熔接机，配有可开启的熔接舱盖、显示屏和操作按键，用于将光纤端面熔接。
 
 <!-- page: 23 -->
 
@@ -553,7 +619,7 @@ Father of fiber optic comm.
 Huawei Proprietary – Restricted Distribution (Course-related teachers and students
 only)
 
-![image](assets/computer-networks-030/image-049.jpeg)
+光纤放大器研发相关历史配图：左侧研究人员在光学设备旁操作，右侧人员用手持细光纤，显示光纤的细小尺度。
 
 <!-- page: 24 -->
 
@@ -594,7 +660,7 @@ only)
 少模/多芯传输系统：用少模/多芯光纤替换单模光纤信道，利用少模光纤中的不同光场模式，或多芯光纤中不同纤芯作
 为全新的信息复用维度，每个模式/纤芯都能够传输密集波分复用信号，最终实现单纤容量十倍至百倍提升。
 
-![image](assets/computer-networks-030/image-050.jpeg)
+
 
 <!-- page: 25 -->
 
@@ -617,7 +683,7 @@ only)
 25
 2023/6/19
 
-![image](assets/computer-networks-030/image-051.jpeg)
+
 
 <!-- page: 26 -->
 
@@ -640,7 +706,7 @@ only)
 2023/6/19
 26
 
-![image](assets/computer-networks-030/image-052.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -653,9 +719,18 @@ only)
 2023/6/19
 27
 
-![image](assets/computer-networks-030/image-053.jpeg)
 
-![image](assets/computer-networks-030/image-054.jpeg)
+
+
+
+单选题（2分）
+No.2 在干线上最常用的传输介质是下面哪个？
+A. 光纤
+B. 卫星
+C. 非屏蔽双绞线
+D. 粗同轴电缆
+
+
 
 <!-- page: 28 -->
 
@@ -684,7 +759,7 @@ D
 28
 2023/6/19
 
-![image](assets/computer-networks-030/image-055.jpeg)
+
 
 <!-- page: 29 -->
 
@@ -711,7 +786,7 @@ D
 29
 2023/6/19
 
-![image](assets/computer-networks-030/image-056.jpeg)
+
 
 <!-- page: 30 -->
 
@@ -726,11 +801,31 @@ D
 2023/6/19
 30
 
-![image](assets/computer-networks-030/image-057.jpeg)
 
-![image](assets/computer-networks-030/image-058.jpeg)
 
-![image](assets/computer-networks-030/image-059.jpeg)
+
+
+电磁波谱（横轴频率 f/Hz，按对数尺度，从 $10^0$ 至 $10^{24}$）：由低频到高频依次为无线电波、微波、红外线、可见光、紫外线、X射线、γ射线。局部放大范围为 $10^4\sim10^{16}$ Hz，标注频段 LF、MF、HF、VHF、UHF、SHF、EHF、THF。
+
+图示传输介质/用途的大致频率位置：双绞线 $10^4\sim10^8$ Hz；同轴电缆约 $10^5\sim10^9$ Hz；海上通信在 $10^4\sim10^5$ Hz 一带；AM无线电在 $10^6$ Hz 一带；FM无线电在 $10^8$ Hz 一带；电视约在 $10^8\sim10^9$ Hz；地面微波约 $10^9\sim10^{10}$ Hz；卫星约 $10^9\sim10^{11}$ Hz；光纤约 $10^{14}\sim10^{15}$ Hz。上述范围按图示粗略读取，非精确规范频率。
+
+
+
+
+
+图示 ISM、U-NII 频段：
+
+|起始频率|结束频率|带宽|
+|---|---|---|
+|902 MHz|928 MHz|26 MHz（ISM）|
+|2.4 GHz|2.4835 GHz|83.5 MHz（ISM）|
+|5.25 GHz|5.35 GHz|100 MHz|
+|5.47 GHz|5.725 GHz|255 MHz|
+|5.725 GHz|5.825 GHz|100 MHz（ISM）|
+
+原图在5GHz相关三个频段下用括线标注 U-NII 频段。
+
+
 
 <!-- page: 31 -->
 
@@ -755,7 +850,7 @@ D
 2023/6/19
 31
 
-![image](assets/computer-networks-030/image-060.jpeg)
+
 
 <!-- page: 32 -->
 
@@ -770,9 +865,14 @@ D
 2023/6/19
 32
 
-![image](assets/computer-networks-030/image-061.jpeg)
 
-![image](assets/computer-networks-030/image-062.jpeg)
+
+
+
+(a) VLF、LF和MF频段的无线电波沿着地面传播（地面波），大体沿地球表面从发射天线到接收天线。
+(b) HF和VHF频段的无线电波被电离层反射回地面（原图标注），使传播距离跨越地球曲面。
+
+
 
 <!-- page: 33 -->
 
@@ -797,11 +897,19 @@ D
 2023/6/19
 33
 
-![image](assets/computer-networks-030/image-063.jpeg)
 
-![image](assets/computer-networks-030/image-064.jpeg)
 
-![image](assets/computer-networks-030/image-065.png)
+无线传播多径现象：两座地面天线之间既存在直接传播路径，也存在经大气层折返的间接路径。不同路径的信号到达接收端时可能相互叠加或抵消。
+
+
+
+|频率|波长|波段|频率名称|类别|
+|---|---|---|---|---|
+|300～3000 MHz|1～0.1 m|分米波|特高频|微波|
+|3～30 GHz|100～10 mm|厘米波|超高频|微波|
+|30～300 GHz|10～1 mm|毫米波|极高频|微波|
+
+
 
 <!-- page: 34 -->
 
@@ -816,9 +924,9 @@ D
 2023/6/19
 34
 
-![image](assets/computer-networks-030/image-066.jpeg)
 
-![image](assets/computer-networks-030/image-067.jpeg)
+
+红外通信应用示例：手持红外遥控器向带有接收器的电子实验开发板发送控制信号；开发板配有矩阵显示、数码管和其他电子元器件。
 
 <!-- page: 35 -->
 
@@ -853,7 +961,7 @@ D
 35
 2023/6/19
 
-![image](assets/computer-networks-030/image-068.jpeg)
+
 
 <!-- page: 36 -->
 
@@ -862,11 +970,11 @@ D
 2023/6/19
 36
 
-![image](assets/computer-networks-030/image-069.jpeg)
 
-![image](assets/computer-networks-030/image-070.jpeg)
 
-![image](assets/computer-networks-030/image-071.jpeg)
+双绞线实物：灰色电缆外皮被剥开，露出橙色和蓝色的线对，各线对由两根导线相互绞合。
+
+电缆连接器实物：两根灰色线缆末端装有透明的模块化水晶插头，可以观察到插头内部的蓝色、橙色导线和金属接触片。
 
 <!-- page: 37 -->
 
@@ -875,15 +983,15 @@ D
 2023/6/19
 37
 
-![image](assets/computer-networks-030/image-072.jpeg)
 
-![image](assets/computer-networks-030/image-073.jpeg)
 
-![image](assets/computer-networks-030/image-074.jpeg)
+不规范布线示例：大量红、橙、黄、绿等线缆杂乱悬挂、相互交叉，覆盖机架正面，使线缆定位、端口识别和维护更困难。
 
-![image](assets/computer-networks-030/image-075.jpeg)
 
-![image](assets/computer-networks-030/image-076.jpeg)
+
+
+
+
 
 <!-- page: 38 -->
 
@@ -892,29 +1000,29 @@ D
 2023/6/19
 38
 
-![image](assets/computer-networks-030/image-077.jpeg)
 
-![image](assets/computer-networks-030/image-078.jpeg)
 
-![image](assets/computer-networks-030/image-079.jpeg)
+规范布线示例：绿色线缆按设备层级分束，分别弯曲成整齐圆弧并沿两侧线槽固定，避免相互缠绕。
 
-![image](assets/computer-networks-030/image-080.jpeg)
+黄色线缆整齐分束、绑扎、成排回环，分层引入对应端口，便于辨识、追踪与维护。
 
-![image](assets/computer-networks-030/image-081.jpeg)
 
-![image](assets/computer-networks-030/image-082.jpeg)
 
-![image](assets/computer-networks-030/image-083.jpeg)
+黄色线缆分别沿机柜中央垂直通道引出，配有束带及蓝色L、绿色Y等标示，线缆成束进入左右设备端口，便于分类管理。
 
-![image](assets/computer-networks-030/image-084.jpeg)
+蓝色线缆从机架顶部的线缆桥架引下，沿左右侧垂直分束至各层设备，水平线束整齐绑扎。
 
-![image](assets/computer-networks-030/image-085.jpeg)
 
-![image](assets/computer-networks-030/image-086.jpeg)
 
-![image](assets/computer-networks-030/image-087.jpeg)
+多色线缆分类布线：黄色、蓝色、橙色、红色等线缆分别成束固定，并为转弯处预留平缓弯曲空间，避免各组缠绕。
 
-![image](assets/computer-networks-030/image-088.jpeg)
+
+
+网络机房高密度布线实例：大量黄色线缆分别接入机架接口，沿设备排列方向整齐铺设。
+
+机房布线实例：黄色线缆集中成束，经绑扎固定后沿机架通道及转弯处布放。
+
+机柜顶部布线实例：大量黄色线缆分组束扎，并沿机架两侧与顶部通道整齐布放。
 
 <!-- page: 39 -->
 
@@ -923,6 +1031,6 @@ D
 39
 2023/6/19
 
-![image](assets/computer-networks-030/image-089.jpeg)
 
-![image](assets/computer-networks-030/image-090.jpeg)
+
+

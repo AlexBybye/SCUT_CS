@@ -218,11 +218,23 @@ W1=q/t1=512b/(4.5x10^-7)s=1137.8Mb/s
 
 一种二进制RS型32位的指令结构如下：
 
-![image](assets/computer-organization-011/image-001.png)
+32位指令格式：OP（6位）｜X（3位）｜通用寄存器（6位）｜位移量D（17位）。
 
 其中OP为操作码字段，X为寻址模式字段，D为偏移量字段，其寻址模式定义为有效地址E算法及说明列表如下：
 
-![image](assets/computer-organization-011/image-002.png)
+
+
+## 寻址方式
+|寻址方式|X|有效地址E算法|说明|
+|---|---|---|---|
+|(1)|000|E=D||
+|(2)|001|E=(PC)+D|PC为程序计数器|
+|(3)|010|E=(R2)+D|R2为变址寄存器|
+|(4)|011|E=(R1)+D|R1为基址寄存器|
+|(5)|100|E=(D)||
+|(6)|111|E=(R3)||
+
+
 
 请写出6种寻址方式的名称。
 
@@ -244,6 +256,20 @@ CPU的数据通路如图1所示。运算器中R0～R3为通用寄存器，DR为�
 
 机器指令“LDA(R3),R0”实现的功能是：以（R3）的内容为数存单元地址，读出数存该单元中数据至通用寄存器R0中。请画出该取数指令周期流程图，并在CPU周期框外写出所需的微操作控制信号。（一个CPU周期有T1～T4四个时钟信号，寄存器打入信号必须注明时钟序号）
 
-![image](assets/computer-organization-011/image-003.png)
+![image](../_visuals/552e1f30ab364f6473986c56a304528700459f5b74cc6effceb44960f6d80427.png)
 
-![image](assets/computer-organization-011/image-004.jpeg)
+图1 CPU的数据通路。含DBUS、IBUS、ALU、PSW、寄存器R0～R3、DR、AR、PC、D-cache（数存）、I-cache（指存）、IR（OP与地址码）、操作控制器。图中门控C1～C4、SPSW、SR0～SR3、LR0～LR3、SDR、SAR、SPC、SIR及DR/W、IR/W，PC有+1功能。各控制线及总线方向见原图。
+
+
+
+
+
+图5.15 LDA指令周期流程图：
+|阶段|微操作|控制信号|
+|---|---|---|
+|取指（读指存）|PC→Icache→IBUS→IR；PC+1|IR/W=1；SIR(T3)，PC+1(T4)|
+|译码|||
+|执行|R3→DBUS→AR|LR3，C2；SAR(T4)|
+|执行（读数存）|Dcache→DBUS→DR→R0|DR/W=1；SDR(T3)，SR0(T4)|
+
+

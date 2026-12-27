@@ -28,7 +28,11 @@ locator_type: none
 
 在实际的电信号中，大量存在着不同频率的交流信号(或脉冲信号)因此,实际的元器件均表现为电抗特性,而非纯电阻.惠斯登电桥的四个臂如改为电抗元件(电阻、电感、电容或它们的组合)，就是交流电桥。它有着比惠斯登电桥更广泛的用途，可用于测量元件的交流电阻、电感、电容、磁性材料磁导率、电容的介质损耗等。还可利用交流电桥的平衡条件与频率的相关性来衡量测量频率，它是测量仪器中常用的基本电路之一（如电感测试仪、Q 表等）。    **交流电桥的平衡条件**
 
-![image](assets/university-physics-lab-2-040/image-001.png)
+![image](../_visuals/453f08d3cf0252de3364b028ac09d2bb4e074420f4846afbad40bb5303515dea.png)
+
+图4-13-1 交流电桥原理：左a、上c、右b、下d。a-c为Z₁、c-b为Z₂、d-b为Z₃、a-d为Z₄；c-d中接检流计G。外接交流信号Uₛ至a、b；I₁由a至c，I₂由c至b，I₃由d至b，I₄由a至d，I₀由c至d。
+
+
 
 交流电桥的基本结构
 
@@ -58,25 +62,29 @@ $$
 
 利用已知电容器来测电感，可用下所示的麦克斯韦—维恩电桥或海氏电桥；图中 R1、R2、R3、R4 为交流电阻箱，Cs 为标准电容箱，Rx 为电感的损耗电阻，Lx 为待测电感。
 
-![image](assets/university-physics-lab-2-040/image-002.png)
+![image](../_visuals/49e3da7469606c4855c884f26e03c2fe9419716e381c6c1ca6ed4eff89ad26a8.png)
 
-![image](assets/university-physics-lab-2-040/image-003.png)
+电感电桥：A-C为Ż₁（Lₓ与R₁串联）；A-D为Ż₂（R₂）；C-B为Ż₃（R₃）；D-B为Ż₄（R₄与Cₛ并联，均可调）；C-D之间接耳塞；音频信号源经开关K接A-B两端。
+
+
+
+$$\begin{aligned}\dot Z_1&=R_1+R_x+j\omega L_x\\\dot Z_2&=R_2\\\dot Z_3&=R_3\\\dot Z_4&=R_4/(1+j\omega C_sR_4)\end{aligned}$$
 
 由此可得：
 
-![image](assets/university-physics-lab-2-040/image-004.png)
+$$R_4(j\omega L_x+R)=R_2R_3(1+j\omega C_sR_4)$$
 
 由实部和虚部分别相等，则有：
 
-![image](assets/university-physics-lab-2-040/image-005.png)
+$$\begin{aligned}L_x&=R_2R_3C_s\\R&=R_1+R_x=R_2R_3/R_4\end{aligned}$$
 
 由上求出 R 后即可求出电感的损耗电阻 Rx：
 
-![image](assets/university-physics-lab-2-040/image-006.png)
+$$R_x=R-R_1$$
 
 对一定的电感量，损耗电阻越小，则该电感器在电路中储存的能量比起它所损耗的能量就越大。故 Rx 的大小直接影响着电感器质量。电感器的品质因素 Q可用来表示这种特性：
 
-![image](assets/university-physics-lab-2-040/image-007.png)
+$$Q=\frac{\omega L_x}{R_x}$$
 
 式中 ωLx 为电感器的感抗。
 
@@ -84,19 +92,35 @@ $$
 
 最简单的测电容器电容的电桥电路如图。图中 R1、R2、R3、R4 为交流电阻箱，Cs 为标准电容箱，Rx 为待测电容的损耗电阻，Cx  为待测电容。
 
-![image](assets/university-physics-lab-2-040/image-008.png)
+![image](../_visuals/18343428d12ce9c136bd3ae7045bef5942e0bf47910f11274fb6130f9de0db07.png)
+
+交流电容电桥：四顶点 A（左）、B（右）、C（上）、D（下），A—C为 $Z_1$（$R_1$），A—D为 $Z_2$（$R_2$），C—B为 $Z_3$（$C_x$ 与 $R_3$ 串联），D—B为 $Z_4$（可调 $R_4$ 与可调 $C_s$ 串联）。C—D接耳塞，A—B经开关K接音频信号源。
+
+
 
 由此可得：
 
-![image](assets/university-physics-lab-2-040/image-009.png)
+
+
+$$\dot Z_1=R_1$$
+$$\dot Z_2=R_2$$
+$$\dot Z_3=R_3+R_x+\frac{1}{j\omega C_x}$$
+$$\dot Z_4=R_4+\frac{1}{j\omega C_s}$$
+
+
 
 并有：
 
-![image](assets/university-physics-lab-2-040/image-010.png)
+$$R_1\left(R_4+\frac{1}{j\omega C_s}\right)=R_2\left(R_3+R_x+\frac{1}{j\omega C_x}\right)$$
 
 电桥平衡时可求出电容大小及电容的损耗电阻大小：
 
-![image](assets/university-physics-lab-2-040/image-011.png)
+
+
+$$C_x=\frac{R_2}{R_1}C_s$$
+$$R_x=\frac{R_1}{R_2}R_4-R_3$$
+
+
 
 在选定 R1/R2 的值后，可分别调节 Cs 和 R4，使之平衡。
 
@@ -106,13 +130,21 @@ $$
 
 根据实验电路图，正确连线；选择合适的三组 R2 及 R3，调节 R4 电阻箱阻值及电容箱电容 Cs 大小至电桥平衡，即扬声器不在工作状态，记录有关数据，根据公式求出各组的电感值 Lx’、电感的损耗电阻 Rx’,并求出电感 Lx'的平均值 Lx 及损耗电阻 Rx'的平均值 Rx。
 
-![image](assets/university-physics-lab-2-040/image-012.png)
+![image](../_visuals/cf0b159c35dae8c1ac914f2b5e1072c30ff4873d6293c2bd490b3765ffdfa3e2.png)
+
+交流电桥电感测量接线示例：信号源（左）、线圈（左中红色）、开关小平台（左下）、电阻箱1与3（后排）、电阻箱2与4（前排）、耳塞（中央）、右侧电容箱/调节器。橙色连线展示各端子实际接法。
+
+
 
 (2) 利用交流电桥测电容
 
 根据实验电路图，正确连线；选择合适比例的三组 R2 及 R1，调节 R4 电阻箱阻值及电容箱电容 Cs 大小至电桥平衡即扬声器不在工作状态，记录有关数据，根据公式求出各组的电容值  Cx' 、电容的损耗电阻 Rx' ,并求出电容  Cx'的平均值Cx  及损耗电阻 Rx'的平均值 Rx。
 
-![image](assets/university-physics-lab-2-040/image-013.png)
+![image](../_visuals/a1451944d7aef5669765451a131963dff26a8b564dc001e512924b4029117caf.png)
+
+交流电桥电容测量接线示例：左侧交流信号源，左下开关平台，后排电阻箱1、3及待测小元件，前排电阻箱2、4，中央耳塞，右侧电容箱；橙线表示实际连接各端子。
+
+
 
 (3) 记录数据
 
@@ -122,11 +154,47 @@ $$
 
 (1) 利用交流电桥测电感
 
-![image](assets/university-physics-lab-2-040/image-014.png)
+
+
+## 记录交流信号源频率
+交流信号源频率(Hz)=1500.0
+
+### 调节电桥平衡，记录相关数据，并计算出实验结果。
+选择合适的三组R2及R3，调节电桥平衡，记录有关数据，求出各组的电感值Lx'、电感的损耗电阻Rx'，并求出电感Lx'的平均值Lx及损耗电阻Rx'的平均值Rx。
+|序号|1|2|3|
+|---|---|---|---|
+|R1(Ω)|300.0|300.0|300.0|
+|R2(Ω)|300.0|200.0|250.0|
+|R3(Ω)|300.0|400.0|350.0|
+|R4(Ω)|288.0|255.0|280.0|
+|Cs(μF)|0.1400|0.1600|0.1500|
+|Lx'(H)|0.0126|0.0128|0.0131|
+|Rx'(Ω)|12.5|13.7|12.5|
+电感值Lx(H)=0.0128；损耗电阻值Rx(Ω)=12.9；电感的品质因数Q=9.4。
+
+
 
 (2) 利用交流电桥测电容
 
-![image](assets/university-physics-lab-2-040/image-015.png)
+
+
+### 记录交流信号源频率
+交流信号源频率(Hz)=1500.0
+
+### 调节电桥平衡，记录相关数据，并计算出实验结果。
+选择合适的三组R1及R2，调节电桥平衡，记录有关数据，求出各组的电容值Cx'、电容的损耗电阻Rx'，并求出电容Cx'的平均值Cx及损耗电阻Rx'的平均值Rx。
+|序号|1|2|3|
+|---|---|---|---|
+|R1(Ω)|320.0|200.0|250.0|
+|R2(Ω)|320.0|400.0|350.0|
+|R3(Ω)|300.0|300.0|300.0|
+|R4(Ω)|310.0|620.0|440.0|
+|Cs(μF)|0.6000|0.3000|0.4200|
+|Cx'(μF)|0.6|0.6|0.6|
+|Rx'(Ω)|10.0|10.0|14.3|
+电容值Cx(μF)=0.6；损耗电阻值Rx(Ω)=11.4。
+
+
 
 **六、结论及分析**
 

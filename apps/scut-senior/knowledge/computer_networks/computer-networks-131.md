@@ -10,4 +10,13 @@ locator_type: none
 
 # TCP四种计时器
 
-![page-001.png](assets/computer-networks-131/page-001.png)
+
+
+## TCP主要用到的4个计时器
+
+- 重传计时器：Retransmission Timer
+- 持续计时器：Persistance Timer（原图拼写）
+- 保活计时器：Keepalive Timer
+- 时间等待计时器：Time-waited Timer
+
+

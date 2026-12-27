@@ -43,7 +43,23 @@ locator_type: slide
 - Consider the following ad:
 - Insatavialion 640 Laptop
 - Exceptional Performance and Portability
-![image](assets/computer-science-intro-008/image-001.jpg)
+
+
+### PC COMPUTERS 3200 Series
+Exceptional Performance, Small Design
+- Intel® Pentium® 4 Processor at 3.20GHz
+- 512MB Dual Channel shared SDRAM at 400MHz
+- 80GB Ultra ATA/100 Hard Drive
+- 17″ Flat-Panel Display
+- 8X DVD+R/+RW Drive with CD-RW
+- …
+- Altec Lansing Surround Sound Speakers
+- Integrated 5.1 Audio with Dolby Digital
+- 56K PCI Data/Fax Modem
+- WordPerfect® Productivity Pack
+- 6 Months of America Online membership included
+
+
 - • Intel® Core™ 2 Duo (2.66GHz/1066Mhz
 - FSB/6MB cache)
 - • 15.6” High Definition (1080p) LED
@@ -155,8 +171,26 @@ locator_type: slide
 - addresses and
 - contents are in
 - binary
-![image](assets/computer-science-intro-008/image-004.jpg)
-![image](assets/computer-science-intro-008/image-005.jpg)
+
+
+|Address|Contents|
+|---|---|
+|00000000|11100011|
+|00000001|10101001|
+|…|…|
+|11111100|00000000|
+|11111101|11111111|
+|11111110|10101010|
+|11111111|00110011|
+
+
+
+
+|Bit position|7|6|5|4|3|2|1|0|
+|---|---|---|---|---|---|---|---|---|
+|Contents|1|0|1|0|1|0|1|0|
+
+
 
 <!-- slide: 12 -->
 
@@ -205,7 +239,7 @@ locator_type: slide
 - Bus
 - A set of wires that connect all major sections
 - Figure 5.2  Data flow through a von Neumann architecture
-![image](assets/computer-science-intro-008/image-006.jpg)
+Bus（总线）连接四类部件：Input devices（输入设备）→Bus；CPU↔Bus；Main memory（主存储器）↔Bus；Bus→Output devices（输出设备）。
 
 <!-- slide: 16 -->
 
@@ -223,7 +257,18 @@ locator_type: slide
 ## The Fetch-Execute Cycle
 
 - <number>
-![image](assets/computer-science-intro-008/image-007.jpg)
+
+
+取指执行循环：Main Memory（主存）→Control unit（控制单元）→Registers（寄存器）→ALU→Main Memory。
+FETCH CYCLE（取指周期）：
+1. Fetch Instruction（取出指令）。
+2. Decode instruction（译码指令）。
+EXECUTION CYCLE（执行周期）：
+3. Get data（获取数据）。
+4. Execute the instruction（执行指令）。
+按图中循环箭头持续进行。
+
+
 - Figure 5.3  The Fetch-Execute Cycle
 
 <!-- slide: 18 -->
@@ -255,14 +300,19 @@ locator_type: slide
 - major problem; can
 - you describe it?
 - Figure 5.4  A magnetic tape
-![image](assets/computer-science-intro-008/image-008.jpg)
+磁带装置：Tape reel（供带盘）将Tape（磁带）经导向轮和Read/write head（读写磁头）送往Take-up reel（收带盘）。Tape motion为从左到右的磁带运动；两卷盘按相应箭头方向转动。
 
 <!-- slide: 21 -->
 
 ## Magnetic Disks
 
 - Figure 5.5  The organization of a magnetic disk
-![image](assets/computer-science-intro-008/image-009.jpg)
+
+
+(a) A single disk（单片磁盘）：同心圆为Track（磁道），由径向边界划出的楔形区域为Sector（扇区），某一磁道与扇区交叠的小弧形区域是Block（块）。
+(b) A hard disk drive（硬盘驱动器）：多张磁盘共用Spindle（转轴），每盘有Read/write head（读写磁头）与Arm（悬臂）。各盘相同半径的磁道组成Cylinder（柱面）；悬臂沿径向移动，磁盘围绕转轴旋转。
+
+
 
 <!-- slide: 22 -->
 
@@ -315,7 +365,7 @@ locator_type: slide
 - Flash Memory
 - Nonvolatile
 - Can be erased and rewritten
-![image](assets/computer-science-intro-008/image-010.jpg)
+
 
 <!-- slide: 27 -->
 
@@ -337,7 +387,7 @@ locator_type: slide
 - <number>
 - Figure 5.7
 - A touch screen
-![image](assets/computer-science-intro-008/image-011.jpg)
+
 
 <!-- slide: 29 -->
 
@@ -387,7 +437,7 @@ locator_type: slide
 - <number>
 - One approach to parallelism is to have multiple processors apply the same program to multiple data sets
 - Figure 5.8  Processors in a synchronous computing environment
-![image](assets/computer-science-intro-008/image-012.jpg)
+并行处理结构：一个Control（控制单元）分别连接Processor 1、Processor 2、Processor 3、Processor 4、…、Processor N。各Processor i分别处理Data Set i（数据集1、2、3、4、…、N）。
 
 <!-- slide: 34 -->
 
@@ -396,14 +446,14 @@ locator_type: slide
 - <number>
 - Arranges processors in tandem, where each processor contributes one part to an overall computation
 - Figure 5.9  Processors in a pipeline
-![image](assets/computer-science-intro-008/image-013.jpg)
+流水处理结构：Processor 1 → Result 1 → Processor 2 → Result 2 → Processor 3 → Result 3 → … → Processor N。
 
 <!-- slide: 35 -->
 
 ## Shared MemoryParallel Processor
 
 - <number>
-![image](assets/computer-science-intro-008/image-014.jpg)
+共享存储器并行体系：Shared Memory（共享存储器）连接若干Processor（处理器），每个处理器同时连接自己的Local Memory（本地存储器）。图中本地存储器依次标注1、2、…、N1、N。
 - Communicate through shared memory
 - Figure 5.10  Shared memory configuration of processors
 
@@ -433,7 +483,7 @@ locator_type: slide
 ## 作业
 
 - <number>
-![image](assets/computer-science-intro-008/image-015.jpg)
+
 - 1:P146 30 32 37 38 39 P147 62
 - 2:思政小论文：通过 Internet进行信息检索，
 - 写一篇综述介绍我国高性能计算机体系架构的发展。

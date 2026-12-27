@@ -65,7 +65,36 @@ between the specification and the source code
 
 <!-- page: 5 -->
 
-![image](assets/software-testing-012/image-001.jpeg)
+
+
+```c
+int twice (int v) {
+    return 2*v;
+}
+
+void testme (int x, int y) {
+    z = twice (y);
+    if (z == x) {
+        if (x > y+10)
+            ERROR;
+        }
+    }
+}
+
+/* simple driver exercising testme() with sym inputs */
+int main() {
+    x = sym_input();
+    y = sym_input();
+    testme(x, y);
+    return 0;
+}
+```
+
+Figure 2. Execution tree for the example in Figure 1.
+- 2*y == x: false → x=0, y=1; true → x > y+10.
+- x > y+10: false → x=2, y=1; true → x=30, y=15, ERROR!
+
+
 
 <!-- page: 6 -->
 
@@ -91,7 +120,12 @@ the system
 
 5
 
-![image](assets/software-testing-012/image-002.jpeg)
+
+
+Test Input Data → Real System → Actual Output → Compare → Test Result.
+Test Input Data → Ideal System → Expected Output → Compare.
+
+
 
 <!-- page: 7 -->
 
@@ -113,7 +147,17 @@ Compare Black and White Box Testing
 
 7
 
-![image](assets/software-testing-012/image-003.jpeg)
+
+
+| Black-Box Testing | White-Box Testing |
+|---|---|
+| Tests are only dependent on the specification. | Tests are dependent on both the implementation and the specification. |
+| Tests can be re-used if the code is updated to fix a fault, or additional functionality is added. | Tests are generally invalidated by any changes to the code. |
+| Tests only require the specification to be developed. | Tests require that the code is written prior to developing the tests. |
+| Tests do not ensure that all the code components have been exercised however, and thus are liable to missing “errors of commission” where extra functionality has been added to the code that is not in the specification. | Tests ensure that all the (selected) components have been exercised, however they do not ensure that the specification has been fully covered. They are thus liable to missing “errors of omission” where required functionality has not been implemented. |
+| In general, it is difficult to automate measuring the effectiveness of Black-Box tests (i.e. how much of the specification has been covered). | In general, it is relatively easy to automate measurement of the effectiveness of White-Box tests (i.e. how much of the implementation has been covered). |
+
+
 
 <!-- page: 9 -->
 
@@ -146,7 +190,7 @@ specification.
 
 10
 
-![image](assets/software-testing-012/image-004.jpeg)
+“Input Domain”: Set of input values → (Specification) → Set of output values: “Output Domain”.
 
 <!-- page: 11 -->
 
@@ -163,7 +207,13 @@ implementation
 
 11
 
-![image](assets/software-testing-012/image-005.jpeg)
+
+
+Inputs → internal directed graph → Outputs.
+
+Name unlabeled nodes by position: A (left middle), B (upper left), C (upper right), D (lower left), E (lower right), F (right middle). Edges: Inputs→A; A→B; A→D; B→C; B→E; B→F; C→F; D→E; E→F; F→Outputs.
+
+
 
 <!-- page: 12 -->
 
@@ -220,6 +270,20 @@ operator before the expression
 
 14
 
-![image](assets/software-testing-012/image-006.jpeg)
 
-![image](assets/software-testing-012/image-007.jpeg)
+
+| ID | Test Cases Covered | Inputs | Expected Output |
+|---|---|---|---|
+| | | (parameter names here) | (parameter names here) |
+| (ID) etc | (List here) | (Values here) | (Values here) |
+
+
+
+
+
+Test Cases → Test Data → Test → Test Log.
+- Test Specifications: Test Cases, Test Data
+- Code: Test
+- Results: Test Log
+
+

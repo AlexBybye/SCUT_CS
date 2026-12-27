@@ -12,52 +12,227 @@ locator_type: page
 
 <!-- page: 1 -->
 
-![page-001.jpg](assets/discrete-mathematics-004/page-001.jpg)
+
+
+# 22计科2班马杀鸡作
+## 一、判断题（共14题，每题3分，共42分）
+1. 设P：学习如逆水行舟，Q：学习进步，R：学习退步。则命题“学习如逆水行舟，不进则退。”可符号化为 P→(¬Q→R)。（原选对，3分）
+2. 若P：雪是黑色的；Q：太阳从东边升起；则命题 P→Q 是真的。（原选对，3分）
+3. P∧Q→R 是一个命题演算的命题公式，其中P、Q、R是命题变元。（原选对，3分）
+4. 任一命题公式的主析取范式和它的主合取范式互为对偶式。（原选对，0分，故答案错）
+5. 若P：每一个自然数都是偶数，则¬P：每一个自然数不都是偶数。（原选错，本页未显示得分）
+
+
 
 <!-- page: 2 -->
 
-![page-002.jpg](assets/discrete-mathematics-004/page-002.jpg)
+
+
+6. 设P：学习如逆水行舟，Q：学习进步，R：学习退步。则命题“学习如逆水行舟，不进则退。”可符号化为 P∧(¬Q→R)。（选错，3分）
+7. ¬(P(x)→(∀yQ(x,y)→P(x))) 是矛盾式。（选对，3分）
+8. ∀x(A(x)→B(x))⇔∃x(A(x)→B(x))。（选错，3分）
+9. P(x,y)→(Q(x,y)→P(x,y)) 是矛盾式。（选错，3分）
+10. 令S(x)：x是大学生，若x的论域为某大学的计算机系中的全体同学，则S(x)是命题，且真值为真。（原选对，页底无得分）
+
+
 
 <!-- page: 3 -->
 
-![page-003.jpg](assets/discrete-mathematics-004/page-003.jpg)
+
+
+11. P(x)、Q(x)表示谓词，P表示命题，有 ∀x(P(x)→P)⇔∃xP(x)→P。（原选错，0分，正确为对）
+12. 同一谓词公式，指定不同的论域，其真值不一定相同。（选对，3分）
+13. 对公式 ∃x(P(z)∧Q(x,z)∧M(z,y))∨R(z) 中自由变量代入后，有 ∃x(P(z)∧Q(a,z)∧M(z,b))∨R(z)。（选错，3分）
+14. 下面的推理：条件 ∀x(P(x)∨Q(x))，根据全称量词消去规则（UI）有 P(a)∨Q(b) 是正确的。（原选对，0分，正确为错）
+
+
 
 <!-- page: 4 -->
 
-![page-004.jpg](assets/discrete-mathematics-004/page-004.jpg)
+
+
+15. 设P、Q为两个命题，吸收律可表示为（）。
+A. P→Q⇔¬P∨Q
+B. P∨(P∧Q)⇔P
+C. ¬(P∨Q)⇔¬P∧¬Q
+D. ¬(P∧Q)⇔¬P∨¬Q
+答案B；原选B，2分。
+
+16. 下面哪个联结词不可交换？
+A.∧ B.∨ C.→ D.↔
+答案C；原选C，2分。
+
+17. 命题公式(P∧Q)→P是下列4个中哪一个？
+A. 永真式 B. 矛盾式 C. 可满足式 D. 合取范式。
+答案A；原选C，0分。
+
+
 
 <!-- page: 5 -->
 
-![page-005.jpg](assets/discrete-mathematics-004/page-005.jpg)
+
+
+18. 已知A是B的充分条件，B是C的必要条件，D是B的必要条件，则A是D的（）。
+A.充分条件 B.必要条件 C.充要条件 D.A、B、C都不对。
+答案A，原选A，2分。
+
+19. 下面哪一组命题公式不是等值的？
+A. ¬(A→B)，A∧¬B
+B. ¬(A↔B)，(A∧¬B)∨(¬A∧B)
+C. A→(B∨C)，¬A∧(B∨C)
+D. A→(B∨C)，(A∧¬B)→C
+答案C；原选A，0分。
+
+20. 全体极小项的合取式为（）。
+A.可满足式 B.矛盾式 C.永真式 D.A、B、C都有可能。
+答案B；原选B，2分。
+
+
 
 <!-- page: 6 -->
 
-![page-006.jpg](assets/discrete-mathematics-004/page-006.jpg)
+
+
+21. 由n个命题变元组成不等值的命题公式的个数为（）。
+A.$2n$ B.$2^n$ C.$n^2$ D.$2^{2^n}$。答案D；原选B，0分。
+22. ¬P→Q 的逆命题是（）。
+A.Q→¬P B.¬Q→¬P C.P→¬Q D.¬Q→P。答案A；原选A，2分。
+23. 命题公式 ¬(p∧q)→r 的主合取范式中含极小项的个数为（）。
+A.2 B.3 C.5 D.0 E.8。答案D；原选B，0分。
+
+
 
 <!-- page: 7 -->
 
-![page-007.jpg](assets/discrete-mathematics-004/page-007.jpg)
+
+
+24. 设谓词公式 ∀x(O(x)∧Q(x,y)) 中的变元x（）。
+A.是自由变元但不是约束变元 B.不是自由变元，不是约束变元 C.既是自由变元又是约束变元 D.是约束变元但不是自由变元。答案D，原选D，2分。
+25. 设D为个体域，则“D中有的x具有性质F的同时拥有性质G”符号化为：
+A.(∀x)(F(x)∧G(x)) B.(∃x)(F(x)∧G(x)) C.(∀x)(F(x)∨G(x)) D.(∃x)(F(x)∨G(x))。答案B，原选B，2分。
+26. 设P(x)：x为负数，Q(y)：y是正数，R(x,y)：x小于y。命题“没有小于负数的正数”可符号化为：
+A.∀x∀y(P(x)∧Q(y)→¬R(x,y))
+B.¬∃x∃y(P(x)∧Q(y)∧R(x,y))
+C.∃x∃y¬(¬R(P(x),Q(y)))
+D.¬∃x∃y(P(x)∧Q(y)∧R(y,x))
+答案D；原选D，2分。
+
+
 
 <!-- page: 8 -->
 
-![page-008.jpg](assets/discrete-mathematics-004/page-008.jpg)
+
+
+27. 设谓词P(x,y)：x+y>10，谓词公式∃x∀yP(x,y)在哪个个体域中为真？
+A.自然数 B.实数 C.复数 D.（1）～（3）均不成立。答案A；原选D，0分。
+28. 公式 ∀x∀y(P(x,y)∨Q(y,z))∧∃xP(x,y) 可换名为____。
+A. ∀x∀u(P(x,u)∨Q(u,z))∧∃t(t,y)
+B. ∀x∀y(P(x,u)∨Q(u,z))∧∃xP(x,u)
+C. ∀x∀y(P(x,y)∨Q(y,z))∧∃xP(x,u)
+D. ∀u∀y(P(u,y)∨Q(y,z))∧∃uP(u,y)
+答案A（原图A末项如显示，未见P）；原选A，2分。
+29. 设B是不含变元x的公式，谓词公式∀x(A(x)→B)等价于（）。
+A.∃x(A(x)→B) B.∀xA(x)→B C.A(x)→B D.∀xA(x)→∀xB E.以上都不对
+答案E；原选B，0分。
+
+
 
 <!-- page: 9 -->
 
-![page-009.jpg](assets/discrete-mathematics-004/page-009.jpg)
+
+
+30. 下列语句是命题的有（）。
+A.2是素数；B.x+5>6；C.地球外的星球上也有人；D.这朵花多好看呀！。答案AC；原选AC，2分。
+31. 下列各符号串，不是合式公式的有（）。
+A.(P∧Q)∧¬R；
+B.((P→Q)→(R∧S)；
+C.P∨Q∨∧R；
+D.(¬(P∨Q)∧R)∨S。
+答案BC；原选BC，2分。
+32. (P→Q)→R 的合取范式为（）。
+A.(P∧¬Q)∨R
+B.(P∨R)∧(¬Q∨R)
+C.(P∧¬Q∧R)∨(P∧¬Q∧¬R)∨(P∧Q∧R)∨(P∧¬Q∧R)∨(¬P∧Q∧R)∨(¬P∧¬Q∧R)
+D.(P∨Q∨R)∧(P∨¬Q∨R)∧(P∨¬Q∨R)∧(¬P∨¬Q∨R)
+页面标记答案BD，原选BD，2分（按原题公式转录）。
+
+
 
 <!-- page: 10 -->
 
-![page-010.jpg](assets/discrete-mathematics-004/page-010.jpg)
+
+
+33. 下列哪些公式为永真蕴含式？
+A.¬Q⇒Q→P B.¬Q⇒P→Q C.P⇒P→Q D.¬P∧(P∨Q)⇒¬P。
+答案AD；原选AD，2分。
+34. 下面蕴含关系式成立的有（）。
+A.P∧Q⇒P→Q B.P∧Q⇒P C.P∧Q⇒P∨Q D.P∧Q⇒¬P∨Q。
+答案ABCD；原选BD，0分。
+35. A、B为二合式公式，且 A⇔B，则（）。
+A.A→B为重言式 B.A*⇒B* C.A⇒B D.A*⇔B* E.A↔B为重言式。
+答案ABCDE；原选ABCDE，2分。
+
+
 
 <!-- page: 11 -->
 
-![page-011.jpg](assets/discrete-mathematics-004/page-011.jpg)
+
+
+36. 下列等价式正确的是（）。
+A.∀x(P(x)∨Q(x))⇔∀xP(x)∨∀xQ(x)
+B.∀x(P(x)∧Q(x))⇔∀xP(x)∧∀xQ(x)
+C.∃x(P(x)∨Q(x))⇔∃xP(x)∨∃xQ(x)
+D.∀x(P(x)∧Q)⇔∀xP(x)∧Q
+答案BCD；原选BCD，2分。
+37. 给定公式∃xF(y,x)→∀yG(y)的前束范式是____。
+A.∃x∀y(F(y,x)→G(y))
+B.∀x∀y(F(z,x)→G(y))
+C.∀x∀y(¬F(z,x)∨G(y))
+D.∀y∀x(¬F(z,x)∨G(y))
+答案BCD；原选AB，0分。
+38. 给定公式∀x(F(x,y)→∀yG(x,y))的前束范式是____。
+A.∀x∃y(F(x,z)→G(x,y))
+B.∀x∀y(F(x,z)→G(x,y))
+C.∀x∀y(F(x,y)→G(x,y))
+D.∀y∀x(F(x,z)→G(x,y))
+答案BD；原选BD，2分。
+
+
 
 <!-- page: 12 -->
 
-![page-012.jpg](assets/discrete-mathematics-004/page-012.jpg)
+
+
+39. 取个体域为整数集，下列公式为真的有____。
+A.∃x∃y(xy=2) B.∃y∀x(xy=0) C.∀x∀y(xy=y) D.∀x(xy=x)。
+答案AB；原选AB，2分。
+40. 谓词P(x,y)：x+y>10，谓词公式∀x∃yP(x,y)在哪个个体域中为真？
+A.自然数 B.实数 C.复数 D.（1）～（3）均成立。
+页面标记答案ABCD，原选AB，0分（按原题结果）。
+41. 下列谓词公式中，为重言式的有____。
+A.∀x(A(x)∧B(x))→(∀xA(x)∨∀xB(x))
+B.∃x∃yA(x,y)→∀x∀yA(x,y)
+C.∀x(A(x)∨B(x))→(∀xA(x)∨∀xB(x))
+D.(∀xA(x)∨∀xB(x))→∀x(A(x)∨B(x))
+E.∀x∀yA(x,y)⇔∀y∀xA(x,y)
+F.¬(∀xF(x)→∀yG(y))∧∀yG(y)
+答案ADE；原选ADE，2分。
+
+
 
 <!-- page: 13 -->
 
-![page-013.jpg](assets/discrete-mathematics-004/page-013.jpg)
+
+
+42. 下列各式中，永真式是____。
+A.∀x(A(x)∨B(x))→(∀xA(x)∨∃xB(x))
+B.(∀x(A(x)→B(x))∧A(c))→A(c)
+C.∃x(A(x)∧B(x))→∃x(A(x)→¬B(x))
+D.(∀x(¬A(x)→B(x))∧∀x¬B(x))→∃xA(x)
+E.(∀x(¬A(x)→B(x))∧∀x¬B(x))→∀xA(x)
+答案ABDE；原选BD，0分。
+43. 取个体域为整数集，下列公式为真的有____。
+A.∀x∃y(xy=0) B.∀x∃y(xy=1) C.∀x∃y(xy=y) D.∀x∃y(xy=x)
+答案ACD；原选ACD，2分。
+
+

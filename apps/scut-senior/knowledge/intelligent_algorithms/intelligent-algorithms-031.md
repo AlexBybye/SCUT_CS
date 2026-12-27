@@ -100,23 +100,60 @@ UAV问题集建模[1]
 
 **3.1目标函数:**目标是最小化以下加权目标函数：
 
-![image](assets/intelligent-algorithms-031/image-001.png)**3.2硬约束**：
+$$F(X_i)=\sum_{k=1}^5 b_k\cdot F_k(X_i),\qquad b_1=5;\ b_2=1;\ b_3=10;\ b_4=1;\ b_5=1.$$**3.2硬约束**：
 
 3.2.1路径成本${F}_{1}$：
 
-![image](assets/intelligent-algorithms-031/image-002.png)
+
+
+令 $X_i$ 为飞行路径i，路径上每个点为 $P_{ij}=(x_{ij},y_{ij},z_{ij})$。令S和G分别表示起点和终点。
+路径长度成本 $F_1(X_i)$ 定义为：
+$$F_1(X_i)=|\overrightarrow{P_{iS}P_{i1}}|+\sum_{j=1}^{n-1}|\overrightarrow{P_{ij}P_{i,j+1}}|+|\overrightarrow{P_{in}P_{iG}}|.$$
+
+
 
 3.2.2避障成本${F}_{2}$：
 
-![image](assets/intelligent-algorithms-031/image-003.png)3.2.3海拔成本${F}_{3}$：
 
-![image](assets/intelligent-algorithms-031/image-004.png)
+
+令k为第k个威胁的索引，中心为 $C_k$，半径为 $R_k$。
+令 $T_k$ 为威胁k的惩罚，$d_k$ 为路径段到威胁k中心的距离。
+令 $J_{\mathrm{pen}}=10^4$ 表示进入危险区域的重大惩罚。
+假设无人机直径为D，S为安全距离阈值。
+惩罚函数定义为：
+$$T_k(\overrightarrow{P_{ij}P_{i,j+1}})=\begin{cases}0,&d_k>S+D+R_k\\(S+D+R_k)-d_k,&D+R_k<d_k\le S+D+R_k\\J_{\mathrm{pen}},&d_k\le D+R_k.\end{cases}$$
+总避障成本 $F_2(X_i)$ 为：
+$$F_2(X_i)=\sum_{j=1}^{n-1}\sum_{k=1}^KT_k(\overrightarrow{P_{ij}P_{i,j+1}}).$$
+
+3.2.3海拔成本${F}_{3}$：
+
+
+
+令 $h_{\max}$ 和 $h_{\min}$ 分别为允许的最大和最小飞行高度。令 $h_{ij}$ 为点 $P_{ij}$ 距地形的高度。
+海拔成本 $H_{ij}$ 定义为：
+$$H_{ij}=\begin{cases}|h_{ij}-\frac{h_{\max}+h_{\min}}2|,&h_{\min}\le h_{ij}\le h_{\max}\\\infty,&\text{otherwise}.\end{cases}$$
+总海拔成本 $F_3(X_i)$ 为：
+$$F_3(X_i)=\sum_{j=1}^n H_{ij}.$$
+
+
 
 3.24平滑度成本${F}_{4}$：
 
-![image](assets/intelligent-algorithms-031/image-005.png)3.25地形成本${F}_{5}$：
 
-![image](assets/intelligent-algorithms-031/image-006.png)四、算法设计优化与实验结果
+
+总平滑度成本 $F_4(X_i)$ 为：
+$$F_4(X_i)=\beta_1\sum_{j=2}^{n-1}\theta_{ij}+\beta_2\sum_{j=2}^{n-1}|\phi_{ij}-\phi_{i,j-1}|$$
+其中 β1 和 β2 是惩罚系数。
+
+3.25地形成本${F}_{5}$：
+
+
+
+路径 $X_i$ 的总地形违规成本由下式给出：
+$$F_5(X_i)=\sum_{j=1}^{n-1}\sum_{l=1}^{n}C_{ijl}$$
+路径的所有插值段都严格位于地形表面之上。
+
+四、算法设计优化与实验结果
 
 4.1  算法说明
 
@@ -126,11 +163,40 @@ LYBBO是一种混合优化算法，其融合生物地理学优化(BBO)及差分�
 
 初始化阶段代码如图4.1-1：
 
-![image](assets/intelligent-algorithms-031/image-007.png)在此部分，我们进行了①：UAV优化适配：在30D空间中随机生成路径节点，确保覆盖整个搜索空间。②：精英初始化：保存前8个最优解 (elite_size = 8) 作为优质解的种子
+
+
+```python
+# 参数初始化
+self.pop_size = 100  # 种群大小
+self.alpha = 0.2    # 交叉系数(DE元素)
+self.rho = 0.2      # 信息素蒸发率(ACO元素)
+self.p_mutate = 0.3 # 变异概率
+self.mu_max = 0.8   # 最大迁入率(BBO元素)
+self.lambda_max = 0.8 # 最大迁出率(BBO元素)
+
+# 种群初始化
+self.population = np.random.uniform(self.lb, self.ub, (self.pop_size, self.dim))
+```
+
+在此部分，我们进行了①：UAV优化适配：在30D空间中随机生成路径节点，确保覆盖整个搜索空间。②：精英初始化：保存前8个最优解 (elite_size = 8) 作为优质解的种子
 
 图4.1-  1
 
-![image](assets/intelligent-algorithms-031/image-008.png)
+
+
+```python
+# 计算迁入迁出率
+mu = self.mu_max * (1 - norm_pheromones)
+# 劣质解迁入率高
+lamb = self.lambda_max * norm_pheromones
+# 优质解迁出率高
+
+# 算术交叉(DE元素)
+alpha_val = self.alpha * np.random.rand(self.dim)
+self.population[i] = alpha_val * temp_pop[j] + (1 - alpha_val) * temp_pop[k]
+```
+
+
 
 图4.1-  2
 
@@ -140,17 +206,42 @@ LYBBO是一种混合优化算法，其融合生物地理学优化(BBO)及差分�
 
 信息素系统代码如图4.1-3：
 
-![image](assets/intelligent-algorithms-031/image-009.png)在这部分，①精英导向的应用使适应度高的解沉积更多信息素。②动态调节参数Q控制历史信息的保留程度
+
+
+```python
+# 信息素更新规则
+self.pheromones *= (1 - self.rho)  # 蒸发
+self.pheromones += self.Q * self.fitness
+# 沉积
+```
+
+在这部分，①精英导向的应用使适应度高的解沉积更多信息素。②动态调节参数Q控制历史信息的保留程度
 
 图4.1-  3                                    图4.1-  4
 
-![image](assets/intelligent-algorithms-031/image-010.png)变异操作代码如图4.1-4：
+
+
+```python
+# 高斯变异
+mutation = np.random.normal(0, sigma, self.dim)
+candidate = self.population[i] + mutation
+```
+
+变异操作代码如图4.1-4：
 
 在这里，我采用①变异步长为搜索空间的5%，平衡探索与开发②使用np.clip确保
 
 路径节点在可行域内
 
-![image](assets/intelligent-algorithms-031/image-011.png)精英保留部分代码如图4.1-5                                                                          图4.1-  5
+
+
+```python
+# 精英集更新
+combined_pop = np.vstack([self.population, self.elite_pop])
+elite_idx = np.argsort(combined_cost)[:self.elite_size]
+```
+
+精英保留部分代码如图4.1-5                                                                          图4.1-  5
 
 本段采用①记忆机制：保留历史最优解防止优质路径丢失②精英引导：精英解参与每次迁移，加速收敛来进行保留
 
@@ -158,7 +249,25 @@ LYBBO是一种混合优化算法，其融合生物地理学优化(BBO)及差分�
 
 图4.1-  6
 
-![image](assets/intelligent-algorithms-031/image-012.png)![image](assets/intelligent-algorithms-031/image-013.png)           图4.1-  7
+
+
+```python
+mu = self.mu_max * (1 - norm_pheromones)
+lamb = self.lambda_max * norm_pheromones
+```
+
+
+
+```python
+# 实时更新参数
+self.alpha = action[0]
+self.rho = action[1]
+self.p_mutate = action[2]
+self.mu_max = action[3]
+self.lambda_max = action[4]
+```
+
+           图4.1-  7
 
 利用以上的创新机制，LYBBO算法在UAV路径规划这种高维、多约束、非线性问题中表现出良好的综合性能，特别是信息素机制和精英保留策略对避免碰撞和保持路径可行性至关重要。
 
@@ -361,13 +470,92 @@ End
 
 见下表Table_3
 
-![image](assets/intelligent-algorithms-031/image-014.png)	将实验数据整理为曲线图如（图4.5-1，2，3）所示：
 
-![image](assets/intelligent-algorithms-031/image-015.png)![image](assets/intelligent-algorithms-031/image-016.png)
+
+原表中部分Obj单元格右端被裁掉，以下用“…”标示无法读取的尾部，不补造。
+
+|Problem|4_Obj|4_Gap|4_FEs|6_Obj|6_Gap|6_FEs|
+|---|---|---|---|---|---|---|
+|BBO_EACO|35090(4331)|0.41|2506.00(6.78)|26560(2284)|-0.03|2505.00(5.85)|
+|DE|33270(5139)|0.28|2500(0)|26680(1792)|-0.01|2500(0)|
+|PSO|33090(5012)|0.27|2500(0)|28540(4926)|0.26|2500(0)|
+|SHADE|10110.00(741.2…|-1.28|2500(0)|26120(5778)|-0.09|2500(0)|
+|CMAES|29050(5544)|0|2450(0)|26740(6334)|0|2450(0)|
+|Random_search|43860(7236)|1|2500(0)|33660(4621)|1|2500(0)|
+
+|Problem|16_Obj|16_Gap|16_FEs|24_Obj|24_Gap|24_FEs|
+|---|---|---|---|---|---|---|
+|BBO_EACO|17380(6326)|0.02|2506.00(6.49)|37300(2761)|0.62|2506.00(5.88)|
+|DE|19270(4762)|0.23|2500(0)|35880(3584)|0.47|2500(0)|
+|PSO|10410(7275)|-0.77|2500(0)|35100(3878)|0.38|2500(0)|
+|SHADE|11380(5747)|-0.66|2500(0)|29180(9899)|-0.26|2500(0)|
+|CMAES|17210.00(624.8…|0|2450(0)|31590(4594)|0|2450(0)|
+|Random_search|26000(4012)|1|2500(0)|40750(5968)|1|2500(0)|
+
+|Problem|26_Obj|26_Gap|26_FEs|28_Obj|28_Gap|28_FEs|
+|---|---|---|---|---|---|---|
+|BBO_EACO|31560(4987)|0.2|2507.00(6.00)|31410(5186)|-0.74|2508.00(6.25)|
+|DE|33070(4400)|0.29|2500(0)|25910(4790)|-1.02|2500(0)|
+|PSO|32700(6088)|0.27|2500(0)|28610(12310)|-0.88|2500(0)|
+|SHADE|10270.00(707.4…|-1.15|2500(0)|15470(7108)|-1.56|2500(0)|
+|CMAES|28430(5182)|0|2450(0)|45880(10850)|0|2450(0)|
+|Random_search|44250(7174)|1|2500(0)|65420(7108)|1|2500(0)|
+
+|Problem|30_Obj|30_Gap|30_FEs|32_Obj|32_Gap|32_FEs|
+|---|---|---|---|---|---|---|
+|BBO_EACO|20070.00(746.1…|0.08|2507.00(6.58)|28010(3547)|0.02|2506.00(6.04)|
+|DE|19860(2281)|0.07|2500(0)|26760(1680)|-0.2|2500(0)|
+|PSO|21080(5375)|0.12|2500(0)|28040(4691)|0.02|2500(0)|
+|SHADE|10350.00(607.4…|-0.36|2500(0)|22620(7432)|-0.91|2500(0)|
+|CMAES|18330.00(576.2…|0|2450(0)|27920(6122)|0|2450(0)|
+|Random_search|40510(6859)|1|2500(0)|33710(4616)|1|2500(0)|
+
+|Problem|34_Obj|34_Gap|34_FEs|36_Obj|36_Gap|36_FEs|
+|---|---|---|---|---|---|---|
+|BBO_EACO|34030(7192)|0.35|2506.00(5.77)|32470(3504)|-0.36|2508.00(6.35)|
+|DE|34750(6459)|0.38|2500(0)|28980.00(987.9…|-0.6|2500(0)|
+|PSO|31470(8663)|0.21|2500(0)|30720(5477)|-0.48|2500(0)|
+|SHADE|29410(6754)|0.1|2500(0)|9637.00(422.40…|-1.92|2500(0)|
+|CMAES|27540(8114)|0|2450(0)|37830(2804)|0|2450(0)|
+|Random_search|46300(6347)|1|2500(0)|52540(4970)|1|2500(0)|
+
+|Problem|38_Obj|38_Gap|38_FEs|42_Obj|42_Gap|42_FEs|
+|---|---|---|---|---|---|---|
+|BBO_EACO|33980(5940)|0.43|2508.00(6.91)|9023.00(536.10…|2.84|2507.00(7.22)|
+|DE|34090(4361)|0.44|2500(0)|8431.00(216.70…|2.91|2500(0)|
+|PSO|31300(5528)|0.28|2500(0)|8050.00(384.9…|2.96|2500(0)|
+|SHADE|10870(2793)|-0.85|2500(0)|8954.00(405.8…|2.85|2500(0)|
+|CMAES|26200(4677)|0|2450(0)|31950(20300)|0|2450(0)|
+|Random_search|44180(7232)|1|2500(0)|23870(9418)|1|2500(0)|
+
+|Problem|44_Obj|44_Gap|44_FEs|50_Obj|50_Gap|50_FEs|
+|---|---|---|---|---|---|---|
+|BBO_EACO|16380(2028)|-0.17|2509.00(5.87)|9655(349)|-4.44|2511.00(5.41)|
+|DE|17370.00(481.3…|0.31|2500(0)|8745.00(416.50…|-4.83|2500(0)|
+|PSO|17060.00(429.4…|0.16|2500(0)|8811(1848)|-4.8|2500(0)|
+|SHADE|16780(2291)|0.03|2500(0)|9500.00(514.8…|-4.51|2500(0)|
+|CMAES|16730.00(412.6…|0|2450(0)|19990(13340)|0|2450(0)|
+|Random_search|18810.00(537.7…|1|2500(0)|22320(4816)|1|2500(0)|
+
+	将实验数据整理为曲线图如（图4.5-1，2，3）所示：
+
+![image](../_visuals/228c7613e603bac445631b4873ee12251f0e6327964ff29d7bfa217a8b4a48a4.png)
+
+Gap数值随Terrain变化。横轴 Terrain；纵轴 Gap数值。图例：BBO_EACO、DE、PSO、SHADE、CMAES、Random_search。
+
+![image](../_visuals/7c454e174f4588e87ec8d2bf2643b4c21490bfaedd3f196415f61317dd2349a6.png)
+
+FEs数值随Terrain变化。横轴 Terrain；纵轴 FEs数值。图例：BBO_EACO、DE、PSO、SHADE、CMAES、Random_search。
+
+
 
 图4.5-  1                                                            图4.5-  2
 
-![image](assets/intelligent-algorithms-031/image-017.png)
+![image](../_visuals/72ca2d3069761d0e8b59f569f6448b0e01aca709ce9c5018f3560e09c91ede21.png)
+
+Obj数值随Terrain变化。横轴 Terrain；纵轴 Obj数值。图例：BBO_EACO、DE、PSO、SHADE、CMAES、Random_search。
+
+
 
 图4.5-  3
 

@@ -20,8 +20,21 @@ locator_type: slide
 
 <!-- slide: 2 -->
 
-![image](assets/embedded-systems-007/image-001.jpg)
-![image](assets/embedded-systems-007/image-002.png)
+
+
+《嵌入式微控制器原理及设计——基于STM32及Proteus仿真开发》，电子信息科学与工程类专业系列教材。毕盛、赖晓铮、汪秀敏、冼进 编著，中国工信出版集团、电子工业出版社。责任编辑：凌毅，封面设计：徐海燕。
+
+本书基于STM32芯片及Proteus仿真开发来讲述嵌入式微控制器原理与设计，主要内容包括：嵌入式系统开发的相关背景；嵌入式ARM芯片体系结构及汇编语言；嵌入式系统开发环境、工具、编程语言及库函数；嵌入式芯片基本组成、最小系统、下载方式和低功耗模式；嵌入式芯片接口和嵌入式操作系统。本书分别对微控制器常见的GPIO、中断、异步串行通信、同步串行通信、高级定时器、通用定时器、滴答时钟、ADC、DMA、总线及USB接口进行了讲解；同时对嵌入式物联网操作系统进行了介绍，基于μC/OS-II展开并说明嵌入式操作系统的核心内容和功能；最后通过一个小车的实例说明嵌入式系统综合实例的实现过程。本书在讲解各个知识点的同时设计了Proteus仿真开发实例，从而有助于读者对各个知识点的理解。
+本书可作为高等院校电子工程、自动化、计算机科学及技术和电气工程等专业教材和参考书，也可供相关工程技术人员参考。教学资源：http://www.hxedu.com.cn；华信SPOC：http://www.hxspoc.cn；出版社：http://www.phei.com.cn。
+
+
+
+
+|书名|书号|作者|出版社|
+|---|---|---|---|
+|嵌入式微控制器原理及设计|ISBN 978-7-121-42503-5|毕盛、赖晓铮、汪秀敏、冼进|电子工业出版社|
+
+
 
 <!-- slide: 3 -->
 
@@ -35,7 +48,7 @@ locator_type: slide
 - 3.1微控制器概述
 - 3.1.1 STM32F103内部结构
 - 1.STM32F103总线
-![image](assets/embedded-systems-007/image-003.png)
+STM32内核总线框图：Cortex-M3内核（图标“DMA主机1（1）”）通过I-BUS总线直连Flash控制器及Flash组织，通过D-BUS总线及系统总线接总线矩阵。通用DMA单元（DMA主机（2））也接总线矩阵；矩阵带仲裁器，连接Flash控制器、SRAM、两条桥接通路。桥接分别连接APB2总线外设与APB1总线外设（原图两个桥接框均标AHB-APB2，下方实际总线标APB1）。
 - STM32的Cortex-M3内核通过指令总线与Flash存储器连接；数据总线、系统总线和先进高速总线AHB相连。STM32的内部SRAM和DMA单元直接与AHB总线相连，外部设备使用两条先进设备总线APB连接，而每一条APB总线又都与AHB总线矩阵相连。
 
 <!-- slide: 5 -->
@@ -76,14 +89,59 @@ locator_type: slide
 
 <!-- slide: 9 -->
 
-![image](assets/embedded-systems-007/image-004.png)
+
+
+STM32F103系列外设规格比较：
+
+|外设|STM32F103Tx|STM32F103Cx|STM32F103Rx|STM32F103Vx|
+|---|---|---|---|---|
+|闪存(K字节)|64|64/128|64/128|64/128|
+|SRAM(K字节)|20|20|20|20|
+|通用定时器|3个(TIM2、TIM3、TIM4)|同左|同左|同左|
+|高级控制定时器|1个(TIM1)|同左|同左|同左|
+|SPI|1个(SPI1)|2个(SPI1、SPI2)|2个|2个|
+|I²C|1个(I²C1)|2个(I²C1、I²C2)|2个|2个|
+|USART|2个(USART1、USART2)|3个(USART1、USART2、USART3)|3个|3个|
+|USB|1个(USB 2.0全速)|同左|同左|同左|
+|CAN|1个(2.0B 主动)|同左|同左|同左|
+|GPIO端口|26|37|51|80|
+|12位ADC模块(通道数)|2(10)|2(10)|2(16)|2(16)|
+|CPU频率|72MHz|同左|同左|同左|
+|工作电压|2.0–3.6V|同左|同左|同左|
+|工作温度|环境温度−40°C–+85°C/−40°C–+105°C(见表8)，结温度−40°C–+125°C(见表8)|同左|同左|同左|
+|封装形式|VFQFPN36|LQFP48|LQFP64、TFBGA64|LQFP100、LFBGA100|
+
+
 - STM32F103系列微控制器内部资源
 
 > 备注：STM32F103微控制器有一系列的产品，包括有不同的型号，主要有大小不同的SRAM和闪存（Flash），以及接口的数量不一样，封装方面也有区别。本书主要以STM32F103R6为主，此芯片程序Flash是32KB；数据RAM是10KB；工作频率72MHz；3个16位定时器，有12个输入捕捉接口（IC），12个输出比较接口（OC）和14个脉宽宽度调制输出接口（PWM）；1个SPI接口；1个I2C接口；2个USART接口；1个USB接口，1个CAN接口；总计有51个I/O口，电压范围2到3.6V；封装为LQFP64。
 
 <!-- slide: 10 -->
 
-![image](assets/embedded-systems-007/image-005.png)
+![image](../_visuals/24a7dfd6d1b871833f7b2ff963acf507971df1e99b610e6f3efc79138489c5a9.png)
+
+STM32 LQFP64封装引脚：
+
+|引脚|信号|引脚|信号|引脚|信号|引脚|信号|
+|---:|---|---:|---|---:|---|---:|---|
+|1|VBAT|17|PA3|33|PB12|49|PA14|
+|2|PC13-TAMPER-RTC|18|VSS_4|34|PB13|50|PA15|
+|3|PC14-OSC32_IN|19|VDD_4|35|PB14|51|PC10|
+|4|PC15-OSC32_OUT|20|PA4|36|PB15|52|PC11|
+|5|PD0-OSC_IN|21|PA5|37|PC6|53|PC12|
+|6|PD1-OSC_OUT|22|PA6|38|PC7|54|PD2|
+|7|NRST|23|PA7|39|PC8|55|PB3|
+|8|PC0|24|PC4|40|PC9|56|PB4|
+|9|PC1|25|PC5|41|PA8|57|PB5|
+|10|PC2|26|PB0|42|PA9|58|PB6|
+|11|PC3|27|PB1|43|PA10|59|PB7|
+|12|VSSA|28|PB2|44|PA11|60|BOOT0|
+|13|VDDA|29|PB10|45|PA12|61|PB8|
+|14|PA0-WKUP|30|PB11|46|PA13|62|PB9|
+|15|PA1|31|VSS_1|47|VSS_2|63|VSS_3|
+|16|PA2|32|VDD_1|48|VDD_2|64|VDD_3|
+
+
 
 > 备注：其中，PAx、PBx、PCx是芯片通用输入/输出接口(GPIO)，也可以复用为专用功能接口，例如PA2既可以作为通用输入/输出接口又可以复用为串口2的发送口（USART2_TX）；VDDx是数字电源，STM32F103系列芯片采用3.3V电压，从抗干扰以及功率均衡方面考虑，芯片常常有多路电源接口，VSSx是数字地；VDDA和VSSA是模拟电源和模拟地，也采用3.3V电压，为了避免数字信号对模拟部分的干扰，所以模拟电源单独提供；VBAT当使用电池或其他电源连接到VBAT脚上时，当VDD断电时，可以保存备份寄存器的内容和维持RTC的功能。如果应用中没有使用外部电池，VBAT引脚应接到VDD引脚上；PD0-OSC_IN和PD1-OSC_OUT是芯片高频时钟输入/输出接口；PC14-OSC32_IN和PC15-OSC32_OUT是芯片低频时钟输入/输出接口；PA0-WKUP是芯片唤醒接口，用于把芯片从低功耗状态唤醒；PC13-TAMPER-RTC是侵入事件检测，当TAMPER引脚上的信号从0变成1或者从1变成0(取决于备份控制寄存器BKP_CR的TPAL位)，会产生一个侵入检测事件，侵入检测事件将所有数据备份寄存器内容清除。
 
@@ -100,12 +158,27 @@ locator_type: slide
 - 3.2微控制器基本电路
 - 3.2.1 电源电路
 - STM32F103系列微控制器采用的电源工作范围是2.0~3.6V，常规设计一般选用3.3V电源。
-![image](assets/embedded-systems-007/image-006.png)
+![image](../_visuals/23496ed43bfca69ea9d9852a5a19373ceb669e19cfeee7730f9fe520b8f272b0.png)
+
+STM32供电区域：
+- VDDA供电区域连接(VSSA) VREF−、（从2.4V起至VDDA）VREF+、(VDD)VDDA、(VSS)VSSA；为A/D转换器、温度传感器、复位模块、PLL供电。
+- VDD供电区域：接VSS/VDD；包含I/O电路、待机电路（唤醒逻辑、IWDG）、电压调节器。电压调节器连接1.8V供电区域（CPU核心、存储器、内置数字外设），并配有低电压检测器。
+- 后备供电区域：由VDD/VBAT切换供电；包含LSE 32K晶体振荡器、后备寄存器、RCC BDCR寄存器及RTC。
+
+
 - (1) 主电源VDD和VSS
 - (2) 备用电源VBAT
 - (3)模拟电压VDDA
-![image](assets/embedded-systems-007/image-007.png)
-![image](assets/embedded-systems-007/image-008.png)
+![image](../_visuals/9574ffb02e510b85fe5646fa7e929cdd62697aa280ccdac13584180ce86eb9c2.png)
+
+输入4.5–18V，输出3.3V；U1为LM1117-33，1脚Vin接输入、2脚GND接DGND、3脚Vout接输出；图中4脚标NC并连接输出。输入端并联C10=10μF至DGND，输出端并联C11=10μF、C12=0.1μF至DGND。
+
+
+![image](../_visuals/add7a1186a6d5ce921bfa6f335abfba5bd9a8720e77e04871eb7bf629dc140db.png)
+
+3V3经L1=10μH接VDDA；地经L2=10μH接VSSA；VDDA和VSSA之间以C22、C35各0.1μF并联去耦；R19、R20均1kΩ，分别串联到VREF+、VREF−；参考电压两端C23、C36各0.1μF及C37=100μF并联。
+
+
 
 <!-- slide: 13 -->
 
@@ -123,7 +196,11 @@ locator_type: slide
 - 2.电源复位
 - 电源复位能复位除备份域寄存器外的所有寄存器。当以下事件发生时，将产生电源复位。
 - 利用上电瞬时通过电容短路的特点以及常态断路的特点，产生一个脉冲信号，并连接到芯片NRST引脚从而产生RESET。
-![image](assets/embedded-systems-007/image-009.png)
+![image](../_visuals/02984346834274a8bccf3ca4f20935b55f8697e3f469be2a1c97db4e92d3c8cc.png)
+
+3.3V经R9=10KΩ上拉RESET，RESET与微控制器NRST引脚连接，C11（标106）接在RESET与地之间；开关S2并联在C11两端，按下时拉低RESET。
+
+
 
 <!-- slide: 15 -->
 
@@ -139,7 +216,13 @@ locator_type: slide
 - (2) 低速外部时钟（LSE）
 - (3) 高速内部时钟（HSI）
 - (4) 低速内部时钟（LSI）
-![image](assets/embedded-systems-007/image-010.png)
+![image](../_visuals/e0c8549b2cdc7f3f9a79f609070c38666cc00ba785307ef8c1148dfb4f53a3fb.png)
+
+硬件配置：
+- 外部时钟：外部时钟源连接OSC_IN，OSC_OUT处于高阻态（HiZ）。
+- 晶体/陶瓷谐振器：晶体跨接OSC_IN与OSC_OUT，两个负载电容CL1、CL2各由相应引脚接地。
+
+
 - 外部时钟
 - 内部时钟
 - (5) 锁相环倍频输出( PLL)
@@ -158,15 +241,15 @@ PLL为锁相环倍频输出，其时钟输入源可选择为HSI/2、HSE或者HSE
 <!-- slide: 17 -->
 
 - 3.2.4 STM32时钟管理
-![image](assets/embedded-systems-007/image-011.png)
+RTC Clock Mux：HSE经/128得到HSE_RTC；LSE输入32.768 kHz；LSI RC 40 kHz。三者可选作为RTC时钟，图中选择LSI，To RTC=40 kHz。LSI同时输出40 kHz至IWDG。
 - 其中，40kHz的LSI供独立看门狗IWDG使用，另外它还可以被选择为实时时钟RTC的时钟源。另外，实时时钟RTC的时钟源还可以选择LSE，或者是HSE的128分频。
 
 <!-- slide: 18 -->
 
 - STM32中有一个全速功能的USB模块，当需使用到USB模块时，PLL必须使能，并且时钟配置为48MHz或72MHz。
-![image](assets/embedded-systems-007/image-012.png)
+Input frequency 8 MHz（4–16 MHz）→HSE→/1→PLL Source Mux（选中HSE；另一候选HSI/2）→PLL输入8 MHz→PLLMul ×9→USB Prescaler /1→To USB 72 MHz。
 - STM32还可以选择一个时钟信号输出到MCO脚(PA.8)上，可以选择为PLL输出的2分频、HSI、HSE或者系统时钟。
-![image](assets/embedded-systems-007/image-013.png)
+MCO source Mux：PLLCLK/2、HSI、HSE、SYSCLK四个输入；选中SYSCLK，MCO输出72 MHz。
 
 <!-- slide: 19 -->
 
@@ -176,7 +259,11 @@ PLL为锁相环倍频输出，其时钟输入源可选择为HSI/2、HSE或者HSE
 - （3）直接送给Cortex的空闲运行时钟FCLK；
 - （4）送给APB1分频器。
 - （5）送给APB2分频器。
-![image](assets/embedded-systems-007/image-014.png)
+![image](../_visuals/363d6b2376e5fbe1636b8a81397ad620193539689be7bffc7cfa81c32a2dd090.png)
+
+STM32时钟树：HSI RC=8 MHz，FLITFCLK=8 MHz；HSE输入8 MHz，PLL /1×9=72 MHz，SYSCLK=72 MHz，AHB Prescaler /1，HCLK=72 MHz；Cortex System timer=72 MHz；FCLK=72 MHz；APB1 Prescaler /2，PCLK1=36 MHz，APB1 Timer ×2=72 MHz；APB2 Prescaler /1，PCLK2=72 MHz，APB2 Timer ×1=72 MHz；ADC Prescaler /2，ADC1,2=36 MHz；USB Prescaler /1，USB=72 MHz。Enable CSS。
+
+
 
 > 备注：APB1和APB2连接的模块：
 （1）连接在APB1(低速外设)上的设备有：电源接口、备份接口、CAN、USB、I2C1、I2C2、UART2、UART3、SPI2、窗口看门狗、Timer2、Timer3、Timer4。注意USB模块虽然需要一个单独的48MHz的时钟信号，但是它应该不是供USB模块工作的时钟，而只是提供给串口引擎(SIE)使用的时钟。USB模块的工作时钟应该是由APB1提供的。
@@ -185,7 +272,11 @@ PLL为锁相环倍频输出，其时钟输入源可选择为HSI/2、HSE或者HSE
 <!-- slide: 20 -->
 
 - STM32F103系列微控制器的下载调试系统支持两种接口标准：5针的JTAG端口和2针的SWD串口，这两种接口需要牺牲通用I/O口来供给调试器仿真器使用。
-![image](assets/embedded-systems-007/image-015.png)
+![image](../_visuals/57efd1bda0a3d7b76ddf1adf80806f8d8686f4a3f216630396933beff5a3327c.png)
+
+J2 JTAG 20针，PB4_JNTRST、PA15_JTDI、PA13_JTMS_SWDIO、PA14_JTCK_SWCLK、PB3_JTDO、NRST，D3.3V与DGND。R2、R3、R4、R6、R7均10K；J3 SWD 4针依次D3.3V、PA13_JTMS_SWDIO、PA14_JTCK_SWCLK、DGND。
+
+
 - 3.2.5 下载电路
 
 > 备注：JTAG IEEE标准建议在JTDI、JTMS和JNTRST引脚上添加上拉电阻，但是对JTCK没有特别建议，针对STM32单片机JTCK一般接下拉电阻。
@@ -195,8 +286,16 @@ SWD调试方式主要有SWDCLK、SWDIO两根信号线，SWDCLK为主机到STM32�
 <!-- slide: 21 -->
 
 - 3.2.6 启动配置电路
-![image](assets/embedded-systems-007/image-016.png)
-![image](assets/embedded-systems-007/image-017.png)
+STM32F10XX的BOOT0和BOOT1分别串联10kΩ电阻，各自连接单刀双掷开关，开关选择VDD或GND。
+
+
+|BOOT1|BOOT0|启动模式|说明|
+|---|---|---|---|
+|x|0|主闪存存储器|主闪存启动是将程序下载到内置的Flash进行启动（该Flash可运行程序），该程序可以掉电保存，下次开机可自动启动，这是正常的工作模式|
+|0|1|系统存储器|系统存储器启动是将程序写入到一块特定的区域，一般由厂家直接写入，不能被随意更改或擦除，这种模式启动的程序功能由厂家设置|
+|1|1|内置SRAM|内置SRAM被选为启动区域，由于SRAM掉电丢失，不能保存程序，这种模式可以用于调试|
+
+
 
 > 备注：（1）从Flash存储器启动，Flash存储器被映射到启动空间（0x00000000），同时仍能在原有的地址（0x08000000）访问它，即从芯片内置的Flash启动。
 （2）从系统存储器启动，系统存储器被映射到启动空间（0x00000000），同时仍然能在原有的地址（0x1FFFF000）访问它，芯片内部一块特定的区域，芯片出厂时在这个区域预置了一段Bootloader。这个区域的内容在芯片出厂后没有人能够修改或擦除，即它是一个ROM区。
@@ -205,7 +304,17 @@ SWD调试方式主要有SWDCLK、SWDIO两根信号线，SWDCLK为主机到STM32�
 <!-- slide: 22 -->
 
 - 3.3微控制器低功耗模式
-![image](assets/embedded-systems-007/image-018.png)
+
+
+低功耗模式比较
+|模式|进入|唤醒|对1.8V区域时钟的影响|对VDD区域时钟的影响|电压调节器|
+|---|---|---|---|---|---|
+|睡眠|WFI|任一中断|CPU时钟关，对其他时钟和ADC时钟无影响|无|开|
+|睡眠|WFE|唤醒事件|CPU时钟关，对其他时钟和ADC时钟无影响|无|开|
+|停止模式|PDDS和LPDS位+SLEEPDEEP位+WFI或WFE|任一外部中断（在外部中断寄存器中设置）|选择性提供1.8V|HSI和HSE的振荡器关闭|开启或处于低功耗模式（由PWR_CR设定）|
+|待机模式|PDDS位+SLEEPDEEP位+WFI或WFE|WKUP引脚的上升沿，RTC闹钟事件。NHST引脚上的外部复位，IWDG复位|关闭所有1.8V区域的时钟|HSI和HSE的振荡器关闭|关|
+
+
 - STM32F103系列芯片支持3种低功耗模式，即睡眠模式（Sleep mode）、停止模式（Stop mode）和待机模式（Standby mode）。
 
 > 备注：睡眠模式：电压调节器工作正常，Cortex-M3处理器停止运行，但Cortex-M3的内部外设仍然正常运行，PLL、HSE、HSI也正常运行；所有的SRAM和寄存器的内容被保留；所有的I/O引脚都保持它们在运行模式时的状态；功耗相对于正常模式得到降低。
@@ -215,7 +324,11 @@ SWD调试方式主要有SWDCLK、SWDIO两根信号线，SWDCLK为主机到STM32�
 <!-- slide: 23 -->
 
 - STM32芯片最小化系统
-![image](assets/embedded-systems-007/image-019.png)
+![image](../_visuals/b6b95501250aac49ad72e34e67477ca4a4573d4697f112e4a6fa4126f5e71030.png)
+
+STM32F103RB最小系统：OSC_IN/OUT外部8MHz晶振Y1，PC14/15接32.768kHz晶振Y2，BO0/BOOT0选择、NRST复位按钮、VBAT纽扣电池CR1221、VDD和VDDA供电及滤波/去耦，原理图保留连接、端子与元件标号。
+
+
 
 <!-- slide: 24 -->
 

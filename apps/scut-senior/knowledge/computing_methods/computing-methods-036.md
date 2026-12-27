@@ -10,4 +10,15 @@ locator_type: none
 
 # Pasted image 20260511093151
 
-![page-001.png](assets/computing-methods-036/page-001.png)
+
+
+# 练习与思考
+1. 分别用顺序高斯消去法、列主元高斯消去法、全主元高斯消去法求解下列方程组：
+$$\begin{bmatrix}2&3&5\\3&4&7\\1&3&3\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}5\\6\\5\end{bmatrix}$$
+2. 用LU分解法求解下列方程组：
+$$\begin{bmatrix}2&-3&2\\-4&2&-6\\2&2&4\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}5\\14\\8\end{bmatrix}$$
+3. 用平方根法求解下列方程组：
+$$\begin{bmatrix}3&2&1\\2&2&0\\1&0&3\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}5\\3\\4\end{bmatrix}$$
+（数值分析，128页）
+
+

@@ -63,7 +63,7 @@ A．$0$；              B．$\frac{2}{3}\pi$；            C．$\frac{1}{3}\pi$�
 
 5． 幂级数$\sum_{n=1}^{\infty}\frac{x^n}{n}$的和函数是（          ）。
 
-A．$s(x)=-\ln(1-x),\quad (-1\leq x<1)$；          B．$s(x)=-\ln(x-1),(-1<x<1)$![formula-object](assets/engineering-mathematical-analysis-2-015/image-033.png)；        C．$s(x)=-\ln(1+x),\quad (-1\leq x<1)$；            D．$s(x)=\ln(1-x),\quad (-1\leq x<1)$．
+A．$s(x)=-\ln(1-x),\quad (-1\leq x<1)$；          B．$s(x)=-\ln(x-1),(-1<x<1)$；        C．$s(x)=-\ln(1+x),\quad (-1\leq x<1)$；            D．$s(x)=\ln(1-x),\quad (-1\leq x<1)$．
 - **填空题**（每小题3分，共15分）
 1. 已知$f(x,y)=sinxln(y+1)+cosyln(1-x)$，则$\left.\frac{\partial f}{\partial x}\right|_{(0,0)}=$                 ；
 1. 微分方程$y^{(4)}-y=0$的通解为                                          ；

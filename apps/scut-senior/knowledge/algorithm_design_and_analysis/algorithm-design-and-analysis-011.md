@@ -51,7 +51,7 @@ size n.
 
 3
 
-![image](assets/algorithm-design-and-analysis-011/image-001.jpeg)
+插图：一人从巨大的干草堆中找到一根针，说“Found it!!!”；旁人回答“Congratulations, it only took you 65298 seconds.” 图示用大海捞针般的搜索场景说明找到目标所耗费的时间。
 
 <!-- page: 4 -->
 
@@ -101,9 +101,26 @@ After each compare, the length of output list increases by 1.
 
 6
 
-![image](assets/algorithm-design-and-analysis-011/image-002.png)
 
-![image](assets/algorithm-design-and-analysis-011/image-003.png)
+
+```text
+i = 1, j = 1
+while (both lists are nonempty) {
+    if (a_i ≤ b_j) append a_i to output list and increment i
+    else           append b_j to output list and increment j
+}
+append remainder of nonempty list to output list
+```
+
+
+
+
+
+**Figure 2.2** 两个已排序列表 $A$、$B$，当前首项分别为 $a_i$、$b_j$（其前部斜线标记已取出的元素）。将 $a_i$ 与 $b_j$ 中较小者追加到 Merged result（合并输出），两个列表的箭头均指向合并结果。
+
+Append the smaller of $a_i$ and $b_j$ to the output. To merge sorted lists $A$ and $B$, we repeatedly extract the smaller item from the front of the two lists and append it to the output.
+
+
 
 <!-- page: 7 -->
 
@@ -111,7 +128,22 @@ Why It Matters
 
 7
 
-![image](assets/algorithm-design-and-analysis-011/image-004.png)
+
+
+**Table 2.1** The running times (rounded up) of different algorithms on inputs of increasing size, for a processor performing a million high-level instructions per second. In cases where the running time exceeds $10^{25}$ years, we simply record the algorithm as taking a very long time.
+
+| Size $n$ | $n$ | $n\log_2 n$ | $n^2$ | $n^3$ | $1.5^n$ | $2^n$ | $n!$ |
+|---|---|---|---|---|---|---|---|
+| 10 | <1 sec | <1 sec | <1 sec | <1 sec | <1 sec | <1 sec | 4 sec |
+| 30 | <1 sec | <1 sec | <1 sec | <1 sec | <1 sec | 18 min | $10^{25}$ years |
+| 50 | <1 sec | <1 sec | <1 sec | <1 sec | 11 min | 36 years | very long |
+| 100 | <1 sec | <1 sec | <1 sec | 1 sec | 12,892 years | $10^{17}$ years | very long |
+| 1,000 | <1 sec | <1 sec | 1 sec | 18 min | very long | very long | very long |
+| 10,000 | <1 sec | <1 sec | 2 min | 12 days | very long | very long | very long |
+| 100,000 | <1 sec | 2 sec | 3 hours | 32 years | very long | very long | very long |
+| 1,000,000 | 1 sec | 20 sec | 12 days | 31,710 years | very long | very long | very long |
+
+
 
 <!-- page: 8 -->
 
@@ -143,7 +175,11 @@ be rare.
 K-means clustering algorithm
 9
 
-![image](assets/algorithm-design-and-analysis-011/image-005.jpeg)
+![image](../_visuals/569574e90c9f81471bc84044ce7ccbca0c9ac01ba4f1b7c444dddc9683147e0d.jpg)
+
+散点图横坐标范围 0–5，纵坐标范围 0–4.5；蓝色簇位于左下（中心约 $(1,1)$），绿色簇位于上方（中心约 $(2.6,2.9)$），红色簇位于右下（中心约 $(3.3,2.0)$）。黑色轮廓标示三簇中心附近的区域；绿色和红色点之间存在一定重叠，蓝色簇相对分离。保留原图以展示真实分布和离群点。
+
+
 
 <!-- page: 10 -->
 
@@ -197,7 +233,7 @@ compares to sort n elements.
 
 12
 
-![image](assets/algorithm-design-and-analysis-011/image-006.png)
+横轴为 $n$。虚线位置 $n_0$ 之前两条曲线可多次交叉；从 $n_0$ 起，曲线 $cg(n)$ 位于 $f(n)$ 上方，即 $f(n)\le cg(n)$（$n\ge n_0$），表示渐近上界 $f(n)=O(g(n))$。
 
 <!-- page: 13 -->
 
@@ -275,7 +311,7 @@ compares in the worst case.
 
 16
 
-![image](assets/algorithm-design-and-analysis-011/image-007.png)
+横轴为 $n$。虚线位置 $n_0$ 之前两条曲线可多次交叉；从 $n_0$ 起，曲线 $f(n)$ 位于 $cg(n)$ 上方，即 $f(n)\ge cg(n)$（$n\ge n_0$），表示渐近下界 $f(n)=\Omega(g(n))$。
 
 <!-- page: 17 -->
 
@@ -330,7 +366,7 @@ Typical usage. Merge-Sort makes
 
 19
 
-![image](assets/algorithm-design-and-analysis-011/image-008.png)
+横轴为 $n$，虚线标记 $n_0$。从 $n_0$ 起，$f(n)$ 介于下方的 $c_1g(n)$ 与上方的 $c_2g(n)$ 两条曲线之间，即 $c_1g(n)\le f(n)\le c_2g(n)$（$n\ge n_0$），表示 $f(n)=\Theta(g(n))$。
 
 <!-- page: 20 -->
 

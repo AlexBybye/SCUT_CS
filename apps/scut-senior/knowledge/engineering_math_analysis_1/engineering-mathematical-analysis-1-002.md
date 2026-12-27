@@ -15,125 +15,274 @@ locator_type: slide
 ## 一
 
 - 集合与函数
-![image](assets/engineering-mathematical-analysis-1-002/image-001.png)
+集合与函数：主要是基础知识，不会单独考察；集合与实数集⑦；映射与函数③；函数特性④。
 
 <!-- slide: 2 -->
 
 ## 二
 
 - 极限与连续
-![image](assets/engineering-mathematical-analysis-1-002/image-002.png)
+极限与连续：1. 函数极限④；2. 数列极限④；3. 极限运算法则③；4. 极限的性质⑤；5. 两个重要极限④；6. 实数基本定理⑤；7. 无穷大和无穷小①；8. 连续和间断⑥。
 
 <!-- slide: 3 -->
 
 - 极限与连续
-![image](assets/engineering-mathematical-analysis-1-002/image-003.png)
+
+
+1. 函数极限
+对于实函数 $f:\mathbb R\to\mathbb R$，有 $\lim_{x\to a} f(x)=b$。
+这个式子也就是说：只要x无限接近于a，f(x)则必然无限接近于b。
+利用ε-δ语言来表示的话，就是
+$$\forall\varepsilon>0,\ \exists\delta>0;\ \forall x\in\mathbb R[0<|x-a|<\delta\Rightarrow0<|f(x)-b|<\varepsilon]$$
+熟练掌握函数极限的ε—δ定义。
+真题：函数极限 $\lim_{x\to x_0} f(x)=-\infty$ 的G-δ定义是
+$$\forall G>0,\exists\delta>0,\forall x:-\delta<x-x_0<0,\text{有}f(x)<-G;$$
+会直接考察定义。（以上忠实转写原图；原图两处不等式可能有误。）
+
+
 
 <!-- slide: 4 -->
 
 - 极限与连续
-![image](assets/engineering-mathematical-analysis-1-002/image-004.png)
+3. 极限运算法则：前提：对应极限存在；+−*/均可以分别求极限；复合函数极限。
 
 <!-- slide: 5 -->
 
 - 极限与连续
-![image](assets/engineering-mathematical-analysis-1-002/image-005.png)
+4. 极限的性质：唯一性、局部有界、局部保号、极限不等式、夹逼性。
 
 <!-- slide: 6 -->
 
 - 极限与连续
-![image](assets/engineering-mathematical-analysis-1-002/image-006.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-007.png)
+
+
+一、$\lim_{x\to0}\frac{\sin x}{x}=1$。
+二、$\lim_{x\to\infty}(1+\frac1x)^x=e$。
+
+
+
+
+对应真题：
+1. 极限 $\lim_{x\to0}\frac{(1+x)^{1/x}-e}{x}=-\frac e2$；
+极限 $\lim_{x\to0}(1-x)^{2/x}=e^{-2}$。
+
+
 
 <!-- slide: 7 -->
 
 - 极限与连续
-![image](assets/engineering-mathematical-analysis-1-002/image-008.png)
+6. 实数基本定理：单调有界收敛定理（重点）、闭区间套定理、致密性定理。
 
 <!-- slide: 8 -->
 
 - 极限与连续
-![image](assets/engineering-mathematical-analysis-1-002/image-009.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-010.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-011.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-012.png)
+1. 设 $x_1=2$，且 $x_{n+1}=\frac{3(1+x_n)}{3+x_n},(n=2,3,\cdots)$。证明数列 $\{x_n\}$ 收敛，并求 $\lim_{n\to\infty}x_n$。
+证明：（1）由 $x_1=2$，$x_{n+1}=\frac{3(1+x_n)}{3+x_n},(n=2,3,\cdots)$，易知：$\forall n,x_n>0$，即数列$\{x_n\}$有下界，且$x_2=\frac95,x_2-x_1<0$。
+
+
+（2）$\forall n,x_{n+1}-x_n=\frac{3(1+x_n)}{3+x_n}-\frac{3(1+x_{n-1})}{3+x_{n-1}}=\frac{6(x_n-x_{n-1})}{(3+x_n)(3+x_{n-1})}<\frac23(x_n-x_{n-1})$。
+又$x_2-x_1<0$，所以，利用归纳法，可证明：$\forall n,x_{n+1}-x_n<0$，即数列$\{x_n\}$单调减少。
+结合（1），利用单调有界性收敛定理，可知道，数列$\{x_n\}$收敛。
+
+
+（3）设$\lim_{n\to\infty}x_n=A$，则在方程$x_{n+1}=\frac{3(1+x_n)}{3+x_n}$两边令$n\to\infty$，取极限，得到$A=\frac{3(1+A)}{3+A}$，解得$A=\sqrt3$（$A=-\sqrt3$舍去），故，$\lim_{n\to\infty}x_n=\sqrt3$。
 
 <!-- slide: 9 -->
 
 - 极限与连续
-![image](assets/engineering-mathematical-analysis-1-002/image-013.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-014.png)
+8. 连续和间断：连续的概念！间断；一致连续③。
+
+
+2. 证明：函数$f(x)=\sin x$在$(-\infty,+\infty)$上一致连续。
+证明：$\forall\varepsilon>0,\ \exists\delta(\varepsilon)=\varepsilon,\ \forall x_1,x_2\in(-\infty,+\infty)$，有
+$$|f(x_1)-f(x_2)|=|\sin x_1-\sin x_2|=2\left|\sin\frac{x_1-x_2}{2}\cos\frac{x_1+x_2}{2}\right|\le |x_1-x_2|\le\varepsilon$$
+……8分。
+故，$f(x)$在$(-\infty,+\infty)$上一致连续。……10分。
+
+
 
 <!-- slide: 10 -->
 
 - 极限与连续
-![image](assets/engineering-mathematical-analysis-1-002/image-015.png)
+9. 有界闭区间上连续函数的性质：有界性定理；最大最小值定理；零点存在性定理；介值定理（常用！）。
 
 <!-- slide: 11 -->
 
 ## 三
 
 - 一元函数微分学
-![image](assets/engineering-mathematical-analysis-1-002/image-016.png)
+一元函数微分学：导数概念①；求导法则⑦；求导③；微分和高阶微分⑪；微分中值定理⑫；洛必达法则②；泰勒公式（微分研究的巅峰、常用于函数性质研究）⑤；函数性态④；最优化问题④。
 
 <!-- slide: 12 -->
 
 - 一元函数微分学
-![image](assets/engineering-mathematical-analysis-1-002/image-017.png)
+
+
+求导法则：
+- 和积商：
+  $$(u(x)\pm v(x))'=u'(x)\pm v'(x)$$
+  $$(u(x)\cdot v(x))'=u'(x)\cdot v(x)+u(x)\cdot v'(x)$$
+  $$\left(\frac{u(x)}{v(x)}\right)'=\frac{u'(x)v(x)-v'(x)u(x)}{v^2(x)}$$
+- 复合函数：复合函数求导法则。若$u=g(x)$在点x可导$y=f(u)$在相应的点u也可导，则其复合函数$y=f(g(x))$在点x可导且$y'(x)=f'(u)\cdot g'(x)$。[1]
+- 反函数：反函数求导法则。若函数$x=\varphi(y)$严格单调且可导，则其反函数$y=f(x)$的导数存在且$f'(x)=\frac1{\varphi'(y)}$。利用分式巧记。
+
+
 
 <!-- slide: 13 -->
 
 - 一元函数微分学
-![image](assets/engineering-mathematical-analysis-1-002/image-018.png)
+求导：隐函数求导、参数求导、对数求导。
 
 <!-- slide: 14 -->
 
 - 一元函数微分学
-![image](assets/engineering-mathematical-analysis-1-002/image-019.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-020.png)
+涉及方法：参数式求导、对数求导法。
+
+
+2. 设曲线$y=y(x)$由方程$y=1-xe^y$所确定，求它在点$(0,1)$处的切线方程，并求$\frac{d^2y}{dx^2}$。
+解：（1）在方程$y=1-xe^y$两边同时对x求导，则
+$y'=-e^y-xe^y\cdot y'$，解得$y'=-\frac{e^y}{xe^y+1}$，
+从而$\left.y'\right|_{(0,1)}=-\left.\frac{e^y}{xe^y+1}\right|_{(0,1)}=-e$。
+《工科数学分析（一）》试卷 第3页 共6页。
+则曲线$y=y(x)$在点$(0,1)$处的切线方程为：$ex+y-1=0$。
+（2）$y''=\frac{(xe^y+2)e^{2y}}{(xe^y+1)^3}=-\frac{(3-y)e^{2y}}{(2-y)^3}$。（第二个等号后的负号依原图。）
+
+
 
 <!-- slide: 15 -->
 
 - 一元函数微分学
-![image](assets/engineering-mathematical-analysis-1-002/image-021.png)
+
+
+高阶微分：
+3. 设$y=x^2e^{2x}$，则$d^{(n)}y=\left[x^2+nx+\frac{n(n-1)}4\right]\cdot2^n\cdot e^{2x}(dx)^n$；
+3. 设$y=x\ln x$，则$d^{(2018)}y=2016!x^{-2017}(dx)^{2018}$。
+
+
 
 <!-- slide: 16 -->
 
 - 一元函数微分学
-![image](assets/engineering-mathematical-analysis-1-002/image-022.png)
+微分中值定理：极值概念；费马定理①；拉格朗日中值定理⑥；柯西中值定理①。
 
 <!-- slide: 17 -->
 
 - 一元函数微分学
-![image](assets/engineering-mathematical-analysis-1-002/image-023.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-024.png)
+
+
+## 拉格朗日中值定理
+如果函数$f(x)$在闭区间$[a,b]$上连续，在开区间$(a,b)$上可导，那么在开区间$(a,b)$内至少存在一点$\xi$使得
+$$f'(\xi)=\frac{f(b)-f(a)}{b-a}.$$
+- 利用微分中值定理排序（4）
+
+
+
+
+2. 设$a>b>0$，则$\arctan a-\arctan b,\frac{a-b}{1+a^2},\frac{a-b}{1+b^2}$的从小到大的严格不等式的顺序是
+$$\frac{a-b}{1+a^2}<\arctan a-\arctan b<\frac{a-b}{1+b^2}.$$
+
+
 
 <!-- slide: 18 -->
 
 - 一元函数微分学
-![image](assets/engineering-mathematical-analysis-1-002/image-025.png)
+
+
+## 常见的麦克劳林公式
+(1) $e^x=1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}+o(x^n)$。
+(2) $\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots+(-1)^n\frac{x^{2n+1}}{(2n+1)!}+o(x^{2n+2})$。
+(3) $\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots+(-1)^n\frac{x^{2n}}{(2n)!}+o(x^{2n+1})$。
+(4) $\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots+(-1)^n\frac{x^{n+1}}{n+1}+o(x^{n+1})$。
+(5) $\frac1{1-x}=1+x+x^2+\cdots+x^n+o(x^n)$。
+(6) $(1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+o(x^n)$。
+
+
 
 <!-- slide: 19 -->
 
 - 泰勒公式     微分研究之巅    常用于函数性质研究
-![image](assets/engineering-mathematical-analysis-1-002/image-026.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-027.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-028.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-029.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-030.png)
+1. 设函数$f(x)$在$[-a,a]$（$a\ne0$）上有三阶连续导数，且$f(-a)=0,f(a)=1,f'(0)=0$，证明：至少存在$\xi\in(-a,a)$，使得$f'''(\xi)=\frac3{a^3}$。
+
+
+（1）将$f(-a),f(a)$在$x=0$作二阶Taylor展开，结合$f(-a)=0,f(a)=1,f'(0)=0$，有
+$$0=f(-a)=f(0)+\frac{f''(0)}{2!}(-a-0)^2+\frac{f'''(\xi_1)}{3!}(-a-0)^3,\quad -a<\xi_1<0$$（2分）
+$$1=f(a)=f(0)+\frac{f''(0)}{2!}(a-0)^2+\frac{f'''(\xi_2)}{3!}(a-0)^3,\quad0<\xi_2<a$$（4分）
+两式相减，得到
+$$\frac{f'''(\xi_1)+f'''(\xi_2)}{2}=\frac3{a^3}$$（6分）
+
+
+
+
+（2）由于$f'''(x)$在$[-a,a]$（$a\ne0$）上连续，从而在$[\xi_1,\xi_2]$上连续，利用闭区间上连续函数的最值定理，从而$f'''(x)$在$[\xi_1,\xi_2]$上存在最大值$M$和最小值$m$，则
+$$m\le f'''(\xi_1)\le M,\quad m\le f'''(\xi_2)\le M$$
+从而
+$$m\le\frac{f'''(\xi_1)+f'''(\xi_2)}2=\frac3{a^3}\le M$$（8分）
+《工科数学分析（一）》试卷第5页共7页。
+
+
+
+
+（2）由于$f'''(x)$在$[-a,a]$（$a\ne0$）上连续，从而在$[\xi_1,\xi_2]$上连续，利用闭区间上连续函数的最值定理，从而$f'''(x)$在$[\xi_1,\xi_2]$上存在最大值$M$和最小值$m$，则
+$$m\le f'''(\xi_1)\le M,\quad m\le f'''(\xi_2)\le M$$
+从而
+$$m\le\frac{f'''(\xi_1)+f'''(\xi_2)}2=\frac3{a^3}\le M$$（8分）
+《工科数学分析（一）》试卷第5页共7页。
+
+
+
+
+（3）再利用闭区间上连续函数的介值定理，从而存在$\xi\in[-\xi_1,\xi_2]\subset(-a,a)$，使得
+$$f'''(\xi)=\frac{f'''(\xi_1)+f'''(\xi_2)}{2}=\frac{3}{a^3}$$（10分）
+注：原图区间写作$[-\xi_1,\xi_2]$，结合前一证明应为$[\xi_1,\xi_2]$。
+
+
 
 <!-- slide: 20 -->
 
 - 一元函数微分学
 - 一般步骤：求定义域-求一阶导数-求二阶导数-令一、二阶导数为0-列表-答题
-![image](assets/engineering-mathematical-analysis-1-002/image-031.png)
-![image](assets/engineering-mathematical-analysis-1-002/image-032.png)
+
+
+3. 求函数$f(x)=(2+x)e^{\frac1x}$的单调区间、极值以及上凸、下凸区间和拐点（要求列表）。
+解：（1）$f(x)$的定义域为$(-\infty,0)\cup(0,+\infty)$。
+（2）$f'(x)=\frac{(x-2)(x+1)}{x^2}e^{\frac1x}$，$f''(x)=\frac{5(x+\frac25)}{x^4}e^{\frac1x}$。
+令$f'(x)=0$，得到$x_1=-1,x_2=2$。
+令$f''(x)=0$，得到$x_3=-\frac25$。（2分）
+（3）列表
+|$x$|$(-\infty,-1)$|$-1$|$(-1,-\frac25)$|$-\frac25$|$(-\frac25,0)$|$(0,2)$|$2$|$(2,+\infty)$|
+|---|---|---|---|---|---|---|---|---|
+|$f'(x)$|+|0|−|−|−|−|0|+|
+|$f''(x)$|−|−|−||+|+|+|+|
+|$f(x)$|上升、上凸|极大值$f(-1)=e^{-1}$|下降、上凸|拐点$(-\frac25,\frac85e^{-\frac12})$|下降、下凸|下降、下凸|极小值$f(2)=4e^{\frac12}$|上升、下凸|
+（6分）
+（4）函数的单调增区间是：$(-\infty,-1],[2,+\infty)$，单调减区间是：$[-1,0),(0,2]$；
+函数的极大值为$f(-1)=e^{-1}$；极小值为$f(2)=4e^{\frac12}$。
+注：表中拐点纵坐标指数原图为$-\frac12$，依$f(x)$定义代入应为$-\frac52$。
+
+
+
+
+函数的上凸区间为：$(-\infty,-\frac25]$，下凸区间为：$[-\frac25,0),(0,+\infty)$。
+函数的拐点为：$(-\frac25,\frac85e^{-\frac12})$。（8分）
+注：原图指数为$-\frac12$；依前一图函数定义应为$-\frac52$。
+
+
 
 <!-- slide: 21 -->
 
 - 一元函数微分学
 - 一般步骤：列关系式-求导-求极值点-“又 根 据 实 际 意 义 ， 所 求 的 最 值 存 在 ”
-![image](assets/engineering-mathematical-analysis-1-002/image-033.png)
+
+
+在椭圆$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$中，嵌入有最大面积而边平行于椭圆轴的矩形，求此矩形的边长。
+解：（1）设矩形边长为$2x,2y$，则$y=b\sqrt{1-\frac{x^2}{a^2}}$，
+问题归为求$S(x)=4xy=4bx\sqrt{1-\frac{x^2}{a^2}}$在区间$(0,a)$上的最大值。（4分）
+（2）令
+$$S'(x)=4b\sqrt{1-\frac{x^2}{a^2}}-4b\frac{x^2}{a^2\sqrt{1-\frac{x^2}{a^2}}}=0$$（6分）
+得到唯一临界点：$x=\frac{\sqrt2}{2}a$。（8分）
+又根据实际意义，所求的最大值存在，从而取最大面积的矩形的边长为$2x=\sqrt2a,2y=\sqrt2b$。（9分）
+
+
 
 <!-- slide: 22 -->
 
@@ -144,4 +293,12 @@ locator_type: slide
 <!-- slide: 23 -->
 
 - 集合与函数
-![image](assets/engineering-mathematical-analysis-1-002/image-034.png)
+
+
+## 真题感悟
+- 真题同源：
+  - 20–21A一、2：设在区间$[1,2]$上，$f''(x)>0$，则$f'(1),f'(2),f(2)-f(1)$的从小到大的严格不等式的顺序是：$f'(1)<f(2)-f(1)<f'(2)$；
+  - 18–19B一、2：设在区间$[a,a+1]$上，$f''(x)<0$，则$f'(a),f'(a+1),f(a+1)-f(a)$的从小到大的严格不等式的顺序是：$f'(a+1)<f(a+1)-f(a)<f'(a)$。
+- 备考建议：知识框架+真题实践。
+
+

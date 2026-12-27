@@ -12,7 +12,7 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/signals-and-communication-013/image-001.png)
+
 - 第2章 Z变换与序列傅里叶变换
 - 数字信号处理
 
@@ -52,7 +52,11 @@ locator_type: slide
 
 - 2.0 回顾
 - 傅里叶变换的物理意义
-![image](assets/signals-and-communication-013/image-002.png)
+![image](../_visuals/d4affc813847d6d34abbe1a661973f756a89b68a2820c897ec54c8e88627e4ab.png)
+
+幅值、时间、频率三轴。多个不同频率和幅值的振荡分量在三维空间分别绘制。左侧平面显示合成时域波形（时域分析），右侧平面显示三个独立频率分量的谱线（频域分析）。
+
+
 
 <!-- slide: 6 -->
 
@@ -65,7 +69,7 @@ locator_type: slide
 - 取值，使
 - 绝对可积，从而得到
 - 的傅里叶变换。
-![image](assets/signals-and-communication-013/image-003.png)
+$y=a^x$（$0<a<1$）。横轴 $x$、纵轴 $y$、原点 $O$，曲线单调递减，交纵轴于 $(0,1)$；水平虚线 $y=1$。
 
 <!-- slide: 7 -->
 
@@ -110,14 +114,18 @@ locator_type: slide
 - 拉普拉斯变换VS傅里叶变换
 - 傅氏变换：二维。
 - 拉氏变换：三维。
-![image](assets/signals-and-communication-013/image-004.png)
-![image](assets/signals-and-communication-013/image-005.png)
+频谱 $\hat X_a(j\Omega)$，横轴 $\Omega$。中央三角形顶点 $(0,1/T)$，左右零点 $-\Omega_h,\Omega_h$；另两个同形三角形以 $-\Omega_s,\Omega_s$ 为中心。横轴并标记 $-\Omega_s/2,\Omega_s/2$。
+三维幅度谱 $|F(s)|$。横向坐标 Real part ($\sigma$)、Imaginary part ($j\omega$)；实部约 -5 至5，虚部 -10 至10，纵轴约0至6。两个尖峰从低幅值平面突起。完整带色标图见下图。
 
 <!-- slide: 11 -->
 
 - 2.0 回顾
 - 拉普拉斯变换的复频域
-![image](assets/signals-and-communication-013/image-006.png)
+![image](../_visuals/5ce476b85cd65af888669699efe773f9d77b3f8a8dbdb70057468c0755055e14.png)
+
+标题：拉普拉斯变换的幅度谱 $|F(s)|$。纵轴 $|F(s)|$（0–7），横向坐标 Real part ($\sigma$)（-5–5）、Imaginary part ($j\omega$)（-10–10），右侧色标1–6；曲面显示两个狭窄尖峰，其他区域幅度较低。
+
+
 - 实部 σ ：衰减速率
 - 虚部 ω ：振荡频率
 
@@ -201,7 +209,7 @@ locator_type: slide
 - 上式的左项要求              |，右项要求 |z|>0, 故该序列Z变换
 - 的收敛域为
 - 如果             ，则式(2-11)右端不存在第二项，故收敛域应包括              ，即               。
-![image](assets/signals-and-communication-013/image-007.png)
+$|z|<R_+$
 
 <!-- slide: 22 -->
 
@@ -399,7 +407,7 @@ locator_type: slide
 - (2-37)
 - 同样，通过Z反变换的公式(2-15)，并将积分围线取在单位圆上，得到序列的傅里叶反变换
 - (2-38)
-![image](assets/signals-and-communication-013/image-008.png)
+$z=e^{sT}=e^{(\sigma+j\omega)T}$
 
 <!-- slide: 40 -->
 
@@ -557,7 +565,7 @@ locator_type: slide
 - （1）σ=0 （S平面的虚轴），r =1（Z平面单位圆上）。
 - （2）σ<0 （S的左半平面），r <1（Z平面单位圆内部）。
 - （3）σ>0 （S的右半平面），r >1（Z平面单位圆外部）。
-![image](assets/signals-and-communication-013/image-009.png)
+$y=e^x$。曲线单调递增，经过 $(0,1)$，当 $x$ 趋向负无穷时趋近0。图的横轴刻度 -3、-2、-1、0、1、2，纵轴刻度1、2、3。
 
 <!-- slide: 54 -->
 
@@ -615,14 +623,18 @@ locator_type: slide
 - 2.4离散时间系统的频域分析
 - 2. 线性时不变系统的因果、稳定条件
 - 系统函数 H(z) 是冲激响应 h[n] 的Z变换：
-![image](assets/signals-and-communication-013/image-010.png)
+$$H(z)=\sum_{n=-\infty}^{\infty}h[n]z^{-n}$$
 - 由于因果系统 h[n]=0 对于n<0，所以求和从 n=0 开始，即
-![image](assets/signals-and-communication-013/image-011.png)
+$$H(z)=\sum_{n=0}^{\infty}h[n]z^{-n}$$
 - 当 ∣z∣→∞ 时，            对于所有 n>0。
-![image](assets/signals-and-communication-013/image-012.png)
+$z^{-n}\to0$
 - 双边
 - 单边
-![image](assets/signals-and-communication-013/image-013.png)
+![image](../_visuals/725093463b572e6af5c629981f2e300f15f04046cbea5dfb011e797c4917f645.png)
+
+Z平面。横轴 $\mathrm{Re}[z]$、纵轴 $j\mathrm{Im}[z]$，原点0，实轴标记-1和1。单位圆内部全部为斜线阴影；左侧有三条虚线箭头指入圆内部。
+
+
 
 <!-- slide: 61 -->
 
@@ -632,13 +644,17 @@ locator_type: slide
 - 2. 线性时不变系统的因果、稳定条件
 - (2-71)
 - 系统函数 H(z) 是冲激响应 h[n] 的Z变换：
-![image](assets/signals-and-communication-013/image-014.png)
+$$H(z)=\sum_{n=-\infty}^{\infty}h[n]z^{-n}$$
 - 在单位圆上，         ，         ，此时Z变换变为：
-![image](assets/signals-and-communication-013/image-015.png)
-![image](assets/signals-and-communication-013/image-016.png)
-![image](assets/signals-and-communication-013/image-017.png)
-![image](assets/signals-and-communication-013/image-018.png)
-![image](assets/signals-and-communication-013/image-019.png)
+$z=e^{j\omega}$
+$$H(e^{j\omega})=\sum_{n=-\infty}^{\infty}h[n]e^{-j\omega n}$$
+$$|H(e^{j\omega})|=\left|\sum_{n=-\infty}^{\infty}h[n]e^{-j\omega n}\right|\le\sum_{n=-\infty}^{\infty}|h[n]|\cdot|e^{-j\omega n}|=\sum_{n=-\infty}^{\infty}|h[n]|$$
+$|z|=1$
+![image](../_visuals/725093463b572e6af5c629981f2e300f15f04046cbea5dfb011e797c4917f645.png)
+
+Z平面。横轴 $\mathrm{Re}[z]$、纵轴 $j\mathrm{Im}[z]$，原点0，实轴标记-1和1。单位圆内部全部为斜线阴影；左侧有三条虚线箭头指入圆内部。
+
+
 
 <!-- slide: 62 -->
 
@@ -647,7 +663,11 @@ locator_type: slide
 - (2-72)
 - 因果稳定系统是最普遍、最重要的一种系统，它的系统函数    必须在从单位圆到   的整个z域内收敛，即
 - 也就是说，系统函数的全部极点必须在单位圆内。
-![image](assets/signals-and-communication-013/image-020.png)
+![image](../_visuals/725093463b572e6af5c629981f2e300f15f04046cbea5dfb011e797c4917f645.png)
+
+Z平面。横轴 $\mathrm{Re}[z]$、纵轴 $j\mathrm{Im}[z]$，原点0，实轴标记-1和1。单位圆内部全部为斜线阴影；左侧有三条虚线箭头指入圆内部。
+
+
 
 <!-- slide: 63 -->
 
@@ -709,7 +729,11 @@ locator_type: slide
 <!-- slide: 68 -->
 
 - 2.5 MATLAB应用实例
-![image](assets/signals-and-communication-013/image-021.png)
+![image](../_visuals/9503c59959a6f5784939f5f133250288be8e2efc57840a263fd25a2dc690d9ca.png)
+
+上：理想采样信号序列（横轴0–60，纵轴-50–150），初始从0上升至约140，随后衰减并小幅负值后趋近0。中：理想采样信号序列的幅度谱（横轴0–60、纵轴0–1000），在约0、25、50处重复峰值。下：理想采样信号序列的相位谱（横轴0–60、纵轴-4–4），周期性相位变化。
+
+
 
 <!-- slide: 69 -->
 
@@ -759,7 +783,7 @@ locator_type: slide
 - [H, w]=freqz(b, a);        %计算系统的频率响应
 - subplot(1,3,2);
 - 2.5 MATLAB应用实例
-![image](assets/signals-and-communication-013/image-022.jpg)
+$$H(z)=\frac{B(z)}{A(z)}=\frac{B(1)+B(2)z^{-1}+\cdots+B(M)z^{-(M-1)}+B(M+1)z^{-M}}{A(1)+A(2)z^{-1}+\cdots+A(N)z^{-(N-1)}+A(N+1)z^{-N}}$$
 - B=[B(1)　B(2)　B(3) ... B(M+1)];
 - A=[A(1)　A(2)　A(3) ... A(N+1)];
 
@@ -779,7 +803,11 @@ locator_type: slide
 <!-- slide: 74 -->
 
 - 2.5 MATLAB应用实例
-![image](assets/signals-and-communication-013/image-023.png)
+![image](../_visuals/c17e491f34585e6f43a33cc2800259cc882fe5a693d77fe529fd44e6e5de2cd3.png)
+
+左图横轴 Real Part，纵轴 Imaginary Part。蓝色虚线为单位圆，原点处叉号标8，单位圆周上有8个均匀分布的空心圆。中图 $|H(e^{j\omega})|$ 对 $\omega/\mathrm{pi}$，横轴0–1，纵轴0–2.5，四个接近2的波峰。右图 $\phi(\omega)$ 对 $\omega/\mathrm{pi}$，横轴0–1，纵轴-2–2，四段线性下降并周期跳变的相位。
+
+
 - 图2-21离散系统的零极点图、幅频响应曲线和相频响应曲线
 
 <!-- slide: 75 -->

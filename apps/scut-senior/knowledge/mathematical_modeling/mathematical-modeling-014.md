@@ -7499,9 +7499,17 @@ Dirichlet type 使h=0，r=0。对话框输入情况见图7。
 
 -267-
 
-![image](assets/mathematical-modeling-014/image-001.jpeg)
+![image](../_visuals/4dc942852936c2cde2152cfa07af831efc5a0ddef03a4397b900484d52dc826b.jpg)
 
-![image](assets/mathematical-modeling-014/image-002.jpeg)
+PDE Toolbox [Untitled]。菜单：File、Edit、Options、Draw、Boundary、PDE、Mesh、Solve、Plot、Window、Help。工具栏：Generic Scalar。Set formula：R1、C1、C2、R2 的组合（原公式框低清，运算符未能可靠区分）。几何模型由矩形 R1、R2 和圆/椭圆 C1、C2 构成；坐标范围 x=-1.5 至 1.5，y=-1 至 1；轮廓及填充区域见图。底部提示：Draw and edit 2-D geometry by using the Draw and Edit menu options. 按钮 Exit。
+
+
+
+![必要图示](../_visuals/b0cdce721ccf662620b7ddad3f03228d4b58d896b5655238096cbbe38e873790.png)
+
+MATLAB PDE Toolbox：边界模式。横轴约 −1.5 至 1.5，纵轴 −1 至 1；红色曲线为含圆弧、矩形连接和右侧圆形凹口的计算域边界。
+
+
 
 <!-- page: 29 -->
 
@@ -7533,13 +7541,40 @@ e，t，x，y）的函数。
 
 -268-
 
-![image](assets/mathematical-modeling-014/image-003.jpeg)
+![必要图示](../_visuals/f4f0ba3e958735bdfdf78b94b307174e1c2eeab998f8a50a7c79506297f98dc4.png)
 
-![image](assets/mathematical-modeling-014/image-004.jpeg)
+MATLAB PDE Toolbox：相同不规则域生成蓝色三角网格，红色外边界。
 
-![image](assets/mathematical-modeling-014/image-005.png)
 
-![image](assets/mathematical-modeling-014/image-006.png)
+
+![必要图示](../_visuals/adf96fdeafb02c58339ef2b6326128034e9df03a75bc12cf04373637bf9b6689.png)
+
+MATLAB PDE Toolbox，Color: u。色标约为 0 至 −1.4（品红到青色）。
+
+
+
+
+
+Plot Selection
+
+|Plot type|选中|Property|Plot style|
+|---|---|---|---|
+|Color|是|u|interpolated shad.|
+|Contour|否| | |
+|Arrows|否|-grad(u)|proportional|
+|Deformed mesh|否|-grad(u)| |
+|Height (3-D plot)|是|u|continuous|
+|Animation|否（禁用）|Options…| |
+
+User entry：空。Plot in x-y grid：否；Show mesh：否；Contour plot levels：20；Colormap：cool；Plot solution automatically：是。按钮 Plot、Done、Cancel。
+
+
+
+![必要图示](../_visuals/77b6db2faa531bf8ecd8d4d2bb36f0f7405728266c224d0496f07521eb1e8f4d.png)
+
+Figure No. 1；Color: u，Height: u。坐标范围约 x、y 各 −1 至 1，z 从 −1.5 至 0.5，色标 0 至 −1.4。
+
+
 
 <!-- page: 30 -->
 

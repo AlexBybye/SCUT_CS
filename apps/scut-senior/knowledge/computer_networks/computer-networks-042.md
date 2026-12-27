@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-042/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -29,9 +29,24 @@ locator_type: page
 2
 ‹#›
 
-![image](assets/computer-networks-042/image-002.jpeg)
 
-![image](assets/computer-networks-042/image-003.jpeg)
+
+
+
+网络层：将分组从源一路送到目的。
+- 被路由协议（图中折叠）
+- 路由选择（图中折叠）
+- 其它
+  - IP相关
+    - ARP
+    - NAT
+    - CIDR：两大问题，★CIDR，★路由聚合：超网，优点
+    - DHCP：★DHCP客户状态迁移 → IP地址租期 → DHCP中继
+  - 服务质量 QoS
+    - 拥塞控制：拥塞根源、解决手段、★逐跳抑制
+    - ★流量整形：漏桶、令牌桶
+
+
 
 <!-- page: 3 -->
 
@@ -44,11 +59,35 @@ Part3预习情况（昨晚8点）
 3
 ‹#›
 
-![image](assets/computer-networks-042/image-004.jpeg)
 
-![image](assets/computer-networks-042/image-005.jpeg)
 
-![image](assets/computer-networks-042/image-006.jpeg)
+
+
+第5章 网络… 客观题统计：
+|题号|正确率|答题率|平均分|
+|---|---|---|---|
+|1|83%|78%|1.7/2|
+|2|73%|78%|1.5/2|
+|3|87%|78%|1.7/2|
+|4|90%|78%|1.8/2|
+|5|85%|78%|1.7/2|
+课件数据：0.0%，点不懂页数0，课件总页数7。
+
+
+
+
+
+第5章 网络… 客观题统计：
+|题号|正确率|答题率|平均分|
+|---|---|---|---|
+|1|81%|68%|1.6/2|
+|2|77%|70%|1.5/2|
+|3|75%|68%|1.5/2|
+|4|85%|68%|1.7/2|
+|5|79%|68%|1.6/2|
+课件数据：14.3%，点不懂页数1，课件总页数7。
+
+
 
 <!-- page: 4 -->
 
@@ -73,7 +112,7 @@ Part3预习情况（昨晚8点）
 4
 ‹#›
 
-![image](assets/computer-networks-042/image-007.jpeg)
+
 
 <!-- page: 5 -->
 
@@ -105,7 +144,7 @@ Part3预习情况（昨晚8点）
 5
 ‹#›
 
-![image](assets/computer-networks-042/image-008.jpeg)
+
 
 <!-- page: 6 -->
 
@@ -137,7 +176,7 @@ D
 6
 ‹#›
 
-![image](assets/computer-networks-042/image-009.jpeg)
+
 
 <!-- page: 7 -->
 
@@ -162,7 +201,7 @@ D
 7
 ‹#›
 
-![image](assets/computer-networks-042/image-010.jpeg)
+
 
 <!-- page: 8 -->
 
@@ -190,7 +229,7 @@ D
 8
 ‹#›
 
-![image](assets/computer-networks-042/image-011.jpeg)
+
 
 <!-- page: 9 -->
 
@@ -210,9 +249,18 @@ IP 地址的按需分配实例 P346
 
 9
 
-![image](assets/computer-networks-042/image-012.jpeg)
 
-![image](assets/computer-networks-042/image-013.jpeg)
+
+
+
+|University|First address|Last address|How many|Written as|
+|---|---|---|---|---|
+|Cambridge|194.24.0.0|194.24.7.（原图最后一段缺失）|2048|194.24.0.0/21|
+|Edinburgh|194.24.8.0|194.24.11.255|1024|194.24.8.0/22|
+|(Available)|194.24.12.0|194.24.15.255|1024|194.24.12/22（原图如此）|
+|Oxford|194.24.16.0|194.24.31.255|4096|194.24.16.0/20|
+
+
 
 <!-- page: 10 -->
 
@@ -235,7 +283,7 @@ IP 地址的按需分配实例 P346
 10
 ‹#›
 
-![image](assets/computer-networks-042/image-014.jpeg)
+
 
 <!-- page: 11 -->
 
@@ -252,7 +300,7 @@ IP 地址的按需分配实例 P346
 11
 11
 
-![image](assets/computer-networks-042/image-015.jpeg)
+
 
 <!-- page: 12 -->
 
@@ -279,7 +327,7 @@ line)
 12
 ‹#›
 
-![image](assets/computer-networks-042/image-016.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -316,9 +364,16 @@ S1
 13
 ‹#›
 
-![image](assets/computer-networks-042/image-017.jpeg)
 
-![image](assets/computer-networks-042/image-018.jpeg)
+
+
+
+路由器链：San Francisco — New York — London。
+- San Francisco 连接网络192.24.12.0/22，New York向San Francisco方向通告/转发192.24.12.0/22。图中San Francisco本地另一处标签写作“192.2412.0/22”，疑为原图缺少点号。
+- New York向London方向的聚合前缀为192.24.0.0/19。
+- London连接三个前缀：192.24.0.0/21、192.24.16.0/20、192.24.8.0/22。
+
+
 
 <!-- page: 14 -->
 
@@ -335,9 +390,18 @@ S1
 14
 ‹#›
 
-![image](assets/computer-networks-042/image-019.jpeg)
 
-![image](assets/computer-networks-042/image-020.jpeg)
+
+
+
+路由聚合图（原图标注，不校正）：
+- RTA连接200.199.48.0/24、200.199.49.0/24、200.199.50.0/24、200.199.51.0/24；向RTZ方向标注200.199.48.0/20。
+- RTB连接200.199.52.0/24、200.199.53.0/24、200.199.54.0/24、200.199.54.0/24（54重复为原图所示）；向RTZ方向标注200.199.52.0/22。
+- RTC连接200.199.56.0/24、200.199.57.0/24、200.199.63.0/24；向RTZ方向标注200.199.56.0/21。
+- RTZ连接Upstream Provider（上游提供商），旁边标注200.199.48.0/22。
+Route summarization reduces routing table size by aggregating routes to multiple networks into one supernet.（路由聚合把多个网络的路由聚合成一个超网，从而减少路由表大小。）图中的部分原始前缀标注可能有误，以上仅忠实记录。
+
+
 
 <!-- page: 15 -->
 
@@ -356,7 +420,7 @@ S1
 15
 ‹#›
 
-![image](assets/computer-networks-042/image-021.jpeg)
+
 
 <!-- page: 16 -->
 
@@ -388,7 +452,7 @@ D
 16
 ‹#›
 
-![image](assets/computer-networks-042/image-022.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -420,7 +484,7 @@ D
 17
 ‹#›
 
-![image](assets/computer-networks-042/image-023.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -445,7 +509,7 @@ D
 18
 ‹#›
 
-![image](assets/computer-networks-042/image-024.jpeg)
+
 
 <!-- page: 19 -->
 
@@ -464,7 +528,7 @@ NAT :IP地址耗尽的快速修补方案 P350
 19
 ‹#›
 
-![image](assets/computer-networks-042/image-025.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -485,9 +549,9 @@ NAT转换器（NAT Box）的位置和功能
 20
 ‹#›
 
-![image](assets/computer-networks-042/image-026.jpeg)
 
-![image](assets/computer-networks-042/image-027.jpeg)
+
+Company LAN（公司局域网）中连接1～7号节点，4号为Company router（公司路由器），6号为PC，7号为Server。公司边界处设NAT box/firewall（NAT盒/防火墙），经Leased line（租用线路）连接ISP's router。Packet before translation（转换前的分组）中源地址为10.0.0.1；经NAT后，Packet after translation（转换后的分组）中源地址为198.60.42.12。
 
 <!-- page: 21 -->
 
@@ -515,11 +579,11 @@ NAT转换器（NAT Box）的位置和功能
 21
 ‹#›
 
-![image](assets/computer-networks-042/image-028.jpeg)
 
-![image](assets/computer-networks-042/image-029.jpeg)
 
-![image](assets/computer-networks-042/image-030.jpeg)
+NAT场景：PC1位于上方公共网络云内；PC2位于下方私网中，连接NAT转换器1。公私网之间由NAT设备隔开。
+
+NAT场景：PC1和PC2分别位于两个独立私网，各连接自己的路由器；两私网并非同一局域网，需要经各自网络边界进行通信。
 
 <!-- page: 22 -->
 
@@ -634,7 +698,7 @@ host
 Inside LAN
 outside WAN
 
-![image](assets/computer-networks-042/image-031.jpeg)
+
 
 <!-- page: 23 -->
 
@@ -684,7 +748,7 @@ D
 23
 23
 
-![image](assets/computer-networks-042/image-032.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -697,9 +761,17 @@ D
 24
 ‹#›
 
-![image](assets/computer-networks-042/image-033.jpeg)
 
-![image](assets/computer-networks-042/image-034.jpeg)
+
+
+
+无NAT服务的网络中使用的私有地址：
+- 192.168.1.0私有网络：主机地址192.168.1.1、192.168.1.2、192.168.1.3；边界接ISP1。
+- 10.0.0.0私有网络：主机地址10.0.0.1～10.0.0.10；边界接ISP2。
+- 172.16.0.0私有网络：主机地址172.16.0.1～172.16.0.7；边界接ISP3。
+三处Internet入口均用红叉标出，表示未经过NAT转换的私有IP数据不能在公共Internet直接路由。
+
+
 
 <!-- page: 25 -->
 
@@ -722,7 +794,7 @@ NAT 带来的问题P352
 25
 ‹#›
 
-![image](assets/computer-networks-042/image-035.jpeg)
+
 
 <!-- page: 26 -->
 
@@ -748,7 +820,7 @@ NAT 带来的问题（续） P 352
 26
 ‹#›
 
-![image](assets/computer-networks-042/image-036.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -775,7 +847,7 @@ NAT/PAT小结
 27
 ‹#›
 
-![image](assets/computer-networks-042/image-037.jpeg)
+
 
 <!-- page: 28 -->
 
@@ -817,7 +889,7 @@ H
 28
 ‹#›
 
-![image](assets/computer-networks-042/image-038.jpeg)
+
 
 <!-- page: 29 -->
 
@@ -842,7 +914,7 @@ H
 29
 ‹#›
 
-![image](assets/computer-networks-042/image-039.jpeg)
+
 
 <!-- page: 30 -->
 
@@ -860,9 +932,23 @@ Type=11
 30
 ‹#›
 
-![image](assets/computer-networks-042/image-040.jpeg)
 
-![image](assets/computer-networks-042/image-041.jpeg)
+
+
+
+|Message type|Description|
+|---|---|
+|Destination unreachable|Packet could not be delivered|
+|Time exceeded|Time to live field hit 0|
+|Parameter problem|Invalid header field|
+|Source quench|Choke packet|
+|Redirect|Teach a router about geography|
+|Echo|Ask a machine if it is alive|
+|Echo reply|Yes, I am alive|
+|Timestamp request|Same as Echo request, but with timestamp|
+|Timestamp reply|Same as Echo reply, but with timestamp|
+
+
 
 <!-- page: 31 -->
 
@@ -875,9 +961,21 @@ Protocol:0X01
 ‹#›
 31
 
-![image](assets/computer-networks-042/image-042.jpeg)
 
-![image](assets/computer-networks-042/image-043.jpeg)
+
+
+
+ICMP消息由ICMP头标与ICMP数据组成，作为IP数据字段封装在IP报头之后。
+
+|字节偏移|字段|
+|---|---|
+|0|类型|
+|1|代码|
+|2～3|校验和|
+|4～n|数据区|
+头标共4字节。
+
+
 
 <!-- page: 32 -->
 
@@ -902,7 +1000,7 @@ ICMP的三大应用
 32
 ‹#›
 
-![image](assets/computer-networks-042/image-044.jpeg)
+
 
 <!-- page: 33 -->
 
@@ -913,7 +1011,7 @@ type=3的不同子类（code值不同）
 33
 ‹#›
 
-![image](assets/computer-networks-042/image-045.jpeg)
+
 
 <!-- page: 34 -->
 
@@ -934,9 +1032,29 @@ type=3的不同子类（code值不同）
 34
 ‹#›
 
-![image](assets/computer-networks-042/image-046.jpeg)
 
-![image](assets/computer-networks-042/image-047.png)
+
+
+
+|ICMP Message Types|消息类型|
+|---|---|
+|0|Echo Reply|
+|3|Destination Unreachable|
+|4|Source Quench|
+|5|Redirect/ Change Request|
+|8|Echo Request|
+|9|Router Advertisement|
+|10|Router Selection|
+|11|Time Exceeded|
+|12|Parameter Problem|
+|13|Timestamp Request|
+|14|Timestamp Reply|
+|15|Information Request|
+|16|Information Reply|
+|17|Address Mask Request|
+|18|Address Mask Reply|
+
+
 
 <!-- page: 35 -->
 
@@ -966,7 +1084,7 @@ D
 35
 ‹#›
 
-![image](assets/computer-networks-042/image-048.jpeg)
+
 
 <!-- page: 36 -->
 
@@ -979,7 +1097,7 @@ D
 36
 ‹#›
 
-![image](assets/computer-networks-042/image-049.jpeg)
+
 
 <!-- page: 37 -->
 
@@ -1004,7 +1122,7 @@ D
 37
 ‹#›
 
-![image](assets/computer-networks-042/image-050.jpeg)
+
 
 <!-- page: 38 -->
 
@@ -1019,7 +1137,7 @@ ARP — Address Resolution Protocol P362
 38
 ‹#›
 
-![image](assets/computer-networks-042/image-051.jpeg)
+
 
 <!-- page: 39 -->
 
@@ -1042,7 +1160,7 @@ ARP工作原理
 39
 ‹#›
 
-![image](assets/computer-networks-042/image-052.jpeg)
+
 
 <!-- page: 40 -->
 
@@ -1061,9 +1179,30 @@ ARP工作原理
 40
 ‹#›
 
-![image](assets/computer-networks-042/image-053.jpeg)
 
-![image](assets/computer-networks-042/image-054.jpeg)
+
+
+
+PC1（192.168.10.10）经交换机连接R1（192.168.10.1）及外部网络。所在网络192.168.10.0/24。
+
+命令：C:\Users\PC1> netstat -r
+省略部分输出。IPv4 Route Table / Active Routes:
+
+|Network Destination|Netmask|Gateway|Interface|Metric|
+|---|---|---|---|---|
+|0.0.0.0|0.0.0.0|192.168.10.1|192.168.10.10|25|
+|127.0.0.0|255.0.0.0|On-link|127.0.0.1|306|
+|127.0.0.1|255.255.255.255|On-link|127.0.0.1|306|
+|127.255.255.255|255.255.255.255|On-link|127.0.0.1|306|
+|192.168.10.0|255.255.255.0|On-link|192.168.10.10|281|
+|192.168.10.10|255.255.255.255|On-link|192.168.10.10|281|
+|192.168.10.255|255.255.255.255|On-link|192.168.10.10|281|
+|224.0.0.0|240.0.0.0|On-link|127.0.0.1|306|
+|224.0.0.0|240.0.0.0|On-link|192.168.10.10|281|
+|255.255.255.255|255.255.255.255|On-link|127.0.0.1|306|
+|255.255.255.255|255.255.255.255|On-link|192.168.10.10|281|
+
+
 
 <!-- page: 41 -->
 
@@ -1082,7 +1221,7 @@ ARP工作原理
 41
 ‹#›
 
-![image](assets/computer-networks-042/image-055.jpeg)
+
 
 <!-- page: 42 -->
 
@@ -1103,9 +1242,15 @@ target IP
 42
 ‹#›
 
-![image](assets/computer-networks-042/image-056.jpeg)
 
-![image](assets/computer-networks-042/image-057.jpeg)
+
+
+
+Ethernet II：PREAMBLE: 101010…1011；DEST MAC: FFFF.FFFF.FFFF；SRC MAC: 0002.4A87.0D92；TYPE: 0x806；DATA (VARIABLE LENGTH)；FCS: 0x0。图中上方字节位置标示0、4、8、14、19。
+
+ARP字段（位偏移0、8、16、31）：HARDWARE TYPE: 0x1；PROTOCOL TYPE: （图中未填）；HLEN: 0x6；PLEN: 0x4；OPCODE: 0x1；SOURCE MAC: 0002.4A87.0D92 (48 bits)；SOURCE IP (32 bits): 172.16.1.1；TARGET MAC: 0000.0000.0000 (48 bits)；TARGET IP: 172.16.1.1 (32 bits)。
+
+
 
 <!-- page: 43 -->
 
@@ -1132,9 +1277,19 @@ Stop!
 43
 ‹#›
 
-![image](assets/computer-networks-042/image-058.jpeg)
 
-![image](assets/computer-networks-042/image-059.jpeg)
+
+
+
+CS Network 192.32.65.0/24：Host 1（IP1=192.32.65.7，E1）、Host 2（IP2=192.32.65.5，E2）经Ethernet switch连Router的E3（192.32.65.1）。Router另一端E4（192.32.63.1）经交换机连接EE Network 192.32.63.0/24的Host 3（IP3=192.32.63.3，E5）和Host 4（IP4=192.32.63.8，E6）。
+
+|Frame|Source IP|Source Eth.|Destination IP|Destination Eth.|
+|---|---|---|---|---|
+|Host 1 to 2, on CS net|IP1|E1|IP2|E2|
+|Host 1 to 4, on CS net|IP1|E1|IP4|E3|
+|Host 1 to 4, on EE net|IP1|E4|IP4|E6|
+
+
 
 <!-- page: 44 -->
 
@@ -1153,7 +1308,7 @@ Stop!
 44
 ‹#›
 
-![image](assets/computer-networks-042/image-060.jpeg)
+
 
 <!-- page: 45 -->
 
@@ -1174,7 +1329,7 @@ ARP 欺骗、现象、根源和怎么办？
 45
 ‹#›
 
-![image](assets/computer-networks-042/image-061.jpeg)
+
 
 <!-- page: 46 -->
 
@@ -1204,18 +1359,55 @@ D
 46
 ‹#›
 
-![image](assets/computer-networks-042/image-062.jpeg)
+
 
 <!-- page: 47 -->
 
 47
 ‹#›
 
-![image](assets/computer-networks-042/image-063.jpeg)
 
-![image](assets/computer-networks-042/image-064.jpeg)
 
-![image](assets/computer-networks-042/image-065.jpeg)
+
+
+ARP请求（Request）：帧字段从左到右为先导、11、目的地址、源地址、类型、数据、校验和。
+Packet 10 arrived at 8:23:43.75；Packet size=42 bytes；Destination=ff:ff:ff:ff:ff:ff；Source=0:a0:24:ec:c1:b4；Ethertype=0806(ARP)。
+ARP数据：Hardware type=1；Protocol type=0800(IP)；Length of hardware address=6 bytes；Length of protocol address=4 bytes；Opcode 1 (ARP Request)；Sender's HD address=0:a0:24:ec:c1:b4；Sender's IP address=128.1.2.7；Target HD address=?；Target IP address=128.1.2.15。
+
+
+
+
+
+Wireshark ARP Request：
+Frame 104: 60 bytes on wire (480 bits), 60 bytes captured (480 bits)
+Ethernet II, Src: Cisco_67:8c:00 (00:12:44:67:8c:00), Dst: Broadcast
+- Destination: Broadcast (ff:ff:ff:ff:ff:ff)
+- Source: Cisco_67:8c:00 (00:12:44:67:8c:00)
+- Type: ARP (0x0806)
+- Trailer: 全零字节
+
+Address Resolution Protocol (request)
+- Hardware type: Ethernet (1)
+- Protocol type: IP (0x0800)
+- Hardware size: 6
+- Protocol size: 4
+- Opcode: request (1)
+- [Is gratuitous: False]
+- Sender MAC address: Cisco_67:8c:00 (00:12:44:67:8c:00)
+- Sender IP address: 202.38.254.254
+- Target MAC address: 00:00:00:00:00:00
+- Target IP address: 202.38.254.242
+
+可见的十六进制数据：
+```
+0000  ff ff ff ff ff ff 00 12 44 67 8c 00 08 06 00 01
+0010  08 00 06 04 00 01 00 12 44 67 8c 00 ca 26 fe fe
+0020  00 00 00 00 00 00 ca 26 fe f2 00 00 00 00 00 00
+0030  00 00 00 00 00 00 00 00 00 00 00 00
+```
+列表上方另有105、109号ARP广播记录。
+
+
 
 <!-- page: 48 -->
 
@@ -1246,7 +1438,7 @@ reply
 48
 ‹#›
 
-![image](assets/computer-networks-042/image-066.jpeg)
+
 
 <!-- page: 49 -->
 
@@ -1271,7 +1463,7 @@ reply
 49
 ‹#›
 
-![image](assets/computer-networks-042/image-067.jpeg)
+
 
 <!-- page: 50 -->
 
@@ -1294,7 +1486,7 @@ MAC地址对应的IP地址
 50
 ‹#›
 
-![image](assets/computer-networks-042/image-068.jpeg)
+
 
 <!-- page: 51 -->
 
@@ -1307,9 +1499,9 @@ DHCP：动态主机配置协议P364
 51
 ‹#›
 
-![image](assets/computer-networks-042/image-069.jpeg)
 
-![image](assets/computer-networks-042/image-070.png)
+
+DHCP中继示意：Newly-booted host looking for its IP address（刚启动、寻找IP地址的主机）在本地网络发送DHCP Discover packet (broadcast)。DHCP relay（DHCP中继）收到广播后，改为Unicast packet from DHCP relay to DHCP server，经Other networks（其它网络）、Router（路由器）转发至远端DHCP server（DHCP服务器）。
 
 <!-- page: 52 -->
 
@@ -1334,9 +1526,9 @@ DHCP Offers
 52
 ‹#›
 
-![image](assets/computer-networks-042/image-071.jpeg)
 
-![image](assets/computer-networks-042/image-072.jpeg)
+
+DHCP：Client Boots → Initialize State →（DHCP Discover）→ Select →（DHCP Request）→ Request →（DHCP Pack，图中标注如此）→ Bound。
 
 <!-- page: 53 -->
 
@@ -1355,9 +1547,9 @@ DHCP欺骗和耗竭攻击
 53
 ‹#›
 
-![image](assets/computer-networks-042/image-073.jpeg)
 
-![image](assets/computer-networks-042/image-074.png)
+
+DHCP安全示意图：恶意DHCP攻击者与客户端分别连接两台互联的接入交换机；合法DHCP服务器通过下方网络设备连接同一交换网络。恶意服务可能与合法服务同时存在，客户端应识别合法DHCP响应。
 
 <!-- page: 54 -->
 
@@ -1368,9 +1560,9 @@ DHCP欺骗和耗竭攻击
 54
 ‹#›
 
-![image](assets/computer-networks-042/image-075.jpeg)
 
-![image](assets/computer-networks-042/image-076.png)
+
+八个子网的路由拓扑：Router 1连接Subnet 1（A、B）、Subnet 2（J、K）、Subnet 3（F、G）、Subnet 4（M、N）。Router 2通过Subnet 4一侧的线路连接Router 1，经Subnet 5一侧线路连接Router 3。Router 3连接Subnet 5（P、Q）、Subnet 6（S、T）、Subnet 7（V、W）、Subnet 8（Y、Z）。图中Router 3上方有信封图标，表示待转发分组。
 
 <!-- page: 55 -->
 
@@ -1394,7 +1586,7 @@ DHCP欺骗和耗竭攻击
 55
 ‹#›
 
-![image](assets/computer-networks-042/image-077.jpeg)
+
 
 <!-- page: 56 -->
 
@@ -1403,7 +1595,7 @@ Thank you！
 56
 ‹#›
 
-![image](assets/computer-networks-042/image-078.jpeg)
+
 
 <!-- page: 57 -->
 
@@ -1424,7 +1616,7 @@ Thank you！
 57
 ‹#›
 
-![image](assets/computer-networks-042/image-079.jpeg)
+
 
 <!-- page: 58 -->
 
@@ -1447,7 +1639,7 @@ Thank you！
 58
 ‹#›
 
-![image](assets/computer-networks-042/image-080.jpeg)
+
 
 <!-- page: 59 -->
 
@@ -1470,7 +1662,7 @@ Thank you！
 59
 ‹#›
 
-![image](assets/computer-networks-042/image-081.jpeg)
+
 
 <!-- page: 60 -->
 
@@ -1495,7 +1687,7 @@ Thank you！
 60
 ‹#›
 
-![image](assets/computer-networks-042/image-082.jpeg)
+
 
 <!-- page: 61 -->
 
@@ -1516,4 +1708,4 @@ Thank you！
 61
 ‹#›
 
-![image](assets/computer-networks-042/image-083.jpeg)
+

@@ -304,7 +304,13 @@ P{Y>c
 
 1
 
-![image](assets/probability-theory-023/image-001.png)
+
+
+姓名____　学号____　学院____　专业班级____　座位号____
+（密封线内不答题）
+密封线
+
+
 
 <!-- page: 2 -->
 

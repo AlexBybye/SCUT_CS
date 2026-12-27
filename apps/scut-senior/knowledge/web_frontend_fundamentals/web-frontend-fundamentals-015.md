@@ -30,7 +30,17 @@ locator_type: slide
 ## CSS float 属性
 
 - 从正常的文件流中移出; 浮动元素下方的内容将会环绕它
-![image](assets/web-frontend-fundamentals-015/image-001.png)
+
+
+```css
+img.headericon {
+    float: right;    width: 130px;
+}
+```
+输出（Borat 为链接，右上图像宽130px，文字环绕）：
+Borat Sagdiyev (born July 30, 1972) is a fictional Kazakhstani journalist played by British-Jewish comedian Sacha Baron Cohen. He is the main character portrayed in the controversial and successful film Borat: Cultural Learnings of America for Make Benefit Glorious ...
+
+
 
 | 属性 | 描述 |
 |---|---|
@@ -40,7 +50,16 @@ locator_type: slide
 
 ## float元素图解
 
-![image](assets/web-frontend-fundamentals-015/image-002.png)
+
+
+页面中：
+- h1 内有 text。
+- 右侧浮动的虚线 div id="sidebar" 内独立三行 text、text、text，占据 h1 和第一个 p 右部。
+- 第一个 p 的左区：第一行 text、em；第二行 text、a、text；第三行 text。
+- 第二个 p：第一行 text、img；第二行 text、a。
+第二段位于浮动侧边栏下方。
+
+
 
 <!-- slide: 5 -->
 
@@ -48,7 +67,14 @@ locator_type: slide
 
 - 浮动的块元素必须要有width属性
   - 如果浮动元素的宽度没有指定, 它将会占用整个页面宽度. 这样, 就没有内容可以环绕它.
-![image](assets/web-frontend-fundamentals-015/image-003.png)
+
+
+- I am not floating, no width：未浮动、不指定宽度，青绿色块横跨容器。
+- I am floating right, no width：向右浮动、不指定宽度，红色块贴右并按文字宽度缩小。
+- I am not floating, 45% width：未浮动，宽45%，青绿色块靠左。
+- I am floating right, 45% width：向右浮动，宽45%，红色块靠右，与前一块同一行。
+
+
 
 <!-- slide: 6 -->
 
@@ -58,7 +84,19 @@ locator_type: slide
 |---|---|
 | clear | 不允许浮动的元素跟这个元素重叠;<br>可以是left, right, 或者none(默认) |
 
-![image](assets/web-frontend-fundamentals-015/image-004.png)
+
+
+```css
+p { background-color: fuchsia; }
+h2 { clear: right; background-color: yellow; }
+```
+输出：左侧fuchsia段落，右侧浮动Homestar Runner图像，标题清除右浮动，整行黄色背景并位于图像下方。
+
+Homestar Runner is a Flash animated Internet cartoon. It mixes surreal humour with references to 1980s and 1990s pop culture, notably video games, classic television and popular music.
+
+**My Homestar Runner Fan Site**
+
+
 
 <!-- slide: 7 -->
 
@@ -67,14 +105,45 @@ locator_type: slide
 - div#sidebar { float: right; }
 - p { clear: right; }
 - CSS
-![image](assets/web-frontend-fundamentals-015/image-005.png)
-![image](assets/web-frontend-fundamentals-015/image-006.png)
+
+
+页面中：
+- h1 内有 text。
+- 右侧浮动的虚线 div id="sidebar" 内独立三行 text、text、text，占据 h1 和第一个 p 右部。
+- 第一个 p 的左区：第一行 text、em；第二行 text、a、text；第三行 text。
+- 第二个 p：第一行 text、img；第二行 text、a。
+第二段位于浮动侧边栏下方。
+
+
+
+
+顶部 h1（内部 text）左侧，右上虚线框 div id="sidebar"（其中三行 text、text、text）。
+第一个 p 整块移到 sidebar 下方，横跨页面宽度，第一行 text、em、text、a，第二行 text。
+第二个 p 位于第一个下面，第一行 text、img，第二行 text、a。
+
+
 
 <!-- slide: 8 -->
 
 ## 常见的错误: 容器太短
 
-![image](assets/web-frontend-fundamentals-015/image-007.png)
+
+
+```html
+<p><img src="images/homestar_runner.png" alt="homestar runner" />
+  Homestar Runner is a Flash animated Internet cartoon.
+  It mixes surreal humour with ....</p>
+```
+```css
+p { border: 2px dashed black; }
+img { float: right; }
+```
+输出：Homestar Runner is a Flash animated Internet cartoon. It mixes surreal humour with ....
+右侧浮动图片高于文字段落，段落底部虚线边框不能包围图片。
+
+We want the p containing the image to extend downward so that its border encloses the entire image.
+
+
 - 我们想让p元素向下延伸, 使其边框能够完全包住整个图片
 
 <!-- slide: 9 -->
@@ -85,13 +154,39 @@ locator_type: slide
 |---|---|
 | overflow | 指明当一个元素的内容太大的时候该怎么做; 可以是auto, visible, hidden, scroll, 或者 inherit |
 
-![image](assets/web-frontend-fundamentals-015/image-008.png)
+
+
+```css
+p { border: 2px dashed black;
+    overflow: hidden; }
+```
+输出：Homestar Runner is a Flash animated Internet cartoon. It mixes surreal humour with ....
+右侧浮动图片被段落完整的黑色虚线边框包围。
+
+
 
 <!-- slide: 10 -->
 
 ## 多列布局
 
-![image](assets/web-frontend-fundamentals-015/image-009.png)
+
+
+```html
+<div>
+  <p>first paragraph</p>
+  <p>second paragraph</p>
+  <p>third paragraph</p>
+  Some other text that is important
+</div>
+```
+```css
+p { float: right; width: 20%; margin: 0.5em;
+    border: 2px solid black; }
+div { border: 3px dotted green; overflow: hidden; }
+```
+输出：绿色点线 div 容器包围四块内容，从左到右为 Some other text that is important、third paragraph、second paragraph、first paragraph，三个段落各有黑色实线边框。
+
+
 
 <!-- slide: 11 -->
 
@@ -137,7 +232,7 @@ locator_type: slide
 - top: 50px;
 - }
 - CSS
-![image](assets/web-frontend-fundamentals-015/image-010.png)
+页面自上而下为 div id="area1"、div id="area2"、p。另有 div id="menubar" 矩形浮在右上区域，跨越 area1 与 area2 的分界线，上部与 area1 重叠，下部与 area2 重叠。
 
 <!-- slide: 14 -->
 
@@ -147,7 +242,7 @@ locator_type: slide
 - 为了避免以absolute定位的元素参照其他元素的四角进行定位, 把用absolute 定位的元素封装在一个用 relative 定位的元素里面
 - #area2 { position: relative;}
 - CSS
-![image](assets/web-frontend-fundamentals-015/image-011.png)
+页面自上而下为 div id="area1"、div id="area2"、p。div id="menubar" 矩形位于 area2 内的右侧区域，不与 area1 或 p 重叠。
 
 <!-- slide: 15 -->
 
@@ -162,7 +257,7 @@ locator_type: slide
 - top: 50px;
 - }
 - CSS
-![image](assets/web-frontend-fundamentals-015/image-012.png)
+页面窗口显示顶端一块部分裁切的区域及两个 p 块；div id="menubar" 保持在右上区域，覆盖顶部区域下部和上方 p 区域右侧，不随下方 p 改变位置。
 
 <!-- slide: 16 -->
 
@@ -194,7 +289,7 @@ locator_type: slide
 
 - 可以是 top, middle, bottom, baseline (默认), sub, super, text-top, text-bottom, 或者长度值 或者 使用 %
   - baseline属性指的是与非悬挂字母的底部对齐
-![image](assets/web-frontend-fundamentals-015/image-013.png)
+图示单词 Type 的 baseline（基线）：水平线通过 T、y、p、e 的主体字形下沿，y、p 的下伸部分越过基线；箭头指向该水平线。
 
 | 属性 | 描述 |
 |---|---|
@@ -204,7 +299,23 @@ locator_type: slide
 
 ## vertical-align 例子
 
-![image](assets/web-frontend-fundamentals-015/image-014.png)
+
+
+```html
+<p style="background-color: yellow;">
+<span style="vertical-align: top; border: 1px solid red;">
+Don't be sad! Turn that frown
+<img src="images/sad.jpg" alt="sad" /> upside down!
+<img style="vertical-align: bottom" src="images/smiley.jpg" alt="smile" />
+Smiling burns calories, you know.
+<img style="vertical-align: middle" src="images/puppy.jpg" alt="puppy" />
+Anyway, look at this cute puppy; isn't he adorable!  So cheer up,
+and have a nice day.  The End.
+</span></p>
+```
+输出：黄色背景、红边框的跨行文本，sad、smiley 与 puppy 三个图像分别处于默认、bottom 和 middle 对齐位置；完整正文与上述代码同。
+
+
 
 <!-- slide: 20 -->
 
@@ -213,7 +324,16 @@ locator_type: slide
 - 即使 padding 和 margin 都是 0, 图片下面仍然有红色的空白
 - 这是因为图片垂直对齐于这个段落的基线(不同于底部)
 - 设定为 bottom 的 vertical-align 属性可以解决这个问题 (也可以把line-height 设为 0px)
-![image](assets/web-frontend-fundamentals-015/image-015.png)
+
+
+```html
+<p style="background-color: red; padding: 0px; margin: 0px">
+<img src="images/smiley.png" alt="smile" />
+</p>
+```
+输出：红色背景区域横跨容器，左侧为黄色笑脸图；图像下方仍可见窄红色区域，内外边距均设置为0px。
+
+
 
 <!-- slide: 21 -->
 
@@ -236,9 +356,21 @@ locator_type: slide
 
 ## display 属性
 
-![image](assets/web-frontend-fundamentals-015/image-017.png)
-![image](assets/web-frontend-fundamentals-015/image-018.png)
-![image](assets/web-frontend-fundamentals-015/image-019.png)
+display中inline-flex和flex区别
+
+
+display: flex 将对象作为弹性伸缩盒显示
+
+display: inline-flex 将对象作为内联块级弹性伸缩盒显示
+
+
+
+
+flex：父元素的尺寸不会跟随子元素尺寸动态调整，不设置时默认是100%
+
+inline-flex：则会使父元素尺寸跟随子元素们的尺寸动态调整
+
+
 
 <!-- slide: 23 -->
 
@@ -247,7 +379,25 @@ locator_type: slide
 - 列表和其它块元素可以以行内的方式显示
   - 从左到右在同一行上显示
   - 宽度由内容决定(块元素占据整个页面的宽度)
-![image](assets/web-frontend-fundamentals-015/image-020.png)
+
+
+```html
+<ul id="topmenu">
+  <li>Item 1</li>
+  <li>Item 2</li>
+  <li>Item 3</li>
+</ul>
+```
+```css
+#topmenu li {
+  display: inline;
+  border: 2px solid gray;
+  margin-right: 1em;
+}
+```
+输出：Item 1、Item 2、Item 3 横向排列，分别带灰色边框，右侧间距1em。
+
+
 
 <!-- slide: 24 -->
 
@@ -285,7 +435,15 @@ locator_type: slide
 - 当块元素在一个浮动元素下面
 - 时, 它会有偏移
 - 透明的png (IE 6.0)
-![image](assets/web-frontend-fundamentals-015/image-021.png)
+
+
+标准盒模型与旧IE盒模型对比：
+- 两个模型从外至内均为 Margin → Border → Padding → Content。
+- 上图（标准盒模型）蓝色width箭头只覆盖Content。
+- 下图（旧IE盒模型）相同width箭头跨越Content、Padding和Border，Content宽度相应更小。
+- 蓝色竖直虚线说明两模型标称width相同。
+
+
 
 <!-- slide: 27 -->
 
@@ -353,10 +511,18 @@ locator_type: slide
 
 ## 什么是设计?
 
-![image](assets/web-frontend-fundamentals-015/image-022.png)
-![image](assets/web-frontend-fundamentals-015/image-023.jpg)
-![image](assets/web-frontend-fundamentals-015/image-024.png)
-![image](assets/web-frontend-fundamentals-015/image-025.png)
+建筑设计示例：带有精细彩色马赛克图案的拱形天花板和立柱，装饰繁复。无文字标注。
+工业设计示例：由多层弧形金属灯罩构成的吊灯，以向下和反射方式分布暖色照明，简洁外形。
+服装设计示例：历史女装正背视图，收紧腰身的系带衣身和长裙；用于比较形式与使用者体验。
+
+
+twAitter beta 社交网站应用界面（用户界面设计示例）。
+顶部：account home、about、blog、contact、Logout (@ericwangqing)。
+左侧功能项：Account Home、Tweet Calendar、Scheduled Messages、Follow Management、Settings。
+主面板：chi2010 / CHI 2010；Followers: 277，Following: 163，Updates: 33；Bio: (none)；following。
+动态面板 ericwangqing，refresh；chi2010 New this year! #chi2010 Super Early Bird Registration, 10% off Early Bird, by Dec 31. http://www.chi2010.org/attendi...；8:44 PM Dec 9th from web。
+
+
 - 设计是关于我们想要什么, 而不是如何得到
 
 <!-- slide: 33 -->
@@ -375,7 +541,18 @@ locator_type: slide
 - 3) 与用户测试这个原型是否有效, 如何有效或者无效.
 - 4) 迭代进行原型设计和测试, 重复第2和第3步.
 - 5) 根据你的最佳解决方法, 得出一个严密的用户研究(可选, 但推荐)
-![image](assets/web-frontend-fundamentals-015/image-026.png)
+
+
+(Optional, but recommended)
+以用户为中心设计流程：
+1. Problem Identification and End-User Research
+2. Prototyping
+3. User Testing
+4. Iterative Prototyping（2与3之间循环，原型与用户测试反复迭代）
+5. User Study of Solution
+整条流程由左向右。
+
+
 
 <!-- slide: 35 -->
 
@@ -458,5 +635,14 @@ locator_type: slide
 
 <!-- slide: 41 -->
 
-![image](assets/web-frontend-fundamentals-015/image-027.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - 谢谢!

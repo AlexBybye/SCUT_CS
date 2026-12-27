@@ -519,7 +519,27 @@ locator_type: slide
 
 ## 归结原理
 
-![image](assets/artificial-intelligence-intro-012/image-001.png)
+
+
+- 在谓词逻辑中，由于子句中含有变元，所以不能像命题逻辑那样直接消去互补文字，而需要先用最一般合一对变元进行代换，然后才能进行归结。
+- 例如，设有两个子句
+
+$$C_1=P(x)\lor Q(x),\qquad C_2=\neg P(a)\lor R(y)$$
+
+由于 $P(x)$ 与 $P(a)$ 不同，所以 $C_1$ 与 $C_2$ 不能直接进行归结。但是若用最一般合一
+
+$$\sigma=\{a/x\}$$
+
+对两个子句分别进行代换：
+
+$$C_1\sigma=P(a)\lor Q(a)$$
+$$C_2\sigma=\neg P(a)\lor R(y)$$
+
+就可对它们进行归结，得到归结式：
+
+$$Q(a)\lor R(y)$$
+
+
 - <number>
 
 <!-- slide: 42 -->
@@ -589,7 +609,17 @@ locator_type: slide
 
 <!-- slide: 46 -->
 
-![image](assets/artificial-intelligence-intro-012/image-002.png)
+
+
+**求解的步骤：**
+
+1. 把已知前提用谓词公式表示出来，并且化为相应的子句集。设该子句集为 S。
+2. 把待求解的问题也用谓词公式表示出来，然后把它否定并与谓词 Answer 构成析取式。Answer 是一个为了求解问题而专设的谓词，其变元必须与问题公式的变元完全一致。
+3. 把第2步所得析取式化为子句集，并把该子句集并入子句集 S 中，得到子句集 S′。
+4. 对 S′ 应用归结原理进行归结。
+5. 若得到归结式 Answer，则答案就在 Answer 中。
+
+
 - <number>
 - 应用归结原理求解问题
 
@@ -597,14 +627,53 @@ locator_type: slide
 
 ## 应用归结原理求解问题的例子(1)
 
-![image](assets/artificial-intelligence-intro-012/image-003.png)
+
+
+**例。** 设 A,B,C 三人中有人从不说真话，也有人从不说假话。某人向这三人分别提出同一个问题：谁是说谎者？A 答：“B 和 C 都是说谎者”；B 答：“A 和 C 都是说谎者”；C 答：“A 和 B 中至少有一个是说谎者”。求谁是老实人，谁是说谎者？
+
+解：设用 $T(x)$ 表示 x 说真话。
+
+如果 A 说的是真话，则
+$$T(A)\to\neg T(B)\land\neg T(C)$$
+如果 A 说的是假话，则
+$$\neg T(A)\to T(B)\lor T(C)$$
+对 B 和 C 说的话作相同处理，可得：
+$$\begin{aligned}T(B)&\to\neg T(A)\land\neg T(C)\\\neg T(B)&\to T(A)\lor T(C)\\T(C)&\to\neg T(A)\lor\neg T(B)\\\neg T(C)&\to T(A)\land T(B).\end{aligned}$$
+
+
 - <number>
 
 <!-- slide: 48 -->
 
 ## 应用归结原理求解问题的例子(2)
 
-![image](assets/artificial-intelligence-intro-012/image-004.png)
+
+
+把上述公式化成子句集，得到 S：
+
+$$(1)\ \neg T(A)\lor\neg T(B)$$
+$$(2)\ \neg T(A)\lor\neg T(C)$$
+$$(3)\ T(C)\lor T(A)\lor T(B)$$
+$$(4)\ \neg T(B)\lor\neg T(C)$$
+$$(5)\ \neg T(C)\lor\neg T(A)\lor\neg T(B)$$
+$$(6)\ T(A)\lor T(C)$$
+$$(7)\ T(B)\lor T(C)$$
+
+求谁是老实人。把 $\neg T(x)\lor Answer(x)$ 并入 S 得到 $S_1$，即 $S_1$ 比 S 多一个子句：
+
+$$(8)\ \neg T(x)\lor Answer(x)$$
+
+应用归结原理对 $S_1$ 进行归结：
+
+| 步骤 | 归结式 | 来源 |
+|---|---|---|
+| (9) | $\neg T(A)\lor T(C)$ | (1) 和 (7) 归结 |
+| (10) | $T(C)$ | (6) 和 (9) 归结 |
+| (11) | $Answer(C)$ | (8) 和 (10) 归结 |
+
+所以 C 是老实人，即 C 从不说假话。
+
+
 - <number>
 
 <!-- slide: 49 -->

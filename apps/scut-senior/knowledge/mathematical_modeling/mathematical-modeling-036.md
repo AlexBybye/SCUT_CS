@@ -12,23 +12,23 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/mathematical-modeling-036/image-001.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 1
 - 数学建模与实验
-![image](assets/mathematical-modeling-036/image-002.png)
-![image](assets/mathematical-modeling-036/image-003.png)
-![image](assets/mathematical-modeling-036/image-004.jpg)
-![image](assets/mathematical-modeling-036/image-005.png)
-![image](assets/mathematical-modeling-036/image-006.jpg)
-![image](assets/mathematical-modeling-036/image-007.png)
-![image](assets/mathematical-modeling-036/image-008.jpg)
+
+
+校园石刻：励学。
+
+
+
+
 - 第二章 初等模型
 
 <!-- slide: 2 -->
 
 - 2
 - 第二章 初等模型
-![image](assets/mathematical-modeling-036/image-009.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1   公平的席位分配
 - 2.2  双层玻璃窗的功效
 - 2.3  核武器竞赛
@@ -36,7 +36,7 @@ locator_type: slide
 <!-- slide: 3 -->
 
 - 3
-![image](assets/mathematical-modeling-036/image-010.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 问题
 - 1、三个系学生共200名（甲系100，乙系60，丙系40），代表会议共20席，按比例分配，三个系分别为10，6，4席。
@@ -50,7 +50,7 @@ locator_type: slide
 <!-- slide: 4 -->
 
 - 4
-![image](assets/mathematical-modeling-036/image-011.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 问题
 - 1、三个系学生共200名（甲系100，乙系60，丙系40），代表会议共20席，按比例分配，三个系分别为10，6，4席。
@@ -74,7 +74,7 @@ locator_type: slide
 <!-- slide: 5 -->
 
 - 5
-![image](assets/mathematical-modeling-036/image-012.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 问题
 - 1、三个系学生共200名（甲系100，乙系60，丙系40），代表会议共20席，按比例分配，三个系分别为10，6，4席。
@@ -104,7 +104,7 @@ locator_type: slide
 <!-- slide: 6 -->
 
 - 6
-![image](assets/mathematical-modeling-036/image-013.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 分配不公
 - 原因：
@@ -133,7 +133,7 @@ locator_type: slide
 
 <!-- slide: 7 -->
 
-![image](assets/mathematical-modeling-036/image-014.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 模型构造
 - 1、确立衡量公平分配席位的指标
@@ -150,7 +150,7 @@ locator_type: slide
 
 <!-- slide: 8 -->
 
-![image](assets/mathematical-modeling-036/image-015.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 模型构造
 - 1、确立衡量公平分配席位的指标
@@ -166,7 +166,7 @@ locator_type: slide
 
 <!-- slide: 9 -->
 
-![image](assets/mathematical-modeling-036/image-016.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 模型构造
 - 2、确定分配方案
@@ -179,7 +179,7 @@ locator_type: slide
 
 <!-- slide: 10 -->
 
-![image](assets/mathematical-modeling-036/image-017.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 模型求解
 - 2、确定分配方案
@@ -198,7 +198,7 @@ locator_type: slide
 
 <!-- slide: 11 -->
 
-![image](assets/mathematical-modeling-036/image-018.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 模型求解
 - 2、确定分配方案
@@ -217,7 +217,7 @@ locator_type: slide
 
 <!-- slide: 12 -->
 
-![image](assets/mathematical-modeling-036/image-019.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 模型求解
 - 2、确定分配方案
@@ -231,7 +231,7 @@ locator_type: slide
 
 <!-- slide: 13 -->
 
-![image](assets/mathematical-modeling-036/image-020.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 模型求解
 - 13
@@ -250,7 +250,7 @@ locator_type: slide
 
 <!-- slide: 14 -->
 
-![image](assets/mathematical-modeling-036/image-021.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 模型分析
 - 3、席位分配的理想化准则?
@@ -263,7 +263,7 @@ locator_type: slide
 
 <!-- slide: 15 -->
 
-![image](assets/mathematical-modeling-036/image-022.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.1 公平的席位分配
 - 模型分析
 - 3、席位分配的理想化准则?
@@ -283,7 +283,7 @@ locator_type: slide
 <!-- slide: 16 -->
 
 - 16
-![image](assets/mathematical-modeling-036/image-023.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.2 双层玻璃窗的功效
 - 问题
 - 双层玻璃窗与同样多材料的单层玻璃窗相比，减少多少热量损失?
@@ -305,7 +305,7 @@ locator_type: slide
 <!-- slide: 17 -->
 
 - 17
-![image](assets/mathematical-modeling-036/image-024.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.2 双层玻璃窗的功效
 - 记双层玻璃窗传导的热量Q1
 - Ta~内层玻璃的外侧温度
@@ -324,7 +324,7 @@ locator_type: slide
 <!-- slide: 18 -->
 
 - 18
-![image](assets/mathematical-modeling-036/image-025.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.2 双层玻璃窗的功效
 - 记单层玻璃窗传导的热量Q2
 - 建模
@@ -338,7 +338,7 @@ locator_type: slide
 <!-- slide: 19 -->
 
 - 19
-![image](assets/mathematical-modeling-036/image-026.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.2 双层玻璃窗的功效
 - 模型应用
 - 取 h=l/d=4,  则 Q1/Q2=0.03
@@ -350,7 +350,7 @@ locator_type: slide
 <!-- slide: 20 -->
 
 - 20
-![image](assets/mathematical-modeling-036/image-027.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.3 核武器竞赛
 - 背景
 - 冷战时期，保证在遭到突然袭击后仍能有足够的导弹幸存下来，以便给进攻者以“致命打击”。
@@ -362,7 +362,7 @@ locator_type: slide
 <!-- slide: 21 -->
 
 - 21
-![image](assets/mathematical-modeling-036/image-028.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.3 核武器竞赛
 - 假定双方采取如下的核威慑策略（以双方的核导弹数量为对象，描述双方核军备的大小）：
 - 模型假设
@@ -374,7 +374,7 @@ locator_type: slide
 <!-- slide: 22 -->
 
 - 22
-![image](assets/mathematical-modeling-036/image-029.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.3 核武器竞赛
 - 设：甲方核武数 x ，乙方核武数 y，对甲而言，甲的核武数目要超过某个“安全限”才能保证安全，这个安全限与乙的核武器数量y有关，且随着y的增大而增大。乙亦如此。
 - 模型假设
@@ -421,7 +421,7 @@ locator_type: slide
 - 安全区
 - P~平衡点(双方最少导弹数)
 - 乙安全线
-![image](assets/mathematical-modeling-036/image-030.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.3 核武器竞赛
 
 <!-- slide: 24 -->
@@ -443,7 +443,7 @@ locator_type: slide
 - y= y0+(1-s)x
 - y=y0/s
 - y=y0/s2
-![image](assets/mathematical-modeling-036/image-031.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.3 核武器竞赛
 
 <!-- slide: 25 -->
@@ -468,5 +468,5 @@ locator_type: slide
 - x=y
 - x=2y
 - y<x<2y,
-![image](assets/mathematical-modeling-036/image-032.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2.3 核武器竞赛

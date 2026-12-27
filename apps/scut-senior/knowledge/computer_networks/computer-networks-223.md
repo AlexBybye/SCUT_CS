@@ -10,4 +10,9 @@ locator_type: none
 
 # TCP、IP结构及其协议分布
 
-![page-001.png](assets/computer-networks-223/page-001.png)
+
+
+主机H1—网络N1—路由器R—网络N2—主机H2。两端主机的TCP/IP体系结构包括应用层、运输层、网际层、网络接口层；中间路由器R仅包括网际层与网络接口层。
+协议举例：应用层 HTTP、SMTP、DNS、RTP等；运输层 TCP、UDP；网际层 IP；网络接口层有网络接口1、网络接口2、…、网络接口n。
+
+

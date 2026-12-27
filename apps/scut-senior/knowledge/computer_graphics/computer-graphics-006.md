@@ -18,7 +18,7 @@ locator_type: page
 Email: chhxian@scut.edu.cn
 华南理工大学计算机科学与工程学院
 
-![image](assets/computer-graphics-006/image-001.png)
+
 
 <!-- page: 2 -->
 
@@ -31,9 +31,9 @@ Email: chhxian@scut.edu.cn
 • 办公室：B3-202-2
 • 课程QQ群（见二维码）
 
-![image](assets/computer-graphics-006/image-002.png)
 
-![image](assets/computer-graphics-006/image-003.png)
+
+课程QQ交流群：2025计算机图形学@SCUT；群号：134660465。
 
 <!-- page: 3 -->
 
@@ -56,7 +56,7 @@ Email: chhxian@scut.edu.cn
 
 3
 
-![image](assets/computer-graphics-006/image-004.png)
+
 
 <!-- page: 4 -->
 
@@ -77,7 +77,7 @@ Email: chhxian@scut.edu.cn
 
 4
 
-![image](assets/computer-graphics-006/image-005.png)
+
 
 <!-- page: 5 -->
 
@@ -101,11 +101,15 @@ Email: chhxian@scut.edu.cn
 
 5
 
-![image](assets/computer-graphics-006/image-006.png)
 
-![image](assets/computer-graphics-006/image-007.png)
 
-![image](assets/computer-graphics-006/image-008.jpeg)
+![image](../_visuals/d1e5ab887ccc152b5b25c2e896e460814541fc33723959ba603e5fdcf78dbea9.png)
+
+汉字“你”的光栅化像素字形示例：黑色背景上的方形网格，白色像素格构成离散文字笔画。
+
+
+
+栅格画线示意：从左下角红点 $(3,3)$ 到右上角红点 $(15,7)$。图中红色像素块呈连续的六级阶梯，各级由两个水平相邻红色像素格组成；用于说明连续线段在离散栅格中的阶梯化表示。
 
 <!-- page: 6 -->
 
@@ -119,9 +123,9 @@ Email: chhxian@scut.edu.cn
 
 到直线距离最小的点
 
-![image](assets/computer-graphics-006/image-009.png)
 
-![image](assets/computer-graphics-006/image-010.jpeg)
+
+Windows 7（Windows 7 系统显示画面）。
 
 <!-- page: 7 -->
 
@@ -138,7 +142,7 @@ Email: chhxian@scut.edu.cn
 𝑥𝑠
 𝑥𝑒
 
-![image](assets/computer-graphics-006/image-011.png)
+
 
 <!-- page: 8 -->
 
@@ -157,7 +161,7 @@ y = x
 
 8
 
-![image](assets/computer-graphics-006/image-012.png)
+
 
 <!-- page: 9 -->
 
@@ -180,7 +184,7 @@ y = x
 
 where 𝑟𝑜𝑢𝑛𝑑(𝑦𝑖) is the integer nearest to 𝑦𝑖
 
-![image](assets/computer-graphics-006/image-013.png)
+
 
 <!-- page: 10 -->
 
@@ -192,7 +196,7 @@ where 𝑟𝑜𝑢𝑛𝑑(𝑦𝑖) is the integer nearest to 𝑦𝑖
 
 值Floor(𝑦𝑖+ 0.5)
 
-![image](assets/computer-graphics-006/image-014.png)
+
 
 <!-- page: 11 -->
 
@@ -210,7 +214,7 @@ y = 0.6𝑥+ 0.4, 𝑥= 1,2,3,4,5,6
 
 11
 
-![image](assets/computer-graphics-006/image-015.png)
+
 
 <!-- page: 12 -->
 
@@ -240,7 +244,7 @@ y = 0.6𝑥+ 0.4, 𝑥= 1,2,3,4,5,6
 
 (𝑥𝑖+ 1, 𝑦𝑖+ 𝑚)
 
-![image](assets/computer-graphics-006/image-016.png)
+
 
 <!-- page: 13 -->
 
@@ -278,9 +282,9 @@ glEnd();
 
 }
 
-![image](assets/computer-graphics-006/image-017.png)
 
-![image](assets/computer-graphics-006/image-018.png)
+
+**DDA画线算法伪代码**
 
 <!-- page: 14 -->
 
@@ -301,7 +305,7 @@ y = 0.6𝑥+ 0.4, 𝑥= 1,2,3,4,5,6
 
 14
 
-![image](assets/computer-graphics-006/image-019.png)
+
 
 <!-- page: 15 -->
 
@@ -313,7 +317,7 @@ y = 0.6𝑥+ 0.4, 𝑥= 1,2,3,4,5,6
 
 斜率绝对值大于1时, 每次y坐标增加1
 
-![image](assets/computer-graphics-006/image-020.png)
+
 
 <!-- page: 16 -->
 
@@ -345,7 +349,7 @@ y = 0.6𝑥+ 0.4, 𝑥= 1,2,3,4,5,6
 
 (𝑥𝑖, 𝑦𝑖+ 0.5 )
 
-![image](assets/computer-graphics-006/image-021.png)
+
 
 <!-- page: 17 -->
 
@@ -366,7 +370,7 @@ y = 0.6𝑥+ 0.4, 𝑥= 1,2,3,4,5,6
 
 (𝑥0, 𝑦0)
 
-![image](assets/computer-graphics-006/image-022.png)
+
 
 <!-- page: 18 -->
 
@@ -392,7 +396,7 @@ Bresenham的观察:缩小可选点范围
 
 ( ǉ𝑥𝑖+ 1, ǉ𝑦𝑖)
 
-![image](assets/computer-graphics-006/image-023.png)
+
 
 <!-- page: 19 -->
 
@@ -415,7 +419,7 @@ Bresenham的观察:缩小可选点范围
 
 ( ǉ𝑥𝑖+ 1, ǉ𝑦𝑖)
 
-![image](assets/computer-graphics-006/image-024.png)
+
 
 <!-- page: 20 -->
 
@@ -448,7 +452,7 @@ d𝑢𝑝𝑝𝑒𝑟
 
 3）𝑑𝑙𝑜𝑤𝑒𝑟−𝑑𝑢𝑝𝑝𝑒𝑟= 0 可任取，如取右边点。
 
-![image](assets/computer-graphics-006/image-025.png)
+
 
 <!-- page: 21 -->
 
@@ -483,7 +487,7 @@ d𝑢𝑝𝑝𝑒𝑟
 Δ𝑥= 𝑥1 −𝑥0, Δ𝑦= y1 −𝑦0, 𝑚= Δ𝑦/Δ𝑥
 c = (2𝐵−1)Δ𝑥+ 2Δ𝑦
 
-![image](assets/computer-graphics-006/image-026.png)
+
 
 <!-- page: 22 -->
 
@@ -507,7 +511,7 @@ d𝑢𝑝𝑝𝑒𝑟
 
 𝑑𝑙𝑜𝑤𝑒𝑟
 
-![image](assets/computer-graphics-006/image-027.png)
+
 
 <!-- page: 23 -->
 
@@ -540,7 +544,7 @@ d𝑢𝑝𝑝𝑒𝑟
 
 (𝑥0, ǉ𝑦0)：ǉ𝑦0 =
 
-![image](assets/computer-graphics-006/image-028.png)
+
 
 <!-- page: 24 -->
 
@@ -572,7 +576,7 @@ d𝑢𝑝𝑝𝑒𝑟
 
 𝑝𝑖= 2Δ𝑦𝑥𝑖−2Δ𝑥ǉ𝑦𝑖+ +(2𝐵−1)Δ𝑥+ 2Δ𝑦
 
-![image](assets/computer-graphics-006/image-029.png)
+
 
 <!-- page: 25 -->
 
@@ -594,7 +598,7 @@ Bresenham算法框架
 
 3)重复2)直到𝑥𝑖等于右端点x坐标
 
-![image](assets/computer-graphics-006/image-030.png)
+
 
 <!-- page: 26 -->
 
@@ -616,7 +620,7 @@ Bresenham算法框架
 
 2     3     4     5     6     7     8
 
-![image](assets/computer-graphics-006/image-031.png)
+
 
 <!-- page: 27 -->
 
@@ -669,7 +673,7 @@ pi+1 = pi + 2Δ𝑦
 pi+1 = pi + 2Δ𝑦−2Δ𝑥
 注：
 
-![image](assets/computer-graphics-006/image-032.png)
+
 
 <!-- page: 28 -->
 
@@ -691,7 +695,7 @@ temp = x0;  x0 = x1; x1 = temp;
 temp = y0;  y0 = y1; y1 = temp;
 }
 
-![image](assets/computer-graphics-006/image-033.png)
+
 
 <!-- page: 29 -->
 
@@ -719,7 +723,7 @@ glEnd()
 
 // Draw the upper right pixel
 
-![image](assets/computer-graphics-006/image-034.png)
+
 
 <!-- page: 30 -->
 
@@ -750,7 +754,7 @@ glEnd()
 
 (𝑥0, 𝑦0)
 
-![image](assets/computer-graphics-006/image-035.png)
+
 
 <!-- page: 31 -->
 
@@ -770,7 +774,7 @@ glEnd()
 (𝑥1, 𝑦1)
 (𝑥0, 𝑦0)
 
-![image](assets/computer-graphics-006/image-036.png)
+
 
 <!-- page: 32 -->
 
@@ -784,7 +788,7 @@ Other problems
 
 Line pattern and thickness?
 
-![image](assets/computer-graphics-006/image-037.png)
+
 
 <!-- page: 33 -->
 
@@ -802,11 +806,15 @@ Antialiasing(走样与反走样)
 
 走样”。
 
-![image](assets/computer-graphics-006/image-038.png)
 
-![image](assets/computer-graphics-006/image-039.jpeg)
 
-![image](assets/computer-graphics-006/image-040.jpeg)
+![image](../_visuals/13963dbd2877fda0d906e68b420a970164d969792f91b17f8fbd550aa1d9db64.jpg)
+
+人脸局部光栅图的放大示例：皮肤、鼻子、嘴角及轮廓边缘由清晰可见的小方形像素呈现。
+
+
+
+栅格画线示意：从左下角红点 $(3,3)$ 到右上角红点 $(15,7)$。图中红色像素块呈连续的六级阶梯，各级由两个水平相邻红色像素格组成；用于说明连续线段在离散栅格中的阶梯化表示。
 
 <!-- page: 34 -->
 
@@ -825,9 +833,9 @@ Dr. Jack Elton Bresenham
 
 34
 
-![image](assets/computer-graphics-006/image-041.png)
 
-![image](assets/computer-graphics-006/image-042.jpeg)
+
+
 
 <!-- page: 35 -->
 
@@ -853,7 +861,7 @@ fill algorithm)
 
 35
 
-![image](assets/computer-graphics-006/image-043.png)
+
 
 <!-- page: 36 -->
 
@@ -881,7 +889,7 @@ fill algorithm)
 
 36
 
-![image](assets/computer-graphics-006/image-044.png)
+
 
 <!-- page: 37 -->
 
@@ -897,11 +905,19 @@ fill algorithm)
 
 37
 
-![image](assets/computer-graphics-006/image-045.png)
 
-![image](assets/computer-graphics-006/image-046.jpeg)
 
-![image](assets/computer-graphics-006/image-047.jpeg)
+![image](../_visuals/65d5daa1b1b2aeae77a709c835abeee0c930f2534b743e7f446e211ff6b3ae61.jpg)
+
+三维角色模型的线框图：同一企鹅形机器人，左为正视、右为侧视。蓝色网格描绘头颅、身体、手脚以及内部/外壳曲面结构。
+
+
+
+![image](../_visuals/921fa6f62619fac47f2d44e24e030f903ade516551f35731dc0d3a605bf80f7b.jpg)
+
+对应企鹅形机器人三维模型的着色渲染：白色外壳、黑色面板、黄色嘴、白色眼睛、绿色装饰，展示从网格结构转至最终外观。
+
+
 
 <!-- page: 38 -->
 
@@ -909,9 +925,21 @@ fill algorithm)
 
 38
 
-![image](assets/computer-graphics-006/image-048.png)
 
-![image](assets/computer-graphics-006/image-049.jpeg)
+
+
+
+**Hair Meshes**
+
+Cem Yuksel — Cyber Radiance
+
+Scott Schaefer — Texas A&M University
+
+John Keyser — Texas A&M University
+
+SIGGRAPH Asia 2009
+
+
 
 <!-- page: 39 -->
 
@@ -929,7 +957,7 @@ fill algorithm)
 
 39
 
-![image](assets/computer-graphics-006/image-050.png)
+
 
 <!-- page: 40 -->
 
@@ -954,7 +982,7 @@ fill algorithm)
 
 40
 
-![image](assets/computer-graphics-006/image-051.png)
+
 
 <!-- page: 41 -->
 
@@ -977,7 +1005,7 @@ buffer)表示图形
 
 41
 
-![image](assets/computer-graphics-006/image-052.png)
+
 
 <!-- page: 42 -->
 
@@ -994,7 +1022,7 @@ buffer)表示图形
 
 42
 
-![image](assets/computer-graphics-006/image-053.png)
+
 
 <!-- page: 43 -->
 
@@ -1014,7 +1042,7 @@ buffer)表示图形
 
 43
 
-![image](assets/computer-graphics-006/image-054.png)
+
 
 <!-- page: 44 -->
 
@@ -1035,7 +1063,7 @@ Agenda
 
 44
 
-![image](assets/computer-graphics-006/image-055.png)
+
 
 <!-- page: 45 -->
 
@@ -1046,7 +1074,7 @@ Agenda
 
 45
 
-![image](assets/computer-graphics-006/image-056.png)
+
 
 <!-- page: 46 -->
 
@@ -1059,7 +1087,7 @@ Agenda
 
 46
 
-![image](assets/computer-graphics-006/image-057.png)
+
 
 <!-- page: 47 -->
 
@@ -1081,7 +1109,7 @@ Agenda
 
 47
 
-![image](assets/computer-graphics-006/image-058.png)
+
 
 <!-- page: 48 -->
 
@@ -1092,7 +1120,7 @@ Agenda
 
 48
 
-![image](assets/computer-graphics-006/image-059.png)
+
 
 <!-- page: 49 -->
 
@@ -1103,7 +1131,7 @@ Agenda
 
 49
 
-![image](assets/computer-graphics-006/image-060.png)
+
 
 <!-- page: 50 -->
 
@@ -1119,7 +1147,7 @@ Agenda
 
 50
 
-![image](assets/computer-graphics-006/image-061.png)
+
 
 <!-- page: 51 -->
 
@@ -1137,7 +1165,7 @@ Paint brush: Fill with color
 
 51
 
-![image](assets/computer-graphics-006/image-062.png)
+
 
 <!-- page: 52 -->
 
@@ -1162,7 +1190,7 @@ format, GLenum type, GLvoid * data）;
 
 52
 
-![image](assets/computer-graphics-006/image-063.png)
+
 
 <!-- page: 53 -->
 
@@ -1180,7 +1208,7 @@ Paint brush: Fill with color
 
 53
 
-![image](assets/computer-graphics-006/image-064.png)
+
 
 <!-- page: 54 -->
 
@@ -1210,7 +1238,7 @@ Fill_Boundary_4Connnected(x+1, y, G0, G1)；
 
 54
 
-![image](assets/computer-graphics-006/image-065.png)
+
 
 <!-- page: 55 -->
 
@@ -1232,7 +1260,7 @@ Agenda
 
 55
 
-![image](assets/computer-graphics-006/image-066.png)
+
 
 <!-- page: 56 -->
 
@@ -1262,7 +1290,7 @@ conversion)
 
 56
 
-![image](assets/computer-graphics-006/image-067.png)
+
 
 <!-- page: 57 -->
 
@@ -1270,13 +1298,25 @@ conversion)
 
 57
 
-![image](assets/computer-graphics-006/image-068.png)
 
-![image](assets/computer-graphics-006/image-069.png)
 
-![image](assets/computer-graphics-006/image-070.png)
+![image](../_visuals/24e2d7d3ed0a9baa49d7955b62820e3e0483c0a7875cac7ce79fa911f6069850.png)
 
-![image](assets/computer-graphics-006/image-071.png)
+大型猫科动物的三维线框模型，黑色背景上白色密集网格构成头部、躯干、四肢和尾部。
+
+
+
+![image](../_visuals/6451ffab9bb483fd1989edafa13e682ce1c504358ef3644be9413ef0a22fbe13.png)
+
+同一大型猫科动物模型的橙棕色表面着色视图，保留多边形网格轮廓，可见头、颈、四肢、爪和尾部的不同局部面片。
+
+
+
+![image](../_visuals/8582adab8d8fd1853293b0b9ca91ebfda3fb9aad4be34965a62cde709d093bf0.png)
+
+汉字“龙”的光栅/轮廓表示：左为黑色填充字形，右为同一轮廓的坐标图，轴刻度约 0 至 400，左上标 C，虚线矩形标出局部区域。
+
+
 
 <!-- page: 58 -->
 
@@ -1298,7 +1338,7 @@ conversion)
 
 58
 
-![image](assets/computer-graphics-006/image-072.png)
+
 
 <!-- page: 59 -->
 
@@ -1308,7 +1348,7 @@ conversion)
 
 59
 
-![image](assets/computer-graphics-006/image-073.png)
+
 
 <!-- page: 60 -->
 
@@ -1329,7 +1369,7 @@ setpixel(framebuffer, x, y, background_color)
 
 60
 
-![image](assets/computer-graphics-006/image-074.png)
+
 
 <!-- page: 61 -->
 
@@ -1341,7 +1381,7 @@ setpixel(framebuffer, x, y, background_color)
 
 61
 
-![image](assets/computer-graphics-006/image-075.png)
+
 
 <!-- page: 62 -->
 
@@ -1379,7 +1419,7 @@ P5
 
 62
 
-![image](assets/computer-graphics-006/image-076.png)
+
 
 <!-- page: 63 -->
 
@@ -1408,7 +1448,7 @@ P5
 
 63
 
-![image](assets/computer-graphics-006/image-077.png)
+
 
 <!-- page: 64 -->
 
@@ -1434,7 +1474,7 @@ Brute-force scan-line算法
 
 64
 
-![image](assets/computer-graphics-006/image-078.png)
+
 
 <!-- page: 65 -->
 
@@ -1474,7 +1514,7 @@ P5
 
 65
 
-![image](assets/computer-graphics-006/image-079.png)
+
 
 <!-- page: 66 -->
 
@@ -1498,7 +1538,11 @@ P5
 
 66
 
-![image](assets/computer-graphics-006/image-080.png)
+![image](../_visuals/05ec13bec4b822234a8c20309ab0cff98e4c3c479965ae1908dfab27e79a87bc.png)
+
+凹多边形扫描转换示意：两条蓝色水平边界之间是绿色扫描带，扫描带与多边形内部相交的三个部分填充为红色，其余保持绿色。
+
+
 
 <!-- page: 67 -->
 
@@ -1510,9 +1554,9 @@ P5
 
 67
 
-![image](assets/computer-graphics-006/image-081.png)
 
-![image](assets/computer-graphics-006/image-082.png)
+
+同一凹多边形的单条扫描线从左至右与边界交于六点，依次编号 1、2、3、4、5、6。红色内部填充区间为 (1,2)、(3,4)、(5,6)；其余为绿色外部区间。
 
 <!-- page: 68 -->
 
@@ -1538,9 +1582,9 @@ P5
 
 68
 
-![image](assets/computer-graphics-006/image-083.png)
 
-![image](assets/computer-graphics-006/image-084.png)
+
+同一凹多边形的单条扫描线从左至右与边界交于六点，依次编号 1、2、3、4、5、6。红色内部填充区间为 (1,2)、(3,4)、(5,6)；其余为绿色外部区间。
 
 <!-- page: 69 -->
 
@@ -1558,9 +1602,9 @@ P5
 
 69
 
-![image](assets/computer-graphics-006/image-085.png)
 
-![image](assets/computer-graphics-006/image-086.png)
+
+同一凹多边形的单条扫描线从左至右与边界交于六点，依次编号 1、2、3、4、5、6。红色内部填充区间为 (1,2)、(3,4)、(5,6)；其余为绿色外部区间。
 
 <!-- page: 70 -->
 
@@ -1582,9 +1626,17 @@ P5
 
 70
 
-![image](assets/computer-graphics-006/image-087.png)
 
-![image](assets/computer-graphics-006/image-088.png)
+
+
+
+相邻两条水平扫描线与凹多边形分别产生六个交点：
+- 上扫描线：1、2、3、4、5、6，红色填充区间 (1,2)、(3,4)、(5,6)。
+- 下扫描线：11、22、33、44、55、66，红色填充区间 (11,22)、(33,44)、(55,66)。
+
+上下对应交点沿同一多边形边更新位置；其余为绿色外部区间。
+
+
 
 <!-- page: 71 -->
 
@@ -1612,7 +1664,15 @@ P5
 
 71
 
-![image](assets/computer-graphics-006/image-089.png)
+
+
+相邻两条水平扫描线与凹多边形分别产生六个交点：
+- 上扫描线：1、2、3、4、5、6，红色填充区间 (1,2)、(3,4)、(5,6)。
+- 下扫描线：11、22、33、44、55、66，红色填充区间 (11,22)、(33,44)、(55,66)。
+
+上下对应交点沿同一多边形边更新位置；其余为绿色外部区间。
+
+
 
 <!-- page: 72 -->
 
@@ -1633,9 +1693,13 @@ P5
 
 72
 
-![image](assets/computer-graphics-006/image-090.png)
 
-![image](assets/computer-graphics-006/image-091.png)
+
+![image](../_visuals/23640d6b3dc028689e680dc5057fa9784288330a0021d07c19a9c5d2625daf1e.png)
+
+顶点特殊情况：两条蓝色扫描线分别经过标号 1 和 2 的多边形顶点；顶点 1 位于折线转角上，顶点 2 为向上两边相交的局部最低点。
+
+
 
 <!-- page: 73 -->
 
@@ -1675,9 +1739,9 @@ P5
 
 73
 
-![image](assets/computer-graphics-006/image-092.png)
 
-![image](assets/computer-graphics-006/image-093.png)
+
+多边形相邻三个顶点的局部示意：中间凹入的顶点 $(x_i,y_i)$ 位于左上邻点 $(x_{i-1},y_{i-1})$ 和右上邻点 $(x_{i+1},y_{i+1})$ 的下方，即相邻两个顶点的 $y$ 坐标均大于 $y_i$。
 
 <!-- page: 74 -->
 
@@ -1709,9 +1773,9 @@ P5
 
 74
 
-![image](assets/computer-graphics-006/image-094.png)
 
-![image](assets/computer-graphics-006/image-095.png)
+
+多边形相邻三个顶点的局部示意：中间凹入的顶点 $(x_i,y_i)$ 位于左上邻点 $(x_{i-1},y_{i-1})$ 和右上邻点 $(x_{i+1},y_{i+1})$ 的下方，即相邻两个顶点的 $y$ 坐标均大于 $y_i$。
 
 <!-- page: 75 -->
 
@@ -1723,9 +1787,9 @@ P5
 
 75
 
-![image](assets/computer-graphics-006/image-096.png)
 
-![image](assets/computer-graphics-006/image-097.png)
+
+顶点 $P_i$ 处边的扫描转换特殊处理：左图中顶点 $P_i$ 位于扫描线 $y$ 上，向右上延伸的边 $e_1$ 和向右下延伸的另一边都在此相接。右图中向上的边 $e_1$ 的起点移至下一条扫描线 $y+1$，下方边仍由 $P_i$（位于 $y$）延伸至 $y-1$ 以下。这样 $P_i$ 所在扫描行只保留一条边的交点记录。
 
 <!-- page: 76 -->
 
@@ -1751,9 +1815,13 @@ P5
 
 76
 
-![image](assets/computer-graphics-006/image-098.png)
 
-![image](assets/computer-graphics-006/image-099.png)
+
+![image](../_visuals/23640d6b3dc028689e680dc5057fa9784288330a0021d07c19a9c5d2625daf1e.png)
+
+顶点特殊情况：两条蓝色扫描线分别经过标号 1 和 2 的多边形顶点；顶点 1 位于折线转角上，顶点 2 为向上两边相交的局部最低点。
+
+
 
 <!-- page: 77 -->
 
@@ -1782,9 +1850,13 @@ EdgeS *next; //指向下一条边
 
 77
 
-![image](assets/computer-graphics-006/image-100.png)
 
-![image](assets/computer-graphics-006/image-101.png)
+
+![image](../_visuals/23640d6b3dc028689e680dc5057fa9784288330a0021d07c19a9c5d2625daf1e.png)
+
+顶点特殊情况：两条蓝色扫描线分别经过标号 1 和 2 的多边形顶点；顶点 1 位于折线转角上，顶点 2 为向上两边相交的局部最低点。
+
+
 
 <!-- page: 78 -->
 
@@ -1810,11 +1882,33 @@ EdgeS *next; //指向下一条边
 
 78
 
-![image](assets/computer-graphics-006/image-102.png)
 
-![image](assets/computer-graphics-006/image-103.png)
 
-![image](assets/computer-graphics-006/image-104.png)
+
+
+边表（条目字段依次为 $y_{max},x,dx$；斜线表示空/尾指针）。
+
+| 扫描线 y | 链表 |
+|---:|---|
+| 7 | $e_2:(10,5,-1)\to e_3:(11,5,7/4)\to\varnothing$ |
+| 6 | $e_4:(11,29/2,-1/2)\to\varnothing$ |
+| 5 | $e_1:(10,17/6,-1/6)\to\varnothing$ |
+| 4 | 空 |
+| 3 | 空 |
+| 2 | $e_7:(4,7,-2)\to e_5:(5,12,1)\to\varnothing$ |
+| 1 | 空 |
+
+
+
+
+
+多边形顶点顺序：$P_0(3,4)\to P_1(2,10)\to P_2(5,7)\to P_3(12,11)\to P_4(15,5)\to P_5(12,2)\to P_6(7,2)\to P_0(3,4)$。
+
+边编号：$e_1=P_0P_1$, $e_2=P_1P_2$, $e_3=P_2P_3$, $e_4=P_3P_4$, $e_5=P_4P_5$, $e_6=P_5P_6$, $e_7=P_6P_0$。
+
+两条水平虚线扫描线为 $y=8$ 与 $y=3$。$y=8$ 与 $e_1,e_2,e_3,e_4$ 相交，$y=3$ 与 $e_7,e_5$ 相交。
+
+
 
 <!-- page: 79 -->
 
@@ -1822,11 +1916,33 @@ EdgeS *next; //指向下一条边
 
 79
 
-![image](assets/computer-graphics-006/image-105.png)
 
-![image](assets/computer-graphics-006/image-106.png)
 
-![image](assets/computer-graphics-006/image-107.png)
+
+
+边表（条目字段依次为 $y_{max},x,dx$；斜线表示空/尾指针）。
+
+| 扫描线 y | 链表 |
+|---:|---|
+| 7 | $e_2:(10,5,-1)\to e_3:(11,5,7/4)\to\varnothing$ |
+| 6 | $e_4:(11,29/2,-1/2)\to\varnothing$ |
+| 5 | $e_1:(10,17/6,-1/6)\to\varnothing$ |
+| 4 | 空 |
+| 3 | 空 |
+| 2 | $e_7:(4,7,-2)\to e_5:(5,12,1)\to\varnothing$ |
+| 1 | 空 |
+
+
+
+
+
+多边形顶点顺序：$P_0(3,4)\to P_1(2,10)\to P_2(5,7)\to P_3(12,11)\to P_4(15,5)\to P_5(12,2)\to P_6(7,2)\to P_0(3,4)$。
+
+边编号：$e_1=P_0P_1$, $e_2=P_1P_2$, $e_3=P_2P_3$, $e_4=P_3P_4$, $e_5=P_4P_5$, $e_6=P_5P_6$, $e_7=P_6P_0$。
+
+两条水平虚线扫描线为 $y=8$ 与 $y=3$。$y=8$ 与 $e_1,e_2,e_3,e_4$ 相交，$y=3$ 与 $e_7,e_5$ 相交。
+
+
 
 <!-- page: 80 -->
 
@@ -1848,9 +1964,9 @@ EdgeS *next; //指向下一条边
 
 80
 
-![image](assets/computer-graphics-006/image-108.png)
 
-![image](assets/computer-graphics-006/image-109.png)
+
+顶点 $P_i$ 位于水平扫描线 $y$；一条边 $e_1$ 从 $P_i$ 向右上延伸并穿过 $y+1$ 扫描线，另一条边从 $P_i$ 向右下延伸并穿过 $y-1$ 扫描线。
 
 <!-- page: 81 -->
 
@@ -1863,11 +1979,26 @@ ymax xcur dx
 
 81
 
-![image](assets/computer-graphics-006/image-110.png)
 
-![image](assets/computer-graphics-006/image-111.png)
 
-![image](assets/computer-graphics-006/image-112.png)
+
+
+多边形顶点顺序：$P_0(3,4)\to P_1(2,10)\to P_2(5,7)\to P_3(12,11)\to P_4(15,5)\to P_5(12,2)\to P_6(7,2)\to P_0(3,4)$。
+
+边编号：$e_1=P_0P_1$, $e_2=P_1P_2$, $e_3=P_2P_3$, $e_4=P_3P_4$, $e_5=P_4P_5$, $e_6=P_5P_6$, $e_7=P_6P_0$。
+
+两条水平虚线扫描线为 $y=8$ 与 $y=3$。$y=8$ 与 $e_1,e_2,e_3,e_4$ 相交，$y=3$ 与 $e_7,e_5$ 相交。
+
+
+
+
+
+AEL（活动边表）：每条记录字段为 $(y_{max},x,dx)$，尾部斜线为空指针。
+
+- $y=8$：AEL $\to e_1:(10,7/3,-1/6)\to e_2:(10,4,-1)\to e_3:(11,27/4,7/4)\to e_4:(11,27/2,-1/2)\to\varnothing$。
+- $y=3$：AEL $\to e_7:(4,5,-2)\to e_5:(5,13,1)\to\varnothing$。
+
+
 
 <!-- page: 82 -->
 
@@ -1891,9 +2022,23 @@ ymax xcur dx
 
 82
 
-![image](assets/computer-graphics-006/image-113.png)
 
-![image](assets/computer-graphics-006/image-114.png)
+
+
+
+边表（条目字段依次为 $y_{max},x,dx$；斜线表示空/尾指针）。
+
+| 扫描线 y | 链表 |
+|---:|---|
+| 7 | $e_2:(10,5,-1)\to e_3:(11,5,7/4)\to\varnothing$ |
+| 6 | $e_4:(11,29/2,-1/2)\to\varnothing$ |
+| 5 | $e_1:(10,17/6,-1/6)\to\varnothing$ |
+| 4 | 空 |
+| 3 | 空 |
+| 2 | $e_7:(4,7,-2)\to e_5:(5,12,1)\to\varnothing$ |
+| 1 | 空 |
+
+
 
 <!-- page: 83 -->
 
@@ -1905,9 +2050,23 @@ ymax xcur dx
 
 83
 
-![image](assets/computer-graphics-006/image-115.png)
 
-![image](assets/computer-graphics-006/image-116.png)
+
+
+
+边表（条目字段依次为 $y_{max},x,dx$；斜线表示空/尾指针）。
+
+| 扫描线 y | 链表 |
+|---:|---|
+| 7 | $e_2:(10,5,-1)\to e_3:(11,5,7/4)\to\varnothing$ |
+| 6 | $e_4:(11,29/2,-1/2)\to\varnothing$ |
+| 5 | $e_1:(10,17/6,-1/6)\to\varnothing$ |
+| 4 | 空 |
+| 3 | 空 |
+| 2 | $e_7:(4,7,-2)\to e_5:(5,12,1)\to\varnothing$ |
+| 1 | 空 |
+
+
 
 <!-- page: 84 -->
 
@@ -1925,11 +2084,32 @@ ymax xcur dx
 
 84
 
-![image](assets/computer-graphics-006/image-117.png)
 
-![image](assets/computer-graphics-006/image-118.png)
 
-![image](assets/computer-graphics-006/image-119.png)
+
+
+边表（条目字段依次为 $y_{max},x,dx$；斜线表示空/尾指针）。
+
+| 扫描线 y | 链表 |
+|---:|---|
+| 7 | $e_2:(10,5,-1)\to e_3:(11,5,7/4)\to\varnothing$ |
+| 6 | $e_4:(11,29/2,-1/2)\to\varnothing$ |
+| 5 | $e_1:(10,17/6,-1/6)\to\varnothing$ |
+| 4 | 空 |
+| 3 | 空 |
+| 2 | $e_7:(4,7,-2)\to e_5:(5,12,1)\to\varnothing$ |
+| 1 | 空 |
+
+
+
+
+
+AEL（活动边表）：每条记录字段为 $(y_{max},x,dx)$，尾部斜线为空指针。
+
+- $y=8$：AEL $\to e_1:(10,7/3,-1/6)\to e_2:(10,4,-1)\to e_3:(11,27/4,7/4)\to e_4:(11,27/2,-1/2)\to\varnothing$。
+- $y=3$：AEL $\to e_7:(4,5,-2)\to e_5:(5,13,1)\to\varnothing$。
+
+
 
 <!-- page: 85 -->
 
@@ -1944,11 +2124,32 @@ ymax xcur dx
 
 85
 
-![image](assets/computer-graphics-006/image-120.png)
 
-![image](assets/computer-graphics-006/image-121.png)
 
-![image](assets/computer-graphics-006/image-122.png)
+
+
+边表（条目字段依次为 $y_{max},x,dx$；斜线表示空/尾指针）。
+
+| 扫描线 y | 链表 |
+|---:|---|
+| 7 | $e_2:(10,5,-1)\to e_3:(11,5,7/4)\to\varnothing$ |
+| 6 | $e_4:(11,29/2,-1/2)\to\varnothing$ |
+| 5 | $e_1:(10,17/6,-1/6)\to\varnothing$ |
+| 4 | 空 |
+| 3 | 空 |
+| 2 | $e_7:(4,7,-2)\to e_5:(5,12,1)\to\varnothing$ |
+| 1 | 空 |
+
+
+
+
+
+AEL（活动边表）：每条记录字段为 $(y_{max},x,dx)$，尾部斜线为空指针。
+
+- $y=8$：AEL $\to e_1:(10,7/3,-1/6)\to e_2:(10,4,-1)\to e_3:(11,27/4,7/4)\to e_4:(11,27/2,-1/2)\to\varnothing$。
+- $y=3$：AEL $\to e_7:(4,5,-2)\to e_5:(5,13,1)\to\varnothing$。
+
+
 
 <!-- page: 86 -->
 
@@ -1985,7 +2186,7 @@ endfor
 
 86
 
-![image](assets/computer-graphics-006/image-123.png)
+
 
 <!-- page: 87 -->
 
@@ -1993,9 +2194,25 @@ endfor
 
 87
 
-![image](assets/computer-graphics-006/image-124.png)
 
-![image](assets/computer-graphics-006/image-125.png)
+
+
+
+扫描线填充示例：闭合多边形顶点按顺序为 $P_0(3,4),P_1(2,10),P_2(5,7),P_3(12,11),P_4(15,5),P_5(12,2),P_6(7,2)$，再回到 $P_0$。边对应关系：
+
+|边|端点|
+|---|---|
+|$e_1$|$P_0,P_1$|
+|$e_2$|$P_1,P_2$|
+|$e_3$|$P_2,P_3$|
+|$e_4$|$P_3,P_4$|
+|$e_5$|$P_4,P_5$|
+|$e_6$|$P_5,P_6$|
+|$e_7$|$P_6,P_0$|
+
+横轴 x 标出 5、10、15，纵轴 y 标出 5、10；红色水平虚线逐行对应 $y=3,4,5,6,7,8,9,10,11$，右侧特别标注 $y=3,y=8$。
+
+
 
 <!-- page: 88 -->
 
@@ -2003,11 +2220,33 @@ endfor
 
 88
 
-![image](assets/computer-graphics-006/image-126.png)
 
-![image](assets/computer-graphics-006/image-127.png)
 
-![image](assets/computer-graphics-006/image-128.png)
+
+
+边表（条目字段依次为 $y_{max},x,dx$；斜线表示空/尾指针）。
+
+| 扫描线 y | 链表 |
+|---:|---|
+| 7 | $e_2:(10,5,-1)\to e_3:(11,5,7/4)\to\varnothing$ |
+| 6 | $e_4:(11,29/2,-1/2)\to\varnothing$ |
+| 5 | $e_1:(10,17/6,-1/6)\to\varnothing$ |
+| 4 | 空 |
+| 3 | 空 |
+| 2 | $e_7:(4,7,-2)\to e_5:(5,12,1)\to\varnothing$ |
+| 1 | 空 |
+
+
+
+
+
+多边形顶点顺序：$P_0(3,4)\to P_1(2,10)\to P_2(5,7)\to P_3(12,11)\to P_4(15,5)\to P_5(12,2)\to P_6(7,2)\to P_0(3,4)$。
+
+边编号：$e_1=P_0P_1$, $e_2=P_1P_2$, $e_3=P_2P_3$, $e_4=P_3P_4$, $e_5=P_4P_5$, $e_6=P_5P_6$, $e_7=P_6P_0$。
+
+两条水平虚线扫描线为 $y=8$ 与 $y=3$。$y=8$ 与 $e_1,e_2,e_3,e_4$ 相交，$y=3$ 与 $e_7,e_5$ 相交。
+
+
 
 <!-- page: 89 -->
 
@@ -2015,9 +2254,25 @@ endfor
 
 89
 
-![image](assets/computer-graphics-006/image-129.png)
 
-![image](assets/computer-graphics-006/image-130.png)
+
+
+
+扫描线填充示例：闭合多边形顶点按顺序为 $P_0(3,4),P_1(2,10),P_2(5,7),P_3(12,11),P_4(15,5),P_5(12,2),P_6(7,2)$，再回到 $P_0$。边对应关系：
+
+|边|端点|
+|---|---|
+|$e_1$|$P_0,P_1$|
+|$e_2$|$P_1,P_2$|
+|$e_3$|$P_2,P_3$|
+|$e_4$|$P_3,P_4$|
+|$e_5$|$P_4,P_5$|
+|$e_6$|$P_5,P_6$|
+|$e_7$|$P_6,P_0$|
+
+横轴 x 标出 5、10、15，纵轴 y 标出 5、10；红色水平虚线逐行对应 $y=3,4,5,6,7,8,9,10,11$，右侧特别标注 $y=3,y=8$。
+
+
 
 <!-- page: 90 -->
 
@@ -2025,9 +2280,25 @@ endfor
 
 90
 
-![image](assets/computer-graphics-006/image-131.png)
 
-![image](assets/computer-graphics-006/image-132.png)
+
+
+
+扫描线填充示例：闭合多边形顶点按顺序为 $P_0(3,4),P_1(2,10),P_2(5,7),P_3(12,11),P_4(15,5),P_5(12,2),P_6(7,2)$，再回到 $P_0$。边对应关系：
+
+|边|端点|
+|---|---|
+|$e_1$|$P_0,P_1$|
+|$e_2$|$P_1,P_2$|
+|$e_3$|$P_2,P_3$|
+|$e_4$|$P_3,P_4$|
+|$e_5$|$P_4,P_5$|
+|$e_6$|$P_5,P_6$|
+|$e_7$|$P_6,P_0$|
+
+横轴 x 标出 5、10、15，纵轴 y 标出 5、10；红色水平虚线逐行对应 $y=3,4,5,6,7,8,9,10,11$，右侧特别标注 $y=3,y=8$。
+
+
 
 <!-- page: 91 -->
 
@@ -2035,9 +2306,25 @@ endfor
 
 91
 
-![image](assets/computer-graphics-006/image-133.png)
 
-![image](assets/computer-graphics-006/image-134.png)
+
+
+
+扫描线填充示例：闭合多边形顶点按顺序为 $P_0(3,4),P_1(2,10),P_2(5,7),P_3(12,11),P_4(15,5),P_5(12,2),P_6(7,2)$，再回到 $P_0$。边对应关系：
+
+|边|端点|
+|---|---|
+|$e_1$|$P_0,P_1$|
+|$e_2$|$P_1,P_2$|
+|$e_3$|$P_2,P_3$|
+|$e_4$|$P_3,P_4$|
+|$e_5$|$P_4,P_5$|
+|$e_6$|$P_5,P_6$|
+|$e_7$|$P_6,P_0$|
+
+横轴 x 标出 5、10、15，纵轴 y 标出 5、10；红色水平虚线逐行对应 $y=3,4,5,6,7,8,9,10,11$，右侧特别标注 $y=3,y=8$。
+
+
 
 <!-- page: 92 -->
 
@@ -2045,11 +2332,27 @@ endfor
 
 92
 
-![image](assets/computer-graphics-006/image-135.png)
 
-![image](assets/computer-graphics-006/image-136.png)
 
-![image](assets/computer-graphics-006/image-137.png)
+
+
+扫描线填充示例：闭合多边形顶点按顺序为 $P_0(3,4),P_1(2,10),P_2(5,7),P_3(12,11),P_4(15,5),P_5(12,2),P_6(7,2)$，再回到 $P_0$。边对应关系：
+
+|边|端点|
+|---|---|
+|$e_1$|$P_0,P_1$|
+|$e_2$|$P_1,P_2$|
+|$e_3$|$P_2,P_3$|
+|$e_4$|$P_3,P_4$|
+|$e_5$|$P_4,P_5$|
+|$e_6$|$P_5,P_6$|
+|$e_7$|$P_6,P_0$|
+
+横轴 x 标出 5、10、15，纵轴 y 标出 5、10；红色水平虚线逐行对应 $y=3,4,5,6,7,8,9,10,11$，右侧特别标注 $y=3,y=8$。
+
+
+
+$y=5$：AEL $\to e_1(10,\frac{17}{6},-\frac16)\to e_5(5,15,1)\to\mathrm{NULL}$。
 
 <!-- page: 93 -->
 
@@ -2057,11 +2360,27 @@ endfor
 
 93
 
-![image](assets/computer-graphics-006/image-138.png)
 
-![image](assets/computer-graphics-006/image-139.png)
 
-![image](assets/computer-graphics-006/image-140.png)
+
+
+扫描线填充示例：闭合多边形顶点按顺序为 $P_0(3,4),P_1(2,10),P_2(5,7),P_3(12,11),P_4(15,5),P_5(12,2),P_6(7,2)$，再回到 $P_0$。边对应关系：
+
+|边|端点|
+|---|---|
+|$e_1$|$P_0,P_1$|
+|$e_2$|$P_1,P_2$|
+|$e_3$|$P_2,P_3$|
+|$e_4$|$P_3,P_4$|
+|$e_5$|$P_4,P_5$|
+|$e_6$|$P_5,P_6$|
+|$e_7$|$P_6,P_0$|
+
+横轴 x 标出 5、10、15，纵轴 y 标出 5、10；红色水平虚线逐行对应 $y=3,4,5,6,7,8,9,10,11$，右侧特别标注 $y=3,y=8$。
+
+
+
+$y=6$：AEL $\to e_1(10,\frac{16}{6},-\frac16)\to e_4(11,\frac{29}{2},-\frac12)\to\mathrm{NULL}$。
 
 <!-- page: 94 -->
 
@@ -2069,11 +2388,27 @@ endfor
 
 94
 
-![image](assets/computer-graphics-006/image-141.png)
 
-![image](assets/computer-graphics-006/image-142.png)
 
-![image](assets/computer-graphics-006/image-143.png)
+
+
+扫描线填充示例：闭合多边形顶点按顺序为 $P_0(3,4),P_1(2,10),P_2(5,7),P_3(12,11),P_4(15,5),P_5(12,2),P_6(7,2)$，再回到 $P_0$。边对应关系：
+
+|边|端点|
+|---|---|
+|$e_1$|$P_0,P_1$|
+|$e_2$|$P_1,P_2$|
+|$e_3$|$P_2,P_3$|
+|$e_4$|$P_3,P_4$|
+|$e_5$|$P_4,P_5$|
+|$e_6$|$P_5,P_6$|
+|$e_7$|$P_6,P_0$|
+
+横轴 x 标出 5、10、15，纵轴 y 标出 5、10；红色水平虚线逐行对应 $y=3,4,5,6,7,8,9,10,11$，右侧特别标注 $y=3,y=8$。
+
+
+
+$y=7$：AEL $\to e_1(10,\frac{15}{6},-\frac16)\to e_2(10,5,-1)\to e_3(11,5,\frac74)\to e_4(11,\frac{28}{2},-\frac12)\to\mathrm{NULL}$。
 
 <!-- page: 95 -->
 
@@ -2081,9 +2416,25 @@ endfor
 
 95
 
-![image](assets/computer-graphics-006/image-144.png)
 
-![image](assets/computer-graphics-006/image-145.png)
+
+扫描线填充示例：闭合多边形顶点按顺序为 $P_0(3,4),P_1(2,10),P_2(5,7),P_3(12,11),P_4(15,5),P_5(12,2),P_6(7,2)$，再回到 $P_0$。边对应关系：
+
+|边|端点|
+|---|---|
+|$e_1$|$P_0,P_1$|
+|$e_2$|$P_1,P_2$|
+|$e_3$|$P_2,P_3$|
+|$e_4$|$P_3,P_4$|
+|$e_5$|$P_4,P_5$|
+|$e_6$|$P_5,P_6$|
+|$e_7$|$P_6,P_0$|
+
+横轴 x 标出 5、10、15，纵轴 y 标出 5、10；红色水平虚线逐行对应 $y=3,4,5,6,7,8,9,10,11$，右侧特别标注 $y=3,y=8$。
+
+
+
+$y=8$：AEL $\to e_1(10,\frac73,-\frac16)\to e_2(10,4,-1)\to e_3(11,\frac{27}{4},\frac74)\to e_4(11,\frac{27}{2},-\frac12)\to\mathrm{NULL}$。
 
 <!-- page: 96 -->
 
@@ -2091,11 +2442,27 @@ endfor
 
 96
 
-![image](assets/computer-graphics-006/image-146.png)
 
-![image](assets/computer-graphics-006/image-147.png)
 
-![image](assets/computer-graphics-006/image-148.png)
+
+
+扫描线填充示例：闭合多边形顶点按顺序为 $P_0(3,4),P_1(2,10),P_2(5,7),P_3(12,11),P_4(15,5),P_5(12,2),P_6(7,2)$，再回到 $P_0$。边对应关系：
+
+|边|端点|
+|---|---|
+|$e_1$|$P_0,P_1$|
+|$e_2$|$P_1,P_2$|
+|$e_3$|$P_2,P_3$|
+|$e_4$|$P_3,P_4$|
+|$e_5$|$P_4,P_5$|
+|$e_6$|$P_5,P_6$|
+|$e_7$|$P_6,P_0$|
+
+横轴 x 标出 5、10、15，纵轴 y 标出 5、10；红色水平虚线逐行对应 $y=3,4,5,6,7,8,9,10,11$，右侧特别标注 $y=3,y=8$。
+
+
+
+$y=9$：AEL $\to e_1(10,\frac{13}{6},-\frac16)\to e_2(10,3,-1)\to e_3(11,\frac{34}{4},\frac74)\to e_4(11,13,-\frac12)\to\mathrm{NULL}$。
 
 <!-- page: 97 -->
 
@@ -2103,11 +2470,27 @@ endfor
 
 97
 
-![image](assets/computer-graphics-006/image-149.png)
 
-![image](assets/computer-graphics-006/image-150.png)
 
-![image](assets/computer-graphics-006/image-151.png)
+
+
+扫描线填充示例：闭合多边形顶点按顺序为 $P_0(3,4),P_1(2,10),P_2(5,7),P_3(12,11),P_4(15,5),P_5(12,2),P_6(7,2)$，再回到 $P_0$。边对应关系：
+
+|边|端点|
+|---|---|
+|$e_1$|$P_0,P_1$|
+|$e_2$|$P_1,P_2$|
+|$e_3$|$P_2,P_3$|
+|$e_4$|$P_3,P_4$|
+|$e_5$|$P_4,P_5$|
+|$e_6$|$P_5,P_6$|
+|$e_7$|$P_6,P_0$|
+
+横轴 x 标出 5、10、15，纵轴 y 标出 5、10；红色水平虚线逐行对应 $y=3,4,5,6,7,8,9,10,11$，右侧特别标注 $y=3,y=8$。
+
+
+
+$y=10$：AEL $\to e_1(10,2,-\frac16)\to e_2(10,2,-1)\to e_3(11,\frac{41}{4},\frac74)\to e_4(11,\frac{25}{2},-\frac12)\to\mathrm{NULL}$。
 
 <!-- page: 98 -->
 
@@ -2115,9 +2498,25 @@ endfor
 
 98
 
-![image](assets/computer-graphics-006/image-152.png)
 
-![image](assets/computer-graphics-006/image-153.png)
+
+
+
+扫描线填充示例：闭合多边形顶点按顺序为 $P_0(3,4),P_1(2,10),P_2(5,7),P_3(12,11),P_4(15,5),P_5(12,2),P_6(7,2)$，再回到 $P_0$。边对应关系：
+
+|边|端点|
+|---|---|
+|$e_1$|$P_0,P_1$|
+|$e_2$|$P_1,P_2$|
+|$e_3$|$P_2,P_3$|
+|$e_4$|$P_3,P_4$|
+|$e_5$|$P_4,P_5$|
+|$e_6$|$P_5,P_6$|
+|$e_7$|$P_6,P_0$|
+
+横轴 x 标出 5、10、15，纵轴 y 标出 5、10；红色水平虚线逐行对应 $y=3,4,5,6,7,8,9,10,11$，右侧特别标注 $y=3,y=8$。
+
+
 
 <!-- page: 99 -->
 
@@ -2139,7 +2538,7 @@ endfor
 
 99
 
-![image](assets/computer-graphics-006/image-154.png)
+
 
 <!-- page: 100 -->
 
@@ -2167,9 +2566,13 @@ conversion)
 
 100
 
-![image](assets/computer-graphics-006/image-155.png)
 
-![image](assets/computer-graphics-006/image-156.jpeg)
+
+![image](../_visuals/fb2769db5c1f9b191e60820d41a166634fc35afd1901dbc0856248bb4dd24077.jpg)
+
+Edge walking；三角形顶点标为 p0、p1、p2，蓝线为边，红黄色区域为逐扫描行填充结果。
+
+
 
 <!-- page: 101 -->
 
@@ -2185,7 +2588,7 @@ conversion)
 
 101
 
-![image](assets/computer-graphics-006/image-157.png)
+
 
 <!-- page: 102 -->
 
@@ -2203,7 +2606,7 @@ conversion)
 
 102
 
-![image](assets/computer-graphics-006/image-158.png)
+
 
 <!-- page: 103 -->
 
@@ -2223,7 +2626,7 @@ conversion)
 
 103
 
-![image](assets/computer-graphics-006/image-159.png)
+
 
 <!-- page: 104 -->
 
@@ -2234,7 +2637,7 @@ conversion)
 
 104
 
-![image](assets/computer-graphics-006/image-160.png)
+
 
 <!-- page: 105 -->
 
@@ -2248,7 +2651,7 @@ conversion)
 
 105
 
-![image](assets/computer-graphics-006/image-161.png)
+
 
 <!-- page: 106 -->
 
@@ -2286,4 +2689,4 @@ conversion)
 
 106
 
-![image](assets/computer-graphics-006/image-162.png)
+

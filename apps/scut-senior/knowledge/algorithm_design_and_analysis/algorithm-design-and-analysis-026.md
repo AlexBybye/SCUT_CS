@@ -51,9 +51,17 @@ Semantic segmentation
 
 3
 
-![image](assets/algorithm-design-and-analysis-026/image-001.jpeg)
+![必要图示](../_visuals/24db6b4fb689113cef2d722ecc426f70b630167b0ef9675d1bd895e2db1e4e61.png)
 
-![image](assets/algorithm-design-and-analysis-026/image-002.jpeg)
+liver and hepatic vascularization segmentation（肝脏与肝血管分割）。图像为人体腹部解剖三维影像，红色突出显示肝部血管网络，其余结构灰色。
+
+
+
+![image](../_visuals/50a14351a8435124f35f714c31136a51ca96db7b73d18ed145e6fdfb36753e3f.jpg)
+
+街景图像语义分割的可视化示例：道路、行人、车辆、绿化、交通标志等区域分别以不同颜色覆盖；图中行人红色、车辆蓝色、植被绿色、部分道路/路缘为紫色或品红、标志黄色。
+
+
 
 <!-- page: 4 -->
 
@@ -124,7 +132,7 @@ undirected edge.
 
 7
 
-![image](assets/algorithm-design-and-analysis-026/image-003.png)
+图 $G'$：由 3 行 4 列节点组成的规则网格，横向或纵向相邻的两个节点之间都有双向边。记节点位置为 $(r,c)$，$i=(2,2)$，$j=(2,3)$。图中 $i,j$ 之间的双向边标注 $p_{ij}$。独立源点 $s$ 连向 $j$，该边标注 $a_j$；$i$ 连向独立汇点 $t$，该边标注 $b_i$。
 
 <!-- page: 8 -->
 
@@ -152,7 +160,13 @@ Consider min cut (𝐴, 𝐵) in 𝐺′.
 
 8
 
-![image](assets/algorithm-design-and-analysis-026/image-004.png)
+
+
+图 $G'$：由 3 行 4 列节点组成的规则网格，横向或纵向相邻的两个节点之间都有双向边。记节点位置为 $(r,c)$，$i=(2,2)$，$j=(2,3)$。图中 $i,j$ 之间的双向边标注 $p_{ij}$。独立源点 $s$ 连向 $j$，该边标注 $a_j$；$i$ 连向独立汇点 $t$，该边标注 $b_i$。
+
+浅蓝色阴影及字母 $A$ 表示包含 $s$ 及网格前两列全部六个节点的区域 $A$；后两列六个网格节点和汇点 $t$ 在区域外。网格前两列到后两列的双向边、$s\to j$ 和 $i\to t$ 边均跨出该区域或反向进入该区域。
+
+
 
 <!-- page: 9 -->
 
@@ -160,7 +174,11 @@ Image Segmentation
 
 9
 
-![image](assets/algorithm-design-and-analysis-026/image-005.jpeg)
+![image](../_visuals/7f533d442511aa0273820c34c4bbe88cb4a2144fdff4c74dfc37f61be8f96d12.jpg)
+
+图像分割对照示例。从左至右：建筑与花园原始照片、该照片的彩色分割结果、埃菲尔铁塔原始照片、该照片的彩色分割结果。
+
+
 
 <!-- page: 10 -->
 
@@ -175,7 +193,13 @@ max-cardinality matching.
 
 10
 
-![image](assets/algorithm-design-and-analysis-026/image-006.png)
+
+
+二分图 $L=\{1,2,3,4,5\}$，$R=\{1',2',3',4',5'\}$。所有边：$1-1',1-2',2-2',3-1',3-3',3-4',4-2',4-5',5-2',5-5'$。
+
+matching: $1-2',3-1',4-5'$（3 条蓝色粗线）。
+
+
 
 <!-- page: 11 -->
 
@@ -192,7 +216,13 @@ matching problem.
 
 11
 
-![image](assets/algorithm-design-and-analysis-026/image-007.png)
+
+
+二分图 $L=\{1,2,3,4,5\}$，$R=\{1',2',3',4',5'\}$。所有边：$1-1',1-2',2-2',3-1',3-3',3-4',4-2',4-5',5-2',5-5'$。
+
+matching: $1-1',2-2',3-4',4-5'$（4 条粗蓝线）。
+
+
 
 <!-- page: 12 -->
 
@@ -206,7 +236,7 @@ capacity.
 
 12
 
-![image](assets/algorithm-design-and-analysis-026/image-008.png)
+流网络 $G'$：增设源 $s$、汇 $t$，从 $s$ 向 $1,2,3,4,5$ 各连有向边，容量 1 类；从 $1',2',3',4',5'$ 向 $t$ 各连有向边，容量同为 1 类。$L\to R$ 的有向边为 $1\to1',1\to2',2\to2',3\to1',3\to3',3\to4',4\to2',4\to5',5\to2',5\to5'$，图上这类边标注 $\infty$（以 $1\to1'$ 为示例）。
 
 <!-- page: 13 -->
 
@@ -220,7 +250,17 @@ Pf. ≤
 
 13
 
-![image](assets/algorithm-design-and-analysis-026/image-009.png)
+
+
+左图 $G$：二分图 $L=\{1,2,3,4,5\}$，$R=\{1',2',3',4',5'\}$。所有边：$1-1',1-2',2-2',3-1',3-3',3-4',4-2',4-5',5-2',5-5'$。
+
+matching: $1-1',2-2',3-4',4-5'$（4 条粗蓝线）。
+
+右图：流网络 $G'$：增设源 $s$、汇 $t$，从 $s$ 向 $1,2,3,4,5$ 各连有向边，容量 1 类；从 $1',2',3',4',5'$ 向 $t$ 各连有向边，容量同为 1 类。$L\to R$ 的有向边为 $1\to1',1\to2',2\to2',3\to1',3\to3',3\to4',4\to2',4\to5',5\to2',5\to5'$，图上这类边标注 $\infty$（以 $1\to1'$ 为示例）。
+
+粗蓝箭头为 4 条路径：$s\to1\to1'\to t$, $s\to2\to2'\to t$, $s\to3\to4'\to t$, $s\to4\to5'\to t$；其它边为灰色。
+
+
 
 <!-- page: 14 -->
 
@@ -241,7 +281,17 @@ Each node in 𝐿and 𝑅participates in at most one edge in 𝑀
 
 14
 
-![image](assets/algorithm-design-and-analysis-026/image-010.png)
+
+
+左图：流网络 $G'$：增设源 $s$、汇 $t$，从 $s$ 向 $1,2,3,4,5$ 各连有向边，容量 1 类；从 $1',2',3',4',5'$ 向 $t$ 各连有向边，容量同为 1 类。$L\to R$ 的有向边为 $1\to1',1\to2',2\to2',3\to1',3\to3',3\to4',4\to2',4\to5',5\to2',5\to5'$，图上这类边标注 $\infty$（以 $1\to1'$ 为示例）。
+
+粗蓝箭头为 4 条路径：$s\to1\to1'\to t$, $s\to2\to2'\to t$, $s\to3\to4'\to t$, $s\to4\to5'\to t$。
+
+右图 $G$：二分图 $L=\{1,2,3,4,5\}$，$R=\{1',2',3',4',5'\}$。所有边：$1-1',1-2',2-2',3-1',3-3',3-4',4-2',4-5',5-2',5-5'$。
+
+matching: $1-1',2-2',3-4',4-5'$（4 条粗蓝线）。
+
+
 
 <!-- page: 15 -->
 
@@ -277,7 +327,15 @@ matching.
 
 16
 
-![image](assets/algorithm-design-and-analysis-026/image-011.png)
+
+
+图中左列四个顶点自顶向下以辅助记号 $a,b,c,x$ 表示，右列自顶向下记 $d,y,e,f$（仅 $x,y$ 是原图标号）。全部边：$a-d,a-y,b-y,b-e,b-f,c-e,c-f,x-f$。
+
+- matching M：$a-d,b-e,c-f$（粗蓝实线）。
+- alternating path P：$x-f-c-e-b-y$。其中 $x-f,c-e,b-y$ 为蓝色虚线，$f-c,e-b$ 为蓝色实线；$a-d$ 是未参与交替路的浅蓝线。
+- matching M'：$a-d,b-y,c-e,x-f$（粗蓝实线），其他边为灰色。
+
+
 
 <!-- page: 17 -->
 
@@ -290,7 +348,7 @@ Disjoint path problem. Given a digraph 𝐺= (𝑉, 𝐸) and two nodes
 
 17
 
-![image](assets/algorithm-design-and-analysis-026/image-012.png)
+digraph $G$：$V=\{s,2,3,4,5,6,7,t\}$；有向边 $s\to2,s\to3,s\to4,2\to3,3\to4,3\to7,4\to7,6\to2,5\to3,6\to5,7\to6,5\to t,6\to t,7\to t$。
 
 <!-- page: 18 -->
 
@@ -303,7 +361,13 @@ Disjoint path problem. Given a digraph 𝐺= (𝑉, 𝐸) and two nodes
 
 18
 
-![image](assets/algorithm-design-and-analysis-026/image-013.png)
+
+
+digraph $G$：$V=\{s,2,3,4,5,6,7,t\}$；有向边 $s\to2,s\to3,s\to4,2\to3,3\to4,3\to7,4\to7,6\to2,5\to3,6\to5,7\to6,5\to t,6\to t,7\to t$。
+
+2 edge-disjoint paths：黑色 $s\to2\to3\to7\to t$；红色 $s\to3\to4\to7\to6\to t$。
+
+
 
 <!-- page: 19 -->
 
@@ -322,7 +386,7 @@ Since paths are edge-disjoint, 𝑓is a flow of value 𝑘.
 
 19
 
-![image](assets/algorithm-design-and-analysis-026/image-014.png)
+图中仅源、汇标为 $s,t$；为转写，左侧中间三顶点自上而下记为 2、3、4，右侧三顶点自上而下记为 5、6、7。所有有向边容量均为1：$s\to2,s\to3,s\to4,2\to3,3\to4,3\to7,4\to7,6\to2,5\to3,6\to5,7\to6,5\to t,6\to t,7\to t$。
 
 <!-- page: 20 -->
 
@@ -345,7 +409,7 @@ Produces 𝑘edge-disjoint paths.
 
 20
 
-![image](assets/algorithm-design-and-analysis-026/image-015.png)
+图中仅源、汇标为 $s,t$；为转写，左侧中间三顶点自上而下记为 2、3、4，右侧三顶点自上而下记为 5、6、7。所有有向边容量均为1：$s\to2,s\to3,s\to4,2\to3,3\to4,3\to7,4\to7,6\to2,5\to3,6\to5,7\to6,5\to t,6\to t,7\to t$。
 
 <!-- page: 21 -->
 
@@ -360,7 +424,13 @@ from 𝑠.
 
 21
 
-![image](assets/algorithm-design-and-analysis-026/image-016.png)
+
+
+digraph $G$：$V=\{s,2,3,4,5,6,7,t\}$；有向边 $s\to2,s\to3,s\to4,2\to3,3\to4,3\to7,4\to7,6\to2,5\to3,6\to5,7\to6,5\to t,6\to t,7\to t$。
+
+蓝色虚线箭头为 $3\to7$、$4\to7$；其它边为黑色实线。
+
+
 
 <!-- page: 22 -->
 
@@ -376,7 +446,15 @@ Pr. ≤
 
 22
 
-![image](assets/algorithm-design-and-analysis-026/image-017.png)
+
+
+digraph $G$：$V=\{s,2,3,4,5,6,7,t\}$；有向边 $s\to2,s\to3,s\to4,2\to3,3\to4,3\to7,4\to7,6\to2,5\to3,6\to5,7\to6,5\to t,6\to t,7\to t$。
+
+左图：2 edge-disjoint paths：黑色 $s\to2\to3\to7\to t$；红色 $s\to3\to4\to7\to6\to t$。
+
+右图：$3\to7$、$4\to7$ 为蓝色虚线箭头，其余边为灰色。
+
+
 
 <!-- page: 23 -->
 
@@ -395,4 +473,12 @@ Pr. ≥
 
 23
 
-![image](assets/algorithm-design-and-analysis-026/image-018.png)
+
+
+digraph $G$：$V=\{s,2,3,4,5,6,7,t\}$；有向边 $s\to2,s\to3,s\to4,2\to3,3\to4,3\to7,4\to7,6\to2,5\to3,6\to5,7\to6,5\to t,6\to t,7\to t$。
+
+左图：2 edge-disjoint paths：黑色 $s\to2\to3\to7\to t$；红色 $s\to3\to4\to7\to6\to t$。。蓝色区域 $A=\{s,2,3,4\}$，这四个顶点填蓝色。
+
+右图：$3\to7$、$4\to7$ 为蓝色虚线箭头，其余边为灰色。
+
+

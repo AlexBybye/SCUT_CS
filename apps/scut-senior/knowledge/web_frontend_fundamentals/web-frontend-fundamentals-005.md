@@ -35,7 +35,19 @@ locator_type: slide
 | contextmenu | 用户单击右键弹出的菜单 |
 | error | 当加载文档或图片失败时出现的错误 |
 
-![image](assets/web-frontend-fundamentals-005/image-001.png)
+
+
+// best way to attach event handlers on page load
+
+原图划去：~~`window.onload = function() { ... };`~~
+
+```javascript
+document.observe("dom:loaded", function() {
+    $("orderform").observe("submit", verify);
+});
+```
+
+
 
 <!-- slide: 4 -->
 
@@ -47,7 +59,21 @@ locator_type: slide
 | reset | 表单被重置 |
 | change | 表单控件的文本或者状态被改变 |
 
-![image](assets/web-frontend-fundamentals-005/image-002.png)
+
+
+```javascript
+window.observe("load", function() {
+    $("orderform").observe("submit", verify);
+});
+
+function verify(event) {
+    if ($("zipcode").value.length < 5) {
+        event.stop();      // cancel form submission unless
+    }                      // zip code is 5 chars long
+}
+```
+
+
 
 <!-- slide: 5 -->
 
@@ -56,9 +82,31 @@ locator_type: slide
 - 从给定id和name属性的表单中获取参数
 - $F 返回指定id的表单控件的值
 - 其他表单控件方法:
-![image](assets/web-frontend-fundamentals-005/image-003.png)
-![image](assets/web-frontend-fundamentals-005/image-004.png)
-![image](assets/web-frontend-fundamentals-005/image-005.png)
+
+
+```javascript
+$("id")["name"]
+```
+
+
+
+
+```javascript
+$F("id")
+```
+
+
+
+
+```javascript
+var name = $F("username");
+if (name.length < 4) {
+    $("username").clear();
+    $("login").disable();
+}
+```
+
+
 
 | activate | clear | disable | enable |
 |---|---|---|---|
@@ -112,7 +160,26 @@ locator_type: slide
 
 - 表单触发 onsubmit 和 onreset 事件
 - 若想停止表单的提交, 可在该事件中调用Prototype的 Event.stop 函数
-![image](assets/web-frontend-fundamentals-005/image-006.png)
+
+
+```html
+<form id="exampleform" action="http://foo.com/foo.php">
+```
+
+```javascript
+window.onload = function() {
+    $("exampleform").onsubmit = checkData;
+};
+
+function checkData(event) {
+    if ($("city").value == "" || $("state").value.length != 2) {
+        Event.stop(event);
+        alert("Error, invalid city/state.");  // show error message
+    }
+}
+```
+
+
 
 <!-- slide: 10 -->
 
@@ -209,5 +276,14 @@ locator_type: slide
 
 <!-- slide: 18 -->
 
-![image](assets/web-frontend-fundamentals-005/image-007.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - Thank you!

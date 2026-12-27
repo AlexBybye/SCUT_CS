@@ -10,4 +10,12 @@ locator_type: none
 
 # Pasted image 20260416135252
 
-![page-001.png](assets/computing-methods-029/page-001.png)
+
+
+## 表2-24 函数表
+| x | 1 | 2 |
+|---|---:|---:|
+| $y=f(x)$ | 2 | 3 |
+| $y'=f'(x)$ | 1 | -1 |
+
+

@@ -34,7 +34,7 @@ Contents
 
 2
 
-![image](assets/software-testing-009/image-001.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -170,7 +170,20 @@ purposes, but is certainly not limited to just that.
 
 10
 
-![image](assets/software-testing-009/image-002.jpeg)
+
+
+## Getting Started
+
+### Selenium WebDriver
+If you want to create robust, browser-based regression automation suites and tests, scale and distribute scripts across many environments, then you want to use Selenium WebDriver, a collection of language specific bindings to drive a browser - the way it is meant to be driven.
+
+### Selenium IDE
+If you want to create quick bug reproduction scripts, create scripts to aid in automation-aided exploratory testing, then you want to use Selenium IDE; a Chrome, Firefox and Edge add-on that will do simple record-and-playback of interactions with the browser.
+
+### Selenium Grid
+If you want to scale by distributing and running tests on several machines and manage multiple environments from a central point, making it easy to run the tests against a vast combination of browsers/OS, then you want to use Selenium Grid.
+
+
 
 <!-- page: 11 -->
 
@@ -188,7 +201,18 @@ requirements.
 
 11
 
-![image](assets/software-testing-009/image-003.jpeg)
+
+
+Selenium Suite consists of:
+- Selenium IDE
+- Selenium RC
+- WebDriver
+- Selenium Grid
+
+Selenium RC and WebDriver → (Merged) Selenium 2 → (New & Improved) Selenium 3.
+图左侧为黑色及浅蓝色块，无可读文字或明显截断的图线。
+
+
 
 <!-- page: 12 -->
 
@@ -237,9 +261,15 @@ by the same origin policy.
 
 14
 
-![image](assets/software-testing-009/image-004.jpeg)
+http://www.Seleniumhq.org/ (Same Origin) → Launched → Selenium Core (Javascript Program). Selenium Core → https://google.com (Different Origin) is blocked: Cannot access the pages on a different domain/origin.
 
-![image](assets/software-testing-009/image-005.jpeg)
+
+
+Javascript in DOMAIN ABC can access the three HTML pages in DOMAIN ABC (green arrows, check mark); access to HTML in DOMAIN XYZ is blocked (red arrow, cross).
+
+Under Same Origin Policy, a Javascript program can only access pages on the same domain where it belongs. It cannot access pages from different domains.
+
+
 
 <!-- page: 15 -->
 
@@ -262,7 +292,13 @@ Control or Selenium 1.
 
 15
 
-![image](assets/software-testing-009/image-006.jpeg)
+
+
+Test scripts written in … (Client Libraries) → Selenium Remote Control Server → browsers containing Selenium Core: Firefox, Chrome, Internet.
+
+Client libraries/languages listed: Java, C#, PHP, Python, Perl, Ruby.
+
+
 
 <!-- page: 16 -->
 
@@ -289,7 +325,12 @@ a more powerful Selenium 2
 
 16
 
-![image](assets/software-testing-009/image-007.jpeg)
+
+
+Selenium RC – Client Libraries ↔ Selenium Remote Control Server ↔ Selenium Core (inside Web - Browser).
+WebDriver Client Libraries ↔ Web-Browser (Direct Communication).
+
+
 
 <!-- page: 17 -->
 
@@ -319,7 +360,19 @@ How to Choose the Right Selenium Tool
 
 18
 
-![image](assets/software-testing-009/image-008.jpeg)
+
+
+## Selenium IDE
+- To learn about concepts on automated testing and Selenium, including:
+  - Selenese commands such as type, open, clickAndWait, assert, verify, etc.
+  - Locators such as id, name, xpath, css selector, etc.
+  - Executing customized JavaScript code using runScript
+  - Exporting test cases in various formats.
+- To create tests with little or no prior knowledge in programming.
+- To create simple test cases and test suites that you can export later to RC or WebDriver.
+- To test a web application against Firefox and Chrome only.
+
+
 
 <!-- page: 19 -->
 
@@ -327,7 +380,19 @@ How to Choose the Right Selenium Tool
 
 19
 
-![image](assets/software-testing-009/image-009.jpeg)
+
+
+## WebDriver
+- To use a certain programming language in designing your test case.
+- To test applications that are rich in AJAX-based functionalities.
+- To execute tests on the HtmlUnit browser.
+- To create customized test results.
+
+## Selenium Grid
+- To run your Selenium RC scripts in multiple browsers and operating systems simultaneously.
+- To run a huge test suite, that needs to complete in the soonest time possible.
+
+
 
 <!-- page: 20 -->
 
@@ -346,7 +411,7 @@ https://jmeter.apache.org
 
 33
 
-![image](assets/software-testing-009/image-010.jpeg)
+100 Users → Web Server (arrow pointing from the user group to the server).
 
 <!-- page: 21 -->
 

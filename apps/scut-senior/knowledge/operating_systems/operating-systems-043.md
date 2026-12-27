@@ -12,13 +12,13 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/operating-systems-043/image-001.jpg)
+
 - 操 作 系 统
 - 钟竞辉
 - 办公室：B3-515
 - 电子邮箱：jinghuizhong@scut.edu.cn
-![image](assets/operating-systems-043/image-002.png)
-![image](assets/operating-systems-043/image-003.png)
+
+
 
 <!-- slide: 2 -->
 
@@ -34,7 +34,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-043/image-004.png)
+
 - 此题未设置答案，请点击右侧设置按钮
 
 <!-- slide: 3 -->
@@ -51,7 +51,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-043/image-005.png)
+
 - 此题未设置答案，请点击右侧设置按钮
 
 <!-- slide: 4 -->
@@ -64,7 +64,7 @@ locator_type: slide
 - 提交
 - 投票
 - 最多可选1项
-![image](assets/operating-systems-043/image-006.png)
+
 
 <!-- slide: 5 -->
 
@@ -72,7 +72,15 @@ locator_type: slide
 - 内核坐落在硬件之上，包含三个主要部件：
 - I/O部件、内存管理部件和进程管理部件
 - 2
-![image](assets/operating-systems-043/image-007.png)
+
+
+系统调用
+- I/O组件：虚拟文件系统；终端→线描述子→字符设备驱动；套接字→网络协议→网络设备驱动；文件系统→通用块层→I/O调度→块设备驱动。
+- 内存管理组件：虚拟内存、页面置换、页面缓存。
+- 进程管理组件：信号处理、进程/线程创建、终止、CPU调度。
+底层：中断、分配器。
+
+
 - Linux 的内核结构
 
 <!-- slide: 6 -->
@@ -81,12 +89,12 @@ locator_type: slide
 - 虚拟内存的基本原理
 - 虚拟内存技术允许多个进程灵活共享物理内存空间，显著提高内存的利用率，而且可以支持容量大于物理内存的进程运行。
 - 3
-![image](assets/operating-systems-043/image-008.png)
+分页地址转换：CPU 产生 logical address（逻辑地址）[p,d]，p 为页号，d 为页内偏移。p 索引 page table（页表）取页框号 f；d 不变，与 f 组成 physical address（物理地址）[f,d]，访问 physical memory（物理内存）中页框 f，页框范围由 f0000…0000 至 f1111…1111。
 - 提高虚拟内存效率的技术： TLB,多级页表等
 
 <!-- slide: 7 -->
 
-![image](assets/operating-systems-043/image-009.png)
+多级页表虚拟地址（Virtual address）由Global directory、Upper directory、Middle directory、Page、Offset五段组成。Global directory索引Page global directory；所选条目指向Page upper directory，Upper directory索引该目录；选中条目指向Page middle directory，Middle directory选择相应条目；该条目指向Page table，Page段选择页表项，页表项指向物理Page；Offset定位页内具体位置。
 - Linux内存管理：多级页表
 - 每个虚拟地址划分成四个域，目录域是页目录的索引，每个进程都有一个私有的页目录，找到的值是指向其中一个下一级目录的一个指针，页表的表项指向所需要的页面。
 - 4
@@ -104,14 +112,31 @@ locator_type: slide
 
 - 物理内存管理
 - 6
-![image](assets/operating-systems-043/image-010.png)
+![image](../_visuals/d70c9dcb1bcc83f06440afb711645a9a135cbbc35f88855381ac405d425bddaf.png)
+
+mem_map：页描述符数组（标出200、150、80、70）。Mapping = address_space（150被映射）。物理内存：200-1空闲页面、150-被映射、80-空闲页面、70-空闲页面。区域描述符：ZONE_HIGHMEM、ZONE_NORMAL、ZONE_DMA；展开字段：free_pages、pages_low、pages_high、…、free_area[0]、free_area[1]、…、free_area[10]、…、active_list、inactive_list、name。节点描述符：node_zones[3]、node_mem_map、…、node_id。空闲区域链表和描述符互相连接。
+
+
 
 <!-- slide: 10 -->
 
 - Linux的换页:伙伴算法
 - Linux分配物理内存页框的主要机制是页面分配器，它使用了著名的伙伴算法。
 - 7
-![image](assets/operating-systems-043/image-011.png)
+
+
+伙伴系统分区图（每列从上到下；*代表原图灰色区域）：
+1. 64。
+2. 32，32。
+3. 32，16，16。
+4. 32，16，8，8*。
+5. 32，16，8*，8*。
+6. 32，8，8，8*，8*。
+7. 32，8，4，4*，8*，8*。
+8. 32，8，4，4*，8，8*。
+9. 32，8，4，4*，16。
+
+
 - 伙伴算法
 
 <!-- slide: 11 -->
@@ -138,7 +163,15 @@ locator_type: slide
 
 - 页面置换算法
 - 11
-![image](assets/operating-systems-043/image-012.png)
+
+
+页面活动/非活动状态转换图：状态以(PG_active,PG_referenced)表示。
+- 非活动(0,0)→(0,1)：被使用；(0,1)→(0,0)：超时。
+- (0,1)→活动(1,0)：被使用。
+- 活动(1,0)→(1,1)：被使用；(1,1)→(1,0)：超时。
+- 活动(1,0)→非活动(0,0)：重装；活动(1,1)→非活动(0,0)或(0,1)：重装。
+
+
 
 <!-- slide: 14 -->
 
@@ -154,7 +187,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-043/image-013.png)
+
 
 <!-- slide: 15 -->
 
@@ -170,7 +203,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-043/image-014.png)
+
 
 <!-- slide: 16 -->
 
@@ -201,8 +234,65 @@ locator_type: slide
 
 - 内存映射文件
 - 13
-![image](assets/operating-systems-043/image-015.png)
-![image](assets/operating-systems-043/image-016.png)
+
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <unistd.h>
+
+int main() {
+    int fd;
+    char *mapped_file;
+    struct stat file_stat;
+
+    // 打开文件
+    fd = open("example.txt", O_RDONLY);
+    if (fd == -1) {
+        perror("open");
+        exit(EXIT_FAILURE);
+    }
+
+    // 获取文件状态
+    if (fstat(fd, &file_stat) == -1) {
+        perror("fstat");
+        exit(EXIT_FAILURE);
+    }
+```
+
+
+
+
+```c
+    // 映射文件到内存
+    mapped_file = mmap(NULL, file_stat.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
+    if (mapped_file == MAP_FAILED) {
+        perror("mmap");
+        exit(EXIT_FAILURE);
+    }
+
+    // 读取并打印文件内容
+    printf("File content:\n%s\n", mapped_file);
+
+    // 解除映射
+    if (munmap(mapped_file, file_stat.st_size) == -1) {
+        perror("munmap");
+        exit(EXIT_FAILURE);
+    }
+
+    // 关闭文件
+    if (close(fd) == -1) {
+        perror("close");
+        exit(EXIT_FAILURE);
+    }
+    return 0;
+}
+```
+
+
 
 <!-- slide: 19 -->
 
@@ -271,7 +361,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-043/image-017.png)
+
 
 <!-- slide: 24 -->
 
@@ -287,7 +377,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-043/image-018.png)
+
 
 <!-- slide: 25 -->
 
@@ -393,7 +483,7 @@ locator_type: slide
 
 - Linux ext2 文件系统
 - 27
-![image](assets/operating-systems-043/image-019.png)
+文件系统磁盘布局：引导块→块组0→块组1→块组2→块组3→块组4→…；每一块组结构：超级块、组描述符、块位图、i节点位图、i节点、数据块。
 - Linux Ext2 文件的磁盘布局
 - 块0：存放启动计算机的代码
 - 超级块：包含了该文件系统的信息（i节点个数，磁盘块数等）
@@ -453,7 +543,11 @@ locator_type: slide
 
 <!-- slide: 35 -->
 
-![image](assets/operating-systems-043/image-020.png)
+![image](../_visuals/46b42cb5de0ed9367a985a455c844fa1ecc5cfcc8993c600b36d8a31d5fa4a59.png)
+
+Parent's file descriptor table、Child's file descriptor table、Unrelated process' file descriptor table → Open file description（File position、R/W、Pointer to i-node）→ i-node。父子共享打开文件描述，独立进程有另一打开文件描述，二者可指向同一i-node。i-node包含Mode、Link count、Uid、Gid、File size、Times、Addresses of first 10 disk blocks、Single indirect、Double indirect、Triple indirect。指针分别经Single indirect block、Double indirect block、Triple indirect block通向Pointers to disk blocks。
+
+
 - 定位读写位置
 - 技巧：在文件描述符表和i节点表之间引入打开文件描述表
 - 30
@@ -461,7 +555,11 @@ locator_type: slide
 
 <!-- slide: 36 -->
 
-![image](assets/operating-systems-043/image-021.png)
+![image](../_visuals/46b42cb5de0ed9367a985a455c844fa1ecc5cfcc8993c600b36d8a31d5fa4a59.png)
+
+Parent's file descriptor table、Child's file descriptor table、Unrelated process' file descriptor table → Open file description（File position、R/W、Pointer to i-node）→ i-node。父子共享打开文件描述，独立进程有另一打开文件描述，二者可指向同一i-node。i-node包含Mode、Link count、Uid、Gid、File size、Times、Addresses of first 10 disk blocks、Single indirect、Double indirect、Triple indirect。指针分别经Single indirect block、Double indirect block、Triple indirect block通向Pointers to disk blocks。
+
+
 - 答案：
 - 16843020KB
 - ≈ 16448.3MB
@@ -533,7 +631,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-043/image-022.png)
+
 
 <!-- slide: 40 -->
 
@@ -549,7 +647,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-043/image-023.png)
+
 
 <!-- slide: 41 -->
 
@@ -558,7 +656,7 @@ locator_type: slide
 - 正常使用主观题需2.0以上版本雨课堂
 - 主观题
 - 1分
-![image](assets/operating-systems-043/image-024.png)
+
 
 <!-- slide: 42 -->
 
@@ -585,7 +683,7 @@ locator_type: slide
 - 若某指令周期内访问的虚拟地址为01000000H和01112948H，则进行地址转换时共访问多少个二级页表？要求说明理由
 - 主观题
 - 10分
-![image](assets/operating-systems-043/image-025.png)
+
 
 <!-- slide: 44 -->
 

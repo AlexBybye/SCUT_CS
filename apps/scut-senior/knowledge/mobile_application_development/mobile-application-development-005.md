@@ -21,9 +21,17 @@ locator_type: page
 本案例的示例代码简单，只涉及列表显示、详情显示。数据库操作部分需自行设计
 并实现。
 
-![image](assets/mobile-application-development-005/image-001.png)
+![image](../_visuals/e50f98b2144d3497de6a8ed902945cc53253e23b88dfbc604ebc1f30a282df32.png)
 
-![image](assets/mobile-application-development-005/image-002.png)
+Nexus 10 API 33。屏幕左侧列表依次显示 This is news title 1 至 This is news title 22。右侧标题 This is news title 8；正文“This is news content 8”重复显示。左右布局由垂直分隔线区分。
+
+
+
+![image](../_visuals/4526d505970d7eeb8422a531c3db9b3636390360e30ff23fd18e2560a6c27e3d.png)
+
+Nexus 6P API 30。两个界面的应用标题都是 My Application；左侧界面 9:43，列表 This is news title 1 至 This is news title 11；右侧界面 9:44，标题 This is news title 8，正文“This is news content 8”重复显示。状态栏 LTE，底部 Android 导航键。
+
+
 
 <!-- page: 2 -->
 
@@ -38,7 +46,13 @@ CriminalIntent APP 的用户界面是如下图所示的列表：主屏幕显示�
 本案例的示例代码涉及数据库、⽹络数据获取、第三⽅API等内容，易错。有兴趣
 的同学可参考，本实验中只需要实现列表显示、详情显示、数据库操作部分。
 
-![image](assets/mobile-application-development-005/image-003.png)
+![image](../_visuals/8c0609817f4c2eba6f8611268d3b99cfd92609feab4b54bd8ca2a1dd1d2caf27.png)
+
+CriminalIntent 应用列表与详情并列示例。
+列表：unprofessional dishes in storage room（Sat May 11 02:54:30 GMT+08:00 2019）；toxic lunch in copy room（02:54:39）；messy sink at reception desk、unproductive sink in copy room、dirty sink at reception desk、overflowing dry erase board at reception desk、unproductive shoes in copy room、unproductive garbage can in storage room（均 Sat May 11 02:54:54 GMT+08:00 2019）；overflowing dry erase board in bathroom。已解决条目显示手铐图标。
+详情：TITLE，unprofessional dishes in storage room，照片缩略图及拍照按钮；DETAILS，SAT MAY 11 02:54:30 GMT+08:00 2019，Solved（勾选），CHOOSE SUSPECT，SEND CRIME REPORT。
+
+
 
 <!-- page: 3 -->
 
@@ -49,4 +63,8 @@ CriminalIntent APP 的用户界面是如下图所示的列表：主屏幕显示�
 本案例的示例代码涉及数据库、⽹络数据获取、第三⽅API等内容，易错。有兴趣
 的同学可参考，本实验中只需要实现列表显示、详情显示、数据库操作部分。
 
-![image](assets/mobile-application-development-005/image-004.png)
+![image](../_visuals/ed121a487d9d5d9f23f4a503353fef22ef7356a8356fad4ffa8415608fba077a.png)
+
+Sunflower 应用实物界面。MY GARDEN（选中）与 PLANT LIST 标签。两个植物卡片：Sunflower 和 Apple，均 Planted Aug 31, 2019；Last Watered Aug 31, 2019；分别 water in 3 days. 与 water in 30 days.。
+
+

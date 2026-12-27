@@ -249,7 +249,16 @@ The maximum file is 100MB-400KB
 《操作系统》试卷答案
 第4 页共5 页
 
-![image](assets/operating-systems-013/image-001.jpeg)
+
+
+多级队列调度时序：
+|队列|任务（开始–结束）|
+|---|---|
+|queue 0|J1 0–4；J2 4–11；J3 11–19；J4 19–27；J5 27–35；J6 35–43|
+|queue 1|J3 43–47；J4 47–59；J5 59–75；J6 75–91|
+|queue 2|J5 91–92；J6 92–98|
+
+
 
 <!-- page: 5 -->
 

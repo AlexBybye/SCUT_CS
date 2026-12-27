@@ -22,7 +22,11 @@ locator_type: none
 
 FQJ型非平衡电桥。平衡指示仪（检流仪）、电阻箱、待测电阻、直流恒压电源。
 
-![image](assets/university-physics-lab-2-003/image-001.png)
+![image](../_visuals/b37c9ae422e9c8da855bc1580b04fd548857652160b6034adeec4e5d630708f2.png)
+
+电桥节点为 A（左）、B（右）、C（上）、D（下）。A—C为 $R_x$（$I_3$ 指向C），C—B为 $R_0$（$I_4$ 指向B）；A—D为 $R_1$（$I_1$ 指向D），D—B为 $R_2$（$I_2$ 指向B）。C—D连接检流计G，A—B底部支路串联开关S及电源E。
+
+
 
 三、实验原理
 

@@ -288,7 +288,11 @@ In software testing, it is crucial to distinguish between Verification and Valid
 *   **The Ultimate Goal / 终极目标**: To identify the **ideal test** — that is, the **minimum test data** required to ensure that the software works for all inputs. (找出**理想的测试**——即确保软件在所有输入下都能正常工作所需的**最少测试数据**。)
 *   *💡 Insight / 洞察*: This directly addresses Axiom 1 (exhaustive testing is impossible) and Axiom 2 (risk-based). We want maximum coverage and confidence with minimum cost and effort. (这直接呼应了公理1（穷尽测试不可能）和公理2（基于风险）。我们希望以最小的成本和精力获得最大的覆盖率和信心。)
 找到理想的测试——确保软件在所有输入下都能够正常工作的最少测试数据。
-![[Pasted image 20260525163956.png]]
+
+
+[原附件缺失：Pasted image 20260525163956.png。紧邻正文说明测试者目标是用最少测试数据获得尽可能充分的覆盖。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 ---
 ## 📝 Summary & Study Tips / 总结与学习建议
 1.  **V&V 区分是考点/面试题**：记住 Verification 对内（对照前一阶段规约），Validation 对外（对照用户最终预期）。
@@ -311,7 +315,11 @@ In software testing, it is crucial to distinguish between Verification and Valid
 1.  **Saves time later / 后期省时**: If time is spent early ensuring requirements and design are absolutely correct, it saves time/effort later. (早期确保需求和设计绝对正确，可节省后期时间精力。)
 2.  **Good documentation / 文档完善**: Emphasis on documentation keeps knowledge in a central repository, easy for new members to reference. (强调文档，将知识集中存储，便于新成员查阅。)
 
-![[Pasted image 20260525164606.png]]
+
+
+[原附件缺失：Pasted image 20260525164606.png。紧邻正文列出瀑布模型优点：早期确认设计可节省时间、文档完善。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 ### ⚠️ Weaknesses / 缺点
 1.  **Few visible signs / 可见性差**: No working software until the end of the project. (项目结束前几乎看不到进展。)
 2.  **Inflexible / 不灵活**: Not flexible to changes. (难以应对变更。)
@@ -322,7 +330,11 @@ In software testing, it is crucial to distinguish between Verification and Valid
 7.  **Long maintenance / 冗长维护**: Unhappy customers may incur a long maintenance phase. (客户不满意可能导致漫长的维护期。)
 ---
 ## 2. Spiral Model / 螺旋模型
-![[Pasted image 20260525164711.png]]
+
+
+[原附件缺失：Pasted image 20260525164711.png。螺旋模型以风险驱动，结合瀑布与快速原型迭代，以设计目标开始、客户评审结束。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 *Risk-driven, combination of Waterfall and Rapid Prototype Iteration. Begins with a design goal, ends with client review.*
 风险驱动，瀑布模型与快速原型迭代模型的结合。以设计目标开始，以客户评审结束。
 
@@ -343,8 +355,16 @@ In software testing, it is crucial to distinguish between Verification and Valid
 ## 3. V Model / V模型
 *Extension of Waterfall, emphasizes Verification & Validation (V&V). Testing begins after code implementation, from Unit up to Acceptance.*
 瀑布模型的扩展，强调验证与确认。代码完成后开始测试，从单元测试上升到验收测试。
-![[Pasted image 20260525164941.png]]
-![[Pasted image 20260525164933.png]]
+
+
+[原附件缺失：Pasted image 20260525164941.png。V模型强调V&V，代码实现后从单元测试逐级至验收测试。（仅据原文相邻文字，图片内容无法核验。）]
+
+
+
+
+[原附件缺失：Pasted image 20260525164933.png。此处后续正文列出开发阶段与测试阶段的逐一映射。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 
 ### 🔗 Phase & Test Mapping / 阶段与测试对应关系
 Each document is associated with pairs of phases (开发阶段与测试阶段一一对应):
@@ -363,7 +383,11 @@ Each document is associated with pairs of phases (开发阶段与测试阶段一
 *   **Unclear debug link / 调试联系不明确**: The tight link between test, debug, and change tasks during the test phase is not clear. (测试阶段测试、调试和变更任务之间的紧密联系不明确。)
 ---
 ## 4. W Model / W模型
-![[Pasted image 20260525165103.png]]
+
+
+[原附件缺失：Pasted image 20260525165103.png。W模型是V模型扩展，测试过程与开发过程并行。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 *Extension of V Model. Testing is parallel to development, NOT after code implementation.*
 V模型的扩展。测试与开发**并行**，而非在代码实现之后。
 ### 💡 Core Concepts / 核心概念
@@ -726,7 +750,11 @@ public static float Example(float A, B, X){
 *   **Example Test Case / 示例用例**:
     *   `A=2, B=0, X=4` -> Path: **sacbed** -> Output: 3. (Executes all statements: c and e / 执行了所有语句：c和e).
 *   **Weakness / 缺点**: Seems comprehensive but is quite weak. Cannot detect logical operation errors in decisions, such as `AND` -> `OR`, `OR` -> `AND`, or `X>1` -> `X>0`. (看似全面实则很弱。无法发现判定中的逻辑运算错误，如AND变OR，或比较运算符错误。)
-![[Pasted image 20260525174326.png]]
+
+
+[原附件缺失：Pasted image 20260525174326.png。语句覆盖示例：A=2,B=0,X=4；路径sacbed，输出3；不能保证发现逻辑判定错误。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 ---
 ## 2. Decision Coverage (DC) / 判定覆盖 (Branch Coverage / 分支覆盖)
 *Design test cases to ensure every source code branch is taken.*
@@ -738,7 +766,11 @@ public static float Example(float A, B, X){
     *   II: `A=2, B=1, X=1` -> Path: **sabed** (D1: F, D2: T)
 *   **Relationship / 关系**: Test cases satisfying DC **definitely satisfy** Statement Coverage. (满足判定覆盖必定满足语句覆盖。)
 *   **Weakness / 缺点**: Still weak. Does not guarantee errors in decision **conditions** can be detected (e.g., `X>1` -> `X<1`). (仍然是弱逻辑覆盖。无法保证检测到判定**条件**内部的错误。)
-![[Pasted image 20260525174337.png]]
+
+
+[原附件缺失：Pasted image 20260525174337.png。判定覆盖示例：A=3,B=0,X=1（sacbd）；A=2,B=1,X=1（sabed），满足判定覆盖必满足语句覆盖。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 ---
 ## 3. Condition Coverage (CC) / 条件覆盖
 *Ensures that each condition within a decision is tested for its true and false values.*
@@ -845,9 +877,17 @@ public static float Example(float A, B, X){
     1. Identify all "jump" points (if, while, switch, for). (识别所有跳转点。)
     2. Start at the top, work down to the next jump point, create a new node. (自上而下，到下一个跳转点创建新节点。)
     3. For each decision, identify the destination node if True and if False. Connect nodes. (为每个判定确定真/假目标节点并连接。)
-    ![[Pasted image 20260525180113.png]]
+    
 
-![[Pasted image 20260525180226.png]]
+[原附件缺失：Pasted image 20260525180113.png。控制流图绘制：识别跳转点，建立节点，对每个判定连接真、假目标。（仅据原文相邻文字，图片内容无法核验。）]
+
+
+
+
+
+[原附件缺失：Pasted image 20260525180226.png。相邻正文说明复合条件应分解为简单条件节点，并考虑短路。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 ### 🚨 Discussion: Compound Condition Decomposition / 讨论：复合条件分解
 *   If a compound condition is included (e.g., `A>1 and B=0`), for detailed logic coverage, it should be **decomposed** into several simple conditions. (如果包含复合条件，应将其**分解**为几个简单条件。)
 *   Each simple condition corresponds to a node in the flow diagram. (每个简单条件对应流图中的一个节点。)
@@ -873,7 +913,11 @@ The CFG can be described by a regular expression using operations: (CFG可用正
 3.  Replace each node number (including null/0) by **1**. (将所有节点和0替换为**1**。)
 4.  Evaluate mathematically: `+` becomes **addition**, `.` becomes **multiplication**. (进行数学计算：+变加法，.变乘法。)
 *   *Example / 示例*: `1.2.(3.(4+5).6.2+0).7` -> Replace with 1s -> `1*1*(1*(1+1)*1*1+1)*1` = `1*(2+1)*1` = **3 paths**. (Paths: 1-2-7, 1-2-3-4-6-2-7, 1-2-3-5-6-2-7).
-![[Pasted image 20260525180435.png]]
+
+
+[原附件缺失：Pasted image 20260525180435.png。相邻正文给出路径表达式1.2.(3.(4+5).6.2+0).7及三条路径计算。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 ### ⚖️ Strengths & Weaknesses / 优缺点
 *   ✅ Creates combinations of paths not exercised by other methods. Achieves **100% statement coverage and 100% branch coverage**. (创建其他方法未执行到的路径组合。实现100%语句覆盖和100%分支覆盖。)
 *   ❌ **Computationally intensive** if program is complex (many paths). (程序复杂时计算量大。)
@@ -926,7 +970,11 @@ The CFG can be described by a regular expression using operations: (CFG可用正
 ## 5. 🔍 Deep Dive: Compound Condition Decomposition & Path Count / 深入探讨：复合条件分解与路径计数
 When compound conditions like `(A>1) and (B=0)` are decomposed, the number of paths increases. (当复合条件被分解时，路径数会增加。)
 
-![[Pasted image 20260525181348.png]]
+
+
+[原附件缺失：Pasted image 20260525181348.png。复合条件分解后的路径表达式a.(b.(c+0)+0).d.(e.(f+0)+f).g，正文计算总路径数9。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 *   **Path Expression Calculation / 路径表达式计算**:
     `a.(b.(c+0)+0).d.(e.(f+0)+f).g`
 *   **Total Number of Paths / 总路径数**:
@@ -943,7 +991,11 @@ When compound conditions like `(A>1) and (B=0)` are decomposed, the number of pa
     5.  adefg
     💡 **Key Takeaway / 核心总结**: Total structural paths (9) can be much larger than the number of independent paths (5). Basis Path Testing uses the independent paths (V(G)) to achieve maximum coverage efficiently without testing every single loop iteration or redundant combination. (总结构路径数远大于独立路径数。基本路径测试使用独立路径（圈复杂度），高效地实现最大覆盖，而无需测试每一次循环迭代或冗余组合。)
 
-![[Pasted image 20260525181547.png]]
+
+
+[原附件缺失：Pasted image 20260525181547.png。正文明确讲述总结构路径9与独立路径5的区别。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 
 ---
 # 📚 Software Testing Documentation - Study Notes
@@ -1036,7 +1088,11 @@ A **documented set** of preconditions (prerequisites), procedures (inputs / acti
 11. **Expected and Actual Result / 预期与实际结果**: Incomplete without them. Outline test outcome and user expectation. (没有它们描述就不完整。概述测试结果和用户期望。)
 12. **Screenshot / 截图**: A picture is worth a thousand words. Highlight unexpected error messages with **light red color** to draw attention. (一图胜千言。用**浅红色**高亮意外的错误信息以引起注意。)
 ### 🔄Bug Life Cycle / Bug生命周期
-![[Pasted image 20260525182625.png]]
+
+
+[原附件缺失：Pasted image 20260525182625.png。Bug生命周期图片位于此处；正文确认范围从New到Closed，其余具体状态在缺失图片中无法核实。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 *Covers all possible statuses from New to Closed.* (涵盖从新建到关闭的所有可能状态。)
 
 ### 🛠️ Bug Reporting Systems / Bug报告系统
@@ -1157,12 +1213,20 @@ What exactly should a unit test cover? (单元测试具体应该涵盖什么？)
 ## 1. What is Integration Testing / 什么是集成测试
 ### 📖 Definition / 定义
 
-![[Pasted image 20260526091009.png]]
+
+
+[原附件缺失：Pasted image 20260526091009.png。集成测试定义：选择测试数据检验组件或子系统的正确协同。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 *   Integration test data is selected to ensure that the **components or sub-systems** of a system are working **correctly together**. (选择集成测试数据以确保系统的**组件或子系统**能够**正确地协同工作**。)
 *   Test cases will explore different **interactions** between the components, and make sure the correct results are produced. (测试用例将探索组件间的不同**交互**，并确保产生正确结果。)
 ### 🛠️ Drivers and Stubs (Scaffolding) / 驱动与桩（脚手架）
 *Temporary software components used for integration testing.* (用于集成测试的临时软件组件。)
-![[Pasted image 20260526091247.png]]
+
+
+[原附件缺失：Pasted image 20260526091247.png。驱动与桩是集成测试中使用的临时软件组件；正文紧接着说明各自用途。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 *   **Driver (驱动模块)**:
     *   Calls the software under test, passing test data as inputs. (调用被测软件，将测试数据作为输入传递。)
     *   Used in manual testing when the system interface is not completed, providing the interface between the test user and the SUT. (手动测试中系统接口未完成时使用，提供测试用户与被测软件间的接口。)
@@ -1185,14 +1249,22 @@ What exactly should a unit test cover? (单元测试具体应该涵盖什么？)
 *   **Pros / 优点**: No stubs, no drivers, no strategy needed. (不需要桩、驱动或策略。)
 *   **Cons / 缺点**: **Very difficult fault isolation**. (非常困难的缺陷定位。)
 能够不需要桩、和驱动，但是难以定位。
-![[Pasted image 20260526091431.png]]
+
+
+[原附件缺失：Pasted image 20260526091431.png。Big Bang为所有模块统一单次测试，无需桩和驱动但难以定位缺陷。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 ### ⬇️ 2) Top-Down Integration / 自顶向下集成
 *   **How / 怎么做**: Starts at the **root** of the tree and slowly works to lower levels. (从树的**根**开始，慢慢向下工作。)
     *   *Breadth-first / 广度优先*: Check main program logic with all called units replaced by stubs (returning correct values). Move down one level, replace one stub at a time with actual code. Fault must be in newly integrated unit. (检查主程序逻辑，所有被调用单元替换为返回正确值的桩。下移一层，每次用实际代码替换一个桩。故障必在新增单元。)
     *   *Depth-first / 深度优先*: Traverse down a branch first. (先沿分支向下遍历。)
 *   **Pros / 优点**: Early SUT prototype. (早期的被测系统原型。)
 *   **Cons / 缺点**: Throw-away code programming (extensive stubs). (一次性代码编程，需要大量桩模块。)
-![[Pasted image 20260526091640.png]]
+
+
+[原附件缺失：Pasted image 20260526091640.png。自顶向下集成从根节点逐层前进，采用广度优先或深度优先；需大量桩。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 ### ⬆️ 3) Bottom-Up Integration / 自底向上集成
 *   **How / 怎么做**: Starts at the **leaves** of the tree and works towards the main. Uses **driver** units to call and drive the next level unit. (从树的**叶子**开始向主程序工作。使用**驱动**模块调用和驱动下一层单元。)
 *   Replace one driver at a time with actual code. Fault is likely in newly integrated code. (每次用实际代码替换一个驱动。故障很可能在新增代码中。)
@@ -1206,12 +1278,24 @@ What exactly should a unit test cover? (单元测试具体应该涵盖什么？)
 *   **Cons / 缺点**: Hard to isolate problems; No strict guidelines in modules grouping. (难以隔离问题；模块分组无严格指南。)
 ### 📝 Case Study: NextDate Program / 案例分析：NextDate程序
 *   **Big Bang**: Compile all and test in a single session. (全编译单次测试。)
-![[Pasted image 20260526091900.png]]
+
+
+[原附件缺失：Pasted image 20260526091900.png。NextDate案例的Big Bang方法：全编译并单次测试。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 *   **Top-Down**: Start with Main, replace children with stubs. *Limitation*: Test cases limited by how/what we code in the stub. Cannot isolate modules never called directly by Main. (从Main开始替换桩。限制：用例受桩代码限制，无法隔离Main未直接调用的模块。)
-![[Pasted image 20260526091920.png]]
+
+
+[原附件缺失：Pasted image 20260526091920.png。NextDate案例的Top-Down方法：从Main开始，子模块由桩替代，无法隔离Main未直接调用的模块。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 *   **Bottom-Up**: Begins with leaves (e.g., isLeap), use drivers. *Advantage*: No need to substitute as many modules with temporary throw-away modules. (从叶子开始用驱动。优势：无需用一次性模块替代那么多模块。)
 *   **Sandwich**: Combines both, but no strict grouping guidelines. (结合两者，但无严格分组指南。)
-![[Pasted image 20260526092034.png]]
+
+
+[原附件缺失：Pasted image 20260526092034.png。NextDate案例的Sandwich方法结合上下两端，但缺少严格模块分组指南。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 ### ⚖️ ==Pros & Cons of Decomposition-Based / 基于分解的优缺点==
 *   ✅ Intuitively clear; "build" with proven components; Fault isolation varies with number of units integrated. (直观清晰；用已验证的组件构建；缺陷定位随集成单元数量变化。)
 *   ❌ Some branches in functional decomposition may **not correspond with actual interfaces**; Stub and driver development can be **extensive**. (功能分解中的某些分支可能与实际接口不符；桩/驱动开发量可能很大。)
@@ -1684,7 +1768,11 @@ Use or simulate real business data **whenever possible**
 
 > 软件开发在系统交付后从未停止，而是贯穿整个生命周期
 
-![[Pasted image 20260526102503.png]]
+
+
+[原附件缺失：Pasted image 20260526102503.png。软件维护前述正文指出软件开发在系统交付后仍贯穿整个生命周期。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 ---
 ## 2. Types of Maintenance & Examples / 维护类型与示例
 *(Note: The text highlights examples of maintenance in practice / 课件重点列举了实践中的维护示例)*
@@ -1733,7 +1821,11 @@ Use or simulate real business data **whenever possible**
 1.  **Read documentation / 阅读文档**
 2.  **Run the program / 运行程序** -> *Dynamic analysis / 动态分析*
 3.  **Read the source code / 阅读源代码** -> *Static analysis / 静态分析*
-![[Pasted image 20260526102741.png]]
+
+
+[原附件缺失：Pasted image 20260526102741.png。程序理解循环：阅读文档、运行程序（动态分析）、阅读源代码（静态分析）。（仅据原文相邻文字，图片内容无法核验。）]
+
+
 ### 🛠️ Software Maintenance Tools / 软件维护工具
 *   **Program comprehension / 程序理解工具**:
     *   Program slicers (程序切片器)

@@ -16,7 +16,7 @@ locator_type: slide
 
 - 有三个传教士和三个野人需要过河，目前只有一条能装下两个人的船，在河的任何一边，如果野人的数目大于传教士的数目，那么传教士就会被野人攻击，怎么找出一种安全的渡河方案呢？
 - <number>
-![image](assets/artificial-intelligence-intro-015/image-001.png)
+渡河游戏初态：左岸为空，右岸站着 3 名传教士和 3 名野人，空船在右岸水边。可见界面：Play More Games、Time Left 59、GO。
 
 <!-- slide: 2 -->
 
@@ -62,7 +62,18 @@ locator_type: slide
 
 - <number>
 - 例：皇后问题
-![image](assets/artificial-intelligence-intro-015/image-002.png)
+
+
+4×4 棋盘中的四个皇后 Q 位于（行，列）$(1,2),(2,4),(3,1),(4,3)$。
+
+```text
+. Q . .
+. . . Q
+Q . . .
+. . Q .
+```
+
+
 
 <!-- slide: 7 -->
 

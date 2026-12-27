@@ -137,14 +137,25 @@ locator_type: slide
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-001.png)
-![image](assets/software-testing-033/image-002.png)
+
+
+- ROI 的最简单的计算公式是：
+- $v_i$ 指初始投资
+- $v_f$ 指最终的价值
+
+
+$$r=\frac{v_f-v_i}{v_i}$$
 
 <!-- slide: 20 -->
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-003.png)
+
+
+- **测试的价值 $v_f$** 是通过找到更多质量缺陷（Defects）使得产品后期投入（Cost）减少而实现的。因此，自动化测试和手动测试一样，最终的价值决定于多少质量缺陷的暴露。
+- **自动化测试的初始投资 $v_i$** 由自动化工具开发、部署，自动化脚本、程序的开发和维护，以及执行自动化测试所需的成本决定。
+
+
 
 > 备注：我们开始探寻到底自动化测试应该越大程度越好呢，还是应该科学的规划才更有价值，而又如何规划才是合理的呢。
 Wikipedia 对 ROI 的解释为，在金融学中， ROI 被理解为投入产出比（Return on Investment），指投融资的回报率或者有时就指投资回报。它表示相对于投资额的金钱获得或者损失的比例。金钱的获得或者损失可以理解为利益，利润或者损失，浪费。投资额可以理解为资产、本金。
@@ -159,13 +170,28 @@ Wikipedia 对 ROI 的解释为，在金融学中， ROI 被理解为投入产出
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-004.png)
+
+
+- 自动化测试通常与手动测试相比较。
+- 什么时候采用自动化测试？什么时候采用手动测试？
+
+$$\frac{auto\_v_f-auto\_v_i}{auto\_v_i}>\frac{manu\_v_f-manu\_v_i}{manu\_v_i}$$
+
+
 
 <!-- slide: 22 -->
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-005.png)
+
+
+- 如果无论自动化测试和手动测试达到的最终价值都是等量的质量缺陷的暴露，也就是：
+  $$auto\_v_f=manu\_v_f$$
+- 要使
+  $$\frac{v_f-auto\_v_i}{auto\_v_i}>\frac{v_f-manu\_v_i}{manu\_v_i}$$
+- 必须 $auto\_v_i<manu\_v_i$
+
+
 
 > 备注：。
 
@@ -202,13 +228,29 @@ Wikipedia 对 ROI 的解释为，在金融学中， ROI 被理解为投入产出
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-006.png)
+
+
+- 案例分析
+  - 当这100个测试用例完全手动测试时，我们最少的测试时间是：
+    $$(100+20\times 2)\times a=140a\text{小时}$$
+  - 经过这次测试，可以得到20个质量点的提升，也就是
+    $$manu\_v_f=20\text{缺陷}$$
+
+
 
 <!-- slide: 28 -->
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-007.png)
+
+
+- 案例分析
+  - 为达到同样的测试效果，对同样的产品采用了自动化测试手段，成本为：
+    $$auto\_v_i=x+20*3*a$$
+  - x为开发和维护80个自动化测试脚本的代价
+    $$auto\_v_f=20\text{缺陷}$$
+
+
 - 100
 
 <!-- slide: 29 -->
@@ -242,13 +284,29 @@ Wikipedia 对 ROI 的解释为，在金融学中， ROI 被理解为投入产出
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-008.png)
+
+
+- 多少自动化投入才合理
+  - 声明4：TotalEf，即完成一次完整的手动测试，测试用例完全通过的执行成本。
+  - 声明5：x，即自动化的开发和维护成本，其上限是 $manu\_v_i-auto\_v_i$，也就是说实际的脚本开发维护成本应该大大低于 $manu\_v_i-auto\_v_i$，这样的自动化测试ROI才是合理的。
+
+
 
 <!-- slide: 33 -->
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-009.png)
+
+
+根据上述假设，有：
+- $manu\_v_i=TotalEf*(1+2*d\%)$
+- $auto\_v_i=TotalEf*(3*d\%)+x$
+- $manu\_v_i-auto\_v_i=TotalEf(1-d\%)-x>0$
+- 故：$$x<TotalEf(1-d\%)$$
+
+即：自动化开发和维护成本的上限是 $TotalEf(1-d\%)$。
+
+
 
 <!-- slide: 34 -->
 
@@ -273,25 +331,58 @@ Wikipedia 对 ROI 的解释为，在金融学中， ROI 被理解为投入产出
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-010.png)
+
+
+- 回归测试的自动化测试规划方式
+  - 假设：在修复代码的过程中依据d%错误率的平均工作有效性来估计，每个迭代的质量缺陷数量将是上一迭代数量的d%。那么n次迭代将总共产生的质量缺陷数量为：
+$$d+d^2+\cdots+d^n=\frac{d(d^n-1)}{d-1}$$
+
+
 
 <!-- slide: 37 -->
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-011.png)
+
+
+- 回归测试的自动化测试规划方式
+  - 同理：科学规划了的回归测试的覆盖范围也是将是等比递减的，例如第一次迭代所花费的成本为：
+$$TotalEf\times(1+2\times d\%)$$
+$$TotalEf\times(1+2\times(d\%)^2)$$
+$$\cdots$$
+n次迭代总共花费手动测试成本为：
+$$n*TotalEf+2*TotalEf*\%d*[\%d^n-1]/(d\%-1)$$
+（末式中的 %d 按原图转录。）
+
+
 
 <!-- slide: 38 -->
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-012.png)
+
+
+- 回归测试的自动化测试规划方式
+  - 自动化：
+$$TotalEf\times(3\times d\%)$$
+$$TotalEf\times(3\times(d\%)^2)$$
+$$\cdots$$
+n次后的成本为：
+$$3\times TotalEf\times d\%\times[(d\%)^n-1]/(d\%-1)$$
+
+
 
 <!-- slide: 39 -->
 
 ## 自动化测试ROI（投入产出）分析
 
-![image](assets/software-testing-033/image-013.png)
+
+
+- 回归测试的自动化测试规划方式
+  - 回归测试中，自动化开发成本的上限为：
+$$n\times TotalEf-TotalEf\times d\%\times[(d\%)^n-1]/(d\%-1)$$
+
+
 - x =
 
 > 备注：这个公式是对的
@@ -300,11 +391,19 @@ TotalEf*d%是第二次测试花掉的总成本
 
 <!-- slide: 40 -->
 
-![image](assets/software-testing-033/image-014.png)
+![image](../_visuals/4fe5ab0beb47cacb0351e315027113d21470d8ce9a4e3631f832c9f90b191016.png)
+
+图：x 随 d 变化（横轴 d=10–100，纵轴 x=-6…6），图例 n=1 蓝实线、n=2 红实线、n=4 紫色虚线、n=6 蓝星形点。随d增加，四条均下降，较大n前期x更高、后期下降更陡。图读近似：d=10时，n=1、2、4、6分别为0.8、1.8、3.8、5.8；d=50时约0、0.5、2.1、4.0；d=80时约-0.6、-1.0、-0.7、0.1；d=95时约-0.9、-1.7、-3.0、-4.0。
+
+
 
 <!-- slide: 41 -->
 
-![image](assets/software-testing-033/image-015.png)
+![image](../_visuals/c62b48231b050bc196f62f1ce12e2ce73110e8661ab7203907f30568a9250619.png)
+
+图：横轴n=1…10，纵轴x=0…10。图例 d%=50% 蓝实线、d%=40% 红实线、d%=30% 蓝星号、d%=20% 蓝空心五角星、d%=5% 蓝空心圆。x随n增加，d%越低，x越高；n=10时约为8.0、8.7、9.1、9.5、9.9（按d%=50%、40%、30%、20%、5%顺序）。
+
+
 
 <!-- slide: 42 -->
 
@@ -324,7 +423,7 @@ TotalEf*d%是第二次测试花掉的总成本
 
 ## 自动化测试的投入与回报
 
-![image](assets/software-testing-033/image-016.png)
+Return Period: 60 Month. Manual to Automated Testing ROI. 横轴 Return Period；纵轴 Percent（0–600）。绿色柱（近似读图）：12 Month≈15%；24 Month≈225%；36 Month≈340%；48 Month≈455%；60 Month≈570%。
 - http://www-01.ibm.com/software/rational/offerings/testing/roi/
 
 <!-- slide: 45 -->
@@ -384,7 +483,7 @@ TotalEf*d%是第二次测试花掉的总成本
 
 ## Google的分层自动化测试方案
 
-![image](assets/software-testing-033/image-017.png)
+测试规模由底至顶：Small Tests → Medium Tests → Large Tests。向下 Isolation, Speed（隔离性、速度）增加；向上 Confidence In Whole System（整体系统信心）增加。
 - 谷歌采用70/20/10原则: 70% 小，20% 中，10% 大
 - 呼应了ROI分析中的结论
 
@@ -402,24 +501,58 @@ real resources.
 
 ## Google的分层自动化测试方案
 
-![image](assets/software-testing-033/image-018.png)
+
+
+**TABLE 2.1 Goals and Limits of Test Execution Time by Test Size**
+
+| | Small Tests | Medium Tests | Large Tests | Enormous Tests |
+|---|---|---|---|---|
+| Time Goals (per method) | Execute in less than 100 ms | Execute in less than 1 sec | Execute as quickly as possible | Execute as quickly as possible |
+| Time Limits Enforced | Kill small test targets after 1 minute | Kill medium test targets after 5 minutes | Kill large test targets after 15 minutes | Kill enormous test targets after 1 hour |
+
+
 
 <!-- slide: 53 -->
 
 ## Google的分层自动化测试方案
 
-![image](assets/software-testing-033/image-019.png)
+
+
+**TABLE 2.2 Resource Usage by Test Size**
+
+| Resource | Large | Medium | Small |
+|---|---|---|---|
+| Network Services (Opens a Socket) | Yes | localhost only | Mocked |
+| Database | Yes | Yes | Mocked |
+| File System Access | Yes | Yes | Mocked |
+| Access to User-Facing Systems | Yes | Discouraged | Mocked |
+| Invoke Syscalls | Yes | Discouraged | No |
+| Multiple Threads | Yes | Yes | Discouraged |
+| Sleep Statements | Yes | Yes | No |
+| System Properties | Yes | Yes | No |
+
+
 
 > 备注：Large，medium和small测试时是否用左边的资源
 
 <!-- slide: 54 -->
 
-![image](assets/software-testing-033/image-020.png)
-![image](assets/software-testing-033/image-021.png)
+How Google Tests Software. Help me test like Google. Life of a TE; Life of an SET; Interviews with Googlers and more. James Whittaker · Jason Arbon · Jeff Carollo.
+
+
+How Google Tests Software
+
+James A. Whittaker, Jason Arbon, Jeff Carollo
+
+Addison-Wesley Professional, 2012 - 281页。五星，2评价，G+1：0。
+
+2012 Jolt Award finalist! Pioneering the Future of Software Test.
+
+
 
 <!-- slide: 55 -->
 
-![image](assets/software-testing-033/image-022.png)
+
 
 <!-- slide: 56 -->
 
@@ -436,19 +569,19 @@ real resources.
 
 ## 测试金字塔
 
-![image](assets/software-testing-033/image-023.png)
+测试金字塔从底至顶：Unit Tests / Component Tests → Acceptance Tests (API Layer) → GUI Tests → Manual Tests（顶端独立云形标签）。
 
 <!-- slide: 58 -->
 
-![image](assets/software-testing-033/image-024.jpg)
+测试金字塔由底至顶：文件(Assemble)模块/单元(Unit)测试 → 组件(Component)测试 → 服务(Service)测试 → 界面测试 → 手动测试。
 
 <!-- slide: 59 -->
 
-![image](assets/software-testing-033/image-025.jpg)
+测试金字塔由底至顶：文件(Assemble)模块/单元(Unit)测试 → 组件(Component)测试 → 服务(Service)测试 → 界面测试 → 手动测试。效率更高（向下的箭头）。
 
 <!-- slide: 60 -->
 
-![image](assets/software-testing-033/image-026.jpg)
+测试金字塔由底至顶：文件(Assemble)模块/单元(Unit)测试 → 组件(Component)测试 → 服务(Service)测试 → 界面测试 → 手动测试。成本更低（向下的箭头）。
 
 <!-- slide: 61 -->
 
@@ -526,7 +659,26 @@ real resources.
 
 ## 几种常用软件测试工具介绍
 
-![image](assets/software-testing-033/image-027.png)
+
+
+测试技术与能力（红色的是常用的，最基本的）
+
+就平安传统保险来说，具有互联网金融测试工作优先
+测试人员需要熟悉软件工程，会 java（程度是可以看懂基本代码），了解 java 的几种架构。
+熟悉数据库，例如 oracle, PG 库等，会 sql，并能够基本的 dml。
+工具：
+了解自动化原理，熟悉自动化工具，搭建自动化框架。
+自动化工具：selenium,junit,python,robot framework,Jenkins,QTP
+接口测试工具：Jemeter,LoadRunner,SoapUI 等
+测试管理工具：testlink,QC,bugfree 等
+辅助工具：fiddler,httpwatch
+
+测试 APP
+熟悉安卓、苹果等操作系统。
+
+红色强调：java、oracle、dml、selenium、Jemeter、testlink、httpwatch。
+
+
 
 <!-- slide: 71 -->
 
@@ -680,12 +832,22 @@ real resources.
 
 ## GUI对象识别技术
 
-![image](assets/software-testing-033/image-028.jpg)
+Effective Software Test Automation: Developing an Automated Software Testing Tool. Kanglin Li and Mengqi Wu. Sybex.
 - Windows API、MSAA、.NET UI Automation
 - DOM（Document Object Modal）
 - …
-![image](assets/software-testing-033/image-029.jpg)
-![image](assets/software-testing-033/image-030.png)
+Effective GUI Test Automation: Developing an Automated GUI Testing Tool. Kanglin Li and Mengqi Wu. Sybex.
+
+
+THE EXPERT'S VOICE IN .NET
+
+.NET Test Automation Recipes: A Problem-Solution Approach
+
+Discover how to write lightweight yet powerful test tools in .NET
+
+James D. McCaffrey. Apress.
+
+
 
 > 备注：G:\资料\QTP培训课程\QTP工具应用实战\Docs\UI自动化测试技术的演变.pdf
 
@@ -754,10 +916,46 @@ real resources.
 
 ## 基于Excel的用例组织框架
 
-![image](assets/software-testing-033/image-031.png)
-![image](assets/software-testing-033/image-032.png)
-![image](assets/software-testing-033/image-033.png)
-![image](assets/software-testing-033/image-034.png)
+
+
+| IDX | name | table | sheet | prority | description |
+|---|---|---|---|---|---|
+| x | 测试用例的中文名称，暂时没有做中英文对照。可以不填。 | 测试用例所在的Excel文件名。可以带后缀xls，也可以不带。这个Excel文件只需要放到project\testData文件夹下即可。子文件夹无所谓。 | 测试用例所在的Sheet名称。如果不填，就默认为第一个Sheet。如果填了，就使用该值。 | 测试用例的执行优先级别，暂未实现。 | 对该测试用例的一些描述。 |
+| √ | 银行收款 | 银行收款.xls | testCase | | |
+| x | 银行收款 | 银行收款 | testCase | | |
+
+
+
+
+| IDX | bizName | taskName | bizDataTable | filter | description |
+|---|---|---|---|---|---|
+| x | 业务名称。对应task的脚本文件名称。并且脚本文件中有一个同名的class。脚本名必须保证名称完全相同。暂时没有实现中英文名称的对照。 | 具体task的名称。这个操作是需要写脚本来实现的。对应于各个function的名称。推荐的是新增=toInsert；修改=toModify；删除=toDelete；查询=toQuery；复核=toCheck；取消复核=toUncheck；审批=toApprove。 不过暂时没有实现中英文的对照。 | 数据所在Sheet的名称。如果引用的是其它Excel文件，需要在Sheet名称前面加上excel文件名。如“Login.Login”，用“.”隔开 | 数据执行条件。仅执行复核此条件的数据。如果有多个条件，用分号“;”隔开，也可以是中文的分号。身份=制单。其中“身份”是字段名称，“制单”是字段的值。此处不区分大小写。支持 >=、<=、<>、>、<、= 这6种比较运算符。 | 描述该行步骤的一些备注信息。 |
+| x | 实现流程：银行收款-保存-复核 | | | | |
+| √ | login | login | login.login | 身份=制单 | |
+| √ | collection | toInsert | testData | | 银行收款-新增 |
+| √ | login | login | login.login | 身份=复核 | |
+| √ | collection | toCheck | testData | | 银行收款-复核 |
+| √ | login | logout | | | |
+
+
+
+
+| 序号 | URL | 身份 | 用户名 | 密码 | 币种 |
+|---|---|---|---|---|---|
+| 1 | http://10.1… | 制单 | lbx41 | 123456 | 人民币 |
+| 2 | http://10.1… | 复核 | lbx42 | 123456 | 人民币 |
+
+（URL在截图中被列宽截断。）
+
+
+
+
+| 序号 | transNO | 收款客户编号 | 收款账户编号 | 开户行 | 报单号 | 付款银行账号 |
+|---|---|---|---|---|---|---|
+| 1 | | 04-000001 | 04-01-000001-01 | 002 | | |
+| 2 | | 04-000001 | 04-01-000001-01 | 001 | 223 | 01 9999 |
+
+
 - Test Set
 - TestCase
 - Test Data
@@ -780,7 +978,42 @@ G:\资料\QTP培训课程\自动化测试框架\doc\轻量级自动化测试框�
 ## High Level关键字与Low Level关键字
 
 - Low Level关键字是指封装的关键字是接近测试步骤中的每个操作动词，也就是用户的界面操作（GUI Operation），例如：Click、Type、Select等。
-![image](assets/software-testing-033/image-035.png)
+
+
+Test Management Tool / Test Automation Tool / Keane Keyword Processor。
+
+输入路径：Driver Script → Keane Keyword Processor（调用示例 `Call Keyword_Driver()`）；Automation Test Script → Keane Keyword Processor；Object Repository → Keane Keyword Processor；Test Data、Global Variables → Data → Keane Keyword Processor。处理器输出 → Reporting → Test Reports、Error Logs、Defect Reports、Exception Notification。
+
+Automation Test Script 示例：
+
+| A | B | C | D |
+|---|---|---|---|
+| r | context | dialog:Login | |
+| r | perform | textbox:Agent Name: | set:keane |
+| r | perform | textbox:Password: | set:mercury |
+| r | check | textbox:Agent Name: | text:keane |
+
+Test Data：
+
+| TO | FROM | TIME |
+|---|---|---|
+| FRANKFURT | DELHI | 2:00 |
+| LONDON | BANGALORE | 3:00 |
+| NewYork | Mumbai | 4:00 |
+
+Global Variables 示例：
+```xml
+<Environment>
+  <Variable>
+    <Name>UserName</Name>
+    <Value>Keane</Value>
+    <Name>Password</Name>
+    <Value>mercury</Value>
+  </Variable>
+</Environment>
+```
+
+
 
 > 备注：G:\资料\Automation Framework\Open2Test\QTP\v2.0\
 
@@ -789,7 +1022,14 @@ G:\资料\QTP培训课程\自动化测试框架\doc\轻量级自动化测试框�
 ## High Level关键字与Low Level关键字
 
 - High Level的关键字体现业务流程中的业务操作，例如Login、Enter Client、Query Order等。High Level关键字更贴近业务，更容易被手工测试人员、业务人员理解，并且由于封装了High Level的关键字，屏蔽了底层细节（如GUI对象、GUI操作），所以更容易使用，可重用度更高，手工测试人员或业务人员只需要关注测试的业务流程和测试数据。
-![image](assets/software-testing-033/image-036.png)
+
+
+| A | B | C | D | E |
+|---|---|---|---|---|
+| . | Name | Address | Postcode | City |
+| Enter Client | Jane Smith | 6 High Street | London | SE25 6EP |
+
+
 
 > 备注：G:\项目\AIA\PGS & iPos
 KeywordFramework Demo
@@ -833,7 +1073,13 @@ QC是测试管理工具，用于测试流程管理、保存测试用例、执行
 
 ## BPT模式的自动化测试
 
-![image](assets/software-testing-033/image-037.png)
+
+
+Create manual components → Add components to a business process test → Automate components → Add keyword-driven steps to your components → Debug components → Define component parameters → Run test and view results.
+
+返工边：Define component parameters → Debug components。
+
+
 
 > 备注：G:\资料\QTP培训课程\BPT最佳实践\BPT最佳实践.ppt
 
@@ -889,7 +1135,30 @@ driver.quit()
 
 <!-- slide: 109 -->
 
-![image](assets/software-testing-033/image-038.png)
+
+
+自动化测试管理系统：ATMS-自动化测试管理平台（ATMS-Automated Test Management Platform）。欢迎管理员：qq；修改密码、退出登录；当前项目：qq。
+
+Action 导航：项目监控（脚本类型统计、脚本操作类型统计）、任务管理（测试集管理、测试任务）、数据维护（脚本管理、对象管理、模块管理、关键字管理、公共脚本管理、文档管理）、报告管理（测试报告、系统日志）、系统维护（系统配置）、系统帮助。
+
+操作区：欢迎使用atms、脚本管理、脚本详情_Test_page。脚本命令_Test（双击即可编辑）：插入、上移、下移、删除、刷新、复制行。
+
+| 序号 | 关键字 | location | param | expect | output | comment |
+|---|---|---|---|---|---|---|
+| 1 | open | 首页——登录 | ${url} | | | |
+| 2 | type | 登录框——用户名 | ${username} | | | |
+| 3 | type | 登录框——密码 | ${password} | | | |
+| 4 | click | 登录按钮——确定 | ${submit} | | | |
+
+脚本数据（双击即可编辑）：添加、删除、刷新、编辑数据列。
+
+| ID | Description | Priority | url | username | password |
+|---|---|---|---|---|---|
+| 47 | test | 1 | http://19… | admin | admin |
+
+Page 1 of 1；显示第1条到1条记录/共1条。URL原图受列宽截断。
+
+
 
 <!-- slide: 110 -->
 

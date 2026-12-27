@@ -297,13 +297,53 @@ x0=[0,0,0,0,0,0,0,0,0];%初始顶点
 
 **1.**
 
-**![image](assets/mathematical-modeling-044/image-001.png)**
+**
+
+LINGO Graph - lingo程序
+
+`C:\Documents and Settings\Administrator\桌面\已做好的程序\lingo程序.lg4`
+
+纵轴0.0–1.0，间隔0.2。
+
+|变量|数值|
+|---|---:|
+|XUANZE(Y20)|0|
+|XUANZE(Y35)|0|
+|XUANZE(Y40)|1|
+|XUANZE(Y45)|0|
+|XUANZE(Y50)|0|
+|XUANZE(Y65)|0|
+|XUANZE(Q235)|0|
+|XUANZE(Q255)|0|
+|XUANZE(Q275)|0|
+
+**
 
 **选用优质碳素钢40号钢**
 
 **2.**
 
-**![image](assets/mathematical-modeling-044/image-002.png)**
+**
+
+Untitled2
+
+`C:\Documents and Settings\Administrator\桌面\已做好的程序\LINGO1.lg4`
+
+纵轴0.0–1.0，间隔0.2。
+
+|变量|数值|
+|---|---:|
+|XUANZE(Y20)|0|
+|XUANZE(Y35)|0|
+|XUANZE(Y40)|0|
+|XUANZE(Y45)|0|
+|XUANZE(Y50)|0|
+|XUANZE(Y65)|1|
+|XUANZE(Q235)|0|
+|XUANZE(Q255)|0|
+|XUANZE(Q275)|0|
+
+**
 
 **选用优质碳素钢65号钢**
 
@@ -311,13 +351,39 @@ x0=[0,0,0,0,0,0,0,0,0];%初始顶点
 
 **1.**
 
-**![image](assets/mathematical-modeling-044/image-003.png)**
+**
+
+```text
+请输入您所需要材料的拉应力强度(Mpa):
+550
+请输入您所需要材料的切应力强度(Mpa):
+650
+请输入您所需要材料的弹性模量(Mpa):
+150
+建议您选择Y40钢
+Press any key to continue
+```
+
+**
 
 **选用优质碳素钢40号钢**
 
 **2.**
 
-**![image](assets/mathematical-modeling-044/image-004.png)**
+**
+
+```text
+请输入您所需要材料的拉应力强度(Mpa):
+650
+请输入您所需要材料的切应力强度(Mpa):
+700
+请输入您所需要材料的弹性模量(Mpa):
+150
+建议您选择Y65钢
+Press any key to continue
+```
+
+**
 
 **选用优质碳素钢65号钢**
 
@@ -325,13 +391,55 @@ x0=[0,0,0,0,0,0,0,0,0];%初始顶点
 
 **1．**
 
-**![image](assets/mathematical-modeling-044/image-005.png)**
+**
+
+Array Editor: x
+
+File / Edit / View / Web / Window / Help
+
+Numeric format: long
+
+|行|1|
+|---:|---:|
+|1|0.00000000001630|
+|2|0.00000000000701|
+|3|0.89473684198592|
+|4|0.00000000000400|
+|5|0.00000000003647|
+|6|0.00000000002080|
+|7|0.10526315786617|
+|8|0.00000000002247|
+|9|0.00000000004084|
+
+标签页：Array Editor: x0；Array Editor: x。
+
+**
 
 **选择3号对应的优质碳素钢40号钢(3所占最大最接近1)**
 
 **2.**
 
-**![image](assets/mathematical-modeling-044/image-006.png)**
+**
+
+Array Editor: x
+
+File / Edit / View / Web / Window / Help
+
+Numeric format: long
+
+|行|1|
+|---:|---:|
+|1|0.00000000006411|
+|2|0.00000000005565|
+|3|0.36507933907662|
+|4|0.00000000004345|
+|5|0.00000004616631|
+|6|0.63492061385085|
+|7|0.00000000030940|
+|8|0.00000000010470|
+|9|0.00000000032889|
+
+**
 
 **选择6号所对应的优质碳素钢65号钢（同理）**
 

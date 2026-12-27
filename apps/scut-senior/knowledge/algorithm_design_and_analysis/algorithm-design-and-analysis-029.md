@@ -24,7 +24,23 @@ M1:5×10, M2:10×5, M3:5×25, M4:25×8, M5:8×8
 
 M1:5×10, M2:10×5, M3:5×25, M4:25×8, M5:8×8
 
-![image](assets/algorithm-design-and-analysis-029/image-001.png)
+
+
+$$M_1\cdot M_2\cdot M_3\cdots M_n$$
+$$r_1,r_2,r_3,\ldots,r_n,r_{n+1}$$
+$$(M_i)_{r_i\times r_{i+1}},\quad 1\le i\le n$$
+
+$$M_{i,j}=M_i\cdot M_{i+1}\cdots M_{j-1}\cdot M_j$$
+
+$C[i,j]$：计算 $M_{i,j}$ 所需的最小乘法次数。
+
+$i=1,j=n$ 时，原问题得解。
+
+$$M_{i,j}=\underbrace{(M_i\cdot M_{i+1}\cdots M_{k-1})}_{C[i,k-1]}\underbrace{(M_k\cdot M_{k+1}\cdots M_{j-1}\cdot M_j)}_{C[k,j]}$$
+$$C[i,j]=C[i,k-1]+C[k,j]+r_i\cdot r_k\cdot r_{j+1}$$
+$$C[i,j]=\min_{i<k\le j}\{C[i,k-1]+C[k,j]+r_i\cdot r_k\cdot r_{j+1}\}$$
+
+
 
 <!-- page: 3 -->
 

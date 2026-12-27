@@ -47,7 +47,20 @@ x ) 其中f 为二阶连续可导函数. 求@z
 2024/3/8
 2 / 29
 
-![image](assets/engineering-mathematical-analysis-2-007/image-001.png)
+
+
+解：
+$$\frac{\partial z}{\partial x}=3x^2f(xy,\frac yx)+x^3f'_1(xy,\frac yx)y+x^3f'_2(xy,\frac yx)(-\frac y{x^2})$$
+$$\frac{\partial z}{\partial y}=x^3f'_1(xy,\frac yx)x+x^3f'_2(xy,\frac yx)\frac1x=x^4f'_1(xy,\frac yx)+x^2f'_2(xy,\frac yx).$$
+手写批注：仍是复合函数（两个$f'_i$）。
+$$\begin{aligned}
+\frac{\partial^2 z}{\partial x\partial y}
+&=\frac{\partial}{\partial x}(\frac{\partial z}{\partial y})\\
+&=4x^3 f'_1(xy,\frac yx)+x^4[f''_{11}(xy,\frac yx)y+f''_{12}(xy,\frac yx)(-\frac y{x^2})]\\
+&\quad+2x f'_2(xy,\frac yx)+x^2[f''_{21}(xy,\frac yx)y+f''_{22}(xy,\frac yx)(-\frac y{x^2})].
+\end{aligned}$$
+
+
 
 <!-- page: 3 -->
 
@@ -128,7 +141,11 @@ tan ✓= @f (P)
 2024/3/8
 5 / 29
 
-![image](assets/engineering-mathematical-analysis-2-007/image-002.png)
+![必要图示](../_visuals/e7bcc40c3ef01c3bf4af1e21dab3624a909760a51bf1a3a4eae1c886cc0c2ae8.png)
+
+曲面上点$M$，沿红色截线的方向与参考方向所成夹角$\theta$，图中有垂直虚线和投影线。
+
+
 
 <!-- page: 6 -->
 

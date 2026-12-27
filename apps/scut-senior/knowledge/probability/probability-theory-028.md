@@ -69,47 +69,47 @@ $$
 (B_{0}|A)=\frac{P(B_{0})P(A|B_{0})}{P(A)}=\frac{0.8\times1}{0.94}=0.85
 $$
 
-**四、（15）**设二维随机变量![image](assets/probability-theory-028/image-037.png)的概率分布为
+**四、（15）**设二维随机变量$(X,Y)$的概率分布为
 
-![image](assets/probability-theory-028/image-038.png)
+$Y$
 
-![image](assets/probability-theory-028/image-039.png)            -1           0           1
+$X$            -1           0           1
 
--1                ![image](assets/probability-theory-028/image-040.png)          0        0.2
+-1                $a$          0        0.2
 
-0        0.1        ![image](assets/probability-theory-028/image-041.png)        0.2
+0        0.1        $b$        0.2
 
-1         0     0.1        ![image](assets/probability-theory-028/image-042.png)
+1         0     0.1        $c$
 
-其中![image](assets/probability-theory-028/image-043.png)、![image](assets/probability-theory-028/image-044.png)、![image](assets/probability-theory-028/image-045.png)为常数，且![image](assets/probability-theory-028/image-046.png)的数学期望![image](assets/probability-theory-028/image-047.png),![image](assets/probability-theory-028/image-048.png),记![image](assets/probability-theory-028/image-049.png). 求  (1) ![image](assets/probability-theory-028/image-050.png)、![image](assets/probability-theory-028/image-051.png)、![image](assets/probability-theory-028/image-052.png)的值;   (2)![image](assets/probability-theory-028/image-053.png)的概率分布;   (3)![image](assets/probability-theory-028/image-054.png).
+其中$a$、$b$、$c$为常数，且$X$的数学期望$EX=-0.2$,$P\{Y\le0\mid X\le0\}=0.5$,记$Z=X+Y$. 求  (1) $a$、$b$、$c$的值;   (2)$Z$的概率分布;   (3)$P\{X=Z\}$.
 
-解    (1)由概率分布的性质可知, ![image](assets/probability-theory-028/image-055.png),即![image](assets/probability-theory-028/image-056.png).
+解    (1)由概率分布的性质可知, $a+b+c+0.6=1$,即$a+b+c=0.4$.
 
-由![image](assets/probability-theory-028/image-057.png),可得![image](assets/probability-theory-028/image-058.png).
+由$EX=-0.2$,可得$-a+c=-0.1$.
 
-再由![image](assets/probability-theory-028/image-059.png),解得![image](assets/probability-theory-028/image-060.png).
+再由$P\{Y\le0\mid X\le0\}=\frac{P\{X\le0,Y\le0\}}{P\{X\le0\}}=\frac{a+b+0.1}{a+b+0.5}=0.5$,解得$a+b=0.3$.
 
-解以上关于![image](assets/probability-theory-028/image-061.png)、![image](assets/probability-theory-028/image-062.png)、![image](assets/probability-theory-028/image-063.png)的三个方程可得, ![image](assets/probability-theory-028/image-064.png).
+解以上关于$a$、$b$、$c$的三个方程可得, $a=0.2,b=0.1,c=0.1$.
 
-(2)![image](assets/probability-theory-028/image-065.png)的所有可能取值为-2,-1,0,1,2.则
+(2)$Z$的所有可能取值为-2,-1,0,1,2.则
 
-![image](assets/probability-theory-028/image-066.png)
+$P\{Z=-2\}=P\{X=-1,Y=-1\}=0.2$
 
-![image](assets/probability-theory-028/image-067.png)
+$P\{Z=-1\}=P\{X=-1,Y=0\}+P\{X=0,Y=-1\}=0.1$
 
-![image](assets/probability-theory-028/image-068.png)
+$P\{Z=0\}=P\{X=-1,Y=1\}+P\{X=1,Y=-1\}+P\{X=0,Y=0\}=0.3$
 
-![image](assets/probability-theory-028/image-069.png)
+$P\{Z=1\}=P\{X=1,Y=0\}+P\{X=0,Y=1\}=0.3$
 
-![image](assets/probability-theory-028/image-070.png)
+$P\{Z=2\}=P\{X=1,Y=1\}=0.1$
 
-所以![image](assets/probability-theory-028/image-071.png)的概率分布为
+所以$Z$的概率分布为
 
-![image](assets/probability-theory-028/image-072.png)            -2        -1        0        1        2
+$Z$            -2        -1        0        1        2
 
-![image](assets/probability-theory-028/image-073.png)            0.2       0.1      0.3       0.3      0.1
+$P$            0.2       0.1      0.3       0.3      0.1
 
-(3) ![image](assets/probability-theory-028/image-074.png).
+(3) $P\{X=Z\}=P\{Y=0\}=0+b+0.1=0.1+0.1=0.2$.
 
 **五、（15）**设随机变量$X$的概率密度为
 
@@ -159,15 +159,15 @@ $$
 
 (2)    $EX=\int_{-\infty}^{+\infty}xf_X(x)dx=\int_{-1}^{0}\frac{1}{2}xdx+\int_{0}^{1}\frac{1}{4}xdx=\frac{1}{4}$
 
-![image](assets/probability-theory-028/image-099.png)
+$EY=EX^2=\int_{-\infty}^{+\infty}x^2f_X(x)\,dx=\int_{-1}^0\frac14x^2\,dx=\frac56$
 
-![image](assets/probability-theory-028/image-100.png)
+$EXY=EX^3=\int_{-\infty}^{+\infty}x^3f_X(x)\,dx=\int_{-1}^0\frac12x^3\,dx+\int_0^2\frac14x^3\,dx=\frac78$
 
-故                   ![image](assets/probability-theory-028/image-101.png)
+故                   $\operatorname{cov}(X,Y)=EXY-EX\cdot EY=\frac23$
 
-(3) ![image](assets/probability-theory-028/image-102.png)
+(3) $F(\frac12,4)=P\{X\le-\frac12,Y\le4\}=P\{X\le-\frac12,X^2\le4\}$
 
-![image](assets/probability-theory-028/image-103.png)
+$=P\{X\le-\frac12,2\le X\le2\}=P\{-2\le X\le-\frac12\}=P\{-1\le X\le-\frac12\}=\frac14$
 
 **六、**（10分）设供电站供应某地区1000户居民用电，各户用电情况相互独立。已知每户每天用电量（单位：度）在[0，20]上服从均匀分布。现要以0.99的概率满足该地区居民供应电量的需求，问供电站每天至少需向该地区供应多少度电？
 
@@ -215,7 +215,7 @@ $$
 
 解：（1）$EX=\int_{-\infty}^{\infty}\frac{1}{2\theta}xe^{-\frac{|x|}{\theta}}dx=0$，
 
-![formula-object](assets/probability-theory-028/image-137.png)，
+$$\begin{aligned}EX^2&=\int_{-\infty}^{+\infty}\frac1{2\theta}x^2e^{-\frac{|x|}\theta}\,dx=\int_0^{+\infty}\frac1\theta x^2e^{-x/\theta}\,dx\\&=-\left(x^2e^{-x/\theta}\right)\bigg|_0^{+\infty}+2\int_0^{+\infty}xe^{-x/\theta}\,dx\\&=-2\left(x\theta e^{-x/\theta}\right)\bigg|_0^{+\infty}+2\theta\int_0^{+\infty}e^{-x/\theta}\,dx=-2\left(\theta^2e^{-x/\theta}\right)\bigg|_0^{+\infty}=2\theta^2.\end{aligned}$$，
 
 $$
 \hat{\sigma}_M=\sqrt{\frac{1}{2n}\sum_{i=1}^{n}X_i^2}

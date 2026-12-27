@@ -113,7 +113,7 @@ n 基带传输系统的基本模型
 
   抽样判决器：抽样判决器主要完成信号比较与判决的功能。
 
-![image](assets/signals-and-communication-008/image-001.jpeg)
+波形变换 → 信道 → 接收滤波器 → 抽样判决器。
 
 <!-- page: 8 -->
 
@@ -187,7 +187,7 @@ n 基带信号的基本波形
 
  通常采用二进制的基带信号。
 
-![image](assets/signals-and-communication-008/image-002.jpeg)
+
 
 <!-- page: 12 -->
 
@@ -195,7 +195,7 @@ n 基带信号的基本波形
 
 n 常用的二进制码型
 
-![image](assets/signals-and-communication-008/image-003.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -365,7 +365,7 @@ n
    差分码可用于解决调制信号的相位模糊问题。在通信系统中
 有重要的应用。
 
-![image](assets/signals-and-communication-008/image-004.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -405,7 +405,13 @@ u 一般在传输前需对信息序列进行“随机化”（伪随机化）处
 
     AMI码是PCM系统北美系列基群信号（T1）采用的码型。
 
-![image](assets/signals-and-communication-008/image-005.jpeg)
+
+
+$\{b_n\}:1,1,1,0,0,1,0,0,0,0,1,0,\cdots$
+AMI码：$+1,-1,+1,0,0,-1,0,0,0,0,+1,0,\cdots$。
+AMI码信号波形：每个比特时长$T_b$；正负脉冲幅度为$\pm A$，持续时间$T_b/2$，其后归零。各非零码元的脉冲起点依次为$0,T_b,2T_b,5T_b,10T_b$，符号依次为正、负、正、负、正。其余时段为0。
+
+
 
 <!-- page: 20 -->
 
@@ -469,7 +475,7 @@ n 常用的线路码型(续)
     HDB3码是PCM系统欧洲、中国等国家和地区电信系统基群
 （E1）、二、三次群信号采用的码型。
 
-![image](assets/signals-and-communication-008/image-006.jpeg)
+取代节选择规则
 
 <!-- page: 23 -->
 
@@ -485,7 +491,7 @@ n 常用的线路码型(续)
 例5.3.2
 P.184
 
-![image](assets/signals-and-communication-008/image-007.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -496,7 +502,7 @@ n 常用的线路码型(续)
   曼彻斯特码的特点：码元中间出现跳变，易于提取时钟信号。
     曼彻斯特码的编码方法：
 
-![image](assets/signals-and-communication-008/image-008.jpeg)
+
 
 <!-- page: 25 -->
 
@@ -508,7 +514,7 @@ n 常用的线路码型(续)
 
     差分曼彻斯特码是计算机局域网基带信号传输码型。
 
-![image](assets/signals-and-communication-008/image-009.jpeg)
+
 
 <!-- page: 26 -->
 
@@ -590,7 +596,7 @@ t
 
         脉冲信号。
 
-![image](assets/signals-and-communication-008/image-010.jpeg)
+
 
 <!-- page: 29 -->
 
@@ -2625,7 +2631,7 @@ T
 
 
 
-![image](assets/signals-and-communication-008/image-011.jpeg)
+
 
 <!-- page: 41 -->
 
@@ -2635,7 +2641,11 @@ n 二进制纯随机序列基带信号的功率谱(续)
 
 示例(续)：
 
-![image](assets/signals-and-communication-008/image-012.jpeg)
+![image](../_visuals/90d536ada4f167fd559275f0278c5846bf64d50819d6c1421599dc1176d6cb92.jpg)
+
+频谱示意：中心峰位于0，横坐标标有−3/T、−2/T、−1/T、1/T、2/T、3/T；曲线关于中心对称，旁瓣递减。
+
+
 
 <!-- page: 42 -->
 
@@ -2898,7 +2908,21 @@ A
 
        可得
 
-![image](assets/signals-and-communication-008/image-013.jpeg)
+
+
+|$a_n$|$a_{n+1}$|$a_na_{n+1}$|$P(a_na_{n+1})=P(a_n)P(a_{n+1}/a_n)$|
+|---|---|---|---|
+|0|0|0|(1/2)(1/2)=1/4|
+|0|+A|0|(1/2)(1/4)=1/8|
+|0|−A|0|(1/2)(1/4)=1/8|
+|+A|0|0|(1/4)(1/2)=1/8|
+|−A|0|0|(1/4)(1/2)=1/8|
+|+A|+A|$+A^2$|(1/4)(0)=0|
+|+A|−A|$-A^2$|(1/4)(1/2)=1/8|
+|−A|+A|$-A^2$|(1/4)(1/2)=1/8|
+|−A|−A|$+A^2$|(1/4)(0)=0|
+
+
 
 <!-- page: 45 -->
 
@@ -3218,9 +3242,17 @@ n 二进制平稳序列基带信号的功率谱(续)
 
 示例(续): AMI码型基带信号的功率密度谱
 
-![image](assets/signals-and-communication-008/image-014.jpeg)
+![image](../_visuals/9ef0c0b8c62b05ccf1526fb7c2870278ad752d00a522402b046bc399bbfefeb7.jpg)
 
-![image](assets/signals-and-communication-008/image-015.jpeg)
+双峰频谱曲线：中心零点，左右对称主峰及副瓣，原图未显示轴文字。
+
+
+
+![image](../_visuals/1055e8526a449ca7b7b4d50dbf2fc48c4e002ef4a4f68209b3b15037d8e694fa.jpg)
+
+双峰频谱曲线：中心零点，两个对称主峰，外侧有较小副瓣。
+
+
 
 <!-- page: 48 -->
 

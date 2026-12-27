@@ -22,7 +22,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-037/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -34,9 +34,25 @@ locator_type: page
 
 2
 
-![image](assets/computer-networks-037/image-002.jpeg)
 
-![image](assets/computer-networks-037/image-003.jpeg)
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
+
+
+
+**Comparing TCP/IP with OSI**
+
+|TCP/IP Model|Category|OSI Model (corresponding layers)|
+|---|---|---|
+|Application|Protocols|Application, Presentation, Session (Application Layers)|
+|Transport|Protocols|Transport (Data Flow Layers)|
+|Internet|Networks|Network (Data Flow Layers)|
+|Network Access|Networks|Data Link, Physical (Data Flow Layers)|
+
+
 
 <!-- page: 3 -->
 
@@ -46,9 +62,14 @@ locator_type: page
 
 3
 
-![image](assets/computer-networks-037/image-004.jpeg)
 
-![image](assets/computer-networks-037/image-005.jpeg)
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
+
+Carrier's equipment 内的 Router 为 A、B、C、D、E，链路为 A–B、A–C、B–D、C–D、C–E、D–E。H1/Process P1 接入 A，E 接到 F；F 和 H2/Process P2 接同一 LAN。 Packet 1 位于链路 A–C 上。
 
 <!-- page: 4 -->
 
@@ -70,7 +91,12 @@ locator_type: page
 
 4
 
-![image](assets/computer-networks-037/image-006.jpeg)
+
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
 
 <!-- page: 5 -->
 
@@ -80,9 +106,29 @@ jam
 
 5
 
-![image](assets/computer-networks-037/image-007.jpeg)
 
-![image](assets/computer-networks-037/image-008.jpeg)
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
+
+
+
+Carrier's equipment 内的 Router 为 A、B、C、D、E，链路为 A–B、A–C、B–D、C–D、C–E、D–E。H1/Process P1 接入 A，E 接到 F；F 和 H2/Process P2 接同一 LAN。 Packet 4 位于 A–B，Packet 3 位于 A–C，Packet 2 位于 C–E，Packet 1 位于 E–F。
+
+路由表：
+
+|Dest.|A's table initially (Line)|A's table later (Line)|C's table (Line)|E's table (Line)|
+|---|---|---|---|---|
+|A|-|-|A|C|
+|B|B|B|A|D|
+|C|C|C|-|C|
+|D|B|B|D|D|
+|E|C|B|E|-|
+|F|C|B|E|F|
+
+
 
 <!-- page: 6 -->
 
@@ -94,9 +140,27 @@ Lable Switch
 
 Lable Switch
 
-![image](assets/computer-networks-037/image-009.jpeg)
 
-![image](assets/computer-networks-037/image-010.jpeg)
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
+
+
+
+Carrier's equipment 内的 Router 为 A、B、C、D、E，链路为 A–B、A–C、B–D、C–D、C–E、D–E。H1/Process P1 接入 A，E 接到 F；F 和 H2/Process P2 接同一 LAN。 另外 H3/Process P3 接入 A。Packet 4、Packet 3 位于 A–C，Packet 2 位于 C–E，Packet 1 位于 E–F。
+虚电路转发表：
+|Router|In|Out|
+|---|---|---|
+|A|H1:1|C:1|
+|A|H3:1|C:2|
+|C|A:1|E:1|
+|C|A:2|E:2|
+|E|C:1|F:1|
+|E|C:2|F:2|
+
+
 
 <!-- page: 7 -->
 
@@ -137,7 +201,12 @@ Lable Switch
 
 7
 
-![image](assets/computer-networks-037/image-011.jpeg)
+
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
 
 <!-- page: 8 -->
 
@@ -184,7 +253,12 @@ Lable Switch
 
 8
 
-![image](assets/computer-networks-037/image-012.jpeg)
+
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
 
 <!-- page: 9 -->
 
@@ -196,7 +270,12 @@ Lable Switch
 
 9
 
-![image](assets/computer-networks-037/image-013.jpeg)
+
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
 
 <!-- page: 10 -->
 
@@ -204,9 +283,25 @@ Lable Switch
 
 10
 
-![image](assets/computer-networks-037/image-014.jpeg)
 
-![image](assets/computer-networks-037/image-015.jpeg)
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
+
+
+
+## 网络层：将分组从源一路送到目的
+- 被路由协议
+  - IPv4：分组、地址
+  - IPv6：分组、地址
+- 路由选择
+  - IGP：距离矢量路由 DV、链路状态路由 LS
+  - BGP
+- 其它：IP相关、服务质量 QoS
+
+
 
 <!-- page: 11 -->
 
@@ -226,7 +321,12 @@ IP地址呢？
 
 11
 
-![image](assets/computer-networks-037/image-016.jpeg)
+
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
 
 <!-- page: 12 -->
 
@@ -250,7 +350,12 @@ IP地址的本质属性
 
 12
 
-![image](assets/computer-networks-037/image-017.jpeg)
+
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
 
 <!-- page: 13 -->
 
@@ -291,7 +396,12 @@ B：110*****
 
 13
 
-![image](assets/computer-networks-037/image-018.jpeg)
+
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
 
 <!-- page: 14 -->
 
@@ -317,9 +427,40 @@ MIT
 
 14
 
-![image](assets/computer-networks-037/image-019.jpeg)
 
-![image](assets/computer-networks-037/image-020.jpeg)
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
+
+
+
+IANA IPv4 地址空间分配网页中可见条目：
+
+|Prefix|Designation|Date|
+|---|---|---|
+|000/8|IANA - Local Identification|1981-09|
+|001/8|APNIC|2010-01|
+|002/8|RIPE NCC|2009-09|
+|003/8|Administered by ARIN|1994-05|
+|004/8|Level 3 Parent, LLC|1992-12|
+|005/8|RIPE NCC|2010-11|
+|006/8|Army Information Systems Center|1994-02|
+|007/8|Administered by ARIN|1995-04|
+|008/8|Administered by ARIN|1992-12|
+|009/8|Administered by ARIN|1992-08|
+|010/8|IANA - Private Use|1995-06|
+|011/8|DoD Intel Information Systems|1993-05|
+|012/8|AT&T Bell Laboratories|1995-06|
+|013/8|Administered by ARIN|1991-09|
+|014/8|APNIC|2010-04|
+|015/8|Administered by ARIN|1994-07|
+|016/8|Administered by ARIN|1994-11|
+|017/8|Apple Computer Inc.|1992-07|
+|018/8|Administered by ARIN|1994-01|
+
+
 
 <!-- page: 15 -->
 
@@ -329,11 +470,31 @@ IPv4地址数排名：第二
 
 15
 
-![image](assets/computer-networks-037/image-021.jpeg)
 
-![image](assets/computer-networks-037/image-022.jpeg)
 
-![image](assets/computer-networks-037/image-023.jpeg)
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
+
+
+
+|項次|國家|202102|202101|202012|202011|202010|202009|
+|---|---|---|---|---|---|---|---|
+|1|美國|1615279712|1615464288|1614306912|1610092544|1610265856|1610075392|
+|2|中國大陸|344414464|344413952|344408576|344374016|344896768|340703744|
+|3|日本|190005504|190004224|189992448|190119168|190086656|190087424|
+|4|德國|123839104|123833472|123787392|124521856|124344960|124254336|
+|5|英國|113375096|113357176|114504824|114552088|114624024|114640408|
+|6|南韓|112475136|112474624|112473088|112483584|112483584|112482560|
+|7|巴西|87182592|87112960|87115008|87115776|87115520|87113216|
+|8|法國|82413584|82404368|82368528|82709520|82725648|82709520|
+|9|加拿大|69713664|69847040|69753856|69510144|69509376|69494528|
+|10|義大利|54989632|54986560|54950976|55045952|55028032|55014208|
+
+
+
+全球区域 Internet 地址注册机构图：ARIN（北美）；LACNIC（拉丁美洲）；RIPE NCC（欧洲、俄罗斯及西亚区域）；AFRINIC（非洲）；APNIC（亚洲及太平洋地区）。
 
 <!-- page: 16 -->
 
@@ -345,9 +506,31 @@ IPv4地址数排名：第二
 
 16
 
-![image](assets/computer-networks-037/image-024.jpeg)
 
-![image](assets/computer-networks-037/image-025.jpeg)
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
+
+
+
+|#|Country or Region|Internet Users 2020 Q1|Internet Users 2000 Q4|Population, 2020 Est.|Population 2000 Est.|Internet Growth 2000 - 2020|
+|---|---|---|---|---|---|---|
+|1|China|854,000,000|22,500,000|1,439,062,022|1,283,198,970|3,796%|
+|2|India|560,000,000|5,000,000|1,368,737,513|1,053,050,912|11,200%|
+|3|United States|313,322,868|95,354,000|331,002,651|281,982,778|328%|
+|4|Indonesia|171,260,000|2,000,000|273,523,615|211,540,429|8,560%|
+|5|Brazil|149,057,635|5,000,000|212,392,717|175,287,587|2,980%|
+|6|Nigeria|126,078,999|200,000|206,139,589|123,486,615|63,000%|
+|7|Japan|118,626,672|47,080,000|126,854,745|127,533,934|252%|
+|8|Russia|116,353,942|3,100,000|145,934,462|146,396,514|3,751%|
+|9|Bangladesh|94,199,000|100,000|164,689,383|131,581,243|94,199%|
+|10|Mexico|88,000,000|2,712,400|132,328,035|2,712,400|3,144%|
+
+（原图 Mexico 的 2000 年人口与用户数相同，此处按原图照录。）
+
+
 
 <!-- page: 17 -->
 
@@ -374,7 +557,12 @@ Broadcast
 
 17
 
-![image](assets/computer-networks-037/image-026.jpeg)
+
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
 
 <!-- page: 18 -->
 
@@ -386,9 +574,28 @@ Broadcast
 
 18
 
-![image](assets/computer-networks-037/image-027.jpeg)
 
-![image](assets/computer-networks-037/image-028.jpeg)
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
+
+
+
+**Addressing: Network and Host**
+
+|Network|Host|
+|---|---|
+|1|1, 2, 3|
+|2|1|
+|3|1|
+
+路由器三侧接口地址为 1.1、2.1、3.1，Network 1 上两台计算机主机地址为 1.2 和 1.3。
+- Network Address - Location part used by the router
+- Host Address - Specific port or device on the network
+
+
 
 <!-- page: 19 -->
 
@@ -410,7 +617,12 @@ Broadcast
 
 19
 
-![image](assets/computer-networks-037/image-029.jpeg)
+
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+
 
 <!-- page: 20 -->
 
@@ -418,4 +630,9 @@ Broadcast
 
 20
 
-![image](assets/computer-networks-037/image-030.jpeg)
+
+
+CCNL　广东省计算机网络重点实验室
+Communication & Computer Network Lab of GD
+
+

@@ -49,7 +49,19 @@ locator_type: slide
 
 ## 9.1 系统测试的原则软件故障的根源
 
-![image](assets/software-engineering-018/image-001.jpg)
+
+
+|Development stage|Fault causes (arrows into stage)|
+|---|---|
+|Requirements analysis|Incorrect, missing, or unclear requirements; Incorrect or unclear translation|
+|System design|Incorrect or unclear translation; Incorrect or unclear design specification|
+|Program design|Incorrect or unclear design specification; Misinterpretation of system design|
+|Program implementation|Misinterpretation of program design; Incorrect documentation; Incorrect syntax or semantics|
+|Unit/integration testing|Incomplete test procedures; New faults introduced when old ones corrected|
+|System testing|New faults introduced when old ones corrected; Incomplete test procedures|
+|Maintenance|Incorrect user documentation; Poor human factors; New faults introduced when old one corrected; Changes in requirements|
+
+
 
 <!-- slide: 5 -->
 
@@ -65,7 +77,18 @@ locator_type: slide
 ## 9.1 系统测试的原则 系统测试过程 (continued)
 
 - 系统测试过程的步骤
-![image](assets/software-engineering-018/image-002.jpg)
+
+
+Integrated modules → Function test → Performance test → Acceptance test → Installation test → SYSTEM IN USE!
+
+|Test|Input from above|Output to next stage|
+|---|---|---|
+|Function test|System functional requirements|Functioning system|
+|Performance test|Other software requirements|Verified, validated software|
+|Acceptance test|Customer requirements specification|Accepted system|
+|Installation test|User environment|SYSTEM IN USE!|
+
+
 
 <!-- slide: 7 -->
 
@@ -108,7 +131,7 @@ locator_type: slide
 - 旋转 3:以独立模式测试每一台周边计算机
 - 旋转 4:测试周边计算机的消息发送功能
 - 旋转 5:测试周边计算机的消息接收功能
-![image](assets/software-engineering-018/image-003.jpg)
+星形通信网络示意：中央设备分别用连线连接四台计算机；每台计算机各自连接一个外侧的天线设备，连线用折线段表示通信链路。无文字、数值或其他连接。
 
 <!-- slide: 11 -->
 
@@ -162,7 +185,17 @@ locator_type: slide
 
 ## 9.2 功能测试因果关系图的表示法
 
-![image](assets/software-engineering-018/image-004.jpg)
+
+
+Cause-effect graph logic symbols:
+- A—B: If A then B.
+- AND (∧), inputs A and B to C: If (A and B) then C.
+- OR (∨), inputs A and B to C: If (A or B) then C.
+- NAND (negated ∧): If not (A and B) then C.
+- NOR (negated ∨): If (neither A nor B) then C.
+- NOT (inversion symbol on A—B): If (not A) then B.
+
+
 
 <!-- slide: 18 -->
 
@@ -209,7 +242,11 @@ locator_type: slide
 - 至少只能调用一组条件中的一个
 - 是否一个结果屏蔽了另一个结果的效果
 - 是否调用一个结果时必须调用另一个
-![image](assets/software-engineering-018/image-005.jpg)
+![image](../_visuals/4962604a01e1365b58ef687754ea24fe264bd6e2f4c94a4ae8b52de4f535ac66.jpg)
+
+Cause-effect graph: cause nodes 1, 2, 3, 4, 5; intermediate nodes 10 and 11; effect nodes E1, E2, E3. 1 connects to 10; 2 connects to 11. 10 and 11 connect to E3 with negation marks; 10 and 11 connect to E1 and E2; 3 and 4 connect to E1; 5 connects to E2. AND (∧) labels and arcs are shown at E1 and E2. A blank constraint symbol is connected by dashed lines to 3, 4, 5.
+
+
 
 <!-- slide: 22 -->
 
@@ -230,7 +267,16 @@ locator_type: slide
 
 ## 9.2 功能测试额外的表示法
 
-![image](assets/software-engineering-018/image-006.jpg)
+
+
+Cause-effect graph constraint symbols:
+- Empty oval with dashed branches to A and B: EXACTLY ONE of A and B can be invoked.
+- E: AT MOST ONE of A and B can be invoked.
+- I: AT LEAST ONE of A and B can be invoked.
+- M: Effect A MASKS the observance of Effect B.
+- Dashed curved connection between A and B: The invocation of A REQUIRES the invocation of B.
+
+
 
 <!-- slide: 24 -->
 
@@ -306,7 +352,11 @@ locator_type: slide
 ## 9.4可靠性、可用性、可维护性失效数据 (Continued)
 
 - 失效数据的图形显示
-![image](assets/software-engineering-018/image-007.jpg)
+![image](../_visuals/98d9c53f704ca348793953ad2b39b6a2237ab1ff5934c877d523ef86e39f02a0.jpg)
+
+Vertical axis: Time (seconds), 0–7000. Horizontal axis: Failures (in order of occurrence from left to right). Connected failure-time points vary considerably, generally small at the beginning and with larger spikes later, the highest just over 6000 seconds.
+
+
 
 <!-- slide: 30 -->
 
@@ -345,7 +395,7 @@ locator_type: slide
 ## 9.4可靠性、可用性、可维护性均匀密度函数
 
 - 在时间间隔 0到86,400 该函数在这段时间间隔内取值相同
-![image](assets/software-engineering-018/image-008.jpg)
+Probability $f(t)$ vs $t$ (time in seconds). Horizontal density at $1/86400$ from $t=0$ to $t=86400$; subsequently on horizontal axis at zero. Vertical-axis origin 0, horizontal tick 86400.
 
 <!-- slide: 34 -->
 

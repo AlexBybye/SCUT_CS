@@ -12,7 +12,7 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/operating-systems-041/image-001.png)
+
 - 操 作 系 统
 - Operation System
 - 杨 灿     华南理工大学
@@ -21,7 +21,7 @@ locator_type: slide
 - http://www.scholat.com/yangcan
 - Part 7 GUI 图形用户界面
 - GUI系统的若干技术问题
-![image](assets/operating-systems-041/image-002.jpg)
+VMware Workstation 中运行的 Linux 图形桌面展示：山峰壁纸、时钟/天气控件（10日、八月2024、22°、04:30下午），底部应用程序停靠栏和系统托盘。左下音乐控件显示 No Music Played。
 
 > 备注：Ubuntu 24.01 Gnome 图形用户界面
 
@@ -30,10 +30,26 @@ locator_type: slide
 ## Linux的GUI技术综述
 
 - 主题：现代操作系统中的图形用户界面（GUI, Graphical User Interface）
-![image](assets/operating-systems-041/image-003.jpg)
-![image](assets/operating-systems-041/image-004.jpg)
-![image](assets/operating-systems-041/image-005.jpg)
-![image](assets/operating-systems-041/image-006.jpg)
+![image](../_visuals/a91c2dd0d7376cea1379363ecc2a18cd29906e285993e774f50487406379ff37.jpg)
+
+Xfce 桌面视觉示例：顶部 Applications Menu、Terminal - /home/desktop、Documents - File Manager、Application Finder；21:24。桌面图标 Home、Documents、File System、Release Notes.odt、Trash；蓝色小鼠标志及下方应用停靠栏。
+
+
+![image](../_visuals/76477aa953782ab24baee1481a1d37af8ec1391dad7dcd1b36cc013b4aeba6eb.jpg)
+
+GNOME 48 FIRST LOOK：GNOME 48 桌面示例，显示顶部系统栏、底部应用停靠栏和右上快速设置（网络、Bluetooth、Night Light、Dark Style、Airplane Mode 等），中央 GNOME 标志。
+
+
+![image](../_visuals/403668711e42cec2f00236256879c23f75c4fbb010a8a959a44e0ed8b655dc63.jpg)
+
+GNOME 应用程序概览示例：上方搜索框（Type to search）与两个工作区预览，下方应用网格、页面指示点和底部停靠栏。可见 Clocks、Camera、Builder、Weather、Maps、Text Editor、Videos、Calculator、Tour、Document Scanner、System Monitor、Music、Fragments、Books、Health、Authenticator、Dialect、Podcasts、Shortwave、Cartridges、Polari、Workbench、Settings、Utilities。
+
+
+![image](../_visuals/ecf85b62ed8b918ab9c1cab6eedbb8757fed2393dfd31e44bfd30b452d460210.jpg)
+
+KDE PLASMA VS GNOME 左右桌面比较视觉示例。左侧 KDE Plasma 的应用菜单及应用项（Firefox Web Browser、Discover、System Settings、System Monitor、Dolphin、Konsole、Kate）；右侧 GNOME 的搜索及应用网格（Activity Log、AisleRiot、Amazon、Calculator、Calendar、Checkbox 等）。
+
+
 
 <!-- slide: 3 -->
 
@@ -488,7 +504,7 @@ wxWidgets 抽象API层
 | Xbox | ❌ | ❌ | ✅（DirectX独占） |
 
 - 三者的平台支持：
-![image](assets/operating-systems-041/image-007.jpg)
+Khronos Group — Vulkan（图为 Vulkan 品牌标识）。
 
 > 备注：Qt 从 Qt 5.10 开始正式支持 Vulkan 渲染。
 主要机制是通过 QVulkanInstance、QVulkanWindow 和 QVulkanDeviceFunctions 等类。
@@ -591,4 +607,4 @@ wxWidgets 抽象API层
 - 2. PipeWire统一音视频流
 - 3. Vulkan + OpenGL互操作
 - 4. Flatpak/Snap 实现应用沙盒化
-![image](assets/operating-systems-041/image-008.jpg)
+

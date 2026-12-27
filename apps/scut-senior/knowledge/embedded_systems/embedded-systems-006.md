@@ -20,8 +20,21 @@ locator_type: slide
 
 <!-- slide: 2 -->
 
-![image](assets/embedded-systems-006/image-001.jpg)
-![image](assets/embedded-systems-006/image-002.png)
+
+
+《嵌入式微控制器原理及设计——基于STM32及Proteus仿真开发》，电子信息科学与工程类专业系列教材。毕盛、赖晓铮、汪秀敏、冼进 编著，中国工信出版集团、电子工业出版社。责任编辑：凌毅，封面设计：徐海燕。
+
+本书基于STM32芯片及Proteus仿真开发来讲述嵌入式微控制器原理与设计，主要内容包括：嵌入式系统开发的相关背景；嵌入式ARM芯片体系结构及汇编语言；嵌入式系统开发环境、工具、编程语言及库函数；嵌入式芯片基本组成、最小系统、下载方式和低功耗模式；嵌入式芯片接口和嵌入式操作系统。本书分别对微控制器常见的GPIO、中断、异步串行通信、同步串行通信、高级定时器、通用定时器、滴答时钟、ADC、DMA、总线及USB接口进行了讲解；同时对嵌入式物联网操作系统进行了介绍，基于μC/OS-II展开并说明嵌入式操作系统的核心内容和功能；最后通过一个小车的实例说明嵌入式系统综合实例的实现过程。本书在讲解各个知识点的同时设计了Proteus仿真开发实例，从而有助于读者对各个知识点的理解。
+本书可作为高等院校电子工程、自动化、计算机科学及技术和电气工程等专业教材和参考书，也可供相关工程技术人员参考。教学资源：http://www.hxedu.com.cn；华信SPOC：http://www.hxspoc.cn；出版社：http://www.phei.com.cn。
+
+
+
+
+|书名|书号|作者|出版社|
+|---|---|---|---|
+|嵌入式微控制器原理及设计|ISBN 978-7-121-42503-5|毕盛、赖晓铮、汪秀敏、冼进|电子工业出版社|
+
+
 
 <!-- slide: 3 -->
 
@@ -36,18 +49,22 @@ locator_type: slide
 
 - 2.1芯片内核体系架构
 - 嵌入式微控制器系统的集成度远远高于计算机系统，CPU、存储器、总线及外部输入/输出接口等模块都可集成在微控制器一个芯片里，所以微控制器也俗称单片机。
-![image](assets/embedded-systems-006/image-003.png)
+微控制器系统构成：微控制器包含CPU（运算器、控制器、寄存器组）、RAM、ROM和I/O接口，它们经系统总线相连。控制器控制运算器和寄存器组；两个I/O接口分别与外部I/O设备双向相连。微控制器系统还包括系统软件、I/O设备。
 
 <!-- slide: 5 -->
 
 - 2.1.1 Cortex-M3总体架构
 - Cortex-M3是一个32位处理器内核。内部的数据路径是32位的，寄存器是32位的，存储器接口也是32位；采用哈佛结构；三级流水线；有内存保护单元MPU；内部集成了调试组件。
 - AMBA总线规范是ARM公司提出的总线规范，包括：AHB、ASB和APB三种。AHB用于高性能、高时钟频率的系统结构。APB用于连接外部设备，对性能要求不高，而考虑低功耗问题。ASB是AHB的一种替代方案。
-![image](assets/embedded-systems-006/image-004.png)
+AMBA总线结构：高速存储器接口、ARM处理器、片上RAM和DMA控制器均与AHB高速总线相连；AHB经桥接连接APB总线；UART、Timer、Keypad、GPIO并联在APB上。
 
 <!-- slide: 6 -->
 
-![image](assets/embedded-systems-006/image-005.png)
+![image](../_visuals/981b160e05cb8c1317d972ca35b03632dd42ec785af4e19220dac34f34ca530c.png)
+
+Cortex-M3（CM3Core）内核模块包括 NVIC、SYSTICK（接NMI及中断）、MPU、ETM Trigger、TPIU、DWT、ITM、FPB、ROM Table。调试接口由SWJ-DP/SW-DP接口与AHB-AP组成。指令与数据总线连至AHB主机侧；AHB互连（总线矩阵）连接AHB从机侧，向外提供 I-Code指令总线、D-Code数据总线、系统总线，并经AHB-to-APB Bridge连接APB私有外设总线；内部私有外设总线包括AHB和APB。ETM/TPIU通往跟踪输出，其他调试组件与内部总线相连。
+
+
 - Cortex-M3 内核架构：包括Cortex-M3处理器核心、可嵌套中断向量控制器NVIC、总线阵列、存储保护单元MPU、闪存地址重载及断点单元FPB、数据监测点与跟踪DWT、仪表跟踪宏单元ITM、嵌入跟踪宏单元ETM、跟踪端口接口单元TPIU、AHB访问端口和JTAG调试口等。
 
 <!-- slide: 7 -->
@@ -77,7 +94,14 @@ locator_type: slide
 <!-- slide: 9 -->
 
 - （5）特殊功能寄存器
-![image](assets/embedded-systems-006/image-006.png)
+
+
+特殊功能寄存器：
+- xPSR：状态寄存器（三合一）。
+- PRIMASK、FAULTMASK、BASEPRI：中断屏蔽寄存器。
+- CONTROL：控制寄存器。
+
+
 - 2）PRIMASK，1位寄存器。当置位时，它允许NMI和硬件默认异常，所有其他的中断和异常将被屏蔽。
 - 3）FAULTMASK，1位寄存器。当置位时，它只允许NMI，所有中断和默认异常处理被忽略。
 - 4）BASEPRI，9位寄存器。它定义了屏蔽优先级。当它置位时，所有同级的或低级的中断被忽略。
@@ -86,7 +110,24 @@ locator_type: slide
 <!-- slide: 10 -->
 
 - 1）xPSR：所有处理器模式下都可访问当前程序状态寄存器CPSR。在每种异常模式下都有一个对用的程序状态寄存器SPSR。当异常出现时，SPSR用于保存CPSR的状态，以便异常返回后恢复异常发生时的工作状态。
-![image](assets/embedded-systems-006/image-007.png)
+
+
+ARM程序状态寄存器：高位N、Z、C、V为条件码标志位，依次表示Negative、Zero、Carry、Overflow；中间为保留位；低位为控制位 I、F、T、M[4:0]。
+- I：IRQ中断禁止位，1=禁止，0=允许。
+- F：FIQ中断禁止位，1=禁止，0=允许。
+- T：工作状态位，1=Thumb，0=ARM。
+
+|M[4:0]|模式|
+|---|---|
+|0b10000|用户|
+|0b10001|FIQ|
+|0b10010|IRQ|
+|0b10011|管理|
+|0b10111|中止|
+|0b11011|未定义|
+|0b11111|系统|
+
+
 
 <!-- slide: 11 -->
 
@@ -166,7 +207,20 @@ locator_type: slide
 
 - 2.1.5 Cortex-M3存储器映射
 - 总体来说，Cortex-M3支持4GB存储空间。
-![image](assets/embedded-systems-006/image-008.png)
+
+
+Cortex-M3内存地址空间：
+
+|起始地址|结束地址|大小|区域|用途|
+|---|---|---|---|---|
+|0x00000000|0x1FFFFFFF|512MB|Code|代码区，也可用于存储启动后缺省的中断向量表|
+|0x20000000|0x3FFFFFFF|512MB|SRAM|片上静态RAM|
+|0x40000000|0x5FFFFFFF|512MB|Peripherals|片上外设|
+|0x60000000|0x9FFFFFFF|1GB|External RAM|扩展外部存储器|
+|0xA0000000|0xDFFFFFFF|1GB|External Device|主要用于扩展片外外设（像8051配8255似的）|
+|0xE0000000|0xFFFFFFFF|512MB|System Level|服务于CM3的私房外设，包括NVIC寄存器、MPU寄存器以及片上调试组件|
+
+
 
 <!-- slide: 17 -->
 
@@ -338,7 +392,11 @@ locator_type: slide
 - 可以把关键数据区设置为只读，从根本上消除了被破坏的可能。
 - 检测意外的存储访问，如，堆栈溢出，数组越界。
 - 还可以通过MPU设置存储器regions的其它访问属性，比如，是否缓区，是否缓冲等。
-![image](assets/embedded-systems-006/image-009.png)
+![image](../_visuals/282c7746b0107d46d9d20c6f4b2f01864cb00b0b2cb61dc405da8c6bb58e5d5d.png)
+
+Cortex-M3框图标出 ARM Core、WIC、NVIC、ETM、DAP、Memory Protection Unit、Serial Wire Viewer、Data Watchpoints、Flash Patch、Bus Matrix、Code Interface、SRAM & Peripheral I/F。WIC与NVIC连接ARM Core；ARM Core另连ETM及Memory Protection Unit；DAP、数据观察点、Flash Patch、Serial Wire Viewer与Bus Matrix相连，Bus Matrix经Code Interface和SRAM & Peripheral I/F连到外部。
+
+
 
 <!-- slide: 26 -->
 
@@ -1941,7 +1999,7 @@ ARM微处理器的指令集可以分为六大类 :
 
 <!-- slide: 116 -->
 
-![image](assets/embedded-systems-006/image-010.png)
+ARM指令编码格式（32位）：位[31:28]=cond；位[27:25]=101；位24=L；位[23:0]=signed_immed_24。
 - 指令执行的条件码
 - 24位常数，跳转目标地址
 - （基于PC的偏移量）
@@ -2606,7 +2664,20 @@ ARM微处理器的指令集可以分为六大类 :
 
 - 位段操作
 - Cortex-M3也可以实现位的操作，但并不是所有的存储区域都可以实现位操作，只有两个位操作区，也称为位域。
-![image](assets/embedded-systems-006/image-011.png)
+
+
+位带及别名区映射：
+
+|区|地址范围|
+|---|---|
+|接口别名区|0x42000000–0x43FFFFFF|
+|接口位段区|0x40000000–0x400FFFFF|
+|SRAM别名区|0x22000000–0x23FFFFFF|
+|SRAM位带区|0x20000000–0x200FFFFF|
+
+总体地图：代码区CODE从0x00000000开始，SRAM从0x20000000开始，外部接口从0x40000000开始，下一边界0x60000000。接口别名区映射接口位段区，SRAM别名区映射SRAM位带区。
+
+
 
 <!-- slide: 159 -->
 
@@ -2671,11 +2742,20 @@ ARM微处理器的指令集可以分为六大类 :
 
 - 2.4 Thumb指令集
 - Cortex-M3芯片，采用Thumb-2指令。
-![image](assets/embedded-systems-006/image-012.png)
+ARM指令集支持ARM核所有的特性，具有高效、快速的特点。Thumb指令集具有灵活、小巧的特点。（原图手臂肌肉为装饰比喻。）
 - Thumb指令集没有协处理器指令，信号量指令以及访问CPSR或SPSR的指令，没有乘加指令及64位乘法指令等，且指令的第二操作数受到限制；
 - 除跳转指令B有条件执行功能外，其他指令均为无条件执行；
 - 大多数Thumb数据处理指令采用2地址格式。
-![image](assets/embedded-systems-006/image-013.png)
+
+
+ARM指令集、Thumb指令集和Thumb-2指令集比较：
+|指令集|指令特点|
+|---|---|
+|ARM|全部指令都是32bits|
+|Thumb|全部指令都是16bits|
+|Thumb-2|16/32bits指令混合组成|
+
+
 
 <!-- slide: 166 -->
 

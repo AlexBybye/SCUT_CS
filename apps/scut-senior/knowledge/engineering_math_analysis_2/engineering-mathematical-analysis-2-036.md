@@ -10,7 +10,7 @@ locator_type: none
 
 # 2019级 工科数学分析（二）B 补考用
 
-![image](assets/engineering-mathematical-analysis-2-036/image-001.png)**诚信应考，考试作弊将带来严重后果！**
+姓名________ 学号□□□□□□□□□□□□ 学院________ 专业班级________ 座位号________。密封线内不答题。密封线。**诚信应考，考试作弊将带来严重后果！**
 
 **华南理工大学本科生期末考试**
 
@@ -63,7 +63,7 @@ locator_type: none
 
 **1，设**$f$**为连续函数，**$C$**为分段光滑的简单闭曲线，证明**$\int_Cf(x^2-y^2)(xdx-ydy)=0$。
 
-**2，证明函数项级数**$\sum_{n=1}^{\infty}\frac{(-1)^n(1-e^{-nx})}{n^2+x^2}$**在**![formula-object](assets/engineering-mathematical-analysis-2-036/image-044.png)**上一致收敛。**
+**2，证明函数项级数**$\sum_{n=1}^{\infty}\frac{(-1)^n(1-e^{-nx})}{n^2+x^2}$**在**$[0,+\infty)$**上一致收敛。**
 - **应用题：共1题，每题8分，共8分。**
 
 **1，求点**$\left(\sqrt{2},\sqrt{2},\frac{1}{2}\right)$**到抛物面**$z=x^2+y^2$**的最小距离。**

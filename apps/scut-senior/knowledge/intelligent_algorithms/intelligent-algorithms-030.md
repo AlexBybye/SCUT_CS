@@ -22,8 +22,27 @@ locator_type: heading
 #### - **选择机制**：遗传算法使用多种选择策略（如轮盘赌、锦标赛选择），差分进化采用一对一竞争，进化策略采用“最优个体存活策略”，遗传编程通过适应度评估选择最优程序
 
 ## 回到主角GP，这个基本上就用来生成程序
-## ![[7. 遗传编程pr.pdf#page=13&rect=62,104,800,451|7. 遗传编程pr, p.13]]![[7. 遗传编程pr.pdf#page=14&rect=64,58,800,468|7. 遗传编程pr, p.14]]##  GP参数终止条件
-![[7. 遗传编程pr.pdf#page=15&rect=50,82,645,459|7. 遗传编程pr, p.15]]
+## 
+
+Gen=0 → Create Initial Random Population → Termination Criterion Satisfied? Yes → Designated Result → End; No → Evaluate Fitness of Each Individual in Population → Individuals=0 → Individuals=M? Yes → Gen=Gen+1 → return to termination criterion; No → enter the genetic operation procedure (continued in next excerpt).
+
+
+
+Select Genetic Operation Probabilistically. Three branches:
+- reproduction: Select One Individual Based on Fitness → Perform Reproduction → Copy into New Population → Individuals=individuals+1.
+- crossover: Select Two Individual Based on Fitness → Perform Crossover → Insert Two Offspring into New Population → Individuals=individuals+2.
+- mutation: Select One Individual Based on Fitness → Perform Mutation → Insert Mutant into New Population → Individuals=individuals+1.
+All three return to the Individuals=M? decision in the preceding flowchart.
+
+##  GP参数终止条件
+
+
+- 种群大小：尽可能大，通常为500个个体。
+- 执行遗传操作的概率：交叉90%、突变1%、复制9%。
+- 程序的最大规模：通常最大深度为6。
+- 终止条件：最大代数，或人为设置的精度范围。
+
+
 ## GP解决符号回归代码示例：
 ``` python
 # 导入必要的库

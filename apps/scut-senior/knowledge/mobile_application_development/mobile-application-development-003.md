@@ -91,7 +91,7 @@ b)  源代码，命名：AppName_leaderStudentID.zip
 
 附件：
 
-**![image](assets/mobile-application-development-003/image-001.jpeg)**
+****
 
 大作业设计报告书
 

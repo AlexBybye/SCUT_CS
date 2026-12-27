@@ -12,16 +12,16 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/mathematical-modeling-038/image-001.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 1
 - 数学建模与实验
-![image](assets/mathematical-modeling-038/image-002.png)
-![image](assets/mathematical-modeling-038/image-003.png)
-![image](assets/mathematical-modeling-038/image-004.jpg)
-![image](assets/mathematical-modeling-038/image-005.png)
-![image](assets/mathematical-modeling-038/image-006.jpg)
-![image](assets/mathematical-modeling-038/image-007.png)
-![image](assets/mathematical-modeling-038/image-008.jpg)
+
+
+校园石刻：励学。
+
+
+
+
 - 图论模型
 - 汪秀敏
 - xmwang@scut.edu.cn
@@ -30,7 +30,7 @@ locator_type: slide
 
 - 2
 - 图的概念
-![image](assets/mathematical-modeling-038/image-009.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 问题的提出
 - 现实生活中，我们经常碰到一些现象，如：在一群人中有些人互相认识，有些人互相不认识。又如：某航空公司在100个城市之间建立若干航线，某些城市间有直达航班，而另一些城市间没有直达航班等等。以上现象都有共同内容：一是有研究的“对象”，如人，城市等；二是这些对象之间存在着某种关系：如互相认识，有直达航班等。为了表示这些对象以及对象之间的关系，我们将“点”代表“对象”，“边”表示“对象之间的关系”，引出了“图”这个概念。
 
@@ -38,7 +38,7 @@ locator_type: slide
 
 - 3
 - 图的概念
-![image](assets/mathematical-modeling-038/image-010.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 定义 一个图G是指一个二元组(V(G),E(G))，其中:
 - 其中元素称为图G的顶点
 - 组成的集合，即称为边集,其中元素称为边
@@ -54,14 +54,14 @@ locator_type: slide
 
 - 4
 - 图的概念
-![image](assets/mathematical-modeling-038/image-011.jpg)
-![image](assets/mathematical-modeling-038/image-012.png)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
+无向多重图：顶点$v_1,v_2,v_3,v_4$；边$e_1=(v_1,v_1)$（自环），$e_2=(v_2,v_3)$，$e_3=(v_3,v_1)$，$e_4=(v_1,v_4)$，$e_5=(v_3,v_4)$，$e_6=(v_3,v_4)$（与$e_5$为平行边）。
 
 <!-- slide: 5 -->
 
 - 5
 - 图的概念
-![image](assets/mathematical-modeling-038/image-013.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 定义 对图中的每条边指定一个方向，就称为有向弧或有向边，对应的图称为有向图。边没有方向的图称为无向图。
 - 如上图的有向弧，可记为a=(u,v)，其中v称为a的头，u称为a的尾。
 - u
@@ -71,7 +71,7 @@ locator_type: slide
 
 - 6
 - 图的概念
-![image](assets/mathematical-modeling-038/image-014.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 定义 若图G=(V(G),E(G))的每一条边e都赋以一个实数w(e) ，称w(e)为边e的权，G连同边上的权称为赋权图
 - 定义 设G=(V,E)和G’=(V‘,E’)是两个图
 - 1) 若            ,称  是  的一个子图,记
@@ -81,19 +81,19 @@ locator_type: slide
 
 - 7
 - 图的概念
-![image](assets/mathematical-modeling-038/image-015.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 图的矩阵表示---
 - 邻接矩阵
 - 1) 对无向图  ，其邻接矩阵          ，其中：
-![image](assets/mathematical-modeling-038/image-016.png)
+无向图：顶点$v_1,v_2,v_3,v_4,v_5$；边集合$\{(v_1,v_2),(v_1,v_3),(v_2,v_3),(v_3,v_4),(v_3,v_5)\}$。
 
 <!-- slide: 8 -->
 
 - 8
 - 图的概念
-![image](assets/mathematical-modeling-038/image-017.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2) 对有向图         ,其邻接矩阵          ,其中：
-![image](assets/mathematical-modeling-038/image-018.png)
+有向图：顶点$u_1,u_2,u_3,u_4$；$e_1:u_1\to u_2$，$e_2:u_3\to u_2$，$e_3:u_1\to u_3$，$e_4:u_1\to u_4$，$e_5:u_4\to u_3$。
 - 图的矩阵表示---
 - 邻接矩阵
 
@@ -101,10 +101,10 @@ locator_type: slide
 
 - 9
 - 图的概念
-![image](assets/mathematical-modeling-038/image-019.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 其中：
 - 3) 对有向赋权图         ,其邻接矩阵          ,
-![image](assets/mathematical-modeling-038/image-020.png)
+有向加权图：$u_1\to u_2$权重3，$u_3\to u_2$权重6，$u_1\to u_3$权重7，$u_1\to u_4$权重8，$u_4\to u_3$权重4。
 - 对于无向赋权图的邻接矩阵可类似定义
 - 图的矩阵表示---
 - 邻接矩阵
@@ -113,29 +113,29 @@ locator_type: slide
 
 - 10
 - 图的概念
-![image](assets/mathematical-modeling-038/image-021.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 图的矩阵表示---
 - 关联矩阵
 - 1)对无向图         ，其关联矩阵           ,
 - 其中：
-![image](assets/mathematical-modeling-038/image-022.png)
+无向图：$e_1=(v_1,v_2),e_2=(v_1,v_3),e_3=(v_2,v_3),e_4=(v_3,v_4),e_5=(v_3,v_5)$。
 
 <!-- slide: 11 -->
 
 - 11
 - 图的概念
-![image](assets/mathematical-modeling-038/image-023.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 图的矩阵表示---
 - 关联矩阵
 - 2)对有向图         ，其关联矩阵           ,
 - 其中：
-![image](assets/mathematical-modeling-038/image-024.png)
+有向图：$e_1:u_1\to u_2$，$e_2:u_3\to u_2$，$e_3:u_1\to u_3$，$e_4:u_1\to u_4$，$e_5:u_4\to u_3$。
 
 <!-- slide: 12 -->
 
 - 12
 - 最短路问题
-![image](assets/mathematical-modeling-038/image-025.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最短路问题是图论应用的基本问题，很多实际问题，如线路的布设、运输安排、运输网络最小费用流等问题,都可通过建立最短路问题模型来求解
 - 最短路的定义:
   - 在赋权图G中，从顶点u到顶点v的具有最小权/长度的路径，称为u到v的最短路。
@@ -144,7 +144,7 @@ locator_type: slide
 
 - 13
 - 最短路问题
-![image](assets/mathematical-modeling-038/image-026.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 1) 赋权图中从给定源点到其余顶点的最短路
 - 如何求解上图中的最短路径问题，Dijkstra提出了一种解决方案
 - 0
@@ -186,19 +186,19 @@ locator_type: slide
 
 - 14
 - 最短路问题
-![image](assets/mathematical-modeling-038/image-027.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2) 赋权图中任意两顶点之间的最短路
 - Floyd算法：求任意两顶点间的最短路.
 
 <!-- slide: 15 -->
 
-![image](assets/mathematical-modeling-038/image-028.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最短路问题的应用
 - 15
 
 <!-- slide: 16 -->
 
-![image](assets/mathematical-modeling-038/image-029.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最短路问题的应用
 - 问题分析
 - 问题：判断每年年初是否需要购进新设备
@@ -219,7 +219,7 @@ locator_type: slide
 
 <!-- slide: 17 -->
 
-![image](assets/mathematical-modeling-038/image-030.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最短路问题的应用
 - 例(选址问题) 某矿区有7个矿点，如图所示．已知各矿点每天的
 - 产矿量为q(vj)(标在图的各顶点上)．现要从这7个矿点选一个来建
@@ -228,16 +228,16 @@ locator_type: slide
 - 转化成图的最短路问题：
 - 求图中任意两点的最短长度di,j
 - (2) 计算各点vi作为矿厂的总运力：
-![image](assets/mathematical-modeling-038/image-031.png)
+$$m(v_i)=\sum_{j=1}^{v}q(v_j)\times d_{ij}$$
 - (3) 求vk，使得
-![image](assets/mathematical-modeling-038/image-032.png)
+$$m(v_k)=\min_{1\le i\le v}\{m(v_i)\}$$
 - 17
 
 <!-- slide: 18 -->
 
 - 1. 最短路问题的变种：最可靠路
 - 在通信网络中，已知各段线路的可靠性，求指定两点间（0到8）可靠性最大的线路，其中一条线路的可靠性是其上各段线路的可靠性之积。
-![image](assets/mathematical-modeling-038/image-033.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最短路问题的应用
 - 0
 - 1
@@ -270,7 +270,7 @@ locator_type: slide
 - 1. 最短路问题的变种：最可靠路
 - 假设线路 e (G 的一条边)的可靠性为 p(e)，给e 定义权w(e)=-ln p(e) ，则G 的一条路 P 的权
 - 求最可靠路等价于在赋权图                       中求最短路
-![image](assets/mathematical-modeling-038/image-034.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最短路问题的应用
 - 在通信网络中，已知各段线路的可靠性，求指定两点间（0到8）可靠性最大的线路，其中一条线路的可靠性是其上各段线路的可靠性之积。
 - 19
@@ -278,7 +278,7 @@ locator_type: slide
 <!-- slide: 20 -->
 
 - 2. 最短路问题的变种：最大容量路
-![image](assets/mathematical-modeling-038/image-035.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最短路问题的应用
 - 设在图 G = (V , E , w) 中，权 w(e) 表示边 e 的通过能力(或容量)，求 G 中指定两点间(如0到8)的一条通过能力最大的路。
 - 一条路的通过能力等于路上各边通过能力的最小值。
@@ -311,7 +311,7 @@ locator_type: slide
 <!-- slide: 21 -->
 
 - 2. 最短路问题的变种：最大容量路
-![image](assets/mathematical-modeling-038/image-036.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最短路问题的应用
 - 设在图 G = (V , E , w) 中，权 w(e) 表示边 e 的通过能力(或容量)，求 G 中指定两点间的一条通过能力最大的路。
 - 一条路的通过能力等于路上各边通过能力的最小值。
@@ -321,7 +321,7 @@ locator_type: slide
 
 - 22
 - 最小生成树及算法
-![image](assets/mathematical-modeling-038/image-037.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 树的定义与树的特征
 - 树中的边称为树枝. 树中度为1的顶点称为树叶
 - 孤立顶点称为平凡树
@@ -332,7 +332,7 @@ locator_type: slide
 
 - 23
 - 最小生成树及算法
-![image](assets/mathematical-modeling-038/image-038.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 设G是具有n个顶点的图，则下述命题等价：
 - 1) G是树（   G无圈且连通）；
 - 2) G无圈，且有n-1条边；
@@ -345,7 +345,7 @@ locator_type: slide
 
 - 24
 - 最小生成树及算法
-![image](assets/mathematical-modeling-038/image-039.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2）图的生成树
 - 若T是包含图G的全部顶点的子图,它又是树,则称T是G的生      成树. 图G中不在生成树的边叫做弦.
 - 定理3 图G=(V,E)有生成树的充要条件是图G是连通的.
@@ -355,7 +355,7 @@ locator_type: slide
 
 - 25
 - 最小生成树及算法
-![image](assets/mathematical-modeling-038/image-040.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 2）图的最小生成树
 - 设T是图G的一棵生成树,用F(T)表示树T中所有边的权值之和,则F(T)称为树T的权。
 - 定义
@@ -366,7 +366,7 @@ locator_type: slide
 
 - 26
 - 最小生成树及算法
-![image](assets/mathematical-modeling-038/image-041.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 构造图中最小生成树的方法
 - A Prim算法(细节略)
 - B Kruskal算法(细节略)
@@ -375,14 +375,31 @@ locator_type: slide
 
 - 27
 - 最小生成树的简单应用
-![image](assets/mathematical-modeling-038/image-042.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 例：现要在n个城市之间铺设光缆，使得这n个城市的任意两者之间都可以通信，但铺设光缆的费用很高，且各个城市之间铺设光缆的费用不同，如何铺设光缆使得总费用最低。
-![image](assets/mathematical-modeling-038/image-043.jpg)
+
+
+无向加权图：顶点$v_1,v_2,v_3,v_4,v_5,v_6$。
+
+|边|权重|
+|---|---:|
+|v1—v2|6|
+|v1—v3|1|
+|v1—v4|5|
+|v2—v3|5|
+|v2—v5|3|
+|v3—v4|5|
+|v3—v5|6|
+|v3—v6|4|
+|v4—v6|2|
+|v5—v6|6|
+
+
 
 <!-- slide: 28 -->
 
 - 28
-![image](assets/mathematical-modeling-038/image-044.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - Euler 图
 - 称经过图G =(V,E)的每条边恰好一次的路为Euler路，经过G的每条边恰好一次的回路为Euler回路。称有Euler回路的图为Euler图。
 - G是Euler图当且仅当G连通且没有度数为奇数的点；
@@ -397,17 +414,21 @@ locator_type: slide
 <!-- slide: 29 -->
 
 - 29
-![image](assets/mathematical-modeling-038/image-045.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - Euler 图
 - 问题(哥尼斯堡七桥问题):
 - 能否从任一陆地出发通过每座桥恰好一次而回到出发点？
-![image](assets/mathematical-modeling-038/image-046.png)
-![image](assets/mathematical-modeling-038/image-047.png)
+![image](../_visuals/078cc62cef94d871b2fac6f88b1672ffda661fe4a42c4dae9d542286e590edde.png)
+
+哥尼斯堡（KÖNIGSBERGA）七桥历史地图；蓝色为河道，绿色标出七座桥。
+
+
+哥尼斯堡七桥问题抽象图：A、C为上下两片河岸，B、D为两岛。桥的连接：A—B有2座，A—D有1座，B—D有1座，B—C有2座，D—C有1座，共7座。
 
 <!-- slide: 30 -->
 
 - 30
-![image](assets/mathematical-modeling-038/image-048.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - Euler 图
 - 中国邮递员问题
 - 一名邮递员负责投递某个街区的邮件。如何为他（她）设计一条最短的投递路线(从邮局出发，经过投递区内每条街道至少一次，最后返回邮局)？
@@ -420,7 +441,7 @@ locator_type: slide
 <!-- slide: 31 -->
 
 - 31
-![image](assets/mathematical-modeling-038/image-049.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - Hamilton 图
 - 称经过图G =(V,E)的每个点恰好一次的路为Hamilton路，经过G的每个点恰好一次的回路为Hamilton回路。称有Hamilton回路的图为Hamilton图。
 - Hamilton图与Euler图在定义上很相似，但判断一个图是否Hamilton图较判断它是否Euler图要困难得多，目前还没有易验证的充要条件。
@@ -428,7 +449,7 @@ locator_type: slide
 <!-- slide: 32 -->
 
 - 32
-![image](assets/mathematical-modeling-038/image-050.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - Hamilton图
 - 旅行商问题(TSP)
 - 解法：
@@ -439,7 +460,7 @@ locator_type: slide
 <!-- slide: 33 -->
 
 - 33
-![image](assets/mathematical-modeling-038/image-051.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - Hamilton 图
 - 例：某次会议有2n人参加，其中每个人都有一定数量的朋友参加，这2n人围一桌入座，想使相邻的两位都是朋友，是否有可能？
 - 解法：
@@ -448,7 +469,7 @@ locator_type: slide
 <!-- slide: 34 -->
 
 - 34
-![image](assets/mathematical-modeling-038/image-052.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 二分图与匹配
 - 定义 若图             ，         ，且X中任意两顶点不相邻，Y中任意两顶点不相邻，则称G(X,Y,E)为二部图或偶图。
 - 二部图
@@ -459,7 +480,7 @@ locator_type: slide
 <!-- slide: 35 -->
 
 - 35
-![image](assets/mathematical-modeling-038/image-053.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 二分图与匹配
 - 工作分派问题
 - 有 n 项工作要分派给 n 个人去做，问如何分派可以使得每个人做自己胜任的工作？
@@ -484,22 +505,48 @@ locator_type: slide
 
 <!-- slide: 36 -->
 
-![image](assets/mathematical-modeling-038/image-054.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学建模应用实例
-![image](assets/mathematical-modeling-038/image-055.png)
+
+
+# 2011高教社杯全国大学生数学建模竞赛题目
+（请先阅读“全国大学生数学建模竞赛论文格式规范”）
+## B题 交巡警服务平台的设置与调度
+“有困难找警察”，是家喻户晓的一句流行语。警察肩负着刑事执法、治安管理、交通管理、服务群众四大职能。为了更有效地贯彻实施这些职能，需要在市区的一些交通要道和重要部位设置交巡警服务平台。每个交巡警服务平台的职能和警力配备基本相同。由于警务资源是有限的，如何根据城市的实际情况与需求合理地设置交巡警服务平台、分配各平台的管辖范围、调度警务资源是警务部门面临的一个实际课题。
+
+试就某市设置交巡警服务平台的相关情况，建立数学模型分析研究下面的问题：
+
+（1）附件1中的附图1给出了该市中心城区A的交通网络和现有的20个交巡警服务平台的设置情况示意图，相关的数据信息见附件2。请为各交巡警服务平台分配管辖范围，使其在所管辖的范围内出现突发事件时，尽量能在3分钟内有交巡警（警车的时速为60km/h）到达事发地。
+
+对于重大突发事件，需要调度全区20个交巡警服务平台的警力资源，对进出该区的13条交通要道实现快速全封锁。实际中一个平台的警力最多封锁一个路口，请给出该区交巡警服务平台警力合理的调度方案。
+
+根据现有交巡警服务平台的工作量不均衡和有些地方出警时间过长的实际情况，拟在该区内再增加2至5个平台，请确定需要增加平台的具体个数和位置。
+
+（2）针对全市（主城六区A，B，C，D，E，F）的具体情况，按照设置交巡警服务平台的原则和任务，分析研究该市现有交巡警服务平台设置方案（参见附件）的合理性。如果有明显不合理，请给出解决方案。
+
+如果该市地点P（第32个节点）处发生了重大刑事案件，在案发3分钟后接到报警，犯罪嫌疑人已驾车逃跑。为了快速搜捕嫌疑犯，请给出调度全市交巡警服务平台警力资源的最佳围堵方案。
+
+附件1：A区和全市六区交通网络与平台设置的示意图。
+附件2：全市六区交通网络与平台设置的相关数据表（共5个工作表）。
+
+
 
 <!-- slide: 37 -->
 
-![image](assets/mathematical-modeling-038/image-056.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学建模应用实例
 - （1）附件1中的附图1给出了该市中心城区A的交通网络和现有的20个交巡警服务平台的设置情况示意图，相关的数据信息见附件2。请为各交巡警服务平台分配管辖范围，使其在所管辖的范围内出现突发事件时，尽量能在3分钟内有交巡警（警车的时速为60km/h）到达事发地。
 - 对于重大突发事件，需要调度全区20个交巡警服务平台的警力资源，对进出该区的13条交通要道实现快速全封锁。实际中一个平台的警力最多封锁一个路口，请给出该区交巡警服务平台警力合理的调度方案。
 - 根据现有交巡警服务平台的工作量不均衡和有些地方出警时间过长的实际情况，拟在该区内再增加2至5个平台，请确定需要增加平台的具体个数和位置。
-![image](assets/mathematical-modeling-038/image-057.jpg)
+![image](../_visuals/2d027b83fb918588d9b0d915885ee8efc87d0d07e8423bc9946d0e4478c04677.jpg)
+
+A区：蓝线连接实际坐标网络，红色标点包括加号与圆圈；横轴200–450，纵轴260–400。
+
+
 
 <!-- slide: 38 -->
 
-![image](assets/mathematical-modeling-038/image-058.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学建模应用实例
 - 附件1中的附图1给出了该市中心城区A的交通网络和现有的20个交巡警服务平台的设置情况示意图，相关的数据信息见附件2。请为各交巡警服务平台分配管辖范围，使其在所管辖的范围内出现突发事件时，尽量能在3分钟内有交巡警（警车的时速为60km/h）到达事发地。
 - 模型假设：
@@ -510,7 +557,7 @@ locator_type: slide
 
 <!-- slide: 39 -->
 
-![image](assets/mathematical-modeling-038/image-059.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学建模应用实例
 - 3）按照距离分配服务中心：
 - 若|S(i)|=1，则分配给集合中的唯一服务中心
@@ -522,7 +569,7 @@ locator_type: slide
 
 <!-- slide: 40 -->
 
-![image](assets/mathematical-modeling-038/image-060.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学建模应用实例
 - 求解：可事先设定调度目标，如最小化总的距离
 - 1）设变量xi,j=0, 1: 1表示巡警服务平台j服务于突发地i，否则为0
@@ -531,7 +578,7 @@ locator_type: slide
 
 <!-- slide: 41 -->
 
-![image](assets/mathematical-modeling-038/image-061.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学建模应用实例
 - 1）平台配置方案均衡性和出警时间过长的指标：
 - a）服务地点个数，出警距离，案发率等；

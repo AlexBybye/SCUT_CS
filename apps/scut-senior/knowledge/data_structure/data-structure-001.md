@@ -60,17 +60,100 @@ locator_type: none
 
 **算法部分：**
 
-![image](assets/data-structure-001/image-001.png)
+
+
+```cpp
+// 自创排序算法
+void customsort(std::vector<int>& arr, int threshold) {
+    if (arr.size() <= 1) return;
+
+    // 如果数组大小小于等于阈值，切换到 std::sort
+    if (arr.size() <= threshold) {
+        std::sort(arr.begin(), arr.end());
+        return;
+    }
+
+    // 初始比较和分组
+    std::vector<int> smallarr, largearr;
+    int a = arr[0], b = arr[1];
+    if (a > b) std::swap(a, b);
+
+    smallarr.push_back(a);
+    largearr.push_back(b);
+
+    int t1 = 1, t2 = 1;
+
+    // 插入后续元素
+    for (size_t i = 2; i < arr.size(); ++i) {
+        if (arr[i] < a) {
+            smallarr.push_back(arr[i]);
+            t1++;
+        }
+        else if (arr[i] > b) {
+            largearr.push_back(arr[i]);
+            t2++;
+        }
+        else {
+            if (t1 <= t2) {
+                smallarr.push_back(arr[i]);
+                a = arr[i]; // 更新小数组的最大值
+                t1++;
+            }
+            else {
+                largearr.push_back(arr[i]);
+                b = arr[i]; // 更新大数组的最小值
+                t2++;
+            }
+        }
+    }
+
+    // 递归排序
+    customsort(smallarr, threshold);
+    customsort(largearr, threshold);
+
+    // 合并结果
+    std::vector<int> temparr;
+    temparr.reserve(smallarr.size() + largearr.size());
+    std::merge(smallarr.begin(), smallarr.end(), largearr.begin(), largearr.end(), std::back_inserter(temparr));
+    arr.swap(temparr);
+}
+```
+
+
 
 **生成大规模数据集部分：**
 
-![image](assets/data-structure-001/image-002.png)
+
+
+```python
+import random
+
+# 获取用户输入并转换为整数
+num_num = int(input("Please enter how many numbers you need: "))
+
+# 初始化计数器
+num = 0
+
+# 生成并打印随机数
+while num < num_num:
+    num_need = random.randint(0, 10000)
+    print(num_need, end=" ")
+    num += 1
+```
+
+运行文件名：`随机数生成（实验用）.py`。输入数量20000。截图下方可见输出的随机数片段（左、右边界截断）：`…794 8437 8743 3406 4423 2383 1035 4586 8370 9786 1545 4918 8205 67 5580 7602 8386 3349 1468 5913 3451 7802 9255 36 5158 6583 543 2636 9086 7767 3649 6982 40…`。
+
+
 
 **阈值的选取：**
 
 我对阈值进行了循环测试最佳阈值，其中二分数组—冒泡排序结果如下：
 
-![image](assets/data-structure-001/image-003.png)
+![image](../_visuals/e967dda1a78b0ca1411eac573598688949161d3de039ffc577dccd78a647dddd.png)
+
+50000数据集排序，横轴为阈值设定值（0～140），纵轴为排序耗费时长/ms（0～400）；绿色折线图例为平均值（ms/50000数据）。随阈值由0增至约20，耗时从约380ms快速下降到约140～200ms；阈值约40～120时多数数据在约90～140ms范围内明显波动，整体趋于平稳。原图未标出各个点的精确数值。
+
+
 
 分析：测试多次取平均值绘制这个表格，发现阈值选大概46左右就可以，之所以呈现震荡我觉得是因为测试次数不够，测试次数足够多我觉得这个阈值改变应该在第一象限会呈现逼近类似双钩函数第一象限的图案，快速下降在46左右到达谷点，之后随着增加逐渐上升，直到逼近冒泡排序的耗时线。
 

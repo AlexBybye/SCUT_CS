@@ -48,7 +48,11 @@ locator_type: slide
 散射
 吸收
 
-![image](assets/signals-and-communication-019/image-001.png)
+![image](../_visuals/2660f6c108c11236ec2e4e44a8ce426aaed356c12cdc4f876dc313d22dfa7a51.png)
+
+上图：横轴刻度1、10、100、350、1000；纵轴对数刻度0.00001至100；实线和虚线有不同吸收峰。下图：横轴1、10、100，纵轴0.0001至100，三条随横坐标增加而上升的曲线标有100 mm/h、50 mm/h、10 mm/h；降雨量越大，衰减曲线越高。
+
+
 - 频率(GHz)
 - (a) 氧气和水蒸气（浓度7.5 g/m3）的衰减
 - 频率(GHz)
@@ -75,11 +79,11 @@ locator_type: slide
 一次反射距离：< 4000 km
 寂静区：
 
-![image](assets/signals-and-communication-019/image-002.png)
+地波传播示意：发射天线与接收天线设置于地球表面，信号沿地表曲率传播。
 - 传播路径
 - 地  面
 - 地波传播
-![image](assets/signals-and-communication-019/image-003.png)
+天波传播示意：发射天线向上发送信号，信号经电离层和地表多次反射，沿折线路径到达接收天线。
 - 地 面
 - 信号传播路径
 - 天波传播
@@ -110,7 +114,7 @@ locator_type: slide
 - r
 - r
 - 视线传播
-![image](assets/signals-and-communication-019/image-004.png)
+发射天线、接收天线分别位于地球曲面上，三段方向箭头从发射天线沿地球曲面向接收天线传播（地波传播示意）。
 - 无线电中继
 - m
 
@@ -126,7 +130,7 @@ locator_type: slide
 	频率 － 100 ~ 4000 MHz
 	最大距离 < 600 km
 
-![image](assets/signals-and-communication-019/image-005.png)
+发射天线、接收天线分别位于地球曲面两侧。原图仅可见天线短线及地球曲面，无可见传播路径。
 - 对流层散射通信
 - 地球
 - 有效散射区域
@@ -143,7 +147,7 @@ locator_type: slide
 	特点 － 低速存储、高速突发、断续传输
 
 - 流星余迹散射通信
-![image](assets/signals-and-communication-019/image-006.jpg)
+流星余迹散射通信：示意图下部为地表弧线，两端各有蓝色无线传播线向上延伸，在地表上方靠近标注“流星余迹”的黑色痕迹处交汇，形成越过弧形地表的传播路径。
 - 流星余迹
 
 <!-- slide: 9 -->
@@ -151,7 +155,7 @@ locator_type: slide
 ## 有线信道
 明线
 
-![image](assets/signals-and-communication-019/image-007.jpg)
+历史黑白照片：城市街道上布满多层架空通信线及电线杆，表现早期架空线路的密集程度。
 
 <!-- slide: 10 -->
 
@@ -160,12 +164,16 @@ locator_type: slide
 同轴电缆
 
 - 双绞线
-![image](assets/signals-and-communication-019/image-008.jpg)
-![image](assets/signals-and-communication-019/image-009.jpg)
-![image](assets/signals-and-communication-019/image-010.jpg)
+双绞线左端示意：两根分别包覆绝缘层的导线从左端裸露接头延伸，彼此交错缠绕。
+双绞线右端示意：两根交错缠绕的绝缘导线在右侧分开，并露出导体接头。
+双绞线右端示意：两根交错缠绕的绝缘导线在右侧分开，并露出导体接头。
 - 导体
 - 绝缘层
-![image](assets/signals-and-communication-019/image-011.jpg)
+![image](../_visuals/15fb3d9144c973ee04d28ecb843cc7b897e85b05e91eddfa3dee22ce4b264f32.jpg)
+
+圆柱形电缆剖示，外层与编织屏蔽层呈分段剥开状态；实际层次结构需图。
+
+
 - 导体
 - 金属编织网
 - 保护层
@@ -185,14 +193,22 @@ locator_type: slide
 多模光纤
 单模光纤
 
-![image](assets/signals-and-communication-019/image-012.jpg)
+![image](../_visuals/7494ac154e1ccd1543c0d35e3f3174f0d12866931afc5f40ae82afb3dcc5316e.jpg)
+
+多模阶跃折射率光纤：包层125–400 μm，纤芯50–200 μm；折射率分布为阶跃形，光线在纤芯内折线反射。多模梯度折射率光纤：包层125–140 μm，纤芯50–100 μm；折射率分布呈平滑渐变，光线沿弯曲轨迹传播。
+
+
 - 折射率
 - n1
 - n2
 - 折射率
 - n1
 - n2
-![image](assets/signals-and-communication-019/image-013.jpg)
+![image](../_visuals/281dd7fe04bfe3b69f482910b5742b6ae10d553a93b3dd394eb00cc0f073d965.jpg)
+
+光纤结构示意，右侧标记 μm（包层）、μm（纤芯），数值在原图不可见，左侧折射率轮廓及中间柱体保留；不得补造缺失信息。
+
+
 - 7～10
 - 125
 - 折射率

@@ -87,13 +87,39 @@ locator_type: page
 9.
 下列器件中，具有串行—并行数据转换功能的是（D）。
 
-![image](assets/digital-logic-005/image-001.jpeg)
+![image](../_visuals/342da04210c3663e8b93fc2a932cba2da4fc3580b570ecfdf73a5bfc4bdeaf55.jpg)
 
-![image](assets/digital-logic-005/image-002.png)
+CP接第1级D触发器C1端，各D端接本级反Q反馈，Q1接第2级时钟C1，Q2接第3级时钟C1；输出依次为Q1、Q2、Q3。
 
-![image](assets/digital-logic-005/image-003.png)
 
-![image](assets/digital-logic-005/image-004.jpeg)
+
+
+
+卡诺图（列AB、行CD，均为00、01、11、10顺序；d为无关项）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|1|1|0|d|
+|01|0|1|1|d|
+|11|0|1|d|d|
+|10|d|0|d|1|
+红圈：四角4格合并；AB=01且CD=00、01两格合并；AB=01、11与CD=01、11构成4格合并。
+
+
+
+
+
+卡诺图（列AB、行CD）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|d|0|1|0|
+|01|d|0|d|0|
+|11|0|0|d|1|
+|10|d|0|d|1|
+红圈：AB=11整列4格合并；AB=11、10与CD=11、10构成4格合并。
+
+
+
+B、C接或门，或门输出同A接二输入与门；输出逻辑式 $Y=A(B+C)$。
 
 <!-- page: 2 -->
 
@@ -101,7 +127,7 @@ locator_type: page
 
 请扫码获取
 
-![image](assets/digital-logic-005/image-005.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -151,13 +177,39 @@ ACDCB CBBDA
 
 1．（5 分）用卡诺图化简表达式F(A,B,C,D) = m(0,4,5,7,10,13) + d(2,8,9,11,14,15)
 
-![image](assets/digital-logic-005/image-006.jpeg)
+![image](../_visuals/342da04210c3663e8b93fc2a932cba2da4fc3580b570ecfdf73a5bfc4bdeaf55.jpg)
 
-![image](assets/digital-logic-005/image-007.png)
+CP接第1级D触发器C1端，各D端接本级反Q反馈，Q1接第2级时钟C1，Q2接第3级时钟C1；输出依次为Q1、Q2、Q3。
 
-![image](assets/digital-logic-005/image-008.png)
 
-![image](assets/digital-logic-005/image-009.jpeg)
+
+
+
+卡诺图（列AB、行CD，均为00、01、11、10顺序；d为无关项）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|1|1|0|d|
+|01|0|1|1|d|
+|11|0|1|d|d|
+|10|d|0|d|1|
+红圈：四角4格合并；AB=01且CD=00、01两格合并；AB=01、11与CD=01、11构成4格合并。
+
+
+
+
+
+卡诺图（列AB、行CD）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|d|0|1|0|
+|01|d|0|d|0|
+|11|0|0|d|1|
+|10|d|0|d|1|
+红圈：AB=11整列4格合并；AB=11、10与CD=11、10构成4格合并。
+
+
+
+B、C接或门，或门输出同A接二输入与门；输出逻辑式 $Y=A(B+C)$。
 
 <!-- page: 4 -->
 
@@ -229,13 +281,39 @@ f0
 
 功能描述：ABC 与f2f1f0互为补数（以2 为基）。(1 分)
 
-![image](assets/digital-logic-005/image-010.jpeg)
+![image](../_visuals/342da04210c3663e8b93fc2a932cba2da4fc3580b570ecfdf73a5bfc4bdeaf55.jpg)
 
-![image](assets/digital-logic-005/image-011.png)
+CP接第1级D触发器C1端，各D端接本级反Q反馈，Q1接第2级时钟C1，Q2接第3级时钟C1；输出依次为Q1、Q2、Q3。
 
-![image](assets/digital-logic-005/image-012.png)
 
-![image](assets/digital-logic-005/image-013.jpeg)
+
+
+
+卡诺图（列AB、行CD，均为00、01、11、10顺序；d为无关项）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|1|1|0|d|
+|01|0|1|1|d|
+|11|0|1|d|d|
+|10|d|0|d|1|
+红圈：四角4格合并；AB=01且CD=00、01两格合并；AB=01、11与CD=01、11构成4格合并。
+
+
+
+
+
+卡诺图（列AB、行CD）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|d|0|1|0|
+|01|d|0|d|0|
+|11|0|0|d|1|
+|10|d|0|d|1|
+红圈：AB=11整列4格合并；AB=11、10与CD=11、10构成4格合并。
+
+
+
+B、C接或门，或门输出同A接二输入与门；输出逻辑式 $Y=A(B+C)$。
 
 <!-- page: 5 -->
 
@@ -318,13 +396,39 @@ Q T
 
 四、分析题（本大题共3 小题，共35 分）。
 
-![image](assets/digital-logic-005/image-014.jpeg)
+![image](../_visuals/342da04210c3663e8b93fc2a932cba2da4fc3580b570ecfdf73a5bfc4bdeaf55.jpg)
 
-![image](assets/digital-logic-005/image-015.png)
+CP接第1级D触发器C1端，各D端接本级反Q反馈，Q1接第2级时钟C1，Q2接第3级时钟C1；输出依次为Q1、Q2、Q3。
 
-![image](assets/digital-logic-005/image-016.png)
 
-![image](assets/digital-logic-005/image-017.jpeg)
+
+
+
+卡诺图（列AB、行CD，均为00、01、11、10顺序；d为无关项）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|1|1|0|d|
+|01|0|1|1|d|
+|11|0|1|d|d|
+|10|d|0|d|1|
+红圈：四角4格合并；AB=01且CD=00、01两格合并；AB=01、11与CD=01、11构成4格合并。
+
+
+
+
+
+卡诺图（列AB、行CD）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|d|0|1|0|
+|01|d|0|d|0|
+|11|0|0|d|1|
+|10|d|0|d|1|
+红圈：AB=11整列4格合并；AB=11、10与CD=11、10构成4格合并。
+
+
+
+B、C接或门，或门输出同A接二输入与门；输出逻辑式 $Y=A(B+C)$。
 
 <!-- page: 6 -->
 
@@ -456,13 +560,39 @@ F=∑m(10,11,12)+∑d(0,1,2,13,14,15) （2 分）
 
 （2 分）
 
-![image](assets/digital-logic-005/image-018.jpeg)
+![image](../_visuals/342da04210c3663e8b93fc2a932cba2da4fc3580b570ecfdf73a5bfc4bdeaf55.jpg)
 
-![image](assets/digital-logic-005/image-019.png)
+CP接第1级D触发器C1端，各D端接本级反Q反馈，Q1接第2级时钟C1，Q2接第3级时钟C1；输出依次为Q1、Q2、Q3。
 
-![image](assets/digital-logic-005/image-020.png)
 
-![image](assets/digital-logic-005/image-021.jpeg)
+
+
+
+卡诺图（列AB、行CD，均为00、01、11、10顺序；d为无关项）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|1|1|0|d|
+|01|0|1|1|d|
+|11|0|1|d|d|
+|10|d|0|d|1|
+红圈：四角4格合并；AB=01且CD=00、01两格合并；AB=01、11与CD=01、11构成4格合并。
+
+
+
+
+
+卡诺图（列AB、行CD）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|d|0|1|0|
+|01|d|0|d|0|
+|11|0|0|d|1|
+|10|d|0|d|1|
+红圈：AB=11整列4格合并；AB=11、10与CD=11、10构成4格合并。
+
+
+
+B、C接或门，或门输出同A接二输入与门；输出逻辑式 $Y=A(B+C)$。
 
 <!-- page: 7 -->
 
@@ -483,13 +613,39 @@ F=AB+AC=A B∙AC=（2 分）
 
 （图2 分）
 
-![image](assets/digital-logic-005/image-022.jpeg)
+![image](../_visuals/342da04210c3663e8b93fc2a932cba2da4fc3580b570ecfdf73a5bfc4bdeaf55.jpg)
 
-![image](assets/digital-logic-005/image-023.png)
+CP接第1级D触发器C1端，各D端接本级反Q反馈，Q1接第2级时钟C1，Q2接第3级时钟C1；输出依次为Q1、Q2、Q3。
 
-![image](assets/digital-logic-005/image-024.png)
 
-![image](assets/digital-logic-005/image-025.jpeg)
+
+
+
+卡诺图（列AB、行CD，均为00、01、11、10顺序；d为无关项）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|1|1|0|d|
+|01|0|1|1|d|
+|11|0|1|d|d|
+|10|d|0|d|1|
+红圈：四角4格合并；AB=01且CD=00、01两格合并；AB=01、11与CD=01、11构成4格合并。
+
+
+
+
+
+卡诺图（列AB、行CD）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|d|0|1|0|
+|01|d|0|d|0|
+|11|0|0|d|1|
+|10|d|0|d|1|
+红圈：AB=11整列4格合并；AB=11、10与CD=11、10构成4格合并。
+
+
+
+B、C接或门，或门输出同A接二输入与门；输出逻辑式 $Y=A(B+C)$。
 
 <!-- page: 8 -->
 
@@ -637,13 +793,39 @@ CP
  1   1   1
  1    1    0      1
 
-![image](assets/digital-logic-005/image-026.jpeg)
+![image](../_visuals/342da04210c3663e8b93fc2a932cba2da4fc3580b570ecfdf73a5bfc4bdeaf55.jpg)
 
-![image](assets/digital-logic-005/image-027.png)
+CP接第1级D触发器C1端，各D端接本级反Q反馈，Q1接第2级时钟C1，Q2接第3级时钟C1；输出依次为Q1、Q2、Q3。
 
-![image](assets/digital-logic-005/image-028.png)
 
-![image](assets/digital-logic-005/image-029.jpeg)
+
+
+
+卡诺图（列AB、行CD，均为00、01、11、10顺序；d为无关项）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|1|1|0|d|
+|01|0|1|1|d|
+|11|0|1|d|d|
+|10|d|0|d|1|
+红圈：四角4格合并；AB=01且CD=00、01两格合并；AB=01、11与CD=01、11构成4格合并。
+
+
+
+
+
+卡诺图（列AB、行CD）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|d|0|1|0|
+|01|d|0|d|0|
+|11|0|0|d|1|
+|10|d|0|d|1|
+红圈：AB=11整列4格合并；AB=11、10与CD=11、10构成4格合并。
+
+
+
+B、C接或门，或门输出同A接二输入与门；输出逻辑式 $Y=A(B+C)$。
 
 <!-- page: 9 -->
 
@@ -675,10 +857,36 @@ Q3 Q2 Q1/Y
 
 微信公众号：五山情报站
 
-![image](assets/digital-logic-005/image-030.jpeg)
+![image](../_visuals/342da04210c3663e8b93fc2a932cba2da4fc3580b570ecfdf73a5bfc4bdeaf55.jpg)
 
-![image](assets/digital-logic-005/image-031.png)
+CP接第1级D触发器C1端，各D端接本级反Q反馈，Q1接第2级时钟C1，Q2接第3级时钟C1；输出依次为Q1、Q2、Q3。
 
-![image](assets/digital-logic-005/image-032.png)
 
-![image](assets/digital-logic-005/image-033.jpeg)
+
+
+
+卡诺图（列AB、行CD，均为00、01、11、10顺序；d为无关项）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|1|1|0|d|
+|01|0|1|1|d|
+|11|0|1|d|d|
+|10|d|0|d|1|
+红圈：四角4格合并；AB=01且CD=00、01两格合并；AB=01、11与CD=01、11构成4格合并。
+
+
+
+
+
+卡诺图（列AB、行CD）：
+|CD\AB|00|01|11|10|
+|---|---|---|---|---|
+|00|d|0|1|0|
+|01|d|0|d|0|
+|11|0|0|d|1|
+|10|d|0|d|1|
+红圈：AB=11整列4格合并；AB=11、10与CD=11、10构成4格合并。
+
+
+
+B、C接或门，或门输出同A接二输入与门；输出逻辑式 $Y=A(B+C)$。

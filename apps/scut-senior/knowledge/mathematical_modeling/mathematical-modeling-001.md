@@ -13073,7 +13073,33 @@ Workspace…”选项，把计算结果输出到Matlab 工作空间中去。
 
 -50-
 
-![image](assets/mathematical-modeling-001/image-001.png)
+
+
+**Optimization Tool**
+
+File / Help
+
+Problem Setup and Results
+
+- Solver: fmincon - Constrained nonlinear minimization
+- Algorithm: Medium scale
+
+Problem:
+- Objective function: `@fun1`
+- Derivatives: Approximated by solver
+- Start point: `rand(3,1)`
+
+Constraints:
+- Linear inequalities: A: [空]；b: [空]
+- Linear equalities: Aeq: [空]；beq: [空]
+- Bounds: Lower: `zeros(3,1)`；Upper: [空]
+- Nonlinear constraint function: `@fun2`
+- Derivatives: Approximated by solver
+
+Run solver and view results：Start、Pause、Stop。
+Current iteration: 5。Clear Results。
+
+
 
 <!-- page: 52 -->
 
@@ -14439,7 +14465,29 @@ optimality），把多阶段过程转化为一系列单阶段问题，逐个求�
 
 -56-
 
-![image](assets/mathematical-modeling-001/image-002.png)
+
+
+分层网络：$A\to \{B_1,B_2\}\to\{C_1,C_2,C_3,C_4\}\to\{D_1,D_2,D_3\}\to\{E_1,E_2,E_3\}\to\{F_1,F_2\}\to G$。各层间边和权值如下（原图未画方向箭头）：
+
+|起点|终点及权值|
+|---|---|
+|$A$|$B_1:5,\ B_2:3$|
+|$B_1$|$C_1:1,\ C_2:3,\ C_3:6$|
+|$B_2$|$C_2:8,\ C_3:7,\ C_4:6$|
+|$C_1$|$D_1:6,\ D_2:8$|
+|$C_2$|$D_1:3,\ D_2:5$|
+|$C_3$|$D_2:3,\ D_3:3$|
+|$C_4$|$D_2:8,\ D_3:4$|
+|$D_1$|$E_1:2,\ E_2:2$|
+|$D_2$|$E_2:1,\ E_3:2$|
+|$D_3$|$E_2:3,\ E_3:3$|
+|$E_1$|$F_1:3,\ F_2:5$|
+|$E_2$|$F_1:5,\ F_2:2$|
+|$E_3$|$F_1:6,\ F_2:6$|
+|$F_1$|$G:4$|
+|$F_2$|$G:3$|
+
+
 
 <!-- page: 58 -->
 
@@ -15784,9 +15832,21 @@ ki
 
 -60-
 
-![image](assets/mathematical-modeling-001/image-003.png)
+![image](../_visuals/a209940c8d9527f9a4a34fef7c257c9fa2a61958b4078f900342b49fde8c5553.png)
 
-![image](assets/mathematical-modeling-001/image-004.png)
+动态规划流程图片段。
+
+左侧可见式末项 $+f_{k+1}(T_k(x_{ki},u_k^{(j)}))$；判断 $j>n_{ki}$：否，$j:=j+1$，返回上方计算；是，$f_k(x_{ki})=\operatorname{opt} f_k^{(j)}(x_{ki})$，存 $f_k(x_{ki}),u_k^*(x_{ki})$，继续向下。
+
+右侧：读 $u_k^*(x_k^*)$；$x_{k+1}^*=T_k(x_k^*,u_k^*(x_k^*))$；判断 $k=n$，是则向右退出，否则 $k:=k+1$ 后继续。原图上下截断。
+
+
+
+![image](../_visuals/873750bd2dbeee98a7c0edb51533a7657a87f3eedf4fd21bb12b527cfdb6f768.png)
+
+流程图续片：判断 $i>n_k$，否则 $i:=i+1$ 并返回上方，是则判断 $k=1$。若是，输出 $f_1(x_1^*)$；若否，$k:=k-1$ 后沿左侧线路返回。右侧：输出 $k,x_k^*,u_k^*(x_k^*)$，以及“停”节点。原图上端截断。
+
+
 
 <!-- page: 62 -->
 
@@ -18307,7 +18367,11 @@ C
 
 -68-
 
-![image](assets/mathematical-modeling-001/image-005.png)
+![image](../_visuals/42a33121f559d038925f21712587831731df9eb208f8b39afb4f955c2904feff.png)
+
+七桥示意：两岸标为 C、D，中央陆地标为 A、B。右侧抽象无向多重图：顶点 A、B、C、D；边 A–B、A–C、A–D 各一条，B–C 和 B–D 各两条，共七条。左侧地图展示七桥的空间位置。
+
+
 
 <!-- page: 70 -->
 
@@ -20150,7 +20214,25 @@ v 的最短路。
 
 -77-
 
-![image](assets/mathematical-modeling-001/image-006.jpeg)
+
+
+分层有向网络 $A,B_1,B_2,C_1,C_2,C_3,D$。
+
+|有向边|权值|
+|---|---:|
+|$A\to B_1$|2|
+|$A\to B_2$|4|
+|$B_1\to C_1$|3|
+|$B_1\to C_2$|3|
+|$B_1\to C_3$|1|
+|$B_2\to C_1$|2|
+|$B_2\to C_2$|3|
+|$B_2\to C_3$|1|
+|$C_1\to D$|1|
+|$C_2\to D$|3|
+|$C_3\to D$|4|
+
+
 
 <!-- page: 79 -->
 
@@ -20212,7 +20294,25 @@ O
 
 -78-
 
-![image](assets/mathematical-modeling-001/image-007.jpeg)
+
+
+加权无向图，顶点 $v_1,\ldots,v_{11}$。
+
+|边|权值|边|权值|
+|---|---:|---|---:|
+|$v_1-v_2$|2|$v_1-v_3$|8|
+|$v_1-v_4$|1|$v_2-v_3$|6|
+|$v_3-v_4$|7|$v_2-v_5$|1|
+|$v_3-v_5$|5|$v_3-v_6$|1|
+|$v_3-v_7$|2|$v_4-v_7$|9|
+|$v_5-v_6$|3|$v_6-v_7$|4|
+|$v_5-v_8$|2|$v_5-v_9$|9|
+|$v_6-v_9$|6|$v_7-v_9$|3|
+|$v_7-v_{10}$|1|$v_8-v_9$|7|
+|$v_9-v_{10}$|1|$v_8-v_{11}$|9|
+|$v_9-v_{11}$|2|$v_{10}-v_{11}$|4|
+
+
 
 <!-- page: 80 -->
 
@@ -23842,7 +23942,23 @@ min=@sum(arcs:c*f);
 
 -95-
 
-![image](assets/mathematical-modeling-001/image-008.jpeg)
+
+
+有向网络：源点 $s$，汇点 $t$，中间顶点 $v_1,v_2,v_3,v_4$。
+
+|有向边|原图二元标记|
+|---|---|
+|$s\to v_1$|(8,2)|
+|$s\to v_3$|(7,8)|
+|$v_1\to v_2$|(9,2)|
+|$v_1\to v_3$|(5,5)|
+|$v_2\to v_3$|(2,1)|
+|$v_3\to v_4$|(9,3)|
+|$v_4\to v_2$|(6,4)|
+|$v_2\to t$|(5,6)|
+|$v_4\to t$|(10,7)|
+
+
 
 <!-- page: 97 -->
 
@@ -24826,7 +24942,27 @@ x
 
 -101-
 
-![image](assets/mathematical-modeling-001/image-009.jpeg)
+
+
+工程网络图（节点1至8），实线活动如下：
+
+|活动|起点→终点|时间|
+|---|---|---:|
+|A|1→2|5|
+|B|1→3|10|
+|C|1→4|11|
+|D|3→4|4|
+|E|2→5|4|
+|F|4→6|15|
+|G|5→6|21|
+|H|5→8|35|
+|I|5→7|25|
+|J|7→8|15|
+|K|6→8|20|
+
+虚线：3→5、6→7。
+
+
 
 <!-- page: 103 -->
 
@@ -25137,7 +25273,27 @@ end
 
 -103-
 
-![image](assets/mathematical-modeling-001/image-010.jpeg)
+
+
+工程网络图（节点1至8）：
+
+|活动|起点→终点|时间|
+|---|---|---:|
+|A|1→2|5|
+|B|1→3|10|
+|C|1→4|11|
+|D|3→4|4|
+|E|2→5|4|
+|F|4→6|15|
+|G|5→6|21|
+|H|5→8|35|
+|I|5→7|25|
+|J|7→8|15|
+|K|6→8|20|
+
+虚线：3→5、6→7。图中粗线突出路径 1→3→5→6→8，其中3→5为虚线活动。
+
+
 
 <!-- page: 105 -->
 
@@ -25713,7 +25869,27 @@ x
 
 -106-
 
-![image](assets/mathematical-modeling-001/image-011.png)
+
+
+工程网络图（节点1至8）：
+
+|活动|起点→终点|时间|
+|---|---|---:|
+|A|1→2|5|
+|B|1→3|9|
+|C|1→4|11|
+|D|3→4|4|
+|E|2→5|4|
+|F|4→6|15|
+|G|5→6|21|
+|H|5→8|35|
+|I|5→7|25|
+|J|7→8|15|
+|K|6→8|19|
+
+虚线：3→5、6→7。图中粗线活动为 A、B、E、G、I、J、K 及虚线 3→5。
+
+
 
 <!-- page: 108 -->
 
@@ -25971,7 +26147,11 @@ L
 
 -108-
 
-![image](assets/mathematical-modeling-001/image-012.png)
+![image](../_visuals/a70645f9cf44fc6d37940e088e79d0ca19804c12fe60e4eddbaa056b3d013636.png)
+
+地理网络图：下方沿线依次标记 $A_1,\ldots,A_{15}$，上方支线节点 $B_1,\ldots,B_{17}$，另有 $S_1,\ldots,S_7$。各条连接和权值、粗细线型见原图。
+
+
 
 <!-- page: 110 -->
 
@@ -26153,7 +26333,11 @@ i
 
 -109-
 
-![image](assets/mathematical-modeling-001/image-013.png)
+![image](../_visuals/a70645f9cf44fc6d37940e088e79d0ca19804c12fe60e4eddbaa056b3d013636.png)
+
+地理网络图：下方沿线依次标记 $A_1,\ldots,A_{15}$，上方支线节点 $B_1,\ldots,B_{17}$，另有 $S_1,\ldots,S_7$。各条连接和权值、粗细线型见原图。
+
+
 
 <!-- page: 111 -->
 
@@ -27384,7 +27568,7 @@ G,
 
 -118-
 
-![image](assets/mathematical-modeling-001/image-014.jpeg)
+顾客随机到达 → 顾客排队 → 服务机构（服务时间随机）→ 顾客离去。虚线边界包含顾客排队、服务机构。
 
 <!-- page: 120 -->
 
@@ -40720,7 +40904,17 @@ C
 
 -167-
 
-![image](assets/mathematical-modeling-001/image-015.png)
+
+
+选择旅游地：
+
+- 目标层 $O$：选择旅游地。
+- 准则层 $C$：景色、费用、居住、饮食、旅途。
+- 措施层 $P$：$P_1,P_2,P_3$。
+
+目标连接五项准则，每一项准则均连接三个措施。
+
+
 
 <!-- page: 169 -->
 
@@ -41263,7 +41457,17 @@ jA 的层
 
 -170-
 
-![image](assets/mathematical-modeling-001/image-016.png)
+
+
+|层B／层A|$A_1$|$A_2$|$\cdots$|$A_m$|B层总排序权值|
+|---|---|---|---|---|---|
+|权值|$a_1$|$a_2$|$\cdots$|$a_m$| |
+|$B_1$|$b_{11}$|$b_{12}$|$\cdots$|$b_{1m}$|$\sum_{j=1}^m b_{1j}a_j$|
+|$B_2$|$b_{21}$|$b_{22}$|$\cdots$|$b_{2m}$|$\sum_{j=1}^m b_{2j}a_j$|
+|$\vdots$|$\vdots$|$\vdots$|$\cdots$|$\vdots$|$\vdots$|
+|$B_n$|$b_{n1}$|$b_{n2}$|$\cdots$|$b_{nm}$|$\sum_{j=1}^m b_{nj}a_j$|
+
+
 
 <!-- page: 172 -->
 
@@ -41418,7 +41622,15 @@ CR
 
 -171-
 
-![image](assets/mathematical-modeling-001/image-017.png)
+
+
+- 目标层 $A$：工作满意程度。
+- 准则层 $B$：$B_1$ 研究课题；$B_2$ 发展前途；$B_3$ 待遇；$B_4$ 同事情况；$B_5$ 地理位置；$B_6$ 单位名气。
+- 方案层 $C$：$C_1$ 工作1、$C_2$ 工作2、$C_3$ 工作3。
+
+目标连接六项准则；各项准则连接三个方案。
+
+
 
 <!-- page: 173 -->
 
@@ -70932,7 +71144,11 @@ x
 
 -176-
 
-![image](assets/mathematical-modeling-001/image-018.jpeg)
+![image](../_visuals/2e0913d3a4bea0749c2554c0026f8aaffc137eb1f1dd2740f1c2f9676678434c.jpg)
+
+左图：纵轴 $\varphi(x_1)$，横轴 $x_1$，原点 $o$；峰值 $\varphi_m$，其横坐标为 $x_1^0$；水平线 $\alpha$ 与曲线相交位置为 $x_1',x_1''$。右图：纵轴 $\psi(x_2)$，横轴 $x_2$，原点 $o$；峰值 $\psi_m$，其横坐标为 $x_2^0$；水平线 $\beta$ 对应交点横坐标 $x_2',x_2''$。两条曲线均先升后降。
+
+
 
 <!-- page: 277 -->
 
@@ -88821,7 +89037,7 @@ kb ），如
 
 -230-
 
-![image](assets/mathematical-modeling-001/image-019.png)
+输入信号 $x_1,x_2,\ldots,x_p$ 分别经过连接权 $w_{k1},w_{k2},\ldots,w_{kp}$，接入求和单元 $\Sigma$。求和输出 $u_k$ 送至激活函数 $\varphi(\cdot)$，阈值 $\theta_k$ 也由下方输入激活函数，最终输出 $y_k$。
 
 <!-- page: 331 -->
 
@@ -89021,9 +89237,15 @@ purelin
 
 -231-
 
-![image](assets/mathematical-modeling-001/image-020.png)
 
-![image](assets/mathematical-modeling-001/image-021.png)
+
+左：固定输入 $x_0=-1$，连接权 $w_{k0}=\theta_k$（阈值）；$x_1$ 对应 $w_{k1}$，$x_2$ 对应 $w_{k2}$，固定输入与其他输入同接入求和单元，再输入激活函数。
+
+右：固定输入 $x_0=+1$，连接权 $w_{k0}=b_k$（偏置）；$x_1$ 对应 $w_{k1}$，$x_2$ 对应 $w_{k2}$，同接入求和单元、激活函数。图像下端裁断，续接下一片段。
+
+
+
+两侧图均显示输入末项 $x_p$ 经连接权 $w_{kp}$ 接入求和单元 $\Sigma$（求和），再输出 $u_k$（左）或 $v_k$（右）至激活函数 $\varphi(\cdot)$，最终得到输出 $y_k$。各输入/连接权之间用省略号表示。
 
 <!-- page: 332 -->
 
@@ -89264,7 +89486,7 @@ k
 
 -233-
 
-![image](assets/mathematical-modeling-001/image-022.png)
+三层网络：输入层 $I_k$ 包含 $I_1,I_2,I_3,I_4,I_5$；隐层 $H_j$ 包含 $H_1,H_2,H_3$；输出层 $O_i$ 包含 $O_1,O_2$。相邻两层为全连接，输入至隐层的权重 $w_{jk}$（图示 $w_{11}$、$w_{35}$），隐层至输出层的权重 $w_{ij}$（图示 $w_{11}$、$w_{23}$）。
 
 <!-- page: 334 -->
 
@@ -97829,9 +98051,17 @@ Dirichlet type 使h=0，r=0。对话框输入情况见图7。
 
 -267-
 
-![image](assets/mathematical-modeling-001/image-023.jpeg)
+![image](../_visuals/4dc942852936c2cde2152cfa07af831efc5a0ddef03a4397b900484d52dc826b.jpg)
 
-![image](assets/mathematical-modeling-001/image-024.jpeg)
+PDE Toolbox [Untitled]。菜单：File、Edit、Options、Draw、Boundary、PDE、Mesh、Solve、Plot、Window、Help。工具栏：Generic Scalar。Set formula：R1、C1、C2、R2 的组合（原公式框低清，运算符未能可靠区分）。几何模型由矩形 R1、R2 和圆/椭圆 C1、C2 构成；坐标范围 x=-1.5 至 1.5，y=-1 至 1；轮廓及填充区域见图。底部提示：Draw and edit 2-D geometry by using the Draw and Edit menu options. 按钮 Exit。
+
+
+
+![必要图示](../_visuals/b0cdce721ccf662620b7ddad3f03228d4b58d896b5655238096cbbe38e873790.png)
+
+MATLAB PDE Toolbox：边界模式。横轴约 −1.5 至 1.5，纵轴 −1 至 1；红色曲线为含圆弧、矩形连接和右侧圆形凹口的计算域边界。
+
+
 
 <!-- page: 368 -->
 
@@ -97863,13 +98093,40 @@ e，t，x，y）的函数。
 
 -268-
 
-![image](assets/mathematical-modeling-001/image-025.jpeg)
+![必要图示](../_visuals/f4f0ba3e958735bdfdf78b94b307174e1c2eeab998f8a50a7c79506297f98dc4.png)
 
-![image](assets/mathematical-modeling-001/image-026.jpeg)
+MATLAB PDE Toolbox：相同不规则域生成蓝色三角网格，红色外边界。
 
-![image](assets/mathematical-modeling-001/image-027.png)
 
-![image](assets/mathematical-modeling-001/image-028.png)
+
+![必要图示](../_visuals/adf96fdeafb02c58339ef2b6326128034e9df03a75bc12cf04373637bf9b6689.png)
+
+MATLAB PDE Toolbox，Color: u。色标约为 0 至 −1.4（品红到青色）。
+
+
+
+
+
+Plot Selection
+
+|Plot type|选中|Property|Plot style|
+|---|---|---|---|
+|Color|是|u|interpolated shad.|
+|Contour|否| | |
+|Arrows|否|-grad(u)|proportional|
+|Deformed mesh|否|-grad(u)| |
+|Height (3-D plot)|是|u|continuous|
+|Animation|否（禁用）|Options…| |
+
+User entry：空。Plot in x-y grid：否；Show mesh：否；Contour plot levels：20；Colormap：cool；Plot solution automatically：是。按钮 Plot、Done、Cancel。
+
+
+
+![必要图示](../_visuals/77b6db2faa531bf8ecd8d4d2bb36f0f7405728266c224d0496f07521eb1e8f4d.png)
+
+Figure No. 1；Color: u，Height: u。坐标范围约 x、y 各 −1 至 1，z 从 −1.5 至 0.5，色标 0 至 −1.4。
+
+
 
 <!-- page: 369 -->
 
@@ -128914,7 +129171,7 @@ B
 
 -321-
 
-![image](assets/mathematical-modeling-001/image-029.jpeg)
+存贮量—时间关系：从 O(0,0) 下降至 $(t_1,B)$（B为负库存水平），随后以斜率 $E-D$ 上升，在 $t_2$ 穿过零，达到 $(t_3,A)$；再以斜率 $-D$ 下降至 $(T,0)$。虚线分别标注 A、B、$t_1$、$t_3$。
 
 <!-- page: 493 -->
 
@@ -130138,7 +130395,7 @@ P
 
 -327-
 
-![image](assets/mathematical-modeling-001/image-030.jpeg)
+存贮量—时间曲线：每次瞬时补货，存贮量从 $-S$ 跳到 $Q-S$，然后按直线下降，先经过 $T_1$ 时间到零库存，再经过 $T_2$ 时间下降至 $-S$；重复该过程，周期 $T=T_1+T_2$。
 
 <!-- page: 499 -->
 
@@ -134910,7 +135167,7 @@ AX
 
 -352-
 
-![image](assets/mathematical-modeling-001/image-031.jpeg)
+甲的产量 $A_1,A_2,A_3,A_4$ 与丙的产量 $B_1,B_2,B_3,B_4$ 分别供给乙的销量 $X_1,X_2,X_3,X_4$ 和丁的销量 $Y_1,Y_2,Y_3,Y_4$。四条有向边：甲→乙、甲→丁、丙→乙、丙→丁。
 
 <!-- page: 525 -->
 
@@ -139161,7 +139418,7 @@ B,
 
 -386-
 
-![image](assets/mathematical-modeling-001/image-032.jpeg)
+瓶颈设备加工（虚线框包含 B、C）。有向带权连接：D→B（9），E→B（11），F→C（13），G→C（15），B→A（5），C→A（7）。
 
 <!-- page: 559 -->
 
@@ -140325,7 +140582,11 @@ cm2。周
 
 -396-
 
-![image](assets/mathematical-modeling-001/image-033.jpeg)
+![image](../_visuals/5f1467ee832a7b2405126e1c043dbc46a89013b5e5566ec2798dcaec90504f8f.jpg)
+
+模式1：上排3个圆，两侧各3个圆，中间1个竖矩形；模式2：上排3个圆，下部2个竖矩形；模式3：4行×3列圆；模式4：上排4个圆，下部2行×2列矩形。罐体由上盖、罐身、下底组成。
+
+
 
 <!-- page: 569 -->
 
@@ -142921,7 +143182,7 @@ L/min)
 
 -414-
 
-![image](assets/mathematical-modeling-001/image-034.jpeg)
+江水由左向右流动。沿江从上游到下游分别有工厂1→处理站1→江水、工厂2→处理站2→江水、工厂3→处理站3→江水。对应三处下侧居民点1、2、3，各有箭头指向江水。
 
 <!-- page: 587 -->
 
@@ -160382,7 +160643,16 @@ x
 
 -456-
 
-![image](assets/mathematical-modeling-001/image-035.png)
+
+
+高教发展水平
+- 高等院校规模：平均每所高校在校生数
+- 高等院校数量：每百万人口学校数
+- 高等院校学生数量：每十万人口毕业生数、每十万人口招生数、每十万人口在校生数
+- 教职工情况：每十万人口教职工数数（原图如此）、每十万人口专职教师数数（原图如此）、高级职称占专职教师的比例
+- 经费投入：国家财政预算内普通高等教育经费占国民生产总值比重、平均教育经费
+
+
 
 <!-- page: 653 -->
 

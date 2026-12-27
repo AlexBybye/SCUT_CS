@@ -481,7 +481,15 @@ BOOT1=0）
 
 《嵌入式系统》试卷第5 页共5 页
 
-![image](assets/embedded-systems-014/image-001.png)
+
+
+|内存范围（低→高）|大小与用途|
+|---|---|
+|0x20000000–0x200FFFFF|1MB位段区|
+|0x20100000–0x21FFFFFF|31MB|
+|0x22000000–0x23FFFFFF|32MB位段别名区|
+
+
 
 <!-- page: 6 -->
 
@@ -513,7 +521,11 @@ bit_number 是目标位所在字节的位号；
 
 《嵌入式系统》试卷第6 页共6 页
 
-![image](assets/embedded-systems-014/image-002.png)
+![image](../_visuals/afe5faf3cb95b6956505ec0a9566e5c45810f3b8dcb173fe08e4dada5d33f3c9.png)
+
+CK_PSC 接 PSC 预分频器，输出 CK_CNT 到 ± CNT 计数器。自动重装载寄存器接 U 更新信号，控制停止、清除或向上/向下计数；UI、U 信号输出，底边可见 CC1I。原图仅为较大示意图的局部截取。
+
+
 
 <!-- page: 7 -->
 
@@ -547,7 +559,11 @@ bit_number 是目标位所在字节的位号；
 
 《嵌入式系统》试卷第7 页共7 页
 
-![image](assets/embedded-systems-014/image-003.png)
+![image](../_visuals/98d1658c6944d7cfe7f1dfe629a5703103806832f9a5cd60c1affaed61957852.png)
+
+APB1总线连接 APB1接口（PCLK1，待机时不供电）。RTCCLK 经 RTC预分频器（RTC_PRL 重装载、RTC_DIV 上升沿）产生 TR_CLK，送入32位可编程计数器 RTC_CNT，与 RTC_ALR 比较。RTC_Second、RTC_Overflow、RTC_Alarm 对应 RTC_CR 内 SECF/SECIE、OWF/OWIE、ALRF/ALRIE，输出 NVIC 中断控制器。WKUP pin、RTC_Alarm、WKP_STDBY 关联退出待机模式。后备区域及各框注明待机状态供电情况。
+
+
 
 <!-- page: 8 -->
 
@@ -590,7 +606,11 @@ bit_number 是目标位所在字节的位号；
 
 《嵌入式系统》试卷第10 页共10 页
 
-![image](assets/embedded-systems-014/image-004.png)
+![必要图示](../_visuals/5176761ca52d3692ba3dd0bb8eff58c15ddc91ac7e76a7f21a6d3a3140a0eaeb.png)
+
+STM32处理器局部：PD2/TIM3_ETR（54）、PC12（53）、PC11（52）、PC10（51）、PA15/JTDI（50）、PA14/JTCK/SWCLK（49）、VDD（48，VCC3.3）、VSS（47，GND）、PA13/JTMS/SWDIO（46）、PA12（45）、PA11（44）、PA10/U1_RX/TIM1_CH3（43）、PA9/U1_TX/TIM1_CH2（42）、PA8/TIM1_CH1/MCO（41）。C9 104，发光二极管 DS1/DS0（LED2/LED1），电阻R22和R23均510Ω，VCC3.3及地符号。
+
+
 
 <!-- page: 11 -->
 
@@ -598,12 +618,48 @@ bit_number 是目标位所在字节的位号；
 
 《嵌入式系统》试卷第11 页共11 页
 
-![image](assets/embedded-systems-014/image-005.png)
 
-![image](assets/embedded-systems-014/image-006.png)
+
+端口高配置寄存器（GPIOx_CRH）：所有字段为 rw。
+|引脚x|CNF位|MODE位|
+|---|---|---|
+|15|31:30|29:28|
+|14|27:26|25:24|
+|13|23:22|21:20|
+|12|19:18|17:16|
+|11|15:14|13:12|
+|10|11:10|9:8|
+|9|7:6|5:4|
+|8|3:2|1:0|
+CNFx[1:0]：端口x配置位（x=8…15）。软件通过这些位配置相应的I/O端口，请参考表11端口位配置表。
+在输入模式（MODE[1:0]=00）：00 模拟输入模式；01 浮空输入模式（复位后的状态）；10 上拉/下拉输入模式；11 保留。
+在输出模式（MODE[1:0]≠00）：00 通用推挽输出模式；01 通用开漏输出模式；10 复用功能推挽输出模式；11 复用功能开漏输出模式。
+MODEx[1:0]：端口x的模式位（x=8…15）。软件通过这些位配置相应的I/O端口，请参考表11端口位配置表。00 输入模式（复位后的状态）；01 输出模式，最大速度10MHz；10 输出模式，最大速度2MHz；11 输出模式，最大速度50MHz。
+
+
+
+
+
+端口低配置寄存器（GPIOx_CRL）：所有字段为 rw。
+|引脚y|CNF位|MODE位|
+|---|---|---|
+|7|31:30|29:28|
+|6|27:26|25:24|
+|5|23:22|21:20|
+|4|19:18|17:16|
+|3|15:14|13:12|
+|2|11:10|9:8|
+|1|7:6|5:4|
+|0|3:2|1:0|
+CNFy[1:0]：端口x配置位（y=0…7）（Port x configuration bits）。软件通过这些位配置相应的I/O端口，请参考表17端口位配置表。
+在输入模式（MODE[1:0]=00）：00 模拟输入模式；01 浮空输入模式（复位后的状态）；10 上拉/下拉输入模式；11 保留。
+在输出模式（MODE[1:0]≠00）：00 通用推挽输出模式；01 通用开漏输出模式；10 复用功能推挽输出模式；11 复用功能开漏输出模式。
+MODEy[1:0]：端口x模式位（y=0…7）（Port x mode bits）。软件通过这些位配置相应的I/O端口，请参考表17端口位配置表。00 输入模式（复位后的状态）；01 输出模式，最大速度10MHz；10 输出模式，最大速度2MHz；11 输出模式，最大速度50MHz。
+
+
 
 <!-- page: 12 -->
 
 《嵌入式系统》试卷第12 页共12 页
 
-![image](assets/embedded-systems-014/image-007.png)
+端口输出数据寄存器（GPIOx_ODR）（x=A..E）。位31:16保留，始终读为0。位15:0依次为 ODR15、ODR14、ODR13、ODR12、ODR11、ODR10、ODR9、ODR8、ODR7、ODR6、ODR5、ODR4、ODR3、ODR2、ODR1、ODR0，均rw。ODRy[15:0]：端口输出数据（y=0…15）（Port output data）。这些位可读可写并只能以字（16位）的形式操作。注：对GPIOx_BSRR（x=A…E），可以分别地对各个ODR位进行独立的设置/清除。

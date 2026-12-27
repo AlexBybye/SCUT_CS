@@ -129,7 +129,16 @@ locator_type: slide
 ## Phase Interactions
 
 - <number>
-![image](assets/computer-science-intro-010/image-001.jpg)
+
+
+程序开发流程（含测试及反馈）：
+1. Analysis and Specification (test)（分析与规格说明，测试）。
+2. Algorithm Development (General Solution) (test)（算法开发/通用解决方案，测试）。
+3. Implementation (Concrete Solution) (test)（实现/具体解决方案，测试）。
+4. Maintenance（维护）。
+流程黑箭头依次向下。红色反馈箭头：Algorithm Development→Analysis and Specification；Implementation→Analysis and Specification；Implementation→Algorithm Development；Implementation→Implementation。
+
+
 - Should we
 - add another
 - arrow?
@@ -182,7 +191,20 @@ locator_type: slide
 - <number>
 - Process continues for as many levels as it takes to make every step concrete
 - Name of (sub)problem at one level becomes a module at next lower level
-![image](assets/computer-science-intro-010/image-002.jpg)
+
+
+模块层次结构（从Top/Abstract到Bottom/Particular）：
+- Level 0：Main module (Main program)，主模块（主程序）。
+  - Level 1的模块1
+    - Level 2子模块1、子模块2。
+  - Level 1的模块2
+    - Level 2子模块3。
+      - Level 3子模块。
+  - Level 1的模块3
+    - Level 2子模块4。
+图示体现由顶部抽象逐层细化到底部具体模块。
+
+
 
 <!-- slide: 16 -->
 
@@ -199,7 +221,7 @@ locator_type: slide
 
 - <number>
 - Flow of control of if statement
-![image](assets/computer-science-intro-010/image-003.jpg)
+选择控制结构：计算Boolean expression（布尔表达式）；若true，执行左侧Zero or more statements in sequence（零或多条顺序语句）；若false，执行右侧Zero or more statements in sequence。两个分支汇合后，执行Rest of program or module（程序或模块的其余部分）。
 
 <!-- slide: 18 -->
 
@@ -235,7 +257,7 @@ locator_type: slide
 ## Looping Statements
 
 - <number>
-![image](assets/computer-science-intro-010/image-004.jpg)
+循环控制结构：计算Boolean expression（布尔表达式），若true则执行Statement or sequence of statements（单条或一组语句），随后返回表达式判断；若false则退出循环，执行Next statement or sequence of statements（接下来的单条或一组语句）。
 - Flow of control of while statement
 
 <!-- slide: 21 -->
@@ -356,7 +378,23 @@ locator_type: slide
 - <number>
 - numbers[0]
 - numbers[4]
-![image](assets/computer-science-intro-010/image-005.jpg)
+
+
+数组内容（按下标0到9）：
+|下标|值|
+|---|---:|
+|0|1066|
+|1|1492|
+|2|1668|
+|3|1945|
+|4|1972|
+|5|1510|
+|6|999|
+|7|1001|
+|8|21|
+|9|2001|
+
+
 
 <!-- slide: 30 -->
 
@@ -373,7 +411,7 @@ locator_type: slide
 ## An Unsorted Array
 
 - <number>
-![image](assets/computer-science-intro-010/image-006.png)
+length = 6；list各元素：list[0]=60，list[1]=75，list[2]=95，list[3]=80，list[4]=65，list[5]=90。数组剩余槽位尚未使用，末下标为[MAX_LENGTH−1]。
 - data[0]...data[length-1]
 - is of interest
 
@@ -447,7 +485,7 @@ locator_type: slide
 ## A Sorted Array
 
 - <number>
-![image](assets/computer-science-intro-010/image-007.png)
+length = 6；排序后list各元素：list[0]=60，list[1]=65，list[2]=75，list[3]=80，list[4]=90，list[5]=95。数组剩余槽位未使用，末下标为[MAX_LENGTH−1]。
 - A sorted array of
 - integers
 
@@ -516,7 +554,23 @@ locator_type: slide
 ## Binary Search
 
 - <number>
-![image](assets/computer-science-intro-010/image-008.png)
+
+
+|下标|内容|
+|---|---|
+|0|ant|
+|1|cat|
+|2|chicken|
+|3|cow|
+|4|deer|
+|5|dog|
+|6|fish|
+|7|goat|
+|8|horse|
+|9|camel|
+|10|snake|
+
+
 - Figure 7.10  Trace of the binary search
 
 <!-- slide: 44 -->
@@ -565,7 +619,18 @@ locator_type: slide
 ## Selection Sort
 
 - <number>
-![image](assets/computer-science-intro-010/image-011.png)
+
+
+Figure 7.11 Example of a selection sort (sorted elements are shaded)。
+|阶段|items[0]|items[1]|items[2]|items[3]|items[4]|已排序（阴影）|
+|---|---|---|---|---|---|---|
+|(a)|Sue|Cora|Beth|Ann|June|无|
+|(b)|Ann|Cora|Beth|Sue|June|Ann|
+|(c)|Ann|Beth|Cora|Sue|June|Ann,Beth|
+|(d)|Ann|Beth|Cora|Sue|June|Ann,Beth,Cora|
+|(e)|Ann|Beth|Cora|June|Sue|全部|
+
+
 - Figure 7.11  Example of a selection sort (sorted elements are shaded)
 
 <!-- slide: 49 -->
@@ -685,7 +750,7 @@ locator_type: slide
 ## Subprogram Statements
 
 - <number>
-![image](assets/computer-science-intro-010/image-013.png)
+(a) Subprogram A does its task and calling unit continues with next statement. 主程序执行到 `Subprogram A()` 时，将控制流转给子程序A；A执行完自己的任务后返回调用处，主程序继续执行下一条语句。
 - Figure 7.14  Subprogram flow of control
 
 <!-- slide: 60 -->
@@ -693,7 +758,7 @@ locator_type: slide
 ## Subprogram Statements
 
 - <number>
-![image](assets/computer-science-intro-010/image-014.png)
+(b) Subprogram B does its task and returns a value that is added to 5 and stored in x. 调用语句 `x = 5 + SubprogramB()`；执行子程序 `SubprogramB()` 后，返回结果（Return result），与5相加并存入x，随后调用程序继续执行。
 
 <!-- slide: 61 -->
 
@@ -780,6 +845,6 @@ locator_type: slide
 ## 作业
 
 - <number>
-![image](assets/computer-science-intro-010/image-015.jpg)
+
 - 用伪码语言设计和描述顺序查询，二分查询，
 - 选择排序，冒泡排序算法。

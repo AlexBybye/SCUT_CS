@@ -92,7 +92,19 @@ locator_type: slide
 ## 3.1 跟踪项目进展项目进展 (continued)
 
 - 可以把项目开发分为一连串的阶段，每一个阶段由若干步骤组成
-![image](assets/software-engineering-013/image-001.jpg)
+
+
+项目工作分解结构：
+- PROJECT
+  - PHASE 1
+    - STEP 1: ACTIVITY 1.1, ACTIVITY 1.2, ACTIVITY 1.3, …
+    - STEP 2: ACTIVITY 2.1, ACTIVITY 2.2, ACTIVITY 2.3, …
+    - …
+  - PHASE 2: STEP 1, STEP 2, …
+  - …
+  - PHASE n: STEP 1, STEP 2, …
+
+
 
 <!-- slide: 10 -->
 
@@ -125,14 +137,14 @@ locator_type: slide
 ## 3.1 跟踪项目进展工作分解结构和活动图 (continued)
 
 - 建造房子的活动图
-![image](assets/software-engineering-013/image-002.jpg)
+START 连接1.1 Surveying、1.2 Request permits，1.2与1.1间有虚线。主干：1.1→1.3 Excavation→1.4 Buy materials→2.1 Lay foundation→2.2 Build outside wall。左分支：2.2→2.3 Install exterior plumbing→2.4 Install exterior electrical→2.5 Install exterior siding→2.6 Paint exterior；2.6→2.7 Install exterior doors and fixtures→FINISH，2.6→2.8 Install roofing→FINISH。右分支：2.2→3.1 Install interior plumbing→3.2 Install interior electrical→3.3 Install wallboard；3.3→3.4 Install flooring→FINISH，3.3→3.5 Paint interior→3.6 Install interior doors and fixtures→FINISH。
 
 <!-- slide: 15 -->
 
 ## 3.1 跟踪项目进展评估完成时间
 
 - 在活动图中加入完成每个活动的估算时间的信息以使活动更加有用
-![image](assets/software-engineering-013/image-003.jpg)
+START→1.1（3），START→1.2（15），1.2⋯1.1（虚线）。1.1→1.3（10），1.3→1.4（10），1.4→2.1（15），2.1→2.2（20）。左分支：2.2→2.3（10），2.3→2.4（10），2.4→2.5（8），2.5→2.6（5），2.6→2.7（6），2.6→2.8（9），2.7→FINISH（0），2.8→FINISH（0）。右分支：2.2→3.1（12），3.1→3.2（15），3.2→3.3（9），3.3→3.4（18），3.3→3.5（11），3.5→3.6（7），3.4→FINISH（0），3.6→FINISH（0）。
 
 <!-- slide: 16 -->
 
@@ -167,14 +179,49 @@ locator_type: slide
 
 - 包括早的开始日期和迟的开始日期的信息
 - 表明关键路径
-![image](assets/software-engineering-013/image-004.jpg)
+
+
+|Description|Early Date|Late Date|Bar notation|
+|---|---|---|---|
+|Test of phase 1|1 Jan 98|5 Feb 98|******************|
+|Define test cases|1 Jan 98|8 Jan 98|****|
+|Write test plan|9 Jan 98|22 Jan 98|******|
+|Inspect test plan|9 Jan 98|22 Jan 98|******|
+|Integration testing|23 Jan 98|1 Feb 98|******|
+|Interface testing|23 Jan 98|1 Feb 98|--FFFFF|
+|Document results|23 Jan 98|1 Feb 98|-----FFF|
+|System testing|2 Feb 98|17 Feb 98|******** ***|
+|Performance tests|2 Feb 98|17 Feb 98|----FFFFF|
+|Configuration tests|2 Feb 98|17 Feb 98|----FFFFF|
+|Document results|17 Feb 98|24 Feb 98|****|
+
+时间轴：Jan 1,8,15,22,29；Feb 5,12,17,24。每项矩形条对应计划时间区间。
+
+
 
 <!-- slide: 21 -->
 
 ## 3.1 跟踪项目进展跟踪进展的工具
 
 - 例子：跟踪一个通信软件的进展
-![image](assets/software-engineering-013/image-005.jpg)
+
+
+Build communications software
+- System planning (1.0)
+  - Review specification (1.1)
+  - Review budget (1.2)
+  - Review schedule (1.3)
+  - Develop plan (1.4)
+- System design (2.0)
+  - Top-level design (2.1)
+  - Prototyping (2.2)
+  - User interface (2.3)
+  - Detailed design (2.4)
+- Coding (3.0)
+- Testing (4.0)
+- Delivery (5.0)
+
+
 
 <!-- slide: 22 -->
 
@@ -182,21 +229,29 @@ locator_type: slide
 
 - 并行活动的显示
   - 帮助理解哪些活动可以同时进行
-![image](assets/software-engineering-013/image-006.jpg)
+![image](../_visuals/5f9b876100096852796031dbcc8698400163dce81fd730a631d8f9f9e0868f7c.jpg)
+
+ACTIVITY NUMBER / DESCRIPTION；JAN–DEC，TODAY 位于约五月末。WBS 1.0 SYSTEM PLANNING：1.1 Review specification（Specification approved）、1.2 Review budget（Budget approved）、1.3 Review schedule（Schedule approved）、1.4 Develop plan（Plan approved）。WBS 2.0 SYSTEM DESIGN：2.1 Top-level design（Design approved）、2.2 Prototyping、2.3 User interface、2.4 Detailed design（Design approved）。图例：Completed（黑色实条）、Duration（空白框）、Float（虚线框）、Critical（灰色条）、Slippage（菱形）、Start task（上三角）、Finish task（下三角）。
+
+
 
 <!-- slide: 23 -->
 
 ## 3.1 跟踪项目进展跟踪进展的工具: 资源直方图
 
 - 表示分配给项目的人员和每一个开发阶段需要的人员之间的关系
-![image](assets/software-engineering-013/image-007.jpg)
+![image](../_visuals/179fdc253a3392329e5e5c885f95695294f4ac067397efd8a1975ed7e6d7c061.jpg)
+
+PROJECTED STAFF-DAYS（预计人员日），月份 JAN–DEC。Legend：Load（浅灰）、Overload（深灰）、Underload（空白）。三至五月的规划容量较高；四、五月有部分负荷，六至九月显示超过负荷容量，十至十二月只有空白容量部分。
+
+
 
 <!-- slide: 24 -->
 
 ## 3.1 跟踪项目进展跟踪项目进展的工具: 支出跟踪
 
 - 怎样监控支出的例子
-![image](assets/software-engineering-013/image-008.jpg)
+横轴月份 JAN–DEC，纵轴 DOLLARS。虚线 Planned expenditure（计划支出）从一月起持续上升，九月后上升加快；实线 Actual expenditure（实际支出）一月快速上升，二月至五月缓慢增加，六月至八月再次快速上升，约三月和七月与计划曲线交叉。TODAY 为八月，此时实际支出超过计划支出；实际曲线到今天为止，计划继续到十二月。
 
 <!-- slide: 25 -->
 
@@ -243,7 +298,7 @@ locator_type: slide
 
 - 交流路径可以很快增长
 - 如果一个项目有n名人员，那么可能需要交流的人有n(n-1)/2 对 , 即 Cn2
-![image](assets/software-engineering-013/image-009.jpg)
+Two people：1 line of communication；Three people：3 lines of communication；Four people：6 lines of communication；Five people：10 lines of communication；n people：n(n−1)/2 lines of communication。每两人之间有一条通信线。
 
 <!-- slide: 29 -->
 
@@ -277,7 +332,14 @@ locator_type: slide
 
 - 水平轴: 交流风格
 - 垂直轴: 决策风格
-![image](assets/software-engineering-013/image-010.jpg)
+
+
+| |INTROVERT|EXTROVERT|
+|---|---|---|
+|INTUITIVE|INTUITIVE INTROVERT: Asks others; Acknowledges feelings|INTUITIVE EXTROVERT: Tells others; Acknowledges feelings|
+|RATIONAL|RATIONAL INTROVERT: Asks others; Decides logically|RATIONAL EXTROVERT: Tells others; Decides logically|
+
+
 
 <!-- slide: 32 -->
 
@@ -306,7 +368,7 @@ locator_type: slide
 ## 3.2 项目人员项目组织: 主程序员负责制度
 
 - 每个小组成员必须经常与主程序员交流, 而不必与其他小组成员交流
-![image](assets/software-engineering-013/image-011.jpg)
+Chief programmer → Assistant chief programmer；Assistant chief programmer 下辖 Senior programmers、Librarian、Administration、Test team；Senior programmers 下辖 Junior programmers。
 
 <!-- slide: 35 -->
 
@@ -324,7 +386,11 @@ locator_type: slide
 ## 3.3 工作量估算成本估算应该在生命周期中反复进行
 
 - 项目早期的不确定性影响成本和规模估算的精确性
-![image](assets/software-engineering-013/image-012.jpg)
+![image](../_visuals/79d3ae01e88b763bc0b8e881872108b02d4f5486fcc7af2fd47d1ca52b295de0.jpg)
+
+RELATIVE SIZE RANGE：0.25x、0.5x、x、1.25x、1.5x、2x、4x。PHASES AND MILESTONES：Feasibility、Plans & requirements、Product design、Detailed design、Development and test。里程碑：Concept of operations、Requirements specification、Product design specs.、Detailed design specs.、Accepted software。图例：★ Size (SLOC)，+ Cost ($)。项目逐阶段推进时，上下估计范围收敛至 x。
+
+
 
 <!-- slide: 37 -->
 
@@ -433,14 +499,41 @@ locator_type: slide
 
 ## 3.4 风险管理风险管理活动
 
-![image](assets/software-engineering-013/image-013.jpg)
+
+
+Risk management
+- Risk assessment
+  - Risk identification: Checklist; Decomposition; Assumption analysis; Decision driver analysis
+  - Risk analysis: System dynamics; Performance models; Cost models; Network analysis; Decision analysis; Quality risk factor analysis
+  - Risk prioritization: Risk exposure; Compound risk reduction
+- Risk control
+  - Risk reduction: Buying information; Risk avoidance; Risk transfer; Risk reduction leverage; Development process
+  - Risk management planning: Risk element planning; Risk plan integration
+  - Risk resolution: Risk mitigation; Risk monitoring and reporting; Risk reassessment
+
+
 
 <!-- slide: 47 -->
 
 ## 3.4 风险管理风险管理活动 (continued)
 
 - 风险暴露计算的例子
-![image](assets/software-engineering-013/image-014.jpg)
+
+
+Do regression testing?
+
+|决策|结果|P(UO)|L(UO)|Risk exposure|
+|---|---|---:|---:|---:|
+|yes|Find critical fault|0.75|$0.5M|$0.375M|
+|yes|Don't find critical fault|0.05|$30M|$1.50M|
+|yes|No critical fault|0.20|$0.0M|$0M|
+|no|Find critical fault|0.25|$0.5M|$0.125M|
+|no|Don't find critical fault|0.55|$30M|$16.50M|
+|no|No critical fault|0.20|$0M|$0M|
+
+Combined risk exposure: yes = $1.875M; no = $16.625M.
+
+
 
 <!-- slide: 48 -->
 

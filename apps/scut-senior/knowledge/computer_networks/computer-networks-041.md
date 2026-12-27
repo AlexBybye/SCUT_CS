@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-041/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -50,7 +50,7 @@ locator_type: page
 
 2
 
-![image](assets/computer-networks-041/image-002.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -62,11 +62,39 @@ locator_type: page
 
 3
 
-![image](assets/computer-networks-041/image-003.jpeg)
 
-![image](assets/computer-networks-041/image-004.jpeg)
 
-![image](assets/computer-networks-041/image-005.jpeg)
+
+
+第5章网络…… 客观题答题情况：
+
+| 题号 | 正确率 | 答题率 | 平均分 |
+|---|---:|---:|---:|
+| 1 | 66% | 78% | 1.3/2 |
+| 2 | 80% | 78% | 1.6/2 |
+| 3 | 95% | 78% | 1.9/2 |
+| 4 | 58% | 78% | 1.2/2 |
+| 5 | 49% | 78% | 1/2 |
+
+课件数据：0.0%；点不懂页数0，课件总页数7。
+
+
+
+
+
+第5章网络…… 客观题答题情况：
+
+| 题号 | 正确率 | 答题率 | 平均分 |
+|---|---:|---:|---:|
+| 1 | 70% | 87% | 1.4/2 |
+| 2 | 81% | 87% | 1.6/2 |
+| 3 | 94% | 87% | 1.9/2 |
+| 4 | 71% | 87% | 1.4/2 |
+| 5 | 59% | 87% | 1.2/2 |
+
+课件数据：0.0%；点不懂页数0，课件总页数7。
+
+
 
 <!-- page: 4 -->
 
@@ -88,9 +116,9 @@ locator_type: page
 
 4
 
-![image](assets/computer-networks-041/image-006.jpeg)
 
-![image](assets/computer-networks-041/image-007.jpeg)
+
+
 
 <!-- page: 5 -->
 
@@ -120,9 +148,9 @@ PC2
 
 5
 
-![image](assets/computer-networks-041/image-008.jpeg)
 
-![image](assets/computer-networks-041/image-009.jpeg)
+
+多个尺寸递减、从外到内互相包含的圆形区域，颜色由浅紫向中心蓝紫逐渐加深，表示层次嵌套结构。
 
 <!-- page: 6 -->
 
@@ -144,11 +172,11 @@ PC2
 
 6
 
-![image](assets/computer-networks-041/image-010.jpeg)
 
-![image](assets/computer-networks-041/image-011.jpeg)
 
-![image](assets/computer-networks-041/image-012.jpeg)
+套娃示例：五个俄罗斯套娃按体积从大到小排列，红、黄、蓝、紫、绿，说明层层嵌套的关系。
+
+相同五个套娃按由小到大顺序排列（与上一图相反），说明逐层包裹的关系。
 
 <!-- page: 7 -->
 
@@ -184,7 +212,7 @@ MAC地址
 
 7
 
-![image](assets/computer-networks-041/image-013.jpeg)
+
 
 <!-- page: 8 -->
 
@@ -200,9 +228,15 @@ MAC地址
 
 8
 
-![image](assets/computer-networks-041/image-014.jpeg)
 
-![image](assets/computer-networks-041/image-015.jpeg)
+
+
+
+端系统 X 经路由器 A、B、C 向端系统 Y 传送数据。网络内部还有其他路由器和链路，图中红色传输路径为 X→A→B→C→Y。
+
+X、Y均具有OSI七层：7 Application（应用层）、6 Presentation（表示层）、5 Session（会话层）、4 Transport（运输层）、3 Network（网络层）、2 Data Link（数据链路层）、1 Physical（物理层）。A、B、C各只处理下三层 Network、Data Link、Physical。数据在X从应用层下行至物理层；在每台路由器从物理层上行至网络层再下行至物理层；最终在Y由物理层逐层上行至应用层。
+
+
 
 <!-- page: 9 -->
 
@@ -218,9 +252,29 @@ MAC地址
 
 9
 
-![image](assets/computer-networks-041/image-016.jpeg)
 
-![image](assets/computer-networks-041/image-017.png)
+
+
+
+```text
+Router>en
+Router#show ip route
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+C    192.168.1.0/24 is directly connected, FastEthernet0/0
+C    192.168.2.0/24 is directly connected, FastEthernet0/1
+Router#
+```
+
+
 
 <!-- page: 10 -->
 
@@ -232,11 +286,29 @@ MAC地址
 
 10
 
-![image](assets/computer-networks-041/image-018.jpeg)
 
-![image](assets/computer-networks-041/image-019.jpeg)
 
-![image](assets/computer-networks-041/image-020.jpeg)
+
+
+路由选择：
+
+- IGP：
+  - 距离矢量路由 DV
+  - 链路状态路由 LS
+- BGP（红旗）
+
+
+
+
+
+自治系统内部协议与外部BGP的例图：
+
+- AS 24 内部采用 OSPF，四台路由器互连成环。
+- AS 46 内部采用 RIP，两台路由器相连。
+- AS 777 内部采用 IGRP，四台路由器互连成环。
+- AS 24 与 AS 46、AS 46 与 AS 777、AS 24 与 AS 777 之间分别通过边界路由器采用 BGP 互连。
+
+
 
 <!-- page: 11 -->
 
@@ -244,17 +316,64 @@ DV主要内容（XMind）
 
 11
 
-![image](assets/computer-networks-041/image-021.jpeg)
 
-![image](assets/computer-networks-041/image-022.jpeg)
+
+
+
+## 距离矢量路由 DV
+
+- 动态路由包括距离矢量路由 DV 和链路状态路由 LS。
+- 优点：简单。
+- 缺点：计数到无穷、路由环、收敛慢、跳数不合理。
+- 原理：1.维护；2.交换；3.更新。
+- 典型实例：路由信息协议RIP。
+  - 量度：跳数。
+  - 最大量度：15。
+  - 交换：30秒。
+  - 解决DV固有问题：1.水平分割；2.毒性逆转；3.抑制定时器；4.触发更新。
+
+
 
 <!-- page: 12 -->
 
 RIP的工作原理示例
 
-![image](assets/computer-networks-041/image-023.jpeg)
 
-![image](assets/computer-networks-041/image-024.png)
+
+
+
+网络拓扑：N10 (10.0.0.0) — R1 — N20 (20.0.0.0) — R2 — N30 (30.0.0.0) — R3 — N40 (40.0.0.0)。
+R1 的两接口：10.0.0.5、20.0.0.2；R2 的两接口：20.0.0.8、30.0.0.4；R3 的两接口：30.0.0.7、40.0.0.6。
+
+**初始路由器**
+
+|路由器|目的主机所在网号|下一站路由器地址|距离|
+|---|---|---|---|
+|R1|N10|直达|0|
+|R1|N20|直达|0|
+|R2|N20|直达|0|
+|R2|N30|直达|0|
+|R3|N30|直达|0|
+|R3|N40|直达|0|
+
+**更新后路由器**
+
+|路由器|目的主机所在网号|下一站路由器地址|距离|
+|---|---|---|---|
+|R1|N10|直达|0|
+|R1|N20|直达|0|
+|R1|N30|20.0.0.8|1|
+|R1|N40|20.0.0.8|2|
+|R2|N20|直达|0|
+|R2|N30|直达|0|
+|R2|N10|20.0.0.2|1|
+|R2|N40|30.0.0.7|1|
+|R3|N30|直达|0|
+|R3|N40|直达|0|
+|R3|N10|30.0.0.4|2|
+|R3|N20|30.0.0.4|1|
+
+
 
 <!-- page: 13 -->
 
@@ -268,7 +387,7 @@ RIP的工作原理示例
 
 13
 
-![image](assets/computer-networks-041/image-025.jpeg)
+
 
 <!-- page: 14 -->
 
@@ -288,7 +407,7 @@ DV路由可能遇到的问题
 
 14
 
-![image](assets/computer-networks-041/image-026.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -300,9 +419,38 @@ DV路由可能遇到的问题
 
 15
 
-![image](assets/computer-networks-041/image-027.jpeg)
 
-![image](assets/computer-networks-041/image-028.jpeg)
+
+
+
+链式拓扑 A—B—C—D—E，表格表示不同交换轮次中 B、C、D、E 到 A 的距离。
+
+(a) 正常建立路由（原图黑点表示没有数值）：
+
+|Exchange|B|C|D|E|
+|---|---|---|---|---|
+|Initially|●|●|●|●|
+|After 1 exchange|1|●|●|●|
+|After 2 exchanges|1|2|●|●|
+|After 3 exchanges|1|2|3|●|
+|After 4 exchanges|1|2|3|4|
+
+(b) A 发生故障后：
+
+|Exchange|B|C|D|E|
+|---|---|---|---|---|
+|Initially|1|2|3|4|
+|After 1 exchange|3|2|3|4|
+|After 2 exchanges|3|4|3|4|
+|After 3 exchanges|5|4|5|4|
+|After 4 exchanges|5|6|5|6|
+|After 5 exchanges|7|6|7|6|
+|After 6 exchanges|7|8|7|8|
+|…|…|…|…|…|
+
+计数到无穷。
+
+
 
 <!-- page: 16 -->
 
@@ -326,7 +474,7 @@ DV路由可能遇到的问题
 
 16
 
-![image](assets/computer-networks-041/image-029.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -359,7 +507,7 @@ D
 
 17
 
-![image](assets/computer-networks-041/image-030.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -371,9 +519,19 @@ LS主要内容（Xmind）
 
 18
 
-![image](assets/computer-networks-041/image-031.jpeg)
 
-![image](assets/computer-networks-041/image-032.jpeg)
+
+
+
+## 链路状态路由 LS
+- 基本原理：发现、测量、构造、分发、计算。
+- 实例：OSPF
+  - 5种报文：Hello，DD，LSR，LSU，LSAck。
+  - 全毗邻关系建立：双向关系、主从关系、交换拓扑数据库、装载、全毗邻。
+  - 选举 DR 和 BDR。
+  - 路由维护。
+
+
 
 <!-- page: 19 -->
 
@@ -402,7 +560,7 @@ D
 
 19
 
-![image](assets/computer-networks-041/image-033.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -426,7 +584,7 @@ LS，目前，链路状态路由算法得到了广泛的应用
 
 20
 
-![image](assets/computer-networks-041/image-034.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -457,7 +615,7 @@ C
 
 21
 
-![image](assets/computer-networks-041/image-035.jpeg)
+
 
 <!-- page: 22 -->
 
@@ -490,11 +648,36 @@ again from C.
 
 22
 
-![image](assets/computer-networks-041/image-036.jpeg)
 
-![image](assets/computer-networks-041/image-037.jpeg)
 
-![image](assets/computer-networks-041/image-038.jpeg)
+
+
+(a) 拓扑及链路权值：A–B=4，A–E=5，B–C=2，B–F=6，C–D=3，C–E=1，D–F=7，E–F=8。
+
+(b) **Link State Packets**
+每个路由器的报文包含路由器名称、Seq.、Age，以及以下相邻路由器和链路权值（Seq.、Age 在图中未给具体数值）：
+|Router|Neighbor(s), cost|
+|---|---|
+|A|B:4, E:5|
+|B|A:4, C:2, F:6|
+|C|B:2, D:3, E:1|
+|D|C:3, F:7|
+|E|A:5, C:1, F:8|
+|F|B:6, D:7, E:8|
+
+
+
+
+
+|Source|Seq.|Age|Send flags A|Send flags C|Send flags F|ACK flags A|ACK flags C|ACK flags F|Data|
+|---|---|---|---|---|---|---|---|---|---|
+|A|21|60|0|1|1|1|0|0||
+|F|21|60|1|1|0|0|0|1||
+|E|21|59|0|1|0|1|0|1||
+|C|20|60|1|0|1|0|1|0||
+|D|21|59|1|0|0|0|1|1||
+
+
 
 <!-- page: 23 -->
 
@@ -525,7 +708,7 @@ D
 
 23
 
-![image](assets/computer-networks-041/image-039.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -551,9 +734,22 @@ LSA中的Age的作用
 00000000000000001000000000000100
 24
 
-![image](assets/computer-networks-041/image-040.jpeg)
 
-![image](assets/computer-networks-041/image-041.jpeg)
+
+
+
+**Link State Packets**
+每个路由器的报文包含路由器名称、Seq.、Age，以及以下相邻路由器和链路权值（Seq.、Age 在图中未给具体数值）：
+|Router|Neighbor(s), cost|
+|---|---|
+|A|B:4, E:5|
+|B|A:4, C:2, F:6|
+|C|B:2, D:3, E:1|
+|D|C:3, F:7|
+|E|A:5, C:1, F:8|
+|F|B:6, D:7, E:8|
+
+
 
 <!-- page: 25 -->
 
@@ -571,9 +767,19 @@ L-S路由协议的实例—OSPFP368（5.7.6）
 
 25
 
-![image](assets/computer-networks-041/image-042.jpeg)
 
-![image](assets/computer-networks-041/image-043.jpeg)
+
+
+
+**OSPF发展历程**
+- 1987：OSPF G
+- 1989：OSPFv1
+- 1991：OSPFv2
+- 1993：OSPFv2 U
+- 1997：OSPFv2 U
+- 1999：OSPFv3
+
+
 
 <!-- page: 26 -->
 
@@ -587,7 +793,7 @@ OSPF构建在IP之上，怎么保证可靠分发？
 
 26
 
-![image](assets/computer-networks-041/image-044.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -607,9 +813,31 @@ Full adjacency
 
 27
 
-![image](assets/computer-networks-041/image-045.jpeg)
 
-![image](assets/computer-networks-041/image-046.png)
+
+
+
+RT1 与 RT2 邻接建立时序（左为 RT1，右为 RT2）：
+
+|顺序|方向|报文及字段|
+|---|---|---|
+|1|RT1 → RT2|Hello(DR = 0.0.0.0, Neighbors Seen = 0)|
+|2|RT2 → RT1|Hello(DR = RT2, Neighbors Seen = RT1)|
+|3|RT1 → RT2|DD(Seq = x, I = 1, M = 1, MS = 1)|
+|4|RT2 → RT1|DD(Seq = y, I = 1, M = 1, MS = 1)|
+|5|RT1 → RT2|DD(Seq = y, I = 0, M = 1, MS = 0)|
+|6|RT2 → RT1|DD(Seq = y+1, I = 0, M = 1, MS = 1)|
+|7|RT1 → RT2|DD(Seq = y+1, I = 0, M = 1, MS = 0)|
+|…|…|…|
+|8|RT2 → RT1|DD(Seq = y+n, I = 0, M = 0, MS = 1)|
+|9|RT1 → RT2|DD(Seq = y+n, I = 0, M = 0, MS = 0)|
+|10|RT1 → RT2|LS Request|
+|11|RT2 → RT1|LS Update|
+|12|RT1 → RT2|LS Ack|
+
+图中 RT1 状态顺序：Down → ExStart → Exchange → Loading → Full；RT2 状态顺序：Down → Init → ExStart → Exchange → Full。
+
+
 
 <!-- page: 28 -->
 
@@ -621,7 +849,7 @@ Full adjacency
 
 28
 
-![image](assets/computer-networks-041/image-047.jpeg)
+
 
 <!-- page: 29 -->
 
@@ -643,7 +871,7 @@ Full adjacency
 
 29
 
-![image](assets/computer-networks-041/image-048.jpeg)
+
 
 <!-- page: 30 -->
 
@@ -663,9 +891,15 @@ Full adjacency
 
 30
 
-![image](assets/computer-networks-041/image-049.jpeg)
 
-![image](assets/computer-networks-041/image-050.png)
+
+
+
+图一、网络的拓扑结构：Router A、B、C、D、E 连接于同一共享网段。
+图二、没有选举 DR 时的邻接关系：五台路由器任意两台之间均有邻接关系，形成完全图（A–B、A–C、A–D、A–E、B–C、B–D、B–E、C–D、C–E、D–E）。
+图三、选举 DR 后的邻接关系：A (DR) 为中心，A 分别与 B、C、D、E 建立邻接，其他路由器之间不再绘制邻接关系。
+
+
 
 <!-- page: 31 -->
 
@@ -696,7 +930,7 @@ Full adjacency
 31
 31
 
-![image](assets/computer-networks-041/image-051.jpeg)
+
 
 <!-- page: 32 -->
 
@@ -708,7 +942,7 @@ DR可能带来的问题
 
 32
 
-![image](assets/computer-networks-041/image-052.jpeg)
+
 
 <!-- page: 33 -->
 
@@ -747,7 +981,7 @@ D
 
 33
 
-![image](assets/computer-networks-041/image-053.jpeg)
+
 
 <!-- page: 34 -->
 
@@ -781,7 +1015,7 @@ E
 
 34
 
-![image](assets/computer-networks-041/image-054.jpeg)
+
 
 <!-- page: 35 -->
 
@@ -789,11 +1023,20 @@ E
 
 35
 
-![image](assets/computer-networks-041/image-055.jpeg)
 
-![image](assets/computer-networks-041/image-056.jpeg)
 
-![image](assets/computer-networks-041/image-057.jpeg)
+
+
+**多选题 2分**
+No.4：相比于距离矢量路由选择协议，链路状态路由选择协议具有下面哪些优势？
+A. 消灭了路由环
+B. 简单，资源消耗小
+C. 收敛快
+D. 上面3个都不对
+
+
+
+完成人数 74/85；完成率 87%；正确率 69%。柱形图纵轴 0–100（每20一个刻度）：A、C 为绿色（正确），B、D 为红色（错误）。从柱高约读：A 63、B 14、C 68、D 1（图未给各柱精确值）。
 
 <!-- page: 36 -->
 
@@ -830,9 +1073,18 @@ Type 5 －链路
 
 36
 
-![image](assets/computer-networks-041/image-058.jpeg)
 
-![image](assets/computer-networks-041/image-059.jpeg)
+
+
+
+**多选题 2分**
+No.5：开放的最短路径优先 OSPF 报文中的 Hello 报文的作用是下面哪些？
+A. 确认关系
+B. 交换信息
+C. 维持存活
+D. 建立关系
+
+
 
 <!-- page: 37 -->
 
@@ -854,7 +1106,7 @@ OSPF在大型网络中可能遇到的问题
 
 37
 
-![image](assets/computer-networks-041/image-060.jpeg)
+
 
 <!-- page: 38 -->
 
@@ -862,9 +1114,16 @@ OSPF在大型网络中可能遇到的问题（续）
 
 38
 
-![image](assets/computer-networks-041/image-061.jpeg)
 
-![image](assets/computer-networks-041/image-062.jpeg)
+
+
+
+未划分区域的 OSPF 网络中，左侧多台路由器经过 R1、R2 连到右侧互联路由器。图中三处说明：
+- 我的路由表太大，而我的内存不足。
+- R1：我收到过多 LSA。
+- R2：我的 SPF 算法运行太过频繁，使我无法正确路由。
+
+
 
 <!-- page: 39 -->
 
@@ -872,11 +1131,18 @@ OSPF在大型网络中可能遇到的问题（续）
 
 39
 
-![image](assets/computer-networks-041/image-063.jpeg)
 
-![image](assets/computer-networks-041/image-064.jpeg)
 
-![image](assets/computer-networks-041/image-065.jpeg)
+
+
+划分 OSPF 区域：左侧为区域1，中间为区域0，右侧为区域51；R1 连接区域1和区域0，R2 连接区域0和区域51。
+- 区域1内部路由器：我的路由表更小了，因为它只包含区域1路由和默认路由。
+- R1：我现在只从区域0和区域1接收 LSA。
+- R2：我现在只需要在区域0和区域51发生变化时运行 SPF 算法。
+
+
+
+区域1 — R1 — 区域0 — R2 — 区域51。区域51内部有链路故障（红色 X），紫色双向箭头表示 LSA 交换。只有 R2 和区域51中的路由器会交换 LSA 并运行 SPF 算法。
 
 <!-- page: 40 -->
 
@@ -886,9 +1152,15 @@ ABR！
 
 40
 
-![image](assets/computer-networks-041/image-066.jpeg)
 
-![image](assets/computer-networks-041/image-067.png)
+
+
+
+OSPF 区域间 Type 3 通告：中间 Router 连接 Area 0 与 Area 3。
+- Area 0 内部网络 172.18.141.0/24；向 Area 0 发布 Type = 3，192.178.14.0，Mask = 255.255.255.240，Metric = 120。
+- Area 3 内部网络 192.178.14.0/28；向 Area 3 发布 Type = 3，172.18.141.0，Mask = 255.255.255.0，Metric = 91。
+
+
 
 <!-- page: 41 -->
 
@@ -898,9 +1170,17 @@ ABR！
 
 41
 
-![image](assets/computer-networks-041/image-068.jpeg)
 
-![image](assets/computer-networks-041/image-069.png)
+
+
+
+OSPF 区域连接关系：
+- Area 12 与 Area 0 通过 RTA 相连。
+- Area 0 与 Area 19 通过 RTB 相连。
+- Area 19 与 Area 13 通过 RTC 相连。
+- Area 12 内部三台普通路由器与 RTA 构成菱形连接；Area 0 内 RTA 和 RTB 之间有上、下两条链路路径，上路径经过两台普通路由器，下路径经过一台。Area 19 内 RTB 经一台普通路由器连接 RTC，另一个普通路由器接入其上；RTB 与 RTC 另有直接链路。Area 13 内 RTC连接一台普通路由器，该路由器再接另一台。
+
+
 
 <!-- page: 42 -->
 
@@ -920,7 +1200,7 @@ ABR！
 
 42
 
-![image](assets/computer-networks-041/image-070.jpeg)
+
 
 <!-- page: 43 -->
 
@@ -949,7 +1229,7 @@ D
 
 43
 
-![image](assets/computer-networks-041/image-071.jpeg)
+
 
 <!-- page: 44 -->
 
@@ -959,7 +1239,7 @@ D
 
 44
 
-![image](assets/computer-networks-041/image-072.jpeg)
+
 
 <!-- page: 45 -->
 
@@ -971,11 +1251,29 @@ D
 
 45
 
-![image](assets/computer-networks-041/image-073.jpeg)
 
-![image](assets/computer-networks-041/image-074.jpeg)
 
-![image](assets/computer-networks-041/image-075.jpeg)
+
+
+路由选择：
+
+- IGP：
+  - 距离矢量路由 DV
+  - 链路状态路由 LS
+- BGP（红旗）
+
+
+
+
+
+自治系统内部协议与外部BGP的例图：
+
+- AS 24 内部采用 OSPF，四台路由器互连成环。
+- AS 46 内部采用 RIP，两台路由器相连。
+- AS 777 内部采用 IGRP，四台路由器互连成环。
+- AS 24 与 AS 46、AS 46 与 AS 777、AS 24 与 AS 777 之间分别通过边界路由器采用 BGP 互连。
+
+
 
 <!-- page: 46 -->
 
@@ -995,7 +1293,7 @@ BGP 的工作原理（1/2， P372 ）
 
 46
 
-![image](assets/computer-networks-041/image-076.jpeg)
+
 
 <!-- page: 47 -->
 
@@ -1013,9 +1311,18 @@ the exact path）
 
 47
 
-![image](assets/computer-networks-041/image-077.jpeg)
 
-![image](assets/computer-networks-041/image-078.jpeg)
+
+
+
+(a) 拓扑：A–B、A–E、B–C、B–F、C–D、C–G、D–H、E–F、E–I、F–G、F–I、G–J、H–J、I–J。
+(b) Information F receives from its neighbors about D:
+- From B: "I use BCD"
+- From G: "I use GCD"
+- From I: "I use IFGCD"
+- From E: "I use EFGCD"
+
+
 
 <!-- page: 48 -->
 
@@ -1033,7 +1340,7 @@ the exact path）
 
 48
 
-![image](assets/computer-networks-041/image-079.jpeg)
+
 
 <!-- page: 49 -->
 
@@ -1053,9 +1360,47 @@ the exact path）
 
 49
 
-![image](assets/computer-networks-041/image-080.jpeg)
 
-![image](assets/computer-networks-041/image-081.jpeg)
+
+
+
+(a) 五个区域的拓扑：Region 1 包含 1A、1B、1C；Region 2 包含 2A、2B、2C、2D；Region 3 包含 3A、3B；Region 4 包含 4A、4B、4C；Region 5 包含 5A、5B、5C、5D、5E。区域间主要连接为 1B–2A、1C–3B、3B–4A、4A–5A、2D–5C。
+
+(b) Full table for 1A
+
+|Dest.|Line|Hops|
+|---|---|---|
+|1A|-|-|
+|1B|1B|1|
+|1C|1C|1|
+|2A|1B|2|
+|2B|1B|3|
+|2C|1B|3|
+|2D|1B|4|
+|3A|1C|3|
+|3B|1C|2|
+|4A|1C|3|
+|4B|1C|4|
+|4C|1C|4|
+|5A|1C|4|
+|5B|1C|5|
+|5C|1B|5|
+|5D|1C|6|
+|5E|1C|5|
+
+(c) Hierarchical table for 1A
+
+|Dest.|Line|Hops|
+|---|---|---|
+|1A|-|-|
+|1B|1B|1|
+|1C|1C|1|
+|2|1B|2|
+|3|1C|2|
+|4|1C|3|
+|5|1C|4|
+
+
 
 <!-- page: 50 -->
 
@@ -1079,7 +1424,7 @@ the exact path）
 
 50
 
-![image](assets/computer-networks-041/image-082.jpeg)
+
 
 <!-- page: 51 -->
 
@@ -1093,9 +1438,21 @@ the exact path）
 
 51
 
-![image](assets/computer-networks-041/image-083.jpeg)
 
-![image](assets/computer-networks-041/image-084.jpeg)
+
+
+
+(a) 网络无向链路：A–E、A–F、B–C、B–L、C–D、D–F、D–G、E–H、F–I、G–J、H–I、H–K、I–J、I–N、J–O、K–L、K–M、M–N、N–O。
+(b) 树形拓扑：A–E、A–F、B–C、C–D、D–F、F–I、G–J、H–I、I–J、I–N、J–O、K–L、K–M、M–N。
+(c) 根节点 I 所示树的各支路（保留图中重复出现的节点名称）：
+- I→F→A→E→H
+- I→F→D→C→B→L
+- I→F→D→G
+- I→H→E；I→H→K
+- I→J→G→D；I→J→O→N
+- I→N→O；I→N→M→K→H；I→N→M→K→L→B
+
+
 
 <!-- page: 52 -->
 
@@ -1118,7 +1475,7 @@ the exact path）
 应用层组播（Application-layer multicast）
 52
 
-![image](assets/computer-networks-041/image-085.jpeg)
+
 
 <!-- page: 53 -->
 
@@ -1130,9 +1487,13 @@ Multicast tree!
 
 53
 
-![image](assets/computer-networks-041/image-086.jpeg)
 
-![image](assets/computer-networks-041/image-087.jpeg)
+
+![image](../_visuals/cc78beeeb7adb33f582389f8591db3c9454bdfadd6718dc9595e7f866e2ab0c8.jpg)
+
+(a) 原始网络含组编号 1、2 及共享节点 1,2；(b) 保留树；(c) 组1成员及连接；(d) 组2成员及连接。
+
+
 
 <!-- page: 54 -->
 
@@ -1144,9 +1505,13 @@ Multicast tree!
 
 54
 
-![image](assets/computer-networks-041/image-088.jpeg)
 
-![image](assets/computer-networks-041/image-089.jpeg)
+
+![image](../_visuals/3baa87b47ea724b6862453f399a47c9155808342e7b2e3a5c2bf2c6c56e35726.jpg)
+
+左侧多个分散网络分支分别汇聚到标号1的局部节点；右侧分支的箭头指向虚线圈中的组1。
+
+
 
 <!-- page: 55 -->
 
@@ -1164,9 +1529,9 @@ Multicast tree!
 
 55
 
-![image](assets/computer-networks-041/image-090.jpeg)
 
-![image](assets/computer-networks-041/image-091.jpeg)
+
+控制平面：软件控制器。数据平面：三个硬件交换机。软件控制器分别通过标准化的控制协议（比如 OpenFlow）连接三个硬件交换机。
 
 <!-- page: 56 -->
 
@@ -1192,12 +1557,12 @@ Multicast tree!
 
 56
 
-![image](assets/computer-networks-041/image-092.jpeg)
+
 
 <!-- page: 57 -->
 
 57
 
-![image](assets/computer-networks-041/image-093.jpeg)
 
-![image](assets/computer-networks-041/image-094.jpeg)
+
+

@@ -37,7 +37,7 @@ phase is completed
 
 3
 
-![image](assets/software-testing-025/image-001.jpeg)
+V模型：Requirements Gathering → Analysis → Design → Specification → Code（V形底部）→ Unit Testing → Integration Testing → System Testing → Acceptance Testing。
 
 <!-- page: 4 -->
 
@@ -55,7 +55,17 @@ V Model
 
 4
 
-![image](assets/software-testing-025/image-002.jpeg)
+
+
+V模型及对应文档：
+左侧 Requirements Gathering → Analysis → Design → Specification → Code → Unit Testing → Integration Testing → System Testing → Acceptance Testing。
+对应关系：
+- Requirements Gathering — URS — Acceptance Testing
+- Analysis — SS — System Testing
+- Design — SDS — Integration Testing
+- Specification — DDS — Unit Testing
+
+
 
 <!-- page: 5 -->
 
@@ -116,7 +126,14 @@ evaluation of test cases.
 
 6
 
-![image](assets/software-testing-025/image-003.jpeg)
+
+
+The W model
+开发线：Write Requirements → Specify System → Design System → Write Code → Build Software → Build System → Install System。
+测试线：Test the Requirements → Test the Specifications → Test the Design → Unit Test → Integration Test → System Test → Acceptance Test。
+需求、规格、设计与代码开发阶段皆具有对应测试工作，编码后继续集成、系统、验收测试。
+
+
 
 <!-- page: 7 -->
 
@@ -146,7 +163,12 @@ output is “a right triangle”; else the output is "general triangle";
 当任意两边边长的平方和都不等于第三边的平方，则输出“一般三角形”
 当三边中任意一边边长小于1或者大于100，则给出“输入无效”的提示信息
 
-![image](assets/software-testing-025/image-004.jpeg)
+
+
+根据用户输入的三个边的长度判定三角形是等边的、等腰的、还是一般三角形。
+窗口“三角形判定”：边长a、边长b、边长c（3个输入框），按钮“判定”“退出”。
+
+
 
 <!-- page: 9 -->
 

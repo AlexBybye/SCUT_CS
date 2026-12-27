@@ -10,7 +10,7 @@ locator_type: none
 
 # 2019级 工科数学分析（二）A答案
 
-![image](assets/engineering-mathematical-analysis-2-034/image-001.png)**诚信应考，考试作弊将带来严重后果！**
+姓名________ 学号□□□□□□□□□□□□ 学院________ 专业班级________ 座位号________。密封线内不答题。密封线。**诚信应考，考试作弊将带来严重后果！**
 
 **华南理工大学本科生期末考试**
 
@@ -74,7 +74,21 @@ $\frac{\partial^2z}{\partial y\partial x}=\frac{\partial}{\partial y}\left(\frac
 
 故$\Omega$可表示为$\Omega!$：$0\leq\theta\leq2\pi,0\leq\varphi\leq\frac{\pi}{4},0\leq\rho\leq1$。………………………………………6分
 
-![formula-object](assets/engineering-mathematical-analysis-2-034/image-041.png)                                                                ……………………………..………9分
+
+
+$$
+\begin{aligned}
+\iiint_\Omega(x+y+z)\,dx\,dy\,dz
+&=\iiint_{\Omega'}(\rho\sin\varphi\cos\theta+\rho\sin\varphi\sin\theta+\rho\cos\varphi)\rho^2\sin\varphi\,d\theta\,d\varphi\,d\rho\\
+&=\int_0^{2\pi}d\theta\int_0^{\pi/4}d\varphi\int_0^1(\rho\sin\varphi\cos\theta+\rho\sin\varphi\sin\theta+\rho\cos\varphi)\rho^2\sin\varphi\,d\rho\\
+&=0\cdot\int_0^{\pi/4}\sin^2\varphi\,d\varphi\int_0^1\rho^3d\rho+0\cdot\int_0^{\pi/4}\sin^2\varphi\,d\varphi\int_0^1\rho^3d\rho\\
+&\quad+2\pi\cdot\int_0^{\pi/4}\cos\varphi\sin\varphi\,d\varphi\int_0^1\rho^3d\rho\\
+&=\frac{2\pi}{4}\cdot\int_0^{\pi/4}\cos\varphi\sin\varphi\,d\varphi
+=-\frac\pi4\cdot\left.\frac{\cos2\varphi}2\right|_0^{\pi/4}=\frac\pi8.
+\end{aligned}
+$$
+
+                                                                ……………………………..………9分
 
 注：也可利用对称性做。
 
@@ -114,7 +128,20 @@ $\lim_{x\to 0}\frac{f(x,0)-f(0,0)}{x}=\lim_{x\to 0}\frac{x^{2\alpha}\sin\frac{1}
 
 由对称性，$\alpha>\frac{1}{2}$时，有$f_x'(0,0)=f_y'(0,0)=0$。当$\alpha>\frac{1}{2}$时，可得
 
-![formula-object](assets/engineering-mathematical-analysis-2-034/image-068.png)……………………………6分
+
+
+$$
+\begin{aligned}
+&\lim_{\rho\to0}\frac{(f(0+\Delta x,0+\Delta y)-f(0,0))-f'_x(0,0)\Delta x-f'_x(0,0)\Delta y}{\rho}\\
+&=\lim_{\rho\to0}\frac{f(\Delta x,\Delta y)}{\rho}
+=\lim_{\rho\to0}\frac{((\Delta x)^2+(\Delta y)^2)^\alpha\sin\frac1{(\Delta x)^2+(\Delta y)^2}}{\rho}\\
+&=\lim_{\rho\to0}((\Delta x)^2+(\Delta y)^2)^{\alpha-\frac12}\sin\frac1{(\Delta x)^2+(\Delta y)^2}
+=\lim_{\rho\to0}\rho^{2\alpha-1}\sin\frac1{\rho^2}=0.
+\end{aligned}
+$$
+（按原式转录，首行两个偏导均写为 $f'_x$。）
+
+……………………………6分
 
 因此，当$\alpha>\frac{1}{2}$时，**函数**$f(x,y)$在点$(0,0)$出可微。……………………………………………8分
 
@@ -141,7 +168,7 @@ $=2\sum_{n=0}^{\infty}\frac{1}{n!}+\sum_{n=0}^{\infty}\frac{1}{n!}=3\sum_{n=0}^{
 
 $\left|\frac{(-1)^n\left(1-e^{-nx}\right)}{n^2+\sin x}\right|=\left|\frac{1-e^{-nx}}{n^2+\sin x}\right|\leqslant\frac{1}{n^2-1}\leqslant\frac{1}{(n-1)^2}$。………………………………………………5分
 
-而数项级数$\sum_{n=2}^{\infty}\frac{1}{(n-1)^2}$收敛.  由优级数判别法,  函数项级数$\sum_{n=2}^{\infty}\frac{(-1)^n(1-e^{-nx})}{n^2+\sin x}$在![formula-object](assets/engineering-mathematical-analysis-2-034/image-089.png)上一致收敛。……………………………………………………………………………………………………8分
+而数项级数$\sum_{n=2}^{\infty}\frac{1}{(n-1)^2}$收敛.  由优级数判别法,  函数项级数$\sum_{n=2}^{\infty}\frac{(-1)^n(1-e^{-nx})}{n^2+\sin x}$在$[0,+\infty)$上一致收敛。……………………………………………………………………………………………………8分
 - **应用题：共1题，每题8分，共8分。**
 
 将正数9分成三个正数$x,y,z$之和，使得$u=x^{2}y^{3}z^{4}$最大。

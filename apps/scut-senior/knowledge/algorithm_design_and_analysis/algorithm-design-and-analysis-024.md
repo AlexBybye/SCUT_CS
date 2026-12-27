@@ -386,4 +386,16 @@ A  U  G  A  U  G  G  C  C  A   U
 10
 11
 
-![image](assets/algorithm-design-and-analysis-024/image-001.png)
+
+
+图示 RNA 茎环结构。沿粗黑骨架从左侧底部向上，经过环顶部再沿右侧向下，共 11 个碱基，按图顺序：`U A C C G G U A G U A`。
+
+| 茎部（由底至上） | 左侧 | 右侧 |
+|---|---|---|
+| 1 | U | A |
+| 2 | A | U |
+| 3 | C | G |
+
+每对碱基之间有细横线连接。茎顶两侧之间未配对的环序列从左向右为 `C G G U A`；最高点为 G。
+
+

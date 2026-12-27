@@ -16,9 +16,27 @@ locator_type: page
 53,59,61,67,71,73,79,83,89,97], 一共有25个素数,按
 照二分搜索算法寻找元素67，并分析算法复杂度。
 
-![image](assets/algorithm-design-and-analysis-017/image-001.png)
+输入：按非降序排列的 $n$ 个元素的数组 $A[1\cdots n]$ 和元素 $x$。
 
-![image](assets/algorithm-design-and-analysis-017/image-002.png)
+
+
+输出：如果 $x=A[j]$，则输出 $j$；否则输出 0。
+
+1. `binarysearch(1,n)`
+
+过程 `binarysearch(low,high)`
+
+```text
+1. if low > high then return 0
+2. else
+3.     mid ← ⌊(low + high)/2⌋
+4.     if x = A[mid] then return mid
+5.     else if x < A[mid] then return binarysearch(low,mid - 1)
+6.     else return binarysearch(mid + 1,high)
+7. end if
+```
+
+
 
 <!-- page: 2 -->
 
@@ -34,11 +52,29 @@ locator_type: page
 
 因此元素67所在的数组位置是19, 一共执行3次比较。
 
-![image](assets/algorithm-design-and-analysis-017/image-003.png)
 
-![image](assets/algorithm-design-and-analysis-017/image-004.png)
 
-![image](assets/algorithm-design-and-analysis-017/image-005.png)
+数组从左至右：2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97。
+
+全数组为红色候选区间；min = 2，guess = 41，max = 97。
+
+
+
+
+
+数组从左至右：2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97。
+
+灰色排除区：2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41。红色候选区从 43 到 97（上述数组中对应元素）。min = 43，max = 97。
+
+
+
+
+
+数组从左至右：2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97。
+
+灰色排除区：2 至 41（上述数组中对应元素）；红色候选区：43 至 97。min = 43，guess = 67，max = 97。
+
+
 
 <!-- page: 3 -->
 
@@ -80,7 +116,29 @@ n/4
 2. 设有数组A=[44,75,23,43,55,12]，按照划分算法确定
 划分元素A[low]的新位置。
 
-![image](assets/algorithm-design-and-analysis-017/image-006.png)
+
+
+SPLIT
+
+输入：数组 $A[low\cdots high]$。
+
+输出：（1）如有必要，输出按上述描述的重新排列的数组 $A$；（2）划分元素 $A[low]$ 的新位置 $w$。
+
+```text
+1. i ← low
+2. x ← A[low]
+3. for j ← low + 1 to high
+4.     if A[j] ≤ x then
+5.         i ← i + 1
+6.         if i ≠ j then 互换 A[i] 和 A[j]
+7.     end if
+8. end for
+9. 互换 A[low] 和 A[i]
+10. w ← i
+11. return A 和 w
+```
+
+
 
 <!-- page: 5 -->
 
@@ -181,9 +239,52 @@ j
 3. 给定数组A=[44,75,23,43,55,12,64,77,33]，按照快
 速排序算法进行排序，并分析最坏情况下的时间复杂度。
 
-![image](assets/algorithm-design-and-analysis-017/image-007.png)
 
-![image](assets/algorithm-design-and-analysis-017/image-008.png)
+
+SPLIT
+
+输入：数组 $A[low\cdots high]$。
+
+输出：（1）如有必要，输出按上述描述的重新排列的数组 $A$；（2）划分元素 $A[low]$ 的新位置 $w$。
+
+```text
+1. i ← low
+2. x ← A[low]
+3. for j ← low + 1 to high
+4.     if A[j] ≤ x then
+5.         i ← i + 1
+6.         if i ≠ j then 互换 A[i] 和 A[j]
+7.     end if
+8. end for
+9. 互换 A[low] 和 A[i]
+10. w ← i
+11. return A 和 w
+```
+
+
+
+
+
+QUICKSORT
+
+输入：$n$ 个元素的数组 $A[1\cdots n]$。
+
+输出：按非降序排列的数组 $A$ 中的元素。
+
+1. `quicksort(A,1,n)`
+
+过程 `quicksort(A,low,high)`
+
+```text
+1. if low < high then
+2.     SPLIT(A[low⋯high],w)
+       {w 为 A[low] 的新位置}
+3.     quicksort(A,low,w - 1)
+4.     quicksort(A,w + 1,high)
+5. end if
+```
+
+
 
 <!-- page: 7 -->
 

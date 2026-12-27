@@ -162,23 +162,23 @@ A  R-R-S型        B  R-R-R型        C  R-S-S型        D  S-S-S型
 
 设[N]补=anan-1…a1a0，其中an是符号位。
 
-![image](assets/computer-organization-008/image-001.png)
+求证：$$N=-a_n 2^n+\sum_{i=0}^{n-1}a_i2^i$$
 
 证明：
 
 当N≥0，an=0,    真值N=[N]补=  an-1…a1a0=
 
-![image](assets/computer-organization-008/image-002.png)
+求证：$$N=-a_n 2^n+\sum_{i=0}^{n-1}a_i2^i$$
 
 ②当N＜0，an  =1，[N]补=1  an-1…a1a0   依补码的定义,
 
 真值  N=  [N]补－2^(n+1)=  anan-1…a1a0—2^(n+1)=
 
-![image](assets/computer-organization-008/image-003.png)
+求证：$$N=-a_n 2^n+\sum_{i=0}^{n-1}a_i2^i$$
 
 综合以上结果有
 
-![image](assets/computer-organization-008/image-004.png)
+求证：$$N=-a_n 2^n+\sum_{i=0}^{n-1}a_i2^i$$
 
 五、分析题（12分）
 
@@ -210,7 +210,11 @@ I6 MUL R6,R7      ;(R6)×(R7)→R6
 
 启停控制逻辑电路。要求T1前沿开启、T4后沿关闭节拍脉冲产生器。
 
-![image](assets/computer-organization-008/image-005.jpeg)
+![image](../_visuals/a61e112047a79ef5a6903f7acc6fdf343eec921fab1ff3ca5fe59d14a8a85ed3.jpg)
+
+逻辑电路标注：T1、T2、T3、T4、低有效RD和WE；经过门电路得到T1°、T2°、T3°、T4°、RD°、WE°。D触发器具有Q、反Q、D、Cr，时钟由反T4°信号送入。下方交叉反馈门电路连接“启动”“停机”及低有效CLR。
+
+
 
 七、简答题（12分）
 

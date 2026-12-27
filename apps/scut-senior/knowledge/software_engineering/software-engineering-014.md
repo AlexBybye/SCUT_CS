@@ -77,7 +77,15 @@ locator_type: slide
 
 - 需求分析员或系统分析员执行这些任务
 - 最后结果是软件需求规格说明书
-![image](assets/software-engineering-014/image-001.jpg)
+
+
+Elicitation → Analysis → Specification → Validation → Software Requirements Specification (SRS)。Analysis、Validation 分别反馈至 Elicitation。
+- Elicitation: Collecting the user's requirements.
+- Analysis: Understanding and modeling the desired behavior.
+- Specification: Documenting the behavior of the proposed software system.
+- Validation: Checking that our specification matches the user's requirements.
+
+
 
 <!-- slide: 7 -->
 
@@ -139,7 +147,7 @@ locator_type: slide
 ## 4.2 需求引发需求引发的含义 (continued)
 
 - 可能的需求源
-![image](assets/software-engineering-014/image-002.jpg)
+Elicit requirements 的输入：Stakeholder wants and needs、Domain models、Current organization and systems、Current situation model、Existing documents、Suggested types of requirements（来自 Requirements template）、Reusable requirements（来自 Reuse library）。
 
 <!-- slide: 13 -->
 
@@ -219,7 +227,7 @@ locator_type: slide
 ## 4.5 建模表示法ER图 (continued)
 
 - 十字转门问题的ER图
-![image](assets/software-engineering-014/image-003.jpg)
+visitor — owns — Coin（属性 Value）；Coin — Inserted into — Coin Slot（属性 Price of admission）；visitor — enters — Barrier（属性 locked、# entries）。
 
 <!-- slide: 21 -->
 
@@ -397,7 +405,20 @@ locator_type: slide
 
 - 
 - 
-![image](assets/software-engineering-014/image-004.jpg)
+
+
+|Class|Attributes|Operations|
+|---|---|---|
+|Patron|patron ID; name; address; fines|checkfines(); increse fines(); pay fines(); recallNotify()|
+|Publication|call number; title; value; depreciation; loan period; fine rate; reserve loan period; reserve fine rate; recall period|find(title): Publication; buy(); lose(); borrow(); return(); reserve(); unreserve(); decreasevalue()|
+|Loan|due date; overdue fine|calc due date(); calc overdue fine(); renew(); recall()|
+|Book|author||
+|Periodical|editor; volume; number; loan period; fine rate||
+|Article|author||
+
+Patron 与 Publication 关联 borrows，Patron 端基数0..1（borrower），Publication端0..*；Loan 是该关联的关联类。Patron 有自关联 married to（两端 spouse，基数1）。Book 与 Periodical 泛化至 Publication。Periodical 与 Article 为组合关系（Periodical 端实心菱形，Article 端*）。Publication 的 loan period、fine rate、reserve loan period、reserve fine rate、recall period、find(title): Publication 为下划线成员；Periodical 的 loan period、fine rate 为下划线成员。
+
+
 
 <!-- slide: 40 -->
 
@@ -434,7 +455,7 @@ locator_type: slide
 - 图形表示十字转门问题中的事件跟踪
   - 左边的跟踪表示典型行为
   - 右边的跟踪表示异常行为
-![image](assets/software-engineering-014/image-005.jpg)
+两条时序图的生命线均为 visitor、turnstile。左图由 visitor 依次发往 turnstile：coin、push、rotated、coin、push、rotated。右图：slug、slug、slug、coin、push、rotated。
 
 <!-- slide: 44 -->
 
@@ -451,7 +472,15 @@ locator_type: slide
 ## 4.5 建模表示法消息时序图 (continued)
 
 - 图书借出事务的消息时序图
-![image](assets/software-engineering-014/image-006.jpg)
+
+
+Publication、Loan、Patron 时序图：
+1. 外部→Publication：borrow(patron)；Publication 以虚线创建 Loan，参数 (publication, patron)。
+2. Loan→Patron：checkfines；Patron→Loan：no fine；Loan：calc due date。状态：publication on loan。
+3. 外部→Publication：reserve；Publication→Loan：recall；Loan→Patron：recall notification(publication)；Patron→外部：recall notice(publication)。
+4. 外部→Publication：return；Publication→Loan：delete；Loan：calc overdue fine；Loan→Patron：increasefines(overdue fine)，之后 Loan 销毁。
+
+
 
 <!-- slide: 46 -->
 
@@ -467,7 +496,7 @@ locator_type: slide
 ## 4.5 建模表示法状态机 (continued)
 
 - 十字转门的有限状态机模型
-![image](assets/software-engineering-014/image-007.jpg)
+初始状态→locked。locked --slug/buzz--> locked；locked --coin--> unlocked；unlocked --push--> rotating；rotating --rotated--> locked。
 
 <!-- slide: 48 -->
 
@@ -498,21 +527,50 @@ locator_type: slide
 ## 4.5 建模表示法UML 状态图 (continued)
 
 - Publication 类的UML 状态图
-![image](assets/software-engineering-014/image-008.jpg)
+
+
+Publication：初始状态经 buy 进入复合状态，lose 终止。复合状态含两个并行区域：
+- 借阅区域：初始→inlibrary；inlibrary --borrow(patron) ^Loan.create(patron, self)--> onloan；onloan --cancel--> inlibrary；onloan --return ^loan.delete--> inlibrary。
+- 预留区域：初始→stacks；stacks --reserve--> reserve；reserve --unreserve--> stacks。reserve 状态的 entry: `[In(onloan)]/^loan.recall`。
+
+
 
 <!-- slide: 52 -->
 
 ## 4.5 建模表示法UML 状态图 (continued)
 
 - Publication 类的杂乱的UML状态图
-![image](assets/software-engineering-014/image-009.jpg)
+
+
+Publication：初始 --buy--> stacks。
+- stacks --borrow(patron) ^Loan.create(patron, self)--> onloan
+- onloan --cancel--> stacks
+- onloan --return ^loan.delete--> stacks
+- stacks --reserve--> reserve
+- reserve --unreserve--> stacks
+- onloan --reserve ^loan.recall--> recall
+- recall --return ^loan.delete--> reserve
+- reserve --borrow(patron) ^Loan.create(patron, self)--> reserveloan
+- reserveloan --cancel--> reserve
+- reserveloan --return ^loan.delete--> reserve
+- reserveloan --unreserve--> onloan
+- stacks、onloan、recall、reserve、reserveloan 均经 lose 到终止状态。
+
+
 
 <!-- slide: 53 -->
 
 ## 4.5 建模表示法UML 状态图 (continued)
 
 - Loan关联类的 UML状态图，说明如何用局部变量、动作和活动来注释状态
-![image](assets/software-engineering-014/image-010.jpg)
+
+
+Loan：初始→check fines；entry ^patron.checkfines()。
+check fines --no fine ^publication.decreasevalue()--> item on loan；check fines --fine ^publication.cancel--> 终止。
+item on loan：`num renews := 0`；`entry /num renews++`；`do /calc due date(borrow)`；`recall ^patron.recallNotify(publication) /calc due date(recall)`。自环：renew ^publication.decreasevalue()；lost ^patron.increasefines(publication.value)→终止；delete→calculate fine。
+calculate fine：do /calc overdue fine()，再以 ^patron.increase fines(overdue fine) 转入终止。
+
+
 
 <!-- slide: 54 -->
 
@@ -540,7 +598,26 @@ locator_type: slide
 ## 4.5 建模表示法数据流图 (continued)
 
 - 图书馆问题的高层数据流图
-![image](assets/software-engineering-014/image-011.jpg)
+
+
+外部实体：Librarian、Patron。处理：Reserve、Borrow、Return、Process Fines。数据存储：Reserve Records、Loan Records、Patrons' Fines。
+- Librarian → Reserve：Requests to put items on reserve
+- Librarian → Borrow：Knowledge of library layout and contents
+- Patron → Borrow：Titles, authors, subjects
+- Borrow → Patron：Items borrowed
+- Patron → Return：Items returned
+- Borrow → Loan Records：Items borrowed
+- Return → Loan Records：Items returned
+- Return → Process Fines：Items returned
+- Loan Records → Reserve：Usage trends
+- Loan Records → Process Fines：Due dates
+- Reserve → Patron：Recall notice
+- Reserve → Reserve Records：Decisions about putting items on reserve
+- Patron → Process Fines：Payment
+- Process Fines → Patrons' Fines：Overdue fines
+- Patrons' Fines → Process Fines：Outstanding fines
+
+
 
 <!-- slide: 57 -->
 
@@ -567,7 +644,17 @@ locator_type: slide
 ## 4.5 建模表示法用例 (continued)
 
 - 图书馆用例，包括借书、还书、支付罚金
-![image](assets/software-engineering-014/image-012.jpg)
+
+
+图书馆系统用例图：
+- Patron → pay fines、find item、return item。
+- Library inventory ↔ borrow item、return item。
+- Librarian → reserve item、unreserve item。
+- pay fines <<include>> check fines。
+- borrow item <<include>> check fines；borrow item <<extend>> find item。
+- recall item <<extend>> reserve item。
+
+
 
 <!-- slide: 60 -->
 
@@ -598,7 +685,7 @@ locator_type: slide
 
 - 原型化方法构建一个工具用于跟踪一个用户每天的锻炼情况
 - 第一个原型, 在里面用户必须输入年月日
-![image](assets/software-engineering-014/image-013.jpg)
+日期输入界面：Enter year: ____；Enter month: ____；Enter day: ____（分别手工输入年、月、日）。
 
 <!-- slide: 63 -->
 
@@ -607,7 +694,18 @@ locator_type: slide
 - 第二个原型，一个更有趣和复杂的界面是使用日历
   - 用户使用日历选择年月
   - 系统显示了月的图表，用户在图表中选择合适的日期
-![image](assets/software-engineering-014/image-014.jpg)
+
+
+日历日期选择界面：July 2006（原图日历布局照录）
+| | | | | | | |
+|---|---|---|---|---|---|---|
+||||1|2|3|4|
+|5|6|7|8|9|10|11|
+|12|13|14|15|16|17|18|
+|19|20|21|22|23|24|25|
+|26|27|28|29|30|31||
+
+
 
 <!-- slide: 64 -->
 
@@ -616,7 +714,7 @@ locator_type: slide
 - 第三个原型，系统没有日历，而是给出了三个滑动条
   - 用户用鼠标左右拖动每个滑动条
   - 盒子底部屏幕的变化显示了选择的年月日
-![image](assets/software-engineering-014/image-015.jpg)
+日期输入界面（滑块）：年份范围2000–2025，日期范围1–31，月份范围Jan–Dec。选定显示：Tues 16 Oct 2006。
 
 <!-- slide: 65 -->
 
@@ -714,4 +812,4 @@ locator_type: slide
 ## 4.8 需求文档开发活动
 
 - 软件-开发实体间的链接
-![image](assets/software-engineering-014/image-016.jpg)
+需求可追踪性（traceability）示意：五列依次为Requirements、Specification、Design、Implementation、Verification，每个圆点表示对应阶段的一项内容，连线表示追踪关系。每阶段的一项内容可对应下一阶段多个内容，多个内容也可汇合到同一项；从Requirements一直延伸到Verification，显示需求、规格、设计、实现、验证之间的多对多关系。

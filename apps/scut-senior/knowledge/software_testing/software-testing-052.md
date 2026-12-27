@@ -26,13 +26,37 @@ Black-Box testing provides for  **coverage of the specification**, but not full 
 
 **黑盒测试的原则（principle）**
 
-![image](assets/software-testing-052/image-001.png)
+“Input Domain”（Set of input values）→ Specification → “Output Domain”（Set of output values）。
 1. Test  **against**  the specification（**对照**规范进行测试）
 1. Use test coverage criteria based on the specification（基于需求使用测试覆盖准则）
 1. Develop test cases derived from the specification （开发根据规范导出的测试用例）
 1. "Exercise" the specification （“行使”规范）
 
-![image](assets/software-testing-052/image-002.png)
+
+
+## 什么是黑盒测试 [1][2][3]
+黑盒测试，又称为功能测试，是一种软件测试方法。它通过测试软件系统的输入和输出，来验证系统是否满足规定的功能需求和性能要求，而不需要了解其内部实现细节和代码结构[1][2]。
+
+在黑盒测试中，测试人员将软件系统视为一个不可打开的黑盒子，只关注输入数据和输出结果的对应关系。测试的目的是检查软件是否能够正确接收输入数据并产生预期的输出结果[1]。
+
+## 黑盒测试的主要方法
+1. 等价类划分：将输入数据划分为若干等价类，每个等价类中的数据在测试中具有相同的效果。测试时只需选择每个等价类中的一个代表值进行测试[3]。# 例子：100分的试卷分数 有效等价类: 0 ≤ score ≤ 100 无效等价类1: Scores < 0 无效等价类2: Scores > 100。
+2. 边界值分析：选择等价类边界上的值进行测试，因为大量错误发生在输入或输出范围的边界上[3]。# 例子：输入条件规定值的范围 边界值：刚达到范围的值、刚超越范围的值。
+3. 因果图分析法：考虑输入条件之间的相互组合，生成测试用例。通过因果图描述多种条件的组合及其对应的输出[3]。
+4. 错误推测法：基于经验和直觉，推测程序中可能存在的错误，并设计相应的测试用例[3]。
+
+## 黑盒测试的优缺点
+优点：
+- 适用于功能测试、可用性测试及可接受性测试。
+- 测试人员无需了解程序代码的内部构造，模拟最终用户的使用情况[1]。
+
+缺点：
+- 无法进行完全的、毫无遗漏的输入测试。
+- 依赖于规格说明书的正确性，若规格说明书有误，黑盒测试无法发现[1]。
+
+黑盒测试在软件测试的各个阶段，如单元测试、集成测试、系统测试及验收测试中都发挥着重要作用，尤其在系统测试和确认测试中，其作用是其他测试方法无法取代的[1][2]。
+
+
 
 **Equivalence Partitioning 等价类划分**
 
@@ -47,13 +71,35 @@ An Equivalence Partition (EP) is  **a range of values**  for a parameter for whi
 | Java  判定是否为负  /* 可以划分为两个等价类，分别是 [Integer.MIN_VALUE, -1] [0, Integer.MAX_VALUE] */ boolean isNegative(int x) {     return x < 0;  } |
 |---|
 
-![image](assets/software-testing-052/image-003.png)
 
-![image](assets/software-testing-052/image-004.png)
+
+## Equivalence Partitioning
+- These specification-based ranges are called Equivalence Partitions – according to the specification, any value in the partition is processed equivalently to any other value.
+  这种 specification-based（基于定义）的范围就叫做等价类划分。根据定义，分区中的任何值与其他任何值等效处理。
+- Every value for every parameter must be in one equivalence partition.
+  - There are no values between partitions. 分区之间没有值。
+  - The natural range of the parameter provides the upper and lower limits for partitions where not specified otherwise. 参数自然范围提供了分区上限和下限。
+- Equivalence Partitions are useful for testing the fundamental operation of the software: if the software fails using EP values, then it is not worth testing with more sophisticated techniques until the faults have been fixed. EP 是测试的基本操作。
+
+
+
+
+
+## Equivalence Partitioning
+Equivalence partitioning is the process of methodically reducing the huge (or infinite) set of possible test cases into a small, but equally effective, set of test cases.
+
+示例：集合分为 A、B，A = {A1,A2,...,An}；A2 represents A（用A2代表A）。Invalid inputs 和 Valid inputs 分别送入 System，产生 Outputs。既要有效输入，也要有无效输入。
+
+
 
 **什么是等价类？**
 
-![image](assets/software-testing-052/image-005.png)
+
+
+Equivalence classes form a partition of a set.
+Partition: collection of mutually disjoint subsets whose union is the entire set.
+
+
 
 等价类形成集合的分区。
 
@@ -61,7 +107,16 @@ Partition：相互不相交的子集的集合，其 Union 是整个集合。
 
 **等价类的分类**
 
-![image](assets/software-testing-052/image-006.png)
+
+
+- Valid equivalence Class
+  - A meaningful set of data in an input field.
+  - Used to verify whether the system function and performance can be correctly implemented.
+- Invalid equivalence class
+  - A meaningless set of data in an input field.
+  - Used to test the fault tolerance of the system.
+
+
 
 **Valid Equivalence Class（有效等价类）**
 - 输入域中有意义的一组数据
@@ -73,7 +128,16 @@ Partition：相互不相交的子集的集合，其 Union 是整个集合。
 
 **识别测试用例的步骤**
 
-![image](assets/software-testing-052/image-007.png)
+
+
+1. Identify the inputs/outputs from the specification
+   eg. input fields in a form, inputs to command line programs, outputs-messages, calculations etc.
+2. Identify the equivalence classes for the inputs/outputs identified
+   - For a range, 1 valid class(within the range) and two invalid class (one outside each end of the range). 图示区间端点 a、b，蓝色有效范围、左右红色无效范围；另一图绿点在椭圆内、红点在椭圆外。
+   - If the input is a set of valid values, 1 valid class(from within the set) and 1 invalid class (outside the set).
+   - If the input is a set of values and the program treats input values differently, 1 valid class for each allowed input and 1 invalid class (the set of all disallowed inputs).
+
+
 
 1.  **根据定义/业务需求识别** **输入/输出**
 
@@ -87,7 +151,15 @@ Partition：相互不相交的子集的集合，其 Union 是整个集合。
 
 - 集合识别（有效集合、无效集合）
 
-![image](assets/software-testing-052/image-008.png)
+
+
+## Steps to identify the test cases
+- For a Boolean, 1 valid class (true) and 1 invalid class (false)（布尔值：有效 true，无效 false）。
+- For a mandatory input, empty(invalid) and valid inputs.（强制性的输入：有效 符合规则，无效 空。）
+- If the input must follow rules, 1 valid class (conforming to the rule) and several invalid classes (violating the rule from different ways)（必须符合规则的输入：有效1个 => 符合所有规则；无效N个 => 违背任意一点规则）。
+3. Divide each input into equivalence classes and form equivalence class table, specifying a unique ID for each equivalence class.
+
+
 
 **布尔类型划分等价类**
 
@@ -127,7 +199,15 @@ Partition：相互不相交的子集的集合，其 Union 是整个集合。
 <tr><td></td><td>计算机网络（4）</td><td></td></tr>
 </table>
 
-![image](assets/software-testing-052/image-009.png)
+
+
+4. Write test cases for the valid class followed by invalid class. There could be an overlap sometimes.
+- Test cases for valid classes
+  - Each cover as many valid classes as possible, and repeat until all valid classes are covered by the test cases set.
+- Test cases for invalid classes
+  - Each only cover one invalid class (include one invalid value and the remaining values will all be valid).
+
+
 
 4.  **为有效等价类和无效等价类书写测试用例（备注：有时候会出现 overlap 重叠的现象）**
 - 针对有效等价类设计测试用例
@@ -135,13 +215,29 @@ Partition：相互不相交的子集的集合，其 Union 是整个集合。
 - 针对无效等价类设计测试用例
 - **每个测试用例**仅涵盖**一个无效类**（包括一个无效值，其余值都将有效）
 
-![image](assets/software-testing-052/image-010.jpeg)
+
+
+已知范围：
+- 有效类：可以用一条测试用例覆盖至少一个有效类。
+- 无效类：一条测试用例覆盖一个无效类。
+
+
 
 **等价类测试**
 
 等价类测试：从每一个等价类中使用一个元素
 
-![image](assets/software-testing-052/image-011.png)
+
+
+Equivalence testing: use one element from each equivalence class.
+
+Program: F(a,b,c) with input domains A, B, and C.
+$$A=A1\cup A2\cup A3$$
+$$B=B1\cup B2\cup B3\cup B4$$
+$$C=C1\cup C2$$
+Elements of partition denoted as: $a1\in A1$, $b3\in B3$, $c2\in C2$.
+
+
 
 弱等价类：只需要 4 个用例即可全覆盖（毕竟是 or 嘛；A, B, C 选最长的那一个即可咯）
 
@@ -198,7 +294,16 @@ Partition：相互不相交的子集的集合，其 Union 是整个集合。
 
 3.  **🌟 经典真题：已知三条边 A B C，判定三角形的类型**
 
-![image](assets/software-testing-052/image-012.jpeg)
+
+
+三角形判定：无法形成三角形；可以形成三角形（一般三角形、特殊三角形；特殊三角形包括等腰三角形、等边三角形）。
+- 无法形成三角形：`a+b<=c || a+c<=b || b+c<=a`。
+- 一般三角形：`a+b>c && a+c>b && b+c>a`。
+- 等腰三角形：`a==b || b==c || a==c`。
+- 等边三角形：`a==b && b==c && a==c`。
+图以四层嵌套区域表示，其中等边区域嵌在等腰内，等腰在一般三角形条件范围内。
+
+
 
 | 输入条件 | 有效等价类 | 无效等价类 |
 |---|---|---|
@@ -247,13 +352,81 @@ Partition：相互不相交的子集的集合，其 Union 是整个集合。
 
 **传统等价类划分**
 
-![image](assets/software-testing-052/image-013.png)
 
-![image](assets/software-testing-052/image-014.png)
+
+## Traditional Equivalence Class Testing
+|Test Case|Month|Day|Year|Expected Output|
+|---:|---:|---:|---:|---|
+|1|6|15|1912|6/16/1912|
+|2|-1|15|1912|Invalid Input|
+|3|13|15|1912|Invalid Input|
+|4|6|-1|1912|Invalid Input|
+|5|6|32|1912|Invalid Input|
+|6|6|15|1811|Invalid Input|
+|7|6|15|2013|Invalid Input|
+
+Better Equivalence relation? Look at the functionality of the program, that is, what must be done to input date?
+Note:
+- A year is a leap year if it is divisible by 4, unless it is a century year.
+- Century years are leap years only if they are multiples of 400. So 2000 is a leap year while the year 1900 is not a leap year.
+
+
+
+
+
+## Strong Equivalence Class Test Cases
+Postulate the following equivalence classes:
+- Input Classes: Day: D1 day between 1 to 28; D2 29; D3 30; D4 31. Month: M1 Month has 30 days; M2 Month has 31 days; M3 Month is February. Year: Y1 Year is a leap year; Y2 Year is a normal year.
+- Output Classes: Increment Day; Reset Day and Increment Month; Increment Year; Invalid Date.
+
+(m1,m2,m3) × (d1,d2,d3,d4) × (y1,y2), 3 × 4 × 2 = 24 test cases.
+
+| TEST CASE ID | DAY | MONTH | YEAR | EXPECTED OUTPUT |
+|---|---|---|---|---|
+| 1 | D1 | M1 | Y1 | Increment day |
+| 2 | D1 | M1 | Y2 | Increment day |
+| 3 | D1 | M2 | Y1 | Increment day |
+| 4 | D1 | M2 | Y2 | Increment day |
+| 5 | D1 | M3 | Y1 | Increment day or Reset day and Increment month |
+| 6 | D1 | M3 | Y2 | Increment day or Reset day and Increment month |
+| 7 | D2 | M1 | Y1 | Increment day |
+| 8 | D2 | M1 | Y2 | Increment day |
+| 9 | D2 | M2 | Y1 | Increment day |
+| 10 | D2 | M2 | Y2 | Increment day |
+| 11 | D2 | M3 | Y1 | Reset day and Increment month |
+| 12 | D2 | M3 | Y2 | Invalid Date |
+| 13 | D3 | M1 | Y1 | Reset day and Increment month |
+| 14 | D3 | M1 | Y2 | Reset day and Increment month |
+| 15 | D3 | M2 | Y1 | Increment day |
+| 16 | D3 | M2 | Y2 | Increment day |
+| 17 | D3 | M3 | Y1 | Invalid Date |
+| 18 | D3 | M3 | Y2 | Invalid Date |
+| 19 | D4 | M1 | Y1 | Invalid Date |
+| 20 | D4 | M1 | Y2 | Invalid Date |
+| 21 | D4 | M2 | Y1 | Reset day and Increment month |
+| 22 | D4 | M2 | Y2 | Reset day and Increment month |
+| 23 | D4 | M3 | Y1 | Invalid Date |
+| 24 | D4 | M3 | Y2 | Invalid Date |
+
+
 
 5.  **课本原题：seatsAvailable()**
 
-![image](assets/software-testing-052/image-015.png)
+
+
+### Description
+A program for airline seat reservation takes two inputs. The first is the number of free seats. The second is the number of seats required. Both numbers are integers.
+输入：空余座位、需要的坐位；输出：是否符合需求。
+
+### 4.1.2 Specification
+Program Inputs: freeSeats: 0..totalSeats; seatsRequired: 1..totalSeats.
+Program Outputs, return value:
+- false if any inputs are invalid
+- true if seatsRequired ≤ freeSeats
+- false if seatsRequired > freeSeats
+Notes: totalSeats is a constant (with value 100).
+
+
 1. 输入分类
 
 | 参数 | 取值范围（打*表示无效等价类） |
@@ -282,7 +455,14 @@ Partition：相互不相交的子集的集合，其 Union 是整个集合。
 
 **总结**
 
-![image](assets/software-testing-052/image-016.png)
+
+
+## Comment on Equivalence Partitioning
+- Equivalence Partitions provide a minimum level of blackbox testing. At least one value has been tested from every input and output partition, using a minimum number of tests.
+- These tests are likely to ensure that the basic data processing aspects of the code are correct. But they do not exercise the different decisions made in the code.
+- This is important, as decisions are a frequent source of mistakes in the code. These decisions generally reflect the boundaries of input partitions, or the identification of combinations of inputs requiring particular processing.
+
+
 1. 等价类划分**是最低限度的黑盒测试**，每一个输入和输出的划分都至少会有一个值会被测试，使用**最小数目的测试用例。**
 1. 这些测试很可能确保代码的基本数据处理方面是正确的，但它们并没有测试代码中做出的各种决策。
 1. 这很重要，因为决策是代码中错误的常见来源。这些决策通常反映了输入分区的边界，或是需要特别处理的输入组合的识别。
@@ -298,7 +478,17 @@ Partition：相互不相交的子集的集合，其 Union 是整个集合。
 
 **什么是边界值分析？**
 
-![image](assets/software-testing-052/image-017.png)
+
+
+- Boundary conditions are situations at the edge of the planned operational limits of the software. E.g., negative to zero to positive numbers, exceeding the input field length of a form, etc.
+- Choose input data that lie on the boundary when formulating equivalence partitions.
+  - Test the valid data just inside the boundary
+  - Test the last possible valid data
+  - Test the invalid data just outside the boundary
+- Security flaws such as buffer overflow attacks exploit boundaries of array buffers.
+示意：蓝色 Equivalence class 区域边缘的两点（边界内、边界上）称 Inner point，刚好在区域外的一点称 Outer point。
+
+
 - Boundary conditions are situations at the edge of the planned operational limits of the software.
 
 边界条件是软件计划操作**极限边缘的情况**。
@@ -371,11 +561,59 @@ $$
 
 2.  **seatsAvailable()**
 
-![image](assets/software-testing-052/image-019.png)
+
+
+## Examples from Book (p.64)
+| Case | Parameter | Boundary Value |
+|---|---|---|
+| 1* | freeSeats | INT_MIN |
+| 2* | freeSeats | -1 |
+| 3 | freeSeats | 0 |
+| 4 | freeSeats | seatsRequired-1 |
+| 5 | freeSeats | seatsRequired |
+| 6 | freeSeats | totalSeats |
+| 7* | freeSeats | totalSeats+1 |
+| 8* | freeSeats | INT_MAX |
+| 9* | seatsRequired | INT_MIN |
+| 10* | seatsRequired | 0 |
+| 11 | seatsRequired | 1 |
+| 12 | seatsRequired | freeSeats |
+| 13 | seatsRequired | freeSeats+1 |
+| 14 | seatsRequired | totalSeats |
+| 15* | seatsRequired | totalSeats+1 |
+| 16* | seatsRequired | INT_MAX |
+| 17 | Return Value | true |
+| 18 | Return Value | false |
+Table 4.7: BV Tests for seatsAvailable()
+| ID | Test Cases Covered | freeSeats | seatsRequired | Expected Output return value |
+|---|---|---|---|---|
+| 7 | 3,11,18 | 0 | 1 | false |
+| 8 | 4,13,18 | 49 | 50 | false |
+| 9 | 5,12,17 | 50 | 50 | true |
+| 10 | 6,12,13,14,17 | 100 | 100 | true |
+| 11 | 1* | INT_MIN | 50 | false |
+| 12 | 2* | -1 | 50 | false |
+| 13 | 7* | 101 | 50 | false |
+| 14 | 8* | INT_MAX | 50 | false |
+| 15 | 9* | 50 | INT_MIN | false |
+| 16 | 10* | 50 | 0 | false |
+| 17 | 15* | 50 | 101 | false |
+| 18 | 16* | 50 | INT_MAX | false |
+
+
 
 **优势和不足**
 
-![image](assets/software-testing-052/image-020.png)
+
+
+For each variable, select five values
+1. Min — The minimum
+2. Min+ — Slightly above the minimum
+3. Nor — Normal
+4. Max− — Slightly below the maximum
+5. Max — Maximum
+
+
 
 | 优势 | 不足 |
 |---|---|
@@ -412,7 +650,20 @@ $$
 
 **例 1：isNegative(int x)**
 
-![image](assets/software-testing-052/image-021.png)
+
+
+Consider the example — boolean isNegative(int x).
+There is a single cause: 1. x<0 (which can be true or false). And a single effect: 1. the return value (which can be true or false).
+- Rule 1 states that if x<0, then the return value is true.
+- Rule 2 states that if !(x<0), then the return value is false.
+
+| Rules | 1 | 2 |
+|---|---|---|
+| Causes: x<0 | T | F |
+| Effects: return value | T | F |
+Each column is referred to as a Rule in the Truth Table – Each Rule is a different test case.
+
+
 
 |  | if x < 0 then return true | if not x < 0 then return false |
 |---|---|---|
@@ -488,9 +739,43 @@ $$
 
 Ø 可以优雅地将多个独立条件与多个动作关联起来
 
-![image](assets/software-testing-052/image-022.png)
 
-![image](assets/software-testing-052/image-023.png)
+
+## Decision Tables - Terminology
+手写：设计测试用例覆盖所有规则。
+| Stub | Rule 1 | Rule 2 | Rules 3,4 | Rule 5 | Rule 6 | Rules 7,8 |
+|---|---|---|---|---|---|---|
+| c1 | T | T | T | F | F | F |
+| c2 | T | T | F | T | T | F |
+| c3 | T | F | - | T | F | - |
+| a1 | X | X |  | X |  |  |
+| a2 | X |  |  |  | X |  |
+| a3 |  | X |  | X |  |  |
+| a4 |  |  | X |  |  | X |
+- condition stubs 条件桩；condition entries 条件条目(T/F)
+- action stubs（结果）动作桩；action entries 行动条目(X表示执行此行为)
+
+
+
+
+
+## Decision Tables - Printer Troubleshooting DT（打印机故障排除）
+| Conditions (业务) / Actions (行为) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Printer does not print | Y | Y | Y | Y | N | N | N | N |
+| A red light is flashing | Y | Y | N | N | Y | Y | N | N |
+| Printer is unrecognized | Y | N | Y | N | Y | N | Y | N |
+| Check the power cable |  |  | X |  |  |  |  |  |
+| Check the printer-computer cable | X |  | X |  |  |  |  |  |
+| Ensure printer software is installed | X |  | X |  | X |  | X |  |
+| Check/replace ink | X | X |  |  | X | X |  |  |
+| Check for paper jam |  | X |  | X |  |  |  |  |
+A complete limited entry table.
+- Conditions are interpreted as Input; Equivalence classes of inputs.
+- Actions are interpreted as Output; Major functional processing portions.
+- With a complete decision table: Have a complete set of test cases.
+
+
 
 **例 1：NextDate Program**
 
@@ -525,9 +810,50 @@ Y2 = { 1812 ~ 2012 年之间的平年 }
 | A1：不可能 |  |  |  |
 | A2：下一天 |  |  |  |
 
-![image](assets/software-testing-052/image-024.png)
 
-![image](assets/software-testing-052/image-025.png)
+
+## NextDate Decision Table – (1st try - partial)
+M1={month: 1..12 | days(month)=30}; M2={month: 1..12 | days(month)=31}; M3={month:{2}}; D1={day:1..28}; D2={day:{29}}; D3={day:{30}}; D4={day:{31}}; Y1={year:1812..2012 | leap_year(year)}; Y2={year:1812..2012 | common_year(year)}. As in discussion for equivalence classes.
+How many rules: for a complete table? with don't care entries?
+条件桩 C1: month in M1? C2: month in M2? C3: month in M3? C4: day in D1? C5: day in D2? C6: day in D3? C7: day in D4? C8: year in Y1? C9: year in Y2?；动作桩 A1 Impossible，A2 Next Date。
+下表对应原表从左到右12个规则，列出的条件标T、动作标X，其他格原为空白。
+
+| Month | Day | Year | Action |
+|---|---|---|---|
+| M1 | D1 | Y1 | A2 |
+| M1 | D1 | Y2 | A2 |
+| M1 | D2 | Y1 | A2 |
+| M1 | D2 | Y2 | A2 |
+| M1 | D3 | Y1 | A2 |
+| M1 | D3 | Y2 | A2 |
+| M1 | D4 | Y1 | A1 |
+| M1 | D4 | Y2 | A1 |
+| M2 | D1 | Y1 | A2 |
+| M2 | D1 | Y2 | A2 |
+| M2 | D2 | Y1 | A2 |
+| M2 | D2 | Y2 | A2 |
+手写：3×4×2=24；TF 一定程度存在干扰 → 条件压缩为3个。
+
+
+
+
+
+## NextDate Decision Table – (2st try - partial)
+M1={month: 1..12 | days(month)=30}; M2={month: 1..12 | days(month)=31}; M3={month:{2}}; D1={day:1..28}; D2={day:{29}}; D3={day:{30}}; D4={day:{31}}; Y1={year:1812..2012 | leap_year(year)}; Y2={year:1812..2012 | common_year(year)}. As in discussion for equivalence classes.
+手写：按月、日、年划分为扩展条件；步骤相同 ⇒ 分成一类。
+| Rule | C1 month in | C2 day in | C3 year in | Actions with X |
+|---|---|---|---|---|
+| 1 | M1 | D1 | - | A2 |
+| 2 | M1 | D2 | - | A2 |
+| 3 | M1 | D3 | - | A3,A4 |
+| 4 | M1 | D4 | - | A1 |
+| 5 | M2 | D1 | - | A2 |
+| 6 | M2 | D2 | - | A2 |
+| 7 | M2 | D3 | - | A2 |
+| 8 | M2 | D4 | - | A3; A4/A5/A6 ??? |
+A1: Impossible（X.）；A2: Increment day (day+=1)；A3: Reset day (day=1)；A4: Increment month (month+=1)；A5: reset month (month=1)；A6: Increment year (year+=1)。规则8手写备注：12月???、其余月。Extended entry table – more refined actions.
+
+
 
 **我们又可以发现：如果我们对 nextDay 这个函数进行细化，又可以有很多种不同的情况，原本的分类无法妥善处理，这就提示我们进行再次拆分，如下所示：**
 
@@ -563,13 +889,70 @@ M 有 4 列，D 有 5 列，笛卡尔积 20 列
 
 所以一共是 22 列
 
-![image](assets/software-testing-052/image-026.png)
+
+
+A1 不可能；A2 day += 1；A3 day = 1；A4 month += 1；A5 month = 1；A6 year += 1。各规则只列有×的动作，其他单元格为空白。
+| Rule | C1 month | C2 day | C3 year | Actions (×) |
+|---|---|---|---|---|
+| 1 | M1 | D1 | ? | A2 |
+| 2 | M1 | D2 | ? | A2 |
+| 3 | M1 | D3 | ? | A2 |
+| 4 | M1 | D4 | ? | A3,A4 |
+| 5 | M1 | D5 | ? | A1 |
+| 6 | M2 | D1 | ? | A2 |
+| 7 | M2 | D2 | ? | A2 |
+| 8 | M2 | D3 | ? | A2 |
+| 9 | M2 | D4 | ? | A2 |
+| 10 | M2 | D5 | ? | A3,A4 |
+| 11 | M3 | D1 | ? | A2 |
+| 12 | M3 | D2 | ? | A2 |
+| 13 | M3 | D3 | ? | A2 |
+| 14 | M3 | D4 | ? | A2 |
+| 15 | M3 | D5 | ? | A3,A5,A6 |
+| 16 | M4 | D1 | ? | A2 |
+| 17 | M4 | D2 | Y1 | A2 |
+| 18 | M4 | D2 | Y2 | A3,A4 |
+| 19 | M4 | D3 | Y1 | A3,A4 |
+| 20 | M4 | D3 | Y2 | A1 |
+| 21 | M4 | D4 | ? | A1 |
+| 22 | M4 | D5 | ? | A1 |
+
+
 
 请观察荧光笔的条件合并，总结设计用例的设计规律
 
 为什么 M4 涉及不同 Y 的类型无法合并，但是 M1 和 M2 涉及不同的 D 可以合并呢？
 
-![image](assets/software-testing-052/image-027.png)
+
+
+A1 不可能；A2 day += 1；A3 day = 1；A4 month += 1；A5 month = 1；A6 year += 1。各规则只列有×的动作，其他单元格为空白。
+| Rule | C1 month | C2 day | C3 year | Actions (×) |
+|---|---|---|---|---|
+| 1 | M1 | D1 | ? | A2 |
+| 2 | M1 | D2 | ? | A2 |
+| 3 | M1 | D3 | ? | A2 |
+| 4 | M1 | D4 | ? | A3,A4 |
+| 5 | M1 | D5 | ? | A1 |
+| 6 | M2 | D1 | ? | A2 |
+| 7 | M2 | D2 | ? | A2 |
+| 8 | M2 | D3 | ? | A2 |
+| 9 | M2 | D4 | ? | A2 |
+| 10 | M2 | D5 | ? | A3,A4 |
+| 11 | M3 | D1 | ? | A2 |
+| 12 | M3 | D2 | ? | A2 |
+| 13 | M3 | D3 | ? | A2 |
+| 14 | M3 | D4 | ? | A2 |
+| 15 | M3 | D5 | ? | A3,A5,A6 |
+| 16 | M4 | D1 | ? | A2 |
+| 17 | M4 | D2 | Y1 | A2 |
+| 18 | M4 | D2 | Y2 | A3,A4 |
+| 19 | M4 | D3 | Y1 | A3,A4 |
+| 20 | M4 | D3 | Y2 | A1 |
+| 21 | M4 | D4 | ? | A1 |
+| 22 | M4 | D5 | ? | A1 |
+黄色标注：A2 行规则1–3、6–9、11–14；A1 行规则21–22。
+
+
 
 | Case ID | Year | Month | Day | Expected Output |
 |---|---|---|---|---|
@@ -589,7 +972,12 @@ M 有 4 列，D 有 5 列，笛卡尔积 20 列
 
 **例 2：超市会员例题**
 
-![image](assets/software-testing-052/image-028.png)
+
+
+## Ex.如何设计测试用例（4）
+举例：超市会员单笔购买金额超过1000元时，可以享受7折优惠；未满1000元时，仅享受9折优惠。普通顾客单笔购买金额超过1000元时，可以享受9折优惠，现场办理会员卡则当笔交易可以享受7折优惠；未满1000元，则不享受任何折扣优惠。
+
+
 
 | 会员 | T | T | F | F | F | T |
 |---|---|---|---|---|---|---|
@@ -599,7 +987,17 @@ M 有 4 列，D 有 5 列，笛卡尔积 20 列
 | 七折 |  | ✖ |  |  |  | ✖ |
 | 原价 |  |  | ✖ | ✖ |  |  |
 
-![image](assets/software-testing-052/image-029.png)
+
+
+## Comment
+- It has been shown that equivalence classes and decision tables can be closely related.
+- Decision Table testing is most appropriate for programs where
+  - There is a lot of decision making
+  - There are important logical relationships among input variables
+  - There are calculations involving subsets of input variables
+  - There is complex computation logic (high cyclomatic complexity)
+
+
 
 等价类和决策表是紧密关联的
 
@@ -615,7 +1013,17 @@ M 有 4 列，D 有 5 列，笛卡尔积 20 列
 
 **随机测试**
 
-![image](assets/software-testing-052/image-030.png)
+
+
+## 5. Random Testing and Error Guessing
+### Random Testing（随机测试）
+- Test data is generated using random number generators. The distribution may be uniform, or chosen to mimic, in a statistical sense, the type of inputs that the program will receive in real use.
+- If the specification is clearly written and thorough, then it should be possible to find the set(s) of possible input values.
+- The goal is to achieve a “reasonable” coverage of the possible values for each input parameter, based on its distribution. This can be determined heuristically (using, for example, 10 random values), or based on a statistical sample size determined from the required confidence in the coverage.
+
+手写：有用，一定程度上测试了随机性、稳定性；没有执行效率瓶颈前提下，可以模拟用户使用；缺点：难以保证测试用例分布的合理性；Automate 自动化。
+
+
 - Each Test Case is represented by  **a set of (random) input values**, one for each parameter.
 
 每个测试用例由一组（随机）输入值表示，每个参数一个。
@@ -626,11 +1034,31 @@ M 有 4 列，D 有 5 列，笛卡尔积 20 列
 
 这通常包括上限和下限，以及在这些限制之间用于选择随机值的分布。
 
-![image](assets/software-testing-052/image-031.png)
+
+
+## Random Testing Comment
+- Random Test Data generation is straightforward to implement and leads to a fast generation of Test Cases.（直接、快速生成测试用例）
+- If the distribution/histogram of the real-world input data is known, then this provides a mathematical basis for selecting a set of input test case values.（分布不一定准，可能无法测出奇异值）
+- The measured test failure rate then provides an indication of the expected failure rate in use.（测试失败率⇒显示预期错误率）
+- Random data selection is sometimes used for stability testing, to ensure that no input data value causes the software to crash or raise unexpected exceptions. This technique is easy to implement in an automated manner, but is unlikely to find faults except in low-quality code.（稳定测试、自动化测试简单；但除了低质量代码外，发现错误可能性低）
+
+
 
 **错误推测**
 
-![image](assets/software-testing-052/image-032.png)
+
+
+## Error Guessing（错误推测）
+手写：依据测试人员的“直觉”，主观测试、经验推断。
+- This is an ad-hoc approach, based on intuition and experience.
+- Test data is selected that is likely to expose faults in the code. Some typical examples of inputs likely to cause problems are:
+  - Empty or null strings, arrays, lists, and class references. These may find code that does not check for empty or non-null values before using them.（null）
+  - Zero as a value, or as a count of instances or occurrences. These may find divide-by-zero faults.（0）
+  - Spaces or null characters in strings. This may find code that does not process strings correctly or does not trim whitespace before trying to extract data from the string.（空格）
+  - Negative numbers. These may find faults in code that only expects to receive positive numbers.（负）
+- The goal is to cover as many values as possible which in the experience of the tester are likely to expose faults in the code.
+
+
 - 空值、空字符串、空数组、空列表、空的类引用
 - 0 值
 - 字符串的空格或者空字符串
@@ -672,13 +1100,49 @@ M 有 4 列，D 有 5 列，笛卡尔积 20 列
 
 **定义**
 
-![image](assets/software-testing-052/image-033.png)
+
+
+## 6. Scenario Testing
+- Scenario Testing is a Software Testing Technique that uses scenarios i.e. speculative stories to help the tester work through a complicated problem or test system.
+- Scenario testing is performed to ensure that the end-to-end function of software and all the process flow of the software are working properly.
+- In scenario testing, the testers assume themselves to be the end users and find the real-world scenarios or use cases which can be carried out on the software by the end user.
+手写：使用场景、推测的故事去帮助测试人员处理复杂问题或测试任务。用例测试/业务场景测试；端到端流程，更大规模集成测试。
+
+
 
 **用例场景解析**
 
-![image](assets/software-testing-052/image-034.png)
 
-![image](assets/software-testing-052/image-035.png)
+
+## Use case Scenario
+- Actor（系统交互的外部角色）
+  - something with behavior, such as a person
+  - (identified by role), computer system, or organization; e.g. a cashier, a player.
+- Scenario (aka a use case instance)
+  - a specific sequence of actions and interactions between actors and the system
+  - it is one particular story of using a system, or one path through a use case.（使用系统的特殊过程）
+- Use case
+  - a collection of related success and failure scenarios that describe an actor using a system to support a goal.
+图：成功用例是一条贯通起止的纵向路径，分支可返回主路径或因异常结束（undo 撤销、出现异常中断）；下方为 Actor 小人连线至椭圆用例。手写：需求体现在 Specification 中。
+
+
+
+
+
+## Basic flow and Alternative flow
+手写：简单：主干&每个可选流。
+- Basic Flow 基本流
+  - The simplest path through the use case, that is, without any error, the program directly from the beginning to the end of the process.（程序无误地从头跑到尾）
+  - The most used operation process by most users, reflecting the main functions and processes of the software.（主函数/过程）
+  - There is only one base flow for a business, and the base flow has only one start and one end.（只有一个基本流，只有一个开始、一个结尾）
+- Alternative Flow 可选流
+  - Start with a base flow, perform under a specific condition, and then rejoin the base flow (such as alternative flows 1 and 3);
+  - Or originate from another alternative flow (such as alternative flow 2);（要么从基本流出发，要么从可选流出发）
+  - Use cases can also be terminated without being added to the base flow (such as alternative flows 2 and 4)
+  - reflecting various exception and error conditions.（反映了不同的错误场景）
+图：UseCase Start → Basic Flow → UseCase End；Alternative Flow 1、3 分支再回主流，2、4 分支终止。
+
+
 
 在上面的题目中，我们可以设计 8 个场景
 
@@ -762,7 +1226,19 @@ The system allows a reservation period of 30 days and a deposit of 400 dollars.
 
 该系统允许30天的预订期和400美元的押金。
 
-![image](assets/software-testing-052/image-036.jpeg)
+
+
+酒店预订流程：开始订购酒店 → 基本流 B → 完成酒店订购。各备选流 A1—A5 依次连接基本流，返回主线。A1：选择预定时间，预定时间过期 overdue；A2：没有空闲的房间；A3：用户没有账户；A4：密码是错误的；A5：账户余额不够了。
+| 场景 | 业务 | 流程 |
+|---|---|---|
+| 1 | 成功预约 | B |
+| 2 | 预定时间过期 | B - A1 |
+| 3 | 没有空闲的房间 | B - A2 |
+| 4 | 用户没有账户 | B - A3 |
+| 5 | 密码是错误的 | B - A4 |
+| 6 | 不足够的账户余额 | B - A5 |
+
+
 
 如何根据场景流动设计测试用例呢？
 
@@ -813,7 +1289,14 @@ NA：Not Applicable 条件无法被应用到测试用例中
 
 **笔记补充**
 
-![image](assets/software-testing-052/image-037.png)
+
+
+手写：ATM机 场景测试法。
+基本流、备选流：1 → case1，2 → case2，3…10 → …case N。
+依据用户执行路径：场景1、2、3…10。
+设计输入输出排列组合：输入 PIN、账号……；场景1：V；场景2：I、N/A；其余场景3…10 留空。
+
+
 
 用户与界面的交互事实上也是输入
 

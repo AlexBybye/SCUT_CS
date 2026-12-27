@@ -81,7 +81,20 @@ W2  = q /  t1  = 93  ×107 （位/ S）
 
 **六、**解：“ADD  （R1），（R2）+”指令是SS型指令，两个操作数均在主存中。其中源操作数地址在R1中，所以是R1间接寻址。目的操作数地址在R2中，由R2间接寻址，但R2的内容在取出操作数以后要加1进行修改。指令周期流程图如下：
 
-![formula-object](assets/computer-organization-065/image-001.png)
+
+
+指令执行微操作流程：
+
+1. 送指令地址：$PC\to MAR$。
+2. 取指令：$M\to MBR\to IR,\ (PC)+1$。
+3. 译码。
+4. 取源操作数：$(R_1)\to MAR$；$M\to MBR\to C$。
+5. 取目的操作数：$(R_2)\to MAR$；$M\to MBR\to D$。
+6. 加：$(C)+(D)\to MBR$。
+7. 存回：$MBR\to M,\ (R_2)\to D$。
+8. 修改：$(D)+1\to R_2$。
+
+
 
 **图4**
 

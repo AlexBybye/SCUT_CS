@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-031/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -32,11 +32,11 @@ locator_type: page
 
 2
 
-![image](assets/computer-networks-031/image-002.jpeg)
 
-![image](assets/computer-networks-031/image-003.jpeg)
 
-![image](assets/computer-networks-031/image-004.jpeg)
+总人数：77。已完成70人，已查看5人，未查看2人。
+
+总人数：90。已完成82人，已查看5人，未查看3人。
 
 <!-- page: 3 -->
 
@@ -58,7 +58,7 @@ locator_type: page
 
 3
 
-![image](assets/computer-networks-031/image-005.jpeg)
+
 
 <!-- page: 4 -->
 
@@ -92,9 +92,9 @@ Baron Jean Baptiste Joseph Fourier
 4
 2023/6/19
 
-![image](assets/computer-networks-031/image-006.jpeg)
 
-![image](assets/computer-networks-031/image-007.jpeg)
+
+
 
 <!-- page: 5 -->
 
@@ -107,7 +107,7 @@ Baron Jean Baptiste Joseph Fourier
 5
 2023/6/19
 
-![image](assets/computer-networks-031/image-008.jpeg)
+
 
 <!-- page: 6 -->
 
@@ -169,7 +169,7 @@ T
 6
 2023/6/19
 
-![image](assets/computer-networks-031/image-009.jpeg)
+
 
 <!-- page: 7 -->
 
@@ -184,9 +184,19 @@ T
 7
 2023/6/19
 
-![image](assets/computer-networks-031/image-010.jpeg)
 
-![image](assets/computer-networks-031/image-011.jpeg)
+
+![image](../_visuals/f4da4e270192b6e541356fb05ac4c5864beae61bdf3ae4422bf9786539a68ac7.jpg)
+
+矩形数字信号的傅里叶近似（图中比特序列 0 1 1 0 0 0 1 0，时域横轴 t/μs，频域横轴谐波号）：
+- (a) 原矩形波及其频谱，标注谐波号1～15、幅值参考0.50和0.25。
+- (b) 1个谐波，时域近似为平滑正弦波形。
+- (c) 2个谐波，时域出现更明显的双峰和谷值。
+- (d) 4个谐波，波形更接近原矩形信号。
+- (e) 8个谐波，波峰、低电平区及边沿更接近矩形信号，但仍存在起伏。
+右侧各行显示对应的谐波谱线。
+
+
 
 <!-- page: 8 -->
 
@@ -212,7 +222,7 @@ J.B.J Fourieer
 8
 2023/6/19
 
-![image](assets/computer-networks-031/image-012.jpeg)
+
 
 <!-- page: 9 -->
 
@@ -237,7 +247,7 @@ J.B.J Fourieer
 9
 2023/6/19
 
-![image](assets/computer-networks-031/image-013.jpeg)
+
 
 <!-- page: 10 -->
 
@@ -256,7 +266,7 @@ J.B.J Fourieer
 10
 2023/6/19
 
-![image](assets/computer-networks-031/image-014.jpeg)
+
 
 <!-- page: 11 -->
 
@@ -289,7 +299,7 @@ nb/8fc
 11
 2023/6/19
 
-![image](assets/computer-networks-031/image-015.jpeg)
+
 
 <!-- page: 12 -->
 
@@ -323,9 +333,24 @@ T
 12
 2023/6/19
 
-![image](assets/computer-networks-031/image-016.jpeg)
 
-![image](assets/computer-networks-031/image-017.png)
+
+
+
+| bps | T（ms） | 第一个谐波（Hz） | 发生的谐波数 |
+|---:|---:|---:|---:|
+| 300 | 26.67 | 37.5 | 80 |
+| 600 | 13.33 | 75 | 40 |
+| 1200 | 6.67 | 150 | 20 |
+| 2400 | 3.33 | 300 | 10 |
+| 4800 | 1.67 | 600 | 5 |
+| 9600 | 0.83 | 1200 | 2 |
+| 19200 | 0.422 | 400 | 1 |
+| 38400 | 0.21 | 4800 | 0 |
+
+注：19200 bps行中的400 Hz为原图数值，疑为2400 Hz的笔误；此处保留原值。
+
+
 
 <!-- page: 13 -->
 
@@ -348,7 +373,7 @@ T
 13
 2023/6/19
 
-![image](assets/computer-networks-031/image-018.jpeg)
+
 
 <!-- page: 14 -->
 
@@ -370,9 +395,9 @@ T
 14
 2023/6/19
 
-![image](assets/computer-networks-031/image-019.jpeg)
 
-![image](assets/computer-networks-031/image-020.jpeg)
+
+最大传输速率 $=2B\log_2 V\;(\mathrm{bps})$。
 
 <!-- page: 15 -->
 
@@ -415,9 +440,9 @@ N
 15
 2023/6/19
 
-![image](assets/computer-networks-031/image-021.jpeg)
 
-![image](assets/computer-networks-031/image-022.jpeg)
+
+
 
 <!-- page: 16 -->
 
@@ -454,7 +479,7 @@ D
 16
 2023/6/19
 
-![image](assets/computer-networks-031/image-023.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -477,7 +502,7 @@ D
 17
 2023/6/19
 
-![image](assets/computer-networks-031/image-024.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -508,7 +533,7 @@ D
 18
 2023/6/19
 
-![image](assets/computer-networks-031/image-025.jpeg)
+
 
 <!-- page: 19 -->
 
@@ -564,7 +589,7 @@ V
 19
 2023/6/19
 
-![image](assets/computer-networks-031/image-026.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -593,7 +618,7 @@ D
 20
 2023/6/19
 
-![image](assets/computer-networks-031/image-027.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -619,9 +644,18 @@ USB
 
 21
 
-![image](assets/computer-networks-031/image-028.jpeg)
 
-![image](assets/computer-networks-031/image-029.jpeg)
+
+![image](../_visuals/a7648a9cffcc0e5b034016609428b326c4d94f6fd093121ee32c4303489dbd34.jpg)
+
+数字信号编码示例，比特序列（Bit stream）：1 0 0 0 0 1 0 1 1 1 1。
+- (b) Non-Return to Zero（NRZ，不归零码）。
+- (c) NRZ Invert（NRZI，不归零反转编码）。
+- (d) Manchester（曼彻斯特编码）；Clock that is XORed with bits（与比特做异或的时钟信号）。
+- (e) Bipolar encoding（双极性编码，又称 Alternate Mark Inversion，AMI）。
+图中对齐各时段画出对应的电平、跳变和时钟脉冲。
+
+
 
 <!-- page: 22 -->
 
@@ -638,9 +672,24 @@ USB
 
 22
 
-![image](assets/computer-networks-031/image-030.jpeg)
 
-![image](assets/computer-networks-031/image-031.jpeg)
+
+
+
+图2-21：4B/5B映射。
+
+| 数据（4B） | 码字（5B） | 数据（4B） | 码字（5B） |
+|---|---|---|---|
+| 0000 | 11110 | 1000 | 10010 |
+| 0001 | 01001 | 1001 | 10011 |
+| 0010 | 10100 | 1010 | 10110 |
+| 0011 | 10101 | 1011 | 10111 |
+| 0100 | 01010 | 1100 | 11010 |
+| 0101 | 01011 | 1101 | 11011 |
+| 0110 | 01110 | 1110 | 11100 |
+| 0111 | 01111 | 1111 | 11101 |
+
+
 
 <!-- page: 23 -->
 
@@ -670,7 +719,7 @@ D
 提交
 23
 
-![image](assets/computer-networks-031/image-032.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -692,9 +741,13 @@ D
 
 24
 
-![image](assets/computer-networks-031/image-033.jpeg)
 
-![image](assets/computer-networks-031/image-034.jpeg)
+
+![必要图示](../_visuals/0a1576e2779418ce9097c3cc7552f9a2f9ac4f590eaaae952ebe30dac55eb0a6.png)
+
+数字调制波形示意：比特序列为0 1 0 1 1 0 0 1 0 0 1 0 0。由上到下为数字基带脉冲、幅移键控（ASK，1时有载波、0时无载波）、频移键控（FSK，以不同频率对应0和1）及相移键控（PSK，以相位变化表示比特）。
+
+
 
 <!-- page: 25 -->
 
@@ -712,9 +765,20 @@ C=B*log2V
 
 25
 
-![image](assets/computer-networks-031/image-035.jpeg)
 
-![image](assets/computer-networks-031/image-036.jpeg)
+
+
+
+四种星座图比较，坐标轴正向角度标注0°、90°、180°、270°：
+
+| 调制 | 星座点分布 |
+|---|---|
+| BPSK | 2点，在水平轴两侧相对位置（0°、180°） |
+| QPSK | 4点，分别位于四个象限，呈2×2排列 |
+| QAM-16 | 16点，呈4×4规则方阵 |
+| QAM-64 | 64点，呈8×8规则方阵 |
+
+
 
 <!-- page: 26 -->
 
@@ -742,11 +806,11 @@ C=B*log2V
 
 26
 
-![image](assets/computer-networks-031/image-037.jpeg)
 
-![image](assets/computer-networks-031/image-038.jpeg)
 
-![image](assets/computer-networks-031/image-039.jpeg)
+数字信号（基带信号）→ 信道 → 调制解调器 → 模拟信号 → 广域网（公用电话网）。图左端为计算机。
+
+PAM脉冲幅度调制过程：上方为随时间变化的正弦模拟信号；中间为等间隔的矩形脉冲串载波；下方为PAM信号，脉冲在各采样位置的幅度与正弦信号的瞬时幅度相对应，正半周为正脉冲、负半周为负脉冲。
 
 <!-- page: 27 -->
 
@@ -770,9 +834,9 @@ C=B*log2V
 
 27
 
-![image](assets/computer-networks-031/image-040.jpeg)
 
-![image](assets/computer-networks-031/image-041.jpeg)
+
+古代结绳记事插画：人物面前的支架上悬挂多根打结的绳子，以绳结形式储存或表示信息。
 
 <!-- page: 28 -->
 
@@ -792,7 +856,7 @@ C=B*log2V
 
 28
 
-![image](assets/computer-networks-031/image-042.jpeg)
+
 
 <!-- page: 29 -->
 
@@ -814,7 +878,7 @@ C=B*log2V
 
 29
 
-![image](assets/computer-networks-031/image-043.jpeg)
+
 
 <!-- page: 30 -->
 
@@ -838,7 +902,7 @@ C=B*log2V
 
 30
 
-![image](assets/computer-networks-031/image-044.jpeg)
+
 
 <!-- page: 31 -->
 
@@ -872,7 +936,7 @@ D
 提交
 31
 
-![image](assets/computer-networks-031/image-045.jpeg)
+
 
 <!-- page: 32 -->
 
@@ -890,7 +954,7 @@ D
 
 32
 
-![image](assets/computer-networks-031/image-046.jpeg)
+
 
 <!-- page: 33 -->
 
@@ -908,9 +972,18 @@ DWM 和DWDM
 
 33
 
-![image](assets/computer-networks-031/image-047.jpeg)
 
-![image](assets/computer-networks-031/image-048.jpeg)
+
+
+
+图2-41：波分多路复用（WDM）。
+
+- 光纤1、2、3、4分别传输波长 $\lambda_1,\lambda_2,\lambda_3,\lambda_4$ 的信号，各自频谱在不同波长处具有能量峰。
+- 四路信号进入组合器，在长途共享光纤中共同传输 $\lambda_1+\lambda_2+\lambda_3+\lambda_4$。
+- 共享光纤的频谱含四个互不相同的波长峰，横轴为波长 $\lambda$，纵轴为能量。
+- 接收端通过分离器按波长把四路信号分开，图右输出自上到下为 $\lambda_2,\lambda_4,\lambda_1,\lambda_3$。
+
+
 
 <!-- page: 34 -->
 
@@ -926,9 +999,19 @@ DWDM之密集（Dese）
 
 34
 
-![image](assets/computer-networks-031/image-049.jpeg)
 
-![image](assets/computer-networks-031/image-050.jpeg)
+
+
+
+CWDM 与 DWDM 比较：
+
+| 类型 | 常用波数 | 相邻中心波长间隔 |
+|---|---|---|
+| CWDM | 常用为8波CWDM系统（图示 $\lambda_1,\lambda_2,\lambda_3,\lambda_4$） | 较粗，20 nm |
+| DWDM | 40波系统（图示 $\lambda_1,\lambda_2,\ldots,\lambda_{40}$） | 很密，0.8 nm |
+| DWDM | 80波系统 | 0.4 nm |
+
+
 
 <!-- page: 35 -->
 
@@ -938,9 +1021,25 @@ DWDM之密集（Dese）
 
 35
 
-![image](assets/computer-networks-031/image-051.jpeg)
 
-![image](assets/computer-networks-031/image-052.jpeg)
+
+
+
+光纤波道及频带宽度演进：
+
+| 时期 | 系统 | 带宽 |
+|---|---|---|
+| 上世纪末～2010 | C 80波 | 4 THz |
+| 2010+ | C 96波 | 4.8 THz |
+| 2020 | Super C 120波 | 6 THz |
+| 2024+ | Super C+L 240波 | 12 THz |
+
+从80波扩展到120波，类似公路8车道变12车道；Super C+L 提供更宽的车道。
+
+- 速率相同、波道间隔相同：从传统C波段80波增加到超宽C波段120波，容量提升50%。
+- 速率相同、波道数量相同：传统C波段1000 km（200G），超宽C波段2000 km（200G），距离提升100%。
+
+
 
 <!-- page: 36 -->
 
@@ -958,11 +1057,15 @@ DWDM之密集（Dese）
 
 36
 
-![image](assets/computer-networks-031/image-053.jpeg)
 
-![image](assets/computer-networks-031/image-054.jpeg)
 
-![image](assets/computer-networks-031/image-055.jpeg)
+![必要图示](../_visuals/764ae78ffb0e395a77b055036253a2eaf313e9c2287ed41936232dc68272935e.png)
+
+海蒂·拉玛（Hedy Lamarr）肖像及历史通信专利图 Fig.1。图上可见：H. K. MARKEY ET AL，SECRET COMMUNICATION SYSTEM，Filed June 10, 1941。专利图显示多个功能框、接线、天线及机械记录机构的连接。
+
+
+
+高通专利墙（Qualcomm Patent Wall）：墙面和楼层栏板上有大量按网格陈列的专利文件，用于展示其专利积累。
 
 <!-- page: 37 -->
 
@@ -976,11 +1079,17 @@ DWDM之密集（Dese）
 
 37
 
-![image](assets/computer-networks-031/image-056.jpeg)
 
-![image](assets/computer-networks-031/image-057.jpeg)
 
-![image](assets/computer-networks-031/image-058.jpeg)
+![image](../_visuals/f716e3da6b20728bc0664ff901ae826e12b5509220ca509683127f119fa379ff.jpg)
+
+图2-26：正交频分多路复用（OFDM）。
+
+横轴为频率，纵轴为能量；子载波中心位于 $f_1,f_2,f_3,f_4,f_5$，相邻间隔为 $\Delta f$。阴影表示1个OFDM子载波（图中以 $f_3$ 为中心），其主瓣与其他子载波频谱重叠，并在其他子载波中心频率处为零。
+
+
+
+信息 → 上子载波 → 空中叠加波形 → 解调信号。各路信息 $a_1,a_2,a_3,\ldots,a_k$ 分别调制不同频率的子载波，叠加为一个复合波形传输。接收端分别提取相应子载波，经积分（$\int$）恢复 $a'_1,a'_2,a'_3,\ldots,a'_k$。图中子载波横坐标标记 0.5、1。
 
 <!-- page: 38 -->
 
@@ -1012,9 +1121,9 @@ S ∙T = 1
 
 38
 
-![image](assets/computer-networks-031/image-059.jpeg)
 
-![image](assets/computer-networks-031/image-060.jpeg)
+
+
 
 <!-- page: 39 -->
 
@@ -1043,9 +1152,14 @@ S ∙T = 1
 
 39
 
-![image](assets/computer-networks-031/image-061.jpeg)
 
-![image](assets/computer-networks-031/image-062.jpeg)
+
+
+
+American Heritage of Invention & Technology
+Hedy Lamarr — MUNITIONS INVENTOR
+
+
 
 <!-- page: 40 -->
 
@@ -1076,9 +1190,20 @@ S ∙T = 1
 结果为0，表明对方未发送
 40
 
-![image](assets/computer-networks-031/image-063.jpeg)
 
-![image](assets/computer-networks-031/image-064.png)
+
+
+
+Sender Codes（发送方码序列）、Transmitted Signal（发送信号）、Receiver Decoding（接收方解码）：
+- $A=(+1,-1,+1,-1)$
+- $B=(+1,+1,-1,-1)$
+- $C=(+1,-1,-1,+1)$
+- $S=A-B=(0,-2,+2,0)$
+- $S\times A=(0,+2,+2,0)$，$S\cdot A=4$，A sent “1”
+- $S\times B=(0,-2,-2,0)$，$S\cdot B=-4$，B sent “0”
+- $S\times C=(0,+2,-2,0)$，$S\cdot C=0$，C didn't send。
+
+
 
 <!-- page: 41 -->
 
@@ -1113,7 +1238,7 @@ D
 
 41
 
-![image](assets/computer-networks-031/image-065.jpeg)
+
 
 <!-- page: 42 -->
 
@@ -1131,7 +1256,7 @@ D
 
 42
 
-![image](assets/computer-networks-031/image-066.jpeg)
+
 
 <!-- page: 43 -->
 
@@ -1145,9 +1270,9 @@ D
 
 43
 
-![image](assets/computer-networks-031/image-067.jpeg)
 
-![image](assets/computer-networks-031/image-068.jpeg)
+
+电话网络结构：Telephone（电话）— Local loop（本地回路）— End office（端局）— Toll connecting trunk（长途连接中继线）— Toll office（长途局）— Very high bandwidth intertoll trunks（极高带宽的局间中继线）— Intermediate switching office(s)（中间交换局）— Very high bandwidth intertoll trunks — Toll office — Toll connecting trunk — End office — Local loop — Telephone。
 
 <!-- page: 44 -->
 
@@ -1155,9 +1280,9 @@ D
 
 44
 
-![image](assets/computer-networks-031/image-069.jpeg)
 
-![image](assets/computer-networks-031/image-070.jpeg)
+
+拨号网络接入结构：计算机 → 调制解调器 → 本地回路（模拟）→ 编解码器 → 端局 → 中继线（数字，光纤）→ 交换网络。上方分支经数字线路到 ISP2；下方分支经编解码器、模拟线路及调制解调器到 ISP1。上下交换节点之间也有连接。
 
 <!-- page: 45 -->
 
@@ -1179,7 +1304,7 @@ D
 
 45
 
-![image](assets/computer-networks-031/image-071.jpeg)
+
 
 <!-- page: 46 -->
 
@@ -1197,9 +1322,9 @@ C=B*log2V
 
 46
 
-![image](assets/computer-networks-031/image-072.jpeg)
 
-![image](assets/computer-networks-031/image-073.jpeg)
+
+星座图：(a) 4点，2×2方形点阵；(b) 16点，4×4方形点阵；(c) 64点，8×8方形点阵。各图坐标轴方向标记：右0°、上90°、左180°、下270°。点列均围绕两轴对称，四个象限分别有1、4、16个点。
 
 <!-- page: 47 -->
 
@@ -1223,7 +1348,7 @@ Coded Modulation).
 
 47
 
-![image](assets/computer-networks-031/image-074.jpeg)
+
 
 <!-- page: 48 -->
 
@@ -1238,9 +1363,13 @@ Coded Modulation).
 
 48
 
-![image](assets/computer-networks-031/image-075.jpeg)
 
-![image](assets/computer-networks-031/image-076.jpeg)
+
+![image](../_visuals/92c994057c9923e16005d69d0aad9ebc0bbb86128f4ca3812c6ea8a89a586897.jpg)
+
+两类星座图（b）、（c）：点阵以原点为中心呈菱形、对称分布，图（c）点阵明显比（b）密集；坐标轴标注0°、90°、180°、270°。
+
+
 
 <!-- page: 49 -->
 
@@ -1262,9 +1391,9 @@ Coded Modulation).
 
 49
 
-![image](assets/computer-networks-031/image-077.jpeg)
 
-![image](assets/computer-networks-031/image-078.jpeg)
+
+华为“真千兆”全光房间。无源光网络，多个房间使用 Wi-Fi 6；应用有8K电视、赛事直播、云游戏、VR在线教育。设备：华为星光主光猫路由一体机、华为星光从光猫路由一体机。
 
 <!-- page: 50 -->
 
@@ -1284,9 +1413,9 @@ previous one, to reduce the number of digitalized bits,
 
 50
 
-![image](assets/computer-networks-031/image-079.jpeg)
 
-![image](assets/computer-networks-031/image-080.jpeg)
+
+电话网络结构：Telephone（电话）— Local loop（本地回路）— End office（端局）— Toll connecting trunk（长途连接中继线）— Toll office（长途局）— Very high bandwidth intertoll trunks（极高带宽的局间中继线）— Intermediate switching office(s)（中间交换局）— Very high bandwidth intertoll trunks — Toll office — Toll connecting trunk — End office — Local loop — Telephone。
 
 <!-- page: 51 -->
 
@@ -1298,9 +1427,9 @@ T1的开销是怎么算的？什么是T1复用帧？
 
 51
 
-![image](assets/computer-networks-031/image-081.jpeg)
 
-![image](assets/computer-networks-031/image-082.jpeg)
+
+193比特的帧（125 μs）：第1比特是帧码，随后是信道1、信道2、信道3、信道4、…、信道24。每个采样值中每个信道有7个数据比特，第8比特用作信令。因此帧长度为 $1+24\times8=193$ 比特。
 
 <!-- page: 52 -->
 
@@ -1324,7 +1453,7 @@ Mbps.
 
 52
 
-![image](assets/computer-networks-031/image-083.jpeg)
+
 
 <!-- page: 53 -->
 
@@ -1344,7 +1473,7 @@ Mbps.
 
 53
 
-![image](assets/computer-networks-031/image-084.jpeg)
+
 
 <!-- page: 54 -->
 
@@ -1372,7 +1501,7 @@ SONET/SDH P114
 
 54
 
-![image](assets/computer-networks-031/image-085.jpeg)
+
 
 <!-- page: 55 -->
 
@@ -1388,7 +1517,7 @@ SONET P114
 
 55
 
-![image](assets/computer-networks-031/image-086.jpeg)
+
 
 <!-- page: 56 -->
 
@@ -1415,7 +1544,7 @@ SONET/SDH
 
 56
 
-![image](assets/computer-networks-031/image-087.jpeg)
+
 
 <!-- page: 57 -->
 
@@ -1425,9 +1554,13 @@ Two back-to-back SONET frames.
 
 57
 
-![image](assets/computer-networks-031/image-088.jpeg)
 
-![image](assets/computer-networks-031/image-089.jpeg)
+
+![image](../_visuals/e854c1556868fe3bc2fcb10f7c04d57f122dcfec09d6a77240a6f2e325fd7922.jpg)
+
+SONET frame（125 μsec）：每帧9行（9 Rows）、90列，其中3列为开销（3 Columns for overhead）、其余87列。图中连续两个帧的 Section overhead、Line overhead、Path overhead、SPE 使用不同灰色区分；SPE 从第一帧内部开始并跨至第二帧，箭头示出开销区域指向负荷起始位置。
+
+
 
 <!-- page: 58 -->
 
@@ -1465,7 +1598,7 @@ Two back-to-back SONET frames.
 
 58
 
-![image](assets/computer-networks-031/image-090.jpeg)
+
 
 <!-- page: 59 -->
 
@@ -1483,7 +1616,7 @@ Two back-to-back SONET frames.
 
 59
 
-![image](assets/computer-networks-031/image-091.jpeg)
+
 
 <!-- page: 60 -->
 
@@ -1501,7 +1634,7 @@ Mbps ？
 作答
 60
 
-![image](assets/computer-networks-031/image-092.jpeg)
+
 
 <!-- page: 61 -->
 
@@ -1523,7 +1656,7 @@ OC-12 参考答案
 
 61
 
-![image](assets/computer-networks-031/image-093.jpeg)
+
 
 <!-- page: 62 -->
 
@@ -1543,7 +1676,7 @@ OC-12C 用户数据的参考答案
 
 62
 
-![image](assets/computer-networks-031/image-094.jpeg)
+
 
 <!-- page: 63 -->
 
@@ -1562,9 +1695,20 @@ Synchronous Transport Modules (STM)
 
 63
 
-![image](assets/computer-networks-031/image-095.jpeg)
 
-![image](assets/computer-networks-031/image-096.jpeg)
+
+
+
+| SONET Electrical | SONET Optical | SDH Optical | Data rate (Mbps) Gross | SPE | User |
+|---|---|---|---:|---:|---:|
+| STS-1 | OC-1 |  | 51.84 | 50.112 | 49.536 |
+| STS-3 | OC-3 | STM-1 | 155.52 | 150.336 | 148.608 |
+| STS-12 | OC-12 | STM-4 | 622.08 | 601.344 | 594.432 |
+| STS-48 | OC-48 | STM-16 | 2488.32 | 2405.376 | 2377.728 |
+| STS-192 | OC-192 | STM-64 | 9953.28 | 9621.504 | 9510.912 |
+| STS-768 | OC-768 | STM-256 | 39813.12 | 38486.016 | 38043.648 |
+
+
 
 <!-- page: 64 -->
 
@@ -1582,9 +1726,13 @@ Synchronous Transport Modules (STM)
 
 64
 
-![image](assets/computer-networks-031/image-097.jpeg)
 
-![image](assets/computer-networks-031/image-098.jpeg)
+
+![image](../_visuals/37bb1b4e6837c883b2e6834540b0d79e73d65017c03ef9cc870769a17e0c1247.jpg)
+
+Figure 2-43. Timing of events in (a) circuit switching, (b) packet switching. (a) A、B、C、D之间的 Call request signal、Time spent hunting for an outgoing trunk、Call accept signal、Data；AB trunk、BC trunk、CD trunk；Time向下。(b) A、B、C、D间 Pkt 1、Pkt 2、Pkt 3 的传送，标注 Propagation delay、Queuing delay。
+
+
 
 <!-- page: 65 -->
 
@@ -1607,11 +1755,15 @@ Synchronous Transport Modules (STM)
 5G、6G
 65
 
-![image](assets/computer-networks-031/image-099.jpeg)
 
-![image](assets/computer-networks-031/image-100.jpeg)
 
-![image](assets/computer-networks-031/image-101.jpeg)
+三组七小区频率复用簇：每组由一个中心六边形A与六个邻接六边形组成；从正上方顺时针排列B、C、D、E、F、G（C右上、D右下、E正下、F左下、G左上）。三组中心A分别位于左侧中部、右侧上部、右侧下部（下组中心在上组中心的左下方）；簇的各外侧六边形紧邻形成蜂窝拼接，三组采用同样字母和方向。
+
+![image](../_visuals/b152690481ca41bdb48b29869c0f129feed18e706b5dc07b3eb98225809010f9.jpg)
+
+蜂窝结构的小区细分：三个相邻中央六边形小区进一步划分为大量更小六边形小区，周边仍为较大六边形小区。
+
+
 
 <!-- page: 66 -->
 
@@ -1627,13 +1779,18 @@ Synchronous Transport Modules (STM)
 
 66
 
-![image](assets/computer-networks-031/image-102.jpeg)
 
-![image](assets/computer-networks-031/image-103.jpeg)
 
-![image](assets/computer-networks-031/image-104.jpeg)
+MIMO：m Transmit antennas、N Recieve antennas（原图拼写）。发送天线标为 $1,2,\ldots,m$；接收端标为 $1,2,\ldots$（图中末端写 m）。每根发送天线到各接收天线有不同信道系数，图中标有 $h_{11},h_{12},h_{21},h_{22},h_{1m},h_{n1},h_{nm}$。即多个发送与接收天线之间构成多输入多输出信道矩阵。
 
-![image](assets/computer-networks-031/image-105.jpeg)
+
+
+Massive MIMO：基站用多条定向无线链路连接三个终端。
+字幕：我们用先进算法来收集无线传输数据。
+
+
+
+Wi-Fi 5 SU-MIMO 与 Wi-Fi 6 MU-MIMO 对照：左侧 Wi-Fi 5 SU-MIMO 用多车道汇入单车道表示一次服务单个用户；右侧 Wi-Fi 6 MU-MIMO 用多车道同时通行表示多个用户并行服务。
 
 <!-- page: 67 -->
 
@@ -1645,11 +1802,27 @@ Synchronous Transport Modules (STM)
 
 67
 
-![image](assets/computer-networks-031/image-106.jpeg)
 
-![image](assets/computer-networks-031/image-107.jpeg)
 
-![image](assets/computer-networks-031/image-108.jpeg)
+HFC网络结构：头端通过高带宽光纤中继线连接交换机和多个光纤节点；光纤节点经同轴电缆向多户住宅分配网络，每户通过接头接入同轴电缆。图中标记：交换机、头端、高带宽光纤中继线、光纤、光纤节点、同轴电缆、住宅、接头。
+
+
+
+有线电视网络频谱分配（图中横坐标为频率，右端标注750 M，末尾被裁截）：
+
+| 频率范围 | 用途 |
+|---|---|
+| 0–5 | 未标注 |
+| 5–42 | 上行流数据 |
+| 42–54 | 未标注（间隔） |
+| 54–88 | 电视 |
+| 88–108 | 调频 |
+| 108–550 | 电视 |
+| 550–750 | 下行流数据 |
+
+下方曲线标注上行流频率（低频区）、下行流频率（高频区）。
+
+
 
 <!-- page: 68 -->
 
@@ -1659,9 +1832,16 @@ Synchronous Transport Modules (STM)
 
 68
 
-![image](assets/computer-networks-031/image-109.jpeg)
 
-![image](assets/computer-networks-031/image-110.jpeg)
+
+
+
+ISP — 光纤 — 头端 — 同轴电缆 — 调制解调器。
+- 下行信道无竞争：使用 QAM-64 的 27Mb/s 和184字节的有效载荷。
+- 上行信道有竞争：使用 QPSK 的9Mb/s 和8字节的迷你槽。
+- 图中下行数据包由头端向调制解调器发送，上行数据包方向相反。
+
+
 
 <!-- page: 69 -->
 
@@ -1683,11 +1863,32 @@ Synchronous Transport Modules (STM)
 
 69
 
-![image](assets/computer-networks-031/image-111.jpeg)
 
-![image](assets/computer-networks-031/image-112.jpeg)
 
-![image](assets/computer-networks-031/image-113.jpeg)
+
+
+| 类型 | 高度/km（图示） | 延迟/mm（原图标注，通常应为 ms） | 需要的卫星数 |
+|---|---|---:|---:|
+| GEO | 约35,000 | 270 | 3 |
+| MEO | 约5,000–15,000 | 35～85 | 10 |
+| LEO | 低于5,000，图示近地 | 1～7 | 50 |
+
+图中还标记了上范艾伦辐射带（约15,000–20,000 km）及下范艾伦辐射带（约0–5,000 km）。
+
+
+
+
+
+| COUNTRY | UNASSIGNED | PAYLOAD | ROCKET BODY | DEBRIS | TOTAL |
+|---|---:|---:|---:|---:|---:|
+| ALL (ALL) | 355 | 10415 | 2338 | 13916 | 27024 |
+| UNITED STATES OF AMERICA (US) | 15 | 5788 | 745 | 4404 | 10952 |
+| COMMONWEALTH OF INDEPENDENT STATES (CIS) | 21 | 1566 | 1053 | 4800 | 7440 |
+| PEOPLES REPUBLIC OF CHINA (PRC) | 189 | 613 | 219 | 4146 | 5167 |
+
+原图红箭头分别标注后三行 PAYLOAD（5788、1566、613）。
+
+
 
 <!-- page: 70 -->
 
@@ -1707,7 +1908,7 @@ Synchronous Transport Modules (STM)
 
 70
 
-![image](assets/computer-networks-031/image-114.jpeg)
+
 
 <!-- page: 71 -->
 
@@ -1735,9 +1936,9 @@ Synchronous Transport Modules (STM)
 
 71
 
-![image](assets/computer-networks-031/image-115.jpeg)
 
-![image](assets/computer-networks-031/image-116.jpeg)
+
+光纤示例：人物手持细而可弯曲、形成小环状的光纤，展示其外观。
 
 <!-- page: 72 -->
 
@@ -1750,9 +1951,18 @@ Synchronous Transport Modules (STM)
 2023/6/19
 72
 
-![image](assets/computer-networks-031/image-117.jpeg)
 
-![image](assets/computer-networks-031/image-118.jpeg)
+
+
+
+**多选题 2分**
+No.5 集线器逐渐消失的主要原因是什么？（多选）
+A. 交换机越来越便宜
+B. 增大了冲突域，降低了网络性能
+C. 减少了冲突
+D. 减少了用户数量
+
+
 
 <!-- page: 73 -->
 
@@ -1784,7 +1994,7 @@ D
 提交
 73
 
-![image](assets/computer-networks-031/image-119.jpeg)
+
 
 <!-- page: 74 -->
 
@@ -1802,7 +2012,7 @@ D
 
 74
 
-![image](assets/computer-networks-031/image-120.jpeg)
+
 
 <!-- page: 75 -->
 
@@ -1832,7 +2042,7 @@ D
 提交
 75
 
-![image](assets/computer-networks-031/image-121.jpeg)
+
 
 <!-- page: 76 -->
 
@@ -1840,6 +2050,6 @@ D
 
 76
 
-![image](assets/computer-networks-031/image-122.jpeg)
 
-![image](assets/computer-networks-031/image-123.jpeg)
+
+

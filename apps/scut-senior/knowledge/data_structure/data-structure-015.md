@@ -10,7 +10,7 @@ locator_type: none
 
 # 2016数据结构试卷B及答案
 
-**![image](assets/data-structure-015/image-001.png)诚信应考,考试作弊将带来严重后果！**
+**□诚信应考,考试作弊将带来严重后果！**
 
 **华南理工大学期末考试**
 
@@ -122,7 +122,7 @@ sum++;
 
 (15)  For the following graph, one of results of Depth-first traversal is: (  C   )
 
-![image](assets/data-structure-015/image-006.png)
+无向图：V={a,b,c,d,e,f,g,h,i}，E={(a,b),(a,c),(a,i),(b,d),(b,i),(c,g),(d,e),(g,i),(g,h),(h,f)}。
 
 A. acbdieghf   B. abighfcde   C. abdeigchf   D. abcdefghi
 
@@ -172,17 +172,32 @@ Initial：  [265 301 751 129 937 863 742 694 076 438]
 
 2)  then  delete  42  from  the  result heap of 1)；
 
-![formula-object](assets/data-structure-015/image-007.png)
+
+
+最大堆的二叉树结构：`42(35(25(8,12),22(18,∅)),20(15,16))`。
+层序：42, 35, 20, 25, 22, 15, 16, 8, 12, 18。
+
+
 
 Answer:
 
 1）
 
-![formula-object](assets/data-structure-015/image-008.png)
+
+
+最大堆的二叉树结构：`42(38(25(8,12),35(18,22)),20(15,16))`。
+层序：42, 38, 20, 25, 35, 15, 16, 8, 12, 18, 22。
+
+
 
 2）
 
-![formula-object](assets/data-structure-015/image-009.png)
+
+
+最大堆的二叉树结构：`38(35(25(8,12),22(18,∅)),20(15,16))`。
+层序：38, 35, 20, 25, 22, 15, 16, 8, 12, 18。
+
+
 
 6.  Please give the  Huffman  codes for the letters of the following table, draw pictures to show how to  obtain  the  Huffman  tree step by step, and compute the expected bit-length per letter.  What’s  the advantage of  Huffman  code scheme.    (8  scores)
 
@@ -198,13 +213,13 @@ $$
 
 2）expected bit-length
 
-![image](assets/data-structure-015/image-011.png)
+$$[(6+11)\times5+17\times4+(34+17+22)\times3+(70+55)\times2]\div222\approx2.8$$
 
 3）advantage
 
 Huffman  code scheme saves text length in most cases.
 
-7.  Given a hash table of size 11, assume that ![image](assets/data-structure-015/image-012.png)![image](assets/data-structure-015/image-013.png) and  ![image](assets/data-structure-015/image-014.png)![image](assets/data-structure-015/image-015.png)![image](assets/data-structure-015/image-016.png) are  two hash functions, where  $H_1$ is  used to get home position  and  $H_2$ is  used to  resolve  collision  for method double hashing. Please  insert keys  9,  17,  63,  55,  22,  27,  88,  41  into the hash table  in order.      (10  scores)
+7.  Given a hash table of size 11, assume that $$H_1(k)=(2k+1)\bmod11$$$$H_1(k)=(2k+1)\bmod11$$ and  $$H_2(k)=(3k\bmod10)+1$$$$H_2(k)=(3k\bmod10)+1$$$$H_2(k)=3k\bmod10+1$$ are  two hash functions, where  $H_1$ is  used to get home position  and  $H_2$ is  used to  resolve  collision  for method double hashing. Please  insert keys  9,  17,  63,  55,  22,  27,  88,  41  into the hash table  in order.      (10  scores)
 
 Answer:
 
@@ -224,21 +239,88 @@ H1(41)=6, H2(41)=4      (6+1*4)%11= 10    so  41  enters 10(pass by  6)
 
 8.  Please insert  18，58，8  into  the  following  2-3 tree. Inserting a key,  draw  a  picture for the  resulted 2-3 tree. Thus  you should draw 3 pictures. (10  scores)
 
-![formula-object](assets/data-structure-015/image-019.png)
+
+
+B树（节点内为关键字列表，子树按从左到右顺序）：
+```text
+[30]
+├─ [15]
+│  ├─ [5,9]
+│  └─ [20,26]
+└─ [38,60]
+   ├─ [35]
+   ├─ [45,55]
+   └─ [78]
+```
+
+
 
 Answer:
 
 1）
 
-![formula-object](assets/data-structure-015/image-020.png)
+
+
+B树：
+```text
+[30]
+├─ [15,20]
+│  ├─ [5,9]
+│  ├─ [18]
+│  └─ [26]
+└─ [38,60]
+   ├─ [35]
+   ├─ [45,55]
+   └─ [78]
+```
+
+
 
 2）
 
-![formula-object](assets/data-structure-015/image-021.png)
+
+
+B树：
+```text
+[30,55]
+├─ [15,20]
+│  ├─ [5,9]
+│  ├─ [18]
+│  └─ [26]
+├─ [38]
+│  ├─ [35]
+│  └─ [45]
+└─ [60]
+   ├─ [58]
+   └─ [78]
+```
+
+
 
 3）
 
-![formula-object](assets/data-structure-015/image-022.png)
+
+
+B树：
+```text
+[30]
+├─ [15]
+│  ├─ [8]
+│  │  ├─ [5]
+│  │  └─ [9]
+│  └─ [20]
+│     ├─ [18]
+│     └─ [26]
+└─ [55]
+   ├─ [38]
+   │  ├─ [35]
+   │  └─ [45]
+   └─ [60]
+      ├─ [58]
+      └─ [78]
+```
+
+
 
 9.  Complete the insert, remove functions of the Link-based List class.  (6  scores)
 

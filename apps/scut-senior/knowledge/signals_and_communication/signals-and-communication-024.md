@@ -26,7 +26,11 @@ locator_type: slide
     -- 多用户共享：不同用户采用正交跳频图案（如蓝牙的79个信道），避免冲突，提升频谱利用率。
     -- 低功率密度：信号能量分散在宽频带内，符合法规（如FCC Part 15），降低对其他设备的干扰。
 
-![image](assets/signals-and-communication-024/image-001.png)
+![image](../_visuals/43ecc5f527c8abef98e477115518d8ae46cd20bf14ae72552de439377cb955b1.png)
+
+信号频谱图（时频图）实例：蓝色低能量背景上分布红黄高能量条带和多条谐波，时间沿横轴；末尾谐波下降，实际信号结构保留原图。
+
+
 
 <!-- slide: 3 -->
 
@@ -35,7 +39,7 @@ locator_type: slide
      -- 军事通信：如美军JTIDS系统，通过加密跳频图案抵御电子战干扰。
      -- 早期Wi-Fi（802.11）：已逐步被DSSS（直接序列扩频）和OFDM取代，但仍在特定场景使用。
 
-![image](assets/signals-and-communication-024/image-002.png)
+无线音频与智能音箱应用示例：Xiaomi、Redmi 多款扬声器，中央手机显示播放与音效控制界面。
 
 <!-- slide: 4 -->
 

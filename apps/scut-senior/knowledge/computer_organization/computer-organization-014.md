@@ -150,7 +150,7 @@ D    与存数指令有关的控制相关
 
 2  画出DMA传送数据流程图。
 
-![image](assets/computer-organization-014/image-001.png)
+DMA请求→DMA响应→发送内存地址→传送一个字数据→检测传送是否结束？若是，DMA结束；若否，修改地址指针和字计数器，返回发送内存地址，重复传送。
 
 四、分析题（12分）
 
@@ -160,7 +160,16 @@ D    与存数指令有关的控制相关
 
 ②    并行进位方式
 
-![image](assets/computer-organization-014/image-002.jpeg)五、计算题（10分）
+
+
+4位加法器由4个FA全加器串联（每位输入 A_i、B_i，输出 S_i，进位从低位传向高位）。
+$$C_i=A_iB_i+A_iC_{i-1}+B_iC_{i-1}=A_iB_i+(A_i+B_i)C_{i-1}=A_iB_i+(A_i\oplus B_i)C_{i-1}.$$
+令 $G_i=A_iB_i$，$P_i=A_i\oplus B_i$（$A_i+B_i$也对），i=1,2,3,4。
+（1）串行进位：$C_1=G_1+P_1C_0$，$C_2=G_2+P_2C_1$，$C_3=G_3+P_3C_2$，$C_4=G_4+P_4C_3$。
+（2）并行进位：
+$$\begin{aligned}C_1&=G_1+P_1C_0,\\C_2&=G_2+P_2G_1+P_2P_1C_0,\\C_3&=G_3+P_3G_2+P_3P_2G_1+P_3P_2P_1C_0,\\C_4&=G_4+P_4G_3+P_4P_3G_2+P_4P_3P_2G_1+P_4P_3P_2P_1C_0.\end{aligned}$$
+
+五、计算题（10分）
 
 某计算机系统的内存储器又cache和主存构成，cache的存储周期为30ns，主存的存取周期为150ns。已知在一段给定的时间内，CPU共访问内存5000次，其中400次访问主存。问：
 
@@ -214,4 +223,8 @@ DR0,G,IRi
 
 ③    执行同一个ADD指令，第②种情况下机器速度提高多少倍？  (6-5)/6=1/6
 
-![image](assets/computer-organization-014/image-003.png)
+![image](../_visuals/37400a10de84e6316ad87be106708d5a37e57a2415097ae82f83bf928c3f6258.png)
+
+图2：上方A总线、下方B总线；IR（IRi、IRo）、PC（PCi、PCo）、AR（ARi）向存储器M送地址，M受R/反W控制，与DR（DRi、DRo）双向相连；R0～R3分别具有Ri、Ro控制端；X、Y作为ALU输入暂存器（Xi、Yi），ALU具有加、减、ALUo等控制信号，右侧另有G控制端及反馈路径。
+
+

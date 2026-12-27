@@ -62,15 +62,15 @@ $$
 
 **三、（15分）**
 
-设![image](assets/probability-theory-011/image-004.png)、![image](assets/probability-theory-011/image-005.png)为两个随机事件,  且![image](assets/probability-theory-011/image-006.png),令
+设$A$、$B$为两个随机事件,  且$P(A)=\frac14,\ P(B\mid A)=\frac13,\ P(A\mid B)=\frac12$,令
 
-![image](assets/probability-theory-011/image-007.png)
+$X=\begin{cases}1,&\text{当A发生}\\0,&\text{当A不发生}\end{cases},\quad Y=\begin{cases}1,&\text{当B发生}\\0,&\text{当B不发生}\end{cases}$
 
-求:(1)二维随机变量![image](assets/probability-theory-011/image-008.png)的概率分布;
+求:(1)二维随机变量$(X,Y)$的概率分布;
 
-(2)![image](assets/probability-theory-011/image-009.png)和![image](assets/probability-theory-011/image-010.png)的相关系数![image](assets/probability-theory-011/image-011.png);
+(2)$X$和$Y$的相关系数$\rho_{XY}$;
 
-(3) ![image](assets/probability-theory-011/image-012.png)的概率分布.
+(3) $Z=X^2+Y^2$的概率分布.
 
 **四、**(10分)设$P\left \{ {Y>X}\right \}$，且相互独立$P\left \{ {Y>X}\right \}$，
 
@@ -79,7 +79,7 @@ $$
 
 1. U,V的相关系数$P\left \{ {Y>X}\right \}$；
 
-**五、（13）**从学校乘汽车到火车站的途中有3个交通岗，假设在各个交通岗遇到红灯的事件是相互独立的，并且概率都是2/5.  设![image](assets/probability-theory-011/image-013.png)为途中遇到红灯的次数，求![image](assets/probability-theory-011/image-014.png)的分布列、分布函数、数学期望和方差.
+**五、（13）**从学校乘汽车到火车站的途中有3个交通岗，假设在各个交通岗遇到红灯的事件是相互独立的，并且概率都是2/5.  设$X$为途中遇到红灯的次数，求$X$的分布列、分布函数、数学期望和方差.
 
 **六、（10分）**某校有1000名学生,每人以80%的概率去图书馆自习,问图书馆至少应设多少个座位,才能以99%的概率保证去上自习的同学都有座位坐?
 

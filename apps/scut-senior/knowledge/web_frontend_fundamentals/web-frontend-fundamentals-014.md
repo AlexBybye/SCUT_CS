@@ -85,14 +85,45 @@ locator_type: slide
 ## CSS 类选择器（class selector）
 
 - 为拥有任何类为special 的元素 或者 类为shout 的p 元素应用相应的样式规则
-![image](assets/web-frontend-fundamentals-014/image-001.png)
+
+
+```css
+.special {
+  background-color: yellow;
+  font-weight: bold;
+}
+p.shout {
+  color: red;
+  font-family: cursive;
+}
+```
+Output:
+- Spatula City! Spatula City!（红色）
+- See our spectacular spatula specials!（黄色背景、粗体）
+- Today only: satisfaction guaranteed.（黄色背景、粗体）
+
+
 
 <!-- slide: 8 -->
 
 ## 多重类属性
 
 - 一个元素可以拥有多个类属性 (用空格分隔开)
-![image](assets/web-frontend-fundamentals-014/image-002.png)
+
+
+```html
+<h2 class="shout">Spatula City!  Spatula City!</h2>
+<p class="special">See our spectacular spatula specials!</p>
+<p class="special shout">Satisfaction guaranteed.</p>
+<p class="shout">We'll beat any advertised price!</p>
+```
+Output:
+- Spatula City! Spatula City!（默认黑色粗体标题）
+- See our spectacular spatula specials!（黄色背景、黑色粗体）
+- Satisfaction guaranteed.（黄色背景、红色粗体）
+- We'll beat any advertised price!（红色）
+
+
 
 <!-- slide: 9 -->
 
@@ -109,7 +140,16 @@ locator_type: slide
 | :first-line | 向元素中的文本的第一行添加样式 |
 | :first-child | 向元素的第一个子元素添加样式 |
 
-![image](assets/web-frontend-fundamentals-014/image-003.png)
+
+
+```css
+a:link    { color: #FF0000; }      /* unvisited link */
+a:visited { color: #00FF00; }      /* visited link */
+a:hover   { color: #FF00FF; }      /* mouse over link */
+```
+Output: Buy early, buy often!（带下划线的链接）。
+
+
 
 <!-- slide: 10 -->
 
@@ -125,7 +165,19 @@ locator_type: slide
 
 - 为了对网页中的单个元素 , 组元素, 文本区域 添加样式
 - 为了创造跟复杂的网页布局 (后来)
-![image](assets/web-frontend-fundamentals-014/image-004.jpg)
+
+
+示例页面在 Mozilla Firefox 中打开，`Web 2.0 Programming`。大块浅绿色主区域左侧浮动黄色 News 卡片（Homework 1 Assigned!；Course Selection is end!，重复三次）；中间为 **SE-805 Web 2.0 Programming**。右侧独立青色黑边框 Course Resources：Lecture Notes、Labs、Homeworks、Reference Books（蓝色链接）。章标题白字蓝底，图片在正文右侧浮动，正文环绕图片与新闻栏。
+
+Welcome to the SE-805 course - Web 2.0 Programming. This course is for sophomore or junior students of Software School of SYSU.
+
+### Chapter 1 Internet and WWW
+We created the same Web working environment for each participant in both sessions, including a computer with a 19 screen with the following software installed: Windows XP Professional, Firefox with MB, Microsoft Instant Messenger (MIM), and Windows Office 2003. We instructed the participants that they could use any available tools to assist them in their tasks, including pen and paper (provided). On June 29, a week before the beginning of the first session, we held a 20 minute training session of the MB for the participants in G2 and G3 according to their different configurations (with or without MT support) and asked them to practice using the MB during the following week. They reported their tasks created in MB in their practices, G2 (=4.47, =.79), G3 (=4.02, =.47). First Session In the first session, all participants were required to complete 5 tasks, and the manager (experimenter) launched these tasks one by one at 10 minute intervals by sending MIM group messages and delivering the required documents to all participants. All these tasks had been completed by the researchers in a pilot study to estimate the time needed for each task. The results showed that about 142 minutes were required to complete all tasks, which means that the participants were not likely to finish all of these tasks in a single experiment session. It is worth emphasizing here that although we asked participants to resume and complete these tasks in the second session, we did not inform them of this until the start of the second session.
+
+### Chapter 2 Basic HTML & CSS
+We created the same Web working environment for each participant in both sessions, including a computer with a 19 screen with the following software installed: Windows XP Professional, Firefox with MB, Microsoft Instant Messenger (MIM), and Windows Office 2003. We instructed the participants that they could use any available tools to assist them in their tasks, including pen and paper (provided). On June 29, a week before the beginning of the first session, we held a 20 minute training session of the MB for the participants in G2 and G3 according to their different configurations (with or without MT support) and asked them to practice using the MB during the following…（截图下缘截断）。附图微小字幕不可辨。
+
+
 
 <!-- slide: 12 -->
 
@@ -133,7 +185,19 @@ locator_type: slide
 
 - 一个用来指示网页中某个逻辑区域的标签
 - 默认没有显示外观，但你可以为其添加样式
-![image](assets/web-frontend-fundamentals-014/image-005.png)
+
+
+a section or division of your HTML page (block)
+```html
+<div class="shout">
+  <h2>Spatula City!  Spatula City!</h2>
+  <p class="special">See our spectacular spatula specials!</p>
+  <p>We'll beat any advertised price!</p>
+</div>
+```
+Output：标题、段落均红色；第二行黄色背景、粗体；标题粗体。
+
+
 
 <!-- slide: 13 -->
 
@@ -144,7 +208,17 @@ locator_type: slide
 - 可是, 我们何时要使用<div>, <span>, 何时使用<p>, <h1>呢?
 - div占用的位置是一行。
 - span占用的是内容有多宽就占用多宽的空间距离。
-![image](assets/web-frontend-fundamentals-014/image-006.png)
+
+
+an inline element used purely as a range for applying styles
+```html
+<h2>Spatula City!  Spatula City!</h2>
+<p>See our <span class="special">spectacular</span> spatula specials!</p>
+<p>We'll beat <span class="shout">any advertised price</span>!</p>
+```
+Output：Spatula City! Spatula City!（黑色粗体标题）；See our **spectacular** spatula specials!（spectacular 黄色背景、粗体）；We'll beat any advertised price!（any advertised price 红色）。
+
+
 
 <!-- slide: 14 -->
 
@@ -165,13 +239,48 @@ locator_type: slide
 
 ## 上下文选择器 示例
 
-![image](assets/web-frontend-fundamentals-014/image-007.png)
+
+
+```html
+<p>Shop at <strong>Hardwick's Hardware</strong>...</p>
+<ul>
+  <li>The <strong>best</strong> prices in town!</li>
+  <li>Act while supplies last!</li>
+</ul>
+```
+```css
+li strong { text-decoration: underline; }
+```
+Output：Shop at **Hardwick's Hardware**...
+- The **best** prices in town!（best 加下划线）
+- Act while supplies last!
+
+
 
 <!-- slide: 16 -->
 
 ## 更多复合示例
 
-![image](assets/web-frontend-fundamentals-014/image-008.png)
+
+
+```html
+<div id="ad">
+  <p>Shop at <strong>Hardwick's Hardware</strong>...</p>
+  <ul>
+    <li class="important">The <strong>best</strong>
+    prices in town!</li>
+    <li>Act <strong>while supplies last!</strong></li>
+  </ul>
+</div>
+```
+```css
+#ad li.important strong { text-decoration: underline; }
+```
+Output：Shop at **Hardwick's Hardware**...
+- The **best** prices in town!（best 加下划线）
+- Act **while supplies last!**（粗体无下划线）
+
+
 
 <!-- slide: 17 -->
 
@@ -195,7 +304,22 @@ locator_type: slide
 - 忽略伪元素.
 - 当两个样式规则拥有同样的特征值，后一个出现的起作用
 - 最后，带有!important  的样式规则拥有最高优先级
-![image](assets/web-frontend-fundamentals-014/image-009.png)
+
+
+```css
+body {
+    font-size: 24px;
+}
+p {
+    background: lightblue !important;
+}
+p {
+    background: none;
+}
+```
+The !important rule takes precedence.
+
+
 
 <!-- slide: 19 -->
 
@@ -237,7 +361,7 @@ locator_type: slide
 
 ## CSS 的盒子模型
 
-![image](assets/web-frontend-fundamentals-014/image-010.png)
+CSS box model：从外到内为 Margin（外边距）、Border（边框）、Padding（内边距）及 Content container（内容容器）。Width 与 Height 为内层内容区的宽、高；Margin 介于外侧虚线与边框之间；Padding 介于边框与内容容器的边界（Boundary of content container）之间。
 - 为了方便布局, 每个元素包括:
   - 该元素的实际内容
   - 环绕元素的边框
@@ -249,25 +373,49 @@ locator_type: slide
 
 ## 文档浮动– 块元素
 
-![image](assets/web-frontend-fundamentals-014/image-011.png)
+块级元素示意：浏览器窗口内有六个依次纵向排列的、等宽矩形块，分别为 `h1`、`h2`、`p`、`h2`、`p`、`p`。每个块独占一行，段落块比标题块高。
 
 <!-- slide: 24 -->
 
 ## 文档浮动– 内联元素
 
-![image](assets/web-frontend-fundamentals-014/image-012.png)
+行内元素示意：浏览器窗口中的一个 `p` 块内，第一行依次是 `text`、`em`、`text`，第二行依次是 `text`、`a`、`text`。每个行内元素仅占自身内容宽度，在行中水平排列并随可用宽度换行。
 
 <!-- slide: 25 -->
 
 ## 文档浮动– 更大的示例
 
-![image](assets/web-frontend-fundamentals-014/image-013.png)
+
+
+浏览器页面中从上到下排列四个块：
+- h1：第一行 text；第二行 text。
+- h2：text。
+- p：第一行 text、em、text；第二行 text、a、text。
+- p：第一行 text、img；第二行 text、a。
+每个块及内部元素各有自己的矩形边界。
+
+
 
 <!-- slide: 26 -->
 
 ## CSS 边框的属性
 
-![image](assets/web-frontend-fundamentals-014/image-014.png)
+
+
+```css
+h2 { border: 5px solid red; }
+```
+输出：“This is a heading.”（红色5px实线边框）。
+
+| property | description |
+|---|---|
+| border | thickness/style/size of border on all 4 sides |
+
+- thickness（厚度）：以 px、pt、em 或 thin、medium、thick 指定。
+- style（样式）：none、hidden、dotted、dashed、double、groove、inset、outset、ridge、solid。
+- color：指定方式同前面的文字和背景色。
+
+
 
 <!-- slide: 27 -->
 
@@ -286,7 +434,18 @@ locator_type: slide
 
 - 边框的每个方向上的属性都可以单独设置
 - 如果你省略一些属性设置，它们将被设置为默认值 (例如上面例子中的 border-bottom-width)
-![image](assets/web-frontend-fundamentals-014/image-015.png)
+
+
+```css
+h2 {
+    border-left: thick dotted #CC0088;
+    border-bottom-color: rgb(0, 128, 128);
+    border-bottom-style: double;
+}
+```
+输出：This is a heading. 左侧为厚紫红色点线，下侧为青绿色双线。
+
+
 
 <!-- slide: 29 -->
 
@@ -305,7 +464,18 @@ locator_type: slide
 
 ## 内边距 例子 1
 
-![image](assets/web-frontend-fundamentals-014/image-016.png)
+
+
+```css
+p { padding: 20px; border: 3px solid black; }
+h2 { padding: 0px; background-color: yellow; }
+```
+输出：
+- This is the first paragraph：3px黑框，20px内边距。
+- This is the second paragraph：同上。
+- This is a heading：黄色背景，0px内边距。
+
+
 
 <!-- slide: 31 -->
 
@@ -313,7 +483,19 @@ locator_type: slide
 
 - 每个方向上的内边距都可以被单独设置
 - 要注意的是内边距的背景色跟其所在元素的背景色相同
-![image](assets/web-frontend-fundamentals-014/image-017.png)
+
+
+```css
+p {
+    padding-left: 200px; padding-top: 30px;
+    background-color: fuchsia;
+}
+```
+输出：两段各自为fuchsia背景，文字距左边200px、上边30px。
+This is the first paragraph
+This is the second paragraph
+
+
 
 <!-- slide: 32 -->
 
@@ -333,14 +515,38 @@ locator_type: slide
 ## 外边距 例子1
 
 - 注意到外边距总是透明的(它们不包含所在元素的背景色。)
-![image](assets/web-frontend-fundamentals-014/image-018.png)
+
+
+```css
+p {
+    margin: 50px;
+    background-color: fuchsia;
+}
+```
+输出：两段各自背景fuchsia，背景色区域外保留50px外边距：
+This is the first paragraph
+This is the second paragraph
+
+
 
 <!-- slide: 34 -->
 
 ## 外边距 例子2
 
 - 每个方向上的外边距可被单独设置
-![image](assets/web-frontend-fundamentals-014/image-019.png)
+
+
+```css
+p {
+    margin-left: 8em;
+    background-color: fuchsia;
+}
+```
+输出：两段粉紫色背景左边缘距离容器8em：
+This is the first paragraph
+This is the second paragraph
+
+
 
 <!-- slide: 35 -->
 
@@ -351,7 +557,15 @@ locator_type: slide
 | width, height | 设置元素的宽度跟高度<br>(仅对块元素) |
 | max-width, max-height, min-width, min-height | 设置元素的最大/最小 尺寸 |
 
-![image](assets/web-frontend-fundamentals-014/image-020.png)
+
+
+```css
+p { width: 350px; background-color: yellow; }
+h2 { width: 50%; background-color: aqua; }
+```
+输出：宽350px、黄色背景的段落“This paragraph uses the first style above.”；父容器宽度50%、aqua背景的标题“An h2 heading”。
+
+
 
 <!-- slide: 36 -->
 
@@ -360,7 +574,19 @@ locator_type: slide
 - 如果宽度(width) 被设定，效果会较好 (否则, 可能出现占据整个网页宽度的情况)
 - 在块元素内设置内联元素的中央对齐，
 - 使用：  text-align: center
-![image](assets/web-frontend-fundamentals-014/image-021.png)
+
+
+```css
+p {
+    margin-left: auto;
+    margin-right: auto;
+    width: 750px;
+}
+```
+输出：固定宽750px、左右自动外边距实现居中。
+Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+
 
 <!-- slide: 37 -->
 
@@ -387,7 +613,23 @@ locator_type: slide
 - 完成我们这次课程的例子
   - 原始例子可从这里下载
   - 最后效果应该如下所示:
-![image](assets/web-frontend-fundamentals-014/image-022.png)
+
+
+示例网页：深蓝色背景，顶部左侧站点名称 programme（design by CSS Templates），右侧导航 Home、Blog、Photos、About、Links、Contact。左侧白色主内容区、右侧深蓝侧栏 CATEGORIES（Leture Notes、Labs、Homeworks）。
+
+**Welcome to Programme**
+
+This is Programme, a free, fully standards-compliant CSS template designed by FreeCssTemplates for CSS Templates. This free template is released under a Creative Commons Attribution 3.0 license, so you're pretty much free to do whatever you want with it (even use it commercially) provided you keep the links in the footer intact. Aside from that, have fun with it :)
+
+Sed lacus. Donec lectus. Nullam pretium nibh ut turpis. Nam bibendum. In nulla tortor, elementum ipsum. Proin imperdiet est. Phasellus dapibus semper urna. Pellentesque ornare, orci in felis. Donec ut ante. In id eros. Suspendisse lacus turpis, cursus egestas at sem.
+
+July 07, 2010 Posted by Someone — Read More | Comments
+
+**Lorem ipsum sed aliquam**
+
+Sed lacus. Donec lectus. Nullam pretium nibh ut turpis. Nam bibendum. In nulla tortor, elementum vel, tempor at, varius non, purus. Mauris vitae nisl nec metus placerat consectetuer. Donec ipsum. Proin imperdiet est. Phasellus dapibus semper urna. Pellentesque ornare, orci in consectetuer hendrerit, urna elit eleifend nunc, ut consectetuer nisl felis ac diam. Etiam non felis. Donec ut ante. In id eros. Suspendisse lacus turpis, cursus egestas at sem. Mauris quam enim, molestie in, rhoncus ut, lobortis a, est.
+
+
 
 <!-- slide: 39 -->
 
@@ -404,5 +646,14 @@ locator_type: slide
 
 <!-- slide: 40 -->
 
-![image](assets/web-frontend-fundamentals-014/image-023.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - Thank you!

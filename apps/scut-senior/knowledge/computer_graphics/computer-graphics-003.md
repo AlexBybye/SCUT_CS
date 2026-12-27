@@ -18,7 +18,7 @@ locator_type: page
 Email: chhxian@scut.edu.cn
 华南理工大学计算机科学与工程学院
 
-![image](assets/computer-graphics-003/image-001.png)
+
 
 <!-- page: 2 -->
 
@@ -31,9 +31,9 @@ Email: chhxian@scut.edu.cn
 • 办公室：B3-202-2
 • 课程QQ群（见二维码）
 
-![image](assets/computer-graphics-003/image-002.png)
 
-![image](assets/computer-graphics-003/image-003.png)
+
+课程QQ交流群：2025计算机图形学@SCUT；群号：134660465。
 
 <!-- page: 3 -->
 
@@ -86,7 +86,7 @@ Email: chhxian@scut.edu.cn
 
 5
 
-![image](assets/computer-graphics-003/image-004.jpeg)
+
 
 <!-- page: 6 -->
 
@@ -143,7 +143,7 @@ Email: chhxian@scut.edu.cn
 
 7
 
-![image](assets/computer-graphics-003/image-005.jpeg)
+实际光照示例：室外走廊的暖色壁灯照亮墙壁、地面和天花板，邻近表面亮度随光源位置变化。
 
 <!-- page: 8 -->
 
@@ -173,7 +173,7 @@ properties)
 
 8
 
-![image](assets/computer-graphics-003/image-006.jpeg)
+室内光照示例：灯光及窗户透入的光与物体材质共同决定家具、地面和墙面的综合色彩与明暗。
 
 <!-- page: 9 -->
 
@@ -190,9 +190,9 @@ properties)
 
 9
 
-![image](assets/computer-graphics-003/image-007.jpeg)
+镜面反射材质示例：由许多三角形平面构成的球体，各平面因朝向不同，反射出不同颜色及强度的高光。
 
-![image](assets/computer-graphics-003/image-008.jpeg)
+漫反射材质示例：未抛光木块表面反射较柔和，表面朝向不同时亮度有变化，并保留材料自身纹理和颜色。
 
 <!-- page: 10 -->
 
@@ -216,7 +216,11 @@ properties)
 
 10
 
-![image](assets/computer-graphics-003/image-009.jpeg)
+![image](../_visuals/2c31d21771ba1bbfb11db74c2db80e9a8cdeae228020ea965134cf7ec19136f9.jpg)
+
+3×3环形模型渲染对比：九种光照设置表现不同的高光、阴影、漫反射和总体亮度。每格细小参数文字不可可靠辨认，保留原图用于效果比较。
+
+
 
 <!-- page: 11 -->
 
@@ -236,7 +240,7 @@ properties)
 
 11
 
-![image](assets/computer-graphics-003/image-010.png)
+泛光（环境光）渲染效果：深色背景上为一块均匀深灰色的圆形区域，物体表面没有方向造成的明暗起伏，所有区域光强相同。
 
 <!-- page: 12 -->
 
@@ -274,7 +278,7 @@ K𝑎= K𝑎𝑅/K𝑎G /K𝑎𝐵：
 
 13
 
-![image](assets/computer-graphics-003/image-011.jpeg)
+泛光模型的光照明效果（Utah Teapot）：黑色背景上的茶壶呈均匀灰色轮廓，模型表面各像素光强值完全相同，不随曲面方向变化。
 
 <!-- page: 14 -->
 
@@ -300,7 +304,7 @@ K𝑎= K𝑎𝑅/K𝑎G /K𝑎𝐵：
 
 14
 
-![image](assets/computer-graphics-003/image-012.jpeg)
+漫反射示例：灰色墙体、地面、台阶及陶瓷物体的表面没有明显镜面高光；树叶遮挡局部光照，在墙面、地面投下叶片形状的阴影。
 
 <!-- page: 15 -->
 
@@ -419,7 +423,7 @@ A
 
 18
 
-![image](assets/computer-graphics-003/image-013.jpeg)
+犹他茶壶（Utah Teapot）灰度渲染图：白灰茶壶在黑色背景中，壶盖、壶身、把手和壶嘴均有随曲面形状逐渐变化的光照明暗。
 
 <!-- page: 19 -->
 
@@ -438,9 +442,9 @@ in Salt Lake City).
 
 19
 
-![image](assets/computer-graphics-003/image-014.jpeg)
+犹他茶壶（Utah Teapot）实物：白色陶瓷茶壶陈列在展柜中，后方说明牌的标题为 Utah Teapot。
 
-![image](assets/computer-graphics-003/image-015.jpeg)
+Utah Teapot 及同套茶具模型：上方为蓝色茶壶、四套茶杯与茶碟、勺子的表面渲染，下方为同组模型的蓝色线框表示，展示曲面网格。
 
 <!-- page: 20 -->
 
@@ -464,7 +468,7 @@ remvomal algorithm
 
 20
 
-![image](assets/computer-graphics-003/image-016.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -478,11 +482,11 @@ remvomal algorithm
 
 21
 
-![image](assets/computer-graphics-003/image-017.jpeg)
+镜面高光示例：汽车外壳具有高反射性，在引擎盖上可看到天空和周围建筑的反射。
 
-![image](assets/computer-graphics-003/image-018.jpeg)
+镜面高光示例：室内光滑木质地板上出现窗户方向的明亮矩形反射区域，与地毯等表面的反射特性不同。
 
-![image](assets/computer-graphics-003/image-019.jpeg)
+镜面反射示例：光滑反射球表面映射出周围天空、远处树木和草地，呈现随曲率改变的环境图像。
 
 <!-- page: 22 -->
 
@@ -526,7 +530,7 @@ L
 
 23
 
-![image](assets/computer-graphics-003/image-020.png)
+镜面反射分量的球体渲染：黑色球体右上方有一个局部、明亮且边界渐变的白色高光。
 
 <!-- page: 24 -->
 
@@ -546,7 +550,11 @@ Phong模型—高光反射方向的计算
 
 24
 
-![image](assets/computer-graphics-003/image-021.jpeg)
+![image](../_visuals/c0a4105572257dab3bae61f2d11d426ce9b3b9decebc2ad1ffe127522d12d359.jpg)
+
+镜面反射方向的几何构造：表面上一点出发，光源方向为 $\mathbf L$，法线为 $\mathbf N$，反射方向为 $\mathbf R$，视线方向为 $\mathbf V$。$\mathbf S$ 位于法线方向，与 $\mathbf L$ 和 $\mathbf R$ 的端点处于同一水平辅助线；$\mathbf L,\mathbf N$ 夹角和 $\mathbf N,\mathbf R$ 夹角均为 $\beta$，$\mathbf R,\mathbf V$ 之间夹角为 $\theta$。虚线将 $\mathbf L$、$\mathbf R$ 的端点与法线方向顶点连接构成平行四边形；$\mathbf R=2\mathbf S-\mathbf L$。
+
+
 
 <!-- page: 25 -->
 
@@ -617,13 +625,17 @@ I = 𝐾𝑎𝐼𝑎+ 𝐾𝑑𝐼𝑒𝑐𝑜𝑠𝛼+ 𝐾𝑠𝐼𝑒𝑐𝑜
 
 27
 
-![image](assets/computer-graphics-003/image-022.png)
+镜面反射分量的球体渲染：黑色球体右上方有一个局部、明亮且边界渐变的白色高光。
 
-![image](assets/computer-graphics-003/image-023.png)
+泛光（环境光）渲染效果：深色背景上为一块均匀深灰色的圆形区域，物体表面没有方向造成的明暗起伏，所有区域光强相同。
 
-![image](assets/computer-graphics-003/image-024.png)
+蓝色四瓣曲面对象的综合光照渲染：具有受光与背光的连续颜色变化以及多个局部白色高光。
 
-![image](assets/computer-graphics-003/image-025.png)
+![image](../_visuals/8ca3c282b7b8e13eb8b4bb340aa83837965c56b150fa2fa4baba17d2090d8639.png)
+
+综合光照的三种分量，从左到右分别为环境光（对象轮廓内均匀深蓝）、漫反射光（蓝色亮度随曲面朝向变化）、镜面反射光（黑底上出现若干孤立的白色高光）。
+
+
 
 <!-- page: 28 -->
 
@@ -637,7 +649,11 @@ daimler/phong_1.jpg
 
 28
 
-![image](assets/computer-graphics-003/image-026.jpeg)
+![image](../_visuals/cff8af229291a0107c90036c17c90804659baff3a433ec772f78e5d152e5f161.jpg)
+
+Phong 光照模型渲染示例：绿色茶壶、人体躯干、三角龙和三环曲面结。模型受光处呈局部亮绿色至白色高光，曲面不同位置有不同的高光形态。
+
+
 
 <!-- page: 29 -->
 
@@ -655,7 +671,11 @@ daimler/BlinnPhong_1.jpg
 
 29
 
-![image](assets/computer-graphics-003/image-027.jpeg)
+![image](../_visuals/4d670d297e37f0d20f37d0da615660d503622f229378e0f341e8c57f6522206e.jpg)
+
+Blinn-Phong 光照模型渲染示例：绿色茶壶、人体躯干、三角龙和三环曲面结。与前一组为相同类型的模型、布局；显示该模型下不同曲面位置的高光形态。
+
+
 
 <!-- page: 30 -->
 
@@ -701,11 +721,11 @@ V
 
 30
 
-![image](assets/computer-graphics-003/image-028.jpeg)
+多光源渲染示例：蓝色杯子放在圆形平面上，杯身有若干局部高光，杯子及把手投下方向不同、相互重叠的阴影。
 
-![image](assets/computer-graphics-003/image-029.jpeg)
+多光源室内照明示例：天花板上设置数个射灯，墙面形成多处亮区，室内家具在不同光照作用下具有不同的明暗变化。
 
-![image](assets/computer-graphics-003/image-030.jpeg)
+多光源示例：六盏悬挂灯泡，具有不同外形及灯丝发光形态，图中可辨的型号标签有 A19、T45、G95。
 
 <!-- page: 31 -->
 
@@ -767,7 +787,7 @@ R
 
 31
 
-![image](assets/computer-graphics-003/image-031.jpeg)
+点光源/场景灯光照明示例：白色立方体位于浅色地面之上，灯光照亮立方体右侧和部分地面，并向左下方投下立方体的阴影。
 
 <!-- page: 32 -->
 
@@ -777,7 +797,7 @@ Phong模型的光照明效果（Utah Teapot）
 
 32
 
-![image](assets/computer-graphics-003/image-032.jpeg)
+Phong 光照明模型（Utah Teapot）：灰白色茶壶在黑色背景中，壶身正面、右侧和把手等位置形成较明亮的镜面高光区域，同时保留漫反射带来的明暗渐变。
 
 <!-- page: 33 -->
 
@@ -807,7 +827,7 @@ GL_COLOR_INDEXES.
 
 33
 
-![image](assets/computer-graphics-003/image-033.jpeg)
+OpenGL 材质和光照示例：带有黑色框架、多块不同颜色面板的空心立方体倾斜立于地面上；部分位置有空缺，可看到背景及对应的框架投影。
 
 <!-- page: 34 -->
 
@@ -872,7 +892,11 @@ http://http://www.labri.fr/perso/knoedel/cmsimple/images/daimler/CookTorrance.jp
 
 36
 
-![image](assets/computer-graphics-003/image-034.jpeg)
+![image](../_visuals/a5b21eb23836d4ab530871cb6e85401673423b0020fdcf6662d5d1b0e5a2cb64.jpg)
+
+Cook-Torrance 模型效果：绿色茶壶、人体躯干、三角龙和三环曲面结。对比 Phong 和 Blinn-Phong 的同类模型，观察不同光照模型下的受光亮区及镜面高光分布。
+
+
 
 <!-- page: 37 -->
 
@@ -882,7 +906,7 @@ http://http://www.labri.fr/perso/knoedel/cmsimple/images/daimler/CookTorrance.jp
 
 37
 
-![image](assets/computer-graphics-003/image-035.jpeg)
+采用 BRDF 模型绘制的茶壶：呈明显金属镜面质感，壶体和把手反射环境中的建筑、地面和光源，反射图案随表面曲率改变。
 
 <!-- page: 38 -->
 
@@ -926,7 +950,11 @@ http://http://www.labri.fr/perso/knoedel/cmsimple/images/daimler/CookTorrance.jp
 
 39
 
-![image](assets/computer-graphics-003/image-036.jpeg)
+![image](../_visuals/ad1d6349a161d40b514df0cc00a39f3c91fbd19b8237d047388623a905eaaba4.jpg)
+
+三种着色比较（从上到下）：Flat（平面着色）呈明显多边形色块；Gouraud（高洛德着色）曲面过渡较平滑但高光较散；Phong（逐像素计算光照的着色）曲面平滑且局部高光清晰、集中。
+
+
 
 <!-- page: 40 -->
 
@@ -950,7 +978,7 @@ http://http://www.labri.fr/perso/knoedel/cmsimple/images/daimler/CookTorrance.jp
 
 40
 
-![image](assets/computer-graphics-003/image-037.png)
+平面着色（Flat Shading）示例：多边形近似球体上每一面使用一致的灰度，形成明显的多边形亮度色块；相邻色块亮度差异显著，产生清晰的突变边界及马赫带效应（Mach band effect）。
 
 <!-- page: 41 -->
 
@@ -958,7 +986,7 @@ Flat Shading：平面着色示例
 
 41
 
-![image](assets/computer-graphics-003/image-038.jpeg)
+Flat Shading（平面着色）示例：金色茶壶每个多边形面的颜色在面内保持一致，不同面间存在明显亮度突变，茶壶表面可见多边形拼接形成的棱面效果。
 
 <!-- page: 42 -->
 
@@ -1018,7 +1046,7 @@ Gouraud 着色示例
 
 43
 
-![image](assets/computer-graphics-003/image-039.jpeg)
+Gouraud 着色示例：同一金色茶壶表面颜色在顶点间连续插值，棱面亮度不再突然变化，壶身出现较平滑却较宽的亮区。
 
 <!-- page: 44 -->
 
@@ -1060,7 +1088,7 @@ IEEE Transactions on Computers, C-20(6):623–629, 1971.
 
 45
 
-![image](assets/computer-graphics-003/image-040.jpeg)
+
 
 <!-- page: 46 -->
 
@@ -1076,7 +1104,11 @@ GL_SMOOTH
 
 46
 
-![image](assets/computer-graphics-003/image-041.jpeg)
+![image](../_visuals/69ee57c1d23a933f1a69f71c73179defffe6da7e3b735d797d64b19d64677e94.jpg)
+
+着色方法对照：列方向的 Shading freq.（着色频率）：Face（面）、Vertex（顶点）、Pixel（像素）；对应 Shading type.（着色类型）：Flat、Gouraud、Phong。Num Vertices（顶点数）按向下箭头递增。面着色在低顶点数时棱面明显，Gouraud着色的高光受顶点采样影响，Phong逐像素着色的高光更集中、平滑。
+
+
 
 <!-- page: 47 -->
 
@@ -1132,7 +1164,7 @@ of Gouraud Shading)
 
 48
 
-![image](assets/computer-graphics-003/image-042.jpeg)
+Phong 着色示例：同一金色茶壶表面呈连续平滑的明暗变化，并产生较集中、圆滑的白色高光，区别于平面着色的棱面高光及Gouraud较扩散的插值高光。
 
 <!-- page: 49 -->
 

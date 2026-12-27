@@ -207,7 +207,7 @@ handle change ?
 
 11
 
-![image](assets/software-testing-010/image-001.jpeg)
+
 
 <!-- page: 12 -->
 
@@ -215,7 +215,35 @@ handle change ?
 
 12
 
-![image](assets/software-testing-010/image-002.jpeg)
+
+
+## Corrective Maintenance
+- fixing latent errors
+  - includes temporary patches and workarounds
+## Adaptive Maintenance
+- responding to external changes
+  - changes in hardware platform
+  - changes in support software
+## Perfective Maintenance
+- improving the as-delivered software
+  - user enhancements
+  - efficiency improvements
+## Preventative Maintenance
+- Improves (future) maintainability
+  - Documenting, commenting, etc.
+
+Pie chart:
+|Maintenance category|Percent|
+|---|---:|
+|corrective|21%|
+|adaptive|25%|
+|preventative|4%|
+|perfective — user enhancements|43%|
+|perfective — efficiency|4%|
+|perfective — other|3%|
+Perfective total 50%.
+
+
 
 <!-- page: 13 -->
 
@@ -223,7 +251,26 @@ Problems facing maintainers
 
 13
 
-![image](assets/software-testing-010/image-003.jpeg)
+
+
+## Top five problems:
+- (Poor) quality of documentation
+- user demand for enhancements and extensions
+- competing demands for maintainers' time
+- difficulty in meeting scheduled commitments
+- turnover in user organizations
+
+## Limited Understanding
+- 47% of software maintenance effort devoted to understanding the software
+  - E.g. if a system has m components and we need to change k of them…
+  - …there are k*(m-k) + k*(k-1)/2 interfaces to check for impact
+- also, >50% of effort can be attributed to lack of user understanding
+  - I.e. incomplete or mistaken reports of errors & enhancements
+
+## Low morale
+- software maintenance is regarded as less interesting than development
+
+
 
 <!-- page: 14 -->
 
@@ -243,7 +290,7 @@ implementation
 
 SWE 437
 
-![image](assets/software-testing-010/image-004.jpeg)
+Requirements → Design → Implementation → Verification → Maintenance (waterfall).
 
 <!-- page: 15 -->
 
@@ -299,7 +346,7 @@ for software …
 
 SWE 437
 
-![image](assets/software-testing-010/image-005.jpeg)
+
 
 <!-- page: 18 -->
 

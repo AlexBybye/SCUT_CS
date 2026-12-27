@@ -32,7 +32,7 @@ Contents
 
 2
 
-![image](assets/software-testing-006/image-001.jpeg)
+Cornered — by Mike Baldwin. 超市员工看着顶部的监控摄像机，一名员工对另一名说：“They're fake. Part of the new false sense of security system.”（假摄像机使人产生虚假的安全感。）
 
 <!-- page: 3 -->
 
@@ -59,7 +59,7 @@ vulnerable to security attacks.
 
 3
 
-![image](assets/software-testing-006/image-002.jpeg)
+HOW SAFE IS YOUR COMPUTER? （背景为电脑、安全风险字样及打开的锁图案。）
 
 <!-- page: 4 -->
 
@@ -99,7 +99,14 @@ protected from possible intruders.
 
 5
 
-![image](assets/software-testing-006/image-003.jpeg)
+
+
+**Threat + Vulnerability = Risk**
+- Threat: A new incident with potential to harm a system
+- Vulnerability: Known weakness that hackers could exploit
+- Risk: The potential for damage when a threat exploits a vulnerability
+
+
 
 <!-- page: 6 -->
 
@@ -113,7 +120,7 @@ Approaches to  Security Testing
 
 6
 
-![image](assets/software-testing-006/image-004.jpeg)
+Assets → which are endangered by → Threats → exploit → Vulnerabilities → which results in → Exposure → which is → Risk → which is mitigated by → Safeguards → which protect → Assets.
 
 <!-- page: 7 -->
 
@@ -247,7 +254,22 @@ Threat Modeling Example  -  Online Library System Threat Model
 
 13
 
-![image](assets/software-testing-006/image-005.jpeg)
+
+
+Asset/Role 权限矩阵（每组列顺序 C R U D，空白表示原图未填写，`-` 为原图横线）。
+
+| Asset/Role | Anonymous | Invalid | Student | Faculty | Librarian | Admin |
+|---|---|---|---|---|---|---|
+| Users | A - - - | A - - - | - - - - | - - - - | X X X - | |
+| Librarians | - - - - | - - - - | - - - - | - - - - | - - - - | |
+| Personal info | - - - - | - - - - | B B B - | B B - - | - - - - | |
+| Web site | - - - - | - - - - | - - - - | - - - - | - C - - | X X X X |
+
+- A = Create if valid name, id, pin provided
+- B = Only for their own profile information
+- C = Must be limited to specific files, tables. No access to web site files.
+
+
 
 <!-- page: 14 -->
 
@@ -257,7 +279,17 @@ Threat Modeling Example  -  Online Library System Threat Model
 
 14
 
-![image](assets/software-testing-006/image-006.jpeg)
+
+
+College Library Website 数据流图：
+- Users → College Library Website：Requests；反向 Responses。
+- Librarians → College Library Website：Requests；反向 Responses。
+- Web Pages On Disk → College Library Website：Pages。
+- College Library Website → College Library Database：SQL Query Calls；反向 Data。
+- College Library Database ↔ Database Files：Data（双向）。
+- 信任边界：User / Web Server Boundary 将 Users、Librarians 与网站及网页文件分隔；Web Server / Database Boundary 将网站侧与数据库及文件侧分隔。
+
+
 
 <!-- page: 15 -->
 
@@ -268,7 +300,16 @@ DFD
 
 15
 
-![image](assets/software-testing-006/image-007.jpeg)
+
+
+- Users → Web Servlet：Login Request；反向 Login Response。
+- Web Servlet → Login Process：AuthenticateUser()；反向 Authenticate User Result。
+- Web Pages → Web Servlet：Pages。
+- Login Process → College Library Database：Authenticate User SQL Query；反向 Authenticate User SQL Query Result。
+- College Library Database ↔ Database Files：Data。
+- User / Web Server Boundary 位于用户与 Web Servlet 之间；Web Server / Database Boundary 位于 Login Process 与 College Library Database 之间。
+
+
 
 <!-- page: 16 -->
 
@@ -305,21 +346,68 @@ Microsoft STRIDE Threat Model
 
 17
 
-![image](assets/software-testing-006/image-008.jpeg)
 
-![image](assets/software-testing-006/image-009.jpeg)
 
-![image](assets/software-testing-006/image-010.jpeg)
+| Threat | Property we want |
+|---|---|
+| Spoofing | Authentication |
+| Tampering | Integrity |
+| Repudiation | Nonrepudiation |
+| Information Disclosure | Confidentiality |
+| Denial of Service | Availability |
+| Elevation of Privilege | Authorization |
+
+
+
+
+
+## Identify Threats
+- Experts can brainstorm
+- How to do this without being an expert?
+  - Use STRIDE to step through the diagram elements
+  - Get specific about threat manifestation
+
+
+
+
+
+- Authentication — Who you are
+- Authorization — What you can do
+
+
 
 <!-- page: 18 -->
 
 18
 
-![image](assets/software-testing-006/image-011.jpeg)
 
-![image](assets/software-testing-006/image-012.jpeg)
 
-![image](assets/software-testing-006/image-013.jpeg)
+| Threat | Property | Definition | Example |
+|---|---|---|---|
+| Spoofing | Authentication | Impersonating something or someone else | Pretending to be any of billg, microsoft.com, or ntdll.dll |
+| Tampering | Integrity | Modifying data or code | Modifying a DLL on disk or DVD, or a packet as it traverses the LAN |
+| Repudiation | Non-Repudiation | Claiming to have not performed an action | “I didn’t send that email,” “I didn’t modify that file,” “I certainly didn’t visit that Web site, dear!” |
+| Information Disclosure | Confidentiality | Exposing information to someone not authorized to see it | Allowing someone to read the Windows source code; publishing a list of customers to a Web site |
+
+
+
+
+
+- Threat: Elevation of Privilege (EoP)
+- Property: Authorization
+- Definition: Gain capabilities without proper authorization
+- Example: Allowing a remote Internet user to run commands is the classic example, but going from a “Limited User” to “Admin” is also EoP
+
+
+
+
+
+- Threat: Denial of Service
+- Property: Availability
+- Definition: Deny or degrade service to users
+- Example: Crashing Windows or a Web site; sending a packet and absorbing seconds of CPU time, or routing packets into a black hole
+
+
 
 <!-- page: 19 -->
 
@@ -329,7 +417,15 @@ Threat Modeling Example  -  Online Library System Threat Model
 
 20
 
-![image](assets/software-testing-006/image-014.jpeg)
+
+
+Attacker may be able to read other users' messages:
+- User may not have logged off on a shared computer.
+- Data validation may fail, allowing SQL injection → Implement data validation.
+- Authorization may fail, allowing unauthorized access → Implement authorization checks.
+- Browser cache may contain contents of message → Implement anti-caching HTTP headers; If risk is high, use SSL.
+
+
 
 <!-- page: 20 -->
 
@@ -339,7 +435,17 @@ Abuse Case
 
 21
 
-![image](assets/software-testing-006/image-015.jpeg)
+
+
+Actors: User, Application / Server, Hacker / Malicious User.
+- User → Enter username and password.
+- Includes 链：Enter username and password → User authentication → Show generic error message → Lock account after N failed login attempts → Validate password minimum length and complexity.
+- Application / Server 关联 User authentication、Show generic error message、Lock account after N failed login attempts、Validate password minimum length and complexity。
+- Hacker / Malicious User 关联 Brute force authentication、Harvest (guess) valid user accounts、Dictionary attacks；三者按该顺序通过 Includes 相连。
+- Brute force authentication → User authentication（Threatens）。
+- 缓解关系（Mitigates）：Show generic error message → Harvest (guess) valid user accounts；Validate password minimum length and complexity → Brute force authentication、Dictionary attacks；Lock account after N failed login attempts → Dictionary attacks。
+
+
 
 <!-- page: 21 -->
 

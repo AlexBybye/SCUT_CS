@@ -63,7 +63,7 @@ September 11, 2019
 
 Lecture 3 - 3
 
-![image](assets/artificial-intelligence-intro-020/image-001.png)
+图像分类输入示例：一只坐着的银灰色虎斑猫（cat）。
 
 <!-- page: 4 -->
 
@@ -96,17 +96,21 @@ September 11, 2019
 
 Lecture 3 - 4
 
-![image](assets/artificial-intelligence-intro-020/image-002.png)
+图像识别中的姿态/形变示例：一只猫仰躺在地面上、四肢伸展，形态与通常坐姿不同（Deformation）。
 
-![image](assets/artificial-intelligence-intro-020/image-003.png)
+图像识别中的光照示例（Illumination）：一只虎斑猫处在暗色背景和局部照明下，眼睛及面部局部可见，身体大部分与阴影混合。
 
-![image](assets/artificial-intelligence-intro-020/image-004.png)
+图像识别中的遮挡示例（Occlusion）：一只猫藏在米色沙发坐垫下方，画面中主要只能看到露出的条纹尾巴。
 
-![image](assets/artificial-intelligence-intro-020/image-005.png)
+![image](../_visuals/b19320e0d07b8350ab6abc9b1dff17767475f9c9d685c95be4cae09e34f41948.png)
 
-![image](assets/artificial-intelligence-intro-020/image-006.png)
+图像识别中的视角示意（Viewpoint）：左侧摄像机图标，中央银灰色猫照片以小黑框选取局部区域，右侧放大该区域为密集的像素数值矩阵；下方粗黑弧形箭头表示取景／观察方向变化。右侧矩阵数值在源图中很小，不作猜读。
 
-![image](assets/artificial-intelligence-intro-020/image-007.png)
+
+
+图像识别中的背景杂乱示例（Clutter）：一只棕色虎斑猫坐在布满枯叶、树枝、树干和少量绿色植物的地面，毛色与背景色相近，目标难以从环境中分辨。
+
+图像识别中的类内差异示例（Intraclass Variation）：五只不同外观的小猫在草地上，包括橘色、银灰色和棕色虎斑猫，具有不同毛色、姿态和面部形态，但都属于 cat 类别。
 
 <!-- page: 5 -->
 
@@ -127,13 +131,25 @@ September 11, 2019
 
 Lecture 3 - 5
 
-![image](assets/artificial-intelligence-intro-020/image-008.png)
+![image](../_visuals/c1f684361ed9ea725eee4f2a145d516a3303ef918bd1752616cb2b256f1b89fe.png)
 
-![image](assets/artificial-intelligence-intro-020/image-009.png)
+1-NN（1-Nearest Neighbor）分类区域示意：五类训练点分别使用蓝、紫、绿、红、橙色点表示，背景对应五种类别色块；不同类别区域之间还有若干不规则白色间隙。边界随训练点分布弯折，说明最近邻的分区结果。
 
-![image](assets/artificial-intelligence-intro-020/image-010.png)
 
-![image](assets/artificial-intelligence-intro-020/image-011.png)
+
+CIFAR-10 样本示例：每一行给出同一类别的多幅小图；十个类别自上至下是 airplane（飞机）、automobile（汽车）、bird（鸟）、cat（猫）、deer（鹿）、dog（狗）、frog（青蛙）、horse（马）、ship（船）、truck（卡车）。
+
+![image](../_visuals/fb95bae33a766b1e8621973ca09a6e8133f1a5daa7194bb4df1e703e2870fd16.png)
+
+5-NN 分类区域示意：以与前图相同的蓝、紫、绿、红、橙色训练点产生五类背景色块。区域边界重新分布，细碎凸起与局部孤立区域依照近邻投票发生变化；绿色中央区域包围有一个橙色孤立小区域。
+
+
+
+![image](../_visuals/51a212a0498840c446d606682bcf45255331c6ee525bc3f3019dde07b9d5cab2.png)
+
+kNN 验证结果示意：蓝色样本散点/竖直误差棒主要集中于横轴左侧，均值折线先上升并多次波动，随后随横轴值增大连续下降；右侧两组误差棒更稀疏。源图未显示可辨认的坐标数值或轴标签。
+
+
 
 <!-- page: 6 -->
 
@@ -157,7 +173,7 @@ Justin Johnson
 September 11, 2019
 Lecture 3 - 7
 
-![image](assets/artificial-intelligence-intro-020/image-012.png)
+
 
 <!-- page: 8 -->
 
@@ -173,7 +189,7 @@ September 11, 2019
 
 Lecture 3 - 8
 
-![image](assets/artificial-intelligence-intro-020/image-013.png)
+CIFAR-10 样本示例：每一行给出同一类别的多幅小图；十个类别自上至下是 airplane（飞机）、automobile（汽车）、bird（鸟）、cat（猫）、deer（鹿）、dog（狗）、frog（青蛙）、horse（马）、ship（船）、truck（卡车）。
 
 <!-- page: 9 -->
 
@@ -199,7 +215,7 @@ September 11, 2019
 
 Lecture 3 - 9
 
-![image](assets/artificial-intelligence-intro-020/image-014.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 10 -->
 
@@ -227,7 +243,7 @@ September 11, 2019
 
 Lecture 3 - 10
 
-![image](assets/artificial-intelligence-intro-020/image-015.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 11 -->
 
@@ -260,7 +276,7 @@ September 11, 2019
 
 Lecture 3 - 11
 
-![image](assets/artificial-intelligence-intro-020/image-016.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 12 -->
 
@@ -295,7 +311,7 @@ September 11, 2019
 
 Lecture 3 - 12
 
-![image](assets/artificial-intelligence-intro-020/image-017.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 13 -->
 
@@ -330,7 +346,7 @@ September 11, 2019
 
 Lecture 3 - 13
 
-![image](assets/artificial-intelligence-intro-020/image-018.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 14 -->
 
@@ -401,7 +417,7 @@ September 11, 2019
 
 Lecture 3 - 14
 
-![image](assets/artificial-intelligence-intro-020/image-019.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 15 -->
 
@@ -472,7 +488,7 @@ September 11, 2019
 
 Lecture 3 - 15
 
-![image](assets/artificial-intelligence-intro-020/image-020.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 16 -->
 
@@ -542,7 +558,7 @@ September 11, 2019
 
 Lecture 3 - 16
 
-![image](assets/artificial-intelligence-intro-020/image-021.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 17 -->
 
@@ -590,9 +606,9 @@ September 11, 2019
 
 Lecture 3 - 18
 
-![image](assets/artificial-intelligence-intro-020/image-022.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-023.png)
+猫图像示例：银灰色虎斑猫头部和上半身，原图文件尺寸为 269×264 像素。
 
 <!-- page: 19 -->
 
@@ -664,7 +680,7 @@ Justin Johnson
 September 11, 2019
 Lecture 3 - 19
 
-![image](assets/artificial-intelligence-intro-020/image-024.png)
+猫图像示例（缩小图）：银灰色虎斑猫的头部及上半身，图像文件尺寸为 144×141 像素。
 
 <!-- page: 20 -->
 
@@ -766,9 +782,20 @@ Justin Johnson
 September 11, 2019
 Lecture 3 - 20
 
-![image](assets/artificial-intelligence-intro-020/image-025.png)
+猫图像示例（缩小图）：银灰色虎斑猫的头部及上半身，图像文件尺寸为 144×141 像素。
 
-![image](assets/artificial-intelligence-intro-020/image-026.png)
+
+
+将猫照片表示为 $2\times2$ 的图像像素示例：
+$$
+\begin{bmatrix}
+56&231\\
+24&2
+\end{bmatrix}
+$$
+左上 56、右上 231、左下 24、右下 2。
+
+
 
 <!-- page: 21 -->
 
@@ -808,9 +835,20 @@ Justin Johnson
 September 11, 2019
 Lecture 3 - 21
 
-![image](assets/artificial-intelligence-intro-020/image-027.png)
 
-![image](assets/artificial-intelligence-intro-020/image-028.png)
+
+猫图片的 $2\times2$ 像素数值示意：
+$$
+\begin{bmatrix}
+56&231\\
+24&2
+\end{bmatrix}
+$$
+依次对应左上、右上、左下、右下。
+
+
+
+CIFAR-10 样本示例：每一行给出同一类别的多幅小图；十个类别自上至下是 airplane（飞机）、automobile（汽车）、bird（鸟）、cat（猫）、deer（鹿）、dog（狗）、frog（青蛙）、horse（马）、ship（船）、truck（卡车）。
 
 <!-- page: 22 -->
 
@@ -850,11 +888,26 @@ Justin Johnson
 September 11, 2019
 Lecture 3 - 22
 
-![image](assets/artificial-intelligence-intro-020/image-029.png)
 
-![image](assets/artificial-intelligence-intro-020/image-030.png)
 
-![image](assets/artificial-intelligence-intro-020/image-031.png)
+猫图片的 $2\times2$ 像素数值示意：
+$$
+\begin{bmatrix}
+56&231\\
+24&2
+\end{bmatrix}
+$$
+依次对应左上、右上、左下、右下。
+
+
+
+CIFAR-10 样本示例：每一行给出同一类别的多幅小图；十个类别自上至下是 airplane（飞机）、automobile（汽车）、bird（鸟）、cat（猫）、deer（鹿）、dog（狗）、frog（青蛙）、horse（马）、ship（船）、truck（卡车）。
+
+![image](../_visuals/2eb6bfd58a3b923cf40bfc844100e4166e944d3a5e1adde561767b0eaac36046.png)
+
+线性分类器的可视化模板示例：每类一个图像模板，从左至右标签为 plane、car、bird、cat、deer、dog、frog、horse、ship、truck。各模板是模糊的彩色空间图案，用于直观看出单一类别权重模板对多模式数据的概括局限。
+
+
 
 <!-- page: 23 -->
 
@@ -897,9 +950,24 @@ Justin Johnson
 September 11, 2019
 Lecture 3 - 23
 
-![image](assets/artificial-intelligence-intro-020/image-032.png)
 
-![image](assets/artificial-intelligence-intro-020/image-033.png)
+
+猫图片的 $2\times2$ 像素数值示意：
+$$
+\begin{bmatrix}
+56&231\\
+24&2
+\end{bmatrix}
+$$
+依次对应左上、右上、左下、右下。
+
+
+
+![image](../_visuals/2eb6bfd58a3b923cf40bfc844100e4166e944d3a5e1adde561767b0eaac36046.png)
+
+线性分类器的可视化模板示例：每类一个图像模板，从左至右标签为 plane、car、bird、cat、deer、dog、frog、horse、ship、truck。各模板是模糊的彩色空间图案，用于直观看出单一类别权重模板对多模式数据的概括局限。
+
+
 
 <!-- page: 24 -->
 
@@ -947,9 +1015,24 @@ Justin Johnson
 September 11, 2019
 Lecture 3 - 24
 
-![image](assets/artificial-intelligence-intro-020/image-034.png)
 
-![image](assets/artificial-intelligence-intro-020/image-035.png)
+
+猫图片的 $2\times2$ 像素数值示意：
+$$
+\begin{bmatrix}
+56&231\\
+24&2
+\end{bmatrix}
+$$
+依次对应左上、右上、左下、右下。
+
+
+
+![image](../_visuals/2eb6bfd58a3b923cf40bfc844100e4166e944d3a5e1adde561767b0eaac36046.png)
+
+线性分类器的可视化模板示例：每类一个图像模板，从左至右标签为 plane、car、bird、cat、deer、dog、frog、horse、ship、truck。各模板是模糊的彩色空间图案，用于直观看出单一类别权重模板对多模式数据的概括局限。
+
+
 
 <!-- page: 25 -->
 
@@ -977,7 +1060,7 @@ September 11, 2019
 
 Lecture 3 - 25
 
-![image](assets/artificial-intelligence-intro-020/image-036.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 26 -->
 
@@ -1006,7 +1089,7 @@ September 11, 2019
 
 Lecture 3 - 26
 
-![image](assets/artificial-intelligence-intro-020/image-037.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 27 -->
 
@@ -1038,9 +1121,9 @@ September 11, 2019
 
 Lecture 3 - 27
 
-![image](assets/artificial-intelligence-intro-020/image-038.png)
+car（汽车）类线性分类器的权重模板：紫褐色背景，顶部偏蓝的横向区域和较深的下部区域。
 
-![image](assets/artificial-intelligence-intro-020/image-039.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 28 -->
 
@@ -1078,13 +1161,13 @@ September 11, 2019
 
 Lecture 3 - 28
 
-![image](assets/artificial-intelligence-intro-020/image-040.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-041.png)
+plane / airplane（飞机）类线性分类器权重模板：蓝色背景，中央有较暗的横向区域。
 
-![image](assets/artificial-intelligence-intro-020/image-042.png)
+deer（鹿）类线性分类器权重模板：绿色背景、中部偏棕深色区域。
 
-![image](assets/artificial-intelligence-intro-020/image-043.png)
+car（汽车）类线性分类器的权重模板：紫褐色背景，顶部偏蓝的横向区域和较深的下部区域。
 
 <!-- page: 29 -->
 
@@ -1122,13 +1205,17 @@ September 11, 2019
 
 Lecture 3 - 29
 
-![image](assets/artificial-intelligence-intro-020/image-044.png)
+deer（鹿）类线性分类器权重模板：绿色背景、中部偏棕深色区域。
 
-![image](assets/artificial-intelligence-intro-020/image-045.png)
+plane / airplane（飞机）类线性分类器权重模板：蓝色背景，中央有较暗的横向区域。
 
-![image](assets/artificial-intelligence-intro-020/image-046.png)
+![image](../_visuals/17abfe26402617d75b90f4ea4c9a6669842f50dff8be7120318d57c02e6c346c.png)
 
-![image](assets/artificial-intelligence-intro-020/image-047.png)
+蓝色、绿色、橙色三张网格平面彼此相交，坐标轴的水平刻度约为 -2 至 2，竖直轴标有 -4、-2、0、2。用于线性分类器的得分曲面示意。
+
+
+
+car（汽车）类线性分类器的权重模板：紫褐色背景，顶部偏蓝的横向区域和较深的下部区域。
 
 <!-- page: 30 -->
 
@@ -1189,7 +1276,7 @@ September 11, 2019
 
 Lecture 3 - 31
 
-![image](assets/artificial-intelligence-intro-020/image-048.png)
+Mark I Perceptron（原图设备顶部铭牌）：黑白照片展示感知机硬件机柜，内部布满连接线和电子器件。
 
 <!-- page: 32 -->
 
@@ -1213,13 +1300,39 @@ September 11, 2019
 
 Lecture 3 - 32
 
-![image](assets/artificial-intelligence-intro-020/image-049.png)
 
-![image](assets/artificial-intelligence-intro-020/image-050.png)
 
-![image](assets/artificial-intelligence-intro-020/image-051.png)
+**Input image**（猫图）像素矩阵：
 
-![image](assets/artificial-intelligence-intro-020/image-052.png)
+$$\begin{bmatrix}56&231\\24&2\end{bmatrix}$$
+
+Stretch pixels into column，得到 $x=\begin{bmatrix}56&231&24&2\end{bmatrix}^{\mathsf T}$。
+
+$$W=\begin{bmatrix}0.2&-0.5&0.1&2.0\\1.5&1.3&2.1&0.0\\0&0.25&0.2&-0.3\end{bmatrix},\qquad b=\begin{bmatrix}1.1\\3.2\\-1.2\end{bmatrix}$$
+
+$$Wx+b=\begin{bmatrix}-96.8\\437.9\\61.95\end{bmatrix}$$
+
+按顺序分别为 Cat score = -96.8，Dog score = 437.9，Ship score = 61.95。
+
+
+
+![image](../_visuals/03ad608b3307bc63f8a56414e0874d2780418c7c561e408535be74d1a02b8d6f.png)
+
+五个线性分类器的可视化权重模板，从左到右：plane、car、bird、cat、deer。
+
+
+
+![image](../_visuals/4072ffb0386d59d6fa03e6171d1c4ebb6ba2c2a249e6989f43e1474d79f0cbcc.png)
+
+坐标原点标为 0。蓝色边界为 airplane classifier，红色边界为 car classifier，绿色边界为 deer classifier。图中样本小图位于相应特征位置；三类不同的分数平面和类权重模板也在同一图中示出。
+
+
+
+![image](../_visuals/609d0df6d7b842e58ccc95d952523c2d97bfe10abd4f1dd0b41729c147804dcc.png)
+
+五个线性分类器的可视化权重模板，从左到右：dog、frog、horse、ship、truck。
+
+
 
 <!-- page: 33 -->
 
@@ -1280,13 +1393,13 @@ September 11, 2019
 
 Lecture 3 - 33
 
-![image](assets/artificial-intelligence-intro-020/image-053.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-054.png)
+airplane、automobile、bird、cat、deer、dog、frog、horse、ship、truck。
 
-![image](assets/artificial-intelligence-intro-020/image-055.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-056.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
 <!-- page: 34 -->
 
@@ -1347,13 +1460,13 @@ September 11, 2019
 
 Lecture 3 - 34
 
-![image](assets/artificial-intelligence-intro-020/image-057.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-058.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-059.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-060.png)
+airplane、automobile、bird、cat、deer、dog、frog、horse、ship、truck。
 
 <!-- page: 35 -->
 
@@ -1425,7 +1538,7 @@ September 11, 2019
 
 Lecture 3 - 37
 
-![image](assets/artificial-intelligence-intro-020/image-061.png)
+$\{(x_i,y_i)\}_{i=1}^{N}$
 
 <!-- page: 38 -->
 
@@ -1458,9 +1571,9 @@ September 11, 2019
 
 Lecture 3 - 38
 
-![image](assets/artificial-intelligence-intro-020/image-062.png)
+$\{(x_i,y_i)\}_{i=1}^{N}$
 
-![image](assets/artificial-intelligence-intro-020/image-063.png)
+$L_i(f(x_i,W),y_i)$
 
 <!-- page: 39 -->
 
@@ -1496,11 +1609,11 @@ September 11, 2019
 
 Lecture 3 - 39
 
-![image](assets/artificial-intelligence-intro-020/image-064.png)
+$$L=\frac{1}{N}\sum_i L_i(f(x_i,W),y_i)$$
 
-![image](assets/artificial-intelligence-intro-020/image-065.png)
+$\{(x_i,y_i)\}_{i=1}^{N}$
 
-![image](assets/artificial-intelligence-intro-020/image-066.png)
+$L_i(f(x_i,W),y_i)$
 
 <!-- page: 40 -->
 
@@ -1594,11 +1707,11 @@ September 11, 2019
 
 Lecture 3 - 43
 
-![image](assets/artificial-intelligence-intro-020/image-067.png)
+$(x_i,y_i)$
 
-![image](assets/artificial-intelligence-intro-020/image-068.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-069.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
 <!-- page: 44 -->
 
@@ -1640,17 +1753,17 @@ September 11, 2019
 
 Lecture 3 - 44
 
-![image](assets/artificial-intelligence-intro-020/image-070.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-071.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-072.png)
+$(x_i,y_i)$
 
-![image](assets/artificial-intelligence-intro-020/image-073.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-074.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-075.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 45 -->
 
@@ -1701,17 +1814,17 @@ September 11, 2019
 
 Lecture 3 - 45
 
-![image](assets/artificial-intelligence-intro-020/image-076.png)
+$(x_i,y_i)$
 
-![image](assets/artificial-intelligence-intro-020/image-077.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-078.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-079.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-080.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-081.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
 <!-- page: 46 -->
 
@@ -1764,17 +1877,17 @@ September 11, 2019
 
 Lecture 3 - 46
 
-![image](assets/artificial-intelligence-intro-020/image-082.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-083.png)
+$(x_i,y_i)$
 
-![image](assets/artificial-intelligence-intro-020/image-084.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-085.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-086.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-087.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 47 -->
 
@@ -1828,17 +1941,17 @@ September 11, 2019
 
 Lecture 3 - 47
 
-![image](assets/artificial-intelligence-intro-020/image-088.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-089.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-090.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-091.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-092.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-093.png)
+$(x_i,y_i)$
 
 <!-- page: 48 -->
 
@@ -1891,17 +2004,17 @@ September 11, 2019
 
 Lecture 3 - 48
 
-![image](assets/artificial-intelligence-intro-020/image-094.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-095.png)
+$(x_i,y_i)$
 
-![image](assets/artificial-intelligence-intro-020/image-096.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-097.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-098.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-099.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
 <!-- page: 49 -->
 
@@ -1952,17 +2065,17 @@ September 11, 2019
 
 Lecture 3 - 49
 
-![image](assets/artificial-intelligence-intro-020/image-100.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-101.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-102.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-103.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-104.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-105.png)
+$(x_i,y_i)$
 
 <!-- page: 50 -->
 
@@ -2012,17 +2125,17 @@ September 11, 2019
 
 Lecture 3 - 50
 
-![image](assets/artificial-intelligence-intro-020/image-106.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-107.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-108.png)
+$(x_i,y_i)$
 
-![image](assets/artificial-intelligence-intro-020/image-109.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-110.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-111.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
 <!-- page: 51 -->
 
@@ -2073,17 +2186,17 @@ September 11, 2019
 
 Lecture 3 - 51
 
-![image](assets/artificial-intelligence-intro-020/image-112.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-113.png)
+$(x_i,y_i)$
 
-![image](assets/artificial-intelligence-intro-020/image-114.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-115.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-116.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-117.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
 <!-- page: 52 -->
 
@@ -2134,17 +2247,17 @@ September 11, 2019
 
 Lecture 3 - 52
 
-![image](assets/artificial-intelligence-intro-020/image-118.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-119.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-120.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-121.png)
+$(x_i,y_i)$
 
-![image](assets/artificial-intelligence-intro-020/image-122.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-123.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 53 -->
 
@@ -2194,17 +2307,17 @@ September 11, 2019
 
 Lecture 3 - 53
 
-![image](assets/artificial-intelligence-intro-020/image-124.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-125.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-126.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-127.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-128.png)
+$(x_i,y_i)$
 
-![image](assets/artificial-intelligence-intro-020/image-129.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 54 -->
 
@@ -2254,19 +2367,19 @@ September 11, 2019
 
 Lecture 3 - 54
 
-![image](assets/artificial-intelligence-intro-020/image-130.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-131.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)^2$$
 
-![image](assets/artificial-intelligence-intro-020/image-132.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-133.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-134.png)
+$(x_i,y_i)$
 
-![image](assets/artificial-intelligence-intro-020/image-135.png)
+$s=f(x_i,W)$
 
-![image](assets/artificial-intelligence-intro-020/image-136.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 55 -->
 
@@ -2279,9 +2392,9 @@ September 11, 2019
 
 Lecture 3 - 55
 
-![image](assets/artificial-intelligence-intro-020/image-137.png)
+$$L=\frac{1}{N}\sum_{i=1}^{N}\sum_{j\ne y_i}\max(0,f(x_i;W)_j-f(x_i;W)_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-138.png)
+$f(x,W)=Wx$
 
 <!-- page: 56 -->
 
@@ -2296,9 +2409,9 @@ September 11, 2019
 
 Lecture 3 - 56
 
-![image](assets/artificial-intelligence-intro-020/image-139.png)
+$$L=\frac{1}{N}\sum_{i=1}^{N}\sum_{j\ne y_i}\max(0,f(x_i;W)_j-f(x_i;W)_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-140.png)
+$f(x,W)=Wx$
 
 <!-- page: 57 -->
 
@@ -2353,15 +2466,15 @@ September 11, 2019
 
 Lecture 3 - 57
 
-![image](assets/artificial-intelligence-intro-020/image-141.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-142.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
-![image](assets/artificial-intelligence-intro-020/image-143.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)^2$$
 
-![image](assets/artificial-intelligence-intro-020/image-144.png)
+$f(x,W)=Wx$
 
-![image](assets/artificial-intelligence-intro-020/image-145.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 58 -->
 
@@ -2404,15 +2517,15 @@ September 11, 2019
 
 Lecture 3 - 58
 
-![image](assets/artificial-intelligence-intro-020/image-146.png)
+automobile / car 类输入图像示例：一辆红色 Audi 敞篷汽车的正前方照片，可见前格栅和两侧车灯。
 
-![image](assets/artificial-intelligence-intro-020/image-147.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)^2$$
 
-![image](assets/artificial-intelligence-intro-020/image-148.png)
+$f(x,W)=Wx$
 
-![image](assets/artificial-intelligence-intro-020/image-149.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-150.png)
+frog 类输入图像示例：一只绿色青蛙趴在绿叶上，眼睛为红色，腿侧可见蓝色与黄色纹样，趾端为橙色。
 
 <!-- page: 59 -->
 
@@ -2426,7 +2539,7 @@ September 11, 2019
 
 Lecture 3 - 59
 
-![image](assets/artificial-intelligence-intro-020/image-151.png)
+$$L(W)=\frac{1}{N}\sum_{i=1}^{N}L_i(f(x_i,W),y_i)$$
 
 <!-- page: 60 -->
 
@@ -2443,7 +2556,7 @@ September 11, 2019
 
 Lecture 3 - 60
 
-![image](assets/artificial-intelligence-intro-020/image-152.png)
+$$L(W)=\frac{1}{N}\sum_{i=1}^{N}L_i(f(x_i,W),y_i)+\lambda R(W)$$
 
 <!-- page: 61 -->
 
@@ -2463,7 +2576,7 @@ September 11, 2019
 
 Lecture 3 - 61
 
-![image](assets/artificial-intelligence-intro-020/image-153.png)
+$$L(W)=\frac{1}{N}\sum_{i=1}^{N}L_i(f(x_i,W),y_i)+\lambda R(W)$$
 
 <!-- page: 62 -->
 
@@ -2493,13 +2606,13 @@ September 11, 2019
 
 Lecture 3 - 62
 
-![image](assets/artificial-intelligence-intro-020/image-154.png)
+$$R(W)=\sum_k\sum_lW_{k,l}^{2}$$
 
-![image](assets/artificial-intelligence-intro-020/image-155.png)
+$$L(W)=\frac{1}{N}\sum_{i=1}^{N}L_i(f(x_i,W),y_i)+\lambda R(W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-156.png)
+$$R(W)=\sum_k\sum_l |W_{k,l}|$$
 
-![image](assets/artificial-intelligence-intro-020/image-157.png)
+$$R(W)=\sum_k\sum_l \beta W_{k,l}^{2}+|W_{k,l}|$$
 
 <!-- page: 63 -->
 
@@ -2527,7 +2640,7 @@ September 11, 2019
 
 Lecture 3 - 63
 
-![image](assets/artificial-intelligence-intro-020/image-158.png)
+$$L(W)=\frac{1}{N}\sum_{i=1}^{N}L_i(f(x_i,W),y_i)+\lambda R(W)$$
 
 <!-- page: 64 -->
 
@@ -2540,15 +2653,15 @@ September 11, 2019
 
 Lecture 3 - 64
 
-![image](assets/artificial-intelligence-intro-020/image-159.png)
+$$R(W)=\sum_k\sum_lW_{k,l}^{2}$$
 
-![image](assets/artificial-intelligence-intro-020/image-160.png)
+$$w_1=[1,0,0,0]$$
 
-![image](assets/artificial-intelligence-intro-020/image-161.png)
+$$x=[1,1,1,1]$$
 
-![image](assets/artificial-intelligence-intro-020/image-162.png)
+$$w_2=[0.25,0.25,0.25,0.25]$$
 
-![image](assets/artificial-intelligence-intro-020/image-163.png)
+$$w_1^T x=w_2^T x=1$$
 
 <!-- page: 65 -->
 
@@ -2564,15 +2677,15 @@ September 11, 2019
 
 Lecture 3 - 65
 
-![image](assets/artificial-intelligence-intro-020/image-164.png)
+$$w_1=[1,0,0,0]$$
 
-![image](assets/artificial-intelligence-intro-020/image-165.png)
+$$w_2=[0.25,0.25,0.25,0.25]$$
 
-![image](assets/artificial-intelligence-intro-020/image-166.png)
+$$w_1^T x=w_2^T x=1$$
 
-![image](assets/artificial-intelligence-intro-020/image-167.png)
+$$x=[1,1,1,1]$$
 
-![image](assets/artificial-intelligence-intro-020/image-168.png)
+$$R(W)=\sum_k\sum_lW_{k,l}^{2}$$
 
 <!-- page: 66 -->
 
@@ -2675,7 +2788,7 @@ September 11, 2019
 
 Lecture 3 - 70
 
-![image](assets/artificial-intelligence-intro-020/image-169.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 71 -->
 
@@ -2702,11 +2815,11 @@ September 11, 2019
 
 Lecture 3 - 71
 
-![image](assets/artificial-intelligence-intro-020/image-170.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-171.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-172.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
 <!-- page: 72 -->
 
@@ -2736,11 +2849,11 @@ September 11, 2019
 
 Lecture 3 - 72
 
-![image](assets/artificial-intelligence-intro-020/image-173.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
-![image](assets/artificial-intelligence-intro-020/image-174.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-175.png)
+$$s=f(x_i;W)$$
 
 <!-- page: 73 -->
 
@@ -2784,11 +2897,11 @@ September 11, 2019
 
 Lecture 3 - 73
 
-![image](assets/artificial-intelligence-intro-020/image-176.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-177.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-178.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
 <!-- page: 74 -->
 
@@ -2843,11 +2956,11 @@ September 11, 2019
 
 Lecture 3 - 74
 
-![image](assets/artificial-intelligence-intro-020/image-179.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-180.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-181.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
 <!-- page: 75 -->
 
@@ -2906,13 +3019,13 @@ September 11, 2019
 
 Lecture 3 - 75
 
-![image](assets/artificial-intelligence-intro-020/image-182.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-183.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-184.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
-![image](assets/artificial-intelligence-intro-020/image-185.png)
+$$L_i=-\log P(Y=y_i\mid X=x_i)$$
 
 <!-- page: 76 -->
 
@@ -2975,13 +3088,13 @@ September 11, 2019
 
 Lecture 3 - 76
 
-![image](assets/artificial-intelligence-intro-020/image-186.png)
+$$L_i=-\log P(Y=y_i\mid X=x_i)$$
 
-![image](assets/artificial-intelligence-intro-020/image-187.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
-![image](assets/artificial-intelligence-intro-020/image-188.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-189.png)
+$$s=f(x_i;W)$$
 
 <!-- page: 77 -->
 
@@ -3047,13 +3160,13 @@ September 11, 2019
 
 Lecture 3 - 77
 
-![image](assets/artificial-intelligence-intro-020/image-190.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-191.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-192.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
-![image](assets/artificial-intelligence-intro-020/image-193.png)
+$$L_i=-\log P(Y=y_i\mid X=x_i)$$
 
 <!-- page: 78 -->
 
@@ -3123,17 +3236,17 @@ September 11, 2019
 
 Lecture 3 - 78
 
-![image](assets/artificial-intelligence-intro-020/image-194.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-195.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-196.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
-![image](assets/artificial-intelligence-intro-020/image-197.png)
+$$L_i=-\log P(Y=y_i\mid X=x_i)$$
 
-![image](assets/artificial-intelligence-intro-020/image-198.png)
+$$\sum_y P(y)\log\frac{P(y)}{Q(y)}$$
 
-![image](assets/artificial-intelligence-intro-020/image-199.png)
+$$D_{KL}(P\|Q)=$$
 
 <!-- page: 79 -->
 
@@ -3201,17 +3314,17 @@ September 11, 2019
 
 Lecture 3 - 79
 
-![image](assets/artificial-intelligence-intro-020/image-200.png)
+$$H(p)+D_{KL}(P\|Q)$$
 
-![image](assets/artificial-intelligence-intro-020/image-201.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
-![image](assets/artificial-intelligence-intro-020/image-202.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-203.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-204.png)
+$$L_i=-\log P(Y=y_i\mid X=x_i)$$
 
-![image](assets/artificial-intelligence-intro-020/image-205.png)
+$$H(P,Q)=$$
 
 <!-- page: 80 -->
 
@@ -3241,15 +3354,15 @@ September 11, 2019
 
 Lecture 3 - 80
 
-![image](assets/artificial-intelligence-intro-020/image-206.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
-![image](assets/artificial-intelligence-intro-020/image-207.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-208.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-209.png)
+$$L_i=-\log P(Y=y_i\mid X=x_i)$$
 
-![image](assets/artificial-intelligence-intro-020/image-210.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
 <!-- page: 81 -->
 
@@ -3282,15 +3395,15 @@ September 11, 2019
 
 Lecture 3 - 81
 
-![image](assets/artificial-intelligence-intro-020/image-211.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
-![image](assets/artificial-intelligence-intro-020/image-212.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-213.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-214.png)
+$$L_i=-\log P(Y=y_i\mid X=x_i)$$
 
-![image](assets/artificial-intelligence-intro-020/image-215.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
 <!-- page: 82 -->
 
@@ -3324,15 +3437,15 @@ September 11, 2019
 
 Lecture 3 - 82
 
-![image](assets/artificial-intelligence-intro-020/image-216.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-217.png)
+$$L_i=-\log P(Y=y_i\mid X=x_i)$$
 
-![image](assets/artificial-intelligence-intro-020/image-218.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
-![image](assets/artificial-intelligence-intro-020/image-219.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
-![image](assets/artificial-intelligence-intro-020/image-220.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
 <!-- page: 83 -->
 
@@ -3366,15 +3479,15 @@ September 11, 2019
 
 Lecture 3 - 83
 
-![image](assets/artificial-intelligence-intro-020/image-221.png)
+$$L_i=-\log P(Y=y_i\mid X=x_i)$$
 
-![image](assets/artificial-intelligence-intro-020/image-222.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
-![image](assets/artificial-intelligence-intro-020/image-223.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-224.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-225.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
 <!-- page: 84 -->
 
@@ -3412,15 +3525,15 @@ September 11, 2019
 
 Lecture 3 - 84
 
-![image](assets/artificial-intelligence-intro-020/image-226.png)
+输入图像示例：银灰色虎斑猫的头部及上半身照片（cat）。
 
-![image](assets/artificial-intelligence-intro-020/image-227.png)
+$$s=f(x_i;W)$$
 
-![image](assets/artificial-intelligence-intro-020/image-228.png)
+$$L_i=-\log P(Y=y_i\mid X=x_i)$$
 
-![image](assets/artificial-intelligence-intro-020/image-229.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
-![image](assets/artificial-intelligence-intro-020/image-230.png)
+$$P(Y=k\mid X=x_i)=\frac{e^{s_k}}{\sum_j e^{s_j}}$$
 
 <!-- page: 85 -->
 
@@ -3445,9 +3558,9 @@ September 11, 2019
 
 Lecture 3 - 85
 
-![image](assets/artificial-intelligence-intro-020/image-231.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-232.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
 <!-- page: 86 -->
 
@@ -3472,9 +3585,9 @@ September 11, 2019
 
 Lecture 3 - 86
 
-![image](assets/artificial-intelligence-intro-020/image-233.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-234.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
 <!-- page: 87 -->
 
@@ -3499,9 +3612,9 @@ September 11, 2019
 
 Lecture 3 - 87
 
-![image](assets/artificial-intelligence-intro-020/image-235.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
-![image](assets/artificial-intelligence-intro-020/image-236.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
 <!-- page: 88 -->
 
@@ -3526,9 +3639,9 @@ September 11, 2019
 
 Lecture 3 - 88
 
-![image](assets/artificial-intelligence-intro-020/image-237.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
-![image](assets/artificial-intelligence-intro-020/image-238.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
 <!-- page: 89 -->
 
@@ -3553,9 +3666,9 @@ September 11, 2019
 
 Lecture 3 - 89
 
-![image](assets/artificial-intelligence-intro-020/image-239.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
-![image](assets/artificial-intelligence-intro-020/image-240.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
 <!-- page: 90 -->
 
@@ -3580,9 +3693,9 @@ September 11, 2019
 
 Lecture 3 - 90
 
-![image](assets/artificial-intelligence-intro-020/image-241.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
-![image](assets/artificial-intelligence-intro-020/image-242.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
 <!-- page: 91 -->
 
@@ -3606,13 +3719,39 @@ September 11, 2019
 
 Lecture 3 - 91
 
-![image](assets/artificial-intelligence-intro-020/image-243.png)
+![image](../_visuals/03ad608b3307bc63f8a56414e0874d2780418c7c561e408535be74d1a02b8d6f.png)
 
-![image](assets/artificial-intelligence-intro-020/image-244.png)
+五个线性分类器的可视化权重模板，从左到右：plane、car、bird、cat、deer。
 
-![image](assets/artificial-intelligence-intro-020/image-245.png)
 
-![image](assets/artificial-intelligence-intro-020/image-246.png)
+
+![image](../_visuals/609d0df6d7b842e58ccc95d952523c2d97bfe10abd4f1dd0b41729c147804dcc.png)
+
+五个线性分类器的可视化权重模板，从左到右：dog、frog、horse、ship、truck。
+
+
+
+
+
+**Input image**（猫图）像素矩阵：
+
+$$\begin{bmatrix}56&231\\24&2\end{bmatrix}$$
+
+Stretch pixels into column，得到 $x=\begin{bmatrix}56&231&24&2\end{bmatrix}^{\mathsf T}$。
+
+$$W=\begin{bmatrix}0.2&-0.5&0.1&2.0\\1.5&1.3&2.1&0.0\\0&0.25&0.2&-0.3\end{bmatrix},\qquad b=\begin{bmatrix}1.1\\3.2\\-1.2\end{bmatrix}$$
+
+$$Wx+b=\begin{bmatrix}-96.8\\437.9\\61.95\end{bmatrix}$$
+
+按顺序分别为 Cat score = -96.8，Dog score = 437.9，Ship score = 61.95。
+
+
+
+![image](../_visuals/4072ffb0386d59d6fa03e6171d1c4ebb6ba2c2a249e6989f43e1474d79f0cbcc.png)
+
+坐标原点标为 0。蓝色边界为 airplane classifier，红色边界为 car classifier，绿色边界为 deer classifier。图中样本小图位于相应特征位置；三类不同的分数平面和类权重模板也在同一图中示出。
+
+
 
 <!-- page: 92 -->
 
@@ -3640,15 +3779,23 @@ September 11, 2019
 
 Lecture 3 - 92
 
-![image](assets/artificial-intelligence-intro-020/image-247.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
-![image](assets/artificial-intelligence-intro-020/image-248.png)
 
-![image](assets/artificial-intelligence-intro-020/image-249.png)
 
-![image](assets/artificial-intelligence-intro-020/image-250.png)
+损失函数流程：
+- 权重 $W$ 与训练样本 $x_i$ 共同输入 score function（评分函数）$f(x_i,W)$。
+- 评分结果和对应真实标签 $y_i$ 一起产生 data loss（数据损失），送至总损失 $L$。
+- 权重 $W$ 另一路计算 regularization loss（正则化损失），也送至 $L$。
+- 图中绿色线路为正则损失，红色线路为评分输入，蓝色线路为数据损失与标签输入。
 
-![image](assets/artificial-intelligence-intro-020/image-251.png)
+
+
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
+
+$$L=\frac{1}{N}\sum_{i=1}^{N}L_i+R(W)$$
+
+$$s=f(x;W)=Wx$$
 
 <!-- page: 93 -->
 
@@ -3678,15 +3825,23 @@ September 11, 2019
 
 Lecture 3 - 93
 
-![image](assets/artificial-intelligence-intro-020/image-252.png)
+$$L_i=-\log\left(\frac{e^{s_{y_i}}}{\sum_j e^{s_j}}\right)$$
 
-![image](assets/artificial-intelligence-intro-020/image-253.png)
+$$s=f(x;W)=Wx$$
 
-![image](assets/artificial-intelligence-intro-020/image-254.png)
 
-![image](assets/artificial-intelligence-intro-020/image-255.png)
 
-![image](assets/artificial-intelligence-intro-020/image-256.png)
+损失函数流程：
+- 权重 $W$ 与训练样本 $x_i$ 共同输入 score function（评分函数）$f(x_i,W)$。
+- 评分结果和对应真实标签 $y_i$ 一起产生 data loss（数据损失），送至总损失 $L$。
+- 权重 $W$ 另一路计算 regularization loss（正则化损失），也送至 $L$。
+- 图中绿色线路为正则损失，红色线路为评分输入，蓝色线路为数据损失与标签输入。
+
+
+
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
+
+$$L=\frac{1}{N}\sum_{i=1}^{N}L_i+R(W)$$
 
 <!-- page: 94 -->
 

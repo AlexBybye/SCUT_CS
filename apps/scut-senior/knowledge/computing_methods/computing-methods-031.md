@@ -10,4 +10,11 @@ locator_type: none
 
 # Pasted image 20260416144827
 
-![page-001.png](assets/computing-methods-031/page-001.png)
+
+
+## 表3-11 数据表
+| x | 19 | 25 | 31 | 38 | 44 |
+|---|---:|---:|---:|---:|---:|
+| y | 19 | 32.3 | 49 | 73.3 | 97.8 |
+
+

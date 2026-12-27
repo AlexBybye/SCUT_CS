@@ -20,8 +20,21 @@ locator_type: slide
 
 <!-- slide: 2 -->
 
-![image](assets/embedded-systems-013/image-001.jpg)
-![image](assets/embedded-systems-013/image-002.png)
+
+
+《嵌入式微控制器原理及设计——基于STM32及Proteus仿真开发》，电子信息科学与工程类专业系列教材。毕盛、赖晓铮、汪秀敏、冼进 编著，中国工信出版集团、电子工业出版社。责任编辑：凌毅，封面设计：徐海燕。
+
+本书基于STM32芯片及Proteus仿真开发来讲述嵌入式微控制器原理与设计，主要内容包括：嵌入式系统开发的相关背景；嵌入式ARM芯片体系结构及汇编语言；嵌入式系统开发环境、工具、编程语言及库函数；嵌入式芯片基本组成、最小系统、下载方式和低功耗模式；嵌入式芯片接口和嵌入式操作系统。本书分别对微控制器常见的GPIO、中断、异步串行通信、同步串行通信、高级定时器、通用定时器、滴答时钟、ADC、DMA、总线及USB接口进行了讲解；同时对嵌入式物联网操作系统进行了介绍，基于μC/OS-II展开并说明嵌入式操作系统的核心内容和功能；最后通过一个小车的实例说明嵌入式系统综合实例的实现过程。本书在讲解各个知识点的同时设计了Proteus仿真开发实例，从而有助于读者对各个知识点的理解。
+本书可作为高等院校电子工程、自动化、计算机科学及技术和电气工程等专业教材和参考书，也可供相关工程技术人员参考。教学资源：http://www.hxedu.com.cn；华信SPOC：http://www.hxspoc.cn；出版社：http://www.phei.com.cn。
+
+
+
+
+|书名|书号|作者|出版社|
+|---|---|---|---|
+|嵌入式微控制器原理及设计|ISBN 978-7-121-42503-5|毕盛、赖晓铮、汪秀敏、冼进|电子工业出版社|
+
+
 
 <!-- slide: 3 -->
 
@@ -46,9 +59,35 @@ locator_type: slide
 - 9.1.2 STM32芯片ADC结构
 - STM32芯片A/D转换可以由外部事件触发(例如定时器捕获，EXTI线)。如果设置了EXTTRIG控制位，则外部事件就能够触发转换。EXTSEL[2:0]和JEXTSEL2:0]控制位允许应用程序选择8个可能的事件中的某一个，可以触发规则和注入组的采样。当外部触发信号被选为ADC规则或注入转换时，只有它的上升沿可以启动转换。
 - ADC1和ADC2用于规则通道的外部触发
-![image](assets/embedded-systems-013/image-003.png)
+
+
+|触发源|类型|EXTSEL[2:0]|
+|---|---|---|
+|TIM1_CC1事件|来自片上定时器的内部信号|000|
+|TIM1_CC2事件|来自片上定时器的内部信号|001|
+|TIM1_CC3事件|来自片上定时器的内部信号|010|
+|TIM2_CC2事件|来自片上定时器的内部信号|011|
+|TIM3_TRGO事件|来自片上定时器的内部信号|100|
+|TIM4_CC4事件|来自片上定时器的内部信号|101|
+|EXTI线11/TIM8_TRGO事件|外部引脚/来自片上定时器的内部信号|110|
+|SWSTART|软件控制位|111|
+
+
 - ADC1和ADC2用于注入通道的外部触发
-![image](assets/embedded-systems-013/image-004.png)
+
+
+|触发源|连接类型|JEXTSEL[2:0]|
+|---|---|---|
+|TIM1_TRGO事件|来自片上定时器的内部信号|000|
+|TIM1_CC4事件|来自片上定时器的内部信号|001|
+|TIM2_TRGO事件|来自片上定时器的内部信号|010|
+|TIM2_CC1事件|来自片上定时器的内部信号|011|
+|TIM3_CC4事件|来自片上定时器的内部信号|100|
+|TIM4_TRGO事件|来自片上定时器的内部信号|101|
+|EXTI线15/TIM8_CC4事件|外部引脚/来自片上定时器的内部信号|110|
+|JSWSTART|软件控制位|111|
+
+
 
 <!-- slide: 7 -->
 
@@ -61,13 +100,31 @@ locator_type: slide
 
 - （4）中断电路。有3种情况可以产生中断，即转换结束、注入转换结束和模拟看门狗事件。ADC1和ADC2的中断映射在同一个中断向量上。
 - ADC中断
-![image](assets/embedded-systems-013/image-005.png)
+
+
+|中断事件|事件标志|使能控制位|
+|---|---|---|
+|规则组转换结束|EOC|EOCIE|
+|注入组转换结束|JEOC|JEOCIE|
+|设置了模拟看门狗状态位|AWD|AWDIE|
+
+
 
 <!-- slide: 9 -->
 
 - 9.1.3 ADC芯片引脚
 - VDD和VSSA应该分别连接到VDD和VSS，传感器信号通过任意一路通道进入ADC并被转换成数字量，该数字量会被存入一个16位的数据寄存器中，在DMA使能的情况下，STM32的存储器可以直接读取转换后的数据。ADC必须在时钟ADCCLK的控制下才能进行A/D转换，ADCCLK的值是由时钟控制器控制，与高级外设总线APB2同步。时钟控制器为ADC时钟提供了一个专用的可编程预分频器，默认的分频值为2。
-![image](assets/embedded-systems-013/image-006.png)
+
+
+|名称|信号类型|注解|
+|---|---|---|
+|VREF+|输入，模拟参考正极|ADC使用的高端/正极参考电压，2.4V≤VREF+≤VDDA|
+|VDDA|输入，模拟电源|等效于VDD的模拟电源且：2.4V≤VDDA≤VDD(3.6V)|
+|VREF−|输入，模拟参考负极|ADC使用的低端/负极参考电压，VREF−=VSSA|
+|VSSA|输入，模拟电源地|等效于VSS的模拟电源地|
+|ADCx_IN[15:0]|模拟输入信号|16个模拟输入通道|
+
+
 
 <!-- slide: 10 -->
 
@@ -80,25 +137,25 @@ locator_type: slide
 - 1.单次转换模式
 - 单次转换模式下，ADC只执行一次转换。该模式既可通过设置ADC_CR2寄存器的ADON位(只适用于规则通道)启动也可通过外部触发启动(适用于规则通道或注入通道)，这时CONT位为0。然后ADC停止。
 - 一旦选择通道的转换完成： 如果一个规则通道被转换，转换数据被储存在16位ADC_DR寄存器中，EOC(转换结束)标志被设置，如果设置了EOCIE，则产生中断。如果一个注入通道被转换，转换数据被储存在16位的ADC_DRJ1寄存器中，JEOC(注入转换结束)标志被设置，如果设置了JEOCIE位，则产生中断。然后ADC停止。
-![image](assets/embedded-systems-013/image-007.png)
+ADC单通道单次转换流程：开始→单个通道→结束。时序：触发后，在通道x进行采样（灰色阶段）及转换（白色阶段），结束本次转换。
 
 <!-- slide: 12 -->
 
 - 2.连续转换模式
 - 在连续转换模式中，当前面ADC转换一结束马上就启动另一次转换。此模式可通过外部触发启动或通过设置ADC_CR2寄存器上的ADON位启动，此时CONT位是1。每个转换后：如果一个规则通道被转换，转换数据被储存在16位的ADC_DR寄存器中，EOC(转换结束)标志被设置，如果设置了EOCIE，则产生中断。如果一个注入通道被转换，转换数据被储存在16位的ADC_DRJ1寄存器中，JEOC(注入转换结束)标志被设置，如果设置了JEOCIE位，则产生中断。
-![image](assets/embedded-systems-013/image-008.png)
+ADC单通道连续转换流程：开始→单个通道转换→返回该通道，循环执行。时序：连续在通道x进行采样（灰色阶段）及转换（白色阶段）。
 
 <!-- slide: 13 -->
 
 - 3.扫描模式
 - 此模式用来扫描一组模拟通道。 扫描模式可通过设置ADC_CR1寄存器的SCAN位来选择。一旦这个位被设置，ADC扫描所有被ADC_SQRX寄存器(对规则通道)或ADC_JSQR(对注入通道)选中的所有通道。在每个组的每个通道上执行单次转换。在每个转换结束时，同一组的下一个通道被自动转换。如果设置了CONT位，转换不会在选择组的最后一个通道上停止，而是再次从选择组的第一个通道继续转换。 如果设置了DMA位，在每次EOC后，DMA控制器把规则组通道的转换数据传输到SRAM中。而注入通道转换的数据总是存储在ADC_JDRx寄存器中。
-![image](assets/embedded-systems-013/image-009.png)
+ADC多通道单次扫描转换：开始→通道1→通道2→…→通道n→结束。时序按通道1、2、3、…、n顺序进行各通道的采样和转换。
 
 <!-- slide: 14 -->
 
 - 4.间断模式
 - STM32有16个多路通道。可以把转换组织成两组：规则组和注入组。在任意多个通道上以任意顺序进行的一系列转换构成成组转换。规则通道组：相当正常运行的程序，最多16个通道；注入通道组：相当于中断，最多4个通道。因为规则通道相当于程序正常运行，而注入通道相当于中断。也就是说，注入通道的转换可以打断规则通道的转换，当注入通道执行完以后继续执行规则通道。当只有规则通道时顺序执行（自行设置顺序），当加入注入通道以后就相当于触发中断，执行完注入通道以后再执行规则通道。
-![image](assets/embedded-systems-013/image-010.png)
+规则通道与注入通道转换过程：仅规则组时，规则通道1→规则通道2→…→规则通道N；发生注入组转换时，规则通道1→规则通道2→注入通道1→注入通道1（图中第二方块仍标1）→…→注入通道N→恢复规则通道N。红色箭头表示规则转换路径，蓝色表示注入路径。
 
 <!-- slide: 15 -->
 
@@ -114,7 +171,7 @@ locator_type: slide
 
 <!-- slide: 17 -->
 
-![image](assets/embedded-systems-013/image-011.png)
+ADC多通道连续扫描：开始→通道1→通道2→…→通道n→返回通道1，循环。右侧时序示意依次通道1、2，通道3、4，通道5、6；每个通道先经历灰色采样阶段，再经历白色转换阶段。
 
 <!-- slide: 18 -->
 
@@ -125,10 +182,22 @@ locator_type: slide
 
 - 6.数据对齐
 - ADC_CR2寄存器中的ALIGN位选择转换后数据储存的对齐方式。数据可以左对齐或右对齐，如图9.5 和图9.6所示。注入组通道转换的数据值已经减去了在ADC_JOFRx寄存器中定义的偏移量，因此结果可以是一个负值。SEXT位是扩展的符号值。 对于规则组通道，不需减去偏移值，因此只有12个位有效。
-![image](assets/embedded-systems-013/image-012.png)
+
+
+ADC数据右对齐格式（16位）：
+- 注入组：bits[15:12] = SEXT、SEXT、SEXT、SEXT（符号扩展），bits[11:0] = D11、D10、D9、D8、D7、D6、D5、D4、D3、D2、D1、D0。
+- 规则组：bits[15:12] = 0、0、0、0，bits[11:0] = D11、D10、D9、D8、D7、D6、D5、D4、D3、D2、D1、D0。
+
+
 - 数据右对齐
 - 数据左对齐
-![image](assets/embedded-systems-013/image-013.png)
+
+
+ADC数据左对齐格式（16位）：
+- 注入组：bit15=SEXT，bits[14:3]=D11、D10、D9、D8、D7、D6、D5、D4、D3、D2、D1、D0，bits[2:0]=0、0、0。
+- 规则组：bits[15:4]=D11、D10、D9、D8、D7、D6、D5、D4、D3、D2、D1、D0，bits[3:0]=0、0、0、0。
+
+
 
 <!-- slide: 20 -->
 
@@ -151,13 +220,30 @@ locator_type: slide
 
 - 9.1.5 STM32的ADC主要寄存器
 - ADC主要寄存器功能
-![image](assets/embedded-systems-013/image-014.png)
+
+
+|寄存器名称|功能|
+|---|---|
+|控制寄存器(ADC_CR1、ADC_CR2)|用于控制ADC|
+|状态寄存器(ADC_SR)|保存ADC状态|
+|ADC采样时间寄存器(ADC_SMPR1、ADC_SMPR2)|设置通道x的采样时间|
+|ADC注入通道数据偏移寄存器x(ADC_JOFRx)(x=1,…,4)|注入通道x的数据偏移，当转换注入通道时，这些位定义了用于从原始转换数据中减去的数值|
+|ADC规则序列寄存器(ADC_SQR1、ADC_SQR2、ADC_SQR3)|设置规则通道序列长度和定义16个转换通道的编号(0–17)|
+|ADC注入序列寄存器(ADC_JSQR)|设置注入通道序列长度和定义4个转换通道的编号(0–17)|
+|ADC注入数据寄存器x(ADC_JDRx)(x=1,…,4)|注入转换的数据|
+|ADC规则数据寄存器(ADC_DR)|位31:16，ADC2转换的数据(ADC2 data)；位15:0，规则转换的数据(Regular data)|
+
+
 
 <!-- slide: 24 -->
 
 - 9.2 ADC应用实例
 - 利用滑动变阻器产生一定的电压，并通过STM32芯片的PC0/ADC10引脚采集这个电压，并把这个电压值通过数码管显示出来。
-![image](assets/embedded-systems-013/image-015.gif)
+![image](../_visuals/b1c14550aee37d56d879ced909dd9e2e148b64b3f81405c53ac09123468e6b96.gif)
+
+四位数码管、限流电阻、四路晶体管位选和STM32组成显示电路，右侧电位器接入模拟输入端，通过ADC采集模拟电压并转换为数码管显示。
+
+
 
 <!-- slide: 25 -->
 
@@ -177,28 +263,143 @@ locator_type: slide
 - 9.2.2 ADC查询和中断实例
 - 【例9.1】ADC查询方式实例。
 - 使用STM32CubeMX初始化ADC查询模式
-![image](assets/embedded-systems-013/image-016.png)
+
+
+ADC Parameter Settings：
+- ADCs_Common_Settings：Mode=Independent mode。
+- ADC_Settings：Data Alignment=Right alignment；Scan Conversion Mode=Disabled；Continuous Conversion Mode=Enabled；Discontinuous Conversion Mode=Disabled。
+- ADC_Regular_ConversionMode：Enable Regular Conversions=Enable；Number Of Conversion=1；External Trigger Conversion Source=Regular Conversion launched by software；Rank=1；Channel=Channel 10；Sampling Time=55.5 Cycles。
+- ADC_Injected_ConversionMode：Enable Injected Conversions=Disable。
+- WatchDog：Enable Analog WatchDog Mode 未勾选。
+
+
 - ADC查询模式配置：采用独立工作模式、右对齐、连续模式、使能规则转换、1路转换、通道10、采集时间55.5周期。
 
 <!-- slide: 27 -->
 
 - （1）初始化配置，产生的代码如下：
-![image](assets/embedded-systems-013/image-017.png)
+
+
+```c
+void MX_ADC1_Init(void)
+{
+    ADC_ChannelConfTypeDef sConfig = {0};
+    /** Common config */
+    hadc1.Instance = ADC1;
+    hadc1.Init.ScanConvMode = ADC_SCAN_DISABLE;
+    hadc1.Init.ContinuousConvMode = ENABLE;
+    hadc1.Init.DiscontinuousConvMode = DISABLE;
+    hadc1.Init.ExternalTrigConv = ADC_SOFTWARE_START;
+    hadc1.Init.DataAlign = ADC_DATAALIGN_RIGHT;
+    hadc1.Init.NbrOfConversion = 1;
+    if (HAL_ADC_Init(&hadc1) != HAL_OK)
+    {
+        Error_Handler();
+    }
+    /** Configure Regular Channel */
+    sConfig.Channel = ADC_CHANNEL_10;
+    sConfig.Rank = ADC_REGULAR_RANK_1;
+    sConfig.SamplingTime = ADC_SAMPLETIME_55CYCLES_5;
+    if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
+    {
+        Error_Handler();
+    }
+}
+```
+
+
 - （2）通过查询方式读取ADC采集结果，主要代码如下：
 - （3）主程序main函数相关ADC采集的主要代码如下：
-![image](assets/embedded-systems-013/image-018.png)
-![image](assets/embedded-systems-013/image-019.png)
+
+
+```c
+uint16_t Get_ADC(){
+    HAL_ADC_Start(&hadc1); //开启ADC1
+    //等待A/D转换完成，超时为100ms
+    HAL_ADC_PollForConversion(&hadc1,100);
+    //判断ADC是否转换成功
+    If(HAL_IS_BIT_SET(HAL_ADC_GetState(&hadc1), HAL_ADC_STATE_REG_EOC))
+    {
+        return HAL_ADC_GetValue(&hadc1); //读取ADC值
+    }
+    return 0;
+}
+```
+（原图条件语句写作大写If。）
+
+
+
+
+```c
+int main(void)
+{
+    ......
+    MX_GPIO_Init(); //GPIO初始化，主要用于LED数码管显示
+    MX_ADC1_Init();
+    HAL_ADCEx_Calibration_Start(&hadc1); //ADC采集标定
+    HAL_Delay(10);
+    while (1)
+    {
+        HAL_Delay(10);
+        ADC_Value=Get_ADC(); //读取ADC采集数值
+        Value=(float)ADC_Value*3.3/4096;
+        //3.3V为A/D转换的参考电压值，STM32的A/D转换为12位，2^12=4096，即当输入为3.3V时，A/D转换结果为4096（原图说明）
+        //LED数码管显示数据代码
+        ......
+    }
+}
+```
+
+
 
 <!-- slide: 28 -->
 
 - 【例9.2】ADC中断方式实例。
 - 有关ADC初始化配置和查询一样，只是针对中断方式需要开启中断。
-![image](assets/embedded-systems-013/image-020.png)
+
+
+Parameter Settings / User Constants / NVIC Settings / DMA Settings / GPIO Settings
+|NVIC Interrupt Table|Enabled|Preemption Priority|Sub Priority|
+|---|---|---|---|
+|ADC1 and ADC2 global interrupts|是|1|0|
+
+
 - void MX_ADC1_Init(void)和查询方式一样。
 - A/D转换结束回调函数：
 - 主程序main函数相关ADC采集的主要代码如下：
-![image](assets/embedded-systems-013/image-021.png)
-![image](assets/embedded-systems-013/image-022.png)
+
+
+```c
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)
+{
+  ADC_Value = HAL_ADC_GetValue(&hadc1);
+}
+```
+
+
+
+
+```c
+int main(void)
+{
+    ……
+    MX_GPIO_Init(); //GPIO初始化，主要用于LED数码管显示
+    MX_ADC1_Init();
+    HAL_ADCEx_Calibration_Start(&hadc1); //ADC采集标定
+    HAL_Delay(10);
+    HAL_ADC_Start_IT(&hadc1); //开启ADC中断
+    while (1)
+    {
+        ……
+        HAL_Delay(12);
+        Value = (float)ADC_Value*3.3/4096; //3.3V为A/D转换的参考电压值，STM32的A/D转换为12位，2^12=4096，即当输入为3.3V时，A/D转换结果为4096
+        //LED数码管显示数据代码
+        ……
+    }
+}
+```
+
+
 
 <!-- slide: 29 -->
 

@@ -83,7 +83,16 @@ locator_type: slide
 - Ogg = 带有 Theora 视频编码和 Vorbis 音频编码的 Ogg 文件
 - MPEG4 = 带有 H.264 视频编码和 AAC 音频编码的 MPEG 4 文件
 - WebM = 带有 VP8 视频编码和 Vorbis 音频编码的 WebM 文件
-![image](assets/web-frontend-fundamentals-010/image-001.png)
+
+
+HTML5视频格式浏览器支持（课件历史数据）
+| 格式 | IE | Firefox | Opera | Chrome | Safari |
+|---|---|---|---|---|---|
+| Ogg | No | 3.5+ | 10.5+ | 5.0+ | No |
+| MPEG 4 | 9.0+ | No | No | 5.0+ | 3.0+ |
+| WebM | No | 4.0+ | 10.6+ | 6.0+ | No |
+
+
 
 <!-- slide: 17 -->
 
@@ -105,7 +114,20 @@ locator_type: slide
 
 ## <video> 标签的属性
 
-![image](assets/web-frontend-fundamentals-010/image-002.png)
+
+
+HTML5 video 属性（原课件各属性均标 new）
+| 属性 | 值 | 描述 |
+|---|---|---|
+| autoplay | autoplay | 如果出现该属性，则视频在就绪后马上播放。 |
+| controls | controls | 如果出现该属性，则向用户显示控件，比如播放按钮。 |
+| height | pixels | 设置视频播放器的高度。 |
+| loop | loop | 如果出现该属性，则当媒介文件完成播放后再次开始播放。 |
+| preload | preload | 如果出现该属性，则视频在页面加载时进行加载，并预备播放。如果使用 "autoplay"，则忽略该属性。 |
+| src | url | 要播放的视频的 URL。 |
+| width | pixels | 设置视频播放器的宽度。 |
+
+
 
 <!-- slide: 20 -->
 
@@ -118,7 +140,25 @@ locator_type: slide
 
 ## HTML5 <video> - 方法、属性以及事件
 
-![image](assets/web-frontend-fundamentals-010/image-003.png)
+
+
+| 方法 | 属性 | 事件 |
+|---|---|---|
+| play() | currentSrc | play |
+| pause() | currentTime | pause |
+| load() | videoWidth | progress |
+| canPlayType | videoHeight | error |
+| | duration | timeupdate |
+| | ended | ended |
+| | error | abort |
+| | paused | empty |
+| | muted | emptied |
+| | seeking | waiting |
+| | volume | loadedmetadata |
+| | height | |
+| | width | |
+
+
 
 <!-- slide: 22 -->
 
@@ -134,15 +174,44 @@ locator_type: slide
 
 ## 音频格式
 
-![image](assets/web-frontend-fundamentals-010/image-004.png)
+
+
+HTML5音频格式浏览器支持（课件历史数据，√为支持，空格为未标注）：
+| 格式 | IE 9 | Firefox 3.5 | Opera 10.5 | Chrome 3.0 | Safari 3.0 |
+|---|---|---|---|---|---|
+| Ogg Vorbis | | √ | √ | √ | |
+| MP3 | √ | | | √ | √ |
+| Wav | | √ | √ | | √ |
+
+
 
 <!-- slide: 24 -->
 
 ## <audio> 标签的属性
 
-![image](assets/web-frontend-fundamentals-010/image-005.png)
+
+
+HTML5 audio 属性（原课件各属性均标 new）
+| 属性 | 值 | 描述 |
+|---|---|---|
+| autoplay | autoplay | 如果出现该属性，则音频在就绪后马上播放。 |
+| controls | controls | 如果出现该属性，则向用户显示控件，比如播放按钮。 |
+| loop | loop | 如果出现该属性，则每当音频结束时重新开始播放。 |
+| preload | preload | 如果出现该属性，则音频在页面加载时进行加载，并预备播放。如果使用 "autoplay"，则忽略该属性。 |
+| src | url | 要播放的音频的 URL。 |
+
+
 
 <!-- slide: 25 -->
 
-![image](assets/web-frontend-fundamentals-010/image-006.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - Thank you!

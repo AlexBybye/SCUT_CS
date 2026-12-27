@@ -18,7 +18,7 @@ locator_type: page
 Email: chhxian@scut.edu.cn
 华南理工大学计算机科学与工程学院
 
-![image](assets/computer-graphics-004/image-001.png)
+
 
 <!-- page: 2 -->
 
@@ -31,9 +31,9 @@ Email: chhxian@scut.edu.cn
 • 办公室：B3-202-2
 • 课程QQ群（见二维码）
 
-![image](assets/computer-graphics-004/image-002.png)
 
-![image](assets/computer-graphics-004/image-003.png)
+
+课程QQ交流群：2025计算机图形学@SCUT；群号：134660465。
 
 <!-- page: 3 -->
 
@@ -89,7 +89,11 @@ Email: chhxian@scut.edu.cn
 
 5
 
-![image](assets/computer-graphics-004/image-004.jpeg)
+![image](../_visuals/f60aef13362cccaa804c4b325ae8e2ffe2102547d18d76b883ad83a7f9248459.jpg)
+
+棋盘格环境中的三种球体反射/透射效果：左侧球可清晰映现变形的棋盘格，中央球的图案显著模糊，右侧球几乎只剩宽广的颜色与明暗变化；可观察材质从清晰到扩散的反射差异。
+
+
 
 <!-- page: 6 -->
 
@@ -112,7 +116,11 @@ Whitted模型光照构成
 
 6
 
-![image](assets/computer-graphics-004/image-005.jpeg)
+![image](../_visuals/32510c748bf486cae39cf25b0ad803a586c3fe9ad9fd3df4903f1e7177a73fd7.jpg)
+
+全局光照箱体示例：左壁红色、右壁蓝紫色、顶面有矩形光源；左球呈强烈镜面反射并映出周围墙壁，右球透明或半透明，产生透射、环境反射及地面亮区。
+
+
 
 <!-- page: 7 -->
 
@@ -136,13 +144,13 @@ Is
 Whitted T. An improved illumination model for shaded display[C]//Proceedings of the 6th
 annual conference on Computer graphics and interactive techniques. 1979: 14.
 
-![image](assets/computer-graphics-004/image-006.png)
+光线跟踪示意：观察点发出光线，经成像平面上采样点向场景延伸；其中一条光线击中立方体，并从交点分出透射光线（Transmitted，进入物体后穿出）及反射光线（Reflected，向物体外部传播）。
 
-![image](assets/computer-graphics-004/image-007.jpeg)
+Whitted 光线跟踪示例：黑白棋盘格平面上放置一个反射球和一个透明球。反射球映出地面格纹；透明球使其后部的格纹发生折射变形，两者均产生高光。
 
-![image](assets/computer-graphics-004/image-008.jpeg)
+Whitted 光线跟踪示例：长方体建筑、柱形支撑和矩形池面；建筑投下阴影，池面呈现建筑条纹的倒影。
 
-![image](assets/computer-graphics-004/image-009.jpeg)
+Whitted 光线跟踪示例：黑白棋盘格地面、桌面及圆柱状物体，呈现三维几何、透视、阴影和明暗关系。
 
 <!-- page: 8 -->
 
@@ -163,7 +171,11 @@ ACM, 1980, 23(6):343-
 
 8
 
-![image](assets/computer-graphics-004/image-010.jpeg)
+![image](../_visuals/4248e1be71686402859d6fc1f5477231a5bccc078d31be5f2a41d9fa323f6a3f.jpg)
+
+Whitted 光线跟踪彩色示例（Communications of the ACM, 1980，23(6):343–349）：青色背景、红黄棋盘格地面，一颗黄色反射球显示变形的地面图案，另一透明球使透过球体看到的棋盘格出现明显折射弯曲。
+
+
 
 <!-- page: 9 -->
 
@@ -188,17 +200,22 @@ distribution function)
 
 9
 
-![image](assets/computer-graphics-004/image-011.png)
+
+
+图中给出的双向反射分布函数公式：$$\operatorname{BRDF}(\omega_i,\omega_r,\lambda)=\frac{\mathrm dL_r(\omega_r,\lambda)}{L_i(\omega_i,\lambda)}$$
+图示采用 x、y、z 三维坐标，入射光 $L_i$ 来自位置 $(L_x,L_y,L_z)$，观察方向的反射光 $L_r$ 指向 $(E_x,E_y,E_z)$。两方向以极角 $\theta_i,\theta_r$ 和方位角 $\phi_i,\phi_r$ 表示，图中标出方位角差 $\Delta\phi$。
+
+
 
 <!-- page: 10 -->
 
 10
 
-![image](assets/computer-graphics-004/image-012.jpeg)
+材质渲染示例：皮肤呈细小表面纹理和较柔和的反射，红色嘴唇呈高光及纹理，鼻部有光照与遮挡阴影，表现不同表面反射属性。
 
-![image](assets/computer-graphics-004/image-013.jpeg)
+室内全局光照渲染示例：天花板光源照亮房间，桌椅、隔断、电脑及墙面出现不同程度的直接照明、遮挡和阴影。
 
-![image](assets/computer-graphics-004/image-014.jpeg)
+汽车材质渲染示例：红色跑车具有光泽车漆、透明车窗、车身环境反射与黑色轮胎，展示不同材质在照明下形成的效果。
 
 <!-- page: 11 -->
 
@@ -222,7 +239,7 @@ distribution function)
 
 11
 
-![image](assets/computer-graphics-004/image-015.jpeg)
+材质库的球形试样阵列：众多样本具有不同颜色、光泽、金属感及反射特征，体现材质模型参数的变化导致视觉效果不同。
 
 <!-- page: 12 -->
 
@@ -253,7 +270,7 @@ Computer Graphics and Image Processing 18: 109–14
 
 12
 
-![image](assets/computer-graphics-004/image-016.jpeg)
+Ray Casting（光线投射）示意：从观察者通过成像平面沿视线寻找场景中的表面交点，计算交点处来自灯具或其他方向的光照，并沿该视线得到成像像素的颜色；室内示例绘出了灯、桌、墙和观察者的相对位置。
 
 <!-- page: 13 -->
 
@@ -325,7 +342,7 @@ I = 𝐾𝑎𝐼𝑎+ σ𝑖=1
 
 17
 
-![image](assets/computer-graphics-004/image-017.jpeg)
+光线投射/渲染示例：多种大小的红、绿、蓝、紫、白色光亮球体，表面可见矩形高光及彼此反射，地面也映出球体色彩，远近球体存在清晰度差异。
 
 <!-- page: 18 -->
 
@@ -373,7 +390,7 @@ V
 
 19
 
-![image](assets/computer-graphics-004/image-018.png)
+光线跟踪示意：观察点发出光线，经成像平面上采样点向场景延伸；其中一条光线击中立方体，并从交点分出透射光线（Transmitted，进入物体后穿出）及反射光线（Reflected，向物体外部传播）。
 
 <!-- page: 20 -->
 
@@ -393,9 +410,9 @@ V
 
 20
 
-![image](assets/computer-graphics-004/image-019.jpeg)
+光线跟踪场景示例：起伏的山地及水域以三角形网格表达，画面左侧可见网格线框，右侧为地表纹理与小型建筑渲染结果。
 
-![image](assets/computer-graphics-004/image-020.jpeg)
+光线传播示意：光源在左上方，摄像机在左下方；光源发出射线到达圆柱、球体、矩形面、立方体等物体，发生反射与遮挡，部分路径进入摄像机，另一些继续照射其他物体或离开场景；圆柱、球体和立方体后方画有阴影。
 
 <!-- page: 21 -->
 
@@ -415,7 +432,7 @@ Step 8 求和𝐼𝑝= 𝐼𝑐+ 𝑘𝑠𝐼𝑟+ 𝑘𝑡𝐼𝑡
 
 21
 
-![image](assets/computer-graphics-004/image-021.jpeg)
+RAY TRACING (for one pixel up to first bounce)，光线跟踪（一个像素到第一次反弹）。观察点 EYE POINT 通过 VIEWING PLANE（成像平面）上的像素，沿视线 V 到达下方透明球体表面交点①。图中 N 为法向，L 为光照方向，标出夹角 θ；反射线 R（②）到达另一球，折射线 T（③）从透明球内延伸出去。从反射线与另一球的交点向 LIGHT（光源）发出 SHADOW RAYS（阴影射线，④），部分射线被黑色障碍物遮挡，从而判断光源可见性。
 
 <!-- page: 22 -->
 
@@ -514,7 +531,7 @@ t5
 
 23
 
-![image](assets/computer-graphics-004/image-022.jpeg)
+光线跟踪渲染示例：高度镜面反射的蜘蛛形金属物体位于岩石地面，其复杂曲面映照周围景物并在地面产生阴影，展示高反射材质的环境反射。
 
 <!-- page: 24 -->
 
@@ -535,7 +552,7 @@ pixel  color;
 
 24
 
-![image](assets/computer-graphics-004/image-023.jpeg)
+递归光线跟踪示意：Viewer（观察者）发出经过 Image（成像平面）的主光线，在蓝色球体表面 A 点首次相交。红色折射路径从 A 进入球体、经 D 出射并继续；绿色反射路径从 A 至紫色方形 B，再反射至红色多边形 C，然后继续向右下方传播；A交点另有指向三个星形光源的灰色光照/遮挡检测路径，其中通往下方光源的路径经过紫色物体B一带。
 
 <!-- page: 25 -->
 
@@ -559,7 +576,7 @@ color 0;  return;
 
 25
 
-![image](assets/computer-graphics-004/image-024.jpeg)
+从观察者穿过屏幕（スクリーン，画像に対応）的三个像素发射光线： (a) 击中物体球面，可连接光源；(b) 击中棋盘格地面阴影区域，通往光源的测试射线被球体遮挡；(c) 射线未击中场景物体（蓝色叉号）。
 
 <!-- page: 26 -->
 
@@ -578,7 +595,7 @@ local_colorPhongModel(P)；
 
 26
 
-![image](assets/computer-graphics-004/image-025.jpeg)
+光线跟踪场景模型示例：房间的墙壁、窗户、桌子、木桶和瓶罐等对象由网格曲面构成，蓝色线框显示各物体的网格几何结构。
 
 <!-- page: 27 -->
 
@@ -605,7 +622,7 @@ depth+1, transmitted_color);
 
 27
 
-![image](assets/computer-graphics-004/image-026.jpeg)
+室内光照渲染示例：阳光从大片窗户射入，照亮地面、白色座椅、墙面与桌子，并产生投影、反射和明暗变化。
 
 <!-- page: 28 -->
 
@@ -620,7 +637,7 @@ color = local_color +𝑘𝑠*reflected_color + 𝑘𝑡*transmitted_color;
 
 28
 
-![image](assets/computer-graphics-004/image-027.jpeg)
+Whitted 光照模型渲染示例：黑白棋盘格地面上有红、绿、蓝三个光亮球体，球面和光亮地面分别映出格纹和周围物体的彩色倒影。
 
 <!-- page: 29 -->
 
@@ -700,7 +717,7 @@ color = local_color +𝑘𝑠*reflected_color + 𝑘𝑡*transmitted_color;
 
 31
 
-![image](assets/computer-graphics-004/image-028.jpeg)
+参数曲面示例：一段弯曲的管状曲面由连续的曲面片组成，表面黑线显示参数/分片边界。
 
 <!-- page: 32 -->
 
@@ -955,7 +972,7 @@ Rt
 
 38
 
-![image](assets/computer-graphics-004/image-029.jpeg)
+水面折射示例：阳光穿过起伏的水面后折射汇聚，在浅水底部形成不规则、相互连接的明亮光纹（焦散）。
 
 <!-- page: 39 -->
 
@@ -1012,7 +1029,7 @@ I 𝑃= 𝐾𝑎𝐼𝑎+ ෍
 
 41
 
-![image](assets/computer-graphics-004/image-030.jpeg)
+光线跟踪阴影示例：长方体与球体立于灰色平面，在光照方向的反侧留下阴影；物体互相遮挡，并产生不同亮度的侧面。
 
 <!-- page: 42 -->
 
@@ -1040,7 +1057,7 @@ I 𝑃= 𝐾𝑎𝐼𝑎+ ෍
 
 42
 
-![image](assets/computer-graphics-004/image-031.jpeg)
+Eye ray（视线）：观察者通过图像平面发射至蓝色球表面；Shadow ray（阴影线）：从球面交点指向光源，用以判断遮挡；Reflected ray（反射线）：从交点沿镜面反射方向发出；Refracted ray（折射线）：从交点进入球体、向内部透射后离开。图中红球位于光源与场景之间，蓝球在下方平面上投下灰色阴影。
 
 <!-- page: 43 -->
 
@@ -1054,7 +1071,7 @@ I 𝑃= 𝐾𝑎𝐼𝑎+ ෍
 
 43
 
-![image](assets/computer-graphics-004/image-032.jpeg)
+走样示例：暗色室内包含两个白球、写有“YG”的标牌、黄色平面及侧面的开口；图像整体呈较明显颗粒，明暗边界及物体轮廓的采样质量可作为观察点。
 
 <!-- page: 44 -->
 
@@ -1066,7 +1083,7 @@ I 𝑃= 𝐾𝑎𝐼𝑎+ ෍
 
 44
 
-![image](assets/computer-graphics-004/image-033.jpeg)
+反走样处理示例：室内窗格、座椅、家具的细节及由窗户形成的亮暗线条经过采样渲染，呈连续的轮廓和较自然的光照过渡。
 
 <!-- page: 45 -->
 
@@ -1074,9 +1091,17 @@ I 𝑃= 𝐾𝑎𝐼𝑎+ ෍
 
 45
 
-![image](assets/computer-graphics-004/image-034.jpeg)
+![image](../_visuals/785f07fcbe72f7d11f49654ed03d602a5198aea1c6fe229c70a5db6fdb93a670.jpg)
 
-![image](assets/computer-graphics-004/image-035.jpeg)
+反走样效果示例：蓝白棋盘格随透视距离变远而密集，红色圆柱与黄色立方体及其阴影的边缘体现画面采样效果。
+
+
+
+![image](../_visuals/2159c810e6943e81c4e034c43035041fcfab630ffa5e858dbb538740ba4e4b8d.jpg)
+
+反走样效果示例：透明玻璃水壶、金属及玻璃小球、彩色长方体与立方体，呈现细密的高光、折射、焦散与阴影边缘。
+
+
 
 <!-- page: 46 -->
 
@@ -1094,11 +1119,15 @@ I 𝑃= 𝐾𝑎𝐼𝑎+ ෍
 
 46
 
-![image](assets/computer-graphics-004/image-036.jpeg)
+包围盒技术示例：机器人线框模型整体被一个三维长方体包围盒包住，内部的各个部件另有局部线框或包围结构。
 
-![image](assets/computer-graphics-004/image-037.jpeg)
+空间分割示例：分子结构所在的三维空间被划分成多个相邻的立方格子，分子球棍结构分布于其中，通过空间单元可以限制相交测试的范围。
 
-![image](assets/computer-graphics-004/image-038.jpeg)
+![image](../_visuals/69f1011e9112a11851a04acc6d5ec1368dc88dde7784ad9ec393375da5b676ee.jpg)
+
+同一杯子模型的空间划分示例：左侧为较粗的层级长方格空间结构；右侧以更密集的小格覆盖杯身和杯把，展示空间划分随几何边界逐步细化的效果。
+
+
 
 <!-- page: 47 -->
 
@@ -1132,9 +1161,9 @@ I 𝑃= 𝐾𝑎𝐼𝑎+ ෍
 
 48
 
-![image](assets/computer-graphics-004/image-039.png)
+层次包围盒树：根1的三个子节点为2、C、3；节点2包含A、B；节点3包含D、E、F。叶节点A、E对应圆形，B、D对应三角形，C、F对应旋转的长方形。
 
-![image](assets/computer-graphics-004/image-040.png)
+层次包围盒的平面示意：最外层绿色虚线矩形为1，包住整个场景。其左上区域为蓝色虚线包围盒3，包含D（左侧三角形）、E（上方圆形）、F（右侧旋转的长方形）。左下蓝色虚线包围盒2包含A（左上圆形）及B（右下三角形）。C（右侧旋转的长方形）仅由其自身小包围盒和根包围盒1包围。A至F各自还有贴合其形状的轴对齐小矩形。
 
 <!-- page: 49 -->
 
@@ -1154,7 +1183,7 @@ I 𝑃= 𝐾𝑎𝐼𝑎+ ෍
 
 49
 
-![image](assets/computer-graphics-004/image-041.jpeg)
+包围体示例：黄色鸭子三维模型被黑色线框包围盒（bounding box）包围，并用粉色球面线框表示包围球（bounding sphere），显示两种不同形状的包围体均可包含整个对象。图中有三维 x、y、z 坐标轴。
 
 <!-- page: 50 -->
 
@@ -1175,7 +1204,7 @@ I 𝑃= 𝐾𝑎𝐼𝑎+ ෍
 
 50
 
-![image](assets/computer-graphics-004/image-042.jpeg)
+空间分割示例：分子结构所在的三维空间被划分成多个相邻的立方格子，分子球棍结构分布于其中，通过空间单元可以限制相交测试的范围。
 
 <!-- page: 51 -->
 
@@ -1201,7 +1230,7 @@ I 𝑃= 𝐾𝑎𝐼𝑎+ ෍
 
 52
 
-![image](assets/computer-graphics-004/image-043.jpeg)
+POV-Ray 光线跟踪示例：金色茶壶置于红蓝棋盘格平面上，茶壶金属表面映现地面格纹，地面也反射茶壶及高光。
 
 <!-- page: 53 -->
 
@@ -1217,7 +1246,7 @@ sphereflake/
 
 53
 
-![image](assets/computer-graphics-004/image-044.jpeg)
+Sphereflake 渲染示例：一个大型白球周围附着多颗较小球，小球外围继续以相同结构附着更小的球，形成递归、自相似的球形分形结构。
 
 <!-- page: 54 -->
 
@@ -1244,4 +1273,4 @@ Engineering.
 
 54
 
-![image](assets/computer-graphics-004/image-045.jpeg)
+

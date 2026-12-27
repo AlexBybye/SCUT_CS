@@ -84,15 +84,15 @@ $$
 
 1）R的关系图                                        R的关系矩阵
 
-![image](assets/discrete-mathematics-007/image-011.jpeg)$\left[\begin{array}{cccc}0&1&0&0\\0&0&1&1\\0&1&0&1\\0&0&1&1\\\end{array}\right]$
+关系图顶点 a,b,c,d；有向边 a→b，b→c，c→b，c→d，d→c；无自环。$\left[\begin{array}{cccc}0&1&0&0\\0&0&1&1\\0&1&0&1\\0&0&1&1\\\end{array}\right]$
 
 r(R)的关系图                                          r(R)的关系矩阵
 
-![image](assets/discrete-mathematics-007/image-013.jpeg)$\left[\begin{array}{cccc}1&1&0&0\\0&1&1&1\\0&1&1&1\\0&0&1&1\\\end{array}\right]$
+关系图顶点 a,b,c,d；有向边 a→b，b→c，c→b，c→d，d→c；另有自环 a→a，b→b，c→c，d→d。$\left[\begin{array}{cccc}1&1&0&0\\0&1&1&1\\0&1&1&1\\0&0&1&1\\\end{array}\right]$
 
 s(R)的关系图                                        s(R)的关系矩阵
 
-![image](assets/discrete-mathematics-007/image-015.jpeg)$\left[\begin{array}{cccc}0&1&0&0\\1&0&1&1\\0&1&0&1\\0&0&1&0\\\end{array}\right]$
+关系图顶点 a,b,c,d；有向边 a→b，b→a，b→c，c→b，c→d，d→c；无自环。$\left[\begin{array}{cccc}0&1&0&0\\1&0&1&1\\0&1&0&1\\0&0&1&0\\\end{array}\right]$
 
 **五．证明题(22分)**
 
@@ -117,9 +117,9 @@ $$
 
 取$\forall <u,v>\in A\times A$
 
-![formula-object](assets/discrete-mathematics-007/image-027.png) *u* +  *v*  =  *u* +  *v*
+⇒ *u* +  *v*  =  *u* +  *v*
 
-![formula-object](assets/discrete-mathematics-007/image-028.png)$\langle u,v\rangle \mathrm{R}\langle u,v\rangle$
+⇒$\langle u,v\rangle \mathrm{R}\langle u,v\rangle$
 
 所以关系R满足自反性
 
@@ -127,9 +127,9 @@ $$
 
 取$\forall \langle u,v\rangle,\langle x,y\rangle \in A\times A$  且  $\langle u,v\rangle \mathrm{R}\langle x,y\rangle$
 
-![formula-object](assets/discrete-mathematics-007/image-032.png) $u+y=x+v$
+⇒ $u+y=x+v$
 
-![formula-object](assets/discrete-mathematics-007/image-034.png) $x+v=u+y$
+⇒ $x+v=u+y$
 
 $\Rightarrow$ $\langle x,y\rangle R\langle u,v\rangle$
 

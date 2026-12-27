@@ -18,7 +18,7 @@ locator_type: page
 Email: chhxian@scut.edu.cn
 华南理工大学计算机科学与工程学院
 
-![image](assets/computer-graphics-007/image-001.png)
+
 
 <!-- page: 2 -->
 
@@ -31,9 +31,9 @@ Email: chhxian@scut.edu.cn
 • 办公室：B3-202-2
 • 课程QQ群（见二维码）
 
-![image](assets/computer-graphics-007/image-002.png)
 
-![image](assets/computer-graphics-007/image-003.png)
+
+课程 QQ 群：2025计算机图形学@SCUT；群号：134660465。
 
 <!-- page: 3 -->
 
@@ -71,7 +71,11 @@ N
 
 4
 
-![image](assets/computer-graphics-007/image-004.jpeg)
+![image](../_visuals/0ea8b34e8e0612329ce0de8943d20b98f2dbff5bdd068d71f8c06a45ea023212.jpg)
+
+三维奶牛模型及其周围裁剪平面示意。
+
+
 
 <!-- page: 5 -->
 
@@ -84,9 +88,17 @@ N
 
 5
 
-![image](assets/computer-graphics-007/image-005.jpeg)
+![image](../_visuals/e960f3831bd14ab2c3ce9aae7d7a6df17fe641ade28b05b514c46a6937dd92f0.jpg)
 
-![image](assets/computer-graphics-007/image-006.jpeg)
+耳部模型、球体、圆环以及组合后的耳饰效果。
+
+
+
+![image](../_visuals/3d524a79c2c7f4c84e7666035446d03695322df69d152cf10a2a68a7a15cd888.jpg)
+
+裁剪前的网图；裁剪后的网图。
+
+
 
 <!-- page: 6 -->
 
@@ -179,7 +191,11 @@ N
 
 9
 
-![image](assets/computer-graphics-007/image-007.jpeg)
+![image](../_visuals/34398179699eb3436892fb965ba554db25ff337126ecbc5e0f508a2b2af343bc.jpg)
+
+考拉照片经不规则边界窗口裁剪后的图像。
+
+
 
 <!-- page: 10 -->
 
@@ -241,7 +257,7 @@ Hastings, Nebraska)
 
 14
 
-![image](assets/computer-graphics-007/image-008.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -511,9 +527,27 @@ p2
 
 25
 
-![image](assets/computer-graphics-007/image-009.jpeg)
 
-![image](assets/computer-graphics-007/image-010.png)
+
+给定 $p_i,q_i$，分情况：
+
+- 若 $p_i<0,q_i<0$：$t\ge q_i/p_i$，线段由不可视半面进入可视半面。
+- 若 $p_i=0$：$0\le q_i$。若 $q_i<0$，舍弃线段；若 $q_i\ge 0$，保留线段。
+- 若 $p_i>0,q_i<p_i$：$t\le q_i/p_i$，线段由可视半面进入不可视半面。
+
+
+
+
+
+$$\begin{aligned}
+p_1&=-\Delta x;&q_1&=x_1-x_{\min}\\
+p_2&=\Delta x;&q_1&=x_{\max}-x_1\\
+p_3&=-\Delta y;&q_1&=y_1-y_{\min}\\
+p_4&=\Delta x;&q_4&=y_{\max}-y_1
+\end{aligned}$$
+（原图第二、三行右式均标 $q_1$，第四行左式标 $\Delta x$；忠实保留，不擅自订正。）
+
+
 
 <!-- page: 26 -->
 
@@ -523,7 +557,24 @@ P0
 
 26
 
-![image](assets/computer-graphics-007/image-011.png)
+
+
+举个例子来解释 Liang-Barsky 线段裁剪算法，设线段 $P_0P_1$ 的两个端点分别是 $P_0(-1,-2)$ 和 $P_1(2,4)$，矩形的边界分别是 $x_{\min}=0,x_{\max}=1,y_{\min}=0$ 和 $y_{\max}=1$，则有 $\Delta x=3$ 和 $\Delta y=6$。等式（6），得到
+$$\begin{aligned}
+p_1=-\Delta x=-3,\quad q_1=x_0-x_{\min}=-1,&\quad q_1/p_1=1/3;\\
+p_2=\Delta x=3,\quad q_2=x_{\max}-x_0=2,&\quad q_2/p_2=2/3;\\
+p_3=-\Delta y=-6,\quad q_3=y_0-y_{\min}=-2,&\quad q_3/p_3=1/3;\\
+p_4=\Delta y=6,\quad q_4=y_{\max}-y_0=3,&\quad q_3/p_3=1/2;
+\end{aligned}$$
+根据这些数值，可以计算出 t0 和 t1 的值，即
+$$\begin{cases}
+t_0=\max(\{q_i/p_i\mid p_i<0,i=1,2,3,4\}\cup\{0\})=\max(1/3,1/3,0)=1/3\\
+t_1=\min(\{q_i/p_i\mid p_i<0,i=1,2,3,4\}\cup\{1\})=\max(2/3,1/2,1)=1/2
+\end{cases}$$
+在实现中特别注意，当 $p_i<0,q_i\ge0$ 或者 $p_i>0,q_i\ge p_i$ 时，可以忽略 $q_i/p_i$ 的计算。
+（原图第四项右式重复 $q_3/p_3$，$t_1$ 式中的条件与第二处 max 亦照录。）
+
+
 
 <!-- page: 27 -->
 
@@ -653,37 +704,144 @@ Example: http://public.rz.fh-wolfenbuettel.de/~ludwiga/cg/polygonclipping_exampl
 
 34
 
-![image](assets/computer-graphics-007/image-012.png)
+![image](../_visuals/5c571d4285666518bdeeb028d52caa1513d54ac62ed39dcff4b408ec53a40932.png)
+
+原多边形顶点依序 v1 至 v15（v_n=v15）；窗口右、下、左、上边分别为 e1、e2、e3、e4。
+
+
 
 <!-- page: 35 -->
 
 35
 
-![image](assets/computer-graphics-007/image-013.png)
+
+
+1st run: Clip edge: e1; inputlist = {v1, v2, ..., v14, v15}, the given polygon:
+
+|from|to|First point|Second point|Case|Add to output-list|remark|
+|---|---|---|---|---|---|---|
+|v15|v1|inside|inside|1|v1|n = 15, edge e1!|
+|v1|v2|inside|inside|1|v2||
+|v2|v3|inside|inside|1|v3||
+|v3|v4|inside|inside|1|v4||
+|v4|v5|inside|inside|1|v5||
+|v5|v6|inside|outside|2|i1||
+|v6|v7|outside|outside|3|||
+|v7|v8|outside|inside|4|i2,v8||
+|v8|v9|inside|inside|1|v9||
+|v9|v10|inside|inside|1|v10||
+|v10|v11|inside|inside|1|v11||
+|v11|v12|inside|inside|1|v12||
+|v12|v13|inside|inside|1|v13||
+|v13|v14|inside|inside|1|v14||
+|v14|v15|inside|inside|1|v15||
+
+Output list after first clipping: o1 = {v1, v2, v3, v4, v5, i1, i2, v8, v9, v10, v11, v12, v13, v14, v15}
+
+
 
 <!-- page: 36 -->
 
 36
 
-![image](assets/computer-graphics-007/image-014.png)
+
+
+2nd run: Clip edge: e2; inputlist = o1:
+
+|from|to|First point|Second point|Case|Add to output-list|remark|
+|---|---|---|---|---|---|---|
+|v15|v1|outside|inside|4|i3, v1|v_n = v15, edge e2!|
+|v1|v2|inside|inside|1|v2||
+|v2|v3|inside|inside|1|v3||
+|v3|v4|inside|inside|1|v4||
+|v4|v5|inside|inside|1|v5||
+|v5|i1|inside|inside|1|i1||
+|i1|i2|inside|inside|1|i2||
+|i2|v8|inside|inside|4|v8||
+|v8|v9|inside|inside|1|v9||
+|v9|v10|inside|inside|1|v10||
+|v10|v11|inside|inside|1|v11||
+|v11|v12|inside|inside|1|v12||
+|v12|v13|inside|inside|1|v13||
+|v13|v14|inside|inside|1|v14||
+|v14|v15|inside|outside|2|i4||
+
+Output list after second clipping: o2 = {i3, v1, v2, v3, v4, v5, i1, i2, v8, v9, v10, v11, v12, v13, v14, i4}
+
+
 
 <!-- page: 37 -->
 
 37
 
-![image](assets/computer-graphics-007/image-015.png)
+
+
+3rd run: Clip edge: e3; inputlist = o2:
+
+|from|to|First point|Second point|Case|Add to output-list|remark|
+|---|---|---|---|---|---|---|
+|i4|i3|inside|inside|1|i3|v_n=i4; edge e3!|
+|i3|v1|inside|inside|1|v1||
+|v1|v2|inside|inside|1|v2||
+|v2|v3|inside|inside|1|v3||
+|v3|v4|inside|inside|1|v4||
+|v4|v5|inside|inside|1|v5||
+|v5|i1|inside|inside|1|i1||
+|i1|i2|inside|inside|1|i2||
+|i2|v8|inside|inside|1|v8||
+|v8|v9|inside|inside|1|v9||
+|v9|v10|inside|inside|1|v10||
+|v10|v11|inside|inside|1|v11||
+|v11|v12|inside|inside|1|v12||
+|v12|v13|inside|outside|2|i5||
+|v13|v14|outside|inside|4|i6, v14||
+|v14|i4|inside|inside|1|i4||
+
+Output list after third clipping: o3 = {i3, v1, v2, v3, v4, v5, i1, i2, v8, v9, v10, v11, v12, i5, i6, v14, i4}
+
+
 
 <!-- page: 38 -->
 
 38
 
-![image](assets/computer-graphics-007/image-016.png)
+
+
+4th run: Clip edge: e4; inputlist = o3:
+
+|from|to|First point|Second point|Case|Add to output-list|remark|
+|---|---|---|---|---|---|---|
+|i4|i3|inside|inside|1|i3|vn=i4; edge e4!|
+|i3|v1|inside|inside|1|v1||
+|v1|v2|inside|inside|1|v2||
+|v2|v3|inside|inside|1|v3||
+|v3|v4|inside|inside|1|v4||
+|v4|v5|inside|inside|1|v5||
+|v5|i1|inside|inside|1|i1||
+|i1|i2|inside|inside|1|i2||
+|i2|v8|inside|inside|1|v8||
+|v8|v9|inside|outside|2|i7||
+|v9|v10|outside|outside|3|||
+|v10|v11|outside|inside|4|i8, v11||
+|v11|v12|inside|outside|2|i9||
+|v12|i5|outside|outside|3|||
+|i5|i6|outside|inside|4|i10, i6||
+|i6|v14|inside|inside|1|v14||
+|v14|i4|inside|inside|1|i4||
+
+Output list after fourth clipping: o4 = {i3, v1, v2, v3, v4, v5, i1, i2, v8, i7, i8, v11, i9, i10, i6, v14, i4}
+
+
 
 <!-- page: 39 -->
 
 39
 
-![image](assets/computer-graphics-007/image-017.png)
+![image](../_visuals/ac46095fd6273082c6cedd6d7768c8e5053f2c6f425e3336dbba6bc6867fe907.png)
+
+e1（first run）：i1、i2；e2（second run）：i3、i4；e3（third run）：i5、i6；e4（fourth run）：i7、i8、i9、i10。蓝色原多边形与最终窗口内边界叠加。
+
+
 
 <!-- page: 40 -->
 
@@ -727,7 +885,7 @@ Siggraph 1980, 10-18.
 
 41
 
-![image](assets/computer-graphics-007/image-018.jpeg)
+文字旋转示例：字符串“教育 ABC”沿左上至右下的斜向基线排列，白色填充、蓝紫色外轮廓；各字符整体同步旋转，保持相对顺序。
 
 <!-- page: 42 -->
 
@@ -737,7 +895,7 @@ Siggraph 1980, 10-18.
 
 42
 
-![image](assets/computer-graphics-007/image-019.png)
+文本裁剪（Text Clipping）：上图原字符串“Text Clipping”的左侧字母T完全位于虚线矩形窗口外，e与左窗口边界相交，其余字符在窗口内。下方左图按完整字符裁剪：删去T及不完整的e，显示“xt Clipping”。下方右图按字形边界裁剪：删去T和e在窗口外的笔画，保留e在窗口内的残余笔画以及“xt Clipping”。
 
 <!-- page: 43 -->
 
@@ -788,9 +946,9 @@ Communication of ACM, 1974, 17(1):32-42.)
 
 44
 
-![image](assets/computer-graphics-007/image-020.jpeg)
+室内三维场景的俯视投影示例：墙壁、门窗、沙发、茶几及其他家具均投影到同一视图中。
 
-![image](assets/computer-graphics-007/image-021.jpeg)
+螺旋形零件的二维投影线框示例：以竖直红线为轴，轮廓由多圈相连的螺旋边界及上下端部构成。
 
 <!-- page: 45 -->
 
@@ -798,7 +956,11 @@ Communication of ACM, 1974, 17(1):32-42.)
 
 45
 
-![image](assets/computer-graphics-007/image-022.jpeg)
+![image](../_visuals/0ea8b34e8e0612329ce0de8943d20b98f2dbff5bdd068d71f8c06a45ea023212.jpg)
+
+三维奶牛模型及其周围裁剪平面示意。
+
+
 
 <!-- page: 46 -->
 

@@ -113,7 +113,7 @@ Closest Pair of Points: Second Attempt
 Divide. Subdivide region into 4 quadrants.
 Obstacle. Impossible to ensure n/4 points in each piece.
 
-![image](assets/algorithm-design-and-analysis-015/image-001.png)
+矩形点集区域通过一条竖线和一条横线划分为四块。蓝色点主要密集分布于左上、右下两块；右上只有一个远离分隔线的孤立点，左下也有一个孤立点。该图表现分区后点集可能不平衡的空间分布。
 
 <!-- page: 10 -->
 
@@ -129,7 +129,7 @@ Combine: find closet pair with one point in each side.
 •
 Return best of 3 solutions.
 
-![image](assets/algorithm-design-and-analysis-015/image-002.png)
+蓝色点集由竖直分界线 $L$ 划分为左右两部分。图中左侧标记一对点间距离 12，右侧标记一对点间距离 21；另有跨越 $L$ 的一对点，距离标为 8（小于两侧内的标记距离）。
 
 <!-- page: 11 -->
 
@@ -141,7 +141,7 @@ distance < 𝛿.
 •
 Observation: only need to consider points within 𝛿of line L.
 
-![image](assets/algorithm-design-and-analysis-015/image-003.png)
+分界线 $L$ 左右两侧已有最近点对候选距离 12 和 21。令 $\delta=\min(12,21)=12$。以 $L$ 为中心，在左右两侧各取宽度 $\delta$ 的深灰条带；只需考察该条带内可能跨越 $L$ 的更近点对。图中左侧内部标记距离 12，右侧内部标记距离 21。
 
 <!-- page: 12 -->
 
@@ -157,7 +157,23 @@ Sort points in 2𝛿-strip by their y-coordinate.
 •
 Only check distances of those within 15 positions in sorted list.
 
-![image](assets/algorithm-design-and-analysis-015/image-004.png)
+
+
+沿用分界线 $L$、左右内部距离 12、21 及阈值 $\delta=\min(12,21)$ 的深灰条带。条带内点按从下向上的纵坐标次序编号 1–7：
+
+| 编号 | 相对于 $L$ 的位置 |
+|---:|---|
+| 1 | 左 |
+| 2 | 右 |
+| 3 | 左 |
+| 4 | 左 |
+| 5 | 右 |
+| 6 | 左 |
+| 7 | 左 |
+
+条带从 $L$ 向每侧延伸 $\delta$。
+
+
 
 <!-- page: 13 -->
 
@@ -188,7 +204,13 @@ have distance ≥3(1
 Note. The value of 15 can be reduced. The
 important thing is that it is an absolute constant.
 
-![image](assets/algorithm-design-and-analysis-015/image-005.png)
+
+
+**Each box can contain at most one input point.**（每个小格最多包含一个输入点。）
+
+竖直分界线为 Line $L$，左右各取宽度 $\delta$ 的条带。将条带划分成边长 $\delta/2$ 的正方形小格（Boxes）：图中围绕 $L$ 每侧有两列，共四列；展示了四行小格。若同格有两个点，点间距离会小于 $\delta$，与两侧已知最小距离的条件矛盾。
+
+
 
 <!-- page: 14 -->
 
@@ -609,7 +631,21 @@ Choosing the Pivot Element
 
 • Divide 𝑛elements into 𝑛/5 groups of 5 elements each.
 
-![image](assets/algorithm-design-and-analysis-015/image-006.png)
+
+
+图中共有 $N=54$ 个圆形元素，按自左向右、自上而下的排列为：
+
+| 行 | 元素 |
+|---:|---|
+| 1 | 29, 10, 38, 37, 2, 55, 18, 24, 34, 35, 36 |
+| 2 | 22, 44, 52, 11, 53, 12, 13, 43, 20, 4, 27 |
+| 3 | 28, 23, 6, 26, 40, 19, 1, 46, 31, 49, 8 |
+| 4 | 14, 9, 5, 3, 54, 30, 48, 47, 32, 51, 21 |
+| 5 | 45, 39, 50, 15, 25, 16, 41, 17, 22, 7 |
+
+（数字按原图照录，22 出现两次，包含 55。）
+
+
 
 <!-- page: 40 -->
 
@@ -618,7 +654,21 @@ Choosing the Pivot Element
 • Divide 𝑛elements into 𝑛/5 groups of 5 elements each.
 • Find median of each group.
 
-![image](assets/algorithm-design-and-analysis-015/image-007.png)
+
+
+N = 54，原图按列分组，每列从上至下为一组（最后一列只有四项）。原图从左到右、从上到下排列如下，保留原图所有数字：
+
+```text
+29  10  38  37   2  55  18  24  34  35  36
+22  44  52  11  53  12  13  43  20   4  27
+28  23   6  26  40  19   1  46  31  49   8
+14   9   5   3  54  30  48  47  32  51  21
+45  39  50  15  25  16  41  17  22   7
+```
+
+按列标出的蓝色 medians（中位数）：28，23，38，15，40，19，18，43，31，35；最后一列 36、27、8、21 未标蓝。 图中 medians 箭头示意指向 18、43、35。
+
+
 
 <!-- page: 41 -->
 
@@ -629,7 +679,21 @@ Choosing the Pivot Element
 • Find median of 𝑛/5 medians recursively.
 • Use median-of-medians as pivot element.
 
-![image](assets/algorithm-design-and-analysis-015/image-008.png)
+
+
+N = 54，原图按列分组，每列从上至下为一组（最后一列只有四项）。原图从左到右、从上到下排列如下，保留原图所有数字：
+
+```text
+29  10  38  37   2  55  18  24  34  35  36
+22  44  52  11  53  12  13  43  20   4  27
+28  23   6  26  40  19   1  46  31  49   8
+14   9   5   3  54  30  48  47  32  51  21
+45  39  50  15  25  16  41  17  22   7
+```
+
+按列中位数：28，23，38，15，40，19，18，43，31，35。median of medians（中位数的中位数）箭头指向红色 28（$p=28$）；medians 箭头指向蓝色 18、43、35，其余标出的中位数为蓝色。
+
+
 
 <!-- page: 42 -->
 
@@ -660,7 +724,21 @@ Analysis of Median-of-Medians
 Selection Algorithm
 • At least half of 5-element medians ≤𝑝.
 
-![image](assets/algorithm-design-and-analysis-015/image-009.png)
+
+
+N = 54，原图按列分组，每列从上至下为一组（最后一列只有四项）。原图从左到右、从上到下排列如下，保留原图所有数字：
+
+```text
+29  10  38  37   2  55  18  24  34  35  36
+22  44  52  11  53  12  13  43  20   4  27
+28  23   6  26  40  19   1  46  31  49   8
+14   9   5   3  54  30  48  47  32  51  21
+45  39  50  15  25  16  41  17  22   7
+```
+
+median of medians $p=28$（红色）；其余蓝色中位数：23、38、15、40、19、18、43、31、35。
+
+
 
 <!-- page: 44 -->
 
@@ -669,7 +747,21 @@ Selection Algorithm
 • At least half of 5-element medians ≤𝑝.
 At least 𝑛/5 /2 = 𝑛/10 medians ≤𝑝.
 
-![image](assets/algorithm-design-and-analysis-015/image-010.png)
+
+
+N = 54，原图按列分组，每列从上至下为一组（最后一列只有四项）。原图从左到右、从上到下排列如下，保留原图所有数字：
+
+```text
+29  10  38  37   2  55  18  24  34  35  36
+22  44  52  11  53  12  13  43  20   4  27
+28  23   6  26  40  19   1  46  31  49   8
+14   9   5   3  54  30  48  47  32  51  21
+45  39  50  15  25  16  41  17  22   7
+```
+
+median of medians $p=28$（红色），蓝色标出的元素为 23、15、19、18（均小于 $p$），其余元素为灰色。
+
+
 
 <!-- page: 45 -->
 
@@ -679,7 +771,21 @@ Selection Algorithm
 At least 𝑛/5 /2 = 𝑛/10 medians ≤𝑝.
 At least 3 𝑛/10 elements ≤𝑝.
 
-![image](assets/algorithm-design-and-analysis-015/image-011.png)
+
+
+N = 54，原图按列分组，每列从上至下为一组（最后一列只有四项）。原图从左到右、从上到下排列如下，保留原图所有数字：
+
+```text
+29  10  38  37   2  55  18  24  34  35  36
+22  44  52  11  53  12  13  43  20   4  27
+28  23   6  26  40  19   1  46  31  49   8
+14   9   5   3  54  30  48  47  32  51  21
+45  39  50  15  25  16  41  17  22   7
+```
+
+median of medians $p=28$（红色）；蓝色：23、15、19、18。黑色（按原图从上至下、从左至右）：10，22，11，12，13，1，14，9，3，16。其余为灰色；蓝色和黑色所标元素均小于 $p$。
+
+
 
 <!-- page: 46 -->
 
@@ -687,7 +793,21 @@ Analysis of Median-of-Medians
 Selection Algorithm
 • At least half of 5-element medians ≥𝑝.
 
-![image](assets/algorithm-design-and-analysis-015/image-012.png)
+
+
+N = 54，原图按列分组，每列从上至下为一组（最后一列只有四项）。原图从左到右、从上到下排列如下，保留原图所有数字：
+
+```text
+29  10  38  37   2  55  18  24  34  35  36
+22  44  52  11  53  12  13  43  20   4  27
+28  23   6  26  40  19   1  46  31  49   8
+14   9   5   3  54  30  48  47  32  51  21
+45  39  50  15  25  16  41  17  22   7
+```
+
+median of medians $p=28$（红色），其余蓝色中位数为 23、38、15、40、19、18、43、31、35；其余元素为灰色。
+
+
 
 <!-- page: 47 -->
 
@@ -696,7 +816,21 @@ Selection Algorithm
 • At least half of 5-element medians ≥𝑝.
 Symmetrically, at least 𝑛/10 medians ≥𝑝.
 
-![image](assets/algorithm-design-and-analysis-015/image-013.png)
+
+
+N = 54，原图按列分组，每列从上至下为一组（最后一列只有四项）。原图从左到右、从上到下排列如下，保留原图所有数字：
+
+```text
+29  10  38  37   2  55  18  24  34  35  36
+22  44  52  11  53  12  13  43  20   4  27
+28  23   6  26  40  19   1  46  31  49   8
+14   9   5   3  54  30  48  47  32  51  21
+45  39  50  15  25  16  41  17  22   7
+```
+
+median of medians $p=28$（红色）；蓝色标出的元素为 38、40、43、31、35（均大于 $p$）；其余元素为灰色。
+
+
 
 <!-- page: 48 -->
 
@@ -706,7 +840,21 @@ Selection Algorithm
 Symmetrically, at least 𝑛/10 medians ≥𝑝.
 At least 3 𝑛/10 elements ≥𝑝.
 
-![image](assets/algorithm-design-and-analysis-015/image-014.png)
+
+
+N = 54，原图按列分组，每列从上至下为一组（最后一列只有四项）。原图从左到右、从上到下排列如下，保留原图所有数字：
+
+```text
+29  10  38  37   2  55  18  24  34  35  36
+22  44  52  11  53  12  13  43  20   4  27
+28  23   6  26  40  19   1  46  31  49   8
+14   9   5   3  54  30  48  47  32  51  21
+45  39  50  15  25  16  41  17  22   7
+```
+
+median of medians $p=28$（红色）；蓝色：38、40、43、31、35。黑色（按原图从上至下、从左至右）：29，34，52，53，46，49，54，47，32，51，45，50。其余为灰色；蓝色和黑色所标元素均大于 $p$。
+
+
 
 <!-- page: 49 -->
 

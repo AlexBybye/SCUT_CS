@@ -196,11 +196,19 @@ x×y=-1×2^8+1×2^5+1×2^4+1×2^3+1×2^2+1×2^0=(-195)10
 
 答：（1）
 
-![image](assets/computer-organization-007/image-001.png)![image](assets/computer-organization-007/image-002.jpeg)
+待连接的计算机部件：移位器、ALU、指令寄存器IR、程序计数器PC、暂存寄存器C和D、通用寄存器R0、R1、R2、R3、存储器数据寄存器MDR、主存M、存储器地址寄存器MAR。图中各部件独立摆放，未连接线路。![image](../_visuals/fd4ce808ca7815203b9081a6405e48da73af2239ba68490f05349c7442d61ea7.jpg)
+
+数据通路：移位器、ALU（A、B输入及+1控制）、IR、PC（+1）、C、D、R0–R3、MDR、M、MAR；D接ALU输入A，C接ALU输入B，ALU输出经移位器到总线；MDR与M双向相连，MAR向M提供地址。
+
+
 
 (2)
 
-![image](assets/computer-organization-007/image-003.jpeg)
+![image](../_visuals/40613e960bf6628707cdc4edc0ee39fcdea486ce9d9996e1e09d724ca9b8e01c.jpg)
+
+具有IR1、IR2两个指令寄存器的数据通路，其他部件为移位器、ALU、PC、C、D、R0～R3、MDR、M、MAR。D、C分别送入ALU的A、B端；ALU输出经移位器至总线；IR1、IR2分别接入总线。
+
+
 
 七、分析计算题（12分）
 
@@ -218,4 +226,26 @@ x×y=-1×2^8+1×2^5+1×2^4+1×2^3+1×2^2+1×2^0=(-195)10
 
 T流=(2+1000)*100ns=100.2ms
 
-![image](assets/computer-organization-007/image-004.jpeg)![image](assets/computer-organization-007/image-005.jpeg)(3)答：同样执行1000条指令，流水执行时间大约是顺序执行的1/3，即流水执行大概提高了两倍速度。
+
+
+## 流水执行方式时空图
+横轴时间T（周期1～6），纵轴空间S（三阶段IF取指、ID译码、EX执行）。
+|阶段\周期|1|2|3|4|5|6|
+|---|---|---|---|---|---|---|
+|IF|I1|I2|I3|I4|||
+|ID||I1|I2|I3|I4||
+|EX|||I1|I2|I3|I4|
+I1、I2、I3、I4依次于第3、4、5、6周期结束。
+
+
+
+### 顺序执行方式时空图
+横轴时间T（周期1～6），纵轴空间S（IF、ID、EX）。
+|阶段\周期|1|2|3|4|5|6|
+|---|---|---|---|---|---|---|
+|IF|I1|||I2|||
+|ID||I1|||I2||
+|EX|||I1|||I2|
+I1于第3周期结束，I2于第6周期结束。
+
+(3)答：同样执行1000条指令，流水执行时间大约是顺序执行的1/3，即流水执行大概提高了两倍速度。

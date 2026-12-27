@@ -249,7 +249,7 @@ x≥1
 
 1
 
-![image](assets/probability-theory-021/image-001.png)
+
 
 <!-- page: 2 -->
 

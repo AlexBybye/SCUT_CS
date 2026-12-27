@@ -10,268 +10,166 @@ locator_type: slide
 
 # 2022-2023年度线代解几期末卷A
 
+2022-2023-1 学期《线性代数与解析几何》试卷（A 卷）
+
 <!-- slide: 1 -->
 
-- 2022-2023-1 学期《线性代数与解析几何》试卷(A 卷)
-- 一、选择题(共 11 题，每题 3 分，共 33 分)
-![image](assets/linear-algebra-022/image-001.png)
-![image](assets/linear-algebra-022/image-002.png)
-![image](assets/linear-algebra-022/image-003.png)
-![image](assets/linear-algebra-022/image-004.png)
-![image](assets/linear-algebra-022/image-005.png)
-![image](assets/linear-algebra-022/image-006.png)
-![image](assets/linear-algebra-022/image-007.png)
-![image](assets/linear-algebra-022/image-008.png)
-![image](assets/linear-algebra-022/image-009.png)
-- 1 2 3, β 1 2 3 1 2 3, β, γ都是 4 维列
-![image](assets/linear-algebra-022/image-010.png)
-- 向量，
-![image](assets/linear-algebra-022/image-011.png)
-- = 2,
-![image](assets/linear-algebra-022/image-012.png)
-- = 1，则行列式
-- A．1
-- B．−1
+## 一、选择题（共 11 题，每题 3 分，共 33 分）
 
-| <br>行列式<br><br> | 1<br>4<br>2<br>3 | 1<br>64<br>8<br>27 | 1 1<br>1 16<br>1 4<br>1 9 | <br>的值为(<br><br> |
-|---|---|---|---|---|
-| A．12 | <br> | <br> | B．−12 |  |
+**1.** 设 $A=(\alpha_1,\alpha_2,\alpha_3,\beta)$，$B=(\alpha_1,\alpha_2,\alpha_3,\gamma)$ 都是 4 阶方阵，其中 $\alpha_1,\alpha_2,\alpha_3,\beta,\gamma$ 都是 4 维列向量，$|A|=2,\ |B|=1$，则行列式 $|A-3B|$ 的值为（　）。
 
-![image](assets/linear-algebra-022/image-013.png)
-- 的值为(
-- C．8
-- )
-- C．24
-- )
-- D．−8
-- D．−24
-![image](assets/linear-algebra-022/image-014.png)
-![image](assets/linear-algebra-022/image-015.png)
-![image](assets/linear-algebra-022/image-016.png)
-- 1 2 3 线性无关,
-![image](assets/linear-algebra-022/image-017.png)
-![image](assets/linear-algebra-022/image-018.png)
-![image](assets/linear-algebra-022/image-019.png)
-- 1 1 2 3 线性表示,
-![image](assets/linear-algebra-022/image-020.png)
-![image](assets/linear-algebra-022/image-021.png)
-- 2 不能由
-![image](assets/linear-algebra-022/image-022.png)
-![image](assets/linear-algebra-022/image-023.png)
-![image](assets/linear-algebra-022/image-024.png)
-![image](assets/linear-algebra-022/image-025.png)
-![image](assets/linear-algebra-022/image-026.png)
-![image](assets/linear-algebra-022/image-027.png)
-![image](assets/linear-algebra-022/image-028.png)
-![image](assets/linear-algebra-022/image-029.png)
-![image](assets/linear-algebra-022/image-030.png)
-![image](assets/linear-algebra-022/image-031.png)
-![image](assets/linear-algebra-022/image-032.png)
-![image](assets/linear-algebra-022/image-033.png)
-![image](assets/linear-algebra-022/image-034.png)
-- 1 2 3 1 2 3 1 2线性相关 1 2 3 1 2线性相关
-- A．必有一列全为零
-- C．必有一列可由其它列线性表示
-![image](assets/linear-algebra-022/image-035.png)
-![image](assets/linear-algebra-022/image-036.png)
-![image](assets/linear-algebra-022/image-037.png)
-![image](assets/linear-algebra-022/image-038.png)
-![image](assets/linear-algebra-022/image-039.png)
-![image](assets/linear-algebra-022/image-040.png)
-![image](assets/linear-algebra-022/image-041.png)
-![image](assets/linear-algebra-022/image-042.png)
-![image](assets/linear-algebra-022/image-043.png)
-- 必有( )
-- 1 2 3 1 2线性无关
-- 1 2 3 1 2线性无关 )
-- B．必有两列成比例
-- D．任一列可由其它列线性表示
-![image](assets/linear-algebra-022/image-044.png)
-![image](assets/linear-algebra-022/image-045.png)
-![image](assets/linear-algebra-022/image-046.png)
-![image](assets/linear-algebra-022/image-047.png)
-![image](assets/linear-algebra-022/image-048.png)
-- ，以下成立的是(
-- )
-![image](assets/linear-algebra-022/image-049.png)
-![image](assets/linear-algebra-022/image-050.png)
-![image](assets/linear-algebra-022/image-051.png)
-- －1
-![image](assets/linear-algebra-022/image-052.png)
-![image](assets/linear-algebra-022/image-053.png)
-![image](assets/linear-algebra-022/image-054.png)
-![image](assets/linear-algebra-022/image-055.png)
-- －1
-![image](assets/linear-algebra-022/image-056.png)
-![image](assets/linear-algebra-022/image-057.png)
-![image](assets/linear-algebra-022/image-058.png)
-![image](assets/linear-algebra-022/image-059.png)
-![image](assets/linear-algebra-022/image-060.png)
-![image](assets/linear-algebra-022/image-061.png)
-![image](assets/linear-algebra-022/image-062.png)
-![image](assets/linear-algebra-022/image-063.png)
-![image](assets/linear-algebra-022/image-064.png)
-![image](assets/linear-algebra-022/image-065.png)
-- －1
-![image](assets/linear-algebra-022/image-066.png)
-![image](assets/linear-algebra-022/image-067.png)
-- −1
-![image](assets/linear-algebra-022/image-068.png)
-![image](assets/linear-algebra-022/image-069.png)
-![image](assets/linear-algebra-022/image-070.png)
-![image](assets/linear-algebra-022/image-071.png)
-- 1
-- 2
-- ∗
-![image](assets/linear-algebra-022/image-072.png)
-- =
-![image](assets/linear-algebra-022/image-073.png)
-- ∗
-- 1
-- −1
-- − (2
-![image](assets/linear-algebra-022/image-074.png)
-![image](assets/linear-algebra-022/image-075.png)
-- 的值为( )
-- 27
-- A．0 B．−3 C． 4
-![image](assets/linear-algebra-022/image-076.png)
-- )
-- 27
-- D．−
-- 4
-![image](assets/linear-algebra-022/image-077.png)
-- 为正交矩阵
-![image](assets/linear-algebra-022/image-078.png)
-![image](assets/linear-algebra-022/image-079.png)
-- －1为正交矩阵
-![image](assets/linear-algebra-022/image-080.png)
-![image](assets/linear-algebra-022/image-081.png)
-- ∗为正交矩阵
-- A．0 B．1 C．−2 D．−4
-![image](assets/linear-algebra-022/image-082.png)
-- )
-- … … …
+- A. $1$
+- B. $-1$
+- C. $8$
+- D. $-8$
+
+**2.** 行列式
+
+$$
+\begin{vmatrix}
+1&1&1&1\\
+4&64&1&16\\
+2&8&1&4\\
+3&27&1&9
+\end{vmatrix}
+$$
+
+的值为（　）。
+
+- A. $12$
+- B. $-12$
+- C. $24$
+- D. $-24$
+
+**3.** 设向量组 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，向量 $\beta_1$ 可由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，而向量 $\beta_2$ 不能由 $\alpha_1,\alpha_2,\alpha_3$ 线性表示，则对任意常数 $k$，必有（　）。
+
+- A. $\alpha_1,\alpha_2,\alpha_3,k\beta_1+\beta_2$ 线性相关
+- B. $\alpha_1,\alpha_2,\alpha_3,k\beta_1+\beta_2$ 线性无关
+- B. $\alpha_1,\alpha_2,\alpha_3,\beta_1+k\beta_2$ 线性相关
+- D. $\alpha_1,\alpha_2,\alpha_3,\beta_1+k\beta_2$ 线性无关
+
+> 原件第三个选项同样标作 B，疑为 C 的笔误，保留原样。原件部分向量下标排版错位，此处按同题一致的下标记法转录。
+
+**4.** 设 $A$ 为 $n$ 阶矩阵，且 $|A|=0$，则 $A$ 中（　）。
+
+- A. 必有一列全为零
+- B. 必有两列成比例
+- C. 必有一列可由其它列线性表示
+- D. 任一列可由其它列线性表示
+
+**5.** 关于第三类初等矩阵 $P(i,j(k))$，以下成立的是（　）。
+
+- A. $P(i,j(k))^{-1}=P(i,j(k))$
+- B. $P(i,j(k))^{-1}=P(i,j(k))^T$
+- C. $P(i,j(k))^{-1}=P(i,j(-k))$
+- D. $P(i,j(k))^{-1}=P(i,j(-k))^T$
+
+**6.** 设 $A$ 为 3 阶方阵，$|A|=\dfrac12$，$A^*$ 为 $A$ 的伴随矩阵，则行列式 $\left|A^*-\left(\dfrac12 A\right)^{-1}\right|$ 的值为（　）。
+
+- A. $0$
+- B. $-3$
+- C. $\dfrac{27}{4}$
+- D. $-\dfrac{27}{4}$
+
+> 原件此题题号呈等号状错位，C 项分母 4 被移到下一题文字上方；按题序及可见字符复原排版，未改动数值。
+
+**7.** 若 $A$ 是正交矩阵，则以下命题不成立的是（　）。
+
+- A. $A^T$ 为正交矩阵
+- B. $A^{-1}$ 为正交矩阵
+- C. $A$ 的行列式为 1
+- D. $A^*$ 为正交矩阵
+
+**8.** 设三阶方阵 $A$ 的特征值为 $1,2,-2$，$B$ 与 $A$ 相似，则矩阵 $B-E$ 的迹为（　）。
+
+- A. $0$
+- B. $1$
+- C. $-2$
+- D. $-4$
 
 <!-- slide: 2 -->
 
-![image](assets/linear-algebra-022/image-083.png)
-![image](assets/linear-algebra-022/image-084.png)
-- 2 2 )
-![image](assets/linear-algebra-022/image-085.png)
-![image](assets/linear-algebra-022/image-086.png)
-![image](assets/linear-algebra-022/image-087.png)
-![image](assets/linear-algebra-022/image-088.png)
-- 2 2 2=1
-![image](assets/linear-algebra-022/image-089.png)
-![image](assets/linear-algebra-022/image-090.png)
-![image](assets/linear-algebra-022/image-091.png)
-- 2 2 2 = 1
-![image](assets/linear-algebra-022/image-092.png)
-![image](assets/linear-algebra-022/image-093.png)
-![image](assets/linear-algebra-022/image-094.png)
-- 2 2 2 = 1
-- 以下方程表示双曲抛物面的是(
-![image](assets/linear-algebra-022/image-095.png)
-![image](assets/linear-algebra-022/image-096.png)
-![image](assets/linear-algebra-022/image-097.png)
-- 2 2 2=1 )
-![image](assets/linear-algebra-022/image-098.png)
-![image](assets/linear-algebra-022/image-099.png)
-![image](assets/linear-algebra-022/image-100.png)
-![image](assets/linear-algebra-022/image-101.png)
-- 2 2 2＝16 2 2
-![image](assets/linear-algebra-022/image-102.png)
-![image](assets/linear-algebra-022/image-103.png)
-![image](assets/linear-algebra-022/image-104.png)
-![image](assets/linear-algebra-022/image-105.png)
-![image](assets/linear-algebra-022/image-106.png)
-![image](assets/linear-algebra-022/image-107.png)
-- 2 2 2＝16 2 2
-![image](assets/linear-algebra-022/image-108.png)
-![image](assets/linear-algebra-022/image-109.png)
-- 11.
-![image](assets/linear-algebra-022/image-110.png)
-![image](assets/linear-algebra-022/image-111.png)
-![image](assets/linear-algebra-022/image-112.png)
-![image](assets/linear-algebra-022/image-113.png)
-![image](assets/linear-algebra-022/image-114.png)
-![image](assets/linear-algebra-022/image-115.png)
-![image](assets/linear-algebra-022/image-116.png)
-![image](assets/linear-algebra-022/image-117.png)
-![image](assets/linear-algebra-022/image-118.png)
-- 2 1 2 1 3
-![image](assets/linear-algebra-022/image-119.png)
-![image](assets/linear-algebra-022/image-120.png)
-![image](assets/linear-algebra-022/image-121.png)
-- )
-![image](assets/linear-algebra-022/image-122.png)
-![image](assets/linear-algebra-022/image-123.png)
-![image](assets/linear-algebra-022/image-124.png)
-- =
-![image](assets/linear-algebra-022/image-125.png)
-- 1 2
-- 2 2
-- 3 3 ⋮ ⋮
-![image](assets/linear-algebra-022/image-126.png)
-- 1
-- C．
-![image](assets/linear-algebra-022/image-127.png)
-- 2
-- 3 3 3 ⋮
-![image](assets/linear-algebra-022/image-128.png)
-![image](assets/linear-algebra-022/image-129.png)
-![image](assets/linear-algebra-022/image-130.png)
-- ⋯ ⋯ ⋯ ⋮ ⋯
-![image](assets/linear-algebra-022/image-131.png)
-![image](assets/linear-algebra-022/image-132.png)
-- 1
-![image](assets/linear-algebra-022/image-133.png)
-- 2
-![image](assets/linear-algebra-022/image-134.png)
-![image](assets/linear-algebra-022/image-135.png)
-![image](assets/linear-algebra-022/image-136.png)
-![image](assets/linear-algebra-022/image-137.png)
-![image](assets/linear-algebra-022/image-138.png)
-![image](assets/linear-algebra-022/image-139.png)
-![image](assets/linear-algebra-022/image-140.png)
-![image](assets/linear-algebra-022/image-141.png)
-![image](assets/linear-algebra-022/image-142.png)
-![image](assets/linear-algebra-022/image-143.png)
-![image](assets/linear-algebra-022/image-144.png)
-![image](assets/linear-algebra-022/image-145.png)
-![image](assets/linear-algebra-022/image-146.png)
-![image](assets/linear-algebra-022/image-147.png)
-![image](assets/linear-algebra-022/image-148.png)
-![image](assets/linear-algebra-022/image-149.png)
-![image](assets/linear-algebra-022/image-150.png)
-![image](assets/linear-algebra-022/image-151.png)
-- 三、(8 分) 在ℝ3 1 2 3 1 = (3,1,4), 2 3 = (1,1, − 6)的过渡矩阵。
-- 1 2 3 = 1
-- 四、(15 分) 1 2 3 = 1 有唯一解?无解? 1 2 3
-- 有无穷多解?在有无穷多解时, 求通解(用方程组的特解与其导出组的基础解系表示)。
-- 五、(15 分) (1) 1   2
-![image](assets/linear-algebra-022/image-152.png)
-![image](assets/linear-algebra-022/image-153.png)
-![image](assets/linear-algebra-022/image-154.png)
-![image](assets/linear-algebra-022/image-155.png)
-- 、
-![image](assets/linear-algebra-022/image-156.png)
-![image](assets/linear-algebra-022/image-157.png)
-![image](assets/linear-algebra-022/image-158.png)
-- 六（ 1 2 3
-![image](assets/linear-algebra-022/image-159.png)
-![image](assets/linear-algebra-022/image-160.png)
-![image](assets/linear-algebra-022/image-161.png)
-![image](assets/linear-algebra-022/image-162.png)
-![image](assets/linear-algebra-022/image-163.png)
-![image](assets/linear-algebra-022/image-164.png)
-![image](assets/linear-algebra-022/image-165.png)
-![image](assets/linear-algebra-022/image-166.png)
-![image](assets/linear-algebra-022/image-167.png)
-- 2 1 2 1 3 2 3
-![image](assets/linear-algebra-022/image-168.png)
-![image](assets/linear-algebra-022/image-169.png)
-- 用正交变换化为标准形，并写出所作的正交变换;
-- 写出此二次型的秩、正惯性指数、负惯性指数。
-- 七、(6 分) 证明：任一矩阵可写成若干秩为 1 的矩阵之和。
+### 一、选择题（续）
+
+**9.** $xoy$ 平面上曲线 $x^2+4y^2=1$ 绕 $x$ 轴旋转所形成的旋转曲面的方程为（　）。
+
+- A. $x^2+4y^2+4z^2=1$
+- B. $4x^2+y^2+4z^2=1$
+- C. $4x^2+4y^2+z^2=1$
+- D. $x^2+4y^2+z^2=1$
+
+**10.** 以下方程表示双曲抛物面的是（　）。
+
+- A. $x^2+4y^2-9z^2=16$
+- B. $x^2-4y^2-9z^2=16$
+- C. $x^2+4y^2+9z=0$
+- D. $x^2-4y^2+9z=0$
+
+**11.** 设 $f(X)=x_1^2+tx_2+2x_3^2+2tx_1x_2-2x_1x_3$ 为正定二次型，则实数 $t$ 取（　）。
+
+- A. $t>0$
+- B. $0<t<1$
+- C. $\dfrac12<t<1$
+- D. $0<t<\dfrac12$
+
+> 原件可见 $tx_2$ 未印出平方上标；与题目“二次型”不一致，疑漏印上标 2。此处保留原件可见式，不擅改。
+
+## 二、（8 分）
+
+计算 $n$ 阶行列式
+
+$$
+D_n=\begin{vmatrix}
+1&2&3&\cdots&n\\
+2&2&3&\cdots&n\\
+3&3&3&\cdots&n\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+n&n&n&\cdots&n
+\end{vmatrix}.
+$$
+
+## 三、（8 分）
+
+在 $\mathbb{R}^3$ 中，求基 $\alpha_1=(1,2,1),\alpha_2=(2,3,3),\alpha_3=(3,7,1)$ 到基 $\beta_1=(3,1,4),\beta_2=(5,2,1),\beta_3=(1,1,-6)$ 的过渡矩阵。
+
+## 四、（15 分）
+
+$a$ 取何值时，线性方程组
+
+$$
+\begin{cases}
+x_1+2x_2+ax_3=1,\\
+x_1+3x_2+(2a-1)x_3=1,\\
+x_1+(a+3)x_2+ax_3=2a-1
+\end{cases}
+$$
+
+有唯一解？无解？有无穷多解？在有无穷多解时，求通解（用方程组的特解与其导出组的基础解系表示）。
+
+> 原件方程未知量的数字有上移现象，按线性方程组的变量下标统一呈现。
+
+## 五、（15 分）
+
+（1）求过点 $A(3,1,2)$ 且平行于平面 $\pi_1:x+y+z+3=0$ 和 $\pi_2:y-z+1=0$ 的直线 $l$ 的方程；
+
+（2）求点 $B(1,2,1)$ 到直线 $l$ 的距离 $d(B,l)$；
+
+（3）求直线 $l$ 与平面 $\pi:x-y+z+3=0$ 的夹角 $\theta$。
+
+## 六、（15 分）
+
+（1）将实二次型
+
+$$
+f(x_1,x_2,x_3)=2x_1^2+5x_2+5x_3^2+4x_1x_2-4x_1x_3-8x_2x_3
+$$
+
+用正交变换化为标准形，并写出所作的正交变换；
+
+（2）写出此二次型的秩、正惯性指数、负惯性指数。
+
+> 原件可见第二项为 $5x_2$，未印平方上标；疑漏印上标 2。对应独立参考答案的二次型矩阵第二个对角元素为 5，可明确参考答案按平方项处理；题目保留原件，不混入答案。
+
+## 七、（6 分）
+
+证明：任一矩阵可写成若干秩为 1 的矩阵之和。

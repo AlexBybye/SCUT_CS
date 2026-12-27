@@ -54,7 +54,7 @@ n QQ群：674025962
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-045/image-001.jpeg)
+QQ课程群：2025-2026-2-计算…（原图群名被截断），群号674025962。原图提示“扫一扫二维码，加入群聊”。
 
 <!-- page: 3 -->
 
@@ -84,7 +84,7 @@ n
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-045/image-002.jpeg)
+教材封面：《数值分析》，CHINA-PUB.COM。
 
 <!-- page: 4 -->
 
@@ -109,7 +109,7 @@ n 操作及报告： 90%
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-045/image-003.jpeg)
+
 
 <!-- page: 5 -->
 
@@ -820,7 +820,30 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-045/image-004.jpeg)
+
+
+```text
+At x=1, f1(x)=0.414213562373095150, f2(x)=0.414213562373095090
+At x=10, f1(x)=0.488088481701514750, f2(x)=0.488088481701515480
+At x=100, f1(x)=0.498756211208899460, f2(x)=0.498756211208902730
+At x=1000, f1(x)=0.499875062461021870, f2(x)=0.499875062460964860
+At x=10000, f1(x)=0.499987500624854420, f2(x)=0.499987500624960890
+At x=100000, f1(x)=0.499998750005928860, f2(x)=0.499998750006249940
+At x=1000000, f1(x)=0.499999875046341910, f2(x)=0.499999875000062490
+At x=10000000, f1(x)=0.499999987401150920, f2(x)=0.499999987500000580
+At x=100000000, f1(x)=0.500000005558831620, f2(x)=0.499999998749999950
+At x=1000000000, f1(x)=0.500000077997506340, f2(x)=0.499999999874999990
+At x=10000000000, f1(x)=0.499999441672116520, f2(x)=0.499999999987500050
+At x=100000000000, f1(x)=0.500004449631168080, f2(x)=0.499999999998750000
+At x=1000000000000, f1(x)=0.500003807246685030, f2(x)=0.499999999999874990
+At x=10000000000000, f1(x)=0.499194546973835970, f2(x)=0.499999999999987510
+At x=100000000000000, f1(x)=0.502914190292358400, f2(x)=0.499999999999998720
+
+sqrt(x+1) = 31622776.601683810000, sqrt(x) = 31622776.6016837920000
+diff=0.00000001862645149230957, sum=63245553.203367606000000000000000
+```
+
+
 
 <!-- page: 31 -->
 
@@ -880,7 +903,21 @@ n
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-045/image-005.png)
+
+
+```matlab
+>> x=2^30;isequal(x+2^(-22),x)
+ans =
+  logical
+  0
+
+>> x=2^30;isequal(x+2^(-23),x)
+ans =
+  logical
+  1
+```
+
+
 
 <!-- page: 33 -->
 
@@ -931,9 +968,9 @@ o
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-045/image-006.jpeg)
+32 Bits：Sign（1 Bit）｜Exponent（8 Bits）｜Mantissa（23 Bits）。
 
-![image](assets/computing-methods-045/image-007.jpeg)
+64 Bits：Sign（1 Bit）｜Exponent（11 Bits）｜Mantissa（52 Bits）。
 
 <!-- page: 35 -->
 
@@ -1071,4 +1108,4 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-045/image-008.jpeg)
+

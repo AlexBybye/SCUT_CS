@@ -10,4 +10,10 @@ locator_type: none
 
 # 微信图片_20260607143303
 
-![page-001.jpg](assets/machine-learning-012/page-001.jpg)
+
+
+1. 简述过拟合（Overfitting）和欠拟合（Underfitting）的区别，并列举至少三种缓解过拟合的常用方法。
+2. 请解释支持向量机（SVM）中“对偶问题”（Dual Problem）的求解过程，并说明引入对偶问题的主要优点是什么？
+3. 比较 Bagging 和 Boosting 两种集成学习策略的主要区别（可从样本采样方式、基学习器权重、并行/串行训练等方面阐述）。
+
+

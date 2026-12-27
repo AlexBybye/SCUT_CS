@@ -22,9 +22,32 @@ locator_type: none
 
 **序、测试层级划分**
 
-![image](assets/software-testing-056/image-001.png)
 
-![image](assets/software-testing-056/image-002.png)
+
+## What do we test? - – the Focus of Concern
+Two Subsystems meet at boundary labeled Integration, the right subsystem includes two Units.
+
+**Levels of Testing**
+- User testing, field testing
+- System testing
+  - With or without hardware
+- Integration testing
+
+
+
+
+
+## What do we test? - – the Focus of Concern
+Unit (single highlighted unit box)
+
+**Levels of Testing**
+- User testing, field testing
+- System testing
+  - With or without hardware
+- Integration testing
+- Unit testing (red-outlined).
+
+
 
 **Ch7 单元测试（白） Unit**
 
@@ -40,7 +63,18 @@ locator_type: none
 - 集成电路在整个电路被测试之前，会单独地测试模块的功能
 - 定义关键词
 
-![image](assets/software-testing-056/image-003.png)
+
+
+Definitions
+
+- Whitebox – Unit tests are written with **full knowledge** of implementation **details**.
+- Developers – Unit tests are written by you, the developer, **concurrently with implementation**.
+- Small Units – Unit tests should **isolate one piece of software** at a time.
+- Individual methods and classes
+- Verify – Make sure you **built ‘the software right.’** Testing against the contract.
+- Contrast this with validation.
+
+
 - **Whitebox**  白盒
 - **Developers**  开发者
 - **Small Units**  小单元
@@ -48,9 +82,31 @@ locator_type: none
 
 **单元测试的任务？**
 
-![image](assets/software-testing-056/image-004.jpeg)
 
-![image](assets/software-testing-056/image-005.png)
+
+- All independently path tests in the unit
+  - Calculation errors, incorrect comparisons, inappropriate control flows
+- Local data structure testing in the unit
+  - Variable initialization, datatypes, buffer overflow, memory address exception
+- Unit interface test
+  - method parameters, I/O access, file or network etc.
+- Unit boundary value test
+- Every error handling path test in the unit
+- Memory analysis
+  - Memory allocation, memory leak
+
+
+
+
+
+- 单元中的所有独立路径测试：计算错误、不正确的比较、不适当的控制流程。
+- 单元中的局部数据结构测试：变量初始化、数据类型、缓冲区溢出、内存地址异常。
+- 单元接口测试：方法参数、I/O访问、文件或网络等。
+- 单元边界值测试。
+- 单元中的每个错误处理路径测试。
+- 内存分析：内存分配、内存泄漏。
+
+
 
 **🌟 单元测试的作用？**
 - Helps  **localize errors**  （帮助定位错误）
@@ -124,7 +180,7 @@ FIRST 快歌冲演技
 
 **单元测试的组成？**
 
-![image](assets/software-testing-056/image-006.png)
+Back end services（Examples: Database, Network, Interconnected systems）与 Client（Example: Network client with GUI）之间有 Unit。Unit 标记为 Code to be tested。
 
 在单元测试中，**STUB**（桩单元）、**UNIT**（被测代码）和**DRIVER**（驱动模块）是构成测试环境的核心组件，其作用如下：
 
@@ -172,7 +228,19 @@ FIRST 快歌冲演技
 
 **XUnit（自动化测试框架）【2025 PPT 20-34】**
 
-![image](assets/software-testing-056/image-007.png)
+
+
+4. Automated Unit Test
+
+- Testing Framework are tools that help manage and run your unit tests.（测试框架是用于帮助管理以及运行单元测试的工具）
+- xUnit Framework: JUnit(java), CppUnit(c++), NUnit(.Net)
+- Help achieve three properties of good unit tests:（如何实现3种好的单元测试呢？）
+  - Automatic 自动化: Tests should be easy to run and check for correct completion.
+- This allows developers to quickly confirm their code is working after a change.
+  - Repeatable 可重复: Any developer can run the tests and they will work right away.
+  - Independent 独立的: Tests can be run in any order and they will still work.
+
+
 
 具体到特定语言的 XUnit，感兴趣的同学多多实操即可。
 
@@ -182,17 +250,61 @@ FIRST 快歌冲演技
 
 **请注意，集成测试不考 Call-Graph（调用图），不考 MM based Integration**
 
-![image](assets/software-testing-056/image-008.png)
 
-![image](assets/software-testing-056/image-009.png)
+
+Contents
+- What is Integration Testing
+- Approaches to Integration Testing
+  - Decomposition-based Integration
+  - Call-Graph based Integration
+  - MM Path based Integration
+
+手写：功能分解集成策略：分层、逐模块。Top-Down 自顶向下，可以是树/图 (DFS/BFS)；Bottom-Up 自底向上，节省集成所需可靠性代码；Big-Bang 大爆炸。如果进一步知晓模块间的调用关系，哪些节点是最重要的，怎么知晓“有交互的集成”。pair 结对测试，集成用例多；重要节点、邻近区域、模块变得更大，形成集成测试。开发者，如果还知道模块的所有代码。MM Path 模块测试，路径执行过程有无错误。输入→输出，执行路径/跨模块之间的路径 msg. module execution path。平衡与权衡，ROI 投入产出比。
+
+
+
+
+
+Integration Testing（集成测试，涉及到不同模块的交互）
+
+Testing Level Assumptions and Objectives 测试层级的假设及目标
+
+- Unit assumptions 单元假设：All other units are correct（假设其余单元是正确的）；Compiles correctly（编译通过）。
+- Unit goals：Correct unit function（正确单元函数）；Coverage metrics satisfied（覆盖评判标准）。
+- Integration assumptions 集成假设：Unit testing complete（单元测试完成）。
+- Integration goals：Interfaces correct（接口正确）；Correct function across units；Fault isolation support（更容易定位到集成故障）。
+- System assumptions 系统假设：Integration testing complete（集成测试完成）；Tests occur at port boundary（端-端）。
+- System goals：Correct system functions（正确系统功能）；Non-functional requirements tested（非功能需求被测试）；Customer satisfaction（顾客满足）。
+
+手写：系统作为整体，更多重心在非功能（性能指标、安全性漏洞）。
+
+
 
 **什么是集成测试？**
 
-![image](assets/software-testing-056/image-010.png)
+
+
+Definitions – Integration Tests
+
+- Integration test data is selected to ensure that the components or sub-systems of a system are working correctly together.（集成测试数据被选择，从而保证组件或子系统能一起正确地工作）
+- Test cases will explore different interactions between the components, and make sure the correct results produced.（测试用例探索组成部分之间的不同交互，确保生成正确结果。）
+
+手写：行为与预期一致；Unit 一定要 Driver 和 Stub。Integration 还需要相关工作吗？
+
+
 
 **🌟 Drivers and Stubs 驱动模块和桩单元**
 
-![image](assets/software-testing-056/image-011.png)
+
+
+Drivers and Stubs are temporary software components（临时的软件组成部分）。
+
+- A test driver calls the software under test, passing the test data as inputs. 测试驱动器：在测试中调用软件，通过测试数据作为输入。
+- In manual testing, where the system interface has not been completed, a test driver is used in its place to provide the interface between the test user and the software under test.（人工测试；为测试用户和被测试的软件提供接口。）
+
+Driver → Calls with test input values → Software under Test → Calls to stub software → Stub.
+
+
 
 Ø Drivers
 
@@ -226,17 +338,84 @@ FIRST 快歌冲演技
 
 **方法集**
 
-![image](assets/software-testing-056/image-012.png)
+
+
+- In this strategy, do the decomposition based on the functional characteristics of the system.（基于系统功能集成）
+  - A functional characteristic is defined by what the module does, that is, actions or activities performed by the module.（模块做了什么，被模块执行的行为或活动）
+- Big bang integration（大爆炸）: big-bang groups the whole system and test it in a single test phase.
+- Top-down integration（向下）: Top-down starts at the root of the tree and slowly work to lower level of the tree.
+- Bottom-up integration（向上）: Bottom-up mirrors top-down, it starts at the lower level implementation of the system and work towards the main.
+- Sandwich integration: Sandwich is an approach that combines both top-down and bottom-up.
+
+
 
 **Big bang**
 
-![image](assets/software-testing-056/image-013.png)
 
-![image](assets/software-testing-056/image-014.png)
 
-![image](assets/software-testing-056/image-015.png)
+Big bang Integration（大爆炸）
 
-![image](assets/software-testing-056/image-016.png)
+- Considers the whole system as a subsystem（考虑整个系统作为子系统）。
+- Tests all the modules in a single test session（在单独测试会话中测试所有模块）。
+- Only one integration testing session（只有一个集成测试会话）。
+- No... stubs, drivers, strategy.
+- Very difficult fault isolation（难以隔离错误〔静态〕）。
+
+手写：逐层逐模块去测；模块的输入与输出，很难的故障隔离。
+Figure 1.1: Big bang integration, coverage of a test session. 虚线框包含整棵模块分解树。
+
+
+
+
+
+Top-Down Integration
+
+- Breadth-first traversal of the functional decomposition tree（广度优先搜索）。
+  - First step: Check main program logic, with all called units replaced by stubs that always return correct values.（假设全对）
+  - Move down one level
+    - replace one stub at a time with actual code.（随后更换为真实代码）
+    - any fault must be in the newly integrated unit（分析新集成的单元是否有误）。
+- Depth-first traversal（深度优先搜索）。
+- Early SUT prototype
+- Throw-away code programming
+
+手写：顶层模块单元测试；suppose all the dependencies were correct；同层 BFS，深入模块 DFS。
+Figure 1.3: Top-down integration, coverage of different sessions at different levels. 树图虚线框由根及首层向中间子树再向底层扩展。
+
+
+
+
+
+Bottom-Up Integration（脱离了系统原型）
+
+- Reverse of top-down integration
+  - Start at leaves of the functional decomposition tree.
+  - Driver units... call next level unit; “drive” the unit with inputs（逐层往上）。
+- As with top-down integration, one driver unit at a time is replaced with actual code.
+- Any fault is (most likely) in the newly integrated code.
+- Less throw-away code programming
+- No prototype and Main program tested last.
+
+Figure 1.5: Bottom-up integration, coverage of different sessions at different levels. 虚线框从最底层叶节点向中间子树、根及首层扩展。
+
+
+
+
+
+Sandwich integration 三明治集成（混合TD & BU）
+
+- Combines top-down approach and bottom-up approach
+  - Generally, higher level modules use a top-down approach (stub)
+  - Normally, lower-level modules use a bottom-up approach (driver)
+- Testing converges to the middle
+- Number of integration sessions can vary
+- Top and bottom layers can be done in parallel
+- Less stubs and drivers needed
+- Hard to isolate problems（问题：故障难以隔离；难以隔离问题）
+
+Figure 1.7: Sandwich integration, combining top-down and bottom-up approach. 虚线框分别覆盖顶层与底层，箭头向中间收敛。
+
+
 
 **对比 Top-Down Bottom-Up Sandwich**
 
@@ -255,7 +434,15 @@ FIRST 快歌冲演技
 
 编译所有的模块，并且测试整一个系统
 
-![image](assets/software-testing-056/image-017.png)
+
+
+Decomposition-based Integration --- the NextDate program (Big Bang)（执行一遍）
+
+Compile all the modules in the functional decomposition tree and test the whole system in a single session.
+
+Main 的子节点：isLeap、lastDayOfMonth、validDate、getDate、incrementDate、printDate。 虚线框覆盖全部节点。Figure 1.2: Big bang integration of the nextDate program.
+
+
 
 **自顶向下**
 
@@ -266,18 +453,75 @@ FIRST 快歌冲演技
 | Python  def increment_date(year, month, day):     if year == 1999 and month == 12 and day == 31:         year += 1         month = 1         day = 1     elif year == 2000 and month == 2 and day == 28:         day += 1     elif year == 2000 and month == 2 and day == 29:         month += 1         day = 1          return year, month, day # 先面向结果编程，然后再替换成真实方法，不会直接调用 main 函数 |
 |---|
 
-![image](assets/software-testing-056/image-018.png)
+
+
+Decomposition-based Integration --- the NextDate program (Top-down)
+
+- Start with Main as a target node and replace the children nodes one by one with stubs (only one stub in each test session).
+- We must build the stub such that it returns correct values to the real module and compatible to the test cases.
+
+A possible stub for incrementDate:
+```text
+input : A date
+output: The following day of the inputted date
+Date : d31121999,d28022000,d28021999,next
+1 Function Date incrementDate(aDate)
+2   d12311999 = Date(12,31,1999)
+3   d02282000 = Date(02,28,2000)
+4   d02281999 = Date(02,28,1999)
+5   if aDate == d12311999 then next = Date(01,01,2000)
+6   else if aDate == d02282000 then next = Date(02,29,2000)
+7   else if aDate == d02281999 then next = Date(03,01,1999)
+8 End (Function incrementDate)
+```
+The test cases will be limited by how and what we code in the stub.
+
+Main 的子节点：isLeap、lastDayOfMonth、validDate、getDate、incrementDate、printDate。 Main: Node with real code，手写 Driver；前三个子节点 Never called by Main directly，还不能以自顶向下方法用 stub 隔离；getDate、incrementDate、printDate 为 Nodes that will be replaced by stubs。
+手写：硬编码。面向结果编程，先保证对测试用例是正确的，再替换为真实的方法。问题：测试用例固定，忽视了调用关系。
+
+
 
 **自底向上**
 
 | Python  def test_is_leap_year():     assert is_leap_year(1900) == False     assert is_leap_year(1999) == False     assert is_leap_year(2000) == True          assert is_leap_year(2004) == True |
 |---|
 
-![image](assets/software-testing-056/image-019.png)
+
+
+Decomposition-based Integration --- the NextDate program (Bottom-up)
+
+Begins with the leaves of the decomposition tree, and use a driver version of the unit that would normally call it to provide it with test cases.
+
+No need to substitute as many modules with temporary throw-away modules.
+
+A possible driver for isLeap:
+```text
+input : None (Hardcoded test cases)
+output: True if it match the expected result, otherwise false
+9 Function Integer isLeap_driver()
+10   Output("Pass 1900: ",(isLeap(1900) == False))
+11   Output("Pass 1999: ",(isLeap(1999) == False))
+12   Output("Pass 2000: ",(isLeap(2000) == True))
+13 End (Function isLeap_driver)
+```
+Main 的子节点：isLeap、lastDayOfMonth、validDate、getDate、incrementDate、printDate。 Main 为 Node replaced by driver；所有子节点为 Nodes with real code。
+
+
 
 **三明治测试**
 
-![image](assets/software-testing-056/image-020.png)
+
+
+Decomposition-based Integration --- the NextDate program (Sandwich)
+
+Sandwich integration combines top-down integration and bottom-up integration.
+- In top-down by starting at the root of the functional decomposition tree, which can test the main program at early stage.
+- In bottom-up, we will have coverage that is easy to create test cases.
+
+There are no strict guidelines in modules grouping. 手写：同时来做，减少执行时间，灵活。
+Main 的子节点：isLeap、lastDayOfMonth、validDate、getDate、incrementDate、printDate。 Bottom-up integration 虚线框左侧包含 isLeap、lastDayOfMonth、validDate 以及 Main 附近；Top-down integration 灰色区域覆盖 Main、getDate、incrementDate、printDate。Figure 1.8: Sandwich integration of the nextDate program.
+
+
 
 **优势和不足**
 
@@ -289,7 +533,21 @@ FIRST 快歌冲演技
 
 **什么是系统测试？**
 
-![image](assets/software-testing-056/image-021.png)
+
+
+1. What is System Testing
+
+系统测试测什么？（非）功能是否与需求说明书一致？
+
+- Tests the behavior of a system as a whole, with respect to scenarios and requirements.（系统作为整体来测试行为、场景与需求）
+  - Assumes all components already work well（假设所有组件工作正常）。
+  - Integration testing finish (checking software quality by testing two or more dependent software modules as a group or a (sub)system).（集成测试完成后开始。）
+- Black-box testing techniques are used.（黑盒测试）
+  - Reconciles software against top-level requirements
+  - Tests stem from concrete use cases in the requirements
+- Verifies that the new SW system integrates with the existing environment. This may include other systems, hardware, people and databases.（集成已有环境，包括其他系统、硬件、人员与DB。）
+
+
 
 使用了**黑盒测试**技术
 
@@ -320,7 +578,16 @@ FIRST 快歌冲演技
 
 **策略**
 
-![image](assets/software-testing-056/image-022.png)
+
+
+Functional Testing Strategy
+
+- The selection of Test Cases is based on Black-Box Testing.
+- Application of Scenario Testing, Equivalence Partitions, Boundary Value Analysis, Error Guessing, Decision-Table Testing, Random Testing etc. is relatively straightforward.
+  - Like Unit Testing, test cases and test data are selected using the technique being used.
+  - The only difference is that instead of calling a method with the specified parameters, the data must be entered into the interface as appropriate, and then the results collected from the interface.
+
+
 
 基于黑盒测试（等价类划分、边界值分析、场景测试、错误估计、决策表测试、随机测试等）=> 直接
 
@@ -334,7 +601,26 @@ FIRST 快歌冲演技
 
 测试软件的质量 "-ilities"
 
-![image](assets/software-testing-056/image-023.png)
+
+
+2.2 System Testing (Non - Functional)
+
+- Roughly, testing things that are not “functionality”
+- Generally, tests quality of the software, also called the “-ilities”
+  - Usability
+  - Reliability
+  - Maintainability
+  - Security
+  - Performance
+  - ……
+
+Functional vs. Nonfunctional: Functional testing concerns what the software does. Nonfunctional testing concerns how it does it.（功能性测试强调“软件做了什么”；非功能性测试强调“软件怎么做的”。）
+
+- Nonfunctional testing is an umbrella term for many test types.
+  - Note these aren't all mutually exclusive!
+  - Not all of these may be carried out on the product or be applicable to it.
+
+
 
 **具体内容【2025 PPT 8 - 11】**
 
@@ -352,11 +638,44 @@ With good  **test automation**  and good  **unit/integration/system/**etc. tests
 
 **测试自动化【2025 PPT 13 - 17】**
 
-![image](assets/software-testing-056/image-024.png)
+
+
+1) 手动软件测试速度慢，容易出错，且难以准确重复：
+
+测试所有工作流程/所有字段/所有负面场景是耗时的
+变得无聊，因此容易出错，因为人类测试者会失去注意力。
+当测试人员回家时，当天的测试结束。
+
+2) 然而，软件测试需要快速、准确和可重复：
+
+经常执行，没有时间惩罚。
+测试结果可以作为质量指标。
+是可重复的，以便进行回归测试。
+
+
 
 **🌟 测试自动化的优缺点**
 
-![image](assets/software-testing-056/image-025.png)
+
+
+The Key Differences Between Manual and Automated Testing
+
+Benefits and drawbacks automated testing has:
+
+Pros: (High ROI & Faster GoTo market)
+- Supports execution of repeated Test Cases
+- Aids in testing a large Test Matrix
+- Enables parallel execution
+- Encourages unattended execution
+- Improves accuracy thereby reducing human-generated errors
+- Saves time and money
+
+Cons:
+- Automation instruments are usually expensive;
+- It is ineffective in testing user experience in applications;
+- Coding knowledge and experience are a must.
+
+
 
 **优点**
 - **高投资回报率（ROI） & 加快产品上市速度**
@@ -383,7 +702,17 @@ With good  **test automation**  and good  **unit/integration/system/**etc. tests
 
 **定义**
 
-![image](assets/software-testing-056/image-026.png)
+
+
+- knows as ‘Perf Testing’, is a type of testing performed to check how application or software performs under workload in terms of responsiveness and stability.
+- The Performance Test goal is to identify and remove performance bottlenecks from an application. It is a subset of performance engineering.
+- This test is mainly performed to check whether the software meets the expected requirements for application speed, scalability, and stability.
+
+Speed – Determines whether the application responds quickly
+Scalability – Determines maximum user load the software application can handle.
+Stability – Determines if the application is stable under varying loads
+
+
 
 用于检查应用程序或软件**在工作负载下**在响应性和稳定性方面表现的测试类型。
 
@@ -399,9 +728,33 @@ With good  **test automation**  and good  **unit/integration/system/**etc. tests
 
 **常见的性能问题**
 
-![image](assets/software-testing-056/image-027.png)
 
-![image](assets/software-testing-056/image-028.png)
+
+- **Long Load time** – Load time is normally the initial time it takes an application to start. This should generally be kept to a minimum.
+- **Poor response time** – Response time is the time it takes from when a user inputs data into the application until the application outputs a response to that input.
+- **Poor scalability** – A software product suffers from poor scalability when it cannot handle the expected number of users or when it does not accommodate a wide enough range of users.
+- **Bottlenecking** – Bottlenecks are obstructions in a system which degrade overall system performance. Bottlenecking is when either coding errors or hardware issues cause a decrease of throughput under certain loads. Bottlenecking is generally fixed by either fixing poor running processes or adding additional Hardware.
+- Some common performance bottlenecks are
+  - CPU utilization
+  - Memory utilization
+  - Network utilization
+  - Disk usage
+
+
+
+
+
+- 长加载时间 - 加载时间通常是应用程序启动的初始时间。这通常应保持在最小。
+- 响应时间短——响应时间是从用户向应用程序输入数据到应用程序输出对该输入的响应所花费的时间。
+- 可扩展性差 - 当软件产品无法处理预期数量的用户或无法容纳足够多的用户时，就会受到可扩展性差的困扰。
+- 瓶颈 - 瓶颈是系统中降低整体系统性能的障碍。当编码错误或硬件问题导致在特定负载下吞吐量下降时，就会出现瓶颈。瓶颈通常可以通过修复运行不良的进程或添加额外的硬件来修复。
+- 一些常见的性能瓶颈是
+  - CPU 使用率
+  - 内存利用率
+  - 网络利用率
+  - 磁盘使用情况
+
+
 
 **性能测试指标：监控的参数**
 
@@ -437,7 +790,21 @@ With good  **test automation**  and good  **unit/integration/system/**etc. tests
 
 **性能测试样例（基线测试 ）**
 
-![image](assets/software-testing-056/image-029.png)
+
+
+## Example Performance Test Cases
+
+手写：最大支持并发数。验证测试用例。基线测试；服务层级同意。
+
+- Baseline Test: To run each scenario with 1 Vuser and multiple iterations in order to identify whether the application performance meets the business Service Level Agreement or not.
+- Verify response time is not more than 4 secs when 1000 users access the website simultaneously.
+- Verify response time of the Application Under Load is within an acceptable range when the network connectivity is slow
+- Verify response time of the application under low, moderate and heavy load conditions.
+- Check the maximum number of users that the application can handle before it crashes.
+- Check database execution time when 500 records are read/written simultaneously.
+- Check CPU and memory usage of the application and the database server under peak load conditions
+
+
 
 以下是  **基线测试（Baseline Test）**  的翻译与说明：
 
@@ -467,7 +834,18 @@ With good  **test automation**  and good  **unit/integration/system/**etc. tests
 
 此翻译可直接用于技术文档或测试报告，重点保留了原始技术细节和测试逻辑。
 
-![image](assets/software-testing-056/image-030.png)
+![必要图示](../_visuals/e229a79c58be3cf92b8e0088ff99d79befa3ce89dd38c151df227170bb31b910.png)
+
+Horizontal axis: Number of Concurrent Users (Load); vertical indicators: Utilization (U), Throughput (X), Response Time (R).
+
+Regions: Light Load → The Optimum Number of Concurrent Users (最佳并发用户数) → Heavy Load → The Maximum Number of Concurrent Users (最大的并发用户数) → Buckle Zone.
+1. Resource Saturated; 2. Throughput Falling; 3. End Users Effected.
+
+Green utilization curve rises and tends to saturate; purple throughput first rises, peaks before maximum concurrent users, then falls; blue response time initially changes slowly and eventually rises sharply after maximum users.
+
+手写：利用率、吞吐量、响应时间变化程度、资源使用情况；单位时间能给多少个用户服务（服务比例）。最好；瓶颈；并发用户数量。趋于饱和。响应时间无限期延长，无法提供有效服务。吞吐量由于服务比例减少而下滑。规模越来越大，响应时间越来越长。
+
+
 
 **性能测试的类型**
 
@@ -482,11 +860,33 @@ With good  **test automation**  and good  **unit/integration/system/**etc. tests
 
 性能测试是负载测试和压力测试的**父集**
 
-![image](assets/software-testing-056/image-031.png)
 
-![image](assets/software-testing-056/image-032.png)
 
-![image](assets/software-testing-056/image-033.png)
+- The primary goal of performance testing includes establishing the benchmark behavior of the system.
+- The benchmark and standard of the application should be set in terms of attributes like speed, response time, throughput, resource usage, and stability. All these attributes are tested in a performance test.
+- Exposing defects in an application related to buffer overflow, memory leaks and mismanagement of memory etc.
+
+
+
+
+
+- 性能测试的主要目标包括建立系统的基准行为。
+- 应用程序的基准和标准应该根据速度、响应时间、吞吐量、资源使用和稳定性等属性设置。所有这些属性都将在性能测试中进行测试。
+- 揭露与缓冲区溢出、内存泄漏和内存管理不善等相关的应用程序中的缺陷。
+
+
+
+
+
+| | Performance Testing | Load testing | Stress testing |
+|---|---|---|---|
+| Domain | Superset of load and stress testing | A subset of performance testing. | A subset of performance testing. |
+| Scope | Very wide scope. Includes - Load Testing, Stress Testing, capacity testing, volume testing, endurance testing, spike testing, scalability testing and reliability testing, etc. | Narrower scope as compared to performance testing. | Narrower scope as compared to performance testing. |
+| Major goal | To set the benchmark and standards for the application. | To identify the upper limit of the system, set SLA of the app and see how the system handles heavy load volumes. | To identify how the system behaves under intense loads and how it recovers from failure. Basically, to prepare your app for the unexpected traffic spike. |
+
+手写：必考；预期之内流量，预期之内系统可处理的；负载（高峰值 server 地址）；目的有差别；非常高强度下，系统是何时崩溃的；预料之外的流量；压力：不同带宽下稳定性、超过阈值下的响应时间。持续加压直到崩溃点。用户逐步加压是相同的，但是最终结果是不同的。上限/预期可处理压力是多少。
+
+
 
 |  | **性能测试** | **负载测试** | **压力测试** |
 |---|---|---|---|
@@ -511,23 +911,93 @@ Thus,  **the databases are stuffed with their maximum capacity**  and their perf
 
 **性能测试步骤**
 
-![image](assets/software-testing-056/image-034.jpeg)
+定义测试环境 → 决定测试指标 → 计划 & 设计 → 配置测试环境 → 实现测试设计 → 运行测试 → 分析、微调 & 重测试。
 
-![image](assets/software-testing-056/image-035.png)
 
-![image](assets/software-testing-056/image-036.png)
 
-![image](assets/software-testing-056/image-037.png)
+1. **Identify your testing environment** – Know your physical test environment, production environment and what testing tools are available. Understand details of the hardware, software and network configurations
 
-![image](assets/software-testing-056/image-038.png)
+2. **Identify the performance acceptance criteria** – This includes goals and constraints for throughput, response times and resource allocation. It is also necessary to identify project success criteria outside of these goals and constraints.
 
-![image](assets/software-testing-056/image-039.png)
+Testers should be empowered to set performance criteria and goals because often the project specifications will not include a wide enough variety of performance benchmarks.
+
+
+
+
+
+1. 确定您的测试环境 - 了解您的物理测试环境、生产环境以及可用的测试工具。了解硬件、软件和网络配置的详细信息。
+
+2. 确定绩效验收标准——这包括产量、响应时间和资源分配的目标和约束。在这些目标和制约因素之外，还必须确定项目的成功标准。
+
+测试人员应该被赋予设定性能标准和目标的权力，因为项目规范通常不会包含足够多样化的性能基准。
+
+
+
+
+
+3. **Plan & design performance tests** – Determine how usage is likely to vary amongst end users and identify key scenarios to test for all possible use cases. It is necessary to simulate a variety of end users, plan performance test data and outline what metrics will be gathered.
+
+4. **Configuring the test environment** – Prepare the testing environment before execution. Also, arrange tools and other resources.
+
+5. **Implement test design** – Create the performance tests according to your test design.
+
+6. **Run the tests** – Execute and monitor the tests.
+
+7. **Analyze, tune and retest** – Consolidate, analyze and share test results. Then fine tune and test again to see if there is an improvement or decrease in performance. Since improvements generally grow smaller with each retest, stop when bottlenecking is caused by the CPU. Then you may have the consider option of increasing CPU power.
+
+
+
+
+
+3. 计划与设计性能测试 - 确定最终用户之间的使用情况可能如何变化，并确定测试所有可能用例的关键场景。有必要模拟各种最终用户，计划性能测试数据并概述将收集哪些指标。
+
+4. 配置测试环境 - 在执行前准备测试环境。同时，安排工具和其他资源。
+
+5. 实施测试设计 - 根据您的测试设计创建性能测试。
+
+6. 运行测试 - 执行并监控测试。
+
+7. 分析、调优和重新测试 - 整合、分析和共享测试结果。然后进行微调并再次测试，以查看性能是否有提高或下降。由于每次重新测试时改进通常都会变小，因此在CPU导致瓶颈时停止。然后您可以考虑增加CPU功率的选项。
+
+
+
+![必要图示](../_visuals/42034e448426c7bb02da62e21c8d0efe19df85d712826cb8b51080eb0c12e388.png)
+
+## Performance Tuning
+手写：瓶颈出现在哪里？原因在哪个过程中产生？逐步排查监控。指标。背后存在复杂的网状。
+
+Clients → Internet → Web服务器 → 应用服务器 → 数据库服务器。
+客户端响应时间慢（左侧时序曲线出现几个峰值）；假如定位在数据库响应时间长（右侧时序曲线多个峰值）。
+
+
 
 **自动化性能测试**
 
-![image](assets/software-testing-056/image-040.png)
 
-![image](assets/software-testing-056/image-041.png)
+
+## Performance Testing Automation
+手写：怎么实现“模拟上万用户”；相同测试脚本、执行时间、一致结果。
+
+**advantages of Automation Testing:**
+- The same test script can be used for every execution by just making changes in test data (wherever required)
+- Execution time is much less compared to manual execution
+- Consistent results
+
+Diagram: Load Generator ↔ Network; Performance Testing ↔ Network; Network ↔ Application Server remote Datacentre; Application Server ↔ Backoffice Application; Application Server ↔ Distribution Server. Backoffice Application and Distribution Server are connected vertically.
+
+
+
+
+
+## Performance Test Tools
+1. **HP LoadRunner** – is the most popular performance testing tools on the market today. This tool is capable of simulating hundreds of thousands of users, putting applications under real-life loads to determine their behavior under expected loads. Loadrunner features a virtual user generator which simulates the actions of live human users.
+
+LoadRunner Architecture Diagram: Controller → VUGEN, ANALYZE, AGENT MACHINE. AGENT MACHINE → WEB SERVER in system under test; APPLICATION SERVER → WEB SERVER and DATABASE SERVER. amazon.com.
+手写：负载、模拟用户请求、虚拟用户；控制器；分析器、统计可视化；负载发生机器；按照什么方式模拟真实业务场景？
+
+2. **Apache Jmeter** – one of the leading tools used for load testing of web and application servers
+
+
 
 **Ch11 验收测试（黑） Acceptance**
 
@@ -549,19 +1019,95 @@ Thus,  **the databases are stuffed with their maximum capacity**  and their perf
 
 ③ 主要的开发管理文档
 
-![image](assets/software-testing-056/image-042.png)
 
-![image](assets/software-testing-056/image-043.png)
+
+## Contents of Acceptance Testing
+
+Complete the following checks for the software configuration:
+(1) Source code check
+- Normative check
+- Data type check
+- Check external interfaces
+(2) Software consistency check
+- Compile check
+- Install and uninstall tests
+- Run the module consistency check
+
+Check the following items for documents:
+- Completeness
+- Normative
+- Targeted
+- Complete independence
+- Flexibility
+- Traceability
+
+
+
+
+
+完成软件配置的以下检查：
+（1）源代码检查
+- 规范性检查
+- 数据类型检查
+- 检查外部接口
+（2）软件一致性检查
+- 编译检查
+- 安装和卸载测试
+- 运行模块一致性检查
+
+检查以下项目以查找文件：
+- 完整性
+- 标准的
+- 有针对性的
+- 完全的独立性
+- 灵活性
+- 可追溯性
+
+
 
 ***Software Validity Testing 软件有效性测试***
 
-![image](assets/software-testing-056/image-044.png)
 
-![image](assets/software-testing-056/image-045.png)
+
+2. Software validity test
+- Software interface testing
+- Usability testing
+- Functional testing (including normal business process testing and error handling capability testing)
+- Performance test (including load, volume and stress testing)
+- Software executing environment and system platform configuration testing
+- Robustness testing (including recovery tests under various hardware and software failures)
+- Reliability testing
+- Compatibility testing
+- Data backup testing
+- Security testing
+
+
+
+
+
+2. 软件有效性测试
+- 软件接口测试
+- 可用性测试
+- 功能测试（包括正常业务流程测试和错误处理能力测试）
+- 性能测试（包括负载、容量和压力测试）
+- 软件执行环境和系统平台配置测试
+- 鲁棒性测试（包括在各种硬件和软件故障下的恢复测试）
+- 可靠性测试
+- 兼容性测试
+- 数据备份测试
+- 安全测试
+
+
 
 **验收测试的内容**
 
-![image](assets/software-testing-056/image-046.jpeg)
+
+
+软件配置评审：源代码、编码列表、技术文档、管理文档。
+软件有效性测试：需求确认、项目协议、用户文档、系统软件。
+软件配置评审与软件有效性测试分别指向用户同意，再指向软件版本发行。底部水平箭头向左。
+
+
 
 **验收测试注意事项【2025 PPT 8 - 9】**
 
@@ -571,7 +1117,16 @@ Thus,  **the databases are stuffed with their maximum capacity**  and their perf
 
 他们都是验收测试的类型，都是客户确认方法（Customer Validation methodologies）。这两种测试方法都可以在产品上线的时候帮忙建立信心，从而在市场的产品上取得成功。
 
-![image](assets/software-testing-056/image-047.png)
+
+
+Unit Testing → Integration Testing → System Testing → Alpha Testing → Beta Testing. User Acceptance Testing 指向 Alpha Testing 与 Beta Testing。
+
+Alpha and Beta Testing phases mainly focus on discovering the bugs from an already tested product and they give a clear picture of how the product is used by the real-time users.
+
+1. 从已经被测试的产品中发现 BUG
+2. 为这个产品在实际用户的使用描绘出清晰的图景
+
+
 
 **Alpha 测试**
 
@@ -604,7 +1159,17 @@ It is performed after alpha testing and in the real-world environment without th
 
 **🌟 必考：软件测试四大阶段的对比**
 
-![image](assets/software-testing-056/image-048.png)
+
+
+| Items | Unit Testing | Integration Testing | System Testing | Acceptance Testing |
+|---|---|---|---|---|
+| Test object | Software units, such as functions, classes, components, modules | Interfaces between modules, such as parameter passing | The entire system, including hardware and software | The entire system, including hardware and software |
+| Test basis | Detailed software design | Software architecture design | Software requirements specification | Requirements specification, contract, acceptance criteria |
+| Tester | Developer or white box test engineer | Developers and testers work together | primarily the responsibility of professional testers | User-dominant, developer and tester work together |
+| Test methods | White box test is mainly used | Black box testing is mainly used while white box testing is the secondary | Fully black-box testing | Fully black-box testing |
+| Test data | Real data is generally not used | Real data is generally not used | Use or simulate real business data whenever possible | Use or simulate real business data whenever possible |
+
+
 
 |  | 单元测试 | 集成测试 | 系统测试 | 验收测试 |
 |---|---|---|---|---|

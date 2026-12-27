@@ -71,7 +71,19 @@ Validation & Verification (IEEE)
 
 5
 
-![image](assets/software-testing-003/image-001.jpeg)
+
+
+Verification
+How do we ensure software satisfies its requirements
+
+Validation
+How to we ensure the software requirements satisfy its intended use?
+
+In other words...
+- Are we building the product correctly?
+- Are we building the correct product?
+
+
 
 <!-- page: 6 -->
 
@@ -91,7 +103,12 @@ Validation & Verification (IEEE)
 
 7
 
-![image](assets/software-testing-003/image-002.jpeg)
+
+
+Figure 1.4: Verification in the Development Process. User → User Requirements → Software Specification → Software Design → Implementation。Verification 包括逐相邻阶段反向检查：Implementation→Software Design、Software Design→Software Specification、Software Specification→User Requirements。
+Figure 1.5: Validation in the Development Process. 同一条开发链；Validation 是从 Implementation 直接回到 User（检查终产物是否符合用户需求及预期）。
+
+
 
 <!-- page: 8 -->
 
@@ -158,7 +175,19 @@ Axiom 1        It is impossible to test a program completely
 
 11
 
-![image](assets/software-testing-003/image-003.jpeg)
+
+
+Consider a method `bound()` as defined below:
+~~~c
+// return a value of x bounded by the
+// upper and lower values
+// return lower if x<=lower
+// return upper if x>=upper
+// return x if lower<x<upper
+long bound(int lower, int x, int upper);
+~~~
+
+
 
 <!-- page: 12 -->
 
@@ -178,7 +207,7 @@ reduce the risk without breaking the bank.
 
 12
 
-![image](assets/software-testing-003/image-004.jpeg)
+横轴 Amount of Testing，纵轴 Quantity。Number of Missed Bugs（遗漏缺陷数）随测试量增加呈下降曲线；Cost of Testing（测试成本）随测试增加呈上升曲线。两线交叉标为 Testing Equilibrium（测试平衡点），左侧 Under Testing（测试不足），右侧 Over Testing（过度测试）。
 
 <!-- page: 13 -->
 
@@ -195,7 +224,7 @@ languages
 
 13
 
-![image](assets/software-testing-003/image-005.jpeg)
+Edsger Wybe Dijkstra（埃兹赫尔·戴克斯特拉）照片。课件相邻正文讨论测试无法证明没有缺陷。
 
 <!-- page: 14 -->
 
@@ -217,7 +246,7 @@ different parts of the software.
 
 14
 
-![image](assets/software-testing-003/image-006.jpeg)
+漫画：Software Tester（软件测试员）手持喷雾器对付拟人化的巨大 Software Bug（软件缺陷），对应课件中的 pesticide paradox（杀虫剂悖论）。
 
 <!-- page: 15 -->
 
@@ -312,7 +341,7 @@ matured as a discipline.
 
 19
 
-![image](assets/software-testing-003/image-007.jpeg)
+卡通插图：一群猴子在打字机前工作，两名卡通人物站在旁边。
 
 <!-- page: 20 -->
 
@@ -336,4 +365,12 @@ ensure that the software works for all inputs.
 
 21
 
-![image](assets/software-testing-003/image-008.jpeg)
+
+
+- To find bugs
+- To find them as **early** as possible
+- To make sure they get fixed
+
+Note that it does not say *eliminate all bugs*. Right now, and for the foreseeable future, this would be wildly unrealistic.
+
+

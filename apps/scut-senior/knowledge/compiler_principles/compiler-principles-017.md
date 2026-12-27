@@ -297,7 +297,7 @@ HALT
 
 **六、NFA如下图所示**（10分）
 
-![formula-object](assets/compiler-principles-017/image-001.png)
+自动机初态0、接受态9（双圈）。主链转移：0 —ε→1 —ε→2 —b→3 —ε→4 —ε→5 —ε→6 —b→7 —ε→8 —ε→9。自环：2 —a→2，3 —a→3，4 —b→4，8 —a→8。另有弧 5→1 及 0→6（图中弧未标出字符）。
 <!-- question: compiler-principles-017-Q20 -->
 
 1. 请给出与该NFA等价的正则表达式(3分)

@@ -193,7 +193,7 @@ locator_type: none
 
 **八、将下图的NFA确定化为DFA。**    （5分）
 
-![image](assets/compiler-principles-008/image-001.png)
+NFA：初态 X，接受态 Y；转移 X —ε→1；1 —a,b→1；1 —ε→2；2 —b→3；3 —a→Y。
 
 解：
 

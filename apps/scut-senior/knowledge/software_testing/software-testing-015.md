@@ -62,7 +62,19 @@ Control Flow Graphs for Sequence
 
 4
 
-![image](assets/software-testing-015/image-001.jpeg)
+
+
+```c
+int f()
+{
+    int x,y;
+    x = 10;
+    y = x+3;
+    return y;
+}
+```
+
+
 
 <!-- page: 5 -->
 
@@ -70,9 +82,21 @@ CFG for Selection (if-then)
 
 5
 
-![image](assets/software-testing-015/image-002.jpeg)
 
-![image](assets/software-testing-015/image-003.jpeg)
+
+```c
+int f(int a)
+{
+    int x=0;
+    if (a>10)
+        x=a;
+    return x;
+}
+```
+
+
+
+控制流图：节点1=行1..4，节点2=行5，节点3=行6..7。边：1→3（Branch ID a），1→2（Branch ID b，T，“True” Branch），2→3（Branch ID c）。
 
 <!-- page: 6 -->
 
@@ -80,9 +104,23 @@ CFG for Selection (if-then-else)
 
 6
 
-![image](assets/software-testing-015/image-004.jpeg)
 
-![image](assets/software-testing-015/image-005.jpeg)
+
+```c
+int f(int a)
+{
+    int x;
+    if (a>10)
+        x=a;
+    else
+        x=10;
+    return x;
+}
+```
+
+
+
+节点1=1..4，节点2=5，节点3=6..7，节点4=8..9；边1→2（T），1→3，2→4，3→4。
 
 <!-- page: 7 -->
 
@@ -90,9 +128,27 @@ CFG for Selection   (switch)
 
 7
 
-![image](assets/software-testing-015/image-006.jpeg)
+节点1=..1，节点2=2..4，节点3=5..7，节点4=8..10，节点5=11..；边1→2、1→3、1→4、2→5、3→5、4→5。
 
-![image](assets/software-testing-015/image-007.jpeg)
+
+
+```c
+...
+switch(a) {
+    case 0:
+        b=33;
+        break
+    case 1:
+        b=44;
+        break
+    default:
+        ok=false;
+        break;
+}
+...
+```
+
+
 
 <!-- page: 8 -->
 
@@ -100,9 +156,23 @@ CFG for Iteration (while)
 
 8
 
-![image](assets/software-testing-015/image-008.jpeg)
 
-![image](assets/software-testing-015/image-009.jpeg)
+
+```c
+int f(int a)
+{
+    int x=0;
+    while (a>0){
+        x++;
+        a--;
+    }
+    return x;
+}
+```
+
+
+
+节点1=1..3，节点2=4，节点3=5..7，节点4=8..9；边1→2、2→3、3→2、2→4。
 
 <!-- page: 9 -->
 
@@ -110,9 +180,23 @@ CFG for Iteration (do-while)
 
 9
 
-![image](assets/software-testing-015/image-010.jpeg)
 
-![image](assets/software-testing-015/image-011.jpeg)
+
+```c
+int f(int a)
+{
+    int x=0;
+    do {
+        x++;
+        a--;
+    } while (a>0);
+    return x;
+}
+```
+
+
+
+节点1=1..3，节点2=4..6，节点3=7，节点4=8..9；边1→2、2→3、3→2、3→4。
 
 <!-- page: 10 -->
 
@@ -120,9 +204,21 @@ CFG for Iteration (for)
 
 10
 
-![image](assets/software-testing-015/image-012.jpeg)
 
-![image](assets/software-testing-015/image-013.jpeg)
+
+```c
+int f(int a)
+{
+    int x=1;
+    for (int i=0; i<a; i++)
+        x=x*2;
+    return x;
+}
+```
+
+
+
+节点1=1..4a，节点2=4b，节点3=5,4c，节点4=6..7；边1→2、2→3、3→2、2→4。
 
 <!-- page: 11 -->
 
@@ -148,9 +244,24 @@ Example Code
 
 12
 
-![image](assets/software-testing-015/image-014.jpeg)
 
-![image](assets/software-testing-015/image-015.jpeg)
+
+```c
+int multiply(int a, int b)
+{
+    int v=0;
+    if ((a>0)&&(b>0))
+        while (a>0) {
+            v=v+b;
+            a--;
+        }
+    return v;
+}
+```
+
+
+
+控制流图（以行号标识各圆形节点）：1..4→5，1..4→9-10，5→6..8，6..8→5，5→9-10。
 
 <!-- page: 13 -->
 
@@ -232,7 +343,7 @@ d
 
 13
 
-![image](assets/software-testing-015/image-016.jpeg)
+Program Flow Graph vs. Control Flow Graph：程序流程图节点 s → a（边1）；a 判定 `(A>1) and (B=0)`，T 经边4到 c（`X = X / A`），再经边5汇入 b；F 经边2到 b。b 判定 `(A=2) or (X>1)`，T 经边6到 e（`X=X+1`），再经边7汇入 d；F 经边3到 d。图中标注节点 s,a,b,c,d,e 及边号1–7。
 
 <!-- page: 14 -->
 
@@ -305,7 +416,24 @@ represented by
 
 18
 
-![image](assets/software-testing-015/image-017.jpeg)
+
+
+Path Expression - Example
+
+```c
+1) i=0;
+2) while (i<list.length) {
+3)     if (list[i]==target)
+4)         match++;
+5)     else
+6)         mismatch++;
+7)     i++;
+8) }
+```
+
+节点1（行1）、节点2（行2）、节点3（行3）、节点4（行4）、节点5（行5..6）、节点6（行7）、节点7（行8）。边：1→2、2→3、2→7、3→4（T）、3→5、4→6、5→6、6→2。The CFG can be represented by `1.2.(3.(4+5).6.2)*.7`。
+
+
 
 <!-- page: 18 -->
 
@@ -328,7 +456,7 @@ Expanding gives the paths:
 
 19
 
-![image](assets/software-testing-015/image-018.jpeg)
+控制流图：节点1（行1）、节点2（行2）、节点3（行3）、节点4（行4）、节点5（行5..6）、节点6（行7）、节点7（行8）。边：1→2，2→3，2→7，3→4（T），3→5，4→6，5→6，6→2。
 
 <!-- page: 19 -->
 
@@ -350,7 +478,7 @@ the expression (node +0) is used where 0 represents the “null else” decision
 
 20
 
-![image](assets/software-testing-015/image-019.jpeg)
+控制流图：节点1（行1）、节点2（行2）、节点3（行3）、节点4（行4）、节点5（行5..6）、节点6（行7）、节点7（行8）。边：1→2，2→3，2→7，3→4（T），3→5，4→6，5→6，6→2。
 
 <!-- page: 20 -->
 
@@ -365,7 +493,26 @@ Examining the control flow graph, two paths can be seen:
 
 21
 
-![image](assets/software-testing-015/image-020.jpeg)
+
+
+```java
+1  public static boolean seatsAvailable(int freeSeats,
+                                         int seatsRequired)
+2  {
+3      boolean rv=false;
+4      if ( (freeSeats>=0) && (seatsRequired>=1)
+                            && (seatsRequired<=freeSeats) )
+5          rv=true
+6      return rv;
+7  }
+```
+
+Figure 4.1: CFG for seatsAvailable()
+
+Node 1: Lines 1–4; Node 2: Line 5; Node 3: Lines 6, 7.
+Edges: 1 → 2 (a, T); 1 → 3 (b); 2 → 3 (c).
+
+
 
 <!-- page: 21 -->
 
@@ -380,7 +527,14 @@ This gives:
 
 22
 
-![image](assets/software-testing-015/image-021.jpeg)
+
+
+Figure 4.1: CFG for seatsAvailable()
+
+Node 1: Lines 1–4; Node 2: Line 5; Node 3: Lines 6, 7.
+Edges: 1 → 2 (a, T); 1 → 3 (b); 2 → 3 (c).
+
+
 
 <!-- page: 22 -->
 
@@ -400,9 +554,27 @@ Test Cases and Test Data - seatsAvailable
 
 23
 
-![image](assets/software-testing-015/image-022.jpeg)
 
-![image](assets/software-testing-015/image-023.jpeg)
+
+**Table 4.15: BC Tests for seatsAvailable()**
+
+| ID | Test Cases Covered | Inputs: freeSeats | Inputs: seatsRequired | Expected Output: return value |
+|---:|---|---:|---:|---|
+|30|a,c|50|25|true|
+|31|b|-50|25|false|
+
+
+
+
+
+**Table 4.22: Path Test Cases for seatsAvailable()**
+
+| Case | Nodes | Test |
+|---:|---|---:|
+|1|1,3|30|
+|2|1,2,3|31|
+
+
 
 <!-- page: 23 -->
 
@@ -414,9 +586,39 @@ Path Coverage does not explicitly evaluate the conditions in each decision.
 
 24
 
-![image](assets/software-testing-015/image-024.jpeg)
 
-![image](assets/software-testing-015/image-025.jpeg)
+
+**Table 4.20: MCC Test Cases for seatsAvailable()**
+
+| Case | freeSeats≥0 | seatsRequired≥1 | seatsRequired≤freeSeats | Test |
+|---:|---|---|---|---:|
+|1|T|T|T|36|
+|2|T|T|F|37|
+|3|T|F|T|38|
+|4|T|F|F| |
+|5|F|T|T| |
+|6|F|T|F|39|
+|7|F|F|T|40|
+|8|F|F|F|41|
+
+Rows 4 and 5 are shaded gray.
+
+
+
+
+
+**Table 4.21: MCC Tests for seatsAvailable()**
+
+| ID | Test Cases Covered | Inputs: freeSeats | Inputs: seatsRequired | Expected Output: return value |
+|---:|---:|---:|---:|---|
+|36|1|50|25|true|
+|37|2|50|75|false|
+|38|3|50|-25|false|
+|39|6|-50|25|false|
+|40|7|-50|-75|false|
+|41|8|-50|-25|false|
+
+
 
 <!-- page: 24 -->
 
@@ -424,7 +626,37 @@ Path Coverage 一 Program Grade
 
 25
 
-![image](assets/software-testing-015/image-026.jpeg)
+
+
+```java
+public static String Grade (int exam, int course) {
+    String result="null";
+    long average;
+    average = Math.round((exam+course)/2);
+    if ( (exam<0) || (exam>100) || (course<0) || (course>100))
+        result="Marks out of range";
+    else {
+        if ( (exam<50) || (course<50)) {
+            result="Fail";
+        }
+        else if (exam < 60) {
+            result="Pass,C";
+        }
+        else if ( average >= 70) {
+            result="Pass,A";
+        }
+        else {
+            result="Pass,B";
+        }
+    }
+    return result;
+}
+```
+
+Nodes 1–10. Edges:
+A: 1→2; B: 2→10; C: 1→3; D: 3→4; E: 4→10; F: 3→5; G: 5→6; H: 6→10; I: 5→7; J: 7→8; K: 8→10; L: 7→9; M: 9→10; N: 10→exit.
+
+
 
 <!-- page: 25 -->
 
@@ -434,9 +666,24 @@ Statement Coverage
 
 26
 
-![image](assets/software-testing-015/image-027.jpeg)
 
-![image](assets/software-testing-015/image-028.jpeg)
+
+| Test No. | Test Cases/Nodes Covered | Inputs exam | Inputs course | Expected Outputs Result |
+|---:|---|---:|---:|---|
+|1|1, 2, 10|-1|-1|Marks out of Range|
+|2|1, 3, 4, 10|40|50|Fail|
+|3|1, 3, 5, 6, 10|55|50|Pass, C|
+|4|1, 3, 5, 7, 8, 10|90|50|Pass, A|
+|5|1, 3, 5, 7, 9, 10|80|50|Pass, B|
+
+
+
+
+
+Nodes 1–10. Edges:
+A: 1→2; B: 2→10; C: 1→3; D: 3→4; E: 4→10; F: 3→5; G: 5→6; H: 6→10; I: 5→7; J: 7→8; K: 8→10; L: 7→9; M: 9→10; N: 10→exit.
+
+
 
 <!-- page: 26 -->
 
@@ -446,9 +693,24 @@ Decision(Branch) Coverage
 
 27
 
-![image](assets/software-testing-015/image-029.jpeg)
 
-![image](assets/software-testing-015/image-030.jpeg)
+
+Nodes 1–10. Edges:
+A: 1→2; B: 2→10; C: 1→3; D: 3→4; E: 4→10; F: 3→5; G: 5→6; H: 6→10; I: 5→7; J: 7→8; K: 8→10; L: 7→9; M: 9→10; N: 10→exit.
+
+
+
+
+
+| Test No. | Test Cases/Nodes Covered | Inputs exam | Inputs course | Expected Outputs Result |
+|---:|---|---:|---:|---|
+|1|A, B, N|-1|-1|Marks out of Range|
+|2|C, D, E, N|40|50|Fail|
+|3|C, F, G, H, N|55|50|Pass, C|
+|4|C, F, I, J, K|90|50|Pass, A|
+|5|C, F, I, L, M, N|80|50|Pass, B|
+
+
 
 <!-- page: 27 -->
 
@@ -462,9 +724,22 @@ Five paths :
 
 28
 
-![image](assets/software-testing-015/image-031.jpeg)
 
-![image](assets/software-testing-015/image-032.jpeg)
+
+Nodes 1–10. Edges:
+A: 1→2; B: 2→10; C: 1→3; D: 3→4; E: 4→10; F: 3→5; G: 5→6; H: 6→10; I: 5→7; J: 7→8; K: 8→10; L: 7→9; M: 9→10; N: 10→exit.
+
+
+
+
+
+1-2-10
+1-3-4-10
+1-3-5-6-10
+1-3-5-7-8-10
+1-3-5-7-9-10
+
+
 
 <!-- page: 28 -->
 
@@ -476,9 +751,24 @@ Path Coverage can achieve 100% statement coverage and 100% branch coverage.
 
 29
 
-![image](assets/software-testing-015/image-033.jpeg)
 
-![image](assets/software-testing-015/image-034.jpeg)
+
+Nodes 1–10. Edges:
+A: 1→2; B: 2→10; C: 1→3; D: 3→4; E: 4→10; F: 3→5; G: 5→6; H: 6→10; I: 5→7; J: 7→8; K: 8→10; L: 7→9; M: 9→10; N: 10→exit.
+
+
+
+
+
+| Test No. | Test Cases/Paths Covered | Inputs exam | Inputs course | Expected Outputs Result |
+|---:|---:|---:|---:|---|
+|1|1|-1|-1|Marks out of Range|
+|2|2|40|50|Fail|
+|3|3|55|50|Pass, C|
+|4|4|90|50|Pass, A|
+|5|5|80|50|Pass, B|
+
+
 
 <!-- page: 29 -->
 
@@ -779,7 +1069,13 @@ else nPosX -= 4;
 
 36
 
-![image](assets/software-testing-015/image-035.jpeg)
+
+
+Program Flow Graph
+
+Entry→1; 1→2 or 11; 2→3; 3→6 or 4; 4→5; 5→10; 6→7 or 8; 7→9; 8→9; 9→10; 10→1; 11 is the exit. Decision nodes: 1, 3, 6.
+
+
 
 <!-- page: 36 -->
 
@@ -841,7 +1137,21 @@ Node9 is the end of Node6,
 
 Node10 /Node3, Node 11/ Node 1
 
-![image](assets/software-testing-015/image-036.jpeg)
+
+
+Program Flow Graph → Control Flow Graph
+
+Program Flow Graph: Entry→1; 1→2 or 11; 2→3; 3→6 or 4; 4→5; 5→10; 6→7 or 8; 7→9; 8→9; 9→10; 10→1.
+
+Control Flow Graph nodes: 1; (2,3); (4,5); 6; 7; 8; 9; 10; 11. Edges: 1→(2,3), 1→11, (2,3)→6, (2,3)→(4,5), 6→7, 6→8, 7→9, 8→9, 9→10, (4,5)→10, 10→1.
+
+Nodes; Edges; 3 Decision Nodes 1,3,6; Regions.
+
+Node9 is the end of Node6, Node10 /Node3, Node 11/ Node 1.
+
+A region enclosed by edges and nodes(including outer region).
+
+
 
 <!-- page: 37 -->
 
@@ -911,7 +1221,15 @@ Step2: Calculate McCabe’s Cyclomatic complexity
 
 40
 
-![image](assets/software-testing-015/image-037.jpeg)
+
+
+Control flow graph: nodes 1, (2,3), (4,5), 6, 7, 8, 9, 10, 11. Edges: 1→(2,3), 1→11, (2,3)→6, (2,3)→(4,5), 6→7, 6→8, 7→9, 8→9, 9→10, (4,5)→10, 10→1.
+
+Four shaded regions: yellow inside 6–7–9–8; light green between (2,3)–6–8–9–10–(4,5); purple between 1–(2,3)–(4,5)–10; gray outer region.
+
+V(G)=R=4; V(G)=E-N+2=11-9+2=4; V(G)=P+1=3+1=4.
+
+
 
 <!-- page: 40 -->
 
@@ -949,7 +1267,17 @@ branches in the program at least once.
 
 41
 
-![image](assets/software-testing-015/image-038.jpeg)
+
+
+Four independent basis paths, illustrated using colored arrows:
+- Path 1: 1-11 (purple)
+- Path 2: 1-2-3-4-5-10-1-11 (cyan)
+- Path 3: 1-2-3-6-8-9-10-1-11 (green)
+- Path 4: 1-2-3-6-7-9-10-1-11 (red arrows).
+
+To traverse the above path is to execute all statements and all the branches in the program at least once.
+
+
 
 <!-- page: 41 -->
 

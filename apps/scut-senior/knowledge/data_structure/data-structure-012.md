@@ -154,14 +154,42 @@ Draw the Huffman coding tree and give the Huffman code for each letters. What is
 
 7. Please insert  8，55，17 into  the  following  2-3 tree. Inserting a key, draw a picture for the resulted 2-3 tree.  Thus  you should draw 3 pictures.  (10 scores)
 
-![formula-object](assets/data-structure-012/image-005.png)
+
+
+树结构（节点内按从左到右记录键）：
+
+- 根节点：[45]。
+  - 左子节点：[24]。
+    - 左叶子：[3,12]。
+    - 右叶子：[30,37]。
+  - 右子节点：[53,80]。
+    - 左叶子：[50]。
+    - 中叶子：[61,70]。
+    - 右叶子：[99]。
+
+
 
 8.  List the order in which the edges of the  following  graph are visited when running Prim's minimum-cost spanning tree algorithm starting at vertex a. Show the final MST. (5  scores).
 
-![image](assets/data-structure-012/image-006.jpeg)
+
+
+无向带权图：V={a,b,c,d,e}。边及权值：
+| 边 | 权值 |
+|---|---:|
+| a-b | 2 |
+| a-c | 5 |
+| a-e | 3 |
+| b-c | 6 |
+| b-d | 4 |
+| b-e | 10 |
+| c-d | 2 |
+| c-e | 1 |
+| d-e | 6 |
+
+
 
 9.  Assume a disk drive is configured as follows. The total storage is approximately 1.5G divided among 15 surfaces. Each surface has 512 tracks; there are 256 sectors/track, 1024 byte/sector, and 32 sectors/cluster. The disk turns at  5400rmp (11.1 ms/r). The track-to-track seek time is 20 ms, and the average seek time is  50 ms. Now how  long  does it take to read all of the data in a 640 KB file on the disk? Assume that the file’s clusters are spread randomly across the disk. A seek must be performed each time the I/O reader moves to a new track. Show your calculations. (The process of your solution is required!!!)    (10  scores)
 
 10.  Write a program to visit all of the nodes of a Binary Tree in breadth-first search (BFS) order. E.g. the follow Tree, the traversal result is ABCDEFG.  (8  scores)
 
-![formula-object](assets/data-structure-012/image-007.png)
+二叉树：`A(B(D,E), C(F,G))`。根A，左子B、右子C；B的左右孩子D、E；C的左右孩子F、G。D、E、F、G均为叶结点。

@@ -30,11 +30,11 @@ JLHu@scut.edu.cn
 
 2
 
-![image](assets/signals-and-communication-005/image-001.jpeg)
+古代传讯设施例图：砖石高台建筑，顶部有楼阁，可用于远距离瞭望与烽火传讯的历史背景。
 
-![image](assets/signals-and-communication-005/image-002.jpeg)
+古代长城及沿山脊分布的烽火台/敌楼遗址照片。
 
-![image](assets/signals-and-communication-005/image-003.jpeg)
+战国时期地理示意图：秦、韩、魏、赵、燕、齐、楚、中山及北方匈奴，黄河、淮水等河流与各国长城所在区域；地图标有咸阳、函谷关、武关、邯郸、长平、大梁、临淄、寿春等地点。蜿蜒城垣表示各国长城。
 
 <!-- page: 3 -->
 
@@ -52,11 +52,11 @@ JLHu@scut.edu.cn
 
 传统通信的形式（2）
 
-![image](assets/signals-and-communication-005/image-004.jpeg)
+古代通信方式：画中骑马奔跑的信使，示意驿站、骑马传递消息。
 
-![image](assets/signals-and-communication-005/image-005.jpeg)
+古代通信设施：长城山地敌楼与城墙的照片。
 
-![image](assets/signals-and-communication-005/image-006.jpeg)
+烽火通信实例：长城烽火台冒出白烟，示意通过可见烟讯进行远距离传递。
 
 <!-- page: 4 -->
 
@@ -70,13 +70,13 @@ JLHu@scut.edu.cn
 
 现代通信的形式
 
-![image](assets/signals-and-communication-005/image-007.jpeg)
+电磁通信实例：带伸缩天线的便携电视，正在接收并显示体育节目；按键频道切换、音量、菜单等。
 
-![image](assets/signals-and-communication-005/image-008.jpeg)
+现代通信示例：绕地轨道通信卫星。
 
-![image](assets/signals-and-communication-005/image-009.jpeg)
+计算机网络通信示意：世界各地多台计算机通过网络互联。
 
-![image](assets/signals-and-communication-005/image-010.jpeg)
+移动通信与网络应用示意：智能手机、人际消息与媒体通过网络联通。
 
 <!-- page: 5 -->
 
@@ -100,7 +100,7 @@ JLHu@scut.edu.cn
 
 数字通信系统的基本概念、原理和方法
 
-![image](assets/signals-and-communication-005/image-011.jpeg)
+通信基础
 
 <!-- page: 7 -->
 
@@ -167,9 +167,9 @@ JLHu@scut.edu.cn
 
 10
 
-![image](assets/signals-and-communication-005/image-012.jpeg)
+古代通信方式：骑马信使或驿传传递消息。
 
-![image](assets/signals-and-communication-005/image-013.jpeg)
+古代纸张制作和书面通信示意：纤维原料处理、抄纸和晾晒纸张等。
 
 <!-- page: 11 -->
 
@@ -184,11 +184,11 @@ http://open.163.com/special/Khan/theory.html
 
 11
 
-![image](assets/signals-and-communication-005/image-014.jpeg)
+古代通信背景：沿群山蜿蜒的长城及沿线烽火台。
 
-![image](assets/signals-and-communication-005/image-015.jpeg)
+烽火传讯示例：长城烽火台释放黑烟。
 
-![image](assets/signals-and-communication-005/image-016.jpeg)
+秦与战国六国地理位置示意：秦（咸阳）、赵（邯郸）、燕（蓟/北京）、齐（临淄）、魏（大梁/开封）、韩（郑/新郑）、楚（寿春/寿县、郢/荆州），并标有长平（高平西北）、武关（丹凤东南）、黄河、淮水、江水和长城线。
 
 <!-- page: 12 -->
 
@@ -255,11 +255,11 @@ p 信息：信息是消息的内涵，消息是信息的
 
 14
 
-![image](assets/signals-and-communication-005/image-017.jpeg)
+消息
 
-![image](assets/signals-and-communication-005/image-018.jpeg)
+信号
 
-![image](assets/signals-and-communication-005/image-019.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -279,7 +279,7 @@ p 信息：信息是消息的内涵，消息是信息的
 
 15
 
-![image](assets/signals-and-communication-005/image-020.jpeg)
+
 
 <!-- page: 16 -->
 
@@ -291,7 +291,11 @@ p 信息：信息是消息的内涵，消息是信息的
 
 16
 
-![image](assets/signals-and-communication-005/image-021.jpeg)
+![image](../_visuals/15e252467578dcc5336260558310a7c805c6f88962adff0fdb928ae6e2e5b0e7.jpg)
+
+(a) 时间连续的模拟信号：纵轴 $f(t)$、横轴 $t$、原点 $O$，连续曲线。 (b) 时间离散的模拟信号：纵轴 $f(nT)$、横轴 $t$、原点 $O$，具有离散采样竖线，虚线连接各采样高度。
+
+
 
 <!-- page: 17 -->
 
@@ -305,7 +309,7 @@ p 信息：信息是消息的内涵，消息是信息的
 
 17
 
-![image](assets/signals-and-communication-005/image-022.jpeg)
+横轴 $t$，纵轴 $f(nT)$，原点 $O$。数字信号码元从左至右：1、0、0、1、1、0、1、1、1、0、0、1；1为高电平，0为零电平，连续1为同一持续高电平。
 
 <!-- page: 18 -->
 
@@ -360,7 +364,7 @@ p 信息：信息是消息的内涵，消息是信息的
 
 一语。
 
-![image](assets/signals-and-communication-005/image-023.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -395,9 +399,9 @@ Graham)发明了电话。至今美国波士
 
 —电话的专利。
 
-![image](assets/signals-and-communication-005/image-024.jpeg)
 
-![image](assets/signals-and-communication-005/image-025.jpeg)
+
+
 
 <!-- page: 22 -->
 
@@ -424,7 +428,7 @@ Graham)发明了电话。至今美国波士
 
 反射镜。
 
-![image](assets/signals-and-communication-005/image-026.jpeg)
+
 
 <!-- page: 23 -->
 
@@ -451,7 +455,7 @@ Graham)发明了电话。至今美国波士
 
 波发生器，铃声立即中止。
 
-![image](assets/signals-and-communication-005/image-027.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -463,7 +467,7 @@ Graham)发明了电话。至今美国波士
 
 电通信取得成功，通信距离为14公里。
 
-![image](assets/signals-and-communication-005/image-028.jpeg)
+Guglielmo Marconi（标向人物）；Spark discharge oscillator（火花放电振荡器，标向左侧设备）；To Antenna（通向天线，标向右侧输出端）。
 
 <!-- page: 25 -->
 
@@ -483,9 +487,24 @@ Graham)发明了电话。至今美国波士
 •
 1906年,福雷斯特发明了真空三极管放大器。
 
-![image](assets/signals-and-communication-005/image-029.jpeg)
 
-![image](assets/signals-and-communication-005/image-030.jpeg)
+
+
+
+早期广播场景历史照片：两位女性在带喇叭的早期无线电设备旁。可辨英文片段（省略号表示无法可靠辨读）：
+- “In 1906, U.S. citizen … in New York …”
+- “establish in the world the first broadcast stand.”
+- “In the Christmas festival night … this year.”
+- “His broadcast stands to broadcast the …”
+- “a song with a violin concerto.”
+- “This is the first radio broadcast of history …”
+- “The real radio broadcast is a beginning in 1920 …”
+- “… the United States”
+- “… the KDKA broadcasting station that … broadcast mark.”
+
+[底部其余文字低清且部分被遮挡，不能逐字转录。]
+
+
 
 <!-- page: 26 -->
 
@@ -497,7 +516,7 @@ Graham)发明了电话。至今美国波士
 •
 上第一台有实用价值的电视机。
 
-![image](assets/signals-and-communication-005/image-031.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -506,7 +525,7 @@ Graham)发明了电话。至今美国波士
 •
 1935年，英国的沃森.瓦特研制成功了世界上第一部雷达。
 
-![image](assets/signals-and-communication-005/image-032.jpeg)
+
 
 <!-- page: 28 -->
 
@@ -639,7 +658,7 @@ Graham)发明了电话。至今美国波士
 
 35
 
-![image](assets/signals-and-communication-005/image-033.jpeg)
+通信系统基本模型：信息源 → 发送设备 → 信道 → 接收设备 → 受信者；噪声源向上作用于信道。前二者位于发送端，后两者位于接收端。
 
 <!-- page: 36 -->
 
@@ -650,7 +669,7 @@ Graham)发明了电话。至今美国波士
 
 36
 
-![image](assets/signals-and-communication-005/image-034.jpeg)
+数字通信系统模块：信源 → 信源编码器 → 信道编码器 → 调制器 → 信道 → 解调器 → 信道解码器 → 信源译码器 → 信宿。噪声源进入信道。
 
 <!-- page: 37 -->
 
@@ -712,7 +731,11 @@ Graham)发明了电话。至今美国波士
 
 40
 
-![image](assets/signals-and-communication-005/image-035.jpeg)
+![image](../_visuals/f0b2d1ff0f88bffbfdacb6b25ceafbf9af08b873d18d0fda5b4c65f82e83406e.jpg)
+
+四幅信号曲线分别为 $s_1(t),s_2(t),s_3(t),s_4(t)$，横轴以原点0至 $T_S$ 为一符号周期，右端点有竖虚线。四个振荡信号的频率相同、起始相位不同。
+
+
 
 <!-- page: 41 -->
 
@@ -724,7 +747,11 @@ Graham)发明了电话。至今美国波士
 
 41
 
-![image](assets/signals-and-communication-005/image-036.jpeg)
+![image](../_visuals/d96eb3c40f6ba9a3e51ec471fd219e04b883fa170bbef1dd6544b48349372beb.jpg)
+
+左图窄而高的包络，顶端及底端可见高频扰动；右图宽而低的隆起包络，叠加明显噪声。原图两幅小图无文字标记。
+
+
 
 <!-- page: 42 -->
 
@@ -737,7 +764,11 @@ Graham)发明了电话。至今美国波士
 
 42
 
-![image](assets/signals-and-communication-005/image-037.jpeg)
+![image](../_visuals/482abdfeca2218263c770ab89b4cec6b518f8e100b545a6e82b89982e26cc42f.jpg)
+
+(a) 原信号 $s_1(t)$；(b) 接收信号 $r(t)$；(c) 再生信号 $s_{1r}(t)$。各图横轴为 $t$，末端竖虚线为 $T_S$，原点0。接收信号振幅较低且叠加明显噪声，再生信号恢复原正弦波形。
+
+
 
 <!-- page: 43 -->
 
@@ -753,7 +784,11 @@ Graham)发明了电话。至今美国波士
 
 43
 
-![image](assets/signals-and-communication-005/image-038.jpeg)
+![必要图示](../_visuals/6c2c6c4802b2cb54c8788d8732724e37a2701a20142fcbed2ce2f671b6673801.png)
+
+四路数字脉冲时分复用示意：左侧四路在各自标记的时间段 $T$ 内分别呈现不同高低电平码元，右边按四个 $T/4$ 区间串联压缩；虚线标明原四路波形与复用后时段之间的对应。保留完整波形和映射。
+
+
 
 <!-- page: 44 -->
 

@@ -118,7 +118,15 @@ z = f ['(x, y), (x, y)]
 2024/3/7
 5 / 23
 
-![image](assets/engineering-mathematical-analysis-2-006/image-001.png)
+
+
+## 网络图
+网络图原则：图中可见中间变量$u,v$，两条不同颜色的依赖链分别对应$x,y$的偏导计算：
+$$\frac{\partial z}{\partial x}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial x}+\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial x}$$
+$$\frac{\partial z}{\partial y}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial y}+\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial y}.$$
+（黑色背景中的其他节点与两个对话框内文字不可辨认；公式明确表达完整两条链式法则。）
+
+
 
 <!-- page: 6 -->
 
@@ -155,7 +163,29 @@ x ), f 有连续偏导，求@z
 2024/3/7
 6 / 23
 
-![image](assets/engineering-mathematical-analysis-2-006/image-002.png)
+
+
+## 例1
+设$z=\ln(u^2+v)$，而$u=e^{x+y^2},v=x^2+y$。求$\frac{\partial z}{\partial x},\frac{\partial z}{\partial y}$。
+手写代入：$z=\ln(e^{2(x+y^2)}+x^2+y)$。
+解：
+$$\frac{\partial z}{\partial x}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial x}+\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial x}=\frac{2u}{u^2+v}e^{x+y^2}+\frac1{u^2+v}(2x)$$
+$$\frac{\partial z}{\partial y}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial y}+\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial y}=\frac{2u}{u^2+v}e^{x+y^2}(2y)+\frac1{u^2+v}(1).$$
+
+## 例2
+设$u=e^{x^2+y^2+z^2}$，而$z=x^2\sin y$。求$\frac{\partial u}{\partial x},\frac{\partial u}{\partial y}$。
+解（$u$可直接依赖$x,y$及通过$z$间接依赖$x,y$）：
+$$\frac{\partial u}{\partial x}=u'_1\cdot1+u'_2\cdot0+u'_3\frac{\partial z}{\partial x}=e^{x^2+y^2+z^2}(2x)+e^{x^2+y^2+z^2}(2z)\cdot2x\sin y$$
+$$\frac{\partial u}{\partial y}=u'_2\cdot1+u'_3\frac{\partial z}{\partial y}=e^{x^2+y^2+z^2}(2y)+e^{x^2+y^2+z^2}(2z)\cdot x^2\cos y.$$
+
+## 例3
+设$z=f(xy,\frac yx)$，$f$有连续偏导，求$\frac{\partial z}{\partial x},\frac{\partial z}{\partial y}$。
+令$u=xy,v=y/x$，网络图为$z$连接$u,v$，各自再连接$x,y$。
+解：
+$$\frac{\partial z}{\partial x}=f'_1\frac{\partial(xy)}{\partial x}+f'_2\frac{\partial(y/x)}{\partial x}=f'_1y+f'_2(-\frac{y}{x^2})$$
+$$\frac{\partial z}{\partial y}=f'_1\frac{\partial(xy)}{\partial y}+f'_2\frac{\partial(y/x)}{\partial y}=f'_1x+f'_2(\frac1x).$$
+
+
 
 <!-- page: 7 -->
 
@@ -527,7 +557,21 @@ x ), 求@2z
 2024/3/7
 15 / 23
 
-![image](assets/engineering-mathematical-analysis-2-006/image-003.png)
+
+
+例：设$z=f(x^2+y^2,\frac yx)$，求$\frac{\partial^2 z}{\partial x^2},\frac{\partial^2 z}{\partial x\partial y},\frac{\partial^2 z}{\partial y^2}$。
+解：
+$$\frac{\partial z}{\partial x}=f'_1\cdot2x+f'_2(-\frac y{x^2}),\quad\frac{\partial z}{\partial y}=f'_1\cdot2y+f'_2\frac1x.$$
+手写：
+$$\frac{\partial^2z}{\partial x^2}=\frac{\partial f'_1}{\partial x}\cdot2x+f'_1\cdot2x+\frac{\partial f'_2}{\partial x}(-\frac y{x^2})+f'_2\frac{2y}{x^3}$$
+$$=(f''_{11}\cdot2x+f''_{21}(-\frac y{x^2}))2x+f'_1\cdot2x+(f''_{12}\cdot2x+f''_{22}(-\frac y{x^2}))(-\frac y{x^2})+f'_2\frac{2y}{x^3}.$$
+$$\frac{\partial^2z}{\partial x\partial y}=\frac{\partial f'_1}{\partial x}\cdot2y+\frac{\partial f'_2}{\partial x}\frac1x+f'_2\frac{-1}{x^2}$$
+$$=(f''_{11}\cdot2x+f''_{21}(-\frac y{x^2}))2y+(f''_{12}\cdot2x+f''_{22}(-\frac y{x^2}))\frac1x+f'_2\frac{-1}{x}.$$
+$$\frac{\partial^2z}{\partial y^2}=\frac{\partial f'_1}{\partial y}\cdot2y+f'_1\cdot2+\frac{\partial f'_2}{\partial y}\frac1x$$
+$$=(f''_{11}\cdot2y+f''_{21}\frac1x)2y+f'_1\cdot2+(f''_{12}\cdot2y+f''_{22}\frac1x)\frac1x.$$
+注：原手写中第一组$f'_1\cdot2x$应为$f'_1\cdot2$；混合偏导展开末项原图写$-f'_2/x$，按上一行应为$-f'_2/x^2$。
+
+
 
 <!-- page: 16 -->
 
@@ -638,7 +682,15 @@ x2 + y2 )
 2024/3/7
 20 / 23
 
-![image](assets/engineering-mathematical-analysis-2-006/image-004.png)
+
+
+例：设$z=f(u,x,y),u=xe^y$，其中$f$有二阶连续偏导数，求$\frac{\partial^2z}{\partial x\partial y}$。
+解：
+$$\frac{\partial z}{\partial y}=f'_1(xe^y)+f'_2\cdot0+f'_3\cdot1=f'_1(xe^y)+f'_3$$
+$$\frac{\partial^2z}{\partial x\partial y}=\frac{\partial f'_1}{\partial x}(xe^y)+f'_1e^y+\frac{\partial f'_3}{\partial x}$$
+$$=(f''_{11}e^y+f''_{21}\cdot1+f''_{31}\cdot0)(xe^y)+f'_1e^y+(f''_{13}e^y+f''_{23}\cdot1+f''_{33}\cdot0).$$
+
+
 
 <!-- page: 21 -->
 

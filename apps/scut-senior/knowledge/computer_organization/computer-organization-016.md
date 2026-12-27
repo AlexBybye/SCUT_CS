@@ -150,7 +150,12 @@ C  SUB  r3=r1,r4    D  add  r5=r3,r7
 
 已知cache存储周期40ns，主存存储周期200ns，cache/主存系统平均访问时间为50ns，求cache的命中率是多少？
 
-![image](assets/computer-organization-016/image-001.png)
+
+
+$$h t_c+(1-h)t_m=t_a$$
+$$h=\frac{t_a-t_m}{t_c-t_m}=\frac{50-200}{40-200}=93.75\%$$
+
+
 
 六、分析题（12分）
 
@@ -174,6 +179,14 @@ C  SUB  r3=r1,r4    D  add  r5=r3,r7
 
 ⑤    画出微程序控制器结构图。
 
-![image](assets/computer-organization-016/image-002.png)
+
+
+图1：取指令→P(1)按操作码选择。
+- MOV(00)：$r_s\to r_d$，结束。
+- ADD(01)：$r_s+r_d\to r_d$，结束。
+- COM(10)：$\overline{r_s}\to r_d$，结束。
+- ADD(11)：$R_2+R_1\to R_2$；$R_2+R_3\to R_2$；检验P(2)，若Cy=1直接结束，若Cy=0则执行$R_2-R_1\to R_2$后结束。
+
+
 
 解：参考解题指南第78—79页第10题

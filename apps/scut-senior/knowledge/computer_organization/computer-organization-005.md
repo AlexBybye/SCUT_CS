@@ -108,7 +108,11 @@ B. 01010101
 
 《计算机组成原理与体系结构》试卷 第 1 页 共 7 页
 
-![image](assets/computer-organization-005/image-001.png)
+![image](../_visuals/23659d1209c5a150ea6447a881d599db045b9f0ea14581015609eb76f10fab36.png)
+
+模型计算机数据通路：ALU、DA1/DA2、AR、MEM（A7-A0、D7-D0）、通用寄存器R0–R3、PC、IR、指令译码器、微控器。控制信号包括ALU-B、B-DA1、B-DA2、B-AR、M-W、M-R、B-R0～B-R3、R0-B～R3-B、B-PC、PC-B、PC+1、B-IR、J1。连线和低有效控制以图为准。
+
+
 
 <!-- page: 2 -->
 
@@ -204,7 +208,11 @@ D. 用垂直微指令编写的微程序，微指令字长较长且微程序也�
 
 《计算机组成原理与体系结构》试卷 第 2 页 共 7 页
 
-![image](assets/computer-organization-005/image-002.png)
+![image](../_visuals/23659d1209c5a150ea6447a881d599db045b9f0ea14581015609eb76f10fab36.png)
+
+模型计算机数据通路：ALU、DA1/DA2、AR、MEM（A7-A0、D7-D0）、通用寄存器R0–R3、PC、IR、指令译码器、微控器。控制信号包括ALU-B、B-DA1、B-DA2、B-AR、M-W、M-R、B-R0～B-R3、R0-B～R3-B、B-PC、PC-B、PC+1、B-IR、J1。连线和低有效控制以图为准。
+
+
 
 <!-- page: 3 -->
 
@@ -296,7 +304,11 @@ D. 多指令多数据流
 
 《计算机组成原理与体系结构》试卷 第 3 页 共 7 页
 
-![image](assets/computer-organization-005/image-003.png)
+![image](../_visuals/23659d1209c5a150ea6447a881d599db045b9f0ea14581015609eb76f10fab36.png)
+
+模型计算机数据通路：ALU、DA1/DA2、AR、MEM（A7-A0、D7-D0）、通用寄存器R0–R3、PC、IR、指令译码器、微控器。控制信号包括ALU-B、B-DA1、B-DA2、B-AR、M-W、M-R、B-R0～B-R3、R0-B～R3-B、B-PC、PC-B、PC+1、B-IR、J1。连线和低有效控制以图为准。
+
+
 
 <!-- page: 4 -->
 
@@ -354,7 +366,11 @@ D. 多指令多数据流
 
 《计算机组成原理与体系结构》试卷 第 4 页 共 7 页
 
-![image](assets/computer-organization-005/image-004.png)
+![image](../_visuals/23659d1209c5a150ea6447a881d599db045b9f0ea14581015609eb76f10fab36.png)
+
+模型计算机数据通路：ALU、DA1/DA2、AR、MEM（A7-A0、D7-D0）、通用寄存器R0–R3、PC、IR、指令译码器、微控器。控制信号包括ALU-B、B-DA1、B-DA2、B-AR、M-W、M-R、B-R0～B-R3、R0-B～R3-B、B-PC、PC-B、PC+1、B-IR、J1。连线和低有效控制以图为准。
+
+
 
 <!-- page: 5 -->
 
@@ -380,7 +396,11 @@ D. 多指令多数据流
 
 《计算机组成原理与体系结构》试卷 第 5 页 共 7 页
 
-![image](assets/computer-organization-005/image-005.png)
+![image](../_visuals/23659d1209c5a150ea6447a881d599db045b9f0ea14581015609eb76f10fab36.png)
+
+模型计算机数据通路：ALU、DA1/DA2、AR、MEM（A7-A0、D7-D0）、通用寄存器R0–R3、PC、IR、指令译码器、微控器。控制信号包括ALU-B、B-DA1、B-DA2、B-AR、M-W、M-R、B-R0～B-R3、R0-B～R3-B、B-PC、PC-B、PC+1、B-IR、J1。连线和低有效控制以图为准。
+
+
 
 <!-- page: 6 -->
 
@@ -453,10 +473,18 @@ D. 多指令多数据流
 
 《计算机组成原理与体系结构》试卷 第 6 页 共 7 页
 
-![image](assets/computer-organization-005/image-006.png)
+![image](../_visuals/23659d1209c5a150ea6447a881d599db045b9f0ea14581015609eb76f10fab36.png)
+
+模型计算机数据通路：ALU、DA1/DA2、AR、MEM（A7-A0、D7-D0）、通用寄存器R0–R3、PC、IR、指令译码器、微控器。控制信号包括ALU-B、B-DA1、B-DA2、B-AR、M-W、M-R、B-R0～B-R3、R0-B～R3-B、B-PC、PC-B、PC+1、B-IR、J1。连线和低有效控制以图为准。
+
+
 
 <!-- page: 7 -->
 
 《计算机组成原理与体系结构》试卷 第 7 页 共 7 页
 
-![image](assets/computer-organization-005/image-007.png)
+![image](../_visuals/23659d1209c5a150ea6447a881d599db045b9f0ea14581015609eb76f10fab36.png)
+
+模型计算机数据通路：ALU、DA1/DA2、AR、MEM（A7-A0、D7-D0）、通用寄存器R0–R3、PC、IR、指令译码器、微控器。控制信号包括ALU-B、B-DA1、B-DA2、B-AR、M-W、M-R、B-R0～B-R3、R0-B～R3-B、B-PC、PC-B、PC+1、B-IR、J1。连线和低有效控制以图为准。
+
+

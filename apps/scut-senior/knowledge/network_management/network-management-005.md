@@ -32,7 +32,7 @@ locator_type: none
 
 构建如下图1或类似的IPv6网络环境，配置好IPv6地址、路由（可以是静态路由或动态路由），使网络互通，构建网络管理实验环境。可使用实验室的交换机或路由器，或使用华为eNSP网络模拟器构建实验环境。
 
-![formula-object](assets/network-management-005/image-001.png)
+PC11、PC12、PC13 分别连接交换机 S1；S1 — R1(F0/0)；R1(F0/1) — R2(F0/1)；R2(F0/0) — S2；交换机 S2 分别连接 PC21、PC22、PC23。
 
 图1  路由器互联
 
@@ -167,7 +167,7 @@ locator_type: none
 
 构建如下图2或类似的其他网络，配置好IP地址、路由（可以是静态路由或动态路由），使网络互通，构建网络管理实验环境。
 
-![image](assets/network-management-005/image-002.png)
+上层：NE1 — NE2 — NE3（橙色链路）。下层：PC5 — AR1 — AR2 — AR3 — PC6。纵向链路：NE1 — AR1，NE2 — AR2，NE3 — AR3。
 
 图2  路由器互联
 

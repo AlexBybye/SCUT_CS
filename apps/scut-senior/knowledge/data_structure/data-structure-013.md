@@ -81,11 +81,19 @@ locator_type: none
 
 (9) In the following four Binary Trees, is not a complete Binary Tree.  (     )
 
-![image](assets/data-structure-013/image-005.png)
+
+
+四个二叉树形状选项（用N代表结点，∅代表空孩子，省略叶结点的两空子树）：
+- a：`N(N(N,N), N(N,N))`（根有两个孩子，两孩子各有左右叶子）。
+- b：`N(N(N,N), N)`（根的左孩子有两个叶子，右孩子为叶子）。
+- c：`N(N(N,N), N(∅,N))`（左孩子有两个叶子，右孩子仅有右孩子）。
+- d：`N(N(N,∅), N)`（左孩子仅有左孩子，右孩子为叶子）。
+
+
 
 (10) For the following graph, one of results of breadth-first traversal is: (   )
 
-![image](assets/data-structure-013/image-006.png)
+无向图：V={a,b,c,d,e,f,g,h,i}，E={(a,b),(a,c),(a,i),(b,d),(b,i),(c,g),(d,e),(g,i),(g,h),(h,f)}。
 
 (A)  acbdieghf      (B)  abcideghf      (C)  abcdefghi        (D)  abcidgehf
 1. A certain binary tree has the preorder enumeration as  ABCEDFGHIJ  and the inorder enumeration as  CEBFDAHGJI. Try to draw the binary tree and give the postorder enumeration. (The process of your solution is required!!!)  (7  scores)
@@ -111,7 +119,20 @@ Draw the Huffman coding tree and give the Huffman code for each letters. What is
 
 6. Please insert  8，55，17 into  the  following  2-3 tree. Inserting a key, draw a picture for the resulted 2-3 tree.  Thus  you should draw 3 pictures.  (10 scores)
 
-![formula-object](assets/data-structure-013/image-011.png)
+
+
+树结构（节点内按从左到右记录键）：
+
+- 根节点：[45]。
+  - 左子节点：[24]。
+    - 左叶子：[3,12]。
+    - 右叶子：[30,37]。
+  - 右子节点：[53,80]。
+    - 左叶子：[50]。
+    - 中叶子：[61,70]。
+    - 右叶子：[99]。
+
+
 
 7.  List the detail processes in which the edges of the graph are visited when running Kruskal’s MST algorithm.  (5  scores)
 
@@ -169,4 +190,4 @@ Count = NULL;
 
 10.  Write a program to visit all of the nodes of a Binary Tree in breadth-first search (BFS) order. E.g. the follow Tree, the traversal result is ABCDEFG.  (8  scores)
 
-![formula-object](assets/data-structure-013/image-012.png)
+二叉树：`A(B(D,E), C(F,G))`。根A，左子B、右子C；B的左右孩子D、E；C的左右孩子F、G。D、E、F、G均为叶结点。

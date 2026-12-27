@@ -10,4 +10,12 @@ locator_type: none
 
 # 分片
 
-![page-001.png](assets/computer-networks-248/page-001.png)
+
+
+- TCP首部20字节
+- UDP首部8字节
+- DF：don't fragment
+- MF：more fragment
+- 片偏移字段，单位为8字节
+
+

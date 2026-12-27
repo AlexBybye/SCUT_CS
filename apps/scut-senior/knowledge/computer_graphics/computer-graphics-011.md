@@ -36,7 +36,7 @@ Email: chhxian@scut.edu.cn
 
 课程QQ群（见二维码）
 
-![image](assets/computer-graphics-011/image-001.png)
+课程 QQ 群：2025计算机图形学@SCUT；群号：134660465。
 
 <!-- page: 3 -->
 
@@ -64,19 +64,23 @@ surfaces (参数曲线曲面)
 
 4
 
-![image](assets/computer-graphics-011/image-002.jpeg)
+参数曲线与曲面示例：红色光滑环面位于浅红色线框控制结构内，呈圆形外轮廓和圆滑的中心孔。
 
-![image](assets/computer-graphics-011/image-003.jpeg)
+参数曲面示例：控制框架内的红色环面向外扩张，整体轮廓近似圆角方形，中心孔轮廓也发生变形。
 
-![image](assets/computer-graphics-011/image-004.jpeg)
+参数曲面示例：相同范围的线框控制结构内部呈现整体变小的红色环面，仍具有连续光滑的曲面及中心孔。
 
-![image](assets/computer-graphics-011/image-005.jpeg)
+复杂曲面示例：双人物雕像的曲面由多个不同颜色的相连表面区域表示，整体呈现人物衣褶、肢体和底座形状。
 
-![image](assets/computer-graphics-011/image-006.jpeg)
+同一双人物雕像的粗三角形网格示意：紫色表面由较少且面积较大的三角面构成，轮廓有较明显的棱角，下部人物间保留开孔。
 
-![image](assets/computer-graphics-011/image-007.jpeg)
+同一双人物雕像采用进一步细化的三角形网格表示：三角面数量增加，头部和躯干的轮廓与细节比粗网格更清晰，下部开孔仍保留。
 
-![image](assets/computer-graphics-011/image-008.jpeg)
+![image](../_visuals/e1c186440e02483dcf25e43795df01c74d5b361da06dec48c132f68b5132708a.jpg)
+
+网格表示（Meshes）：紫色双人雕塑及底座的三角形网格，曲面由大量相邻小三角面片近似。
+
+
 
 <!-- page: 5 -->
 
@@ -94,9 +98,9 @@ Agenda
 
 5
 
-![image](assets/computer-graphics-011/image-009.jpeg)
+参数曲线与曲面应用示例：直升机的流线形机身及外部曲面设计。
 
-![image](assets/computer-graphics-011/image-010.jpeg)
+参数曲线与曲面应用示例：公路的平滑弯曲路线及车道曲线。
 
 <!-- page: 6 -->
 
@@ -114,7 +118,7 @@ surfaces
 
 6
 
-![image](assets/computer-graphics-011/image-011.png)
+参数曲线表示示例：五个蓝色方形控制点由紫色直线依次相连构成闭合控制多边形；绿色闭合平滑曲线位于其内部，在右侧控制点处相接。
 
 <!-- page: 7 -->
 
@@ -231,7 +235,14 @@ P
 
 8
 
-![image](assets/computer-graphics-011/image-012.png)
+
+
+直线段参数表示的几何意义：三维坐标系 $Oxyz$ 中，线段两端为 $P_0$ 和 $P_1$，中间点为 $R(t)$。参数域为一维区间 $t\in[0,1]$，对应关系：
+- $0\mapsto P_0=R(0)$
+- $t\mapsto R(t)=(1-t)P_0+tP_1$
+- $1\mapsto P_1=R(1)$
+
+
 
 <!-- page: 9 -->
 
@@ -336,7 +347,11 @@ R(0,0)、R(1,0)、R(1,0) and R(0,1)
 
 10
 
-![image](assets/computer-graphics-011/image-013.png)
+![image](../_visuals/58277e292fb4b84024c0dd24921bd99d7ed0c6d4f379fa5eda12ac124139e634.png)
+
+双线性插值几何示意（原图附有 b. 标记）：底部参数平面为 $U$（row）与 $V$（col），垂直方向为 value；四角函数值标为 $f(x_0,y_0)$、$f(x_0,y_1)$、$f(x_1,y_0)$、$f(x_1,y_1)$。两处边缘插值分别标记 $Z1$、$Z2$，内部插值标记 $Z$。
+
+
 
 <!-- page: 11 -->
 
@@ -346,7 +361,19 @@ Bilinear quadrilateral patch(双线性四边形曲面片)
 
 11
 
-![image](assets/computer-graphics-011/image-014.png)
+
+
+双线性四边形曲面片（Bilinear quadrilateral patch）：在三维坐标系 $Oxyz$ 中，参数域四角及内部点的对应关系为：
+| 参数域 | 曲面片 |
+|---|---|
+| $(0,0)$ | $P_0$ |
+| $(1,0)$ | $P_1$ |
+| $(1,1)$ | $P_2$ |
+| $(0,1)$ | $P_3$ |
+| $(u,v)$ | $R(u,v)$ |
+其中 $u,v\in[0,1]$，$u$ 向右、$v$ 向上。$R(u,v)=(1-u)(1-v)P_0+u(1-v)P_1+uvP_2+(1-u)vP_3$。
+
+
 
 <!-- page: 12 -->
 
@@ -396,7 +423,7 @@ polynomials]
 
 12
 
-![image](assets/computer-graphics-011/image-015.jpeg)
+一般参数曲面渲染示例：绿色光滑有限曲面片，四周具有弯曲边界，连续的曲面产生连续光照变化及高光。
 
 <!-- page: 13 -->
 
@@ -410,11 +437,19 @@ polynomials]
 
 13
 
-![image](assets/computer-graphics-011/image-016.png)
+![image](../_visuals/25de95487f5eb1998eb43f22973a9c983158944845967a26189c10618ab3987d.png)
 
-![image](assets/computer-graphics-011/image-017.png)
+参数表示易于网格化：红色兔子三角面片模型（第一例），头部、躯干和耳部由可辨认的平面三角面片组成。
 
-![image](assets/computer-graphics-011/image-018.jpeg)
+
+
+![image](../_visuals/96905c29d554752e3563c16ae65bee53040494d4e37764c244b454674feb791c.png)
+
+参数表示易于网格化：红色兔子三角面片模型（第二例），其脸部、前腿和躯干的面片排列及轮廓与第一例不同。
+
+
+
+参数曲面示例：具有弯曲边界及明显弯折变化的绿色光滑曲面，连续高光反映局部几何变化。
 
 <!-- page: 14 -->
 
@@ -437,13 +472,29 @@ Pseudo-color visualization of mean curvature
 
 14
 
-![image](assets/computer-graphics-011/image-019.png)
+![image](../_visuals/c5203210efd051fc08c24b0645f3b34a2a62f9b08af39f93d2cddd54899df744.png)
 
-![image](assets/computer-graphics-011/image-020.png)
+Pseudo-color visualization of mean curvature（平均曲率伪彩绘制），例 (a)：窄长曲面图，顶端近红黄色，向下经过青绿过渡为深蓝色尖端。
 
-![image](assets/computer-graphics-011/image-021.png)
 
-![image](assets/computer-graphics-011/image-022.png)
+
+![image](../_visuals/6afadc6f20ae1bc79373207b336a683bfa3aca223180181ec47fb13922637c0d.png)
+
+平均曲率伪彩绘制，例 (b)：多侧红色区域朝内侧汇聚，形成深蓝色谷状尖端；以彩色网格展示全曲面变化。
+
+
+
+![image](../_visuals/0c073220b29bac63b92aaf33d7de3d89f480e140b42fccb288a992d1d6dbe202.png)
+
+平均曲率伪彩绘制，例 (c)：中央隆起呈橙红色，周围有深蓝色环状凹部，外侧角点上翘并呈黄绿色。
+
+
+
+![image](../_visuals/f8340beb9a44be299fd69ada6c2d2bc9f3eb29219b75d1d8f54d70c1e6b9ab1d.png)
+
+平均曲率伪彩绘制，例 (d)：波浪状曲面网格，有黄橙色隆起峰及青蓝色下凹谷，呈现不同局部几何特征。
+
+
 
 <!-- page: 15 -->
 
@@ -459,7 +510,11 @@ Mesh shape editing needs to solve large scale optimization
 
 15
 
-![image](assets/computer-graphics-011/image-023.jpeg)
+![image](../_visuals/1305154e1a09d6b5a6e487345f0d8b5784eaa40633a4db732e9032e28e00f36b.jpg)
+
+网格形状编辑（Mesh shape editing）：(a) 原始绿色恐龙模型；(b) 外部紫色控制网格包围模型；(c) 编辑控制网格后恐龙尾部明显抬起弯曲；(d) 进一步的控制网格变形结果，颈部及头部弯曲。
+
+
 
 <!-- page: 16 -->
 
@@ -471,11 +526,15 @@ Shape design
 
 16
 
-![image](assets/computer-graphics-011/image-024.jpeg)
+Applications – Path planning（路径规划）：工业机器人机械臂。
 
-![image](assets/computer-graphics-011/image-025.png)
+![image](../_visuals/133bc4fe02ff5849423f3eb9bff4a28b5f4394238632a114a8c1fc4f62d29662.png)
 
-![image](assets/computer-graphics-011/image-026.jpeg)
+Applications – Fonts（字形）：图 b 为汉字“好”的轮廓曲线与沿轮廓分布的采样点，在二维坐标系中绘制；横坐标可见 0、200、400、600，纵坐标为 0、100、200、300、400、500。
+
+
+
+Applications – Shape design / Path planning（形状设计／路径规划）：S 形平滑弯曲道路与中央双黄线。
 
 <!-- page: 17 -->
 
@@ -488,7 +547,11 @@ Bézier曲线上得点由控制定点混合得到。
 
 17
 
-![image](assets/computer-graphics-011/image-027.png)
+![image](../_visuals/258983b4ce3e337956ceba1ecd8d001acf0d38360fc6e1c871572d8879480e41.png)
+
+Bézier曲线：给定四个控制顶点 $R_0,R_1,R_2,R_3$，依次用直线相连形成控制多边形。粗黑色平滑曲线从 $R_0$ 出发，先向 $R_1$ 方向弯曲，再向 $R_2$ 方向弯曲，最后到达 $R_3$，不穿过中间控制点。
+
+
 
 <!-- page: 18 -->
 
@@ -506,13 +569,13 @@ Pierre Bézier (1910-
 
 19
 
-![image](assets/computer-graphics-011/image-028.jpeg)
 
-![image](assets/computer-graphics-011/image-029.jpeg)
 
-![image](assets/computer-graphics-011/image-030.jpeg)
+Bézier 曲线与汽车外形设计：蓝白相间小型概念车的流线形车身设计效果。
 
-![image](assets/computer-graphics-011/image-031.jpeg)
+Bézier 曲线与汽车外形设计：银色雪铁龙汽车的车身外形（可见车牌标识 CITROËN）。
+
+
 
 <!-- page: 20 -->
 
@@ -575,7 +638,7 @@ Bézier曲线性质
 
 21
 
-![image](assets/computer-graphics-011/image-032.png)
+三次 Bézier 曲线示意：控制多边形按 $R_0\to R_1\to R_2\to R_3$ 相连。$R_0$ 和 $R_3$ 是曲线端点；$R_1$ 位于左上方、$R_2$ 位于右下方。粗黑曲线从 $R_0$ 向 $R_1$ 的方向上升后下降，最后向 $R_3$ 上升；两端分别与首、末控制边同向。
 
 <!-- page: 22 -->
 
@@ -595,7 +658,7 @@ R 𝑡= (1 −𝑡)3R0 +
 
 22
 
-![image](assets/computer-graphics-011/image-033.png)
+**Bezier Blending Functions**：横轴 x（参数 $t$）标 −0.1 至 1，纵轴 y 标 −0.2 至 1。蓝色曲线由 $1$ 单调降至 $0$，绿色曲线先增后降、在 $t=1/3$ 附近达到约 $0.44$，红色曲线先增后降、在 $t=2/3$ 附近达到约 $0.44$，黄色曲线由 $0$ 单调增至 $1$。对应本节三次 Bézier 基函数分别是 $(1-t)^3,\ 3t(1-t)^2,\ 3t^2(1-t),\ t^3$。
 
 <!-- page: 23 -->
 
@@ -685,7 +748,7 @@ P0
 
 24
 
-![image](assets/computer-graphics-011/image-034.png)
+控制顶点 $R_0,R_1,R_2,R_3$ 依次连接形成折线；$R_1$ 在上方，$R_2$ 在下方；三次 Bézier 曲线从 $R_0$ 出发先上升，再下降，最终上升到 $R_3$。曲线端点的切线沿控制多边形首末边。
 
 <!-- page: 25 -->
 
@@ -693,7 +756,11 @@ Some examples (例子)
 
 25
 
-![image](assets/computer-graphics-011/image-035.jpeg)
+![image](../_visuals/4b95b195210fcb56753ff1cfaf290b349df9b97d065e591ef981b263c2a07a5a.jpg)
+
+(a) 三控制点 P0–P2；(b) 四控制点 P0–P3，上方中间两点；(c) 四控制点呈折线；(d) 四控制点另一形态；(e) 五控制点 P0–P4，呈波浪状曲线。
+
+
 
 <!-- page: 26 -->
 
@@ -727,7 +794,7 @@ Reference：http://en.wikipedia.org/wiki/B%C3%A9zier_curve
 
 26
 
-![image](assets/computer-graphics-011/image-036.png)
+Bézier 曲线细分示意：原控制顶点为 $R_0,R_1,R_2,R_3$。第一层在相邻控制边上分别得到 $R_0^{(1)},R_1^{(1)},R_2^{(1)}$；第二层在第一层相邻点之间得到 $R_0^{(2)},R_1^{(2)}$；第三层在第二层两点之间得到 $R_0^{(3)}$，该点位于原曲线上。左、右两个细分曲线的控制点分别为 $(R_0,R_0^{(1)},R_0^{(2)},R_0^{(3)})$ 与 $(R_0^{(3)},R_1^{(2)},R_2^{(1)},R_3)$。
 
 <!-- page: 27 -->
 
@@ -822,7 +889,7 @@ increasing of subdivision depth)
 
 27
 
-![image](assets/computer-graphics-011/image-037.png)
+Bézier 曲线细分示意：原控制顶点为 $R_0,R_1,R_2,R_3$。第一层在相邻控制边上分别得到 $R_0^{(1)},R_1^{(1)},R_2^{(1)}$；第二层在第一层相邻点之间得到 $R_0^{(2)},R_1^{(2)}$；第三层在第二层两点之间得到 $R_0^{(3)}$，该点位于原曲线上。左、右两个细分曲线的控制点分别为 $(R_0,R_0^{(1)},R_0^{(2)},R_0^{(3)})$ 与 $(R_0^{(3)},R_1^{(2)},R_2^{(1)},R_3)$。
 
 <!-- page: 28 -->
 
@@ -871,9 +938,9 @@ Ducks trace out curve
 
 30
 
-![image](assets/computer-graphics-011/image-038.jpeg)
+A Duck (weight)：手持黑色鸭形配重块，底部带绿色毡垫，伸出弯曲金属钩。
 
-![image](assets/computer-graphics-011/image-039.jpeg)
+Ducks trace out curve：在纸面上用多个鸭形配重块及金属钩定位柔性长条，使长条形成平滑曲线。
 
 <!-- page: 31 -->
 
@@ -1062,7 +1129,11 @@ i
 
 34
 
-![image](assets/computer-graphics-011/image-040.jpeg)
+![image](../_visuals/0cdf716f581304a41ef280d9729332e8c5779e3889f5674b31c1e6c285ee8a11.jpg)
+
+蓝色样条曲线，灰色空心控制点及控制折线，红色标记为曲线上的点。
+
+
 
 <!-- page: 35 -->
 
@@ -1075,7 +1146,18 @@ i
 
 35
 
-![image](assets/computer-graphics-011/image-041.jpeg)
+
+
+B 样条基函数递推图：
+- $k=1$：$N_{0,1},N_{1,1},N_{2,1},N_{3,1},N_{4,1},\ldots$
+- $k=2$：$N_{0,2},N_{1,2},N_{2,2},N_{3,2},\ldots$
+- $k=3$：$N_{0,3},N_{1,3},N_{2,3},\ldots$
+- $k=4$：$N_{0,4},N_{1,4},\ldots$
+- $k=5$：$N_{0,5},\ldots$
+
+图中每个 $N_{i,k}$ 和 $N_{i+1,k}$ 均连接至下一列的 $N_{i,k+1}$；各列继续向下延伸。
+
+
 
 <!-- page: 36 -->
 
@@ -1104,7 +1186,7 @@ N0,3+N1,3+N2,3+N3,3 =0.16+0.66+0.18+0.0= 1.0
 
 36
 
-![image](assets/computer-graphics-011/image-042.png)
+横轴为 $t$（0 至 2），纵轴为函数值（0 至 1）。四条基函数曲线标为 $N_{1,3}$、$N_{2,3}$、$N_{3,3}$、$N_{4,3}$。$N_{1,3}$ 从 $(0,1)$ 降到 $(1,0)$；$N_{4,3}$ 从 $(1,0)$ 升到 $(2,1)$；中间 $N_{2,3}$、$N_{3,3}$ 曲线分别在左、右半区有峰值。竖直虚线标明 $t=0.6$。
 
 <!-- page: 37 -->
 
@@ -1125,7 +1207,7 @@ N0,3+N1,3+N2,3+N3,3 =0.16+0.66+0.18+0.0= 1.0
 
 The basis splines over the full domain of u
 
-![image](assets/computer-graphics-011/image-043.png)
+Uniform BSplines：横轴从 0 至 8，纵轴从 0.00 至 1.00（间隔 0.20）。五条相同形状、依次向右平移且相互重叠的光滑钟形曲线，颜色依次为黑、红、绿、蓝、黑，峰值约 0.67，每条曲线相隔一个单位。
 
 <!-- page: 38 -->
 
@@ -1532,7 +1614,11 @@ i
 
 39
 
-![image](assets/computer-graphics-011/image-044.jpeg)
+![image](../_visuals/7e6f71c50c21b50ce856333a1b43d89b0c1d733cee2ecc46e496397875f8ae56.jpg)
+
+彩色 B 样条基函数分布和总和曲线；总和在中间区间保持 1，各基函数的局部支撑以底部同色横线表示。
+
+
 
 <!-- page: 40 -->
 
@@ -1587,7 +1673,11 @@ u
 
 R(u) = N0,4(u)R0 + N1,4(u)R1 + N2,4(u)R2  + N3,4(u)R3
 
-![image](assets/computer-graphics-011/image-045.jpeg)
+![image](../_visuals/ec794ddc891120e2208456487743547b0140670efa953bca00f3b22fa9c3d56a.jpg)
+
+控制点 P0、P1、P2、P3、P4、P5 形成控制折线；蓝色样条曲线标出红色参数点 u1、u2、u3、u4。
+
+
 
 <!-- page: 42 -->
 
@@ -1788,7 +1878,11 @@ Quadratic B-spline (二次B样条)
 
 45
 
-![image](assets/computer-graphics-011/image-046.png)
+![image](../_visuals/5e6dad8578b26a21486273d463dca69ff55f917be4b5822b85ff02f52b33ad65.png)
+
+闭合二次 B 样条示意：粗黑闭合曲线与细线控制多边形，局部三角区域有点状填充。
+
+
 
 <!-- page: 46 -->
 
@@ -1806,7 +1900,11 @@ degenerates to a Bézier curve
 
 46
 
-![image](assets/computer-graphics-011/image-047.jpeg)
+![image](../_visuals/5880779f8bed46840984b58e7f0312646aae81bcf4d03ea7bc6fcd127c732130.jpg)
+
+编号 0–10 的控制点连接为不规则开放控制折线，红色平滑曲线附近有蓝色切向标记。
+
+
 
 <!-- page: 47 -->
 
@@ -1854,7 +1952,7 @@ Agenda (omitted)
 
 49
 
-![image](assets/computer-graphics-011/image-048.jpeg)
+双圆锥和平面截交：左为斜平面平行于圆锥母线，得到抛物线；中间为斜平面仅截一侧圆锥得到椭圆、水平平面得到圆；右为穿过上下两侧圆锥的平面，得到双曲线。
 
 <!-- page: 50 -->
 
@@ -1958,7 +2056,7 @@ NURBS曲线权因子对曲线形状的影响
 
 53
 
-![image](assets/computer-graphics-011/image-049.png)
+NURBS 曲线权因子对曲线形状的影响。橙色控制折线呈两个高点，中间控制点较低。五条曲线保持相同两端点；从上到下权因子 $\omega_3=0.1,\,0.5,\,1,\,2,\,10$。$\omega_3$ 越大，曲线中段越接近第三个低位控制点，凹陷越明显；$\omega_3=0.1$ 时中间基本平坦。
 
 <!-- page: 54 -->
 
@@ -1989,7 +2087,7 @@ NURBS曲线表示圆
 
 54
 
-![image](assets/computer-graphics-011/image-050.png)
+NURBS 曲线表示圆：外接三角形顶点为上顶 $B_4$、左下 $B_6$、右下 $B_2$。圆与三角形右边相切于 $B_3$、左边相切于 $B_5$、底边相切于 $B_1=B_7$。控制点顺序 $B_1,B_2,B_3,B_4,B_5,B_6,B_7$ 形成闭合路径。
 
 <!-- page: 55 -->
 
@@ -2015,11 +2113,11 @@ Agenda
 
 56
 
-![image](assets/computer-graphics-011/image-051.jpeg)
+曲面应用实例：弧形大型显示屏，屏幕显示树木和草坪。
 
-![image](assets/computer-graphics-011/image-052.jpeg)
+曲面应用实例：具有连续弯曲立面和多块曲面分区的建筑外部。
 
-![image](assets/computer-graphics-011/image-053.jpeg)
+曲面应用实例：蓝色材质渲染的人物胸像，利用连续三维曲面呈现头部与衣服的形态。
 
 <!-- page: 57 -->
 
@@ -2061,7 +2159,11 @@ R00
 
 57
 
-![image](assets/computer-graphics-011/image-054.jpeg)
+![image](../_visuals/394fa1f46d7223c7fed68517999355501562cba106accb03bc110f24fd7a84a3.jpg)
+
+双三次 Bézier 曲面实例：棋盘格曲面，四角红色控制点，绿色控制点及黄色控制线。
+
+
 
 <!-- page: 58 -->
 
@@ -2178,7 +2280,11 @@ shape of Bézier surfaces
 
 59
 
-![image](assets/computer-graphics-011/image-055.jpeg)
+![image](../_visuals/dd7fcfdc15d4cbbf93dbb1152b8abd79d4f937616b724b39f16544c5a103088f.jpg)
+
+控制网格约束 Bézier 曲面的粗略形状；绿色曲面及其上方、边缘的标号控制网格。
+
+
 
 <!-- page: 60 -->
 
@@ -2220,7 +2326,11 @@ mn
 
 60
 
-![image](assets/computer-graphics-011/image-056.jpeg)
+![image](../_visuals/394fa1f46d7223c7fed68517999355501562cba106accb03bc110f24fd7a84a3.jpg)
+
+双三次 Bézier 曲面实例：棋盘格曲面，四角红色控制点，绿色控制点及黄色控制线。
+
+
 
 <!-- page: 61 -->
 
@@ -2312,7 +2422,7 @@ patches)
 
 63
 
-![image](assets/computer-graphics-011/image-057.jpeg)
+蓝色拱形三维曲面由多个可见多边形面片组成，局部面片间的棱线和法线变化明显，体现多个曲面片光滑拼接的困难。
 
 <!-- page: 64 -->
 
@@ -2443,7 +2553,7 @@ Ni,ku(u) 和Ni,kv(v):B-spline 基
 
 66
 
-![image](assets/computer-graphics-011/image-058.jpeg)
+B样条曲面的控制网格：离散控制顶点排列成二维曲面网格，相邻顶点连接为控制多边形；曲面由控制顶点与两个方向的B样条基函数确定。
 
 <!-- page: 67 -->
 
@@ -2507,11 +2617,15 @@ surface
 
 68
 
-![image](assets/computer-graphics-011/image-059.jpeg)
+(a) Uniform knots：均匀节点向量生成的曲面位于6×6控制网格内部，不经过四个角控制顶点。
 
-![image](assets/computer-graphics-011/image-060.jpeg)
+(b) 端点重节点：使用端点四重节点向量，双三次B样条曲面扩大到经过角控制顶点。
 
-![image](assets/computer-graphics-011/image-061.jpeg)
+![image](../_visuals/ec43b56fa7185b949713f3c61c42a8776c3c5b299213ebb2aba75f2317364d76.jpg)
+
+(c) Local property of B-spline surface：扰动R4,4后，红色区域表示受影响的局部曲面，其余紫色区域不变，形状变化局限于顶点附近。
+
+
 
 <!-- page: 69 -->
 
@@ -2519,13 +2633,21 @@ Reconstruction(重构，Eck & Hoppe)
 
 69
 
-![image](assets/computer-graphics-011/image-062.jpeg)
+![image](../_visuals/3cb6e376f378d1b71c52ab96f0e7ecce2210330300b00d40b63d7629c399ef9c.jpg)
+
+Reconstruction（Eck & Hoppe）：(a) Input: 4000 unorganized points P；(b) Step 1: Reconstructed mesh M₀；(c) Step 2a: Voronoi partition of M₀；(d) Step 2b: Delaunay triangulation of M₀；(e) Step 2c: Triangular base complex K△；(f) Step 3: Quadrilateral base complex K□。
+
+
 
 <!-- page: 70 -->
 
 70
 
-![image](assets/computer-graphics-011/image-063.jpeg)
+![image](../_visuals/959348cab352f3115176076adda5972cded522c61ca969af8c0af6a24d9fc6fd.jpg)
+
+(g) Step 4: Optimized control mesh；(h) Step 4: B-spline control net；(i) Step 4: B-spline surface S；(j) Step 5: Adaptively refined K□；(k) Step 5: Optimized control mesh；(l) Step 5: Final B-spline surface S。
+
+
 
 <!-- page: 71 -->
 
@@ -2541,7 +2663,11 @@ surfaces
 
 71
 
-![image](assets/computer-graphics-011/image-064.png)
+![image](../_visuals/6cf9bb2861b0927bdd4369510281b1695b4615a8cc5c54c5ab592ec30930ba2e.png)
+
+RiCone：圆锥，参数height、radius、θmax，u沿周向、v沿母线；RiCylinder：圆柱，参数zmin、zmax、radius、θmax；RiSphere：球面，参数zmin、zmax、radius、θmax；RiParaboloid：抛物面，参数zmin、zmax、rmax、θmax。各图含x、y、z轴及u、v曲面参数方向。
+
+
 
 <!-- page: 72 -->
 
@@ -2553,7 +2679,11 @@ Drawbacks of B-spline surfaces
 
 72
 
-![image](assets/computer-graphics-011/image-065.jpeg)
+![image](../_visuals/45521924284692d0ff963a8b90e3f2c26699c0031b10f01dff2609206f0f4cc8.jpg)
+
+同一兔子模型的三个阶段/结果对比：左图保留了原模型高频细节；中、右图显示由多块样条曲面拼接构成的模型，曲面接缝及局部光滑程度可直接比较。
+
+
 
 <!-- page: 73 -->
 
@@ -2561,11 +2691,11 @@ Drawbacks of B-spline surfaces
 
 73
 
-![image](assets/computer-graphics-011/image-066.jpeg)
+复杂物体建模示例：具有多处尖角、弯曲身体与细部结构的龙形三维模型。
 
-![image](assets/computer-graphics-011/image-067.jpeg)
+复杂物体建模示例：带重复球形凸起和鱼尾形瓶盖的蓝色透明容器。
 
-![image](assets/computer-graphics-011/image-068.jpeg)
+复杂物体建模示例：由交织条带构成的镂空球形物体，以及由密集网格构成的立体雕塑。
 
 <!-- page: 74 -->
 
@@ -2613,7 +2743,11 @@ NURBS精确表示的球面及其控制顶点
 
 76
 
-![image](assets/computer-graphics-011/image-069.png)
+![image](../_visuals/69ab23a0eeaa4c23a4609a74fc9eb21dafc000a1aec767e478854b9456c4bbc9.png)
+
+NURBS精确表示球面及其控制顶点：球面经纬方向曲线网格置于由控制顶点连接成的外部控制网格中。
+
+
 
 <!-- page: 77 -->
 

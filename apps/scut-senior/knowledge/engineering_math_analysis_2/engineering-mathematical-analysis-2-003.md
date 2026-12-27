@@ -107,7 +107,7 @@ email: lims21@scut.edu.cn
 2024/2/29
 6 / 24
 
-![image](assets/engineering-mathematical-analysis-2-003/image-001.png)
+二元函数$z=f(x,y)$的图形：定义域D在xOy平面内。点$P=(x,y)\in D$沿与z轴平行的直线上升到曲面上的点$M=(x,y,f(x,y))$；曲面向xOy平面的垂直投影即D。
 
 <!-- page: 7 -->
 
@@ -230,7 +230,7 @@ U(P0, δ) := {P 2 Rn|0 < d(P, P0) < δ} 称为P0的去
 2024/2/29
 10 / 24
 
-![image](assets/engineering-mathematical-analysis-2-003/image-002.png)
+平面点$P_0$的半径$\delta$的圆形邻域，即$\{P:\|P-P_0\|<\delta\}$。
 
 <!-- page: 11 -->
 
@@ -249,7 +249,7 @@ E的所有外点的集合称为E的外部，记为Ext(E).
 2024/2/29
 11 / 24
 
-![image](assets/engineering-mathematical-analysis-2-003/image-003.png)
+集合E中P1的某个圆邻域全部包含于E；P2在E外且存在邻域与E不相交；P3处于边界附近，其圆邻域同时包含E内点与E外点；P4为E外一点。
 
 <!-- page: 12 -->
 
@@ -271,7 +271,7 @@ U(P0, δ) \ E 6= ;, 则称点P0为E的一个聚点，
 2024/2/29
 12 / 24
 
-![image](assets/engineering-mathematical-analysis-2-003/image-004.png)
+集合E中P1的某个圆邻域全部包含于E；P2在E外且存在邻域与E不相交；P3处于边界附近，其圆邻域同时包含E内点与E外点；P4为E外一点。
 
 <!-- page: 13 -->
 
@@ -372,9 +372,9 @@ E 0 = {(x, y)|1 x2 + y2 2}.
 2024/2/29
 17 / 24
 
-![image](assets/engineering-mathematical-analysis-2-003/image-005.png)
+有界闭区域示意：一个填充椭圆，实线边界包含在区域内。
 
-![image](assets/engineering-mathematical-analysis-2-003/image-006.png)
+有界半开半闭区域：两个同心圆之间的环形区域，外圆为实线（含外边界），内圆为虚线（不含内边界）。
 
 <!-- page: 18 -->
 

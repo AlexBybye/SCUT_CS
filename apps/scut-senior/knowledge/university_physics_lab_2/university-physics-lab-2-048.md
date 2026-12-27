@@ -12,12 +12,12 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/university-physics-lab-2-048/image-001.png)
+
 - 磁滞回线、居里温度测量
 
 <!-- slide: 2 -->
 
-![image](assets/university-physics-lab-2-048/image-002.png)
+
 - 一 、Experimental Objectives
 - 1.掌握磁化曲线和磁滞回线的概念,加深对铁磁材料的剩磁、矫顽力、磁滞和磁导率的理解。
 - 2.测绘出磁性样品2或3的B-H图、μ-H图和基本磁化曲线；测出样品1的居里温度。
@@ -25,27 +25,36 @@ locator_type: slide
 <!-- slide: 3 -->
 
 - Experimental principles
-![image](assets/university-physics-lab-2-048/image-003.png)
+
 - 1.铁、钴、镍及其众多合金以及含铁的氧化物(铁氧体)
 - 2.特性：
 - （1）在外磁场作用下能被强烈磁化，故磁导率很高
 - （2）磁滞：铁磁物质的磁感应强度B的变化始终落后于磁	场强度H的变化
 - 铁磁物质
-![image](assets/university-physics-lab-2-048/image-004.jpg)
-![image](assets/university-physics-lab-2-048/image-005.jpg)
+条形磁铁，左端N（红）、右端S（蓝），周围铁屑沿磁场线排列，两极附近密集，远处稀疏，磁力线呈弯曲闭合路径。
+金属圆环形磁材样品，中央通孔，正面与侧面均为金属银灰色。
 
 <!-- slide: 4 -->
 
 - Experimental principles
-![image](assets/university-physics-lab-2-048/image-006.png)
-![image](assets/university-physics-lab-2-048/image-007.png)
+
+
+
+式中，$r$为环的平均半径，$n$为螺绕环单位长度的匝数。若改变环中的电流$I$，依次测出铁磁质中相应的$H$值和$B$值，并由$\mu=\dfrac BH$计算出铁磁质相应的磁导率，就可以画出如图21-6所示的$H-B$关系曲线和图21-7所示的$\mu-H$关系曲线。
+- 图21-5 密绕螺绕环内的磁场。图像上端截断，环形绕组及电流$I$方向可见。
+- 图21-6 起始磁化曲线：横轴H、纵轴B、原点O，曲线从原点起先缓慢、继而快速上升，最后趋于饱和$B_s$，终点a。
+- 图21-7 $\mu-H$曲线：横轴H、纵轴μ；H=0时为初始磁导率$\mu_i$，随后迅速升到最大磁导率$\mu_m$，再随H增大非线性下降并逐渐平缓。
+由图21-6知，若从铁磁质完全没有磁化开始，逐渐增加H，当H较小时，B随H线性地增大；当H稍大一点时，B将随H非线性地增大；当H达到某一值后，B将不再随H的增大而增大，这时铁磁质达到了一种磁饱和状态，相应的饱和值$B_s$和$M_s$分别称为饱和磁感应强度（Saturation Magnetic Induction）和饱和磁化强度（Saturation…）（原图末行被截断）。
+手写可辨：B=μH，磁导率。
+
+
 - 铁磁材料在外加磁场中被磁化，外加磁场强度H与铁磁材料内部的磁感应强度B的关系为
 - B =μH，其中磁导率μ不是常量。
-![image](assets/university-physics-lab-2-048/image-008.png)
+
 
 <!-- slide: 5 -->
 
-![image](assets/university-physics-lab-2-048/image-009.jpg)
+
 - H
 - B
 - a(Hs,Bs)
@@ -64,12 +73,12 @@ locator_type: slide
 - 封闭曲线abcdefa
 - 称为磁滞回线
 - 什么是饱和磁滞回线？
-![image](assets/university-physics-lab-2-048/image-010.png)
+
 - Experiment Contents
 
 <!-- slide: 6 -->
 
-![image](assets/university-physics-lab-2-048/image-011.png)
+
 - Experiment Contents
 - ①磁导率µ的特点
 - ②剩磁；
@@ -80,15 +89,15 @@ locator_type: slide
 - ⑤铁磁材料在磁化一周期内所损耗
 - 的能量（也称损耗）的大小就等于磁滞回线所包围的面积的大小
 - ⑥在测样品的磁滞回线前，必须对样品先进行退磁处理。
-![image](assets/university-physics-lab-2-048/image-012.png)
+磁滞回线：纵轴B、横轴H、原点O。绿色闭合曲线按箭头a→b→c→d→e→f→a：a位于第一象限右上饱和端，b为H=0时正向剩磁，c为B=0时负向矫顽力，d为第三象限左下饱和端，e为H=0时负向剩磁，f为B=0时正向矫顽力。
 
 <!-- slide: 7 -->
 
 - Experimental principles
-![image](assets/university-physics-lab-2-048/image-013.png)
+
 - 硬磁材料的磁滞回线宽，剩磁和矫顽力较大（在120-20000 A/m，甚至更高），因而磁化后，它的磁感应强度能保持，适宜于制作永久磁铁。
 - 软磁材料（如硅钢片）的磁滞回线窄，矫顽力小（一般小于120 A/m），但它的磁导率和饱和磁感应强度大，容易磁化和去磁，通常用于制造电机、变压器和电磁铁。
-![image](assets/university-physics-lab-2-048/image-014.png)
+硬磁与软磁材料的磁滞曲线。横轴H、纵轴B；左侧硬磁材料回线宽大，矫顽力较大、磁滞回线面积更大；右侧软磁材料回线狭窄，正负矫顽力更小、面积较小。
 
 <!-- slide: 8 -->
 
@@ -100,23 +109,27 @@ locator_type: slide
 - a
 - H
 - Experimental principles
-![image](assets/university-physics-lab-2-048/image-015.png)
+
 
 <!-- slide: 9 -->
 
 - Experimental principles
-![image](assets/university-physics-lab-2-048/image-016.png)
+
 - 铁磁材料被磁化后表现出的磁性与温度是有关的。随着铁磁物温度的升高，金属点阵热运动的加剧会影响磁畴磁矩的排列，平均磁矩随温度的升高而减小。热运动能大到足以破坏磁畴的结构时，材料的铁磁性消失变为顺磁质。铁磁性消失时所对应的温度叫做居里点温度，简称居里点，用符号TC表示。
-![image](assets/university-physics-lab-2-048/image-017.png)
+自发磁化随温度变化曲线：纵轴自发磁化、横轴温度。低温时自发磁化较大，磁矩箭头大体一致（铁磁性）；温度上升时磁矩逐渐杂乱、磁化缓降，接近居里温度$T_c$时快速降至0；超过$T_c$后为顺磁性，磁矩箭头无规则分布。
 
 <!-- slide: 10 -->
 
-![image](assets/university-physics-lab-2-048/image-018.png)
+
 - Experiment Contents
 - 用示波器测动态磁滞回线的电路图
 - N1=50       N2=150       R1=？Ω       R2=？Ω
 - C=？μF        L=60 mm      S=80 mm2
-![image](assets/university-physics-lab-2-048/image-019.png)
+![必要图示](../_visuals/ed26f0721fa48f3d5b1a5f03a852435e0f33b563adce6291118521af14cf919f.png)
+
+磁滞回线测量电路：交流源驱动环形磁芯一次绕组N₁及串联电阻R₁，其端电压U₁（示波器CH1）。二次绕组N₂感应电压，经串联R₂与电容C形成积分电路，电容端电压U₂（示波器CH2）；共地并以X-Y方式显示磁滞回线。
+
+
 - 示波器
 - 信号源
 - 样品
@@ -125,13 +138,17 @@ locator_type: slide
 
 <!-- slide: 11 -->
 
-![image](assets/university-physics-lab-2-048/image-020.png)
+
 - Experiment Contents
-![image](assets/university-physics-lab-2-048/image-021.jpg)
+![image](../_visuals/8d392ad01f00962c1e07df6ebcaa566c428efe50682de38e4f90e1df321e3cf2.jpg)
+
+HLD-CZJ-II 磁性材料居里点与磁滞回线测量实验仪。PID控温仪（XMTE-808），信号源输出（Hz），电压表输入（mV），频率调节、幅度调节、电源开关（开/关）。加热装置、加热开关、加热速度（快/慢）、降温风扇。R1(Ω)选择1—10。样品1（居里点磁环）、样品2、样品3，端子及绕组 N、n。下方接线图：交流信号源、R1(Ω)（0–10Ω/51Ω）、样品绕组N/n、R2（10kΩ/180Ω）、C（0.33、10μF、20μF）、Y、U_B、接地、U_H、X。南京恒立达光电有限公司；江苏慧硕科教仪器有限公司。
+
+
 
 <!-- slide: 12 -->
 
-![image](assets/university-physics-lab-2-048/image-022.png)
+
 - Experiment Contents
 - 1. R1的选择开关打在左边为0~10Ω档，由其上方的10档位旋转开关决定阻值；R1的选择开关打在右边为51Ω档。R2的选择开关打在左边为10kΩ档，打在右边为1kΩ档。
 - 2. 调节旋钮切换方法：按动该旋钮，切换次序为“百分位-十分位-个位-十位-百位-百分位”如此循环，转动旋钮即可改变 光标位数值。
@@ -153,7 +170,7 @@ locator_type: slide
 
 <!-- slide: 13 -->
 
-![image](assets/university-physics-lab-2-048/image-023.png)
+
 - Experiment Contents
 - 4. 选择样品2。连接电路，取样电阻R1的选择开关置于0-10Ω档，多档开关档位置于6Ω左右，R2的选择开关置于10KΩ，积分电容C选择10μF，信号源输出频率为50Hz，幅度为0V。此时示波器上应显示居中的亮点。
 - 5. 调节信号源幅度旋钮逐渐增加磁化电流，使示波器显示出磁滞回线直至Y轴上B值增加缓慢，达到饱和。调节示波器使磁滞回线图形清晰、匀称、居中。
@@ -162,29 +179,55 @@ locator_type: slide
 
 <!-- slide: 14 -->
 
-![image](assets/university-physics-lab-2-048/image-024.png)
+
 - Experiment Contents
 - 7. 从0开始逐渐增加磁化电流使磁滞回线由小到大直至饱和，期间，选择10个适当的点停下来，读取它们正顶点坐标，平滑地连接这些点即得到基本磁化曲线。
 - 8. 选择12个点，描绘出完整的饱和磁滞回线。注意几个关键值的坐标要尽量准确。
-![image](assets/university-physics-lab-2-048/image-025.png)
-![image](assets/university-physics-lab-2-048/image-026.jpg)
+磁滞回线：纵轴B、横轴H、原点O。绿色闭合曲线按箭头a→b→c→d→e→f→a：a位于第一象限右上饱和端，b为H=0时正向剩磁，c为B=0时负向矫顽力，d为第三象限左下饱和端，e为H=0时负向剩磁，f为B=0时正向矫顽力。
+
+
+# 华南理工大学实验报告
+课程名称：____；____系 ____专业 ____班 姓名____。实验名称：铁磁物质；实验日期____；指导教师____。
+（报告内容：目的、仪器装置、简单原理、数据记录及结果分析等）
+
+|项|1|2|3|4|5|6|7|8|9|10|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|$x_i$ (mV)|−45.4|−33.4|−17.9|−12.8|1.10|51.1|27.1|17.6|7.1|−1.8|
+|$y_i$ (mV)|−23.8|−15.5|−3.05|6.7|17.7|22.7|14.7|−2.8|−16.3|−20.0|
+|$H_i$|||||||||||
+|$B_i$|||||||||||
+
+|项|1|2|3|4|5|
+|---|---:|---:|---:|---:|---:|
+|$\Delta U_x$|72.0|70.5|57.5|48.5|37.5|
+|$\Delta U_y$|47.0|42.7|38.5|32.2|24.5|
+
+
 
 <!-- slide: 15 -->
 
-![image](assets/university-physics-lab-2-048/image-027.png)
+
 - Experiment Contents
 - 9. 加热开关关闭，将居里点探测样品A的探头端插入加热井，插头端插入面板上样品1的插座，连接电路，并选择R1=51Ω，R2=1KΩ，C=0.33μF，信号源频率为30kHz，温度设置为120℃。示波器上显示合适大小的磁滞回线。
 - 10. 加热先快后慢，80℃以后注意观察示波器上的磁滞回线，记下磁滞回线消失时（变为一条单线）显示的温度值，此即测量到的居里点温度。
 - 11. 打开风扇降温，观察温度低于居里温度点
 - 时，屏幕上恢复磁滞回线。
-![image](assets/university-physics-lab-2-048/image-028.jpg)
+![image](../_visuals/9cbaf5281736ccb783702fb95e82bbd670001487c29aa7f887207c71f109f789.jpg)
+
+HLD-CZJ-II 磁性材料居里点与磁滞回线测量实验仪实接照片。面板显示温控PV约29、SV 137；信号源显示30000 Hz；mV电压读数部分被红线遮住。样品1、N/n、R1、R2、C、X/Y、U_B/U_H以及公共端的连接见图。电源开关已亮。
+
+
 - 居里点测量
 
 <!-- slide: 16 -->
 
-![image](assets/university-physics-lab-2-048/image-029.png)
+
 - Experiment Contents
-![image](assets/university-physics-lab-2-048/image-030.jpg)
+![image](../_visuals/a2cb11af38d27fda98a841317ad5beb4ca78b2c4b2dda6514019197239cd6280.jpg)
+
+GW INSTEK GDS-1102B Digital Storage Oscilloscope, 100 MHz, 1 GS/s, VPO (Visual Persistence Oscilloscope)。VARIABLE, Select；Measure, Cursor, APP, Acquire, Display, Help, Save/Recall, Utility；Autoset, Run/Stop, Single, Default。HORIZONTAL: POSITION, SCALE, Search, Set/Clear, Zoom；VERTICAL: POSITION, MATH (M), REF (R), BUS (B), CH1, CH2, SCALE。TRIGGER: LEVEL, Menu, 50%, Force-Trig。POWER；USB；2V方波及地端；CH1、CH2、EXT TRIG（1 MΩ // 16 pF；300 Vpk MAX；CAT I）。
+
+
 - xy方向位置调节
 - 信号输入端口
 - 光标测量
@@ -195,17 +238,44 @@ locator_type: slide
 
 <!-- slide: 17 -->
 
-![image](assets/university-physics-lab-2-048/image-031.png)
+
 - Experiment Contents
-![image](assets/university-physics-lab-2-048/image-032.jpg)
+![image](../_visuals/0fa4b0edc96a9e9975bd30f102a560ca5e04806d940ddc408c059729a46cae07.jpg)
+
+GW INSTEK，10k pts，200kSa/s，Trig'd。1(X) versus 2(Y)。
+|量|1|2|Δ|
+|---|---|---|---|
+|x|637mV|−593mV|−1.23V|
+|y|202mV|−205mV|−407mV|
+|r|668mV|627mV|1.29V|
+|θ|17.5°|−160°|−161°|
+|x×y|128mVV|121mVV|501mVV|
+|y÷x|317mV/V|346mV/V|331mV/V|
+CH1 200mV；CH2 100mV；5ms；H 0.000s；F 50.0110Hz。H Cursor，V Cursor，H Unit (s Hz % °)，V Unit (Base %)。
+
+
 
 <!-- slide: 18 -->
 
-![image](assets/university-physics-lab-2-048/image-033.png)
+
 - Experiment Contents
-![image](assets/university-physics-lab-2-048/image-034.jpg)
+![image](../_visuals/8d8a6d3637b4dfc97516071e7964ea67a87412b19f6fccc6e62d572ad2f1dc77.jpg)
+
+GW INSTEK，10k pts，200kSa/s，Trig'd。1(X) versus 2(Y)。
+|量|1|2|Δ|
+|---|---|---|---|
+|t|−14.7ms|−4.60ms|10.1ms|
+|x|616mV|−608mV|−1.22V|
+|y|204mV|−204mV|−408mV|
+|r|648mV|641mV|1.29V|
+|θ|18.3°|−161°|−161°|
+|x×y|125mVV|124mVV|499mVV|
+|y÷x|331mV/V|335mV/V|333mV/V|
+CH1 200mV；CH2 100mV；5ms；H 0.000s；F 50.0019Hz。H Cursor；H Unit (s Hz % °)。
+
+
 
 <!-- slide: 19 -->
 
-![image](assets/university-physics-lab-2-048/image-035.png)
+
 - 谢谢！

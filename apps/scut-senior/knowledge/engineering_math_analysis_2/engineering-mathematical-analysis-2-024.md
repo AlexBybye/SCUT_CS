@@ -10,7 +10,7 @@ locator_type: none
 
 # 2016级工科数学分析试卷A
 
-![image](assets/engineering-mathematical-analysis-2-024/image-001.png)**诚信应考，考试作弊将带来严重后果！**
+姓名________ 学号□□□□□□□□□□□□ 学院________ 专业班级________ 座位号________。密封线内不答题。密封线。**诚信应考，考试作弊将带来严重后果！**
 
 **华南理工大学本科生期末考试**
 
@@ -35,7 +35,7 @@ locator_type: none
 
 $\iint_{\Sigma}xdydz+ydzdx+zdxdy=$                ;
 1. 初值问题$\begin{cases}y'+y\cos x=e^{-\sin x}\\y|_{x=0}=1\end{cases}$的解为                           ;
-1. 设$f(x)$是周期为$2$的周期函数，它在![formula-object](assets/engineering-mathematical-analysis-2-024/image-011.png)上的表达式$f(x)=\begin{cases}2,&-1<x<0\\x^{3}+1,&0<x<1\end{cases}$则$f(x)$的傅里叶(Fourier)级数在$x=0$处收敛于                  .
+1. 设$f(x)$是周期为$2$的周期函数，它在$(-1,1]$上的表达式$f(x)=\begin{cases}2,&-1<x<0\\x^{3}+1,&0<x<1\end{cases}$则$f(x)$的傅里叶(Fourier)级数在$x=0$处收敛于                  .
 - **单选题（每题只有一个正确选项）：共5题，每题2分，共10分.**
 1. 二元函数$f(x,y)=\begin{cases}\frac{xy}{x^{2}+y^{2}},&(x,y)\neq(0,0)\\0,&(x,y)=(0,0)\end{cases}$在点$(0,0)$处（         ）;
 

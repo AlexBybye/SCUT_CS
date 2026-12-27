@@ -71,7 +71,7 @@ the more general 𝑛-queen problem:
 placing 𝑛 non-attacking queens on
 an 𝑛× 𝑛 chessboard.
 
-![image](assets/algorithm-design-and-analysis-008/image-001.png)
+8 皇后摆放示意：8×8 棋盘，列 a–h，行 1–8（1 在底部）。八个皇后分别位于 a5、b3、c1、d7、e2、f8、g6、h4。
 
 <!-- page: 5 -->
 
@@ -88,7 +88,18 @@ If solutions that differ only by the symmetry operations of
 rotation and reflection of the board are counted as one, the
 puzzle has 12 solutions, called as fundamental solutions.
 
-![image](assets/algorithm-design-and-analysis-008/image-002.png)
+
+
+| $n$ | fundamental | all |
+|---:|---:|---:|
+| 8 | 12 | 92 |
+| 9 | 46 | 352 |
+| 10 | 92 | 724 |
+| … | … | … |
+| 26 | 2,789,712,466,510,289 | 22,317,699,616,364,044 |
+| 27 | 29,363,495,934,315,694 | 234,907,967,154,122,528 |
+
+
 
 <!-- page: 6 -->
 
@@ -119,7 +130,16 @@ Demo of Quadtree for 4-Queen Puzzle
 the 𝑖-th level, the branching choice is less than 𝑛−𝑖 leaves
 correspond to solutions.
 
-![image](assets/algorithm-design-and-analysis-008/image-003.png)
+
+
+四皇后问题的状态空间树示意：
+
+- 根节点有四条实线分支，子节点从左至右标为 1、2、3、4。
+- 节点 1 的四条分支中左侧两条为虚线，右侧两条为实线；两个实线子节点下各有四条虚线通向未标注的叶节点。
+- 节点 2 沿实线继续到 $(2,4)$，再到 $(2,4,1)$，最后到 $(2,4,1,3)$。
+- 图中节点 3、4 未展开；右侧为一个空白的 4×4 灰白交替棋盘。
+
+
 
 <!-- page: 8 -->
 
@@ -153,7 +173,16 @@ solution.
 Search space. In all levels, the branching choice is
 always 2 (perfect binary tree with 2𝑛leaves).
 
-![image](assets/algorithm-design-and-analysis-008/image-004.png)
+
+
+Table: $n=4, W=13$
+
+| item | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| value | 12 | 11 | 9 | 8 |
+| weight | 8 | 6 | 4 | 3 |
+
+
 
 <!-- page: 10 -->
 
@@ -161,11 +190,29 @@ Demo
 
 • Ex.
 
-![image](assets/algorithm-design-and-analysis-008/image-005.png)
 
-![image](assets/algorithm-design-and-analysis-008/image-006.png)
 
-![image](assets/algorithm-design-and-analysis-008/image-007.png)
+Table: $n=4, W=13$
+
+| item | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| value | 12 | 11 | 9 | 8 |
+| weight | 8 | 6 | 4 | 3 |
+
+
+
+
+
+**Two candidate solutions**
+
+1. $(0,1,1,1)$: $v=28, w=13$
+2. $(1,0,1,0)$: $v=21, w=12$
+
+Optimal solution is $(0,1,1,1)$.
+
+
+
+一棵深度为 4 的满二叉树（根为深度 0），根的左、右分支分别标为 0、1。以下以左=0、右=1 表示各层路径（后三层原图不标数字）。由左至右共有 16 个叶节点：$0000,0001,0010,0011,0100,0101,0110,0111,1000,1001,1010,1011,1100,1101,1110,1111$。其中第 8 个叶节点（$0111$）为绿色，第 11 个叶节点（$1010$）为红色；其余为黑色。
 
 <!-- page: 11 -->
 
@@ -186,7 +233,22 @@ min ෍
 
 Ex.
 
-![image](assets/algorithm-design-and-analysis-008/image-008.png)
+
+
+$C=\{1,2,3,4\}$。
+
+| 边 | 距离 | 图中颜色 |
+|---|---:|---|
+| $(1,2)$ | 5 | 红 |
+| $(1,3)$ | 9 | 红 |
+| $(1,4)$ | 4 | 红 |
+| $(2,3)$ | 13 | 黑 |
+| $(2,4)$ | 2 | 红 |
+| $(3,4)$ | 7 | 红 |
+
+$d(1,2)=5,\ d(1,3)=9$；$d(1,4)=4,\ d(2,3)=13$；$d(2,4)=2,\ d(3,4)=7$。
+
+
 
 <!-- page: 12 -->
 
@@ -200,7 +262,7 @@ undirected graph.
 possible permutations over {1,2, … , 𝑛} .
 • Solution is (1,2,4,3), length of cycle is 5+2+7+9=23.
 
-![image](assets/algorithm-design-and-analysis-008/image-009.png)
+根节点为 $(1)$，从左到右有三个子节点 $(1,2)$、$(1,3)$、$(1,4)$；每个子节点都有两个未标名的子节点，且这两个子节点各有一个叶节点。$(1,2)$ 的右侧后代叶节点为红色，标记为 $(1,2,4,3)$；其余节点为黑色。
 
 <!-- page: 13 -->
 
@@ -224,7 +286,19 @@ Leaves: candidate solution
 Nodes: partial solution
 • How to search. Systematically traversal the tree: DFS, BFS, …
 
-![image](assets/algorithm-design-and-analysis-008/image-010.png)
+
+
+树（按图中从左至右的子节点顺序）：
+- 1 → 2, 3, 4
+- 3 → 5, 6, 7
+- 5 → 8, 9
+- 2, 4, 6, 7, 8, 9 为叶节点。
+
+DFS: $1\to2\to3\to5\to8\to9\to6\to7\to4$
+
+BFS: $1\to2\to3\to4\to5\to6\to7\to8\to9$
+
+
 
 <!-- page: 15 -->
 
@@ -242,7 +316,17 @@ Black: finishing the traversal of this subtree
 Gray: visiting its subtree
 White: unexplored
 
-![image](assets/algorithm-design-and-analysis-008/image-011.png)
+
+
+树的子节点关系（从左至右）：$1\to(2,3,4)$；$3\to(5,6,7)$；$5\to(8,9)$；其他节点为叶节点。
+
+DFS: $1\to2\to3\to5\to8$
+
+- finished visiting: 2, 8（黑色节点）
+- being visited: 1, 3, 5（灰色节点）
+- unexplored: 9, 6, 7, 4（白色节点）
+
+
 
 <!-- page: 16 -->
 
@@ -422,7 +506,28 @@ Ex.
 
 𝑤7 = 10, 𝑊1 = 152, 𝑊2 = 130
 
-![image](assets/algorithm-design-and-analysis-008/image-012.png)
+
+
+带权搜索树（从图顶端向下；`虚线`为图中虚线分支；其他分支为实线）。
+
+```text
+90
+├─ 80 → 终点（黑）
+└─ 0
+   └─ 40
+      ├─ 30 [虚线] → 终点（黑）
+      └─ 0
+         ├─ 20
+         │  ├─ 12 [虚线] → 终点（黑）
+         │  └─ 0
+         │     ├─ 10 [虚线] → 终点（黑）
+         │     └─ 0 → 150（黑）
+         └─ 0
+            └─ 12
+               └─ 10 → 152（红）
+```
+
+
 
 <!-- page: 25 -->
 
@@ -434,7 +539,36 @@ Ex.
 
 𝑤7 = 10, 𝑊1 = 152, 𝑊2 = 130
 
-![image](assets/algorithm-design-and-analysis-008/image-013.png)
+
+
+带权搜索树（从图顶端向下；`虚线`为图中虚线分支）：
+
+```text
+90 [红]
+├─ 80 → 终点
+└─ 0 [红]
+   └─ 40 [红]
+      ├─ 30 [虚线] → 终点
+      └─ 0 [红]
+         ├─ 20
+         │  ├─ 12 [虚线] → 终点
+         │  └─ 0
+         │     ├─ 10 [虚线] → 终点
+         │     └─ 0 → 150
+         └─ 0 [红]
+            └─ 12 [红]
+               └─ 10 [红] → 152
+```
+
+it is loadable
+
+1, 3, 6, 7 on boat 1
+
+2, 4, 5 on boat 2
+
+time complexity $W(n)=O(2^n)$
+
+
 
 <!-- page: 26 -->
 
@@ -447,7 +581,15 @@ color.
 • Goal. Output all possible coloring schemes. Output “no” if there
 is none.
 
-![image](assets/algorithm-design-and-analysis-008/image-014.png)
+
+
+原图和右侧三色着色图的顶点及无向边相同：$V=\{1,2,3,4,5,6,7\}$，$E=\{(1,2),(1,6),(1,7),(2,3),(2,7),(3,4),(3,7),(4,5),(5,6),(6,7)\}$。
+
+右图着色：红色节点 $\{1,3,5\}$，蓝色节点 $\{2,6\}$，绿色节点 $\{4,7\}$。
+
+$n=7,m=3$。
+
+
 
 <!-- page: 27 -->
 
@@ -469,7 +611,11 @@ Search strategy: DFS
 
 Demo
 
-![image](assets/algorithm-design-and-analysis-008/image-015.png)
+![必要图示](../_visuals/89313d38da64be671c37145456edc067fb1f543f34343acbe05dcdcf1d1cd993.png)
+
+The first solution vector: $(1,2,1,3,1,2,3)$。
+
+
 
 <!-- page: 29 -->
 
@@ -579,25 +725,58 @@ Algorithm 6: Estimate(𝑛)
 
 Real Case: 4-Queen Puzzle
 
-![image](assets/algorithm-design-and-analysis-008/image-016.png)
+
+
+根节点为空心白色，四个子节点自左至右记为 A、B、C、D（这些记号为转写辅助，图中无标号）。所有非根节点均为绿色。
+- A 有两个子节点，右侧子节点再有一个子节点。
+- B、C 各是一条由 4 个节点组成的单分支链（计入自身）。
+- D 有两个子节点，左侧子节点再有一个子节点。
+
+17 nodes
+
+
 
 <!-- page: 36 -->
 
 Random Selected Path 1
 
-![image](assets/algorithm-design-and-analysis-008/image-017.png)
+
+
+case 1: $(1,4,2)$
+
+两棵有序树的根均为空心白点，非根节点均为绿点。左图：根的四个子节点自左到右记为 A、B、C、D（辅助记号）；A 有两个子节点，右侧子节点再有一个子节点；B、C 各为一条 4 节点单分支链（计自身）；D 有两个子节点，左侧子节点再有一个子节点。红线从根连至 A，再连至 A 的右侧子节点，最后连至其唯一子节点。
+
+右图：根有 4 个子节点，各有 2 个子节点，每个第二层子节点再各有 1 个子节点。21 nodes（右图）。
+
+
 
 <!-- page: 37 -->
 
 Random Selected Path 2
 
-![image](assets/algorithm-design-and-analysis-008/image-018.png)
+
+
+case 2: $(2,4,1,3)$
+
+两棵有序树的根均为白色空心点，其余节点为绿色。左图：根的四个子节点自左到右记为 A、B、C、D（辅助记号）；A 有两个子节点，右侧子节点再有一个子节点；B、C 各为一条 4 节点单分支链（计自身）；D 有两个子节点，左侧子节点再有一个子节点。红线为根到 B，再沿 B 的单分支链至叶节点。
+
+右图：根连接 4 条单分支链，每条链在根之外含 4 个绿色节点。17 nodes（右图）。
+
+
 
 <!-- page: 38 -->
 
 Random Selected Path 3
 
-![image](assets/algorithm-design-and-analysis-008/image-019.png)
+
+
+case 3: $(1,3)$
+
+两棵有序树的根均为白色空心点，其余节点为绿色。左图：根的四个子节点自左到右记为 A、B、C、D（辅助记号）；A 有两个子节点，右侧子节点再有一个子节点；B、C 各为一条 4 节点单分支链（计自身）；D 有两个子节点，左侧子节点再有一个子节点。红线为根至 A，再至 A 的左侧子节点。
+
+右图：根有 4 个子节点，各有 2 个叶节点。13 nodes（右图）。
+
+
 
 <!-- page: 39 -->
 

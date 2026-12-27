@@ -57,13 +57,17 @@ $B=\frac{d}{2\sin\frac{\theta}{2}}-\frac{d}{\theta}$	（1）
 
 径向圆光栅是指大量在空间均匀分布且指向圆心的刻线形成的光栅，相邻刻线之间的夹角*α*称为栅距角。图  2a是径向圆光栅，图  2b是两只栅距角相同（即*α*1=*α*2=*α*），圆心相距2*S*的径向圆光栅相向叠合产生的莫尔条纹。
 
-![formula-object](assets/university-physics-lab-2-031/image-003.png)
+![formula-object](../_visuals/4ba2cf8c63670073d49548833928b1ccc032bf730f69d8310829eb4f7266e4fd.png)
+
+a. 径向圆光栅；b. 径向圆光栅莫尔条纹。左图径向条纹从中心向外发散；右图展示两光栅叠加产生的莫尔条纹。
+
+
 
 图 2  径向圆光栅及径向圆光栅莫尔条纹
 
 若两光栅的刻划中心相距为2*S*，在以两光栅中心连线为x轴，两光栅中心连线的中点为原点的直角坐标系中，莫尔条纹满足如下方程：
 
-![formula-object](assets/university-physics-lab-2-031/image-004.png)		（2）
+$$x^2+\left(y-\frac{S}{\tan k\alpha}\right)^2=\left(\frac{S\sqrt{\tan^2 k\alpha+1}}{\tan k\alpha}\right)^2$$		（2）
 
 径向圆光栅莫尔条纹方程的推导见附录2。
 
@@ -77,7 +81,11 @@ $B=\frac{d}{2\sin\frac{\theta}{2}}-\frac{d}{\theta}$	（1）
 
 切向圆光栅是由空间分布均匀且都与一个半径很小的圆相切的众多刻线构成的圆光栅。当如图  3a的两只切向圆光栅相向叠合时，两只光栅的切线方向相反。图  3b是两只小圆半径相同，栅距角相同的切向圆光栅相向叠合产生的莫尔条纹。
 
-![formula-object](assets/university-physics-lab-2-031/image-008.png)
+![formula-object](../_visuals/fe38c7a331ca2f6d8db043fa2d8a7ff9f20c398e8df152b263e81426350e62e0.png)
+
+a. 切向圆光栅；b. 切向圆光栅莫尔条纹。右图出现近同心环状莫尔纹。
+
+
 
 图 3  切向圆光栅与切向圆光栅莫尔条纹
 
@@ -95,7 +103,7 @@ $x^2+y^2=\left(\frac{2r}{k\alpha}\right)^2$		（3）
 
 光栅传感器由光源系统，光栅系统，光电转换及处理系统组成，如图  4所示。
 
-![formula-object](assets/university-physics-lab-2-031/image-010.png)
+光源 → 准直系统 → 两光栅 $G_1G_2$ → 光电转换及处理 → 监视器。准直光通过光栅后汇聚进入处理单元。
 
 图 4  光栅传感器系统组成示意图
 

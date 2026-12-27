@@ -10,4 +10,11 @@ locator_type: none
 
 # Pasted image 20260416134427
 
-![page-001.png](assets/computing-methods-026/page-001.png)
+
+
+## 表2-21 函数表
+| x | 1.74 | 1.76 | 1.78 |
+|---|---:|---:|---:|
+| $y=\sin x$ | 0.9857 | 0.9822 | 0.9782 |
+
+

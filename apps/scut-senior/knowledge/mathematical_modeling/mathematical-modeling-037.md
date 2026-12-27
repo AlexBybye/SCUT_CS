@@ -12,23 +12,23 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/mathematical-modeling-037/image-001.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 1
 - 数学建模与实验
-![image](assets/mathematical-modeling-037/image-002.png)
-![image](assets/mathematical-modeling-037/image-003.png)
-![image](assets/mathematical-modeling-037/image-004.jpg)
-![image](assets/mathematical-modeling-037/image-005.png)
-![image](assets/mathematical-modeling-037/image-006.jpg)
-![image](assets/mathematical-modeling-037/image-007.png)
-![image](assets/mathematical-modeling-037/image-008.jpg)
+
+
+校园石刻：励学。
+
+
+
+
 - 最优化与数学规划模型
 
 <!-- slide: 2 -->
 
 - 2
 - 最优化方法概述
-![image](assets/mathematical-modeling-037/image-009.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 1、最优化理论和方法是多年来发展十分迅速的一个数学分支。
 - 2、最优化已经广泛的渗透到工程、经济、电子技术等领域。
 - 3、在数学上，最优化是一种求极值的方法。
@@ -36,7 +36,7 @@ locator_type: slide
 <!-- slide: 3 -->
 
 - 3
-![image](assets/mathematical-modeling-037/image-010.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学家对最优化问题的研究已经有很多年的历史。
 - 以前解决最优化问题的数学方法限于古典求导方法和变分法（求无约束极值问题），拉格朗日（Lagrange）乘数法解决等式约束下的条件极值问题。
 - 计算机技术的出现，使得数学家研究出了许多最优化方法和算法用以解决以前难以解决的问题。
@@ -45,7 +45,7 @@ locator_type: slide
 <!-- slide: 4 -->
 
 - 4
-![image](assets/mathematical-modeling-037/image-011.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最优化是从所有可能方案中选择最合理的一种以达到最优目标的学科。
 - 最优方案是达到最优目标的方案。
 - 最优化方法是搜寻最优方案的方法。
@@ -54,7 +54,7 @@ locator_type: slide
 
 <!-- slide: 5 -->
 
-![image](assets/mathematical-modeling-037/image-012.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最优化方法：经典极值问题
 - 包括：
 - ①无约束极值问题
@@ -63,7 +63,7 @@ locator_type: slide
 
 <!-- slide: 6 -->
 
-![image](assets/mathematical-modeling-037/image-013.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最优化方法：经典极值问题
 - 1、无约束极值问题的数学模型
 - 2、约束条件下极值问题的数学模型
@@ -73,7 +73,7 @@ locator_type: slide
 
 <!-- slide: 7 -->
 
-![image](assets/mathematical-modeling-037/image-014.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最优化方法：经典极值问题
 - 7
 - 1、无约束极值问题的求解
@@ -86,7 +86,7 @@ locator_type: slide
 
 <!-- slide: 8 -->
 
-![image](assets/mathematical-modeling-037/image-015.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最优化方法：经典极值问题
 - 8
 - 用MATLAB解无约束优化问题
@@ -99,7 +99,7 @@ locator_type: slide
 
 <!-- slide: 9 -->
 
-![image](assets/mathematical-modeling-037/image-016.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最优化方法：经典极值问题
 - 9
 - 2、有约束极值问题的求解
@@ -109,7 +109,7 @@ locator_type: slide
 
 <!-- slide: 10 -->
 
-![image](assets/mathematical-modeling-037/image-017.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最优化方法：经典极值问题
 - 10
 - ①前期分析：分析问题，找出要解决的目标，约束条件，并确立最优化的目标。
@@ -121,7 +121,7 @@ locator_type: slide
 
 <!-- slide: 11 -->
 
-![image](assets/mathematical-modeling-037/image-018.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 最优化方法：经典极值问题
 - 11
 - 2、有约束极值问题的求解
@@ -133,7 +133,7 @@ locator_type: slide
 
 <!-- slide: 12 -->
 
-![image](assets/mathematical-modeling-037/image-019.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 线性规划
 - 12
 - 例1：某豆腐店用黄豆制作两种不同口感的豆腐出售。制作口感较鲜嫩的豆腐每千克需要0.3千克一级黄豆及0.5千克二级黄豆，售价10元；制作口感较厚实的豆腐每千克需要0.4千克一级黄豆及0.2千克二级黄豆，售价5元。现小店购入9千克一级黄豆和8千克二级黄豆。
@@ -146,7 +146,7 @@ locator_type: slide
 
 <!-- slide: 13 -->
 
-![image](assets/mathematical-modeling-037/image-020.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 线性规划
 - 13
 
@@ -163,7 +163,7 @@ locator_type: slide
 
 <!-- slide: 14 -->
 
-![image](assets/mathematical-modeling-037/image-021.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 线性规划
 - 14
 - s.t.
@@ -172,7 +172,7 @@ locator_type: slide
 
 <!-- slide: 15 -->
 
-![image](assets/mathematical-modeling-037/image-022.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 线性规划
 - 15
 - 用Matlab编程求解程序如下：
@@ -189,7 +189,7 @@ locator_type: slide
 
 <!-- slide: 16 -->
 
-![image](assets/mathematical-modeling-037/image-023.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 线性规划
 - 16
 - 例2：设某工厂有甲、乙、丙、丁四个车间，生产A、B、C、D、E、F六种产品。根据机床性能和以前的生产情况，得知每单位产品所需车间的工作小时数、每个车间在一个季度工作小时的上限以及单位产品的利润，如下表所示(例如，生产一个单位的A产品，需要甲、乙、丙三个车间分别工作1小时、2小时和4小时)
@@ -197,7 +197,7 @@ locator_type: slide
 
 <!-- slide: 17 -->
 
-![image](assets/mathematical-modeling-037/image-024.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 线性规划
 - 17
 
@@ -211,7 +211,7 @@ locator_type: slide
 
 <!-- slide: 18 -->
 
-![image](assets/mathematical-modeling-037/image-025.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 线性规划
 - 18
 - 这是一个典型的最优化问题，属线性规划。
@@ -228,7 +228,7 @@ locator_type: slide
 
 <!-- slide: 19 -->
 
-![image](assets/mathematical-modeling-037/image-026.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 线性规划
 - 19
 - 数学模型：
@@ -241,7 +241,7 @@ locator_type: slide
 
 <!-- slide: 20 -->
 
-![image](assets/mathematical-modeling-037/image-027.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 整数规划
 - 20
 - 最优化问题中的所有变量均为整数时，这类问题称为整数规划问题。
@@ -251,14 +251,14 @@ locator_type: slide
 
 <!-- slide: 21 -->
 
-![image](assets/mathematical-modeling-037/image-028.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 整数规划
 - 21
 - 例    某钢厂两个炼钢炉同时各用一种方法炼钢。第一种炼法每炉用a小时，第二种用b小时（包括清炉时间）。假定这两种炼法，每炉出钢都是k公斤，而炼1公斤钢的平均燃料费第一法为m元，第二法为n元。若要求在c小时内炼钢公斤数不少于d，试列出燃料费最省的两种方法的分配方案的数学模型。
 
 <!-- slide: 22 -->
 
-![image](assets/mathematical-modeling-037/image-029.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 整数规划
 - 22
 - 设用第一种炼法炼钢x1炉，第二种炼钢x2炉
@@ -266,7 +266,7 @@ locator_type: slide
 
 <!-- slide: 23 -->
 
-![image](assets/mathematical-modeling-037/image-030.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 非线性规划
 - 23
 - 非线性规划问题的一般数学模型：
@@ -274,7 +274,7 @@ locator_type: slide
 
 <!-- slide: 24 -->
 
-![image](assets/mathematical-modeling-037/image-031.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 非线性规划
 - 24
 - 例：某公司有6个建筑工地要开工，每个工地的位置（用平面坐标系a，b表示，距离单位：km）及水泥日用量d(t)由下表给出．目前有两个临时料场位于A(5,1)，B(2,7)，日储量各有20t．假设从料场到工地之间均有直线道路相连．
@@ -283,7 +283,7 @@ locator_type: slide
 
 <!-- slide: 25 -->
 
-![image](assets/mathematical-modeling-037/image-032.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 非线性规划
 - 25
 - 建立模型
@@ -293,7 +293,7 @@ locator_type: slide
 
 <!-- slide: 26 -->
 
-![image](assets/mathematical-modeling-037/image-033.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 非线性规划
 - 26
 - 建立模型
@@ -303,7 +303,7 @@ locator_type: slide
 
 <!-- slide: 27 -->
 
-![image](assets/mathematical-modeling-037/image-034.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 多目标优化
 - 27
 - 引例1.投资问题
@@ -312,7 +312,7 @@ locator_type: slide
 
 <!-- slide: 28 -->
 
-![image](assets/mathematical-modeling-037/image-035.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 多目标优化
 - 28
 - 引例1.投资问题
@@ -321,7 +321,7 @@ locator_type: slide
 
 <!-- slide: 29 -->
 
-![image](assets/mathematical-modeling-037/image-036.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 多目标优化
 - 29
 - 投资最少：
@@ -330,20 +330,34 @@ locator_type: slide
 
 <!-- slide: 30 -->
 
-![image](assets/mathematical-modeling-037/image-037.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 赛题讲解
 - 30
 - 2021年C题为例
 
 <!-- slide: 31 -->
 
-![image](assets/mathematical-modeling-037/image-038.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 31
-![image](assets/mathematical-modeling-037/image-039.png)
+
+
+# 2021年高教社杯全国大学生数学建模竞赛题目
+（请先阅读“全国大学生数学建模竞赛论文格式规范”）
+## C题 生产企业原材料的订购与运输
+某建筑和装饰板材的生产企业所用原材料主要是木质纤维和其他植物素纤维材料，总体可分为A，B，C三种类型。该企业每年按48周安排生产，需要提前制定24周的原材料订购和转运计划，即根据产能要求确定需要订购的原材料供应商（称为“供应商”）和相应每周的原材料订购数量（称为“订货量”），确定第三方物流公司（称为“转运商”）并委托其将供应商每周的原材料供货数量（称为“供货量”）转运到企业仓库。
+该企业每周的产能为2.82万立方米，每立方米产品需消耗A类原材料0.6立方米，或B类原材料0.66立方米，或C类原材料0.72立方米。由于原材料的特殊性，供应商不能保证严格按订货量供货，实际供货量可能多于或少于订货量。为了保证正常生产的需要，该企业要尽可能保持不少于满足两周生产需求的原材料库存量，为此该企业对供应商实际提供的原材料总是全部收购。
+在实际转运过程中，原材料会有一定的损耗（损耗量占供货量的百分比称为“损耗率”），转运商实际运送到企业仓库的原材料数量称为“接收量”。每家转运商的运输能力为6000立方米/周。通常情况下，一家供应商每周供应的原材料尽量由一家转运商运输。
+原材料的采购成本直接影响到企业的生产效益，实际中A类和B类原材料的采购单价分别比C类原材料高20%和10%。三类原材料运输和储存的单位费用相同。
+附件1给出了该企业近5年402家原材料供应商的订货量和供货量数据。附件2给出了8家转运商的运输损耗率数据。请你们团队结合实际情况，对相关数据进行深入分析，研究下列问题：
+1. 根据附件1，对402家供应商的供货特征进行量化分析，建立反映保障企业生产重要性的数学模型，在此基础上确定50家最重要的供应商，并在论文中列表给出结果。
+2. 参考问题1，该企业应至少选择多少家供应商供应原材料才可能满足生产的需求？针对这些供应商，为该企业制定未来24周每周最经济的原材料订购方案，并据此制定损耗最少的转运方案。试对订购方案和转运方案的实施效果进行分析。
+3. 该企业为了压缩生产成本，现计划尽量多地采购A类和尽量少地采购C类原材料，以减少转运及仓储的成本，同时希望转运商的转运损耗率尽量少。请制定新的订购……（原图底部截断）
+
+
 
 <!-- slide: 32 -->
 
-![image](assets/mathematical-modeling-037/image-040.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学规划
 - 32
 - 目标函数
@@ -355,7 +369,7 @@ locator_type: slide
 
 <!-- slide: 33 -->
 
-![image](assets/mathematical-modeling-037/image-041.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学规划
 - 33
 - 约束条件
@@ -368,7 +382,7 @@ locator_type: slide
 
 <!-- slide: 34 -->
 
-![image](assets/mathematical-modeling-037/image-042.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学规划
 - 34
 - 模型参数
@@ -383,7 +397,7 @@ locator_type: slide
 
 <!-- slide: 35 -->
 
-![image](assets/mathematical-modeling-037/image-043.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学规划
 - 35
 - 目标函数
@@ -392,15 +406,15 @@ locator_type: slide
 - A类采购成本
 - B类采购成本
 - C类采购成本
-![image](assets/mathematical-modeling-037/image-044.png)
-![image](assets/mathematical-modeling-037/image-045.png)
+$$1.2c_1\sum_{t=1}^{24}\sum_{i=1}^{402}x_{i,t}p_{i,1,t}+1.1c_1\sum_{t=1}^{24}\sum_{i=1}^{402}x_{i,t}p_{i,2,t}+c_1\sum_{t=1}^{24}\sum_{i=1}^{402}x_{i,t}p_{i,3,t}$$
+$$+c_2\sum_{t=1}^{24}\sum_{i=1}^{402}x_{i,t}p_{i,1,t}+c_2\sum_{t=1}^{24}\sum_{i=1}^{402}x_{i,t}p_{i,2,t}+c_2\sum_{t=1}^{24}\sum_{i=1}^{402}x_{i,t}p_{i,3,t}$$
 - B类运输储存成本
 - A类运输储存成本
 - C类运输储存成本
 
 <!-- slide: 36 -->
 
-![image](assets/mathematical-modeling-037/image-046.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 数学规划
 - 36
 - 约束条件

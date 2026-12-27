@@ -34,7 +34,7 @@ locator_type: none
 
 $dz=$                                     ；
   - 交换积分的顺序，则$\int_0^1dy\int_{y^2}^yf(x,y)dx=$                              ；
-  - 设$f(x)$是周期为$2$的周期函数，它在区间![formula-object](assets/engineering-mathematical-analysis-2-020/image-009.png)上的表达式为$f(x)=\begin{cases}3,&-1<x\leq0\\x^3,&0<x\leq1\end{cases}$，则$f(x)$的Fourier级数在$x=1$处收敛于              ；
+  - 设$f(x)$是周期为$2$的周期函数，它在区间$(-1,1]$上的表达式为$f(x)=\begin{cases}3,&-1<x\leq0\\x^3,&0<x\leq1\end{cases}$，则$f(x)$的Fourier级数在$x=1$处收敛于              ；
   - 设$L:|x|+|y|=1,$取逆时针方向，则$\int_Lxy^2dx+x^2ydy=$              ．
 
 二、**计算题**（每小题10分，共40分）

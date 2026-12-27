@@ -54,7 +54,7 @@ locator_type: slide
 
 - <number>
 - 4
-![image](assets/computer-science-intro-005/image-001.jpg)
+Computing system layers (from innermost to outermost): Information → Hardware → Programming → Operating systems → Applications → Communications.
 
 <!-- slide: 6 -->
 
@@ -70,21 +70,21 @@ locator_type: slide
 ## Internal View
 
 - <number>
-![image](assets/computer-science-intro-005/image-002.jpg)
+Internal View: photograph of the components inside a car engine compartment, used to illustrate the internal implementation view.
 
 <!-- slide: 8 -->
 
 ## Abstract View
 
 - <number>
-![image](assets/computer-science-intro-005/image-003.jpg)
+Abstract View: photograph of a driver operating a car using the steering wheel and dashboard, illustrating interaction without needing knowledge of internal engine components.
 
 <!-- slide: 9 -->
 
 ## History
 
 - <number>
-![image](assets/computer-science-intro-005/image-004.jpg)
+History: Stonehenge (photograph of the ancient stone monument).
 
 <!-- slide: 10 -->
 
@@ -100,7 +100,7 @@ locator_type: slide
 - Jacquard’s Loom, the punched card
 - Charles Babbage
 - Analytical Engine
-![image](assets/computer-science-intro-005/image-005.jpg)
+Abacus: historical calculating instrument with rods and sliding beads separated by a central bar; upper and lower beads represent different values.
 
 <!-- slide: 11 -->
 
@@ -127,7 +127,7 @@ locator_type: slide
 - Memory device that rotated under a read/write head
 - Card Readers  Magnetic Tape Drives
 - Sequential auxiliary storage devices
-![image](assets/computer-science-intro-005/image-006.jpg)
+Vacuum tube: glass-enclosed electronic component with metal electrodes and connecting pins, representative of early electronic computers.
 
 <!-- slide: 13 -->
 
@@ -141,7 +141,7 @@ locator_type: slide
 - Replaced magnetic drums, information available instantly
 - Magnetic Disks
 - Replaced magnetic tape, data can be accessed directly
-![image](assets/computer-science-intro-005/image-007.jpg)
+Transistor: small electronic component displayed beside a centimetre ruler, with its entire length including leads below 2 cm; used as a comparison in the history of computer hardware.
 
 <!-- slide: 14 -->
 
@@ -201,7 +201,7 @@ locator_type: slide
 ## Assembly/Machine
 
 - <number>
-![image](assets/computer-science-intro-005/image-008.jpg)
+Assembly language encloses Machine language; the diagram illustrates the relation between the assembly-language and machine-language levels.
 - Systems programmers
 - write the assembler
 - (translator)
@@ -218,7 +218,7 @@ locator_type: slide
 - High-level Languages
 - English-like statements made programming easier:
 - Fortran, COBOL, Lisp
-![image](assets/computer-science-intro-005/image-009.jpg)
+From innermost to outermost: Machine language → Assembly language → High-level language.
 - Systems
 - programmers
 - write translators for
@@ -248,7 +248,7 @@ locator_type: slide
 
 - <number>
 - 16
-![image](assets/computer-science-intro-005/image-010.jpg)
+From innermost to outermost: Machine language → Assembly languages → High-level languages → Systems software → Application packages.
 
 <!-- slide: 22 -->
 
@@ -346,7 +346,7 @@ locator_type: slide
 ## 作业
 
 - <number>
-![image](assets/computer-science-intro-005/image-011.jpg)
+
 - 通过网络进行信息检索，写一篇400字以内
 - 关于我国计算机硬件和软件发展历史的文章。
 - 提交：http://1024.se.scut.edu.cn

@@ -54,7 +54,11 @@ ACBAC  CBBDD
 
 *v*2＝2*ah*或$v=\sqrt{2ah}$1分
 
-![formula-object](assets/university-physics-3-1-013/image-013.png)
+![formula-object](../_visuals/935c52a5b1ca68affdb740b2e31e047ee04a77b31bf8d98d85b14f86d390f4c3.png)
+
+三个受力图：质量 $M_1$ 的圆盘所受 $N_1$（左上）、$T_1$（水平向右）、$M_1g$（竖直向下）、角加速度 $\beta_1$；质量 $M_2$ 的圆盘所受 $T_1$（向左）、$N_2$（右上）、$T_2$（沿右侧向下）、$M_2g$（向下）、角加速度 $\beta_2$；质量 $m$ 的物块受 $T_2$ 向上、$mg$ 向下，加速度 $a$ 向下。
+
+
 
 求解联立方程，得
 

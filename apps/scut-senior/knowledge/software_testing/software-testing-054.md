@@ -43,7 +43,15 @@ locator_type: none
 - 测试脚本是用于执行测试的一系列指令
 - 一个测试用例的集合被称为**测试包 (test suite)**
 
-![image](assets/software-testing-054/image-001.png)
+
+
+TEST PLAN（测试计划）包含 TEST SUITE A、B、C 三套测试集合。每个集合内有三个测试用例：
+- TEST SUITE A：TEST CASE A1、A2、A3
+- TEST SUITE B：TEST CASE B1、B2、B3
+- TEST SUITE C：TEST CASE C1、C2、C3
+每个 TEST CASE 均对应独立 TEST SCRIPT，并连接一个 TEST DATA（圆柱体图标）。
+
+
 
 **Bug Report 故障报告/缺陷报告**
 
@@ -115,7 +123,17 @@ Static testing is the process of carefully and methodically reviewing and analyz
 
 § 参与者应遵循4个基本要素。
 
-![image](assets/software-testing-054/image-002.png)
+
+
+## 正式代码检查
+- 检查比走过场更全面。
+  - 代码呈现器不是代码的作者。
+  - 其他参与者是检查员。
+  - 有一个主持人来确保规则得到遵守，会议顺利进行。
+- 检查后，会编写一份报告。程序员然后进行更改，如有必要，进行重新检查。
+- 正式的代码审查在查找代码和设计中的错误方面是有效的，并且越来越受欢迎。
+
+
 
 **代码评审检查表**
 
@@ -123,43 +141,134 @@ Static testing is the process of carefully and methodically reviewing and analyz
 
 扩展知识，什么叫 OFF-BY-ONE 错误？
 
-![image](assets/software-testing-054/image-003.png)
 
-![image](assets/software-testing-054/image-004.png)
+
+**Off-by-One 错误**是在循环和数组处理时经常出现的错误，可能会导致程序崩溃或数据错误。本文将详细介绍这种错误的成因、如何识别、预防和修复的方法。希望通过这篇文章，大家能够提高代码的健壮性，避免常见的编程陷阱。Off-by-One 错误是编程中常见的逻辑错误之一，尤其是在处理循环和数组时。由于索引从 0 开始，很多开发者在编写代码时容易忽略边界条件，从而导致这种错误。
+
+Off-by-One Error: 编码中的常见陷阱 ⚠ - 腾讯云
+cloud.tencent.com/developer/article/2469218
+
+
+
+
+
+## Code review checklist: Data reference errors
+- Is an un-initialized variable referenced?（未初始化？）
+- Are array subscripts integer values and are they within the array's bounds?（数组越界？）
+- Are there off-by-one errors in indexing operations or references to arrays?（下标O1错误？）
+- Is a variable used where a constant would work better?（常量更好？）
+- Is a variable assigned a value that's of a different type than the variable?（不同类型？）
+- Is memory allocated for referenced pointers?（引用指针？）
+- Are data structures that are referenced in different functions defined identically?（数据结构 Node）
+
+
 
 Are data structures that are referenced in different functions defined identically? 不同函数中引用的数据结构定义是否相同？（比如说 Node 在链表、二叉树、N 叉树、图的定义是不同的）
 
 **数据声明错误**
 
-![image](assets/software-testing-054/image-005.png)
+
+
+## Code review checklist: Data declaration errors
+- Are the variables assigned correct length, type, storage class?（变量被分配了正确长度、类型、存储类？）
+  - E.g. should a variable be declared a string instead of an array of characters? （用 String 还是 char[]？）
+- If a variable is initialized at its declaration, is it properly initialized and consistent with its type?（声明、初始化是否一致？）
+- Are there any variable with similar names?（是否重名？）
+- Are there any variables declared that are never referenced or just referenced once (should be a constant)?（变量永未被引用/只引用一次？）
+- Are all variables explicitly declared within a specific module?
+
+
 
 Are all variables explicitly declared within a specific module? 所有变量都在特定模块中显式声明吗？
 
 **计算错误**
 
-![image](assets/software-testing-054/image-006.png)
+
+
+## Code review checklist: Computation errors
+- Do any calculations that use variables have different data types?（不同数据类型？）
+  - E.g., add a floating-point number to an integer
+- Do any calculations that use variables have the same data type but are different size?（同样数据类型+不同大小？）
+  - E.g., add a long integer to a short integer
+- Are the compiler's conversion rules for variables of inconsistent type or size understood?（编译器转换是否成功？）
+- Is overflow or underflow in the middle of a numeric calculation possible?（上溢下溢？）
+- Is it ever possible for a divisor/modulus to be 0?（除0错误？）
+- Can a variable's value go outside its meaningful range?（业务是否有意义？）
+  - E.g., can a probability be less than 0% or greater than 100%?
+- Are parentheses needed to clarify operator presence rules?（是否要括号明晰优先级？）
+
+
 
 **对比错误**
 
-![image](assets/software-testing-054/image-007.png)
+
+
+## Code review checklist: Comparison errors
+- Are the comparisons correct?（比较运算符对不对？）
+  - E.g., < instead of <=
+- Are there comparisons between floating-point values?（涉及浮点值对比？）
+  - E.g., is 1.0000001 close enough to 1.0000002 to be equal?
+- Are the operands of a Boolean operator Boolean?（不同语言的布尔不同？）
+  - E.g., in C 0 is false and non-0 is true
+
+
 
 **控制流错误**
 
-![image](assets/software-testing-054/image-008.png)
+
+
+## Code review checklist: Control flow errors
+- Do the loops terminate? If not, is that by design?（无限循环吗？）
+- Does every switch statement have a default clause?（switch有default兜底吗？）
+- Are there switch statements nested in loops?（switch存在嵌套循环吗？）
+  - E.g., careful because break statements in switch statements will not exit the loop ... but break statements not in switch statements will exit the loop.
+- Is it possible that a loop never executes? If it acceptable if it doesn't?
+- Does the compiler support short-circuiting in expression evaluation?（编译器在表达式计算是否支持短路计算？）
+
+
 
 **子程序参数错误**
 
-![image](assets/software-testing-054/image-009.png)
+
+
+## Code review checklist: Subroutine parameter errors
+- If constants are passed to the subroutine as arguments are they accidentally changed in the subroutine?（常量在子程序是否可变？）
+- Do the units of each parameter match the units of each corresponding argument?（参数是否匹配？）
+  - E.g., English versus metric
+  - This is especially pertinent for SOA components
+- Do the types and sizes of the parameters received by a subroutine match those sent by the calling code?
+
+
 
 **输入输出错误**
 
-![image](assets/software-testing-054/image-010.png)
+
+
+## Code review checklist: Input/Output errors
+- If the file or peripheral is not ready, is that error condition handled?（错误条件能处理未准备好的文件/peripheral吗；peripheral=外设）
+- Does the software handle the situation of the external device being disconnected?（未连接外设能处理吗？）
+- Have all error messages been checked for correctness, appropriateness, grammar, and spelling?（错误信息被处理了吗？）
+- Are all exceptions handled by some part of the code?（错误被处理了吗？）
+- Does the software adhere to the specified format of the date being read from or written to the external device?
+
+
 
 Does the software adhere to the specified format of the date being read from or written to the external device? / 软件是否遵循从外部设备读取或写入日期的指定格式？
 
 **其他错误项**
 
-![image](assets/software-testing-054/image-011.png)
+
+
+## 代码审查检查清单：其他检查
+- 你的代码通过lint测试了吗？例如，GCC编译器警告怎么样？
+- 你的代码在其他操作系统平台上是否可移植？
+- 代码是否处理ASCII和Unicode？
+- 国际化问题怎么样？
+- 你的代码是否依赖于已弃用的API？
+- 你的代码能移植到字节序不同的架构上吗？
+  - 例如，小端（随着内存地址的增加，数字意义增加）与大端（小端的相反）？
+
+
 
 **Ch12 软件维护**
 
@@ -185,13 +294,49 @@ Maintenance is the process of  **modifying a software system**  or component aft
 |---|---|
 | 软件演变 Evolution | 将软件不断变好的持续改变 |
 
-![image](assets/software-testing-054/image-012.png)
 
-![image](assets/software-testing-054/image-013.png)
+
+## Software Evolution
+“Software development does not stop when a system is delivered but continues throughout the lifetime of the system”
+- The system changes relate to changing needs—business and user
+- The system evolves continuously throughout its lifetime
+- Modern agile processes emphasize getting a few functionalities running, then adding new behaviors over time
+
+
+
+
+
+## 软件演变
+“软件开发不会因系统交付而停止，而是会贯穿整个系统生命周期”
+- 系统变化与不断变化的需求-业务和用户有关
+- 系统在其整个生命周期中不断进化
+- 现代敏捷流程强调实现几个功能运行，然后随着时间的推移添加新的行为
+
+
 
 **🌟 必考：软件维护的类型（CAPP）**
 
-![image](assets/software-testing-054/image-014.png)
+
+
+## 2. Types of Maintenance
+- Corrective Maintenance
+  - fixing latent errors
+  - includes temporary patches and workarounds
+- Adaptive Maintenance
+  - responding to external changes
+  - changes in hardware platform
+  - changes in support software
+- Perfective Maintenance
+  - improving the as-delivered software
+  - user enhancements
+  - efficiency improvements
+- Preventative Maintenance
+  - Improves (future) maintainability
+  - Documenting, commenting, etc.
+
+Pie chart: corrective 21%; adaptive 25%; preventative 4%; perfective includes user enhancements 43%, efficiency 4%, other 3%. Total 100%.
+
+
 
 **Corrective ~ 纠错性**
 - 修复**潜在的**错误（包括了临时的**补丁和变通方法**  patches and workarounds）
@@ -205,9 +350,37 @@ Maintenance is the process of  **modifying a software system**  or component aft
 **Preventative ~ 预防性**
 - 提升未来的可维护性（文档、注释等）
 
-![image](assets/software-testing-054/image-015.png)
 
-![image](assets/software-testing-054/image-016.png)
+
+## Problems facing maintainers
+- Maintenance programmers generally lack detailed knowledge about the system or application domain
+  - Often scarce sources available to reference
+  - Usually requires going to the source code to figure out how the system works
+  - Experienced programmers have learned to distrust documentation, usually insufficient and out of date
+    - When a quick-fix is done, the documentation is often not updated to reflect changes
+- 47% of software maintenance effort devoted to understanding the software
+  - E.g. if there are n modules and we change k of them, for each changed module we need to know possible interactions with the other n-1 modules
+- >50% of effort can be attributed to lack of user understanding
+  - Incomplete or mistaken reports of errors and enhancements
+- Low Morale - Maintenance sometimes considered second-rate job
+
+
+
+
+
+## 维护者面临的问题
+- 维护程序员通常缺乏系统或应用领域的详细知识。
+  - 经常缺乏可供参考的资料来源
+  - 通常需要查看源代码才能了解系统的工作原理。
+  - 经验丰富的程序员已经学会不信任文档，通常这些文档不充分且过时。
+    - 当快速修复完成时，文档通常不会更新以反映变化
+- 47%的软件维护工作致力于理解软件
+  - 例如，如果有n个模块，我们更改了k个模块，对于每个更改的模块，我们需要知道与其他n-1个模块的可能交互。
+- >50%的努力可以归因于用户理解不足
+  - 错误和增强功能报告不完整或错误
+- 低士气 - 维修有时被视为二流工作
+
+
 
 **软件维护的生命周期（SMLC）**
 
@@ -215,7 +388,7 @@ Changes are implemented in the software system by following a software maintenan
 
 通过遵循软件维护过程在软件系统中实施变更
 
-![image](assets/software-testing-054/image-017.jpeg)
+Problem Identification 问题定义 → Problem Analysis 软件分析 → Design 设计 → Implementation 软件执行 → System Test 系统测试 → Acceptance Test 验收测试 → Delivery 软件发行 → 回到 Problem Identification。
 
 **软件的可维护性：软件可被修改的简单程度**
 1. **理解程序**
@@ -246,7 +419,24 @@ Changes are implemented in the software system by following a software maintenan
 
 **🌟 软件维护的主要活动（major main activities）**
 
-![image](assets/software-testing-054/image-018.png)
+
+
+## Major maintenance activities
+We must understand an existing system before changing it
+- How to make the change ?
+- What are the potential ripple effects ?
+- What skills and knowledge are required ?
+
+- Identify the change
+  - What to change, why to change it there
+- Manage the process ... what resources are needed?
+- Understand the program
+  - How to make the change, determining the ripple effect
+- Make the change
+- Test the change
+- Document and record the change
+
+
 
 识别变化（是啥？为啥？）→ 管理过程（要啥资源？） → 理解程序（咋办？决定涟漪效应） → 做出改变 → 测试改变 → 文档记录 + 记录改变
 

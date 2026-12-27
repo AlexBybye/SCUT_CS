@@ -24,7 +24,11 @@ locator_type: none
 
 迈克尔逊干涉仪、钠光灯等。
 
-![image](assets/university-physics-lab-2-006/image-001.png)
+![image](../_visuals/defdc2ab818b9b75f938bd2b6d111622409ff2ea6e64aa0b0ebc33979843f123.png)
+
+光源 S 由左入射分束板 G1，一路（1）向上到平面镜 M1 并返回 G1，一路（2）向右通过补偿板 G2 到平面镜 M2 并返回；两路在 G1 合束后向下至观察处 E。图中 M2' 用虚线标示 M2 经分束板形成的虚像位置。
+
+
 
 三、实验原理
 

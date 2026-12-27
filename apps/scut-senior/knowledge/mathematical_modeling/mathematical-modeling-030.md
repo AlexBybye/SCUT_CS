@@ -59,7 +59,7 @@ locator_type: page
 
 -118-
 
-![image](assets/mathematical-modeling-030/image-001.jpeg)
+顾客随机到达 → 顾客排队 → 服务机构（服务时间随机）→ 顾客离去。虚线边界包含顾客排队、服务机构。
 
 <!-- page: 2 -->
 

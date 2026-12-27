@@ -280,9 +280,9 @@ o 迭代法的几何意义
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-051/image-001.png)
+不动点迭代的收敛图：左图的y=φ(x)为上升曲线，与y=x相交；以x0为起点，在曲线与对角线之间作竖线、水平线的阶梯，沿箭头逐步接近不动点（单调收敛）。右图的y=φ(x)为下降曲线，在与y=x之间进行同样的阶梯迭代，迭代值在不动点两侧交替，收敛于交点。
 
-![image](assets/computing-methods-051/image-002.png)
+不动点迭代的发散图：左图y=φ(x)为上升曲线，从x0经曲线和y=x之间的阶梯迭代，水平箭头指向右方并逐渐远离不动点；右图的y=φ(x)为下降曲线，迭代值在交点两侧交替，轨迹呈向外 expanding 的矩形，远离交点。
 
 <!-- page: 12 -->
 
@@ -497,7 +497,11 @@ o 埃特金迭代的几何解释
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-051/image-003.jpeg)
+![image](../_visuals/560677ddfd1c2144f4aba8436d21b0f26e8c98c1933291fc466043366f70430d.jpg)
+
+坐标图包含直线y=x、下降曲线y=φ(x)。曲线上P0、P1连成割线，和y=x相交于P；P的横坐标标为x1；P0的横坐标为x0，P1的横坐标为x1^(1)，右侧虚线标为x1^(2)。
+
+
 
 <!-- page: 20 -->
 
@@ -660,7 +664,7 @@ n 几何意义
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-051/image-004.png)
+割线求根示意：$y=f(x)$ 与横轴交于根 $p$。图中横轴从左至右依次标 $p_2,p,p_1,0,p_0$。由初值 $p_0,p_1$ 在曲线上的对应点 $(p_0,f(p_0))$ 与 $(p_1,f(p_1))$（均在横轴之下）作割线，向左外推与横轴交于新的迭代点 $p_2$。
 
 <!-- page: 24 -->
 
@@ -1154,4 +1158,4 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-051/image-005.jpeg)
+

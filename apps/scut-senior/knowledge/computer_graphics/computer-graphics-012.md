@@ -22,7 +22,7 @@ Transformation Cont.
 
 http://www.cs.ucsb.edu/~lingqi/teaching/games101.html
 
-![image](assets/computer-graphics-012/image-001.png)
+
 
 <!-- page: 2 -->
 
@@ -376,7 +376,7 @@ GAMES101
 Lingqi Yan, UC Santa Barbara
  9
 
-![image](assets/computer-graphics-012/image-002.png)
+飞行器绕质心（Center of mass）进行三种转动：Roll（滚转，绕机身纵向轴）、Pitch（俯仰，绕机翼横向轴）、Yaw（偏航，绕竖直轴）。
 
 <!-- page: 10 -->
 
@@ -704,7 +704,7 @@ Fig. 7.1 from Fundamentals of Computer Graphics, 4th Edition
 GAMES101
 Lingqi Yan, UC Santa Barbara
 
-![image](assets/computer-graphics-012/image-003.png)
+同一立方体的三种绘制结果（从左至右）：（1）平行投影完整线框：三组互相平行的立方体边在投影中各自保持平行，画出所有12条边；（2）透视投影完整线框：由于透视变形，近处和远处的边大小不同，原本平行的边投影后可趋于汇合；画出所有12条边，包括后方被挡住的3条边；（3）透视投影消隐：保持（2）的投影位置，只去掉不可见的3条后方边，保留可见轮廓及面间边。
 
 <!-- page: 20 -->
 
@@ -719,7 +719,11 @@ https://stackoverﬂow.com/questions/36573283/from-perspective-picture-to-orthog
 GAMES101
 Lingqi Yan, UC Santa Barbara
 
-![image](assets/computer-graphics-012/image-004.png)
+![image](../_visuals/cb999f6bacd6a95f82b2f93114f58906a66d10aee8344f81a8922ec27b692a90.png)
+
+Perspective projection vs. orthographic projection：同一棋盘上有红、黄、绿三球，二维投影平面上的球像大小和位置随投影方式改变。
+
+
 
 <!-- page: 21 -->
 
@@ -735,7 +739,11 @@ Orthographic Projection
 GAMES101
 Lingqi Yan, UC Santa Barbara
 
-![image](assets/computer-graphics-012/image-005.jpeg)
+![image](../_visuals/5cf66358dc63561164ebecd99070cbf7a33bd970ab51599a52ec77c7d15ede0c.jpg)
+
+Orthographic Projection：物体E与小立方体沿平行于z轴的直线投影至投影平面z=0（projection plane, z=0）；右上为yz方向示意，右下为xy平面投影，去除z坐标。
+
+
 
 <!-- page: 22 -->
 
@@ -1020,9 +1028,17 @@ https://en.wikipedia.org/wiki/Parallel_(geometry)
 GAMES101
 Lingqi Yan, UC Santa Barbara
 
-![image](assets/computer-graphics-012/image-006.png)
 
-![image](assets/computer-graphics-012/image-007.jpeg)
+
+In geometry, parallel lines are lines in a plane which do not meet; that is, two lines in a plane that do not intersect or touch each other at any point are said to be parallel. By extension, a line and a plane, or two planes, in three-dimensional Euclidean space that do not share a point are said to be parallel. However, two lines in three-dimensional space which do not meet must be in a common plane to be considered parallel; otherwise they are called skew lines. Parallel planes are planes in the same three-dimensional space that never meet.
+
+Parallel lines are the subject of Euclid's parallel postulate.[1] Parallelism is primarily a property of affine geometries and Euclidean geometry is a special instance of this type of geometry. In some other geometries, such as hyperbolic geometry, lines can have analogous properties that are referred to as parallelism.
+
+Figure: Line art drawing of parallel lines and curves.
+
+
+
+透视现象：实际相互平行的两条铁轨在照片中向远方逐渐靠拢，趋向消失点。
 
 <!-- page: 28 -->
 
@@ -1066,7 +1082,11 @@ Fig. 7.13 from Fundamentals of Computer Graphics, 4th Edition
 GAMES101
 Lingqi Yan, UC Santa Barbara
 
-![image](assets/computer-graphics-012/image-008.png)
+![image](../_visuals/c288b6ee3459bd19d06430dde9ef051fa4652424206360d6a2cb58398b5fd7e8.png)
+
+Perspective projection几何变换示意：左为近端截面较小、远端截面较大的视锥台（frustum）；右为对应的长方体（cuboid）；空间内的线段与前后截面随之变换。
+
+
 
 <!-- page: 30 -->
 

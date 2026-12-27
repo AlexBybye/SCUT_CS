@@ -23,8 +23,12 @@ locator_type: slide
 广义调制 － 分为基带调制和带通调制（也称载波调制）。 
 狭义调制 － 仅指带通调制。在无线通信和其他大多数场合，调制一词均指载波调制。
 
-![image](assets/signals-and-communication-020/image-001.png)
-![image](assets/signals-and-communication-020/image-002.png)
+$m(t)$：一个从零开始、先正后负并回到零的正弦周期；横轴 t。
+![image](../_visuals/dad901fe644637f11b1d19f96072ca14da2752731de55f3e1472c27a9a2d954c.png)
+
+$s_{\rm AM}(t)$：调幅高频波形及上下两条虚线包络；横轴 t。
+
+
 
 <!-- slide: 3 -->
 
@@ -35,9 +39,13 @@ locator_type: slide
 已调信号 － 载波受调制后称为已调信号。
 解调（检波） － 调制的逆过程，其作用是将已调信号中的调制信号恢复出来。
 
-![image](assets/signals-and-communication-020/image-003.png)
-![image](assets/signals-and-communication-020/image-004.png)
-![image](assets/signals-and-communication-020/image-005.png)
+$m(t)$：一个从零开始、先正后负并回到零的正弦周期；横轴 t。
+![image](../_visuals/dad901fe644637f11b1d19f96072ca14da2752731de55f3e1472c27a9a2d954c.png)
+
+$s_{\rm AM}(t)$：调幅高频波形及上下两条虚线包络；横轴 t。
+
+
+载波：沿时间轴 t 的恒定振幅、恒定频率正弦波。
 
 <!-- slide: 4 -->
 
@@ -102,7 +110,14 @@ locator_type: slide
 
 ## 调幅的程度及“过调幅”：
 
-![image](assets/signals-and-communication-020/image-006.png)
+![必要图示](../_visuals/fddcf48644961471736b07819edc0d58e91e5d9bf8253aea94500c069e27dfb7.png)
+
+调幅系数 $m=\frac{|m(t)|_{\max}}{A_0}$。上排为 $A_0+m(t)$，下排为 $s_{\rm AM}(t)$，横轴 t。
+- 正常调幅：$m<1$。
+- 临界状态：$m=1$。
+- 过调幅：$m>1$，标出包络失真。
+
+
 
 <!-- slide: 10 -->
 

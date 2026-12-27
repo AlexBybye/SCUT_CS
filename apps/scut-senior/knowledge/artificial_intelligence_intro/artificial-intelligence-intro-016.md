@@ -26,12 +26,16 @@ locator_type: slide
 - “How are you”
 - “5-5”
 - “Hello”
-![image](assets/artificial-intelligence-intro-016/image-001.jpg)
+![image](../_visuals/ac38b01448a10edcab5e7292f1f57a7c05964333e5aed9dbb585753de86b5142.jpg)
+
+蓝色音频波形图：横轴 0 至 $5\times10^4$，纵轴 −0.5 至 0.5。约 $1.9\times10^4$ 前接近零，随后出现振幅较小的一段信号，约 $3.3\times10^4$ 至 $4.0\times10^4$ 有较强波动，峰值约 ±0.4，之后逐渐衰减。保留原图以表达实际波形与动态包络。
+
+
 - “Hi”
-![image](assets/artificial-intelligence-intro-016/image-002.jpg)
+围棋局面示意：木质棋盘上布置有许多黑白棋子，体现人工智能所面对的围棋博弈问题。
 - (what the user said)
 - (system response)
-![image](assets/artificial-intelligence-intro-016/image-003.jpg)
+图像输入示例：一只橘色猫侧躺，头部倾斜，面对镜头（cat）。
 - (next move)
 
 <!-- slide: 3 -->
@@ -39,17 +43,17 @@ locator_type: slide
 ## Framework
 
 - A set of function
-![image](assets/artificial-intelligence-intro-016/image-004.png)
+图像输入示例：一只橘色小猫（kitten/cat）坐立在草地边。
 - “cat”
 - “dog”
-![image](assets/artificial-intelligence-intro-016/image-005.png)
-![image](assets/artificial-intelligence-intro-016/image-006.png)
+图像输入示例：一只白色身体、浅棕耳朵的小狗（dog）在草地上。
+图像输入示例：一只橘色小猫（kitten/cat）坐立在草地边。
 - “monkey”
 - “snake”
-![image](assets/artificial-intelligence-intro-016/image-007.png)
+图像输入示例：一只白色身体、浅棕耳朵的小狗（dog）在草地上。
 - Model
 - “cat”
-![image](assets/artificial-intelligence-intro-016/image-008.jpg)
+图像输入示例：一只橘色猫侧躺，头部倾斜，面对镜头（cat）。
 - Image Recognition:
 
 > 备注：Repeat again
@@ -58,10 +62,21 @@ locator_type: slide
 
 ## Framework
 
-![image](assets/artificial-intelligence-intro-016/image-009.png)
+
+
+令 $x_c$ 为小猫图像，$x_d$ 为小狗图像。图示两个不同函数对同样输入产生不同输出：
+
+| 输入 | $f_1$ 输出 | $f_2$ 输出 |
+|---|---|---|
+| $x_c$（小猫） | “cat” | “money” |
+| $x_d$（小狗） | “dog” | “snake” |
+
+即 $f_1(x_c)=\text{cat},f_1(x_d)=\text{dog}$；$f_2(x_c)=\text{money},f_2(x_d)=\text{snake}$（原图写 money，照录）。
+
+
 - A set of function
 - “cat”
-![image](assets/artificial-intelligence-intro-016/image-010.jpg)
+图像输入示例：一只橘色猫侧躺，头部倾斜，面对镜头（cat）。
 - Image Recognition:
 - Model
 - Training
@@ -69,11 +84,11 @@ locator_type: slide
 - Goodness of function f
 - Better!
 - “monkey”
-![image](assets/artificial-intelligence-intro-016/image-011.png)
-![image](assets/artificial-intelligence-intro-016/image-012.png)
+图像示例：一只猴子坐在户外，手中拿着展开的报纸，呈现类似阅读的姿态。
+图像输入示例：一只橘色小猫（kitten/cat）坐立在草地边。
 - “cat”
 - “dog”
-![image](assets/artificial-intelligence-intro-016/image-013.png)
+图像输入示例：一只白色身体、浅棕耳朵的小狗（dog）在草地上。
 - function input:
 - function output:
 - Supervised Learning
@@ -86,21 +101,21 @@ locator_type: slide
 
 - A set of function
 - “cat”
-![image](assets/artificial-intelligence-intro-016/image-014.jpg)
+图像输入示例：一只橘色猫侧躺，头部倾斜，面对镜头（cat）。
 - Image Recognition:
 - Model
 - Training
 - Data
 - Goodness of function f
 - “monkey”
-![image](assets/artificial-intelligence-intro-016/image-015.png)
-![image](assets/artificial-intelligence-intro-016/image-016.png)
+图像示例：一只猴子坐在户外，手中拿着展开的报纸，呈现类似阅读的姿态。
+图像输入示例：一只橘色小猫（kitten/cat）坐立在草地边。
 - “cat”
 - “dog”
-![image](assets/artificial-intelligence-intro-016/image-017.png)
+图像输入示例：一只白色身体、浅棕耳朵的小狗（dog）在草地上。
 - Pick the “Best” Function
 - Using
-![image](assets/artificial-intelligence-intro-016/image-018.jpg)
+图像输入示例：一只橘色猫侧躺，头部倾斜，面对镜头（cat）。
 - “cat”
 - Training
 - Testing
@@ -114,5 +129,12 @@ locator_type: slide
 
 ## Machine Learning is so simple ……
 
-![image](assets/artificial-intelligence-intro-016/image-019.jpg)
+
+
+“把大象放入冰箱”三步示意（来源标注 CDC.TENCENT.COM）：
+1. 打开冰箱门。
+2. 将大象放入冰箱。
+3. 关闭冰箱门，大象已在冰箱内。
+
+
 - 就好像把大象放進冰箱 ……

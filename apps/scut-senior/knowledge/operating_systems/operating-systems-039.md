@@ -12,13 +12,13 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/operating-systems-039/image-001.jpg)
+
 - 操 作 系 统
 - 钟竞辉
 - 办公室：B3-515
 - 电子邮箱：jinghuizhong@scut.edu.cn
-![image](assets/operating-systems-039/image-002.png)
-![image](assets/operating-systems-039/image-003.png)
+
+
 
 <!-- slide: 2 -->
 
@@ -29,7 +29,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 50分
-![image](assets/operating-systems-039/image-004.png)
+
 
 <!-- slide: 3 -->
 
@@ -41,7 +41,7 @@ locator_type: slide
 - D. 剥夺式优先级调度算法
 - 主观题
 - 50分
-![image](assets/operating-systems-039/image-005.png)
+
 
 <!-- slide: 4 -->
 
@@ -53,7 +53,7 @@ locator_type: slide
 - 作答
 - 主观题
 - 50分
-![image](assets/operating-systems-039/image-006.png)
+
 
 <!-- slide: 5 -->
 
@@ -61,7 +61,7 @@ locator_type: slide
 - 作答
 - 主观题
 - 100分
-![image](assets/operating-systems-039/image-007.png)
+
 
 <!-- slide: 6 -->
 
@@ -82,7 +82,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 50分
-![image](assets/operating-systems-039/image-008.png)
+
 
 <!-- slide: 8 -->
 
@@ -95,10 +95,10 @@ locator_type: slide
 - C
 - D
 - 提交
-![image](assets/operating-systems-039/image-009.png)
+地址结构（从高位到低位）：`页目录号 | 页号 | 页内偏移量`。
 - 单选题
 - 1分
-![image](assets/operating-systems-039/image-010.png)
+
 
 <!-- slide: 9 -->
 
@@ -110,11 +110,11 @@ locator_type: slide
 - B
 - C
 - D
-![image](assets/operating-systems-039/image-011.png)
+地址结构（从高位到低位）：`页目录号 | 页号 | 页内偏移量`。
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-039/image-012.png)
+
 
 <!-- slide: 10 -->
 
@@ -130,7 +130,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 50分
-![image](assets/operating-systems-039/image-013.png)
+
 
 <!-- slide: 11 -->
 
@@ -147,7 +147,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-039/image-014.png)
+
 
 <!-- slide: 12 -->
 
@@ -155,7 +155,7 @@ locator_type: slide
 - 作答
 - 主观题
 - 100分
-![image](assets/operating-systems-039/image-015.png)
+
 
 <!-- slide: 13 -->
 
@@ -179,7 +179,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 50分
-![image](assets/operating-systems-039/image-016.png)
+
 
 <!-- slide: 15 -->
 
@@ -196,7 +196,7 @@ locator_type: slide
 - 这台打印机每分钟打印50×80×6=24000个字符，即每秒打印400个字符。每个字符打印中断需要占用CPU时间50us，所以每秒用于中断的系统开销为400×50us =20ms。若使用中断驱动I/O，则CPU剩余的980ms 可用于其他处理，中断的开销占CPU的2%。因此，使用中断驱动IO方式运行这台打印机是有意义的。
 - 单选题
 - 1分
-![image](assets/operating-systems-039/image-017.png)
+
 - 此题未设置答案，请点击右侧设置按钮
 
 <!-- slide: 16 -->
@@ -205,7 +205,7 @@ locator_type: slide
 - 作答
 - 主观题
 - 100分
-![image](assets/operating-systems-039/image-018.png)
+
 
 <!-- slide: 17 -->
 
@@ -232,7 +232,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 50分
-![image](assets/operating-systems-039/image-019.png)
+
 
 <!-- slide: 19 -->
 
@@ -248,7 +248,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-039/image-020.png)
+
 
 <!-- slide: 20 -->
 
@@ -256,7 +256,7 @@ locator_type: slide
 - 作答
 - 主观题
 - 100分
-![image](assets/operating-systems-039/image-021.png)
+
 
 <!-- slide: 21 -->
 
@@ -265,14 +265,14 @@ locator_type: slide
 - 分区存储管理中常采用的分配策略有：首次适应算法、循环首次适应算法、最佳适应算法、最坏适应算法。　　a.首次适应算法的优缺点：保留了高址部分的大空闲区，有利于后到来的大型作业的分配；低址部分不断被划分，留下许多难以利用的、小的空闲区，且每次分区分配查找时都是从低址部分开始，会增加查找时的系统开销。　　b.循环首次适应算法的优缺点：使内存中的空闲分区分布得更为均匀，减少了查找时的系统开销；缺乏大的空闲分区，从而导致不能装入大型作业。　　c.最佳适应算法的优缺点：每次分配给文件的都是最适合该文件大小的分区；内存中留下许多难以利用的小的空闲区。　　d.最坏适应算法的优缺点：给文件分配分区后剩下的的空闲区不至于太小，产生碎片的几率最小，对中小型文件分配分区操作有利；使存储器中缺乏大的空闲区，对大型文件的分区分配不利
 - 主观题
 - 100分
-![image](assets/operating-systems-039/image-022.png)
+
 
 <!-- slide: 22 -->
 
 - 作答
-![image](assets/operating-systems-039/image-023.png)
-![image](assets/operating-systems-039/image-024.png)
-![image](assets/operating-systems-039/image-025.png)
+32位虚拟地址：`页号（20位） | 页内偏移量（12位）`。
+32位虚拟地址：`页目录号（10位） | 页表索引（10位） | 页内偏移量（12位）`。
+页表基地址 0020 0000H；物理地址1 处记录页框号1，指向物理地址 0090 0000H 的代码页面1；物理地址2处记录页框号2，指向物理地址3的代码页面2。图示代码页面2位于代码页面1上方。
 - 某计算机主存按字节编址，逻辑地址和物理地址都是32位，页表项大小为4B。请回答下列问题:
 - 若使用一级页表的分页存储管理方式，逻辑地址结构为
 - 则页的大小是多少字节?页表最大占用多少字节?
@@ -284,7 +284,7 @@ locator_type: slide
 - 该代码段对应的两个页表项的物理地址、这两个页表项中的页框号，以及代码页面2的起始物理地址。
 - 主观题
 - 100分
-![image](assets/operating-systems-039/image-026.png)
+
 
 <!-- slide: 23 -->
 
@@ -296,7 +296,14 @@ locator_type: slide
 - 代码页面1的逻辑地址为0000 8000H，表明其位于第8个页处，对应页表中的第8个页表项，
 - 所以第8个页表项的物理地址=页表始址＋8×页表项的字节数=0020 0000H +8×4 = 0020 0020H。
 - 由此可得如下图所示的答案。
-![image](assets/operating-systems-039/image-027.png)
+
+
+|页表项物理地址|页框号|代码页物理地址|对象|
+|---|---|---|---|
+|0020 0024H|00901H|0090 1000H|代码页面2|
+|0020 0020H|00900H|0090 0000H|代码页面1|
+
+
 
 <!-- slide: 24 -->
 
@@ -305,13 +312,40 @@ locator_type: slide
 - 每个物理块放⒉条记录。文件A所在的目录如下图所示。文件目录采用多级树形目录结构，
 - 由根目录结点、作为目录文件的中间结点和作为信息文件的树叶组成，每个目录项占127B，
 - 每个物理块放4个目录项，根目录的第一块常驻内存。试问:
-![image](assets/operating-systems-039/image-028.png)
+
+
+目录树：
+```text
+root/
+  bin
+  dev
+  etc
+  boot
+  usr/
+    like
+    marg
+    mik
+    za
+    you
+    hc/
+      file1
+      dir1/
+        A
+        B
+        C
+      dir2/
+        D
+        E
+  tmp
+```
+
+
 - 1）若文件的物理结构采用链式存储方式，链指针地址占2B，则要将文件A读入内存，
 - 至少需要存取几次硬盘?
 - 2）若文件为连续文件，则要读文件A的第487条记录至少要存取几次硬盘?
 - 主观题
 - 10分
-![image](assets/operating-systems-039/image-029.png)
+
 
 <!-- slide: 25 -->
 
@@ -328,7 +362,7 @@ locator_type: slide
 - 3）位示图中第18个字的第16位对应的块号是多少?
 - 主观题
 - 100分
-![image](assets/operating-systems-039/image-030.png)
+
 
 <!-- slide: 27 -->
 
@@ -344,14 +378,38 @@ locator_type: slide
 - 说明分别使用FCFS、RR（时间片=1)、SJF及非剥夺式优先级调度算法时，
 - 这些作业的执行情况（优先级的高低顺序依次为1到5 ).
 - 针对上述每种调度算法，给出平均周转时间和平均带权周转时间。
-![image](assets/operating-systems-039/image-031.png)
+
+
+|作业|执行时间|优先级|
+|---|---:|---:|
+|1|10|3|
+|2|1|1|
+|3|2|3|
+|4|1|4|
+|5|5|2|
+
+
 - 主观题
 - 10分
-![image](assets/operating-systems-039/image-032.png)
+
 
 <!-- slide: 29 -->
 
-![image](assets/operating-systems-039/image-033.png)
+
+
+|算法|时间类型|P₁|P₂|P₃|P₄|P₅|平均时间|
+|---|---|---:|---:|---:|---:|---:|---:|
+|—|运行时间|10|1|2|1|5|3.8|
+|FCFS|周转时间|10|11|13|14|19|13.4|
+|FCFS|加权周转时间|1|11|6.5|14|3.8|7.26|
+|RR|周转时间|19|2|7|4|14|9.2|
+|RR|加权周转时间|1.9|2|3.5|4|2.8|2.84|
+|SJF|周转时间|19|1|4|2|9|7|
+|SJF|加权周转时间|1.9|1|2|2|1.8|1.74|
+|优先级|周转时间|16|1|18|19|6|12|
+|优先级|加权周转时间|1.6|1|9|19|1.2|6.36|
+
+
 - 所以，FCFS的平均周转时间为13.4，平均加权周转时间为7.26.
 - RR的平均周转时间为9.2，平均加权周转时间为2.84。
 - SJF的平均周转时间为7，平均加权周转时间为1.74。

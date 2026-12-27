@@ -91,59 +91,59 @@ $$
 
 **三、（15分）**
 
-设![image](assets/probability-theory-012/image-005.png)、![image](assets/probability-theory-012/image-006.png)为两个随机事件,  且![image](assets/probability-theory-012/image-007.png),令
+设$A$、$B$为两个随机事件,  且$P(A)=\frac14,\ P(B\mid A)=\frac13,\ P(A\mid B)=\frac12$,令
 
-![image](assets/probability-theory-012/image-008.png)
+$X=\begin{cases}1,&\text{当A发生}\\0,&\text{当A不发生}\end{cases},\quad Y=\begin{cases}1,&\text{当B发生}\\0,&\text{当B不发生}\end{cases}$
 
-求:(1)二维随机变量![image](assets/probability-theory-012/image-009.png)的概率分布;
+求:(1)二维随机变量$(X,Y)$的概率分布;
 
-(2)![image](assets/probability-theory-012/image-010.png)和![image](assets/probability-theory-012/image-011.png)的相关系数![image](assets/probability-theory-012/image-012.png);
+(2)$X$和$Y$的相关系数$\rho_{XY}$;
 
-(3) ![image](assets/probability-theory-012/image-013.png)的概率分布.
+(3) $Z=X^2+Y^2$的概率分布.
 
-**解**  (1)由于![image](assets/probability-theory-012/image-014.png),所以
+**解**  (1)由于$P(AB)=P(A)P(B\mid A)=\frac1{12},\ P(B)=\frac{P(AB)}{P(A\mid B)}=\frac16$,所以
 
-![image](assets/probability-theory-012/image-015.png)
+$P\{X=1,Y=1\}=P(AB)=\frac1{12}$
 
-![image](assets/probability-theory-012/image-016.png)
+$P\{X=1,Y=0\}=P(A\overline B)=P(A)-P(AB)=\frac16$
 
-![image](assets/probability-theory-012/image-017.png)
+$P\{X=0,Y=1\}=P(\overline AB)=P(B)-P(AB)=\frac1{12}$
 
-![image](assets/probability-theory-012/image-018.png)
+$P\{X=0,Y=0\}=P(\overline A\overline B)=1-P(A\cup B)=1-[P(A)+P(B)-P(AB)]=\frac23$
 
-所以![image](assets/probability-theory-012/image-019.png)的概率分布为
+所以$(X,Y)$的概率分布为
 
-![image](assets/probability-theory-012/image-020.png)
+$Y$
 
-![image](assets/probability-theory-012/image-021.png)              0      1
+$X$              0      1
 
-0              ![image](assets/probability-theory-012/image-022.png)     ![image](assets/probability-theory-012/image-023.png)
+0              $\frac23$     $\frac1{12}$
 
-1              ![image](assets/probability-theory-012/image-024.png)     ![image](assets/probability-theory-012/image-025.png)
+1              $\frac16$     $\frac1{12}$
 
-(2) 由于![image](assets/probability-theory-012/image-026.png),所以
+(2) 由于$EX=P(A)=\frac14,\ EY=P(B)=\frac16,\ EXY=\frac1{12}$,所以
 
-![image](assets/probability-theory-012/image-027.png)
+$\operatorname{cov}(X,Y)=EXY-EX\cdot EY=\frac1{24}$
 
-![image](assets/probability-theory-012/image-028.png)
+$EX^2=P(A)=\frac14,\ EY^2=P(B)=\frac16$
 
-![image](assets/probability-theory-012/image-029.png)
+$DX=EX^2-(EX)^2=\frac3{16},\ DY=EY^2-(EY)^2=\frac5{36}$
 
-![image](assets/probability-theory-012/image-030.png)
+$\rho_{XY}=\frac{\operatorname{cov}(X,Y)}{\sqrt{DX\cdot DY}}=\frac1{\sqrt{15}}$
 
-(3)![image](assets/probability-theory-012/image-031.png)的可能取值为0,1,2，则
+(3)$Z$的可能取值为0,1,2，则
 
-![image](assets/probability-theory-012/image-032.png)
+$P\{Z=0\}=P\{X=0,Y=0\}=\frac23$
 
-![image](assets/probability-theory-012/image-033.png)
+$P\{Z=1\}=P\{X=0,Y=1\}+P\{X=1,Y=0\}=\frac14$
 
-![image](assets/probability-theory-012/image-034.png)
+$P\{Z=2\}=P\{X=1,Y=1\}=\frac1{12}$
 
-所以![image](assets/probability-theory-012/image-035.png)的概率分布为
+所以$Z$的概率分布为
 
-![image](assets/probability-theory-012/image-036.png)            0      1      2
+$Z$            0      1      2
 
-![image](assets/probability-theory-012/image-037.png)      ![image](assets/probability-theory-012/image-038.png)     ![image](assets/probability-theory-012/image-039.png)     ![image](assets/probability-theory-012/image-040.png)
+$P$      $\frac23$     $\frac14$     $\frac1{12}$
 
 **四、**(10分)设$P\left \{ {Y>X}\right \}$，且相互独立$P\left \{ {Y>X}\right \}$，
 
@@ -176,21 +176,32 @@ $P\left \{ {Y>X}\right \}$
 
 所以$P\left \{ {Y>X}\right \}$
 
-**五、（13）**从学校乘汽车到火车站的途中有3个交通岗，假设在各个交通岗遇到红灯的事件是相互独立的，并且概率都是2/5.  设![image](assets/probability-theory-012/image-041.png)为途中遇到红灯的次数，求![image](assets/probability-theory-012/image-042.png)的分布列、分布函数、数学期望和方差.
+**五、（13）**从学校乘汽车到火车站的途中有3个交通岗，假设在各个交通岗遇到红灯的事件是相互独立的，并且概率都是2/5.  设$X$为途中遇到红灯的次数，求$X$的分布列、分布函数、数学期望和方差.
 
-解：![image](assets/probability-theory-012/image-043.png)的概率分布为
+解：$X$的概率分布为
 
-![image](assets/probability-theory-012/image-044.png)
+$P(X=k)=C_3^k\left(\frac25\right)^k\left(\frac35\right)^{3-k},\qquad k=0,1,2,3.$
 
-即        ![image](assets/probability-theory-012/image-045.png)
+即        
 
-![image](assets/probability-theory-012/image-046.png)的分布函数为
+|$X$|0|1|2|3|
+|---|---:|---:|---:|---:|
+|$P$|$\frac{27}{125}$|$\frac{54}{125}$|$\frac{36}{125}$|$\frac8{125}$|
 
-![image](assets/probability-theory-012/image-047.png)
 
-![image](assets/probability-theory-012/image-048.png)
 
-![image](assets/probability-theory-012/image-049.png).
+$X$的分布函数为
+
+
+
+$$F(x)=\begin{cases}0,&x<0\\27/125,&0\le x<1\\81/125,&1\le x<2\\117/125,&2\le x<3\\1,&x\ge3\end{cases}$$
+（最后一行原图不等号字形缺失，按分布函数区间含义记为 $x\ge3$。）
+
+
+
+$EX=3\times\frac25=\frac65,$
+
+$DX=3\times\frac25\times\frac35=\frac{18}{25}$.
 
 **六、（10分）**某校有1000名学生,每人以80%的概率去图书馆自习,问图书馆至少应设多少个座位,才能以99%的概率保证去上自习的同学都有座位坐?
 
@@ -226,7 +237,22 @@ $$
 
 （2）
 
-**![formula-object](assets/probability-theory-012/image-063.png)**
+**
+
+$H_0:\sigma^2=\sigma_0^2$。
+找统计量
+$$\chi^2=\frac1{\sigma_0^2}\sum_{i=1}^n(X_i-\bar X)^2\sim\chi^2(n-1)$$
+$$\chi_{1-\alpha/2}^2(n-1)=\chi_{0.975}^2(4)=11.143$$
+$$\chi_{\alpha/2}^2(n-1)=\chi_{0.025}^2(4)=0.484$$
+$$\bar x=\frac15(1.32+1.55+1.36+1.40+1.44)=1.414$$
+$$\begin{aligned}
+\chi^2&=\frac1{\sigma_0^2}\sum_{i=1}^n(x_i-\bar x)^2=\frac1{0.048^2}\sum_{i=1}^5(x_i-\bar x)^2\\
+&=\frac1{0.048^2}[(1.32-1.414)^2+(1.55-1.414)^2+(1.36-1.414)^2\\&\qquad +(1.40-1.44)^2+(1.44-1.414)^2]\\
+&=13.51
+\end{aligned}$$
+因为 $\chi^2=13.51>\chi_{\alpha/2}^2(n-1)=11.143$，所以拒绝 $H_0$。即这一天生产的涤纶纤度 X 均方差不正常。（原图末式及代入值照录。）
+
+**
 
 **八、（20分）**  设总体$X$服从$[0,\theta]$上的均匀分布, $X_1,X_2,\cdots,X_n$是来自$X$的样本.(1)求$\theta$的矩估计量$\hat{\theta}_1$;(2)求$\theta$的极大似然估计$\hat{\theta}_2$;(3)证明$\hat{\theta}_1$,$T_{1}=\frac{n+1}{n}\hat{\theta}_{2}$和$T_2=$$(n+1)\min\limits_{1\leqslant i\leqslant n}X_i$均是$\theta$的无偏估计量;(4)证明$T_1$较$\hat{\theta}_1$和$T_2$有效.
 

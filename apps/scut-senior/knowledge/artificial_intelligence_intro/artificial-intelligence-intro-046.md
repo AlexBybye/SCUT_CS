@@ -84,13 +84,13 @@ D. O(N2)
 
 8. 下列函数中哪个是ReLU激活函数（     ）
 
-A.  ![image](assets/artificial-intelligence-intro-046/image-001.png)		B.  ![image](assets/artificial-intelligence-intro-046/image-002.png)
+A.  函数曲线：横轴标 −10、0、10，纵轴标 0、1。蓝色曲线呈 S 形单调上升，左侧趋近 0，经过原点上方，右侧趋近 1。		B.  函数曲线：横轴标 −10、0、10；纵轴标 −1、1。蓝色曲线呈 S 形单调上升，左侧趋近 −1，经原点附近，右侧趋近 1。
 
-C.  ![image](assets/artificial-intelligence-intro-046/image-003.png)	D.  ![image](assets/artificial-intelligence-intro-046/image-004.png)
+C.  函数曲线：横轴标 −10、0、10，纵轴标 0、10。蓝线在负半轴为 0，通过原点后随横轴线性增加，在 x=10 处达到 y=10。	D.  函数曲线：横轴标 −10、0、10，纵轴标 −2、10。蓝线在负半轴左侧趋于水平且低于零，在原点附近平滑上升，正半轴近似线性增长至 x=10、y=10。
 
 9. 下图所示的加法操作，A处的输入为3，B处的输入为4，C处的输出为7，如果C处的梯度为2，则A处和B处的梯度分别是（      ）
 
-![image](assets/artificial-intelligence-intro-046/image-005.png)
+A=3，B=4，A+B=C=7。
 
 A.  1, 1
 
@@ -102,7 +102,7 @@ D.  4, 3
 
 10. 下图所示7*7的输入，如果卷积核为3*3，步幅为1，则卷积操作的输出为（      ）
 
-![image](assets/artificial-intelligence-intro-046/image-006.png)
+7×7 方格，左上角 3×3 区域为绿色标记，其余方格未染色。横纵方向均标 7。
 
 A. 1*1
 
@@ -188,7 +188,23 @@ D. 两者均是学习输入变量和输出变量之间潜在关系模型
 
 20、在构建一个决策树模型时，我们对某个属性分割节点，下面四张图中，哪个属性对应的信息增益最大？（    ）
 
-**![image](assets/artificial-intelligence-intro-046/image-007.png)**
+**
+
+图示将 14 条 yes/no 标签按每个属性取值分组：
+|属性|取值|类别标签（按原图从上到下）|
+|---|---|---|
+|outlook|sunny|yes, yes, no, no, no|
+|outlook|overcast|yes, yes, yes, yes|
+|outlook|rainy|yes, yes, yes, no, no|
+|humidity|high|yes, yes, yes, no, no, no, no|
+|humidity|normal|yes, yes, yes, yes, yes, yes, no|
+|windy|false|yes, yes, yes, yes, yes, yes, no, no|
+|windy|true|yes, yes, yes, no, no, no|
+|temperature|hot|yes, yes, no, no|
+|temperature|mild|yes, yes, yes, yes, no, no|
+|temperature|cool|yes, yes, yes, no|
+
+**
 
 A、outlook    B、humidity    C、windy    D、temperature
 
@@ -356,7 +372,7 @@ A. 冗余属性不会对决策树的准确率造成不利的影响 B. 子树可�
 
 45. 机器学习效果的评价指标中，指标（ ）是正确定义的
 
-![image](assets/artificial-intelligence-intro-046/image-008.png)
+全集 T 内有两个相交的圆。左侧实线圆竖向阴影，右侧虚线圆横向阴影。两圆交集（横竖阴影叠加）标 a；仅右圆区域标 b；两圆外、T 内区域标 c；仅左圆区域标 d。
 
 图中a：判定属于类且判定正确；b：判定属于类且判定错误； c：判定不属于类且判定正确； d：
 
@@ -375,7 +391,7 @@ $$
 R_{1}=\begin{bmatrix}0.8&0.2&0.5\\0.2&0.4&0.9\\1&0&0.7\end{bmatrix}R_{2}=\begin{bmatrix}0.1&0.9\\0.7&0.8\\0&1\end{bmatrix}
 $$
 
-A. $\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}$![image](assets/artificial-intelligence-intro-046/image-011.png) B.  $\left[\begin{array}{ccc}0.8&0.2&0.5\\0.2&0.4&0.9\\1&0&0.7\end{array}\right]$![image](assets/artificial-intelligence-intro-046/image-013.png) C. $\left[\begin{array}{cc}0.1&0.9\\0.7&0.8\\0&1\\\end{array}\right]$![image](assets/artificial-intelligence-intro-046/image-015.png) D. $\begin{bmatrix}0.8&0.2\\0.9&0.4\\0.9&0.1\end{bmatrix}$
+A. $\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}$$$\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}$$ B.  $\left[\begin{array}{ccc}0.8&0.2&0.5\\0.2&0.4&0.9\\1&0&0.7\end{array}\right]$$$\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}$$ C. $\left[\begin{array}{cc}0.1&0.9\\0.7&0.8\\0&1\\\end{array}\right]$$$\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}$$ D. $\begin{bmatrix}0.8&0.2\\0.9&0.4\\0.9&0.1\end{bmatrix}$
 
 **二、简答题**
 
@@ -421,13 +437,30 @@ A. $\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}$![image](assets/artifi
 
 1.  对下图所示的博弈树，以优先生成左边结点的顺序来进行α-β剪支搜索，请在博弈树上给出何处发生剪支的标记。
 
-![image](assets/artificial-intelligence-intro-046/image-017.png)
+![image](../_visuals/066b639d8d112179694cd0770a39365d532b29b3c516abcec82d48c886f93cad.png)
 
-![image](assets/artificial-intelligence-intro-046/image-018.png)
+极大极小值搜索树，含多层分支和节点/叶子取值。
+
+
+
+![image](../_visuals/2e8a31f4338210ec2b456154f55a8d3a483de8c4ee62e925accfee9b2aeff472.png)
+
+极大极小值及剪枝搜索树，原图展示多级分支、节点数值和划除分支。
+
+
 
 2.  已知贝叶斯网络：
 
-![image](assets/artificial-intelligence-intro-046/image-019.jpeg)
+
+
+贝叶斯网络（有向图）：
+
+- 节点：$S,C,L,E$。
+- 有向边：$S\to L$，$S\to E$，$C\to E$。
+- $P(S)=0.4$，$P(C)=0.3$。
+- $P(E\mid S,C)=0.9$。
+
+
 
 其相应的CPT表为：
 
@@ -447,7 +480,36 @@ P(E|~S, ~C) = 0.1
 
 3.  设训练集如下表所示，在用ID3算法进行决策树学习的过程中，应该首先选择哪个属性进行分裂？请写出计算过程。
 
-![image](assets/artificial-intelligence-intro-046/image-020.png)
+
+
+| 序号 | 属性值 $x_1$ | 属性值 $x_2$ | 属性值 $x_3$ | 属性值 $x_4$ | 决策 $\mu$ |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 1 | 3 |
+| 2 | 1 | 1 | 1 | 2 | 2 |
+| 3 | 1 | 1 | 2 | 1 | 3 |
+| 4 | 1 | 1 | 2 | 2 | 1 |
+| 5 | 1 | 2 | 1 | 1 | 3 |
+| 6 | 1 | 2 | 1 | 2 | 2 |
+| 7 | 1 | 2 | 2 | 1 | 3 |
+| 8 | 1 | 2 | 2 | 2 | 1 |
+| 9 | 2 | 1 | 1 | 1 | 3 |
+| 10 | 2 | 1 | 1 | 2 | 2 |
+| 11 | 2 | 1 | 2 | 1 | 3 |
+| 12 | 2 | 1 | 2 | 2 | 1 |
+| 13 | 2 | 2 | 1 | 1 | 3 |
+| 14 | 2 | 2 | 1 | 2 | 2 |
+| 15 | 2 | 2 | 2 | 1 | 3 |
+| 16 | 2 | 2 | 2 | 2 | 3 |
+| 17 | 3 | 1 | 1 | 1 | 3 |
+| 18 | 3 | 1 | 1 | 2 | 3 |
+| 19 | 3 | 1 | 2 | 1 | 3 |
+| 20 | 3 | 1 | 2 | 2 | 1 |
+| 21 | 3 | 2 | 1 | 1 | 3 |
+| 22 | 3 | 2 | 1 | 2 | 2 |
+| 23 | 3 | 2 | 2 | 1 | 3 |
+| 24 | 3 | 2 | 2 | 2 | 3 |
+
+
 
 第一步：计算Ent(D)，即-类别为1的数量/总数*log(类别为1)-类别为2的数量/总数*log(类别为2)-类别为3的数量/总数*log(类别为3)
 
@@ -455,13 +517,50 @@ P(E|~S, ~C) = 0.1
 
 4.  下图所示的函数，如果损失函数L对向量y的梯度为[4,-1,5,9]，则L对向量x的梯度是多少？请写出计算过程。
 
-![image](assets/artificial-intelligence-intro-046/image-021.png)
 
-![image](assets/artificial-intelligence-intro-046/image-022.jpeg)
+
+4D input $x$:
+
+$$x=\begin{bmatrix}1\\-2\\3\\-1\end{bmatrix}$$
+
+$f(x)=\max(0,x)$ (elementwise)
+
+4D output $y$:
+
+$$y=\begin{bmatrix}1\\0\\3\\0\end{bmatrix}$$
+
+
+
+
+
+$$\frac{\partial L}{\partial x}=\frac{\partial L}{\partial y}\cdot\frac{\partial y}{\partial x}.$$
+
+| $\frac{\partial L}{\partial x}$ | $\frac{\partial L}{\partial y}$ | $\frac{\partial y}{\partial x}$ | $x$ |
+|---:|---:|---:|---:|
+| 4 | 4 | 1 | 1 |
+| 0 | −1 | 0 | −2 |
+| 5 | 5 | 1 | 3 |
+| 0 | 9 | 0 | −1 |
+
+$y=\max(0,x)$。
+
+- $x>0$ 时，$\frac{\partial y}{\partial x}=1$。
+- $x\le 0$ 时，$\frac{\partial y}{\partial x}=0$。
+
+
 
 5.  假设在一个如图所示的神经元上实现和（AND）函数，
 
-![image](assets/artificial-intelligence-intro-046/image-023.png)
+
+
+神经元示意：
+
+- 常值输入 $+1$，通过权值 $b$ 指向节点 $a$（偏置）。
+- 输入 $x_1$，通过权值 $w_1$ 指向节点 $a$。
+- 输入 $x_2$，通过权值 $w_2$ 指向节点 $a$。
+- 节点 $a$ 有一条向右的输出箭头。
+
+
 
 下表是和函数的表述
 
@@ -472,13 +571,35 @@ P(E|~S, ~C) = 0.1
 | 1 | 0 | 0 |
 | 1 | 1 | 1 |
 
-激活函数为：![image](assets/artificial-intelligence-intro-046/image-024.png)，求神经元的权重w1, w2,和偏差b的值.请写出计算过程。
+激活函数为：
+
+$$
+f(x)=
+\begin{cases}
+0,&x<0,\\
+1,&x\ \text{[原图此处比较符号缺失]}\ 0.
+\end{cases}
+$$
+
+，求神经元的权重w1, w2,和偏差b的值.请写出计算过程。
 
 w1 = 0.7 w2 = 0.7 b = 0
 
 6.  对于八数码问题按如下定义评价函数ｆ（ｘ）＝ｄ（ｘ）＋ｈ（ｘ），其中ｄ（ｘ）为结点ｘ的深度，ｈ（ｘ）为每一个将牌与其目标位置之间距离（不考虑夹在其间的将牌）的总和，设初始状态和目标状态如下：
 
-![image](assets/artificial-intelligence-intro-046/image-025.png)　　![image](assets/artificial-intelligence-intro-046/image-026.png)
+
+
+$$\begin{matrix}2&8&3\\1&6&4\\7&\square&5\end{matrix}$$
+
+其中 $\square$ 表示空格。
+
+　　
+
+$$\begin{matrix}1&2&3\\8&\square&4\\7&6&5\end{matrix}$$
+
+其中 $\square$ 表示空格。
+
+
 
 初始状态     　目标状态
 1. 请用Ａ＊算法搜索目标，列出前三步搜索中的Open和Closed表的内容和当前扩展结点的ｆ值
@@ -541,7 +662,29 @@ h(x):x是偶数
 
 9.  小明同学想利用决策树实现一个挑瓜程序，设训练集如下表所示，在用ID3算法进行决策树学习的过程中，应该首先选择哪个属性进行分裂？请写出计算过程。
 
-![image](assets/artificial-intelligence-intro-046/image-027.png)
+
+
+| 编号 | 色泽 | 根蒂 | 敲声 | 纹理 | 脐部 | 触感 | 好瓜 |
+|---:|---|---|---|---|---|---|---|
+| 1 | 青绿 | 蜷缩 | 浊响 | 清晰 | 凹陷 | 硬滑 | 是 |
+| 2 | 乌黑 | 蜷缩 | 沉闷 | 清晰 | 凹陷 | 硬滑 | 是 |
+| 3 | 乌黑 | 蜷缩 | 浊响 | 清晰 | 凹陷 | 硬滑 | 是 |
+| 4 | 青绿 | 蜷缩 | 沉闷 | 清晰 | 凹陷 | 硬滑 | 是 |
+| 5 | 浅白 | 蜷缩 | 浊响 | 清晰 | 凹陷 | 硬滑 | 是 |
+| 6 | 青绿 | 稍蜷 | 浊响 | 清晰 | 稍凹 | 软粘 | 是 |
+| 7 | 乌黑 | 稍蜷 | 浊响 | 稍糊 | 稍凹 | 软粘 | 是 |
+| 8 | 乌黑 | 稍蜷 | 浊响 | 清晰 | 稍凹 | 硬滑 | 是 |
+| 9 | 乌黑 | 稍蜷 | 沉闷 | 稍糊 | 稍凹 | 硬滑 | 否 |
+| 10 | 青绿 | 硬挺 | 清脆 | 清晰 | 平坦 | 软粘 | 否 |
+| 11 | 浅白 | 硬挺 | 清脆 | 模糊 | 平坦 | 硬滑 | 否 |
+| 12 | 浅白 | 蜷缩 | 浊响 | 模糊 | 平坦 | 软粘 | 否 |
+| 13 | 青绿 | 稍蜷 | 浊响 | 稍糊 | 凹陷 | 硬滑 | 否 |
+| 14 | 浅白 | 稍蜷 | 沉闷 | 稍糊 | 凹陷 | 硬滑 | 否 |
+| 15 | 乌黑 | 稍蜷 | 浊响 | 清晰 | 稍凹 | 软粘 | 否 |
+| 16 | 浅白 | 蜷缩 | 浊响 | 模糊 | 平坦 | 硬滑 | 否 |
+| 17 | 青绿 | 蜷缩 | 沉闷 | 稍糊 | 稍凹 | 硬滑 | 否 |
+
+
 
 10.  假设任何通过计算机考试并获奖的人都是快乐的，任何肯学习或幸运的人都可以通过所有考试，小张不肯学习但他是幸运的，任何幸运的人都能获奖。请用谓词逻辑归结推理证明：小张是快乐的。
 1. 设对于数据d 有假设h1，h2，h3。它们的先验概率分别是P(h1)=0.3，P(h2)=0.3，P(h3)=0.4。并且已知P(d|h1)=0.5，P(d|h2)=0.3，P(d|h3)=0.2。又已知在分类集合V={＋，－}上数据d 被h1 分类为正，被h2 和h3 分类为负。请贝叶斯最优分类器对数据d 进行分类。

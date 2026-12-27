@@ -12,7 +12,7 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/signals-and-communication-015/image-001.png)
+
 - 第5章 数字滤波器
 - 数字信号处理
 
@@ -85,7 +85,7 @@ locator_type: slide
 - 网络结构分成两类（根据h(n)划分）：：
 - a.有限长单位脉冲响应网络，FIR (Finite Impulse Response)网络。
 - b.无限长单位脉冲响应网络，IIR (Infinite Impulse Response)网络。
-![image](assets/signals-and-communication-015/image-002.png)
+输入 $x(n)\xrightarrow{b_0}1\to2\to y(n)$。反馈：节点2经 $z^{-1}$ 到3，节点3经 $z^{-1}$ 到4。节点3经 $a_1$ 向左到节点5，节点4经 $a_2$ 向左到下部节点，再向上到5；节点5向上回到节点1。
 
 <!-- slide: 10 -->
 
@@ -112,7 +112,15 @@ locator_type: slide
 - 5.2  用信号流图表示网络结构
 - 既有分子
 - 又有分母
-![image](assets/signals-and-communication-015/image-003.png)
+
+
+$$y(n)=\sum_{k=0}^M b_k x(n-k)-\sum_{k=1}^N a_k y(n-k)$$
+$$Y(z)=\sum_{k=0}^M b_kX(z)z^{-k}-\sum_{k=1}^N a_kY(z)z^{-k}$$
+$$Y(z)+\sum_{k=1}^Na_kY(z)z^{-k}=\sum_{k=0}^M b_k X(z)z^{-k}$$
+$$Y(z)\left(1+\sum_{k=1}^N a_kz^{-k}\right)=X(z)\sum_{k=0}^M b_kz^{-k}$$
+$$H(z)=\frac{Y(z)}{X(z)}=\frac{\sum_{k=0}^M b_kz^{-k}}{1+\sum_{k=1}^N a_kz^{-k}}$$
+
+
 
 <!-- slide: 13 -->
 
@@ -133,8 +141,8 @@ locator_type: slide
 <!-- slide: 15 -->
 
 - 5.3 FIR与IIR的识别
-![image](assets/signals-and-communication-015/image-004.png)
-![image](assets/signals-and-communication-015/image-005.png)
+示例设备：便携式收音机，带伸缩天线、扬声器、FM/AM/SW 波段刻度和调节旋钮。
+示例设备：便携式带彩灯的音箱及两支无线麦克风。
 
 <!-- slide: 16 -->
 
@@ -371,7 +379,7 @@ locator_type: slide
 - 5.4.3频率采样型
 - 由频域采样定理可知，对有限长序列h(n)的Z变换H(z)在单位圆上做N点的等间隔采样，N 个频率采样值的离散傅里叶反变换所对应的时域信号hN(n)是原序列h(n)以采样点数N为周期进行周期延拓的结果，当N大于等于原序列h(n)长度M时hN(n)=h(n)，不会发生信号失真，此时H(z)可以用频域采样序列H(k)内插得到，各个过程间关系如图5-15所示，H(k)、H(z)关系用内插公式5-13表示：
 - 5.4有限长单位冲激响应(FIR)滤波器的基本结构
-![image](assets/signals-and-communication-015/image-006.png)
+$h(n)$（M点）$\to H(z)\to H(k)\to h(n)$（N点）。末端 $h(n)$ 的连线回到起始 $h(n)$，构成反馈式流程示意。
 
 <!-- slide: 47 -->
 
@@ -448,7 +456,7 @@ locator_type: slide
 
 <!-- slide: 56 -->
 
-![image](assets/signals-and-communication-015/image-007.png)
+复平面：横轴 Re[z]、纵轴 Im[z]；单位圆与半径 r 的内圆同心（r<1）。内圆上8个等间隔蓝色点，即角度 $k\pi/4$（k=0,…,7），实轴标记−1、1，紫色箭头标出 r。
 - 将单位圆上的零极点向单位圆内收缩一点，收缩到半径r<1且r1，这样，以z/r代替式(5-13)H(z)表示式中z。
 - (5-19)
 - 图5-19 修正后的Z平面采样点图
@@ -474,7 +482,11 @@ locator_type: slide
 
 <!-- slide: 60 -->
 
-![image](assets/signals-and-communication-015/image-008.png)
+![image](../_visuals/c9bd8e70ff4d4276012c7b1e6612f62a63ff90c00733bac276d1c4341574702f.png)
+
+输入 $x(n)$，前馈合成支路含 $-r^Nz^{-N}$。上方两个一阶支路系数分别标记 r、−r，延时 $z^{-1}$；输出增益 $H(0)$、$H(N/2)$。下方多个二阶支路带 $2r\cos(2\pi/N)$、$2r\cos(2\pi k/N)$、$-r^2$ 和两个 $z^{-1}$ 延时，各输出加权 $a_{01},a_{11},a_{0(N/2-1)},a_{1(N/2-1)}$ 等。各路汇合乘 $1/N$ 得 $y(n)$。
+
+
 - 图5-21频率采样修正结构(N为偶数)
 - 5.4有限长单位冲激响应(FIR)滤波器的基本结构
 
@@ -486,7 +498,11 @@ locator_type: slide
 
 <!-- slide: 62 -->
 
-![image](assets/signals-and-communication-015/image-009.png)
+![image](../_visuals/38a90015bc9285b2cf289e1c3a51ca2b2f9e281824d2d31fab1e6c93e643eea9.png)
+
+输入 $x(n)$，前端支路系数 $-r^Nz^{-N}$；一阶支路系数 −r、延时 $z^{-1}$、增益 $H(0)$；多个二阶支路系数 $2r\cos(2\pi/N)$、$2r\cos(2\pi k/N)$、$-r^2$ 与 $z^{-1}$ 延时；输出权值 $a_{01},a_{11},a_{0,(N-1)/2},a_{1,(N-1)/2}$，汇合后乘 $1/N$ 得 $y(n)$。
+
+
 - 图5-22频率采样修正结构(N为奇数)
 - 5.4有限长单位冲激响应(FIR)滤波器的基本结构
 
@@ -694,7 +710,11 @@ locator_type: slide
 <!-- slide: 87 -->
 
 - 系统零极点如图5-30。
-![image](assets/signals-and-communication-015/image-010.png)
+![必要图示](../_visuals/48113f489591156670e755e16e458eabcfcf45045ad71a7efa6cacd88b9295b7.png)
+
+极零点图：横轴 Real Part、纵轴 Imaginary Part，蓝色单位圆；空心圆代表零点，叉形符号代表极点。图示圆内有多组共轭成对点及实轴上的点。
+
+
 - 图5-30 系统函数的零极点图
 - 5.6 MATLAB应用实例
 
@@ -711,6 +731,10 @@ locator_type: slide
 
 <!-- slide: 89 -->
 
-![image](assets/signals-and-communication-015/image-011.png)
+![必要图示](../_visuals/a23b18660b617d4f474110c2b61f73f2f0a6bf860aee8ad9efc8647f91c66487.png)
+
+离散序列茎状图，横轴样点编号约0–33，纵轴幅度0–4，可见多个幅度1、2、3的离散谱线。
+
+
 - 图5-31 6点周期序列    图5-32序列发生器输出波形
 - 5.6 MATLAB应用实例

@@ -75,7 +75,17 @@ W1=1/（mtc）。
 
 **七、**解：PCI总线结构框图如图B20.3所示：
 
-![image](assets/computer-organization-066/image-001.png)
+
+
+PCI多级总线结构：
+
+- HOST总线接两个处理器/cache、主存控制器（再与主存相连）、HOST桥。
+- HOST桥连接HOST总线与下一层PCI总线。
+- 第一层PCI总线接两个PCI设备，并连接一个含主设备、目标设备RAM、目标设备I/O的PCI设备；还接PCI/LAGACY总线桥和PCI/PCI桥。
+- PCI/LAGACY总线桥连接LAGACY总线（ISA、EISA…），其上连接两个LAGACY设备（原图拼写LAGACY）。
+- PCI/PCI桥连接下一层PCI总线，其上连接两个PCI设备。
+
+
 
 **图B20.3**
 1. HOST总线：该总线又称CPU总线、系统总线、主存总线等，它不仅连接主存，还可以连接多个CPU
@@ -84,7 +94,17 @@ W1=1/（mtc）。
 
 **八、**解：数据采集接口方案如图B20.4所示。
 
-![image](assets/computer-organization-066/image-002.jpeg)
+
+
+设备接口结构：
+
+- 译码器：输入设备码，输出选中信号。
+- 控制字A：主机写入。
+- 状态字A'：由比较结果输入，向主机输出。
+- 缓冲寄存器B0、B1、B2、B3。
+- 中断请求逻辑：设备状态进入“请求”部件，屏蔽字进入“屏蔽”部件；中断请求逻辑向上输出请求信号。
+
+
 
 **图B20.4**
 

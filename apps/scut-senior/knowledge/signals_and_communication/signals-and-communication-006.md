@@ -55,9 +55,9 @@ u 率失真理论*
 
 讨论：通信的理论
 
-![image](assets/signals-and-communication-006/image-001.jpeg)
+烽火通信实例：长城烽火台冒出白烟，示意通过可见烟讯进行远距离传递。
 
-![image](assets/signals-and-communication-006/image-002.jpeg)
+计算机网络通信示意：世界各地多台计算机通过网络互联。
 
 <!-- page: 5 -->
 
@@ -71,9 +71,9 @@ u 信息论及数字通信时代的奠基人
 
 5
 
-![image](assets/signals-and-communication-006/image-003.jpeg)
 
-![image](assets/signals-and-communication-006/image-004.jpeg)
+
+$$H=-\sum p(x)\log p(x)$$
 
 <!-- page: 6 -->
 
@@ -695,7 +695,7 @@ u 何种类型的信源输出的信息量最大？
 
 19
 
-![image](assets/signals-and-communication-006/image-005.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -748,7 +748,7 @@ u 熵较大的信源，输出同样个数
 
 20
 
-![image](assets/signals-and-communication-006/image-006.jpeg)
+上方圆内标记依次为 $I[P(x_1)]$、$I[P(x_2)]$、$I[P(x_3)]$、$I[P(x_4)]$、$I[P(x_M)]$，圆大小不同，其中第二个最大、第三个最小、第五个次大、第四个大于第一个。下方居中圆内标记 $H(X)$。图示不同事件的信息量与熵的汇总关系。
 
 <!-- page: 21 -->
 
@@ -1187,7 +1187,7 @@ u 若函数为型凸函数(上凸函数)，则一定存在最大值
 
 27
 
-![image](assets/signals-and-communication-006/image-007.jpeg)
+凹函数示例：横轴为 $x$，纵轴为 $f(x)$。取 $x_1<x_2$，令 $x=\alpha x_1+(1-\alpha)x_2$（$0<\alpha<1$），函数曲线位于端点连线之上，即 $f(\alpha x_1+(1-\alpha)x_2)\ge\alpha f(x_1)+(1-\alpha)f(x_2)$。示意图从下至上依次标 $f(x_1)$、$\alpha f(x_1)+(1-\alpha)f(x_2)$、$f(\alpha x_1+(1-\alpha)x_2)$、$f(x_2)$。
 
 <!-- page: 28 -->
 
@@ -1362,7 +1362,7 @@ i
 
 30
 
-![image](assets/signals-and-communication-006/image-008.jpeg)
+二元熵函数曲线 H(p)：横轴 p，纵轴 H(p)；p=0 或 p=1 时 H(p)=0；p=1/2 时 H(p)=1（峰值）。曲线关于 p=1/2 对称。
 
 <!-- page: 31 -->
 
@@ -2063,7 +2063,7 @@ N
 
 39
 
-![image](assets/signals-and-communication-006/image-009.jpeg)
+$p(y_j/x_i)$
 
 <!-- page: 40 -->
 
@@ -2364,7 +2364,7 @@ p
 
 43
 
-![image](assets/signals-and-communication-006/image-010.jpeg)
+二元信道转移概率（输入与输出均为0、1）：$p(0/0)=0.99$，$p(1/0)=0.01$，$p(0/1)=0.01$，$p(1/1)=0.99$。
 
 <!-- page: 44 -->
 
@@ -2755,7 +2755,7 @@ I
 
 47
 
-![image](assets/signals-and-communication-006/image-011.jpeg)
+平均互信息量具有非负
 
 <!-- page: 48 -->
 
@@ -2913,7 +2913,7 @@ I
 
 50
 
-![image](assets/signals-and-communication-006/image-012.jpeg)
+两个互不相交的圆分别标记 $H(X)$ 和 $H(Y)$。
 
 <!-- page: 51 -->
 
@@ -5650,7 +5650,11 @@ a
 
 75
 
-![image](assets/signals-and-communication-006/image-013.jpeg)
+![必要图示](../_visuals/1148f9d35c1b9d2bbf3482ccabdec468585954bbe22c87257197a3ba6744bbc5.png)
+
+概率密度曲线 $p(x)$，横轴 x（0至5），纵轴 pdf（0至0.6）。在 $x_i$ 附近以两条竖虚线标出宽度 $\Delta$，曲线上对应密度 $p(x_i)$。
+
+
 
 <!-- page: 76 -->
 
@@ -6819,11 +6823,11 @@ a
 
 85
 
-![image](assets/signals-and-communication-006/image-014.jpeg)
+连续信源相对熵的最大化
 
-![image](assets/signals-and-communication-006/image-015.jpeg)
+峰值功率受限情况
 
-![image](assets/signals-and-communication-006/image-016.jpeg)
+下的相对熵最大化条件
 
 <!-- page: 86 -->
 
@@ -6907,11 +6911,11 @@ max
 
 86
 
-![image](assets/signals-and-communication-006/image-017.jpeg)
+连续信源相对熵的最大化
 
-![image](assets/signals-and-communication-006/image-018.jpeg)
+峰值功率受限情况下的相对熵最大化条件
 
-![image](assets/signals-and-communication-006/image-019.jpeg)
+峰值受限信号
 
 <!-- page: 87 -->
 
@@ -6988,9 +6992,9 @@ max
 
 87
 
-![image](assets/signals-and-communication-006/image-020.jpeg)
+连续信源相对熵的最大化
 
-![image](assets/signals-and-communication-006/image-021.jpeg)
+均值受限情况下的相对熵最大化条件
 
 <!-- page: 88 -->
 
@@ -7066,11 +7070,11 @@ max
 
 88
 
-![image](assets/signals-and-communication-006/image-022.jpeg)
+连续信源相对熵的最大化
 
-![image](assets/signals-and-communication-006/image-023.jpeg)
+平均功率受限情况下的相对熵最大化条件
 
-![image](assets/signals-and-communication-006/image-024.jpeg)
+平均功率受限信号
 
 <!-- page: 89 -->
 
@@ -7259,9 +7263,9 @@ max
 
 92
 
-![image](assets/signals-and-communication-006/image-025.jpeg)
+加性高斯噪声信道的容量
 
-![image](assets/signals-and-communication-006/image-026.jpeg)
+信道容量
 
 <!-- page: 93 -->
 
@@ -7401,7 +7405,7 @@ y
 
 93
 
-![image](assets/signals-and-communication-006/image-027.jpeg)
+加性高斯噪声信道的容量
 
 <!-- page: 94 -->
 
@@ -8192,7 +8196,11 @@ N
 
 101
 
-![image](assets/signals-and-communication-006/image-028.jpeg)
+![image](../_visuals/b2f211b4f0fd8193080f2c39159747897efd399cf615d70eed59a3a4283671bb.jpg)
+
+纵轴 C/W (bits/s/Hz)，横轴 SNR (dB)。上升曲线划分物理不可实现速率区域（曲线上方）和物理可实现速率区域（曲线下方）；SNR=0 dB 时 C/W=1。
+
+
 
 <!-- page: 102 -->
 
@@ -8232,7 +8240,11 @@ N
 
 102
 
-![image](assets/signals-and-communication-006/image-029.jpeg)
+![image](../_visuals/68c10cec947e1c2c13e65b2ae55b53b0e851988bb78444ecc9d27c1de49903f1.jpg)
+
+纵轴 W/C (Hz/bits/s)，横轴 SNR (dB)。下降曲线划分物理可实现单位速率所需带宽及物理不可实现单位速率带宽取值区域。SNR=0 dB 时 W/C=1。
+
+
 
 <!-- page: 103 -->
 
@@ -8278,7 +8290,11 @@ C
 
 103
 
-![image](assets/signals-and-communication-006/image-030.jpeg)
+![必要图示](../_visuals/d2dbafa4a67a023c4ac68e6729582a192e3fabd8a438174854ab3b4654d192b3.png)
+
+纵轴 W/C (Hz/bits/s)，横轴 $E_b/N_0$ (dB)。渐近界限 $\log_e2=-1.59$ dB；曲线上方为实际系统可用区域，曲线下方为实际系统不可实现区域。
+
+
 
 <!-- page: 104 -->
 
@@ -8420,7 +8436,7 @@ u 有记忆的信源，经过处理后，有可能变为一种无记忆的信源
 
 109
 
-![image](assets/signals-and-communication-006/image-031.jpeg)
+离散无记忆信源
 
 <!-- page: 110 -->
 
@@ -8641,7 +8657,7 @@ X
 
 111
 
-![image](assets/signals-and-communication-006/image-032.jpeg)
+DMS → $C(\overline X_J)$ → 无扰信道 → $C^{-1}(\overline Y_{n_J})$ → 信宿。
 
 <!-- page: 112 -->
 
@@ -8896,7 +8912,11 @@ n 异字头不等长编码
 
 118
 
-![image](assets/signals-and-communication-006/image-033.jpeg)
+![必要图示](../_visuals/ee4ed0b3b57c6003f84c922c9c3044865b6290c9a4a84af71487ec5343d1c575.png)
+
+点阵示意图：四层节点分别为1、4、5、8个；原图只有白点可见，没有可见边或文字标签，不推断连接。
+
+
 
 <!-- page: 119 -->
 
@@ -9944,7 +9964,22 @@ n 
 
 133
 
-![image](assets/signals-and-communication-006/image-034.jpeg)
+
+
+三元码编码合并示例：
+
+| 码字 | 消息符号 | 符号概率 $P(S_i)$ |
+|---|---|---:|
+| $C_1:10$ | $S_1$ | 0.24 |
+| $C_2:11$ | $S_2$ | 0.20 |
+| $C_3:12$ | $S_3$ | 0.18 |
+| $C_4:20$ | $S_4$ | 0.16 |
+| $C_5:21$ | $S_5$ | 0.14 |
+| $C_6:22$ | $S_6$ | 0.08 |
+
+先将0.16、0.14、0.08合并为0.38，原分支编码标记0、1、2；所得 $S^{(1)}$ 为0.38、0.24、0.20、0.18。再将0.24、0.20、0.18合并为0.62，分支标记0、1、2；$S^{(2)}$ 为0.62、0.38，最终分别标记1、2。
+
+
 
 <!-- page: 134 -->
 
@@ -10573,7 +10608,7 @@ M
 
 142
 
-![image](assets/signals-and-communication-006/image-035.jpeg)
+信道编码器 → 有噪非理想信道 → 信道译码器（$\hat X=f^{-1}(R)$）。
 
 <!-- page: 143 -->
 
@@ -15384,7 +15419,7 @@ R D
 
 183
 
-![image](assets/signals-and-communication-006/image-036.jpeg)
+率失真函数曲线：横轴失真 $D$，纵轴 $R(D)$，在 $D=0$ 处为 $H(X)$，随失真增大而单调递减、逐渐趋平，至 $D_{\max}$ 处为0；图中 $0<D_1<D_2<D_{\max}$，对应 $H(X)>R(D_1)>R(D_2)>0$。
 
 <!-- page: 184 -->
 

@@ -12,16 +12,16 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/mathematical-modeling-039/image-001.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 1
 - 数学建模与实验
-![image](assets/mathematical-modeling-039/image-002.png)
-![image](assets/mathematical-modeling-039/image-003.png)
-![image](assets/mathematical-modeling-039/image-004.jpg)
-![image](assets/mathematical-modeling-039/image-005.png)
-![image](assets/mathematical-modeling-039/image-006.jpg)
-![image](assets/mathematical-modeling-039/image-007.png)
-![image](assets/mathematical-modeling-039/image-008.jpg)
+
+
+校园石刻：励学。
+
+
+
+
 - 统计回归模型
 
 <!-- slide: 2 -->
@@ -31,14 +31,26 @@ locator_type: slide
 - 一类是无法用数学语言刻画其内部演化机理的问题;
 - 另一类是可以通过微分方程刻画其内部规律，这类问题我们称为机理建模问题，通过微分方程建模求解。
 - 预测类赛题
-![image](assets/mathematical-modeling-039/image-009.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 
 <!-- slide: 3 -->
 
 - 预测就是根据过去和现在去估计未来，预测未来。
 - 预测类赛题
-![image](assets/mathematical-modeling-039/image-010.jpg)
-![image](assets/mathematical-modeling-039/image-011.png)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
+
+
+确定题目属于预测类问题：
+|条件|预测模型|
+|---|---|
+|数据量较少，进行中短期预测|灰色预测模型|
+|预测变量随时间变化，进行中长期预测|时间序列预测模型|
+|自变量和因变量之间有逻辑相关性|回归分析预测模型|
+|系统未来时刻的情况只和现在有关和过去无关|马尔科夫预测模型|
+|题目给出的数据量较大时|决策树及集成学习|
+|数据量较大，自变量的维度较高时|神经网络预测模型|
+
+
 
 <!-- slide: 4 -->
 
@@ -46,12 +58,12 @@ locator_type: slide
 - 直接从数据出发，找到隐含在数据背后的模型，是数学模型建立的另一大思路。
 - 由于客观事物内部规律的复杂及人们认识程度的限制,无法分析实际对象内在的因果关系，建立合乎机理规律的数学模型。
 - 统计回归模型
-![image](assets/mathematical-modeling-039/image-012.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 
 <!-- slide: 5 -->
 
 - 统计回归模型
-![image](assets/mathematical-modeling-039/image-013.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 回归模型是用统计分析方法建立的最常用的一类模型
 - 通过对数据的统计分析，找出与数据拟合最好的模型
 - 不涉及回归分析的数学原理和方法
@@ -76,22 +88,26 @@ locator_type: slide
 - 可线性化非线性回归
 - 非线性回归、matlab实现
 - 统计回归模型
-![image](assets/mathematical-modeling-039/image-014.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 
 <!-- slide: 7 -->
 
 - 一元线性回归模型
-![image](assets/mathematical-modeling-039/image-015.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 例1 测16名成年女子的身高与腿长所得数据如下：
 - 以身高x为横坐标，以腿长y为纵坐标将这些数据点（xI，yi）在平面直角坐标系上标出.
-![image](assets/mathematical-modeling-039/image-016.png)
+![必要图示](../_visuals/183807e05e05e04411f66bc3b6e0837dfcad985e280a6f1e742567f0ba26182e.png)
+
+散点图：横轴140–165，纵轴84–102，整体呈正相关。
+
+
 - 散点图
 
 <!-- slide: 8 -->
 
 - 例子：软件开发人员的薪金
 - 多元线性回归模型
-![image](assets/mathematical-modeling-039/image-017.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 一家高技术公司人事部门为研究软件开发人员的薪金与他们的资历、管理责任、教育程度等因素之间的关系，要建立一个数学模型，以便分析公司人事策略的合理性，并作为新聘用人员薪金的参考。他们认为目前公司人员的薪金总体上是合理的，可以作为建模的依据。于是调查了46名软件开发人员的档案资料，包括薪金、资历、管理责任（1表示管理人员，0表示非管理人员）、教育程度，全部数据如下表所示。
 
 <!-- slide: 9 -->
@@ -158,7 +174,7 @@ locator_type: slide
 - 1
 - 46名软件开发人员的档案资料
 - 
-![image](assets/mathematical-modeling-039/image-018.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 多元线性回归模型
 
 <!-- slide: 10 -->
@@ -173,13 +189,13 @@ locator_type: slide
 - 线性回归模型
 - a0, a1, …, a4是待估计的回归系数，是随机误差
 - 中学：x3=1, x4=0 ；大学：x3=0, x4=1； 更高：x3=0, x4=0
-![image](assets/mathematical-modeling-039/image-019.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 多元线性回归模型
 
 <!-- slide: 11 -->
 
 - 模型求解
-![image](assets/mathematical-modeling-039/image-020.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - [b,bint,r,rint,stats]=regress(y,x,alpha)
 - 输入
 - x=           ~n4数据矩阵, 第1列为全1向量
@@ -216,7 +232,7 @@ locator_type: slide
 - 148
 - [ -636     931 ]
 - R2=0.957      F=226      p=0.000
-![image](assets/mathematical-modeling-039/image-021.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - [b,bint,r,rint,stats]=regress(y,x,alpha)
 - 多元线性回归模型
 
@@ -224,7 +240,7 @@ locator_type: slide
 
 <!-- slide: 13 -->
 
-![image](assets/mathematical-modeling-039/image-022.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - R2：可决系数，衡量估计的模型对观测值的拟合程度，越接近1，则模型越好。
 - F检验：若                             ，则说明拒绝      ，回归有显著意义，即所有变量联合起来确实有意义。因此，F值越大越好。
 - 显著性水平p：统计量发生的概率，若P>α，结论为按α所取水准不显著，不拒绝H0；若P≤α，结论为按所取α水准显著，拒绝H0。因此，p值越小越好。
@@ -255,7 +271,7 @@ locator_type: slide
 - [ -636     931 ]
 - R2=0.957      F=226      p=0.000
 - R2,F, p 模型整体上可用
-![image](assets/mathematical-modeling-039/image-023.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - [b,bint,r,rint,stats]=regress(y,x,0.05);
 - 1、R2接近1
 - 2、
@@ -297,7 +313,7 @@ locator_type: slide
 - x2 = 1：管理
 - x2 = 0：非管理
 - x1：资历(年)
-![image](assets/mathematical-modeling-039/image-024.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 多元线性回归模型
 
 > 备注：置信区间包含0点，表示该因素不显著。也即，没有显著的证据表明a4不为0
@@ -308,9 +324,17 @@ locator_type: slide
 - 结果分析
 - 残差
 - e 与资历x1的关系
-![image](assets/mathematical-modeling-039/image-025.png)
+![必要图示](../_visuals/d3a338982de0e0d06422a9b12ba12d15b877db3bd17132c1e05bb7440fe0cadc.png)
+
+散点图：横轴0–20，纵轴−2000至2000；蓝色数据点散布。
+
+
 - e与管理—教育组合的关系
-![image](assets/mathematical-modeling-039/image-026.png)
+![必要图示](../_visuals/2826ed2797cd9e1ee8cfdfac03260d2e48bf738d2e5292fa91ba7cf2fff7902e.png)
+
+散点图：横轴1–6，纵轴−2000至2000；按整数类别分组。
+
+
 - 残差全为正，或全为负，管理—教育组合处理不当
 - 残差大概分成3个水平
 - 应在模型中增加管理x2与教育x3, x4的交互项
@@ -336,7 +360,7 @@ locator_type: slide
 - 3
 - 3
 - 管理与教育的组合
-![image](assets/mathematical-modeling-039/image-027.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 多元线性回归模型
 
 <!-- slide: 17 -->
@@ -371,11 +395,19 @@ locator_type: slide
 - R2,F有改进，所有回归系数置信区间都不含零点，模型完全可用
 - 消除了不正常现象
 - 异常数据(33号)应去掉
-![image](assets/mathematical-modeling-039/image-028.png)
+![必要图示](../_visuals/e024be68338a87e9c7285741a600b1c807dbf2073293af7c2f39677e44cc11d1.png)
+
+散点图：横轴0–20，纵轴−1000至500；数据多集中于零附近。
+
+
 - e ~ x1
-![image](assets/mathematical-modeling-039/image-029.png)
+![必要图示](../_visuals/3b008b82ccabd8c282b8146cef269b488b5ca9a5a227011ac0bc3c68b9adf69f.png)
+
+散点图：横轴1–6，纵轴−1000至500；第四组有近−1000的离群点。
+
+
 - e ~组合
-![image](assets/mathematical-modeling-039/image-030.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 多元线性回归模型
 
 <!-- slide: 18 -->
@@ -406,16 +438,24 @@ locator_type: slide
 - 1997
 - [1894  2100]
 - R2= 0.9998    F=36701     p=0.0000
-![image](assets/mathematical-modeling-039/image-031.png)
+![必要图示](../_visuals/94a149d3dbf84ad6b699cbd1c1416230c38524fad7b0c4b49967b4109215fa99.png)
+
+散点图：横轴0–20，纵轴−200至200。
+
+
 - e ~ x1
-![image](assets/mathematical-modeling-039/image-032.png)
+![必要图示](../_visuals/e7e0dfe187dcf9be337132ef3bd38e3e7c3a9caaf9561234eecd48fa86c7f8b6.png)
+
+散点图：横轴1–6，纵轴−200至200。
+
+
 - e ~组合
 - R2： 0.957   0.999   0.9998
 - F： 226  554  36701
 - 置信区间长度更短
 - 残差图十分正常
 - 最终模型的结果可以应用
-![image](assets/mathematical-modeling-039/image-033.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 多元线性回归模型
 
 <!-- slide: 19 -->
@@ -461,5 +501,5 @@ locator_type: slide
 - x1= 0； x2 = 1~ 管理，x2 = 0~ 非管理
 - 大学程度管理人员比更高程度管理人员的薪金高
 - 大学程度非管理人员比更高程度非管理人员的薪金略低
-![image](assets/mathematical-modeling-039/image-034.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 多元线性回归模型

@@ -53,7 +53,7 @@ A．$0$；                B．$2a^2$；              C．$a^2$；               
 
 5. 设$f(x)=x^2(0\leq x<1)$，而$S(x)=\sum_{n=1}^{\infty}b_n\sin n\pi x(-\infty<x<+\infty)$，其中$b_n=2\int_{0}^{1}f(x)\sin n\pi xdx(n=1,2,\cdots)$，则$S\left(-\frac{1}{2}\right)\equiv$（          ）
 
-A．$\frac{1}{2}$；              B．$\frac{1}{4}$![formula-object](assets/engineering-mathematical-analysis-2-014/image-032.png)；              C．$\frac{1}{4}$；              D．$\frac{1}{2}$．
+A．$\frac{1}{2}$；              B．$\frac{1}{4}$；              C．$\frac{1}{4}$；              D．$\frac{1}{2}$．
 
 <!-- question: engineering-mathematical-analysis-2-014-Q1 -->
 

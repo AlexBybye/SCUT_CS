@@ -143,7 +143,7 @@ DOI:10.14139/j.cnki.cn22-1228.2011.05.024
 
 ＊通讯联系人
 
-![image](assets/university-physics-lab-2-077/image-001.jpeg)
+(a)镜筒分体结构示意图：从物镜方向至出瞳方向依次为50 mm管、转接头、40 mm管、出瞳限位圈；40 mm管上装调焦限位圈。(b)实物图：白色大直径镜筒通过锥形转接头接较细调焦管，末端为出瞳位置。
 
 <!-- page: 2 -->
 
@@ -265,11 +265,11 @@ DOI:10.14139/j.cnki.cn22-1228.2011.05.024
 
 装置图，（ｂ）距实验室百米开外的我校图书馆实
 
-![image](assets/university-physics-lab-2-077/image-002.jpeg)
 
-![image](assets/university-physics-lab-2-077/image-003.jpeg)
 
-![image](assets/university-physics-lab-2-077/image-004.jpeg)
+(a)观察装置图：自组望远镜由支架和管扣固定，目镜端接摄像头并连至笔记本电脑；镜筒朝窗外。(b)图书馆实景图：软件显示圆形望远镜视场，视场中为远处图书馆建筑及前方广场。
+
+圆形观察视场中央出现水平标尺像；标尺从左向右可见30、25、20、15、10、5、0，数字递减，邻近数值间有等间距细分刻度。
 
 <!-- page: 3 -->
 
@@ -413,9 +413,17 @@ DOI:10.14139/j.cnki.cn22-1228.2011.05.024
 
 生利用课外时间进行镜筒、光阑等外围部件的设
 
-![image](assets/university-physics-lab-2-077/image-005.jpeg)
+![image](../_visuals/8db03fd3c151982ed9f3e95c9d6380d2ddb544655017f707f0589805ba96ee39.jpg)
 
-![image](assets/university-physics-lab-2-077/image-006.jpeg)
+(a)实验装置图：望远镜镜筒与摄像头分别由支架固定在同一导轨上，摄像头对准目镜。(b)观测界面：摄像软件在中央亮斑内显示标尺像，纵向指示线贯穿标尺。
+
+
+
+![image](../_visuals/8f4df94182482270c7173725087399c4b334040211704cfdad68171e70bd3c47.jpg)
+
+(a)实验装置图：摄像头固定在支架上，毫米尺放置在摄像头前、近距离对准。(b)观测界面显示毫米尺长短不同的黑色刻线被放大后的画面。
+
+
 
 <!-- page: 4 -->
 

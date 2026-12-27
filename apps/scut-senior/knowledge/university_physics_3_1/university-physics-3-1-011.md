@@ -175,7 +175,17 @@ L
 
 7
 
-![image](assets/university-physics-3-1-011/image-001.png)
+
+
+**21.（本题10分）** 一根放在水平光滑桌面上的匀质棒，可绕通过其一端的竖直固定光滑轴 $O$ 转动。棒的质量为 $m=0.6\,\mathrm{kg}$，长度为 $l=1$ 米，对轴的转动惯量为 $J=\frac13ml^2$。初始时棒静止。今有一水平运动的子弹垂直地射入棒的另一端，并留在棒中，如图所示。子弹的质量为 $m'=0.05\,\mathrm{kg}$，速率为 $v=400\,\mathrm{m/s}$。试问：
+
+（1）棒开始和子弹一起转动时角速度 $\omega_0$ 有多大？
+
+（2）若棒转动时受到大小为 $M_r=80\,\mathrm{N\cdot m}$ 的恒定阻力矩作用，棒能转过多大的角度 $\theta$？
+
+图示：棒水平，左端为固定轴 $O$，右端下方的质点沿垂直棒的方向向上运动，速度标记 $v$，棒标记 $m,l$。
+
+
 
 <!-- page: 8 -->
 
@@ -228,9 +238,25 @@ t
 
 8
 
-![image](assets/university-physics-3-1-011/image-002.png)
 
-![image](assets/university-physics-3-1-011/image-003.png)
+
+（2）解法一：由转动定律得：
+$$-M_r=(\tfrac13ml^2+m'l^2)\alpha$$
+$$\alpha=-\frac{M_r}{\tfrac13ml^2+m'l^2}\quad\text{为一恒量}$$
+故 $\alpha=\frac{d\omega}{dt}=\frac{d\omega}{d\theta}\cdot\frac{d\theta}{dt}=\omega\frac{d\omega}{d\theta}$。
+分离变量求积分得：
+$$\alpha\theta=0-\tfrac12\omega_0^2$$
+$$\theta=\frac{(\tfrac13m+m')l^2\omega_0^2}{2M_r}=10\,\mathrm{rad}.$$
+
+
+
+
+
+解法二：由刚体转动动能定理得
+$$-M_r\theta=0-\frac12\times(\tfrac13ml^2+m'l^2)\omega_0^2$$
+$$\theta=\frac{(\tfrac13m+m')l^2\omega_0^2}{2M_r}=10\,\mathrm{rad}.$$
+
+
 
 <!-- page: 9 -->
 
@@ -273,9 +299,24 @@ t
 
 10
 
-![image](assets/university-physics-3-1-011/image-004.png)
 
-![image](assets/university-physics-3-1-011/image-005.png)
+
+**23.（本题10分）** 图示一平面简谐波在 $t=0$ 时刻的波形图，求：
+（1）O 点的振动方程；
+（2）该波的波动表达式；
+（3）P 处质点的振动方程。
+
+图示：纵轴 $y(\mathrm m)$，横轴 $x(\mathrm m)$，波沿 $+x$ 方向传播，$u=0.08\,\mathrm{m/s}$。$O$ 位于 $x=0,y=0$，曲线向右先下降至 $x=0.10\,\mathrm m$ 波谷 $y=-0.04\,\mathrm m$；在 $P(x=0.20\,\mathrm m)$ 向上过零，$x=0.30$ 为波峰，$x=0.40$ 向下过零，$x=0.50$ 为下一波谷，$x=0.60$ 向上过零。
+
+
+
+
+
+解：（1）$\lambda=0.40\,\mathrm m,\ u=0.08\,\mathrm{m/s}$，则 $T=\frac{\lambda}{u}=5\,\mathrm s,\ \omega=\frac{2\pi}{T}=\frac{2\pi}{5}$（2分）。
+根据旋转矢量法知 O 点的初相位为 $-\frac\pi2$（2分）。
+O 处振动方程为 $y_0=0.04\cos(\frac{2\pi}{5}t-\frac{\pi}{2})$（SI，2分）。
+
+
 
 <!-- page: 11 -->
 
@@ -305,9 +346,27 @@ t
 
 11
 
-![image](assets/university-physics-3-1-011/image-006.png)
 
-![image](assets/university-physics-3-1-011/image-007.png)
+
+（2）波动表达式为
+$$y=0.04\cos(\tfrac{2\pi}{5}t-5\pi x-\tfrac\pi2)\quad\text{(SI)}$$
+（2分）
+（3）P 处质点的振动方程为
+$$y_P=0.04\cos(\tfrac{2\pi}{5}t-5\pi\times0.2-\tfrac\pi2)=0.04\cos(\tfrac{2\pi}{5}t-\tfrac{3\pi}{2})\quad\text{(SI)}$$
+（2分）
+
+
+
+
+
+**23.（本题10分）** 图示一平面简谐波在 $t=0$ 时刻的波形图，求：
+（1）O 点的振动方程；
+（2）该波的波动表达式；
+（3）P 处质点的振动方程。
+
+图示：纵轴 $y(\mathrm m)$，横轴 $x(\mathrm m)$，波沿 $+x$ 方向传播，$u=0.08\,\mathrm{m/s}$。$O$ 位于 $x=0,y=0$，曲线向右先下降至 $x=0.10\,\mathrm m$ 波谷 $y=-0.04\,\mathrm m$；在 $P(x=0.20\,\mathrm m)$ 向上过零，$x=0.30$ 为波峰，$x=0.40$ 向下过零，$x=0.50$ 为下一波谷，$x=0.60$ 向上过零。
+
+
 
 <!-- page: 12 -->
 
@@ -341,9 +400,21 @@ d=a+b
 
 13
 
-![image](assets/university-physics-3-1-011/image-008.png)
 
-![image](assets/university-physics-3-1-011/image-009.png)
+
+**24.（本题10分）** 波长 $\lambda=600\,\mathrm{nm}$（$1\,\mathrm{nm}=10^{-9}\,\mathrm m$）的单色光垂直入射到一光栅上，测得第二级主极大的衍射角为 $30^\circ$，且第三级是缺级。
+（1）光栅常数 $(a+b)$ 等于多少 nm？
+（2）透光缝可能的最小宽度 $a$ 等于多少 nm？
+（3）在选定了上述 $(a+b)$ 和 $a$ 之后，求在衍射角 $-\frac\pi2<\varphi<\frac\pi2$ 范围内可能观察到的全部主极大的级次。
+
+
+
+
+
+解：（1）由光栅衍射主极大公式 $(a+b)\sin\theta=k\lambda$（1分）
+得 $(a+b)=\frac{2\lambda}{\sin30^\circ}=2400\,\mathrm{nm}$（2分）。
+
+
 
 <!-- page: 14 -->
 
@@ -354,9 +425,21 @@ k=
 
 14
 
-![image](assets/university-physics-3-1-011/image-010.png)
 
-![image](assets/university-physics-3-1-011/image-011.png)
+
+（2）由缺级公式 $k=\frac{a+b}{a}k'$（1分）
+得，在第三级缺级下，$k'$ 取1，$a$ 取最小值。
+$$a_{\min}=\frac{a+b}{3}=800\,\mathrm{nm}$$
+（2分）
+
+
+
+
+
+（3）$\sin\theta<1$，故 $k<\frac{a+b}{\lambda}=4$（1分）。
+又因为第三级缺级（1分），所以实际呈现 $k=0,\pm 1,\pm 2$ 级明纹（2分）。
+
+
 
 <!-- page: 15 -->
 
@@ -395,9 +478,23 @@ nkT
 
 16
 
-![image](assets/university-physics-3-1-011/image-012.jpeg)
 
-![image](assets/university-physics-3-1-011/image-013.png)
+
+**22.（本题10分）** 如图所示，有一定量的理想气体，从初状态 $a(p_1,V_1)$ 开始，经过一个等体过程达到压强为 $p_1/4$ 的 $b$ 态，再经过一个等压过程达到状态 $c$，最后经等温过程而完成一个循环，求该循环过程中系统作的净功 $A$。（普适气体常量 $R=8.31\,\mathrm{J/(mol\cdot K)}$，$\ln4=1.386$。）
+
+图示：纵轴 $p$、横轴 $V$，$a$ 坐标为 $(V_1,p_1)$；$b$ 坐标为 $(V_1,p_1/4)$，从 a 垂直向下到 b；从 b 水平向右到 c；从 c 沿等温曲线向左上返回 a。
+
+
+
+
+
+解：设 $c$ 状态的体积为 $V_2$，则由于 $a,c$ 两状态的温度相同，
+$$p_1V_1=\frac{p_1}{4}V_2$$
+故 $V_2=4V_1$（2分）。
+
+而在 $a\to b$ 等体过程中功 $A_1=0$（2分）。
+
+
 
 <!-- page: 17 -->
 
@@ -455,7 +552,15 @@ V
 
 17
 
-![image](assets/university-physics-3-1-011/image-014.png)
+
+
+在 $b\to c$ 等压过程中功
+$$A_2=\frac{p_1}{4}(V_2-V_1)=\frac34p_1V_1$$
+在 $c\to a$ 等温过程中功
+$$A_3=p_1V_1\ln(V_1/V_2)=-p_1V_1\ln4$$
+$$\therefore A_{\text{净}}=A_1+A_2+A_3=(\tfrac34-\ln4)p_1V_1=-0.636p_1V_1.$$
+
+
 
 <!-- page: 18 -->
 
@@ -510,7 +615,22 @@ a
 
 19
 
-![image](assets/university-physics-3-1-011/image-015.png)
+
+
+**1.（本题3分）** 质点作曲线运动，$\vec r$ 表示位置矢量，$\vec v$ 表示速度，$\vec a$ 表示加速度，$S$ 表示路程，$a_\tau$ 表示切向加速度。下列表达式中，
+
+（1）$dv/dt=a$， （2）$dr/dt=v$，
+
+（3）$dS/dt=v$， （4）$|d\vec v/dt|=a_\tau$。
+
+(A) 只有（1）、（4）是对的。
+(B) 只有（2）、（4）是对的。
+(C) 只有（2）是对的。
+(D) 只有（3）是对的。
+
+[　　　]
+
+
 
 <!-- page: 20 -->
 
@@ -566,7 +686,15 @@ r
 
 20
 
-![image](assets/university-physics-3-1-011/image-016.png)
+
+
+**2.（本题3分）** 一光滑的内表面半径为10 cm的半球形碗，以匀角速度 $\omega$ 绕其对称轴 $OC$ 旋转。已知放在碗内表面上的一个小球 $P$ 相对于碗静止，其位置高于碗底4 cm，则由此可推知碗旋转的角速度约为
+
+(A) 10 rad/s； (B) 13 rad/s； (C) 17 rad/s； (D) 19 rad/s。 [　　　]
+
+图示：半球碗开口向上，竖直虚线为对称轴 $OC$，$O$ 位于开口中心上方，$C$ 位于碗底，小球 $P$ 位于右侧内壁。轴上标有旋转角速度 $\omega$。
+
+
 
 <!-- page: 21 -->
 
@@ -642,7 +770,7 @@ J
 
 21
 
-![image](assets/university-physics-3-1-011/image-017.png)
+**11.（本题3分）** 某质点在力 $\vec F=(5+5x)\vec i$（SI）的作用下沿 $x$ 轴作直线运动，在从 $x=0$ 移动到 $x=10$ 米的过程中，力 $\vec F$ 所做的功为 ______ 焦耳。
 
 <!-- page: 22 -->
 
@@ -703,7 +831,13 @@ k
 
 22
 
-![image](assets/university-physics-3-1-011/image-018.png)
+
+
+**12.（本题3分）** 如图所示，劲度系数为 $k$ 的弹簧，一端固定在墙壁上，另一端连一质量为 $m$ 的物体，物体在坐标原点 $O$ 时弹簧长度为原长。物体与桌面间的摩擦系数为 $\mu$。若物体在不变的外力 $F$ 作用下向右移动，则物体到达最远位置时系统的弹性势能 $E_p=$ ______。
+
+图示：左侧固定墙壁，水平弹簧 $k$ 连接右方水平桌面上的物体 $m$；$x$ 轴向右，原点 $O$ 在物体初始位置下方，外力 $\vec F$ 沿 $+x$ 方向。
+
+
 
 <!-- page: 23 -->
 
@@ -755,7 +889,13 @@ m s
 
 23
 
-![image](assets/university-physics-3-1-011/image-019.png)
+
+
+**13.（本题3分）** 如图所示，滑块 $A$、重物 $B$ 和滑轮 $C$ 的质量均为 $m$，滑轮的半径为 $R$，滑轮对轴的转动惯量 $J=\frac12mR^2$。滑块 $A$ 与桌面间、滑轮与轴承之间均无摩擦，绳的质量可不计，绳与滑轮之间无相对滑动。$g$ 取10米/秒²。则滑块 $A$ 的加速度 $a=$ ______ 米/秒²。
+
+图示：$C$ 滑轮位于桌面左端；水平面上的滑块 $A$ 由水平绳经滑轮 $C$ 转向下方，与竖直悬挂重物 $B$ 相连。
+
+
 
 <!-- page: 24 -->
 
@@ -793,7 +933,13 @@ T
 
 25
 
-![image](assets/university-physics-3-1-011/image-020.png)
+
+
+**7.（本题3分）** 一质点作简谐振动，周期为 $T$。质点由平衡位置向 $x$ 轴正方向运动时，由该平衡位置运动到二分之一最大位移且向 $x$ 轴负方向运动所需要的最短时间为
+
+(A) $\frac{3T}{12}$； (B) $\frac{4T}{12}$； (C) $\frac{5T}{12}$； (D) $\frac{7T}{12}$。 [　　　]
+
+
 
 <!-- page: 26 -->
 
@@ -807,9 +953,26 @@ A点振动动能在增大→机械波向左传播
 
 26
 
-![image](assets/university-physics-3-1-011/image-021.png)
 
-![image](assets/university-physics-3-1-011/image-022.png)
+
+**8.（本题3分）** 图示一平面简谐机械波在 $t$ 时刻的波形曲线。若此时 $A$ 点处媒质质元的振动动能在增大，则
+
+(A) A 点处质元的弹性势能在减小。
+(B) 波沿 $x$ 轴负方向传播。
+(C) B 点处质元的振动动能在减小。
+(D) 各点的波的能量密度都不随时间变化。 [　　　]
+
+图示：$x$ 轴水平向右，$y$ 轴竖直向上，波形从 O 点向右上升、到波峰后下降；$A$ 的虚线竖直投影落在下降段（正位移），随后曲线过零至波谷，再上升；$B$ 的虚线竖直投影落在上升段（负位移），再过零至下一波峰并下降。
+
+
+
+
+
+(1) 在波动传播的媒质中，任一体积元的动能、势能、总机械能均随 $x,t$ 作周期性变化，且变化是同相位的。
+- 体积元在平衡位置时，动能、势能和总机械能均最大。
+- 体积元的位移最大时，三者均为零。
+
+
 
 <!-- page: 27 -->
 
@@ -835,9 +998,20 @@ m
 
 27
 
-![image](assets/university-physics-3-1-011/image-023.png)
 
-![image](assets/university-physics-3-1-011/image-024.jpeg)
+
+15.（本题3分）两个同方向同频率的简谐振动
+$$x_1=6\times10^{-2}\cos(\omega t+\frac13\pi),\quad x_2=8\times10^{-2}\cos(\omega t-\frac16\pi)\quad(\mathrm{SI})$$
+它们的合振幅是________ m。
+
+
+
+
+
+$$x=A\cos(\omega t+\varphi)$$
+$$\begin{cases}A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1)}\\\tan\varphi=\dfrac{A_1\sin\varphi_1+A_2\sin\varphi_2}{A_1\cos\varphi_1+A_2\cos\varphi_2}\end{cases}$$
+
+
 
 <!-- page: 28 -->
 
@@ -885,7 +1059,7 @@ A=0
 
 28
 
-![image](assets/university-physics-3-1-011/image-025.png)
+16.（本题3分）两相干波源 $S_1$ 和 $S_2$ 的振动方程分别是 $y_1=A\cos(\omega t+\phi)$ 和 $y_2=A\cos(\omega t+\phi)$。$S_1$ 距 P 点3个波长，$S_2$ 距 P 点4.5个波长。设波传播过程中振幅不变，则两波同时传到 P 点时的合振幅是________。
 
 <!-- page: 29 -->
 
@@ -941,7 +1115,7 @@ t
 
 29
 
-![image](assets/university-physics-3-1-011/image-026.png)
+17.（本题3分）设入射波的表达式为 $y_1=A\cos(\omega t+\frac{2\pi x}{\lambda})$。波在 $x=0$ 处发生反射，反射点为固定端，则形成的反射波表达式为________。
 
 <!-- page: 30 -->
 
@@ -1027,7 +1201,12 @@ n
 
 31
 
-![image](assets/university-physics-3-1-011/image-027.png)
+
+
+9.（本题3分）一束波长为 $\lambda$ 的单色光由空气垂直入射到折射率为 $n$ 的透明薄膜上，透明薄膜放在空气中，要使反射光得到干涉加强，则薄膜最小的厚度为 [ ]
+(A) $\dfrac{\lambda}{4n}$； (B) $\dfrac{\lambda}{4}$； (C) $\dfrac{\lambda}{2n}$； (D) $\dfrac{\lambda}{2}$。
+
+
 
 <!-- page: 32 -->
 
@@ -1064,7 +1243,16 @@ n
 
 32
 
-![image](assets/university-physics-3-1-011/image-028.png)
+![image](../_visuals/f70cb1a9a843610ff82888223275dc70e75d09e057af687d9a489c071a4f904d.png)
+
+10.（本题3分）如图 a 所示，一光学平板玻璃 A 与待测工件 B 之间形成空气劈尖，用波长 $\lambda=500\mathrm{nm}$ 的单色光垂直照射。看到的反射光的干涉条纹如图 b 所示。有些条纹弯曲部分的顶点恰好与其右边条纹的直线部分的连线相切。则工件的上表面缺陷是：
+(A) 不平处为凸起，最大高度为500nm。
+(B) 不平处为凸起，最大高度为250nm。
+(C) 不平处为凹槽，最大深度为500nm。
+(D) 不平处为凹槽，最大深度为250nm。
+图a：A平板向右上方倾斜、B工件水平，空气劈尖左薄右厚；图b：竖直条纹中央区域向右弯曲，中间最大。
+
+
 
 <!-- page: 33 -->
 
@@ -1106,7 +1294,12 @@ n =
 
 33
 
-![image](assets/university-physics-3-1-011/image-029.png)
+
+
+18.（本题3分）如图所示，在双缝干涉实验中 $SS_1=SS_2$，用波长为 $\lambda$ 的光照射双缝 $S_1$ 和 $S_2$，通过空气后在屏幕 E 上形成干涉条纹。已知 P 点处为第二级明条纹，则 $S_1$ 和 $S_2$ 到 P 点的光程差为________。若将整个装置放于某种透明液体中，P 点为第三级明条纹，则该液体的折射率 $n=\underline{\qquad}$。
+图：光源S置于双缝中心轴线上，S1在上、S2在下，屏E在右，P在屏上轴线之上，两条路径分别 S→S1→P、S→S2→P。
+
+
 
 <!-- page: 34 -->
 
@@ -1171,9 +1364,9 @@ k
 
 34
 
-![image](assets/university-physics-3-1-011/image-030.png)
+19.（本题3分）平行单色光垂直入射在缝宽为 $a=0.15\mathrm{mm}$ 的单缝上。缝后有焦距为 $f=400\mathrm{mm}$ 的凸透镜，在其焦平面上放置观察屏幕。现测得屏幕上中央明条纹两侧的两个第三级暗纹之间的距离为8mm，设衍射角极小，则入射光的波长为________ nm。
 
-![image](assets/university-physics-3-1-011/image-031.jpeg)
+$$\begin{cases}a\sin\theta=0&\text{中央明纹中心}\\a\sin\theta=\pm2k\frac{\lambda}{2}=\pm k\lambda&\text{干涉相消（暗纹），}2k\text{个半波带}\\a\sin\theta=\pm(2k+1)\frac{\lambda}{2}&\text{干涉加强（明纹），}2k+1\text{个半波带}\\a\sin\theta\ne k\frac{\lambda}{2}&\text{（介于明暗之间）}\end{cases}\quad(k=1,2,3,\cdots)$$
 
 <!-- page: 35 -->
 
@@ -1207,9 +1400,15 @@ I
 
 35
 
-![image](assets/university-physics-3-1-011/image-032.png)
+20.（本题3分）使光强为 $I_0$ 的自然光依次垂直通过三块偏振片 $P_1,P_2$ 和 $P_3$。$P_1$ 与 $P_2$ 的偏振化方向成45°角，$P_2$ 与 $P_3$ 的偏振化方向成45°角。则透过三块偏振片的光强 $I$ 为________。
 
-![image](assets/university-physics-3-1-011/image-033.png)
+
+
+马吕斯定律：强度为 $I_0$ 的偏振光通过检偏振器后，出射光的强度为
+$$I=I_0\cos^2\alpha$$
+图中 N 为原偏振方向，入射电场 $E_0$ 沿竖直 N；M 为斜向检偏振方向，电场投影 $E$ 沿 M，二者夹角 $\alpha$。
+
+
 
 <!-- page: 36 -->
 
@@ -1279,7 +1478,7 @@ i
 
 36
 
-![image](assets/university-physics-3-1-011/image-034.png)
+18.（本题3分）一束自然光从空气投射到玻璃表面上（空气折射率为1），当折射角为30°时，反射光是完全偏振光，则此玻璃板的折射率等于________。
 
 <!-- page: 37 -->
 
@@ -1346,7 +1545,12 @@ p
 
 38
 
-![image](assets/university-physics-3-1-011/image-035.png)
+
+
+3.（本题3分）三个容器 A、B、C 中装有同种理想气体，其分子数密度 $n$ 相同，而方均根速率之比为 $(\overline{v_A^2})^{1/2}:(\overline{v_B^2})^{1/2}:(\overline{v_C^2})^{1/2}=1:2:4$，则其压强之比 $p_A:p_B:p_C$ 为：[ ]
+(A) 1:2:4；(B) 1:4:8；(C) 1:4:16；(D) 4:2:1。
+
+
 
 <!-- page: 39 -->
 
@@ -1402,7 +1606,12 @@ H O
 
 39
 
-![image](assets/university-physics-3-1-011/image-036.png)
+
+
+4.（本题3分）水蒸气分解成同温度的氢气和氧气，内能增加了百分之几（不计振动自由度和化学能）？[ ]
+(A) 25%；(B) 35%；(C) 50%；(D) 0。
+
+
 
 <!-- page: 40 -->
 
@@ -1434,7 +1643,15 @@ nkT
 
 40
 
-![image](assets/university-physics-3-1-011/image-037.png)
+
+
+5.（本题3分）在一容积不变的封闭容器内理想气体分子的平均速率若提高为原来的2倍，则：[ ]
+(A) 温度和压强都提高为原来的2倍。
+(B) 温度为原来的2倍，压强为原来的4倍。
+(C) 温度为原来的4倍，压强为原来的2倍。
+(D) 温度和压强都为原来的4倍。
+
+
 
 <!-- page: 41 -->
 
@@ -1490,7 +1707,16 @@ H
 
 41
 
-![image](assets/university-physics-3-1-011/image-038.png)
+
+
+6.（本题3分）设图示的两条曲线分别表示在相同温度下氧气和氢气分子的速率分布曲线；令 $(v_p)_{O_2}$ 和 $(v_p)_{H_2}$ 分别表示氧气和氢气的最概然速率，则：
+(A) 图中a表示氧气分子的速率分布曲线；$(v_p)_{O_2}/(v_p)_{H_2}=1/4$。
+(B) 图中a表示氧气分子的速率分布曲线；$(v_p)_{O_2}/(v_p)_{H_2}=4$。
+(C) 图中b表示氧气分子的速率分布曲线；$(v_p)_{O_2}/(v_p)_{H_2}=1/4$。
+(D) 图中b表示氧气分子的速率分布曲线；$(v_p)_{O_2}/(v_p)_{H_2}=4$。
+图：横轴 $v$，纵轴 $f(v)$；曲线a为左侧峰值较高、窄的实线；曲线b为右侧峰值较低、宽的虚线，峰值各有竖虚线。
+
+
 
 <!-- page: 42 -->
 
@@ -1521,4 +1747,9 @@ T
 
 42
 
-![image](assets/university-physics-3-1-011/image-039.png)
+
+
+14.（本题3分）一定量的理想气体，在 $p-T$ 图上经历一个如图所示的循环过程（$a\rightarrow b\rightarrow c\rightarrow d\rightarrow a$），其中 $a\rightarrow b$，$c\rightarrow d$ 两个过程是绝热过程，则该循环的效率 $\eta=\underline{\qquad}$。
+图：纵轴$p$(atm)，横轴$T$(K)；a、d位于T=300K竖线上（a在上，p=5atm；d在下）；b、c位于T=400K竖线上（b在上、c在下）；a→b为升温升压曲线，b→c竖直向下，c→d降温降压曲线，d→a竖直向上。
+
+

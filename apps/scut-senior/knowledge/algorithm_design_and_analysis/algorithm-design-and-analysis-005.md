@@ -30,7 +30,17 @@ TA: 1684350406@qq.com
 
 2
 
-![image](assets/algorithm-design-and-analysis-005/image-001.jpeg)
+
+
+## The problem of sorting
+
+Input: A sequence $\langle a_1,a_2,\ldots,a_n\rangle$ of numbers.
+
+Output: A permutation $\langle a'_1,a'_2,\ldots,a'_n\rangle$ of the input sequence such that $a'_1\le a'_2\le\cdots\le a'_n$.
+
+Example: input 8, 2, 4, 9, 3, 6; output 2, 3, 4, 6, 8, 9.
+
+
 
 <!-- page: 3 -->
 
@@ -61,81 +71,124 @@ Insertion Sort
 
 4
 
-![image](assets/algorithm-design-and-analysis-005/image-002.jpeg)
+插入排序的扑克牌示例：左手持有已按升序排好的梅花2、4、5、10，右手拿着梅花7准备插入。7应插在5与10之间，插入后的顺序为2、4、5、7、10。
 
 <!-- page: 5 -->
 
 5
 
-![image](assets/algorithm-design-and-analysis-005/image-003.png)
+
+
+## Insertion sort
+
+```text
+INSERTION-SORT(A, n)   ▷ A[1..n]
+  for j ← 2 to n
+    do key ← A[j]
+       i ← j - 1
+       while i > 0 and A[i] > key
+         do A[i+1] ← A[i]
+            i ← i - 1
+       A[i+1] = key
+```
+
+数组图示：位置 1 到 j−1 为已排序部分；取位置 j 的 key，从 i=j−1 开始将比 key 大的元素右移，然后插入 key。
+
+
 
 <!-- page: 6 -->
 
 6
 
-![image](assets/algorithm-design-and-analysis-005/image-004.png)
+插入排序示例：8, **2**, 4, 9, 3, 6（当前 key=2）。
 
-![image](assets/algorithm-design-and-analysis-005/image-005.png)
+
+
+```text
+INSERTION-SORT(A, n)   ▷ A[1..n]
+  for j ← 2 to n
+    do key ← A[j]
+       i ← j - 1
+       while i > 0 and A[i] > key
+         do A[i+1] ← A[i]
+            i ← i - 1
+       A[i+1] = key
+```
+
+
 
 <!-- page: 7 -->
 
 7
 
-![image](assets/algorithm-design-and-analysis-005/image-006.png)
+插入排序示例：8, **2**, 4, 9, 3, 6；将 2 插到 8 之前。
 
 <!-- page: 8 -->
 
 8
 
-![image](assets/algorithm-design-and-analysis-005/image-007.png)
+插入排序示例：8, **2**, 4, 9, 3, 6 → 2, 8, **4**, 9, 3, 6；下一 key=4。
 
 <!-- page: 9 -->
 
 9
 
-![image](assets/algorithm-design-and-analysis-005/image-008.jpeg)
+插入排序示例：8, **2**, 4, 9, 3, 6 → 2, 8, **4**, 9, 3, 6；将 4 插到 8 之前。
 
 <!-- page: 10 -->
 
 10
 
-![image](assets/algorithm-design-and-analysis-005/image-009.jpeg)
+插入排序示例：8, **2**, 4, 9, 3, 6 → 2, 8, **4**, 9, 3, 6 → 2, 4, 8, **9**, 3, 6；下一 key=9。
 
 <!-- page: 11 -->
 
 11
 
-![image](assets/algorithm-design-and-analysis-005/image-010.jpeg)
+插入排序示例：8, **2**, 4, 9, 3, 6 → 2, 8, **4**, 9, 3, 6 → 2, 4, 8, **9**, 3, 6；9 保持在 8 之后。
 
 <!-- page: 12 -->
 
 12
 
-![image](assets/algorithm-design-and-analysis-005/image-011.jpeg)
+插入排序示例：8, **2**, 4, 9, 3, 6 → 2, 8, **4**, 9, 3, 6 → 2, 4, 8, **9**, 3, 6 → 2, 4, 8, 9, **3**, 6；下一 key=3。
 
 <!-- page: 13 -->
 
 13
 
-![image](assets/algorithm-design-and-analysis-005/image-012.jpeg)
+插入排序示例：8, **2**, 4, 9, 3, 6 → 2, 8, **4**, 9, 3, 6 → 2, 4, 8, **9**, 3, 6 → 2, 4, 8, 9, **3**, 6；将 3 插在 2 与 4 之间。
 
 <!-- page: 14 -->
 
 14
 
-![image](assets/algorithm-design-and-analysis-005/image-013.jpeg)
+插入排序示例：8, **2**, 4, 9, 3, 6 → 2, 8, **4**, 9, 3, 6 → 2, 4, 8, **9**, 3, 6 → 2, 4, 8, 9, **3**, 6 → 2, 3, 4, 8, 9, **6**；下一 key=6。
 
 <!-- page: 15 -->
 
 15
 
-![image](assets/algorithm-design-and-analysis-005/image-014.jpeg)
+插入排序示例：8, **2**, 4, 9, 3, 6 → 2, 8, **4**, 9, 3, 6 → 2, 4, 8, **9**, 3, 6 → 2, 4, 8, 9, **3**, 6 → 2, 3, 4, 8, 9, **6**；将 6 插在 4 与 8 之间。
 
 <!-- page: 16 -->
 
 16
 
-![image](assets/algorithm-design-and-analysis-005/image-015.jpeg)
+
+
+插入排序示例：
+
+| 步骤 | 当前排列 | key |
+|---|---|---|
+| 初始 | 8, 2, 4, 9, 3, 6 | 2 |
+| 1 | 2, 8, 4, 9, 3, 6 | 4 |
+| 2 | 2, 4, 8, 9, 3, 6 | 9 |
+| 3 | 2, 4, 8, 9, 3, 6 | 3 |
+| 4 | 2, 3, 4, 8, 9, 6 | 6 |
+| 5 | 2, 3, 4, 6, 8, 9 | done |
+
+
 
 <!-- page: 17 -->
 
@@ -258,7 +311,7 @@ j=6
 
 17
 
-![image](assets/algorithm-design-and-analysis-005/image-016.png)
+Insertion Sort (another example)：初始数组 [8,5,7,9,6,4]，前置哨兵 −∞。各轮开始时的数组为：j=2 [8,5,7,9,6,4]（key=5）；j=3 [5,8,7,9,6,4]（key=7）；j=4 [5,7,8,9,6,4]（key=9）；j=5 [5,7,8,9,6,4]（key=6）；j=6 [5,6,7,8,9,4]（key=4）。该箭头图对应最后一轮：5、6、7、8、9各向右移动一格，4经长弧移到首位，最终 [4,5,6,7,8,9]。
 
 <!-- page: 18 -->
 
@@ -283,13 +336,39 @@ time,  because everybody likes a guarantee.
 
 19
 
-![image](assets/algorithm-design-and-analysis-005/image-017.png)
+
+
+## Θ notation
+
+**Math:**
+
+$$
+\Theta(g(n))=\{f(n):\ \text{there exist positive constants }c_1,c_2,\text{ and }n_0\\\text{ such that }0\le c_1g(n)\le f(n)\le c_2g(n)\text{ for all }n\ge n_0\}
+$$
+
+**Engineering:**
+- Drop low-order terms; ignore leading constants.
+- Example: $3n^3+90n^2-5n+6046=\Theta(n^3)$.
+
+
 
 <!-- page: 20 -->
 
 20
 
-![image](assets/algorithm-design-and-analysis-005/image-018.png)
+
+
+## Asymptotic performance
+
+When n gets large enough, a Θ(n²) algorithm always beats a Θ(n³) algorithm.
+
+- We shouldn’t ignore asymptotically slower algorithms, however.
+- Real-world design situations often call for a careful balancing of engineering objectives.
+- Asymptotic analysis is a useful tool to help to structure our thinking.
+
+图示：横轴 n，纵轴 T(n)，两条曲线在 n₀ 处交叉，之后渐近复杂度较低的算法耗时更少。
+
+
 
 <!-- page: 21 -->
 
@@ -1377,88 +1456,211 @@ Merge (A, p, q,r)
 
 41
 
-![image](assets/algorithm-design-and-analysis-005/image-019.png)
 
-![image](assets/algorithm-design-and-analysis-005/image-020.png)
+
+```text
+MERGE(A, p, q, r)
+1  n₁ ← q - p + 1
+2  n₂ ← r - q
+3  create arrays L[1..n₁ + 1] and R[1..n₂ + 1]
+4  for i ← 1 to n₁
+5      do L[i] ← A[p + i - 1]
+6  for j ← 1 to n₂
+7      do R[j] ← A[q + j]
+8  L[n₁ + 1] ← ∞
+9  L[n₂ + 1] ← ∞
+10 i ← 1
+11 j ← 1
+12 for k ← p to r
+13     do if L[i] ≤ R[j]
+14            then A[k] ← L[i]
+15                 i ← i + 1
+16            else A[k] ← R[j]
+17                 j ← j + 1
+```
+
+注：第9行按原图所示转录。
+
+
+
+Merging two sorted arrays：左数组自下而上 [2, 7, 13, 20]，右数组自下而上 [1, 9, 11, 12]。当前比较 2 和 1。
 
 <!-- page: 42 -->
 
 42
 
-![image](assets/algorithm-design-and-analysis-005/image-021.png)
+Merging two sorted arrays：左数组自下而上 [2, 7, 13, 20]，右数组自下而上 [1, 9, 11, 12]。当前比较 2 和 1。
 
 <!-- page: 43 -->
 
 43
 
-![image](assets/algorithm-design-and-analysis-005/image-022.png)
+Merging two sorted arrays：左端 2、右端 1 比较，选择右端 1，当前合并输出 [1]。
 
 <!-- page: 44 -->
 
 44
 
-![image](assets/algorithm-design-and-analysis-005/image-023.png)
+Merging two sorted arrays：已输出 [1]；左边剩 [2,7,13,20]，右边剩 [9,11,12]，接下来比较 2 和 9。
 
 <!-- page: 45 -->
 
 45
 
-![image](assets/algorithm-design-and-analysis-005/image-024.png)
+Merging two sorted arrays：先选择右端 1，再比较左端 2 和右端 9，选择左端 2。当前输出 [1,2]。
 
 <!-- page: 46 -->
 
 46
 
-![image](assets/algorithm-design-and-analysis-005/image-025.png)
+Merging two sorted arrays：当前输出 [1,2]；左边剩 [7,13,20]，右边剩 [9,11,12]，接下来比较 7 和 9。
 
 <!-- page: 47 -->
 
 47
 
-![image](assets/algorithm-design-and-analysis-005/image-026.png)
+Merging two sorted arrays：比较 7 与 9，选择左端 7，当前输出 [1,2,7]。
 
 <!-- page: 48 -->
 
 48
 
-![image](assets/algorithm-design-and-analysis-005/image-027.png)
+Merging two sorted arrays：当前输出 [1,2,7]；左边剩 [13,20]，右边剩 [9,11,12]，接下来比较 13 和 9。
 
 <!-- page: 49 -->
 
 49
 
-![image](assets/algorithm-design-and-analysis-005/image-028.png)
+
+
+**Merging two sorted arrays（合并两个有序数组）**
+
+两个输入数组按图中从底向上读取：$A=[2,7,13,20]$，$B=[1,9,11,12]$。每次比较两组尚未取出的最小元素，圈出较小值，将其顺次输出。
+
+| 步骤 | A当前元素 | B当前元素 | 输出 |
+|---|---:|---:|---:|
+| 1 | 2 | 1 | 1 |
+| 2 | 2 | 9 | 2 |
+| 3 | 7 | 9 | 7 |
+| 4 | 13 | 9 | 9 |
+
+截至图示步骤，已输出 $[1,2,7,9]$。
+
+
 
 <!-- page: 50 -->
 
 50
 
-![image](assets/algorithm-design-and-analysis-005/image-029.png)
+
+
+**Merging two sorted arrays（合并两个有序数组）**
+
+两个输入数组按图中从底向上读取：$A=[2,7,13,20]$，$B=[1,9,11,12]$。每次比较两组尚未取出的最小元素，圈出较小值，将其顺次输出。
+
+| 步骤 | A当前元素 | B当前元素 | 输出 |
+|---|---:|---:|---:|
+| 1 | 2 | 1 | 1 |
+| 2 | 2 | 9 | 2 |
+| 3 | 7 | 9 | 7 |
+| 4 | 13 | 9 | 9 |
+
+截至图示步骤，已输出 $[1,2,7,9]$。下一步待比较 13 和 11（黄色标记，尚未输出）。
+
+
 
 <!-- page: 51 -->
 
 51
 
-![image](assets/algorithm-design-and-analysis-005/image-030.png)
+
+
+**Merging two sorted arrays（合并两个有序数组）**
+
+两个输入数组按图中从底向上读取：$A=[2,7,13,20]$，$B=[1,9,11,12]$。每次比较两组尚未取出的最小元素，圈出较小值，将其顺次输出。
+
+| 步骤 | A当前元素 | B当前元素 | 输出 |
+|---|---:|---:|---:|
+| 1 | 2 | 1 | 1 |
+| 2 | 2 | 9 | 2 |
+| 3 | 7 | 9 | 7 |
+| 4 | 13 | 9 | 9 |
+| 5 | 13 | 11 | 11 |
+
+截至图示步骤，已输出 $[1,2,7,9,11]$。
+
+
 
 <!-- page: 52 -->
 
 52
 
-![image](assets/algorithm-design-and-analysis-005/image-031.png)
+
+
+**Merging two sorted arrays（合并两个有序数组）**
+
+两个输入数组按图中从底向上读取：$A=[2,7,13,20]$，$B=[1,9,11,12]$。每次比较两组尚未取出的最小元素，圈出较小值，将其顺次输出。
+
+| 步骤 | A当前元素 | B当前元素 | 输出 |
+|---|---:|---:|---:|
+| 1 | 2 | 1 | 1 |
+| 2 | 2 | 9 | 2 |
+| 3 | 7 | 9 | 7 |
+| 4 | 13 | 9 | 9 |
+| 5 | 13 | 11 | 11 |
+
+截至图示步骤，已输出 $[1,2,7,9,11]$。下一步待比较 13 和 12（黄色标记，尚未输出）。
+
+
 
 <!-- page: 53 -->
 
 53
 Time?
 
-![image](assets/algorithm-design-and-analysis-005/image-032.png)
+
+
+**Merging two sorted arrays（合并两个有序数组）**
+
+两个输入数组按图中从底向上读取：$A=[2,7,13,20]$，$B=[1,9,11,12]$。每次比较两组尚未取出的最小元素，圈出较小值，将其顺次输出。
+
+| 步骤 | A当前元素 | B当前元素 | 输出 |
+|---|---:|---:|---:|
+| 1 | 2 | 1 | 1 |
+| 2 | 2 | 9 | 2 |
+| 3 | 7 | 9 | 7 |
+| 4 | 13 | 9 | 9 |
+| 5 | 13 | 11 | 11 |
+| 6 | 13 | 12 | 12 |
+
+截至图示步骤，已输出 $[1,2,7,9,11,12]$。
+
+
 
 <!-- page: 54 -->
 
 54
 
-![image](assets/algorithm-design-and-analysis-005/image-033.png)
+
+
+**Merging two sorted arrays（合并两个有序数组）**
+
+两个输入数组按图中从底向上读取：$A=[2,7,13,20]$，$B=[1,9,11,12]$。每次比较两组尚未取出的最小元素，圈出较小值，将其顺次输出。
+
+| 步骤 | A当前元素 | B当前元素 | 输出 |
+|---|---:|---:|---:|
+| 1 | 2 | 1 | 1 |
+| 2 | 2 | 9 | 2 |
+| 3 | 7 | 9 | 7 |
+| 4 | 13 | 9 | 9 |
+| 5 | 13 | 11 | 11 |
+| 6 | 13 | 12 | 12 |
+
+截至图示步骤，已输出 $[1,2,7,9,11,12]$。
+
+Time = $\Theta(n)$ to merge a total of $n$ elements (linear time).
+
+
 
 <!-- page: 55 -->
 
@@ -1542,73 +1744,193 @@ Analyzing Merge-Sort
 
 56
 
-![image](assets/algorithm-design-and-analysis-005/image-034.png)
+
+
+$$
+T(n)=\begin{cases}\Theta(1),&\text{if }n=1,\\\underbrace{2T(n/2)}_{\text{Sorting both halves}}+\underbrace{\Theta(n)}_{\text{merging}},&\text{otherwise.}\end{cases}
+$$
+
+
 
 <!-- page: 57 -->
 
 57
 
-![image](assets/algorithm-design-and-analysis-005/image-035.png)
+
+
+**Recursion tree（递归树）**
+
+Solve $T(n)=2T(n/2)+cn$, where $c>0$ is constant.
+
+
 
 <!-- page: 58 -->
 
 58
 
-![image](assets/algorithm-design-and-analysis-005/image-036.png)
+
+
+**Recursion tree（递归树）**
+
+Solve $T(n)=2T(n/2)+cn$, where $c>0$ is constant.
+
+递归树当前仅有根节点 $T(n)$。
+
+
 
 <!-- page: 59 -->
 
 59
 
-![image](assets/algorithm-design-and-analysis-005/image-037.png)
+
+
+**Recursion tree（递归树）**
+
+Solve $T(n)=2T(n/2)+cn$, where $c>0$ is constant.
+
+根节点自身开销 $cn$，分为两个子问题 $T(n/2)$。
+
+
 
 <!-- page: 60 -->
 
 60
 
-![image](assets/algorithm-design-and-analysis-005/image-038.png)
+
+
+**Recursion tree（递归树）**
+
+Solve $T(n)=2T(n/2)+cn$, where $c>0$ is constant.
+
+根节点开销 $cn$；两个子节点各开销 $cn/2$，每个继续分为两个 $T(n/4)$ 子问题（共四个）。
+
+
 
 <!-- page: 61 -->
 
 61
 
-![image](assets/algorithm-design-and-analysis-005/image-039.png)
+
+
+**Recursion tree（递归树）**
+
+Solve $T(n)=2T(n/2)+cn$, where $c>0$ is constant.
+
+根节点开销 $cn$；下一层两个节点各为 $cn/2$；第三层四个节点各为 $cn/4$。继续递归（省略号），底层单个叶节点开销 $\Theta(1)$。
+
+
 
 <!-- page: 62 -->
 
 62
 
-![image](assets/algorithm-design-and-analysis-005/image-040.png)
+
+
+**Recursion tree（递归树）**
+
+Solve $T(n)=2T(n/2)+cn$, where $c>0$ is constant.
+
+根节点开销 $cn$；下一层两个节点各为 $cn/2$；第三层四个节点各为 $cn/4$。继续递归（省略号），底层单个叶节点开销 $\Theta(1)$。
+
+递归树高度 $h=\lg n$。
+
+
 
 <!-- page: 63 -->
 
 63
 
-![image](assets/algorithm-design-and-analysis-005/image-041.png)
+
+
+**Recursion tree（递归树）**
+
+Solve $T(n)=2T(n/2)+cn$, where $c>0$ is constant.
+
+根节点开销 $cn$；下一层两个节点各为 $cn/2$；第三层四个节点各为 $cn/4$。继续递归（省略号），底层单个叶节点开销 $\Theta(1)$。
+
+递归树高度 $h=\lg n$。
+
+各层总开销（图右）：根层为 $cn$。
+
+
 
 <!-- page: 64 -->
 
 64
 
-![image](assets/algorithm-design-and-analysis-005/image-042.png)
+
+
+**Recursion tree（递归树）**
+
+Solve $T(n)=2T(n/2)+cn$, where $c>0$ is constant.
+
+根节点开销 $cn$；下一层两个节点各为 $cn/2$；第三层四个节点各为 $cn/4$。继续递归（省略号），底层单个叶节点开销 $\Theta(1)$。
+
+递归树高度 $h=\lg n$。
+
+各层总开销（图右）：根层为 $cn$。 第二层为 $2\cdot cn/2=cn$。
+
+
 
 <!-- page: 65 -->
 
 65
 
-![image](assets/algorithm-design-and-analysis-005/image-043.png)
+
+
+**Recursion tree（递归树）**
+
+Solve $T(n)=2T(n/2)+cn$, where $c>0$ is constant.
+
+根节点开销 $cn$；下一层两个节点各为 $cn/2$；第三层四个节点各为 $cn/4$。继续递归（省略号），底层单个叶节点开销 $\Theta(1)$。
+
+递归树高度 $h=\lg n$。
+
+各层总开销（图右）：根层为 $cn$。 第二层为 $2\cdot cn/2=cn$。 第三层为 $4\cdot cn/4=cn$，后续各内部层亦为 $cn$（省略号）。
+
+
 
 <!-- page: 66 -->
 
 66
 
-![image](assets/algorithm-design-and-analysis-005/image-044.png)
+
+
+**Recursion tree（递归树）**
+
+Solve $T(n)=2T(n/2)+cn$, where $c>0$ is constant.
+
+根节点开销 $cn$；下一层两个节点各为 $cn/2$；第三层四个节点各为 $cn/4$。继续递归（省略号），底层单个叶节点开销 $\Theta(1)$。
+
+递归树高度 $h=\lg n$。
+
+各层总开销（图右）：根层为 $cn$。 第二层为 $2\cdot cn/2=cn$。 第三层为 $4\cdot cn/4=cn$，后续各内部层亦为 $cn$（省略号）。
+
+叶子数 $\#\text{leaves}=n$，叶子层总开销 $\Theta(n)$。
+
+
 
 <!-- page: 67 -->
 
 67
 
-![image](assets/algorithm-design-and-analysis-005/image-045.png)
+
+
+**Recursion tree（递归树）**
+
+Solve $T(n)=2T(n/2)+cn$, where $c>0$ is constant.
+
+根节点开销 $cn$；下一层两个节点各为 $cn/2$；第三层四个节点各为 $cn/4$。继续递归（省略号），底层单个叶节点开销 $\Theta(1)$。
+
+递归树高度 $h=\lg n$。
+
+各层总开销（图右）：根层为 $cn$。 第二层为 $2\cdot cn/2=cn$。 第三层为 $4\cdot cn/4=cn$，后续各内部层亦为 $cn$（省略号）。
+
+叶子数 $\#\text{leaves}=n$，叶子层总开销 $\Theta(n)$。
+
+Total = $\Theta(n\lg n)$。
+
+
 
 <!-- page: 68 -->
 

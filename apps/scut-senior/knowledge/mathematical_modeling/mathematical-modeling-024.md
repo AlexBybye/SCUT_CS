@@ -5700,7 +5700,33 @@ Workspace…”选项，把计算结果输出到Matlab 工作空间中去。
 
 -50-
 
-![image](assets/mathematical-modeling-024/image-001.png)
+
+
+**Optimization Tool**
+
+File / Help
+
+Problem Setup and Results
+
+- Solver: fmincon - Constrained nonlinear minimization
+- Algorithm: Medium scale
+
+Problem:
+- Objective function: `@fun1`
+- Derivatives: Approximated by solver
+- Start point: `rand(3,1)`
+
+Constraints:
+- Linear inequalities: A: [空]；b: [空]
+- Linear equalities: Aeq: [空]；beq: [空]
+- Bounds: Lower: `zeros(3,1)`；Upper: [空]
+- Nonlinear constraint function: `@fun2`
+- Derivatives: Approximated by solver
+
+Run solver and view results：Start、Pause、Stop。
+Current iteration: 5。Clear Results。
+
+
 
 <!-- page: 20 -->
 

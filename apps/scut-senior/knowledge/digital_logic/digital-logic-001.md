@@ -12,9 +12,25 @@ locator_type: none
 
 1.
 
-![image](assets/digital-logic-001/image-001.png)
 
-![image](assets/digital-logic-001/image-002.png)
+
+$$\begin{aligned}F_1(x,y,z)&=\bar x\bar y+xy\bar z
+=\bar x\bar y z+\bar x\bar y\bar z+xy\bar z\\&=m_0+m_1+m_6
+=\overline{\bar m_0\bar m_1\bar m_6};\\
+F_2(x,y,z)&=\bar x+y=\bar xyz+\bar xy\bar z+\bar x\bar yz+\bar x\bar y\bar z+xyz+xy\bar z\\
+&=m_0+m_1+m_2+m_3+m_6+m_7
+=\overline{\bar m_0\bar m_1\bar m_2\bar m_3\bar m_6\bar m_7};\\
+F_3(x,y,z)&=xy+\bar x\bar y=xy\bar z+xyz+\bar x\bar y\bar z+\bar x\bar yz\\&=m_0+m_1+m_6+m_7
+=\overline{\bar m_0\bar m_1\bar m_6\bar m_7}
+\end{aligned}$$
+
+
+
+![image](../_visuals/1ae9e1ab2a0e32cdd1287859ab9b64b43e31ea7f8d562b48e1a8d317ad208a28.png)
+
+74138，输入x→A2、y→A1、z→A0，使能S1接1，反相S2、S3接地；反相输出Y0–Y7连接三个与非门，实现F1、F2、F3。
+
+
 
 2.函数f(A,B,C,D)=AB+AB否 可以简化为f(A,B)=A,因为无论B的值如何,只要A为1,函
 
@@ -67,7 +83,11 @@ D7 = 1 （当S0S1S2 = 111时，输出为1）
 
 4.
 
-![formula-object](assets/digital-logic-001/image-003.png)
+![formula-object](../_visuals/894e2cf8be8a561812d41108fd4f88991f96d7df46ca7860022d81d9f8b99503.png)
+
+74X163；CLOCK连CLK；CLR、LD低有效；ENP、ENT；A、B、C、D；输出QA、QB、QC、QD、RCO；图左侧另有+5V串联电阻R与地符号。
+
+
 
 5. 设计一个奇偶校验器
 

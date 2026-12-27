@@ -60,7 +60,20 @@ tm =  tc×r  =510  ×4 = 204ns (主存存取周期)
 
 五、解：“ADD  （R1），（R2）+”指令是SS型指令，两个操作数均在主存中。其中源操作数地址在R1中，所以是R1间接寻址。目的操作数地址在R2中，由R2间接寻址，但R2的内容在取出操作数以后要加1进行修改。指令周期流程图如图B10.4
 
-![image](assets/computer-organization-055/image-001.png)
+
+
+指令执行微操作流程：
+
+1. 送指令地址：$PC\to MAR$。
+2. 取指令：$M\to MBR\to IR,\ (PC)+1$。
+3. 译码。
+4. 取源操作数：$(R_1)\to MAR$；$M\to MBR\to C$。
+5. 取目的操作数：$(R_2)\to MAR$；$M\to MBR\to D$。
+6. 加：$(C)+(D)\to MBR$。
+7. 存回：$MBR\to M,\ (R_2)\to D$。
+8. 修改：$(D)+1\to R_2$。
+
+
 
 图B10.4
 
@@ -68,13 +81,23 @@ tm =  tc×r  =510  ×4 = 204ns (主存存取周期)
 
 T1  = C1×C2    ，T2  = C2   ，T3  = C1
 
-![image](assets/computer-organization-055/image-002.png)
+![image](../_visuals/9c000de6e6b8c574f5b2577bacb8cafdde2970e114e2b613a2d426277762d300.png)
+
+上半部为CPU周期发生电路：脉冲时钟源输出 $\phi$ 与经反相器得到的 $\overline\phi$，配合D触发器C1、C2、C3、C4和门电路2、3等，形成T1、T2、T3；图中另有+5V、$\overline{CLR}$、S、R标记。
+
+下半部为时序图：脉冲 $\phi$ 标号1～6，C4、C1、C2、C3逐级变化；CPU周期从脉冲2至脉冲6的对应边沿。T1、T2、T3依次发生。原图T1标注200μs（与后面的ns量级不一致，照图保留），T2标注400ns，T3标注200ns。
+
+
 
 图  B 10.5
 
 七、解：I / O系统组成如图**B10.6**所示：
 
-![image](assets/computer-organization-055/image-003.png)
+![image](../_visuals/e7e36a949ea38935a240cc39b4320e7da20867f99f33f3a7be34e227a2338ac6.png)
+
+系统总线与CPU、主存、I/O和DMA控制器的连接图：系统总线连接主存、CPU以及多个控制器。CPU中设总线控制器。两个I/O控制器分别连接打印机和CRT，两个DMA控制器分别连接磁盘和磁带。控制线路标有DMA请求、DMA、中断请求及中断响应，分别经过CPU总线控制器及外设控制器。原图保留各控制信号的具体连线。
+
+
 
 图  **B 10.6**
 
@@ -97,7 +120,13 @@ T1  = C1×C2    ，T2  = C2   ，T3  = C1
 
 九解：1）n条指令进入流水线的时空图如下：
 
-![formula-object](assets/computer-organization-055/image-004.png)
+
+
+四段流水线时空图：纵轴 $S$ 表示空间，四行分别为 $S_1,S_2,S_3,S_4$；横轴 $t$ 表示时间。任务1、2、3、4、…、n依次进入 $S_1$，每过一个时段 $\Delta t$ 前一任务进入下一段，新的任务进入 $S_1$，形成阶梯状并行工作过程。
+
+第一个任务经过 $k$ 段所需时间为 $k\Delta t$（图例中 $k=4$），其后完成剩余 $n-1$ 个任务所需 $(n-1)\Delta t$。总时间标 $T_R$，即 $T_R=k\Delta t+(n-1)\Delta t$。
+
+
 
 2）顺序方式执行n条指令的总时间T0为
 

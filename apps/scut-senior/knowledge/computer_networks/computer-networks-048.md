@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-048/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -44,9 +44,19 @@ locator_type: page
 
 物理层设备（电中继器和集线器）为什么逐渐消失？
 
-![image](assets/computer-networks-048/image-002.jpeg)
 
-![image](assets/computer-networks-048/image-003.jpeg)
+
+
+
+## 物理层
+- 做什么？进行透明的比特流传输。
+  - 怎么共享信道？复用技术：时分多路复用 TDM、频分多路复用 FDM、码分多路复用 CDMA。
+  - 怎么传？两类传输方案：基带传输（线路编码）、通带传输（调制技术）。
+  - 传输速率跟什么有关？物理带宽。
+  - 用什么传？传输介质：光纤、铜介质。
+- 有什么设备？物理层设备。
+
+
 
 <!-- page: 3 -->
 
@@ -68,11 +78,32 @@ locator_type: page
 
 3
 
-![image](assets/computer-networks-048/image-004.jpeg)
 
-![image](assets/computer-networks-048/image-005.jpeg)
 
-![image](assets/computer-networks-048/image-006.jpeg)
+
+
+| 类型 | 高度/km（图示） | 延迟/mm（原图标注，通常应为 ms） | 需要的卫星数 |
+|---|---|---:|---:|
+| GEO | 约35,000 | 270 | 3 |
+| MEO | 约5,000–15,000 | 35～85 | 10 |
+| LEO | 低于5,000，图示近地 | 1～7 | 50 |
+
+图中还标记了上范艾伦辐射带（约15,000–20,000 km）及下范艾伦辐射带（约0–5,000 km）。
+
+
+
+
+
+| COUNTRY | UNASSIGNED | PAYLOAD | ROCKET BODY | DEBRIS | TOTAL |
+|---|---:|---:|---:|---:|---:|
+| ALL (ALL) | 355 | 10415 | 2338 | 13916 | 27024 |
+| UNITED STATES OF AMERICA (US) | 15 | 5788 | 745 | 4404 | 10952 |
+| COMMONWEALTH OF INDEPENDENT STATES (CIS) | 21 | 1566 | 1053 | 4800 | 7440 |
+| PEOPLES REPUBLIC OF CHINA (PRC) | 189 | 613 | 219 | 4146 | 5167 |
+
+原图红箭头分别标注后三行 PAYLOAD（5788、1566、613）。
+
+
 
 <!-- page: 4 -->
 
@@ -92,7 +123,7 @@ locator_type: page
 
 4
 
-![image](assets/computer-networks-048/image-007.jpeg)
+
 
 <!-- page: 5 -->
 
@@ -120,9 +151,9 @@ locator_type: page
 
 5
 
-![image](assets/computer-networks-048/image-008.jpeg)
 
-![image](assets/computer-networks-048/image-009.jpeg)
+
+光纤示例：人物手持细而可弯曲、形成小环状的光纤，展示其外观。
 
 <!-- page: 6 -->
 
@@ -135,9 +166,18 @@ locator_type: page
 2023/6/19
 6
 
-![image](assets/computer-networks-048/image-010.jpeg)
 
-![image](assets/computer-networks-048/image-011.jpeg)
+
+
+
+**多选题 2分**
+No.5 集线器逐渐消失的主要原因是什么？（多选）
+A. 交换机越来越便宜
+B. 增大了冲突域，降低了网络性能
+C. 减少了冲突
+D. 减少了用户数量
+
+
 
 <!-- page: 7 -->
 
@@ -147,11 +187,11 @@ locator_type: page
 
 计科1：87/91=96%
 
-![image](assets/computer-networks-048/image-012.jpeg)
 
-![image](assets/computer-networks-048/image-013.jpeg)
 
-![image](assets/computer-networks-048/image-014.jpeg)
+总人数：77；已完成：74；已查看：1；未查看：2。
+
+总人数：91；已完成：86；已查看：1；未查看：4。
 
 <!-- page: 8 -->
 
@@ -159,11 +199,19 @@ locator_type: page
 
 实现可靠的帧传输，为上层提供服务
 
-![image](assets/computer-networks-048/image-015.jpeg)
 
-![image](assets/computer-networks-048/image-016.jpeg)
 
-![image](assets/computer-networks-048/image-017.jpeg)
+
+
+No.1 数据链路层的主要功能是？（选择最恰当的一项）
+A. 为物理层提供服务
+B. 为网络层提供服务
+C. 提供成帧的方法
+D. 差错检测
+
+
+
+完成情况：完成人数75/77，完成率97%，正确率61%。柱形图纵轴 0 至60（每10一个刻度）；B（绿色）约46人，C（红色）约17人，D（红色）约9人，A（红色）约3人。图未直接标注各柱人数，因此人数为读图约值。
 
 <!-- page: 9 -->
 
@@ -171,9 +219,9 @@ locator_type: page
 
 网卡（网络接口卡）
 
-![image](assets/computer-networks-048/image-018.jpeg)
 
-![image](assets/computer-networks-048/image-019.jpeg)
+
+图示数据链路层的实现位置：计算机内包含应用程序和操作系统；操作系统包含网络层及数据链路层（驱动程序）；网络接口卡包含数据链路层的另一部分及物理层相关接口，物理层连接线缆（介质）。
 
 <!-- page: 10 -->
 
@@ -187,9 +235,19 @@ locator_type: page
 
 检错码
 
-![image](assets/computer-networks-048/image-020.jpeg)
 
-![image](assets/computer-networks-048/image-021.jpeg)
+
+
+
+## 数据链路层
+- 协议实例
+- 6个模拟协议
+- 功能是什么？可靠的帧传输
+  - 怎么组成帧？成帧方法
+  - 怎么保证可靠？差错处理
+  - 怎么保证可靠？流量控制
+
+
 
 <!-- page: 11 -->
 
@@ -205,9 +263,9 @@ locator_type: page
 
 物理层编码违例法
 
-![image](assets/computer-networks-048/image-022.jpeg)
 
-![image](assets/computer-networks-048/image-023.jpeg)
+
+发送方：数据包作为有效载荷，加入帧头与帧尾组成帧。帧格式：[帧头 | 有效载荷 | 帧尾]。发送至接收方后，从帧的有效载荷取出原数据包。
 
 <!-- page: 12 -->
 
@@ -231,7 +289,7 @@ locator_type: page
 可以用作定界符
 −例如：802.5令牌环网
 
-![image](assets/computer-networks-048/image-024.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -260,7 +318,7 @@ D
 
 提交
 
-![image](assets/computer-networks-048/image-025.jpeg)
+
 
 <!-- page: 14 -->
 
@@ -282,7 +340,7 @@ D
 
 两种不同的处理方法适用于不同的环境
 
-![image](assets/computer-networks-048/image-026.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -295,9 +353,17 @@ D
 
 计科1班
 
-![image](assets/computer-networks-048/image-027.jpeg)
 
-![image](assets/computer-networks-048/image-028.jpeg)
+
+
+
+No.2 两个码字11110001和10110111的海明距离为多少？如果系统采用此海明距离编码，可以纠出几位错？
+A. 4，3
+B. 4，1
+C. 3，2
+D. 3，1
+
+
 
 <!-- page: 16 -->
 
@@ -337,7 +403,7 @@ d+1
 
 n位码字=m位数据位+r位冗余位
 
-![image](assets/computer-networks-048/image-029.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -357,7 +423,7 @@ n位码字=m位数据位+r位冗余位
 
 然跟原来的码字距离最近，可以直接恢复为该码。
 
-![image](assets/computer-networks-048/image-030.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -383,7 +449,7 @@ n位码字=m位数据位+r位冗余位
 
 收方纠正后: 0000011111
 
-![image](assets/computer-networks-048/image-031.jpeg)
+
 
 <!-- page: 19 -->
 
@@ -407,7 +473,7 @@ r
 
 Richard Hamming(理查德海明)
 
-![image](assets/computer-networks-048/image-032.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -456,7 +522,7 @@ r
 r
 m
 
-![image](assets/computer-networks-048/image-033.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -505,7 +571,7 @@ D7
 √
 √
 
-![image](assets/computer-networks-048/image-034.jpeg)
+
 
 <!-- page: 22 -->
 
@@ -534,7 +600,7 @@ D
 
 提交
 
-![image](assets/computer-networks-048/image-035.jpeg)
+
 
 <!-- page: 23 -->
 
@@ -592,7 +658,7 @@ D7
 0
 1
 
-![image](assets/computer-networks-048/image-036.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -652,7 +718,7 @@ D7
 0
 1
 
-![image](assets/computer-networks-048/image-037.jpeg)
+
 
 <!-- page: 25 -->
 
@@ -668,7 +734,7 @@ D7
 
 counter ≠0，出错，该值指明出错的位
 
-![image](assets/computer-networks-048/image-038.jpeg)
+
 
 <!-- page: 26 -->
 
@@ -702,7 +768,7 @@ E
 
 提交
 
-![image](assets/computer-networks-048/image-039.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -722,7 +788,7 @@ P4=B8⊕B9⊕B10⊕B11⊕B12 =∑(0,1,1,0,0)=0
 
 字（数据位）分别是：1 0 1 1 1 0 0 0 1 1 0 0  和 11001100
 
-![image](assets/computer-networks-048/image-040.jpeg)
+
 
 <!-- page: 28 -->
 
@@ -739,7 +805,7 @@ P4=B8⊕B9⊕B10⊕B11⊕B12 =∑(0,1,1,0,0)=0
 
 作答
 
-![image](assets/computer-networks-048/image-041.jpeg)
+
 
 <!-- page: 29 -->
 
@@ -753,7 +819,7 @@ P4=B8⊕B9⊕B10⊕B11⊕B12 =∑(0,1,1,0,0)=0
 
 受到影响，正好可用海明码纠错改位后恢复
 
-![image](assets/computer-networks-048/image-042.jpeg)
+
 
 <!-- page: 30 -->
 
@@ -773,7 +839,7 @@ K行
 
 P1,P2,K1,P3,K2,K3,K4…… Km,Pr
 
-![image](assets/computer-networks-048/image-043.jpeg)
+
 
 <!-- page: 31 -->
 
@@ -795,7 +861,7 @@ P1,P2,K1,P3,K2,K3,K4…… Km,Pr
 检错：d+1
 纠错：2d+1
 
-![image](assets/computer-networks-048/image-044.jpeg)
+
 
 <!-- page: 32 -->
 
@@ -819,7 +885,7 @@ sion
 
 广为使用，如IEEE802.11
 
-![image](assets/computer-networks-048/image-045.jpeg)
+
 
 <!-- page: 33 -->
 
@@ -841,7 +907,7 @@ sion
 
 如果要用纠1位错的海明码纠正突发错误，可以怎么做到？
 
-![image](assets/computer-networks-048/image-046.jpeg)
+
 
 <!-- page: 34 -->
 
@@ -869,7 +935,7 @@ sion
 
 收到的码字除以生成多项式，整除即无错
 
-![image](assets/computer-networks-048/image-047.jpeg)
+
 
 <!-- page: 35 -->
 
@@ -898,7 +964,7 @@ D
 
 提交
 
-![image](assets/computer-networks-048/image-048.jpeg)
+
 
 <!-- page: 36 -->
 
@@ -923,7 +989,7 @@ C
 
 提交
 
-![image](assets/computer-networks-048/image-049.jpeg)
+
 
 <!-- page: 37 -->
 
@@ -945,7 +1011,7 @@ C
 
 冗余位r生成多项式的阶数！
 
-![image](assets/computer-networks-048/image-050.jpeg)
+
 
 <!-- page: 38 -->
 
@@ -963,7 +1029,7 @@ C
 
 如：用在IPv4头部、TCP/UDP头部
 
-![image](assets/computer-networks-048/image-051.jpeg)
+
 
 <!-- page: 39 -->
 
@@ -1003,7 +1069,7 @@ C
 0 1 0 0 0 1 0 0 0 1 0 0 0 0 1 1
 校验和
 
-![image](assets/computer-networks-048/image-052.jpeg)
+
 
 <!-- page: 40 -->
 
@@ -1021,7 +1087,7 @@ C
 
 也检测不出消息中被调换的那部分
 
-![image](assets/computer-networks-048/image-053.jpeg)
+
 
 <!-- page: 41 -->
 
@@ -1037,10 +1103,10 @@ C
 
 检错：CRC、互联网校验和
 
-![image](assets/computer-networks-048/image-054.jpeg)
+
 
 <!-- page: 42 -->
 
 有问题吗？
 
-![image](assets/computer-networks-048/image-055.jpeg)
+

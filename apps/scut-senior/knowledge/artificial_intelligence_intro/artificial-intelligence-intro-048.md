@@ -84,13 +84,13 @@ D. O(N2)
 
 8. 下列函数中哪个是ReLU激活函数（     ）
 
-A.  ![image](assets/artificial-intelligence-intro-048/image-001.png)		B.  ![image](assets/artificial-intelligence-intro-048/image-002.png)
+A.  函数曲线：横轴标 −10、0、10，纵轴标 0、1。蓝色曲线呈 S 形单调上升，左侧趋近 0，经过原点上方，右侧趋近 1。		B.  函数曲线：横轴标 −10、0、10；纵轴标 −1、1。蓝色曲线呈 S 形单调上升，左侧趋近 −1，经原点附近，右侧趋近 1。
 
-C.  ![image](assets/artificial-intelligence-intro-048/image-003.png)	D.  ![image](assets/artificial-intelligence-intro-048/image-004.png)
+C.  函数曲线：横轴标 −10、0、10，纵轴标 0、10。蓝线在负半轴为 0，通过原点后随横轴线性增加，在 x=10 处达到 y=10。	D.  函数曲线：横轴标 −10、0、10，纵轴标 −2、10。蓝线在负半轴左侧趋于水平且低于零，在原点附近平滑上升，正半轴近似线性增长至 x=10、y=10。
 
 9. 下图所示的加法操作，A处的输入为3，B处的输入为4，C处的输出为7，如果C处的梯度为2，则A处和B处的梯度分别是（      ）
 
-![image](assets/artificial-intelligence-intro-048/image-005.png)
+A=3，B=4，A+B=C=7。
 
 A.  1, 1
 
@@ -103,7 +103,7 @@ D.  4, 3
 
 （输出尺寸 = (7-3)/1 + 1 = 5）
 
-![image](assets/artificial-intelligence-intro-048/image-006.png)
+7×7 方格，左上角 3×3 区域为绿色标记，其余方格未染色。横纵方向均标 7。
 
 A. 1*1
 
@@ -189,7 +189,23 @@ D. 两者均是学习输入变量和输出变量之间潜在关系模型
 
 20、在构建一个决策树模型时，我们对某个属性分割节点，下面四张图中，哪个属性对应的信息增益最大？（    ）
 
-**![image](assets/artificial-intelligence-intro-048/image-007.png)**
+**
+
+图示将 14 条 yes/no 标签按每个属性取值分组：
+|属性|取值|类别标签（按原图从上到下）|
+|---|---|---|
+|outlook|sunny|yes, yes, no, no, no|
+|outlook|overcast|yes, yes, yes, yes|
+|outlook|rainy|yes, yes, yes, no, no|
+|humidity|high|yes, yes, yes, no, no, no, no|
+|humidity|normal|yes, yes, yes, yes, yes, yes, no|
+|windy|false|yes, yes, yes, yes, yes, yes, no, no|
+|windy|true|yes, yes, yes, no, no, no|
+|temperature|hot|yes, yes, no, no|
+|temperature|mild|yes, yes, yes, yes, no, no|
+|temperature|cool|yes, yes, yes, no|
+
+**
 - outlook        B、humidity    C、windy    D、temperature
 
 （信息增益最大，因分割后纯度提升最显著）
@@ -361,7 +377,7 @@ A. 冗余属性不会对决策树的准确率造成不利的影响 B. 子树可�
 
 45. 机器学习效果的评价指标中，指标（ ）是正确定义的
 
-![image](assets/artificial-intelligence-intro-048/image-008.png)
+全集 T 内有两个相交的圆。左侧实线圆竖向阴影，右侧虚线圆横向阴影。两圆交集（横竖阴影叠加）标 a；仅右圆区域标 b；两圆外、T 内区域标 c；仅左圆区域标 d。
 
 图中a：判定属于类且判定正确；b：判定属于类且判定错误； c：判定不属于类且判定正确； d：判定不属于类且判定错误。T=a+b+c+d。
 
@@ -372,13 +388,65 @@ A. 冗余属性不会对决策树的准确率造成不利的影响 B. 子树可�
 （C）召回率（Recall）=|b|/|a+d|
 
 （D）精度（Precision）=|a|/|b+d|
-1. 设论域U=V={a, b, c}，论域W={x, y}。R1是U×V上的模糊关系，R2是V×W上的模糊关系，则R1与R2的合成是（      ），其中：（模糊矩阵合成：取max-min）![image](assets/artificial-intelligence-intro-048/image-009.png)
+1. 设论域U=V={a, b, c}，论域W={x, y}。R1是U×V上的模糊关系，R2是V×W上的模糊关系，则R1与R2的合成是（      ），其中：（模糊矩阵合成：取max-min）
+
+## 逐元素计算 max-min 合成：
+
+对于合成矩阵的每个元素 $(i,j)$，计算 $\max_{k=1}^{3}\{\min(R_1(i,k), R_2(k,j))\}$。
+
+- 第一行第一列：
+
+$$
+\max\{\min(0.8,0.1),\min(0.2,0.7),\min(0.5,0)\}
+=\max\{0.1,0.2,0\}=0.2
+$$
+
+- 第一行第二列：
+
+$$
+\max\{\min(0.8,0.9),\min(0.2,0.8),\min(0.5,1)\}
+=\max\{0.8,0.2,0.5\}=0.8
+$$
+
+- 第二行第一列：
+
+$$
+\max\{\min(0.2,0.1),\min(0.4,0.7),\min(0.9,0)\}
+=\max\{0.1,0.4,0\}=0.4
+$$
+
+- 第二行第二列：
+
+$$
+\max\{\min(0.2,0.9),\min(0.4,0.8),\min(0.9,1)\}
+=\max\{0.2,0.4,0.9\}=0.9
+$$
+
+- 第三行第一列：
+
+$$
+\max\{\min(1,0.1),\min(0,0.7),\min(0.7,0)\}
+=\max\{0.1,0,0\}=0.1
+$$
+
+- 第三行第二列：
+
+$$
+\max\{\min(1,0.9),\min(0,0.8),\min(0.7,1)\}
+=\max\{0.9,0,0.7\}=0.9
+$$
+
+**合成结果矩阵：**
+
+$$R_1\circ R_2=\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}.$$
+
+
 
 $$
 R_{1}=\begin{bmatrix}0.8&0.2&0.5\\0.2&0.4&0.9\\1&0&0.7\end{bmatrix}R_{2}=\begin{bmatrix}0.1&0.9\\0.7&0.8\\0&1\end{bmatrix}
 $$
 
-A. $\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}$![image](assets/artificial-intelligence-intro-048/image-012.png) B.  $\left[\begin{array}{ccc}0.8&0.2&0.5\\0.2&0.4&0.9\\1&0&0.7\end{array}\right]$![image](assets/artificial-intelligence-intro-048/image-014.png) C. $\left[\begin{array}{cc}0.1&0.9\\0.7&0.8\\0&1\\\end{array}\right]$![image](assets/artificial-intelligence-intro-048/image-016.png) D. $\begin{bmatrix}0.8&0.2\\0.9&0.4\\0.9&0.1\end{bmatrix}$
+A. $\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}$$$\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}$$ B.  $\left[\begin{array}{ccc}0.8&0.2&0.5\\0.2&0.4&0.9\\1&0&0.7\end{array}\right]$$$\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}$$ C. $\left[\begin{array}{cc}0.1&0.9\\0.7&0.8\\0&1\\\end{array}\right]$$$\begin{bmatrix}0.2&0.8\\0.4&0.9\\0.1&0.9\end{bmatrix}$$ D. $\begin{bmatrix}0.8&0.2\\0.9&0.4\\0.9&0.1\end{bmatrix}$
 
 47. 下列对充分性度量LS和必要性度量LN取值的设置正确的是（  ）
 
@@ -401,7 +469,29 @@ C. 在应用中，一般根据Bayes定理，从P(E|H)计算P(H|E)
 
 D. 在应用中，一般根据Bayes定理，从P(H|E)计算P(E|H)
 
-![image](assets/artificial-intelligence-intro-048/image-018.png)
+
+
+**选项A：** $P(H\mid E)$ 容易通过统计获得
+
+实际上，$P(H\mid E)$（已知咳嗽，患支气管炎的概率）通常难以直接统计，因为需要大量且准确的临床数据，同时需考虑多种病因和症状的复杂关联。
+
+**选项B：** $P(H\mid E)$ 比 $P(E\mid H)$ 更容易通过统计获得
+
+$P(E\mid H)$（已知支气管炎，出现咳嗽的概率）更容易通过统计获得，因为针对已知疾病患者的症状统计相对直接。
+
+**选项C：在应用中，一般根据 Bayes 定理，从** $P(E\mid H)$ **计算** $P(H\mid E)$
+
+正确。根据贝叶斯定理：
+
+$$P(H\mid E)=\frac{P(E\mid H)\cdot P(H)}{P(E)}$$
+
+在实际应用中，$P(E\mid H)$ 较易获取，而 $P(H\mid E)$ 通常需要通过贝叶斯定理计算。
+
+**选项D：在应用中，一般根据 Bayes 定理，从** $P(H\mid E)$ **计算** $P(E\mid H)$
+
+错误。贝叶斯定理的主要应用方向是从 $P(E\mid H)$ 推导 $P(H\mid E)$，而非相反。
+
+
 1. 主观Bayes方法的特点包括（   ）
 
 A.  计算是主观的，不依赖概率论
@@ -421,7 +511,17 @@ C. 若只有P31，P32，P33是可解节点，则P是不可解的
 
 D. 若P是可解的，则P1也可解的
 
-![image](assets/artificial-intelligence-intro-048/image-019.png)
+
+
+### 与或树
+
+- 根节点 $P$ 的三个“或”分支分别指向 $P_1$、$P_2$、$P_3$，根未绘连接弧。
+- $P_1$ 的“与”分支同时指向 $P_{11}$ 和 $P_{12}$（两条边用弧线连接）。
+- $P_2$ 无子节点。
+- $P_3$ 的“与”分支同时指向 $P_{31}$、$P_{32}$、$P_{33}$（三条边用弧线连接）。
+- $P_{11},P_{12},P_{31},P_{32},P_{33}$ 均为叶节点。
+
+
 1. 下列描述中，错误的描述是（    ）
 
 A.  归结原理是基于演绎法
@@ -491,11 +591,24 @@ D.  模糊性引起知识的不确定性
 
 1.  对下图所示的博弈树，以优先生成左边结点的顺序来进行α-β剪支搜索，请在博弈树上给出何处发生剪支的标记。
 
-![image](assets/artificial-intelligence-intro-048/image-020.png)
+![image](../_visuals/066b639d8d112179694cd0770a39365d532b29b3c516abcec82d48c886f93cad.png)
+
+极大极小值搜索树，含多层分支和节点/叶子取值。
+
+
 
 2.  已知贝叶斯网络：
 
-![image](assets/artificial-intelligence-intro-048/image-021.jpeg)
+
+
+贝叶斯网络（有向图）：
+
+- 节点：$S,C,L,E$。
+- 有向边：$S\to L$，$S\to E$，$C\to E$。
+- $P(S)=0.4$，$P(C)=0.3$。
+- $P(E\mid S,C)=0.9$。
+
+
 
 其相应的CPT表为：
 
@@ -515,15 +628,52 @@ P(E|~S, ~C) = 0.1
 
 3.  已知下图所示的图结构，其中节点旁括号内的数值为h，有向边旁的数值为g，请给出使用A算法求解s到G最优路径的过程中，OPEN表中的节点及其f值的变化情况。
 
-![image](assets/artificial-intelligence-intro-048/image-022.png)
+
+
+带权有向图：
+
+- 节点 $s(10)$、$C(8)$、$B(5)$、$A(1)$、$G$（目标）。
+- 有向边及权值：
+
+| 起点 | 终点 | 权值 |
+|---|---|---:|
+| $s$ | $C$ | 1 |
+| $s$ | $B$ | 3 |
+| $s$ | $A$ | 6 |
+| $C$ | $B$ | 1 |
+| $B$ | $A$ | 1 |
+| $A$ | $G$ | 8 |
+
+
 
 4.  下图所示的函数，如果损失函数L对向量y的梯度为[4,-1,5,9]，则L对向量x的梯度是多少？请写出计算过程。
 
-![image](assets/artificial-intelligence-intro-048/image-023.png)
+
+
+4D input $x$:
+
+$$x=\begin{bmatrix}1\\-2\\3\\-1\end{bmatrix}$$
+
+$f(x)=\max(0,x)$ (elementwise)
+
+4D output $y$:
+
+$$y=\begin{bmatrix}1\\0\\3\\0\end{bmatrix}$$
+
+
 
 5.  假设在一个如图所示的神经元上实现和（AND）函数，
 
-![image](assets/artificial-intelligence-intro-048/image-024.png)
+
+
+神经元示意：
+
+- 常值输入 $+1$，通过权值 $b$ 指向节点 $a$（偏置）。
+- 输入 $x_1$，通过权值 $w_1$ 指向节点 $a$。
+- 输入 $x_2$，通过权值 $w_2$ 指向节点 $a$。
+- 节点 $a$ 有一条向右的输出箭头。
+
+
 
 下表是和函数的表述
 
@@ -534,11 +684,33 @@ P(E|~S, ~C) = 0.1
 | 1 | 0 | 0 |
 | 1 | 1 | 1 |
 
-激活函数为：![image](assets/artificial-intelligence-intro-048/image-025.png)，求神经元的权重w1, w2,和偏差b的值.请写出计算过程。
+激活函数为：
+
+$$
+f(x)=
+\begin{cases}
+0,&x<0,\\
+1,&x\ \text{[原图此处比较符号缺失]}\ 0.
+\end{cases}
+$$
+
+，求神经元的权重w1, w2,和偏差b的值.请写出计算过程。
 
 6.  对于八数码问题按如下定义评价函数ｆ（ｘ）＝ｄ（ｘ）＋ｈ（ｘ），其中ｄ（ｘ）为结点ｘ的深度，ｈ（ｘ）为每一个将牌与其目标位置之间距离（不考虑夹在其间的将牌）的总和，设初始状态和目标状态如下：
 
-![image](assets/artificial-intelligence-intro-048/image-026.png)　　![image](assets/artificial-intelligence-intro-048/image-027.png)
+
+
+$$\begin{matrix}2&8&3\\1&6&4\\7&\square&5\end{matrix}$$
+
+其中 $\square$ 表示空格。
+
+　　
+
+$$\begin{matrix}1&2&3\\8&\square&4\\7&6&5\end{matrix}$$
+
+其中 $\square$ 表示空格。
+
+
 
 初始状态     　目标状态
 1. 请用Ａ＊算法搜索目标，列出前三步搜索中的Open和Closed表的内容和当前扩展结点的ｆ值
@@ -571,7 +743,29 @@ X = (**Outlook=Rain, Temperature=cool, Humidity=high, Wind=weak**)，请写出�
 
 9.  小明同学想利用决策树实现一个挑瓜程序，设训练集如下表所示，在用ID3算法进行决策树学习的过程中，应该首先选择哪个属性进行分裂？请写出计算过程。
 
-![image](assets/artificial-intelligence-intro-048/image-028.png)
+
+
+| 编号 | 色泽 | 根蒂 | 敲声 | 纹理 | 脐部 | 触感 | 好瓜 |
+|---:|---|---|---|---|---|---|---|
+| 1 | 青绿 | 蜷缩 | 浊响 | 清晰 | 凹陷 | 硬滑 | 是 |
+| 2 | 乌黑 | 蜷缩 | 沉闷 | 清晰 | 凹陷 | 硬滑 | 是 |
+| 3 | 乌黑 | 蜷缩 | 浊响 | 清晰 | 凹陷 | 硬滑 | 是 |
+| 4 | 青绿 | 蜷缩 | 沉闷 | 清晰 | 凹陷 | 硬滑 | 是 |
+| 5 | 浅白 | 蜷缩 | 浊响 | 清晰 | 凹陷 | 硬滑 | 是 |
+| 6 | 青绿 | 稍蜷 | 浊响 | 清晰 | 稍凹 | 软粘 | 是 |
+| 7 | 乌黑 | 稍蜷 | 浊响 | 稍糊 | 稍凹 | 软粘 | 是 |
+| 8 | 乌黑 | 稍蜷 | 浊响 | 清晰 | 稍凹 | 硬滑 | 是 |
+| 9 | 乌黑 | 稍蜷 | 沉闷 | 稍糊 | 稍凹 | 硬滑 | 否 |
+| 10 | 青绿 | 硬挺 | 清脆 | 清晰 | 平坦 | 软粘 | 否 |
+| 11 | 浅白 | 硬挺 | 清脆 | 模糊 | 平坦 | 硬滑 | 否 |
+| 12 | 浅白 | 蜷缩 | 浊响 | 模糊 | 平坦 | 软粘 | 否 |
+| 13 | 青绿 | 稍蜷 | 浊响 | 稍糊 | 凹陷 | 硬滑 | 否 |
+| 14 | 浅白 | 稍蜷 | 沉闷 | 稍糊 | 凹陷 | 硬滑 | 否 |
+| 15 | 乌黑 | 稍蜷 | 浊响 | 清晰 | 稍凹 | 软粘 | 否 |
+| 16 | 浅白 | 蜷缩 | 浊响 | 模糊 | 平坦 | 硬滑 | 否 |
+| 17 | 青绿 | 蜷缩 | 沉闷 | 稍糊 | 稍凹 | 硬滑 | 否 |
+
+
 
 10.  假设任何通过计算机考试并获奖的人都是快乐的，任何肯学习或幸运的人都可以通过所有考试，小张不肯学习但他是幸运的，任何幸运的人都能获奖。请用谓词逻辑归结推理证明：小张是快乐的。
 1. 设对于数据d 有假设h1，h2，h3。它们的先验概率分别是P(h1)=0.3，P(h2)=0.3，P(h3)=0.4。并且已知P(d|h1)=0.5，P(d|h2)=0.3，P(d|h3)=0.2。又已知在分类集合V={＋，－}上数据d 被h1分类为正，被h2 和h3 分类为负。请贝叶斯最优分类器对数据d 进行分类。

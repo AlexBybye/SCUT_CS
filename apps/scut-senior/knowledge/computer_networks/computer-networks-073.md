@@ -10,4 +10,11 @@ locator_type: none
 
 # 因特网采用的路由选择协议
 
-![page-001.png](assets/computer-networks-073/page-001.png)
+
+
+因特网所采用的路由选择协议的主要特点：
+- 自适应：动态路由选择，能较好地适应网络状态的变化。
+- 分布式：路由器之间交换路由信息。
+- 分层次：将整个因特网划分为许多较小的自治系统AS（Autonomous System）。
+
+

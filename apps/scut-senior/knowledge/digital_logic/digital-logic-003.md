@@ -73,7 +73,11 @@ D. ${B}_{1}\overline {{B}_{0}}{X}_{0}+{B}_{1}{B}_{0}{X}_{1}+\overline {{B}_{1}}\
 
 5．如图所示的组合电路中，其逻辑函数F=  （     ）
 
-![formula-object](assets/digital-logic-003/image-001.png)A．  $\overline {AB}+\overline {(B+C)}$
+![formula-object](../_visuals/5ddbf39ead73a3f3a63e4b2dcb685521f5c2e4431447458fddc7b4fd9a7d7ae1.png)
+
+A、B、C输入，上方与非门、下方或非门，再接末级或非门。
+
+A．  $\overline {AB}+\overline {(B+C)}$
 
 B.    $\sum {m}^{3}(2,3,6,7)$
 
@@ -87,7 +91,11 @@ D.    以上都不对
 
 A. 1   B. 0   C.  *X*        D.  $\hat {X}$
 
-![formula-object](assets/digital-logic-003/image-002.png)
+![formula-object](../_visuals/bc1441339b49063ec9a16e12c782c68ad4f26393122ec83eb97a330abe9a8eb1.png)
+
+X、D触发器、或门、JK触发器、常量0、输出Z（与另一版本常量1不同）。
+
+
 
 7．8线—3线优先编码器的输入为I0-I7，当有限级别最高的I7有效时，其输出 $\overline{Y}_0\overline{Y}_1\overline{Y}_2$的值是（        ）。
 
@@ -185,7 +193,7 @@ A.10    B.32     C.16       D.64
 
 为              （0000000~1111111）。
 
-![image](assets/digital-logic-003/image-004.png)
+七段数字显示器引脚a、b、c、d、e、f、g；a为最上横段，b为右上竖段，c为右下竖段，d为最下横段，e为左下竖段，f为左上竖段，g为中间横段。
 <!-- question: digital-logic-003-Q26 -->
 
 1. 存储器必须有              、地址线和数据线。
@@ -196,7 +204,11 @@ A.10    B.32     C.16       D.64
 
 1. （10分）逻辑电路如图所示，试写出逻辑式，并化简之，列出真值表，并说明它的逻辑功能。
 
-![formula-object](assets/digital-logic-003/image-005.png)
+![formula-object](../_visuals/0ab0b93620d952e739b064593dd618c74d3364132676ea91ad2341b80ee7640c.png)
+
+A、B输入；通过与非门及反相器产生进位C，并经多级与非门产生和S。
+
+
 <!-- question: digital-logic-003-Q28 -->
 
 1. （10分）设计一个组合逻辑电路，该电路的输入X和输出F均为3位二进制数。两者之间关系如下：
@@ -228,12 +240,20 @@ A.10    B.32     C.16       D.64
 
 （2）已知一种集成芯片的逻辑电路图和管脚图。试使用该芯片一片和若干逻辑门实现上述的电路。（6分）
 
-**![image](assets/digital-logic-003/image-006.png)**
+**![image](../_visuals/1d77818c5881355eadac4a01250f7cf91962c555d7fcf30973d3586ca49d4319.png)
+
+译码器使能、输入A、B、C和八路输出Y0.L至Y7.L的实际门电路结构。
+
+**
 <!-- question: digital-logic-003-Q31 -->
 
 1. （12分）分析下图所示同步时序逻辑电路，作出状态转移表和状态图，说明这个电路能对何种序列进行检测？
 
-![image](assets/digital-logic-003/image-007.png)
+![image](../_visuals/5c9fa47d65613f1147437b4e27e519732e374b9b3a42cc567c6998ccc0d6e617.png)
+
+CP、X、反相器、两个JK触发器Q1及Q2，末端与门输出Z。
+
+
 1. （10分）设计一个奇偶校验器，数输入信号X中1的个数，如果X中1的个数为奇数，输出Z为1；若X中1的个数为偶数，则输出Z为0，画出状态图和状态表，并使用D触发器实现该电路。
 <!-- question: digital-logic-003-Q32 -->
 

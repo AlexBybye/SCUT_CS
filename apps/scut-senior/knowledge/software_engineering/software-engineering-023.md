@@ -2489,7 +2489,14 @@ Transaction Controller 时，也可以以Transaction 为单位显示平均响应
 
 第 24 页 共 29 页
 
-![image](assets/software-engineering-023/image-001.jpeg)
+
+
+Script - Badboy - (recording)
+菜单：File、Edit、View、Tools、Preferences、Help。
+地址：http://121.32.133.14:8080/archives/
+Script：Test Suite 1 → Test 1 → Step 1 → HTTP URL（界面截断）。Summary / Variables / Graph。Test Suite 1：Played 1、Succeeded 1、Failed 0、Avg Time (ms) 4582。页面“爆破数字档案馆管理系统”，显示用户名 hxy、密码•••、登录。底栏：完成；Recording。
+
+
 
 <!-- page: 25 -->
 
@@ -2537,9 +2544,34 @@ jmeter.properties 这个文件，使用记事本或者其他文字编辑工具�
 
 第 25 页 共 29 页
 
-![image](assets/software-engineering-023/image-002.jpeg)
 
-![image](assets/software-engineering-023/image-003.jpeg)
+
+dangan.jmx（C:\Documents and Settings\Administrator\桌面\dangan.jmx）- Apache JMeter (2.5.1 r1177103)。菜单：文件、编辑、运行、选项、帮助。状态 0/50。
+Test Plan → Thread Group；HTTP Cookie Manager；User Defined Variables；HTTP Header Manager；Step 1：
+- http://121.32.133.14/archives/
+- http://121.32.133.14/archives/sysAdmin/loginAction.do
+- http://121.32.133.14/archives/page/admin/framepage.jsp
+- http://121.32.133.14/archives/page/admin/stu_top.jsp
+- http://121.32.133.14/archives/page/admin/menuitems.jsp
+- http://121.32.133.14/archives/page/admin/main.jsp
+聚合报告；察看结果树；工作台。
+线程组名称：Thread Group，注释空。在取样器错误后要执行的动作：继续（选中）、Start Next Loop、停止线程、停止测试、Stop Test Now。线程数50，Ramp-Up Period (in seconds) 0，循环次数10，永远未选，调度器未选。
+
+
+
+
+
+|# Samples|Average|Median|90% Line|Min|Max|Error %|Throughput|KB/sec|Label|
+|---:|---:|---:|---:|---:|---:|---:|---|---:|---|
+|50|1803|249|3270|213|21518|2.00%|2.3/sec|3.6|http://121.32.133.14/archive…|
+|50|972|303|776|129|18130|0.00%|2.3/sec|2.6|同前缀，截断|
+|50|327|111|1093|109|2118|0.00%|2.3/sec|5.3|同前缀，截断|
+|50|333|110|822|108|2680|0.00%|2.3/sec|3.7|同前缀，截断|
+|50|889|678|1599|240|3840|0.00%|2.1/sec|30.8|同前缀，截断|
+|50|203|108|432|107|1456|0.00%|2.1/sec|2.6|同前缀，截断|
+|300|754|235|1519|107|21518|0.33%|12.1/sec|45.6|总体|
+
+
 
 <!-- page: 26 -->
 
@@ -2740,11 +2772,35 @@ HTTP
 
 第 27 页 共 29 页
 
-![image](assets/software-engineering-023/image-004.jpeg)
 
-![image](assets/software-engineering-023/image-005.jpeg)
 
-![image](assets/software-engineering-023/image-006.jpeg)
+|# Samples|Average|Median|90% Line|Min|Max|Error %|Throughput|KB/sec|Label（共同前缀 http://121.32.133.14/archives/）|
+|---:|---:|---:|---:|---:|---:|---:|---|---:|---|
+|25|25279|11410|29510|6081|271603|0.00%|5.5/min|4.0|index1.jsp|
+|25|1002|217|2880|109|5717|0.00%|5.6/min|0.2|page/modules/common/i…|
+|25|1393|548|2737|391|6369|0.00%|5.6/min|0.9|page/modules/enterprise/…|
+|25|1329|973|2336|233|6928|0.00%|5.6/min|0.5|enterpriseAction.do|
+|25|1695|1351|2116|614|7334|0.00%|5.6/min|1.3|enterpriseAction1.do|
+
+
+
+
+
+|# Samples|Average|Median|90% Line|Min|Max|Error %|Throughput|KB/sec|Label（共同前缀 http://121.32.133.14/archives/）|
+|---:|---:|---:|---:|---:|---:|---:|---|---:|---|
+|50|23434|21268|31018|10630|63117|0.00%|47.5/min|34.0|index1.jsp|
+|49|2025|883|4317|110|24684|0.00%|55.8/min|1.7|page/modules/common/i…|
+|48|2840|2473|5109|389|7470|0.00%|55.3/min|8.8|page/modules/enterprise/…|
+|48|1767|1297|3454|230|5470|0.00%|57.4/min|5.0|enterpriseAction.do|
+|48|2565|2051|4622|443|7642|0.00%|58.5/min|13.1|enterpriseAction1.do|
+
+
+
+![必要图示](../_visuals/e7a4d6dca1cd5cc6c94594e39bddc2d4f9acf60c008b303117e119482ae835a8.png)
+
+最大值 433242 ms；平均值 39071 ms；进入 433242 ms；最小值 92 ms。曲线初始较低，迅速升至尖峰，随后下降并波动，末端回升。
+
+
 
 <!-- page: 28 -->
 
@@ -2764,9 +2820,17 @@ HTTP
 
 第 28 页 共 29 页
 
-![image](assets/software-engineering-023/image-007.jpeg)
+![必要图示](../_visuals/96921a91b3a02a68992b07232e295c55dc0c14dbd9156c90802ca1bf21f920ab.png)
 
-![image](assets/software-engineering-023/image-008.jpeg)
+要显示的图形（全选）：数据、平均、中值、偏离、吞吐量。纵轴0–6801 ms。样本数目5000；偏离908；最新样本6417；吞吐量537.068/分钟；平均5816；中值5583。
+
+
+
+![必要图示](../_visuals/7c1b0b6f1e39a4a8f29ee99ec8da29f7245bd527716cc55b346f32a6248583e3.png)
+
+最大值 20997 ms；平均值 5954 ms；进入 5810 ms；最小值 5224 ms。实际曲线出现大峰值后快速下落，然后有一次较小回升和下落。
+
+
 
 <!-- page: 29 -->
 
@@ -2798,10 +2862,44 @@ HTTP
 
 第 29 页 共 29 页
 
-![image](assets/software-engineering-023/image-009.jpeg)
 
-![image](assets/software-engineering-023/image-010.jpeg)
 
-![image](assets/software-engineering-023/image-011.jpeg)
+|Sample #|Start Time|Thread Name|Label|Sample Time(ms)|Status|Bytes|
+|---:|---|---|---|---:|---|---:|
+|2533|20:26:24.781|setUp Thread Gr…|HTTP请求|123633|绿色图标|6994|
+|2534|20:27:22.796|同前|HTTP请求|79952|橙色警告|6595|
+|2535|20:27:13.296|同前|HTTP请求|91844|橙色警告|6783|
+|2536|20:27:11.796|同前|HTTP请求|98382|橙色警告|6756|
+|2537|20:27:15.531|同前|HTTP请求|131803|橙色警告|4451|
+|2538|20:27:14.421|同前|HTTP请求|135160|橙色警告|4451|
+|2539|20:27:16.625|同前|HTTP请求|133043|橙色警告|4451|
+|2540|20:27:15.812|同前|HTTP请求|135456|橙色警告|4451|
 
-![image](assets/software-engineering-023/image-012.jpeg)
+
+
+
+
+|Label|# Samples|Average|Median|90% Line|Min|Max|Error %|Throughput|KB/sec|
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+|http://121.3…|50|1549|219|3275|212|9353|0.00%|5.3/sec|8.3|
+|http://121.3…|50|634|213|2592|129|7586|0.00%|5.4/sec|6.0|
+
+
+
+
+
+|Label|# Samples|Average|Median|90% Line|Min|Max|Error %|Throughput|KB/sec|
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+|http://121.32.133.14/archives/|100|2082|225|3429|212|12098|0.00%|8.2/sec|12.8|
+|http://121.32.133.14/archives/sysAdmin/loginAction.do|100|1646|296|3362|128|14948|0.00%|6.5/sec|7.3|
+
+
+
+
+
+|Label|# Samples|Average|Median|90% Line|Min|Max|Error %|Throughput|KB/sec|
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+|http://121.32.133.14/archives/|499|12653|12516|21125|107|102461|22.85%|4.8/sec|7.6|
+|http://121.32.133.14/archives/sysAdmin/loginAction.do|499|3344|502|9504|128|36131|1.00%|4.8/sec|5.5|
+
+

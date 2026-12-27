@@ -28,7 +28,19 @@ locator_type: slide
 
 ## 学习工具– Firebug
 
-![image](assets/web-frontend-fundamentals-018/image-001.png)
+
+
+Firebug 控制台（Inspect / Clear / Profile；Console、HTML、CSS、Script、DOM、Net）：
+```javascript
+>>> var a = 1;
+>>> a
+1
+>>> console.log({a: 1});
+Object a=1
+>>> "Wow"
+```
+
+
 
 <!-- slide: 4 -->
 
@@ -36,7 +48,24 @@ locator_type: slide
 
 - 使用书签版本的shell: 命令会在所打开的页面中执行
   - https://www.squarefree.com/bookmarklets/webdevel.html
-![image](assets/web-frontend-fundamentals-018/image-002.png)
+
+
+JavaScript Shell 1.4 – Mozilla Firefox（地址栏 `http://scholar.google.com/schhp?hl=en&tab=ws`）。
+
+Features: autocompletion of property names with Tab, multiline input with Shift+Enter, input history with [原截图右缘裁切]。
+Values and functions: ans, print(string), props(object), blink(node), clear(), load(scriptURL), scope(object).
+Using bookmarklet version of shell: commands will run in opener's context.
+```javascript
+var a = 1;
+a
+1
+props(document);
+```
+Methods of prototype: addBinding, adoptNode, appendChild, captureEvents, clear, cloneNode, close, [右缘裁切]。
+Fields of prototype: ATTRIBUTE_NODE, CDATA_SECTION_NODE, COMMENT_NODE, DOCUMENT_FRAGM…
+Unreachables of prototype: domConfig.
+
+
 
 <!-- slide: 5 -->
 
@@ -124,22 +153,109 @@ locator_type: slide
 
 <!-- slide: 11 -->
 
-![image](assets/web-frontend-fundamentals-018/image-003.png)
-![image](assets/web-frontend-fundamentals-018/image-004.png)
-![image](assets/web-frontend-fundamentals-018/image-005.png)
-![image](assets/web-frontend-fundamentals-018/image-006.png)
-![image](assets/web-frontend-fundamentals-018/image-007.png)
+## JSON 简介
+
+
+JSON: JavaScript Object Notation（JavaScript 对象标记法）。
+
+JSON 是一种存储和交换数据的语法。
+
+JSON 是通过 JavaScript 对象标记法书写的文本。
+
+
+
+
+## 交换数据
+当数据在浏览器与服务器之间进行交换时，这些数据只能是文本。
+
+JSON 属于文本，并且我们能够把任何 JavaScript 对象转换为 JSON，然后将 JSON 发送到服务器。
+
+我们也能把从服务器接收到的任何 JSON 转换为 JavaScript 对象。
+
+以这样的方式，我们能够把数据作为 JavaScript 对象来处理，无需复杂的解析和转译。
+
+
+
+
+## 发送数据
+如果您的数据存储在 JavaScript 对象中，您可以把该对象转换为 JSON，然后将其发送到服务器。
+
+
+
+
+```javascript
+var myObj = { name:"Bill Gates", age:62, city:"Seattle" };
+var myJSON = JSON.stringify(myObj);
+window.location = "demo_json.php?x=" + myJSON;
+```
+
+
 - JSON
 
 <!-- slide: 12 -->
 
-![image](assets/web-frontend-fundamentals-018/image-008.png)
-![image](assets/web-frontend-fundamentals-018/image-009.png)
-![image](assets/web-frontend-fundamentals-018/image-010.png)
-![image](assets/web-frontend-fundamentals-018/image-011.png)
-![image](assets/web-frontend-fundamentals-018/image-012.png)
-![image](assets/web-frontend-fundamentals-018/image-013.png)
-![image](assets/web-frontend-fundamentals-018/image-014.png)
+
+
+## 接收数据
+如果您以 JSON 格式接收到数据，您能够将其转换为 JavaScript 对象：
+
+
+
+
+```javascript
+var myJSON = '{ "name":"Bill Gates", "age":62, "city":"Seattle" }';
+var myObj = JSON.parse(myJSON);
+document.getElementById("demo").innerHTML = myObj.name;
+```
+
+
+
+
+## 存储数据
+在存储数据时，数据必须是某种具体的格式，并且无论您选择在何处存储它，文本永远是合法格式之一。
+
+JSON 让 JavaScript 对象存储为文本成为可能。
+
+
+
+
+```javascript
+//存储数据:
+myObj = { name:"Bill Gates", age:62, city:"Seattle" };
+myJSON = JSON.stringify(myObj);
+localStorage.setItem("testJSON", myJSON);
+
+//接收数据:
+text = localStorage.getItem("testJSON");
+obj = JSON.parse(text);
+document.getElementById("demo").innerHTML = obj.name;
+```
+
+
+
+
+## 什么是 JSON?
+- JSON 指的是 JavaScript 对象标记法（JavaScript Object Notation）
+- JSON 是一种轻量级的数据交换格式
+- JSON 具有自我描述性且易于理解
+- JSON 独立于语言*
+
+
+
+
+JSON 使用 JavaScript 语法，但是 JSON 格式是纯文本的。
+
+文本可被任何编程语言作为数据来读取和使用。
+
+JSON 格式最初由 Douglas Crockford 提出。
+
+
+
+
+## 为什么使用 JSON?
+因为 JSON 格式仅仅是文本，它能够轻松地在服务器浏览器之间传输，并用作任何编程语言的数据格式。
+
+
 - JSON
 
 <!-- slide: 13 -->
@@ -318,7 +434,7 @@ locator_type: slide
 - >>> dude.numlegs
 - 2
 - 这是一条生存链
-![image](assets/web-frontend-fundamentals-018/image-015.png)
+JavaScript 原型链示意：对象 A 内部 `__proto__` 指向对象 B，B 的 `__proto__` 指向对象 C，C 的 `__proto__` 继续指向后续原型（…）。
 
 <!-- slide: 26 -->
 
@@ -496,5 +612,14 @@ locator_type: slide
 
 <!-- slide: 37 -->
 
-![image](assets/web-frontend-fundamentals-018/image-016.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - Thank you!

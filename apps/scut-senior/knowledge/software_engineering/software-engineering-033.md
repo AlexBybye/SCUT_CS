@@ -347,11 +347,11 @@ locator_type: slide
 - （3）多重性
 - （4）有序
 - （5）多元关联
-![image](assets/software-engineering-033/image-006.png)
-![image](assets/software-engineering-033/image-007.png)
-![image](assets/software-engineering-033/image-008.png)
-![image](assets/software-engineering-033/image-009.png)
-![image](assets/software-engineering-033/image-010.png)
+公共汽车——乘客，关联名“乘坐”（标示向公共汽车方向）。
+教师——学生；教师端标记 `-被教授`，学生端标记 `-教授`。
+学生（1..*）——（1..*）课程，关联名“上课”。
+网友——页面，关联名“浏览”，页面端约束 `{ordered}`。
+买方、中介、卖方各以实线连接同一中央菱形（三元关联）；菱形以虚线连接关联类“交易”。
 
 <!-- slide: 24 -->
 
@@ -607,7 +607,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 例如，前面会议管理系统中存在以下的泛化关系。
-![image](assets/software-engineering-033/image-011.png)
+会议申请、会议通知、会议纪要各自以实线空心三角箭头指向父类“会议信息”（泛化/继承）。
 
 <!-- slide: 42 -->
 
@@ -649,7 +649,25 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-033/image-012.jpg)
+
+
+### BankAccount（斜体，抽象类）
+- `owner : String`
+- `balance : Dollars`
+- `deposit(amount : Dollars)`
+- *`withdrawal(amount : Dollars)`*（斜体）
+
+### CheckingAccount（继承 BankAccount）
+- `insufficientFundsFee : Dollars`
+- `processCheck(checkToProcess : Check)`
+- `withdrawal(amount : Dollars)`
+
+### SavingsAccount（继承 BankAccount）
+- `annualInterestRate : Percentage`
+- `depositMonthlyInterest()`
+- `withdrawal(amount : Dollars)`
+
+
 
 <!-- slide: 46 -->
 
@@ -673,8 +691,8 @@ locator_type: slide
 - 聚合也是表示类和类之间的“整体－部分”关系，用空心菱形表示。
 - （2）组合
 - 组合是聚合的一种特殊情形，用实心菱形表示。
-![image](assets/software-engineering-033/image-014.png)
-![image](assets/software-engineering-033/image-015.png)
+教室（整体端空心菱形）分别“包括”黑板、课桌、椅子，关联导航指向三者，三者端多重性均为 `*`；图中教室侧标有 `1`。
+会议信息（1）——（1）内容，关联“包含”，会议信息端实心菱形（组合）。会议信息（1）——（*）附件，关联“附加”，会议信息端空心菱形（聚合）。
 
 <!-- slide: 48 -->
 
@@ -919,7 +937,23 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-033/image-016.png)
+
+
+会议管理系统类图（类属性和操作）：
+
+|类|属性|操作|
+|---|---|---|
+|会议类别|会议性质名称、备注、编号|增加()、修改()、删除()、查询()|
+|会议室|会议室名称、容纳人数、会议室资源、状态、说明|增加()、删除()、修改()、查询()、改变状态()|
+|会议|会议性质、会议议题、预算、会议议题、附件名称、主持人、记录员、地点、参会人员、会议室、会议开始时间、会议结束时间、会议内容、状态|创建会议()、删除会议()、修改会议()、查询会议()、修改状态|
+|会议申请|申请人、会议、申请时间、审批人、审批时间、申请状态、办理人、办理时间、审核意见|起草()、修改()、暂存()、审核()、浏览()、改变状态()、浏览()、办理()、放弃()|
+|会议通知|会议、发送人、发送时间、接收人、确认时间|发送()、确认()、查询()、删除()|
+|会议纪要|会议名称、纪要内容、附件、记录员、管理员|起草会议纪要、修改会议纪要、归档会议纪要、查询()、删除()、暂存()|
+|附件|附件名称、附件格式、附件数量、上传时间、附件类型|增加()、修改()、上传()|
+|人员|姓名、部门、岗位、角色|增加人员()、删除人员()、查询()、设置人员角色()|
+|角色|编号、角色名称|增加人员()、修改人员()、删除人员()、查询人员()|
+
+
 
 <!-- slide: 67 -->
 
@@ -928,9 +962,13 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-033/image-017.png)
-![image](assets/software-engineering-033/image-018.png)
-![image](assets/software-engineering-033/image-019.png)
+![image](../_visuals/0bd2ee5bebaaf038c1e25cecbf74126cd9ce76c456a0a0190b71c53ac4ec4567.png)
+
+类：会议室、会议类别、内容、会议、附件、会议通知、会议申请、会议纪要、人员、角色。会议室与会议：使用（1:*）；会议类别与会议：拥有（1:*）；会议与内容：组合（内容1）；会议与附件：聚合（附件*）；会议与会议通知、会议申请、会议纪要：聚合关系（各端标1）。会议通知→会议室及会议纪要→会议类别为虚线 <<permeter>>；会议通知→会议申请、会议纪要→会议申请均 <<use>>；会议通知→人员为 <<send>>。角色分别操作会议通知、会议申请、会议纪要（1:*）；角色和人员相连（分配，人员*）。
+
+
+<<parmeter>>
+<<parmeter>>
 
 <!-- slide: 68 -->
 
@@ -938,4 +976,4 @@ locator_type: slide
 
 - <number>
 - www.themegallery.com
-![image](assets/software-engineering-033/image-020.png)
+问题？

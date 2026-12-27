@@ -54,7 +54,7 @@ $$
 Y=\left(X_1+X_2+X_3\right)^2+\left(X_4+X_5+X_6\right)^2
 $$
 
-则当![formula-object](assets/probability-theory-015/image-006.png)时, $CY\sim\chi^2(2)$..
+则当$C=$ __________时, $CY\sim\chi^2(2)$..
 
 ..
 
@@ -72,7 +72,7 @@ $$
 
 **二、单项选择题（每小题3分，共18分）**
 
-![formula-object](assets/probability-theory-015/image-014.png)(A)  0.5         (B)  0.2         (C)  0.1        (D)  0.4
+1. 设随机变量 X 的密度 $f(x)$ 满足 $f(1-x)=f(1+x)$，$\int_0^2f(x)dx=0.8$，则 $P\{X<0\}=$ ______。(A)  0.5         (B)  0.2         (C)  0.1        (D)  0.4
 
 2.  设$X_1,X_2\cdots X_n(n>2)$为来自总体$N(\mu,1)$的简单随即样本，记$\overline{X}=\frac{1}{n}\sum_{i=1}^{n}X_i$，则下列结论中不正确的是
 

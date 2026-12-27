@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-038/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -42,7 +42,7 @@ locator_type: page
 
 指标的达成？
 
-![image](assets/computer-networks-038/image-002.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -52,11 +52,28 @@ locator_type: page
 
 56+7人完成
 
-![image](assets/computer-networks-038/image-003.jpeg)
 
-![image](assets/computer-networks-038/image-004.jpeg)
 
-![image](assets/computer-networks-038/image-005.jpeg)
+总人数：76；已完成：56；已查看：7；未查看：13。
+
+
+
+第5章 网络...（原图标题截断）
+主观题：第1题 100%，答题率78%，平均分10/10，批改。
+温馨提示：网页版（changjiang.yuketang.cn）批改主观题更便捷。
+客观题：
+
+|题号|正确率|答题率|平均分|
+|---|---|---|---|
+|1|82%|79%|1.6/2|
+|2|93%|80%|1.9/2|
+|3|57%|80%|1.1/2|
+|4|49%|80%|1/2|
+|5|84%|80%|1.7/2|
+|6|90%|80%|1.8/2|
+|7|69%|80%|2.6/3|
+
+
 
 <!-- page: 4 -->
 
@@ -72,9 +89,20 @@ locator_type: page
 
 host           host
 
-![image](assets/computer-networks-038/image-006.jpeg)
 
-![image](assets/computer-networks-038/image-007.jpeg)
+
+
+
+**Comparing TCP/IP with OSI**
+
+|TCP/IP Model|Category|OSI Model (corresponding layers)|
+|---|---|---|
+|Application|Protocols|Application, Presentation, Session (Application Layers)|
+|Transport|Protocols|Transport (Data Flow Layers)|
+|Internet|Networks|Network (Data Flow Layers)|
+|Network Access|Networks|Data Link, Physical (Data Flow Layers)|
+
+
 
 <!-- page: 5 -->
 
@@ -95,7 +123,7 @@ RIP/OSPF/BGP
 
 NAT/CIDR/ICMP/ARP。。。
 
-![image](assets/computer-networks-038/image-008.jpeg)
+
 
 <!-- page: 6 -->
 
@@ -105,9 +133,16 @@ NAT/CIDR/ICMP/ARP。。。
 
 胶水：IP
 
-![image](assets/computer-networks-038/image-009.jpeg)
 
-![image](assets/computer-networks-038/image-010.jpeg)
+
+
+
+Internet 网络拓扑示意：
+- 美国骨干网由6台 IP 路由器组成；左端有到亚洲的专线，右端经跨越大西洋专线接到欧洲骨干网（3台路由器）。
+- 美国骨干网向下分别接到区域网络（3台路由器）和移动网络（3台路由器）；区域网络经线缆接家庭网络，移动网络经 5G 接笔记本电脑。
+- 欧洲骨干网向下接国家网络（3台路由器），国家网络接公司网络（含 IP 路由器与计算机，通过以太网连接）。
+
+
 
 <!-- page: 7 -->
 
@@ -125,7 +160,7 @@ IP是什么？
 
 IP分组格式
 
-![image](assets/computer-networks-038/image-011.jpeg)
+
 
 <!-- page: 8 -->
 
@@ -149,7 +184,7 @@ Internet
 
 网卡
 
-![image](assets/computer-networks-038/image-012.jpeg)
+
 
 <!-- page: 9 -->
 
@@ -169,9 +204,9 @@ IP地址的本质属性
 
 一台设备可以有多个IP地址（Multihomed）
 
-![image](assets/computer-networks-038/image-013.jpeg)
 
-![image](assets/computer-networks-038/image-014.jpeg)
+
+**IP Addressing Format**：NETWORK | HOST，共 32 Bits。
 
 <!-- page: 10 -->
 
@@ -209,7 +244,7 @@ B：110*****
 
 有类地址的问题：极大的浪费！
 
-![image](assets/computer-networks-038/image-015.jpeg)
+
 
 <!-- page: 11 -->
 
@@ -229,11 +264,48 @@ HP
 
 MIT
 
-![image](assets/computer-networks-038/image-016.jpeg)
 
-![image](assets/computer-networks-038/image-017.jpeg)
 
-![image](assets/computer-networks-038/image-018.jpeg)
+
+
+IP 地址类别占比：
+|类别|占比|
+|---|---|
+|A|50%|
+|B|25%|
+|C|12.5%|
+|D|6.25%|
+|E|6.25%|
+
+
+
+
+
+IANA IPv4 地址空间分配网页中可见条目：
+
+|Prefix|Designation|Date|
+|---|---|---|
+|000/8|IANA - Local Identification|1981-09|
+|001/8|APNIC|2010-01|
+|002/8|RIPE NCC|2009-09|
+|003/8|Administered by ARIN|1994-05|
+|004/8|Level 3 Parent, LLC|1992-12|
+|005/8|RIPE NCC|2010-11|
+|006/8|Army Information Systems Center|1994-02|
+|007/8|Administered by ARIN|1995-04|
+|008/8|Administered by ARIN|1992-12|
+|009/8|Administered by ARIN|1992-08|
+|010/8|IANA - Private Use|1995-06|
+|011/8|DoD Intel Information Systems|1993-05|
+|012/8|AT&T Bell Laboratories|1995-06|
+|013/8|Administered by ARIN|1991-09|
+|014/8|APNIC|2010-04|
+|015/8|Administered by ARIN|1994-07|
+|016/8|Administered by ARIN|1994-11|
+|017/8|Apple Computer Inc.|1992-07|
+|018/8|Administered by ARIN|1994-01|
+
+
 
 <!-- page: 12 -->
 
@@ -241,11 +313,26 @@ IPv4地址数排名：第二
 
 人均约0.2个，而美国4、5个人拥有一个IP
 
-![image](assets/computer-networks-038/image-019.jpeg)
 
-![image](assets/computer-networks-038/image-020.jpeg)
 
-![image](assets/computer-networks-038/image-021.jpeg)
+
+
+|項次|國家|202102|202101|202012|202011|202010|202009|
+|---|---|---|---|---|---|---|---|
+|1|美國|1615279712|1615464288|1614306912|1610092544|1610265856|1610075392|
+|2|中國大陸|344414464|344413952|344408576|344374016|344896768|340703744|
+|3|日本|190005504|190004224|189992448|190119168|190086656|190087424|
+|4|德國|123839104|123833472|123787392|124521856|124344960|124254336|
+|5|英國|113375096|113357176|114504824|114552088|114624024|114640408|
+|6|南韓|112475136|112474624|112473088|112483584|112483584|112482560|
+|7|巴西|87182592|87112960|87115008|87115776|87115520|87113216|
+|8|法國|82413584|82404368|82368528|82709520|82725648|82709520|
+|9|加拿大|69713664|69847040|69753856|69510144|69509376|69494528|
+|10|義大利|54989632|54986560|54950976|55045952|55028032|55014208|
+
+
+
+全球区域 Internet 地址注册机构图：ARIN（北美）；LACNIC（拉丁美洲）；RIPE NCC（欧洲、俄罗斯及西亚区域）；AFRINIC（非洲）；APNIC（亚洲及太平洋地区）。
 
 <!-- page: 13 -->
 
@@ -253,9 +340,26 @@ IPv4地址数排名：第二
 
 地址缺口巨大！
 
-![image](assets/computer-networks-038/image-022.jpeg)
 
-![image](assets/computer-networks-038/image-023.jpeg)
+
+
+
+|#|Country or Region|Internet Users 2020 Q1|Internet Users 2000 Q4|Population, 2020 Est.|Population 2000 Est.|Internet Growth 2000 - 2020|
+|---|---|---|---|---|---|---|
+|1|China|854,000,000|22,500,000|1,439,062,022|1,283,198,970|3,796%|
+|2|India|560,000,000|5,000,000|1,368,737,513|1,053,050,912|11,200%|
+|3|United States|313,322,868|95,354,000|331,002,651|281,982,778|328%|
+|4|Indonesia|171,260,000|2,000,000|273,523,615|211,540,429|8,560%|
+|5|Brazil|149,057,635|5,000,000|212,392,717|175,287,587|2,980%|
+|6|Nigeria|126,078,999|200,000|206,139,589|123,486,615|63,000%|
+|7|Japan|118,626,672|47,080,000|126,854,745|127,533,934|252%|
+|8|Russia|116,353,942|3,100,000|145,934,462|146,396,514|3,751%|
+|9|Bangladesh|94,199,000|100,000|164,689,383|131,581,243|94,199%|
+|10|Mexico|88,000,000|2,712,400|132,328,035|2,712,400|3,144%|
+
+（原图 Mexico 的 2000 年人口与用户数相同，此处按原图照录。）
+
+
 
 <!-- page: 14 -->
 
@@ -285,7 +389,7 @@ IPv4地址数排名：第二
 
 169.254.*.*，非正常地址
 
-![image](assets/computer-networks-038/image-024.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -299,9 +403,17 @@ IPv4地址数排名：第二
 
 但须 内网唯一
 
-![image](assets/computer-networks-038/image-025.jpeg)
 
-![image](assets/computer-networks-038/image-026.jpeg)
+
+
+
+|地址类别|地址|
+|---|---|
+|A类|10.0.0.0 - 10.255.255.255|
+|B类|172.16.0.0 - 172.31.255.255|
+|C类|192.168.0.0 - 192.168.255.255|
+
+
 
 <!-- page: 16 -->
 
@@ -328,9 +440,16 @@ D
 
 提交
 
-![image](assets/computer-networks-038/image-027.jpeg)
 
-![image](assets/computer-networks-038/image-028.jpeg)
+
+
+
+可见的答题记录（原图姓名及部分批改文本已遮挡，不复原）：
+1. 127.21.8.16
+2. 255.255.128.0
+3. 127.21.127.254
+
+
 
 <!-- page: 17 -->
 
@@ -360,7 +479,7 @@ E
 
 提交
 
-![image](assets/computer-networks-038/image-029.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -387,7 +506,7 @@ D
 
 提交
 
-![image](assets/computer-networks-038/image-030.jpeg)
+
 
 <!-- page: 19 -->
 
@@ -422,7 +541,7 @@ D
 
 提交
 
-![image](assets/computer-networks-038/image-031.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -446,7 +565,7 @@ D
 
 主机域至少保留 2 位。
 
-![image](assets/computer-networks-038/image-032.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -464,9 +583,21 @@ D
 
 C：255.255.255.0   ==   /24
 
-![image](assets/computer-networks-038/image-033.jpeg)
 
-![image](assets/computer-networks-038/image-034.jpeg)
+
+
+
+三组答题记录并排展示：
+|题号|第一组|第二组|第三组|
+|---|---|---|---|
+|1|192.168.2.201|125.216.247.109|172.21.26.84|
+|2|255.255.255.0|255.255.255.0|255.255.128.0|
+|3|192.168.2.1|125.216.247.254|172.21.127.254|
+
+第1题下方显示“正确答案：...”。
+第2题下方第一、第二组显示“正确答案：255.255.255.0/255.255.255.128”，第三组显示“正确答案：255.255.255.0/255[原图右端截断]”。
+
+
 
 <!-- page: 22 -->
 
@@ -478,9 +609,18 @@ No.3 正确率57%
 
 至少保留2位
 
-![image](assets/computer-networks-038/image-035.jpeg)
 
-![image](assets/computer-networks-038/image-036.jpeg)
+
+
+
+**单选题 2分**
+No.3：一个 C 类网络地址，在进行子网规划的时候，最少和最多的借位分别是多少？
+A. 1，6
+B. 2，6
+C. 1，7
+D. 2，7
+
+
 
 <!-- page: 23 -->
 
@@ -504,7 +644,7 @@ No.3 正确率57%
 
 3）制定表格表示各个子网可用IP范围、网络地址、广播地址等
 
-![image](assets/computer-networks-038/image-037.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -571,7 +711,7 @@ No.3 正确率57%
 193.71.56.255
 193.71.56.225~254
 
-![image](assets/computer-networks-038/image-038.jpeg)
+
 
 <!-- page: 25 -->
 
@@ -595,7 +735,7 @@ No.3 正确率57%
 
 202.112.14.14.32和202.112.14.47。
 
-![image](assets/computer-networks-038/image-039.jpeg)
+
 
 <!-- page: 26 -->
 
@@ -624,7 +764,7 @@ D
 
 提交
 
-![image](assets/computer-networks-038/image-040.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -644,7 +784,7 @@ D
 
 子网规划中，借位原则是什么？
 
-![image](assets/computer-networks-038/image-041.jpeg)
+
 
 <!-- page: 28 -->
 
@@ -666,7 +806,7 @@ D
 
 8*3+4=28，“/28”
 
-![image](assets/computer-networks-038/image-042.jpeg)
+
 
 <!-- page: 29 -->
 
@@ -695,7 +835,7 @@ D
 
 提交
 
-![image](assets/computer-networks-038/image-043.jpeg)
+
 
 <!-- page: 30 -->
 
@@ -715,9 +855,9 @@ D
 
 网可以提供更有效的地址使用。
 
-![image](assets/computer-networks-038/image-044.jpeg)
 
-![image](assets/computer-networks-038/image-045.jpeg)
+
+图示将一个网络等分为8个子网，各子网均标注“30 Hosts”，即每个子网可容纳30台主机。
 
 <!-- page: 31 -->
 
@@ -739,9 +879,9 @@ D
 
 小的子网。
 
-![image](assets/computer-networks-038/image-046.jpeg)
 
-![image](assets/computer-networks-038/image-047.jpeg)
+
+7个大子网各标30 Hosts；第8个大子网又分成8个更小的子网。原图标注：One subnet was further divided to create 8 smaller subnets of 4 hosts each（每个更小子网标称4 hosts；按后文/30划分，这里4指总地址数，通常可用主机地址为2）。
 
 <!-- page: 32 -->
 
@@ -749,11 +889,41 @@ D
 
 细分子网
 
-![image](assets/computer-networks-038/image-048.jpeg)
 
-![image](assets/computer-networks-038/image-049.jpeg)
 
-![image](assets/computer-networks-038/image-050.jpeg)
+
+
+子网7为192.168.20.224/27，二进制11000000.10101000.00010100.11100000。3 more bits borrowed from subnet 7（从子网7再借3位）。前三个/30用于WANs，其余Unused/Available。
+|子网|最后一个八位组（二进制）|地址|
+|---|---|---|
+|7:0|11100000|192.168.20.224/30|
+|7:1|11100100|192.168.20.228/30|
+|7:2|11101000|192.168.20.232/30|
+|7:3|11101100|192.168.20.236/30|
+|7:4|11110000|192.168.20.240/30|
+|7:5|11110100|192.168.20.244/30|
+|7:6|11111000|192.168.20.248/30|
+|7:7|11111100|192.168.20.252/30|
+每个地址共同前24位：11000000.10101000.00010100。
+
+
+
+
+
+原网络192.168.20.0/24，二进制11000000.10101000.00010100.00000000。划分结果：
+|子网编号|最后八位组|地址|用途|
+|---|---|---|---|
+|0|00000000|192.168.20.0/27|LAN A|
+|1|00100000|192.168.20.32/27|LAN B|
+|2|01000000|192.168.20.64/27|LAN C|
+|3|01100000|192.168.20.96/27|LAN D|
+|4|10000000|192.168.20.128/27|Unused/Available|
+|5|10100000|192.168.20.160/27|Unused/Available|
+|6|11000000|192.168.20.192/27|Unused/Available|
+|7|11100000|192.168.20.224/27|后续划分|
+共同前24位：11000000.10101000.00010100。
+
+
 
 <!-- page: 33 -->
 
@@ -777,13 +947,42 @@ PC3
 
 PC2
 
-![image](assets/computer-networks-038/image-051.jpeg)
 
-![image](assets/computer-networks-038/image-052.jpeg)
 
-![image](assets/computer-networks-038/image-053.jpeg)
 
-![image](assets/computer-networks-038/image-054.jpeg)
+
+~~~text
+R1(config)#interface gigabitethernet 0/0
+R1(config-if)#ip address 192.168.20.1 255.255.255.224
+R1(config-if)#exit
+R1(config)#interface serial 0/0/0
+R1(config-if)#ip address 192.168.20.225 255.255.255.252
+R1(config-if)#end
+R1#
+~~~
+
+
+
+
+
+Building A—R1：192.168.20.0/27；Building B—R2：192.168.20.32/27；Building C—R3：192.168.20.64/27；Building D—R4：192.168.20.96/27。
+串行链路：R1—R2为192.168.20.224/30，R2—R3为192.168.20.228/30，R3—R4为192.168.20.232/30。
+
+
+
+
+
+~~~text
+R4(config)#interface gigabitethernet 0/0
+R4(config-if)#ip address 192.168.20.97 255.255.255.224
+R4(config-if)#exit
+R4(config)#interface serial 0/0/0
+R4(config-if)#ip address 192.168.20.234 255.255.255.252
+R4(config-if)#end
+R4#
+~~~
+
+
 
 <!-- page: 34 -->
 
@@ -799,9 +998,9 @@ PC2
 
 如果使用定长的子网划分，会怎样？
 
-![image](assets/computer-networks-038/image-055.jpeg)
 
-![image](assets/computer-networks-038/image-056.jpeg)
+
+路由器R1—R2—R3—R4分别连接四个建筑LAN：Building A 58 hosts，Building B 28 hosts，Building C 10 hosts，Building D 10 hosts。
 
 <!-- page: 35 -->
 
@@ -833,7 +1032,7 @@ PC2
 
 台主机
 
-![image](assets/computer-networks-038/image-057.jpeg)
+
 
 <!-- page: 36 -->
 
@@ -855,7 +1054,7 @@ R2-R3
 R3-R4
 2个接口
 
-![image](assets/computer-networks-038/image-058.jpeg)
+
 
 <!-- page: 37 -->
 
@@ -884,7 +1083,7 @@ D
 
 提交
 
-![image](assets/computer-networks-038/image-059.jpeg)
+
 
 <!-- page: 38 -->
 
@@ -913,7 +1112,7 @@ D
 
 提交
 
-![image](assets/computer-networks-038/image-060.jpeg)
+
 
 <!-- page: 39 -->
 
@@ -955,7 +1154,7 @@ D
 
 131.130.19.3
 
-![image](assets/computer-networks-038/image-061.jpeg)
+
 
 <!-- page: 40 -->
 
@@ -1005,7 +1204,7 @@ D
 
 作答
 
-![image](assets/computer-networks-038/image-062.jpeg)
+
 
 <!-- page: 41 -->
 
@@ -1023,9 +1222,15 @@ D
 
 在同一子网
 
-![image](assets/computer-networks-038/image-063.jpeg)
 
-![image](assets/computer-networks-038/image-064.jpeg)
+
+
+
+两条答题记录（原图数值，首条IP地址含非法八位组546）：
+- 116.546.144.75；255.255.255.0；116.56.144.126。
+- 172.21.234.126；255.255.255.0；172.21.255.254。
+
+
 
 <!-- page: 42 -->
 
@@ -1057,9 +1262,20 @@ PC2
 
 子网外的通信
 
-![image](assets/computer-networks-038/image-065.jpeg)
 
-![image](assets/computer-networks-038/image-066.jpeg)
+
+
+
+## 答案
+1. 填写：125.216.249.73。
+   正确答案（原图可见）：./125.216.249.37/125.216.245.55/172.21.200.8/ipv
+   172.21.35.30 ipv6: fe80::141c:d920:be62:b00%16/125.216.245.56/125.216.250.11/172.21.32.109,
+2. 填写：255.0.0.0。
+   正确答案：255.255.255.0/255.255.128.0/255.255.128.0/225.225.225.0（原图）。
+3. 填写：125.216.249.254。
+   正确答案：254/192.168.1.1/192.168.2.1。
+
+
 
 <!-- page: 43 -->
 
@@ -1079,10 +1295,10 @@ PC2
 
 可变长子网掩码VLSM
 
-![image](assets/computer-networks-038/image-067.jpeg)
+
 
 <!-- page: 44 -->
 
 有问题吗？
 
-![image](assets/computer-networks-038/image-068.jpeg)
+

@@ -140,7 +140,7 @@ locator_type: slide
 ## 11.2 维护的本质维护时间的使用
 
 - 维护工作量的分布图 (Lientz and Swanson)
-![image](assets/software-engineering-020/image-001.jpg)
+Maintenance distribution: Perfective 50%; Adaptive 25%; Corrective 21%; Preventive 4%.
 
 <!-- slide: 13 -->
 
@@ -196,13 +196,24 @@ locator_type: slide
 ## 11.5 维护技术和工具 水平可跟踪性
 
 - 说明了如何确定相关工作产品之间的图形关系和可跟踪性链接
-![image](assets/software-engineering-020/image-002.jpg)
+
+
+Requirements document: r1, r2, r2.2, r3, … . Design components (three groups): group 1 d1,d2,…; group 2 d1,d2,d3; group 3 d1,d2,… . Code components: Code m.1, Code m.2, Code m.3, Code m.4, Code m.5, Code m.6. Tests: Test t.1, t.2, t.3, t.4, t.5, t.6, t.7, t.8, t.9, t.10, t.11, t.12. Acceptance test n.2.
+
+Highlighted requirement r2.2 traces to group 1 d2, group 2 d1/d3, group 3 d1. Design-to-code arrows: group 1 d2→m.1/m.2/m.3; group 2 d1→m.3/m.4; group 2 d3→m.3/m.5; group 3 d1→m.4/m.5/m.6.
+Explicit test arrows: Code m.1→Test t.1, Code m.6→Test t.12; Test t.1 and Test t.12→Acceptance test n.2. Ellipses mark intermediate omitted links.
+
+
 
 <!-- slide: 19 -->
 
 ## 11.5 维护技术和工具维护的基础图
 
-![image](assets/software-engineering-020/image-003.jpg)
+![image](../_visuals/cfec21387d0ec9dc15f0f8eafcf41184d5531bd7d6609907d81f1e8619fa7f45.jpg)
+
+Requirements: R1, R2, R3, R4, R5, R6, …, Rj. Design: D1, D2, D3, D4, D5, D6, D7, D8, …, Dk. Code: C1, C2, C3, C4, C5, C6, C7, C8, …, Cm. Test: T1, T2, T3, T4, T5, T6, T7, T8, …, Tn. Dashed arrows trace from requirements to design to code to corresponding tests; within design and code, solid lines denote same-layer relationships. The last illustrated path is Rj→Dk→Cm→Tn.
+
+
 
 <!-- slide: 20 -->
 
@@ -218,7 +229,17 @@ locator_type: slide
 ## 11.6 软件再生分类
 
 - 下图说明4种类型的软件再生之间的关系
-![image](assets/software-engineering-020/image-004.jpg)
+
+
+Three levels: SPECIFICATION, DESIGN, SOURCE CODE.
+
+- Forward Engineering: forward progression through process (specification→design→source code).
+- Restructuring: from code; internally represent; iteratively simplify structure and eliminate dead code; regenerate code (source code→internal representation→source code).
+- Redocumenting: from code; static analysis reports on structure, complexity, volume, data, etc.; not based on software methods (source code→design-level documentation).
+- Reverse Engineering: from code; produces design and specification based on accepted software methods; manages representation.
+- Reengineering: from code; reverse-engineer code; forward-engineer: complete and modify representation; regenerate code. (Reverse from source code to design/specification and forward again.)
+
+
 
 <!-- slide: 22 -->
 
@@ -241,7 +262,18 @@ locator_type: slide
 ## 11.6 软件再生文档重构
 
 - 下图说明了文档重构过程
-![image](assets/software-engineering-020/image-005.jpg)
+
+
+Source code — Evaluated using static analysis — Leading to additional information about:
+
+|Design|Code|Tests|
+|---|---|---|
+|Component and variable tables|Data and control flows|Complexity and size data|
+|Cross-reference|Component calling hierarchy|Data usage|
+|Data interface tables|Program tree|Ripple-effect|
+|Pseudocode||Test paths|
+
+
 
 <!-- slide: 24 -->
 
@@ -256,7 +288,7 @@ locator_type: slide
 ## 11.6 软件再生重组活动 (continued)
 
 - 下图解释重组中的三个主要活动
-![image](assets/software-engineering-020/image-006.jpg)
+Unstructured code → Internal representation of the code → Simplify internal representation → Regenerate structured code → Structured code.
 
 <!-- slide: 26 -->
 
@@ -272,7 +304,23 @@ locator_type: slide
 ## 11.6 软件再生逆向工程过程
 
 - 下图说明了逆向工程过程
-![image](assets/software-engineering-020/image-007.jpg)
+
+
+Source code → Static analysis → *NEW* information about, and updates to, all system artifacts:
+- Data dictionary
+- Process specifications
+- Component calling hierarchy
+- Pseudocode
+- Entity-relation diagrams
+- Data and control flow diagrams
+- Data structure Diagrams
+- Structure charts
+- Module and variable tables
+- Cross-reference
+- Data interface tables
+- Test paths
+
+
 
 <!-- slide: 28 -->
 
@@ -290,4 +338,12 @@ locator_type: slide
 ## 11.6 软件再生再工程过程
 
 - 下图说明了再工程的过程
-![image](assets/software-engineering-020/image-008.jpg)
+
+
+Unstructured code
+- STEP 1: Reverse engineer.
+- STEP 2: Update internal specification and design.
+- STEP 3: Regenerate new system.
+Regenerated system includes Specification, Design, Structured code.
+
+

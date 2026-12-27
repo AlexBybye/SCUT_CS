@@ -212,7 +212,12 @@ TDD 即测试驱动开发，基本思想是：
 Main → 上层模块 → 中层模块 → 底层模块
 ```
 
-![image-20260517094233314](assets/software-testing-055/remote-18.png)
+
+
+同一模块调用树的三幅图。设根为R，根的六个直接子节点从左至右A、B、C、D、E、F。A有一个子节点A1；B有两个子节点B1、B2；D有三个子节点D1、D2、D3；D2有一个子节点D21。C、E、F为叶。
+左图虚线框R与其六个直接子节点；中图虚线框D及其三个直接子节点；右图虚线框D2及其子节点D21。图示由上而下逐层集成。
+
+
 
 特点：
 
@@ -226,7 +231,7 @@ Main → 上层模块 → 中层模块 → 底层模块
 
 ### 4.3 Bottom-up Integration
 
-![image-20260517094950569](assets/software-testing-055/remote-19.png)
+同一模块调用树的三幅图。根R的六个直接子节点从左至右A、B、C、D、E、F。A→A1；B→B1、B2；D→D1、D2、D3；D2→D21。左图虚线框D2和D21；中图虚线框D和D1、D2、D3；右图虚线框R与其六个直接子节点。图示由下而上逐层集成。
 
 从底层模块开始，逐步向上集成。
 
@@ -372,7 +377,18 @@ Main → 上层模块 → 中层模块 → 底层模块
 
 <!-- 外链图片已失效: https://cdn.jsdelivr.net/gh/BomLook/blog-pic@main/img/image-20260517103308343.png -->
 
-![image-20260517103327001](assets/software-testing-055/remote-20.png)
+
+
+## Performance Testing
+- Used to verify that the performance targets for the software have been met.
+- These tests verify that metrics such as the configuration limits (static), response latency or maximum number of simultaneous users (dynamic) are measured and compared to the specified requirements.
+
+## Portability Testing
+- Used to verify that the software is portable to another operating environment.
+- A selection of tests from the original platform are run in each new environment.
+- The new platforms may be software platforms (such as 32-bit and 64-bit versions of the same operating system, or implementations by different vendors), or hardware platforms (such as mobile phones, tablets, laptops, workstations, and servers), or different environments (databases, networks, etc.).
+
+
 
 <!-- 引用的相对路径图片不存在: C:\Users\APP\AppData\Roaming\Typora\typora-user-images\image-20260517103338401.p -->
 
@@ -522,7 +538,13 @@ Main → 上层模块 → 中层模块 → 底层模块
 
 验收测试通常包括：
 
-![image-20260517111759441](assets/software-testing-055/remote-21.png)
+
+
+Source program、Coding list、Technical documentation、Management documentation → Software Configuration Review → Effective Configuration → User Approval。
+Requirement specification、Project contract、User documentation、System software → Software Validity Testing → Effective Software → User Approval。
+User Approval → Software Delivery。
+
+
 
 ### 3.1 Software Configuration Review
 
@@ -542,7 +564,21 @@ Main → 上层模块 → 中层模块 → 底层模块
 
 软件有效性测试，检查软件是否真正满足用户业务需求。
 
-![image-20260517111655848](assets/software-testing-055/remote-22.png)
+
+
+### 2. Software validity test
+- Software interface testing
+- Usability testing
+- Functional testing (including normal business process testing and error handling capability testing)
+- Performance test (including load, volume and stress testing)
+- Software executing environment and system platform configuration testing
+- Robustness testing (including recovery tests under various hardware and software failures)
+- Reliability testing
+- Compatibility testing
+- Data backup testing
+- Security testing
+
+
 
 ------
 

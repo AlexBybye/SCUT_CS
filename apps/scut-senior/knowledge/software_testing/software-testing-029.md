@@ -25,7 +25,23 @@ locator_type: slide
 
 <!-- slide: 2 -->
 
-![image](assets/software-testing-029/image-001.jpg)
+
+
+三层金字塔：
+- 顶层概述：测评综述
+- 理论体系：测评管理、测评技术
+- 高级专题：性能测试、质量度量、测评工具、安全性测试、自动化测试、……
+
+第1章-测评综述
+第2章-测评管理
+第3章-测评技术
+第4章-性能测试
+第5章-自动化测试
+第6章-安全性测试
+第7章-测评工具
+第8章-质量度量
+
+
 
 <!-- slide: 3 -->
 
@@ -204,7 +220,16 @@ Software Quality Assurance
 
 ## 意义和地位－压力下成长
 
-![image](assets/software-testing-029/image-002.png)
+
+
+**Testing under pressure !!**
+
+Tester is squeezed between Development and Business pressures, with additional upward pressure of Technology, Size & Complexity.
+
+Development: Automation; C/S; CBD; GUI's; RAD; OO; Internet; integration.
+Business: Time-to-market; Packages; Quality; Reuse; Error free; Efficiency; User-friendliness; Maintainability.
+
+
 
 > 备注：软件测试人员是有压力的，
 开发人员不负责任，把压力给我们
@@ -552,9 +577,9 @@ http://www.infoq.com/cn/articles/test-coverage-rate-role
 - 独立测试小组
 - 独立测试机构
 - SQA
-![image](assets/software-testing-029/image-003.jpg)
-![image](assets/software-testing-029/image-004.jpg)
-![image](assets/software-testing-029/image-005.jpg)
+
+
+
 - 定义测试标准和质量控制过程
 
 <!-- slide: 40 -->
@@ -1111,10 +1136,10 @@ Alpha测试是指把用户请到开发方的场所来测试,beta测试是指在�
 
 ## 过程－测试阶段
 
-![image](assets/software-testing-029/image-011.png)
+
 - 测试执行
 - 测试评估
-![image](assets/software-testing-029/image-012.png)
+
 - 测试计划
 - 测试设计
 - 质量保证
@@ -1282,7 +1307,16 @@ PERT估计
 
 ## 过程－准则和质量检查点
 
-![image](assets/software-testing-029/image-013.png)
+
+
+| 测试类型 | 进入准则 | 暂停准则 | 恢复准则 | 退出准则 |
+|---|---|---|---|---|
+| 集成测试 | 测试环境已经准备好；已经完成提交测试的模块内容；主要功能无页面点击错误；测试所需的文档资料已经完整。 | 测试环境被破坏；主要功能页面点击错误。 | 测试环境重新搭建好；主要功能不会出现页面点击错误的情况。 | 完成已提交内容所能完成的测试 |
+| 系统测试 | 测试环境已经准备好；系统基本业务流程能走通；无任何功能的页面点击错误；测试所需的文档资料已经完整。 | 测试环境被破坏；系统基本业务流程不通；任何功能的页面点击错误。 | 测试环境重新搭建好；系统基本业务流程可以走通；页面点击错误问题解决。 | 测试内容已经完成；阻塞测试的内容（即测试暂停的产生原因）在短时间内无法解决。 |
+| 验收测试 | 测试环境已经准备好；客户要求的功能都已经完成。业务流程可以走通。 | 测试环境被破坏；发现需要修改的缺陷。 | 测试环境重新搭建好；修改完需要修改的缺陷。 | 所有要求的测试用例和测试程序都已经执行，并且没有发现新的必须修改的缺陷 |
+| 性能测试 | 测试环境已经准备好；系统的功能正常实现；不存在影响系统流程的缺陷。 | 测试环境被破坏；系统流程存在缺陷；被测试功能存在缺陷；程序的版本更新，存在影响系统功能实现的缺陷。 | 测试环境重新搭建好；解决影响性能测试的缺陷。 | 所有要求的测试用例和测试脚本都已执行；完成性能分析工作。 |
+
+
 - 进入准则(Entry criteria)
 - 退出准则(Exit criteria)
 - 挂起/再继续准则(Suspension/resumption  criteria)
@@ -1636,7 +1670,20 @@ PERT估计
 
 ## 自动化－测试流程管理
 
-![image](assets/software-testing-029/image-014.png)
+
+
+IBM Rational TestManager connects to:
+- Context SDM
+- IBM Rational Asset Manager
+- IBM Rational ClearQuest
+- IBM Rational DOORS
+- IBM Rational Requirements Composer
+- IBM Rational Rhapsody Design Manager
+- IBM Rational Software Architect Design Manager
+- IBM Rational System Architect Design Manager
+- IBM Rational Team Concert
+
+
 - 目的
   - 对软件测试过程进行管理
 - 工具
@@ -1649,7 +1696,20 @@ PERT估计
 
 ## 自动化－缺陷跟踪管理
 
-![image](assets/software-testing-029/image-015.png)
+
+
+IBM Rational TestManager connects to:
+- Context SDM
+- IBM Rational Asset Manager
+- IBM Rational ClearQuest
+- IBM Rational DOORS
+- IBM Rational Requirements Composer
+- IBM Rational Rhapsody Design Manager
+- IBM Rational Software Architect Design Manager
+- IBM Rational System Architect Design Manager
+- IBM Rational Team Concert
+
+
 - 目的
   - 对软件测试过程中发现的缺陷/问题进行跟踪
 - 工具
@@ -1662,7 +1722,19 @@ PERT估计
 
 ## 自动化－代码审查工具
 
-![image](assets/software-testing-029/image-016.png)
+
+
+# LDRA Testbed and TBvision
+
+**LDRA Testbed - Static and Dynamic Code Analysis**
+
+At the heart of the LDRA tool suite is the LDRA Testbed, which provides the core static and dynamic analysis engines for both host and embedded software analysis. TBvision is the interactive environment for LDRA Testbed that lets you easily visualise coding standards compliance and quality metrics and rapidly address identified flaws at the source code level. With 40 years of code analysis experience in safety-critical, security-critical, and business-critical applications, LDRA Testbed and TBvision provide complete confidence for your software development project.
+
+**What makes LDRA Testbed the best tool for static and dynamic code analysis?**
+
+LDRA Testbed enforces compliance with coding standards and clearly indicates software flaws that might otherwise pass through the standard build and test process to become latent problems. Competitive static analysis and dynamic analysis tools are based on commercial parsing technology, leaving most tool vendors at the mercy of a core technology that's outside their control. LDRA's proprietary parsing engine allows us to quickly incorporate new analysis techniques to meet changing standards requirements, so you'll always be at the leading edge of new and improved analysis technologies.
+
+
 - 目的
   - 实现代码审查自动化
 - 工具
@@ -1675,7 +1747,19 @@ PERT估计
 
 ## 自动化－静态分析工具
 
-![image](assets/software-testing-029/image-017.png)
+
+
+# LDRA Testbed and TBvision
+
+**LDRA Testbed - Static and Dynamic Code Analysis**
+
+At the heart of the LDRA tool suite is the LDRA Testbed, which provides the core static and dynamic analysis engines for both host and embedded software analysis. TBvision is the interactive environment for LDRA Testbed that lets you easily visualise coding standards compliance and quality metrics and rapidly address identified flaws at the source code level. With 40 years of code analysis experience in safety-critical, security-critical, and business-critical applications, LDRA Testbed and TBvision provide complete confidence for your software development project.
+
+**What makes LDRA Testbed the best tool for static and dynamic code analysis?**
+
+LDRA Testbed enforces compliance with coding standards and clearly indicates software flaws that might otherwise pass through the standard build and test process to become latent problems. Competitive static analysis and dynamic analysis tools are based on commercial parsing technology, leaving most tool vendors at the mercy of a core technology that's outside their control. LDRA's proprietary parsing engine allows us to quickly incorporate new analysis techniques to meet changing standards requirements, so you'll always be at the leading edge of new and improved analysis technologies.
+
+
 - 目的
   - 实现代码的静态分析，并获得代码的清晰性、可测试性、可维护性等代码质量因素的定量结果。
 - 工具

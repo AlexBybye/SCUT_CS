@@ -622,9 +622,27 @@ drive is currently serving a request at cylinder 143. The queue of pending
 
 requests, in FIFO order, is
 
-![image](assets/operating-systems-024/image-001.jpeg)
 
-![image](assets/operating-systems-024/image-002.jpeg)
+
+4MB → 22 bits in the page offset
+0x363055B = 0011 0110 0011 0000 0101 0101 1101
+PPN = 1101 = 13
+Look up the 13th entry in the table (from 0 to 15), it maps to a valid entry used by
+PID = 9, VPN = 0x020D
+Virtual Address = 1000 0011 0110 0011 0000 0101 0101 1101
+= 0x8363055B of Process PID=9
+
+
+
+
+
+VPN = 36 − 22 = 14 bits → 16K entries
+Each PTE = 1 valid + 1 dirty + PPN
+From the table, we know the PPN has 4 bits (16 entries)
+Each PTE = 6 bits
+Page table size for one process = 6 * 16K = 96 Kbits = 12 KB
+
+
 
 <!-- page: 7 -->
 

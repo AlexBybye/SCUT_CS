@@ -12,4 +12,19 @@ locator_type: page
 
 <!-- page: 1 -->
 
-![page-001.jpg](assets/algorithm-design-and-analysis-036/page-001.jpg)
+
+
+## Dynamic Programming（动态规划）
+2025年3月28日 星期五 16:15
+$$F(n)=F(n-1)+F(n-2).$$
+递归树根 $F(n)$，子节点 $F(n-1),F(n-2)$；再下一层从左至右 $F(n-2),F(n-3),F(n-3),F(n-4)$。蓝圈强调重复的 $F(n-2)$、$F(n-3)$ 子问题；右上两相邻单元示意复用已计算状态。
+~~~text
+F[n]
+F[0] = 0; F[1] = 1
+for (i=2; i<=n; ++i)
+    F[i] = F[i-1] + F[i-2]
+return F[n]
+~~~
+$T(n)=\Theta(n)$。
+
+

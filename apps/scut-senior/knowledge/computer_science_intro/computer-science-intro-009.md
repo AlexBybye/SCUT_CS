@@ -97,7 +97,7 @@ locator_type: slide
 ## Assembly Process
 
 - <number>
-![image](assets/computer-science-intro-009/image-002.jpg)
+Program in assembly language（汇编语言程序）→ Input → Assembler（汇编器）→ Output → Program in machine code（机器码程序）。
 
 <!-- slide: 10 -->
 
@@ -152,7 +152,16 @@ locator_type: slide
 ## Following Pseudocode
 
 - <number>
-![image](assets/computer-science-intro-009/image-003.jpg)
+
+
+|阶段|decimalNumber|newBase|quotient|remainder|answer|
+|---|---:|---:|---:|---:|---:|
+|a. Initial values|93|8|?|?|?|
+|b. After first time through loop (93/8)|11|8|11|5|5|
+|c. After second time through loop (11/8)|1|8|1|3|35|
+|d. After third time through loop (1/8)|0|8|0|1|135|
+
+
 - Easier way to organize solution
 
 <!-- slide: 15 -->
@@ -366,5 +375,5 @@ locator_type: slide
 ## 作业
 
 - <number>
-![image](assets/computer-science-intro-009/image-004.jpg)
+
 - 1:P192 55

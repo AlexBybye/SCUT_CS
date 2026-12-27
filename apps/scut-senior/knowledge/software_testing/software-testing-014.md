@@ -134,7 +134,26 @@ d
 
 5
 
-![image](assets/software-testing-014/image-001.jpeg)
+
+
+Program flow graph: s→a (edge 1); decision a: (A>1) and (B=0). T→c (4), X=X/A, c→b (5, then join edge 2); F→b (2). Decision b: (A=2) or (X>1). T→e (6), X=X+1, e→d (7, then join edge 3); F→d (3). d is the end.
+Source Code:
+```java
+public static float Example(float A,B,X){
+    if ( A>1 && B==0 )
+        X= X / A;
+    if (A==2 || X>1)
+        X=X+1;
+    return X;
+}
+```
+I. A=2, B=0, X=4 ---- sacbed.
+|TestCase|Input (A,B,X)|Path|Output (X)|
+|---|---|---|---|
+|1|2,0,4|sacbed|3|
+Blue path follows s→a→c→b→e→d.
+
+
 
 <!-- page: 6 -->
 
@@ -225,7 +244,14 @@ d
 
 8
 
-![image](assets/software-testing-014/image-002.jpeg)
+
+
+Program flow graph: s→a (edge 1); decision a: (A>1) and (B=0). T→c (4), X=X/A, c→b (5, then join edge 2); F→b (2). Decision b: (A=2) or (X>1). T→e (6), X=X+1, e→d (7, then join edge 3); F→d (3). d is the end.
+Each true and false branch is executed at least once. Is there other test cases combination satisfying branch coverage? Does it cover all the statement?
+- I: A=3, B=0, X=1: sacbd (blue, first decision true, second false).
+- II: A=2, B=1, X=1: sabed (orange, first decision false, second true).
+
+
 
 <!-- page: 9 -->
 
@@ -328,7 +354,14 @@ False     T4
 
 11
 
-![image](assets/software-testing-014/image-003.jpeg)
+
+
+Program flow graph: s→a (edge 1); decision a: (A>1) and (B=0). T→c (4), X=X/A, c→b (5, then join edge 2); F→b (2). Decision b: (A=2) or (X>1). T→e (6), X=X+1, e→d (7, then join edge 3); F→d (3). d is the end.
+Each true and false condition in each decision is executed at least once.
+Decision Expression #1: If A>1, True T1 (underlined in figure), False T1; If B==0, True T2 (underlined), False T2.
+Decision Expression #2: If A==2, True T3 (underlined), False T3; If X>1, True T4 (underlined), False T4.
+
+
 
 <!-- page: 12 -->
 
@@ -406,7 +439,18 @@ d
 
 12
 
-![image](assets/software-testing-014/image-004.jpeg)
+
+
+Program flow graph: s→a (edge 1); decision a: (A>1) and (B=0). T→c (4), X=X/A, c→b (5, then join edge 2); F→b (2). Decision b: (A=2) or (X>1). T→e (6), X=X+1, e→d (7, then join edge 3); F→d (3). d is the end.
+|Condition label|True|False|
+|---|---|---|
+|T1|A>1|A≤1 (not T1)|
+|T2|B=0|B≠0 (not T2)|
+|T3|A=2|A≠2 (not T3)|
+|T4|X>1|X≤1 (not T4)|
+Blank exercise table: TestCase (A,B,X), Path, Condition, Output X; two blank rows.
+
+
 
 <!-- page: 13 -->
 
@@ -491,7 +535,19 @@ T1,T2,T3,T4
 
 13
 
-![image](assets/software-testing-014/image-005.jpeg)
+
+
+Program flow graph: s→a (edge 1); decision a: (A>1) and (B=0). T→c (4), X=X/A, c→b (5, then join edge 2); F→b (2). Decision b: (A=2) or (X>1). T→e (6), X=X+1, e→d (7, then join edge 3); F→d (3). d is the end.
+Situation #1. Condition pairs: (A>1)/(A≤1), (B=0)/(B≠0), (A=2)/(A≠2), (X>1)/(X≤1).
+I: A=2, B=0, X=4: sacbed (blue).
+II: A=1, B=1, X=1: sabd (orange).
+|A|B|X|Path|Condition|Output X|
+|---|---|---|---|---|---|
+|2|0|4|sacbed|T1,T2,T3,T4|3|
+|1|1|1|sabd|not T1, not T2, not T3, not T4|1|
+Whether decision coverage is satisfied. Decision coverage is satisfied.
+
+
 
 <!-- page: 14 -->
 
@@ -572,7 +628,19 @@ T1,T2,T3,T4
 
 14
 
-![image](assets/software-testing-014/image-006.jpeg)
+
+
+Program flow graph: s→a (edge 1); decision a: (A>1) and (B=0). T→c (4), X=X/A, c→b (5, then join edge 2); F→b (2). Decision b: (A=2) or (X>1). T→e (6), X=X+1, e→d (7, then join edge 3); F→d (3). d is the end.
+Situation #2. Condition pairs: (A>1)/(A≤1), (B=0)/(B≠0), (A=2)/(A≠2), (X>1)/(X≤1).
+III: A=2, B=0, X=1: sacbed (orange).
+IV: A=1, B=1, X=2: sabed (magenta).
+|A|B|X|Path|Condition|Output X|
+|---|---|---|---|---|---|
+|2|0|1|sacbed|T1,T2,T3,not T4|1.5|
+|1|1|2|sabed|not T1,not T2,not T3,T4|3|
+Decision coverage isn’t satisfied.
+
+
 
 <!-- page: 15 -->
 
@@ -764,7 +832,17 @@ d
 
 18
 
-![image](assets/software-testing-014/image-007.jpeg)
+
+
+Program flow graph: s→a (edge 1); decision a: (A>1) and (B=0). T→c (4), X=X/A, c→b (5, then join edge 2); F→b (2). Decision b: (A=2) or (X>1). T→e (6), X=X+1, e→d (7, then join edge 3); F→d (3). d is the end.
+Situation #1
+|A|B|X|Path|Condition|Decision #1,#2|Output X|
+|---|---|---|---|---|---|---|
+|2|0|4|sacbed|T1,T2,T3,T4|T,T|3|
+|1|1|1|sabd|not T1,not T2,not T3,not T4|F,F|1|
+Blue path sacbed; orange path sabd.
+
+
 
 <!-- page: 19 -->
 
@@ -772,9 +850,33 @@ Airline Seat reservation Example
 
 19
 
-![image](assets/software-testing-014/image-008.jpeg)
 
-![image](assets/software-testing-014/image-009.jpeg)
+
+Program Code:
+```java
+(1) public static Boolean seatsAvailable(
+        int freeSeats, int seatsRequired)
+(2) {
+(3)     boolean rv=false;
+(4)     if ( (freeSets>=0) && (seatsRequired>=1) &&
+              (seatsRequired<=freeSeats) )
+(5)         rv=true
+(6)     return rv;
+(7) }
+```
+原图第4行第一条件写为 freeSets，其余为 freeSeats；第5行未显示分号。
+
+
+
+
+
+In the program there is one decision with three conditions on line 4.
+```java
+if ( (freeSeats>=0) && (seatsRequired>=1)
+      && (seatsRequired<=freeSeats) )
+```
+
+
 
 <!-- page: 20 -->
 
@@ -786,9 +888,29 @@ In addition, each Boolean value for each condition
 
 20
 
-![image](assets/software-testing-014/image-010.jpeg)
 
-![image](assets/software-testing-014/image-011.jpeg)
+
+```text
+3) (freeSeats>=0)
+4) !(freeSeats>=0)
+5) (seatsRequired>=1)
+6) !(seatsRequired>=1)
+7) (seatsRequired<=freeSeats)
+8) !(seatsRequired<=freeSeats)
+```
+
+
+
+
+
+```text
+1) ((freeSeats>=0) && (seatsRequired>=1)
+    && (seatsRequired<=freeSeats) )
+2) !((freeSeats>=0) && (seatsRequired>=1)
+    && (seatsRequired<=freeSeats) )
+```
+
+
 
 <!-- page: 21 -->
 
@@ -796,7 +918,14 @@ Airline Seat reservation ----Test Cases
 
 21
 
-![image](assets/software-testing-014/image-012.jpeg)
+
+
+|Test No.|Test Cases/Decisions & Conditions Covered|Inputs: freeSeats|Inputs: seatsRequired|Expected Outputs: Return Value|
+|---|---|---|---|---|
+|1|1, 3, 5, 7|50|25|True|
+|2|2, 4, 6, 8|-50|-25|False|
+
+
 
 <!-- page: 22 -->
 
@@ -910,7 +1039,22 @@ d
 
 25
 
-![image](assets/software-testing-014/image-013.jpeg)
+
+
+Program flow graph: s→a (edge 1); decision a: (A>1) and (B=0). T→c (4), X=X/A, c→b (5, then join edge 2); F→b (2). Decision b: (A=2) or (X>1). T→e (6), X=X+1, e→d (7, then join edge 3); F→d (3). d is the end.
+Every combination of conditions for every decision be taken at least once.
+|No.|Conditions|Combination|
+|---|---|---|
+|1|A>1, B=0|TT|
+|2|A>1, B≠0|TF|
+|3|A not >1, B=0|FT|
+|4|A not >1, B≠0|FF|
+|5|A=2, X>1|TT|
+|6|A=2, X not >1|TF|
+|7|A≠2, X>1|FT|
+|8|A≠2, X not >1|FF|
+
+
 
 <!-- page: 26 -->
 
@@ -988,7 +1132,20 @@ d
 Meeting the criteria of conditional combination coverage means meeting the criteria of
 decision coverage, conditional coverage and decision/conditional coverage.
 
-![image](assets/software-testing-014/image-014.jpeg)
+
+
+Program flow graph: s→a (edge 1); decision a: (A>1) and (B=0). T→c (4), X=X/A, c→b (5, then join edge 2); F→b (2). Decision b: (A=2) or (X>1). T→e (6), X=X+1, e→d (7, then join edge 3); F→d (3). d is the end.
+The displayed list labels 1–4 as A>1 B=0, A>1 B≠0, A>1 B=0, A>1 B≠0; 5–8 as A=2 X>1, A=2 X>1, A≠2 X>1, A≠2 X>1. The negated > signs for repeated cases are not displayed on source page 26; compare the explicit combinations on preceding page 25.
+|Case|A|B|X|Path|
+|---|---|---|---|---|
+|I|2|0|4|sacbed|
+|II|2|1|1|sabed|
+|III|1|0|2|sabed|
+|IV|1|1|1|sabd|
+Connections drawn: I combines #1 and #5; II #2 and #6; III #3 and #7; IV #4 and #8. Colored paths: black I, blue II, orange III, magenta IV.
+Meeting the criteria of conditional combination coverage means meeting the criteria of decision coverage, conditional coverage and decision/conditional coverage.
+
+
 
 <!-- page: 27 -->
 
@@ -1120,7 +1277,20 @@ Not every path in the program can be executed , for example, sacbd.
 
 28
 
-![image](assets/software-testing-014/image-015.jpeg)
+
+
+Program flow graph: s→a (edge 1); decision a: (A>1) and (B=0). T→c (4), X=X/A, c→b (5, then join edge 2); F→b (2). Decision b: (A=2) or (X>1). T→e (6), X=X+1, e→d (7, then join edge 3); F→d (3). d is the end.
+The displayed list labels 1–4 as A>1 B=0, A>1 B≠0, A>1 B=0, A>1 B≠0; 5–8 as A=2 X>1, A=2 X>1, A≠2 X>1, A≠2 X>1. The negated > signs for repeated cases are not displayed on source page 26; compare the explicit combinations on preceding page 25.
+|Case|A|B|X|Path|
+|---|---|---|---|---|
+|I|2|0|4|sacbed|
+|II|2|1|1|sabed|
+|III|1|0|2|sabed|
+|IV|1|1|1|sabd|
+Connections drawn: I combines #1 and #5; II #2 and #6; III #3 and #7; IV #4 and #8. Colored paths: black I, blue II, orange III, magenta IV.
+Meeting the criteria of conditional combination coverage means meeting the criteria of decision coverage, conditional coverage and decision/conditional coverage.
+
+
 
 <!-- page: 29 -->
 
@@ -1128,9 +1298,33 @@ Airline Seat reservation Example
 
 29
 
-![image](assets/software-testing-014/image-016.jpeg)
 
-![image](assets/software-testing-014/image-017.jpeg)
+
+Program Code:
+```java
+(1) public static Boolean seatsAvailable(
+        int freeSeats, int seatsRequired)
+(2) {
+(3)     boolean rv=false;
+(4)     if ( (freeSets>=0) && (seatsRequired>=1) &&
+              (seatsRequired<=freeSeats) )
+(5)         rv=true
+(6)     return rv;
+(7) }
+```
+原图第4行第一条件写为 freeSets，其余为 freeSeats；第5行未显示分号。
+
+
+
+
+
+In the program there is one decision with three conditions on line 4.
+```java
+if ( (freeSeats>=0) && (seatsRequired>=1)
+      && (seatsRequired<=freeSeats) )
+```
+
+
 
 <!-- page: 30 -->
 
@@ -1138,7 +1332,22 @@ Airline Seat reservation Example
 
 30
 
-![image](assets/software-testing-014/image-018.jpeg)
+
+
+| Case | freeSeats>=0 | seatsRequired>=1 | seatsRequired<=freeSeats |
+|---|---|---|---|
+|1|T|T|T|
+|2|T|T|F|
+|3|T|F|T|
+|4（shaded）|T|F|F|
+|5（shaded）|F|T|T|
+|6|F|T|F|
+|7|F|F|T|
+|8|F|F|F|
+
+The shaded rows highlight impossible Test Cases that we cannot test.
+
+
 
 <!-- page: 31 -->
 
@@ -1146,7 +1355,18 @@ Airline Seat reservation ----Test Cases
 
 31
 
-![image](assets/software-testing-014/image-019.jpeg)
+
+
+|Test No.|Test Cases/Combinations Covered|Inputs: freeSeats|Inputs: seatsRequired|Expected Outputs: Return Value|
+|---|---|---|---|---|
+|1|1|50|25|True|
+|2|2|50|75|False|
+|3|3|50|-25|False|
+|4|6|-50|25|False|
+|5|7|-50|-75|False|
+|6|8|-50|-25|False|
+
+
 
 <!-- page: 32 -->
 
@@ -1200,29 +1420,107 @@ the above code
 
 34
 
-![image](assets/software-testing-014/image-020.jpeg)
+
+
+```java
+1  public static String Grade (int exam, int course) {
+2  String result="null";
+3  long average;
+4  average = Math.round((exam+course)/2);
+5  if ( (exam<0) || (exam>100) || (course<0) || (course>100) )
+6  result="Marks out of range";
+7  else {
+8  if ( (exam<50) || (course<50)) {
+9  result="Fail";
+10 }
+11 else if (exam < 60) {
+12 result="Pass,C";
+13 }
+14 else if ( average >= 70) {
+15 result="Pass,A";
+16 }
+17 else {
+18 result="Pass,B";
+19 }
+20 }
+21 return result;
+22 }
+```
+
+
 
 <!-- page: 35 -->
 
 35
 
-![image](assets/software-testing-014/image-021.jpeg)
+S→判定 `(exam<0) || (exam>100) || (course<0) || (course>100)`：T→Marks out of range；F→第二判定 `(exam<50) || (course<50)`：T→Fail；F→第三判定 `exam<60`：T→Pass, C；F→第四判定 `average>=70`：T→Pass, A；F→Pass, B。
 
 <!-- page: 36 -->
 
 36
 
-![image](assets/software-testing-014/image-022.jpeg)
 
-![image](assets/software-testing-014/image-023.jpeg)
+
+- **Decision and Conditions**
+- On line 5/node 1 there is one decision with four conditions
+```java
+if ((exam<0) || (exam>100) ||
+    (course<0) || (course>100))
+```
+- On line 8/node 3 there is one decision with two conditions
+```java
+if ((exam<50) || (course<50))
+```
+
+
+
+
+
+- On line 11/node 5 there is one decision with one condition
+```java
+else if (exam < 60)
+```
+- On line 14/node 7 there is one decision with one condition
+```java
+else if (average >= 70)
+```
+
+
 
 <!-- page: 37 -->
 
 37
 
-![image](assets/software-testing-014/image-024.jpeg)
 
-![image](assets/software-testing-014/image-025.jpeg)
+
+| Case | exam<0 | exam>100 | course<0 | Course>100 |
+|---|---|---|---|---|
+|1（shaded）|T|T|T|T|
+|2（shaded）|T|T|T|F|
+|3（shaded）|T|T|F|T|
+|4（shaded）|T|T|F|F|
+|5（shaded）|T|F|T|T|
+|6|T|F|T|F|
+|7|T|F|F|T|
+|8|T|F|F|F|
+|9（shaded）|F|T|T|T|
+|10|F|T|T|F|
+|11|F|T|F|T|
+|12|F|T|F|F|
+|13（shaded）|F|F|T|T|
+|14|F|F|T|F|
+|15|F|F|F|T|
+|16|F|F|F|F|
+
+
+
+
+
+```java
+if ((exam<0) || (exam>100) || (course<0) || (course>100))
+```
+
+
 
 <!-- page: 38 -->
 
@@ -1230,11 +1528,40 @@ Test Cases and Test Data
 
 38
 
-![image](assets/software-testing-014/image-026.jpeg)
 
-![image](assets/software-testing-014/image-027.jpeg)
 
-![image](assets/software-testing-014/image-028.jpeg)
+`if ((exam<50) || (course<50))`
+
+| Case | exam<50 | course<50 |
+|---|---|---|
+|17|T|T|
+|18|T|F|
+|19|F|T|
+|20|F|F|
+
+
+
+
+
+`else if (average>=70)`
+
+| Case | average>=70 |
+|---|---|
+|23|T|
+|24|F|
+
+
+
+
+
+`else if (exam<60)`
+
+| Case | exam<60 |
+|---|---|
+|21|T|
+|22|F|
+
+
 
 <!-- page: 39 -->
 
@@ -1242,7 +1569,16 @@ Test Cases and Test Data
 
 39
 
-![image](assets/software-testing-014/image-029.jpeg)
+
+
+| Test No. | Test Cases/Multiple Conditions Covered | Inputs: exam | Inputs: course | Expected Outputs: Result |
+|---|---|---|---|---|
+|1|6|-1|-1|Marks out of Range|
+|2|7|-1|101|Marks out of Range|
+|3|8|-1|40|Marks out of Range|
+|4|10|101|-1|Marks out of Range|
+
+
 
 <!-- page: 40 -->
 
@@ -1250,7 +1586,16 @@ Test Cases and Test Data
 
 40
 
-![image](assets/software-testing-014/image-030.jpeg)
+
+
+| Test No. | Test Cases/Multiple Conditions Covered | Inputs: exam | Inputs: course | Expected Outputs: Result |
+|---|---|---|---|---|
+|5|11|101|101|Marks out of Range|
+|6|12|101|40|Marks out of Range|
+|7|14|40|-1|Marks out of Range|
+|8|15|40|101|Marks out of Range|
+
+
 
 <!-- page: 41 -->
 
@@ -1258,4 +1603,15 @@ Test Cases and Test Data
 
 41
 
-![image](assets/software-testing-014/image-031.jpeg)
+
+
+| Test No. | Test Cases/Multiple Conditions Covered | Inputs: exam | Inputs: course | Expected Outputs: Result |
+|---|---|---|---|---|
+|9|16,17|49|49|Fail|
+|10|16,18|49|51|Fail|
+|11|16,19|51|49|Fail|
+|12|16,20,21|59|100|Pass, C|
+|13|16,20,22,23|75|75|Pass, A|
+|14|16,20,22,24|61|61|Pass, B|
+
+

@@ -125,17 +125,22 @@ $$
 
 解：  法一：$\text{补}\Sigma_1:z=1,x^2+y^2\leq 1,\text{取上侧},\text{记}\Sigma\text{与}\Sigma_1\text{围成区域为}\Omega,$          单独  2分
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-080.png)
+$$\begin{aligned}I&=\iint_{\Sigma+\Sigma_1}x\,dy\,dz+y\,dz\,dx+(z^2-2z)\,dx\,dy-\iint_{\Sigma_1}x\,dy\,dz+y\,dz\,dx+(z^2-2z)\,dx\,dy\quad(2分)\\&=\iiint_\Omega2z\,dv-\iint_{\Sigma_1}-dx\,dy\quad(5分)\\&=\int_0^1 2z\,dz\iint_{x^2+y^2\le z^2}dx\,dy+\iint_{x^2+y^2\le1}dx\,dy\quad(9分)\\&=\frac\pi2+\pi=\frac{3\pi}{2}\quad(10分).\end{aligned}$$
 
 法二：$\text{补}\Sigma_{1}:z=1,x^{2}+y^{2}\leq1,\text{取上侧},\text{记}\Sigma\text{与}\Sigma_{1}\text{围成区域为}\Omega,$          单独  2分
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-082.png)
+
+
+$$\begin{aligned}I&=\iint_{\Sigma+\Sigma_1}x\,dy\,dz+y\,dz\,dx+(z^2-2z)\,dx\,dy-\iint_{\Sigma_1}x\,dy\,dz+y\,dz\,dx+(z^2-2z)\,dx\,dy\quad(2分)\\&=\iiint_\Omega2z\,dv-\iint_{\Sigma_1}-dx\,dy\quad(5分)\\&=\int_0^{2\pi}d\theta\int_0^{\pi/4}d\varphi\int_0^{1/\cos\varphi}r\cos\varphi\cdot r^2\sin\varphi\,dr+\iint_{x^2+y^2\le1}dx\,dy\quad(9分)\\&=\frac\pi2+\pi=\frac{3\pi}{2}\quad(10分).\end{aligned}$$
+注：原图球坐标积分内项写作$r\cos\varphi$，若从$2z$变换则应有系数2。
+
+
 
 法三：  $\text{补}\Sigma_{1}:z=1,x^{2}+y^{2}\leq1,\text{取上侧},\text{记}\Sigma\text{与}\Sigma_{1}\text{围成区域为}\Omega,$      2分
 
 利用Gauss公式得到
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-084.png)
+$$\begin{aligned}\iint_{\Sigma+\Sigma_1}x\,dy\,dz+y\,dz\,dx+(z^2-2z)\,dx\,dy&=\iiint_\Omega2z\,dv\quad(5分)\\&=\int_0^1 2z\,dz\iint_{x^2+y^2\le z^2}dx\,dy\quad(7分)\\&=\frac\pi2\quad(8分).\end{aligned}$$
 
 又
 
@@ -155,7 +160,7 @@ $$
 
 解：
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-088.png)
+（1）因为$\displaystyle\lim_{n\to\infty}\frac{2n+3}{(n+1)!}\cdot\frac{n!}{2n+1}=0$，所以收敛半径$R=+\infty$，即和函数的收敛域为$(-\infty,+\infty)$。（3分）
 
 $$
 (2)\text{设}s(x)=\sum_{n=1}^{\infty}\frac{2n+1}{n!}x^{2n},\text{利用}e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},\cdots \text{单独}2\text{分}
@@ -169,13 +174,20 @@ $$
 
 法二：
 
-![formula-object](assets/engineering-mathematical-analysis-2-017/image-091.png)
+
+
+由$s(x)=\displaystyle\sum_{n=1}^\infty\frac{2n+1}{n!}x^{2n}$，则
+$$\int_0^x s(x)\,dx=\sum_{n=1}^\infty\frac{x^{2n+1}}{n!}\quad(6分)$$
+$$=x\sum_{n=1}^\infty\frac{x^{2n}}{n!}=x(e^{x^2}-1)\quad(8分).$$
+两边求导，得到$s(x)=(2x^2+1)e^{x^2}-1$。（10分）
+
+
 
 <!-- question: engineering-mathematical-analysis-2-017-Q5 -->
 
 四、**证明题**（本题10分）
 
-6.      证明级数![formula-object](assets/engineering-mathematical-analysis-2-017/image-092.png)上一致收敛。
+6.      证明级数$\displaystyle\sum_{n=1}^\infty\frac{(-1)^n(1-e^{-nx})}{n^2+x^2}$ 在 $[0,+\infty)$上一致收敛。
 
 证明： 因为
 
@@ -183,7 +195,7 @@ $$
 \left|\frac{(-1)^n\left(1-e^{-nx}\right)}{n^2+x^2}\right|\leq\frac{1}{n^2},\forall x\in[0,+\infty),\cdots 6\text{分}
 $$
 
-级数![formula-object](assets/engineering-mathematical-analysis-2-017/image-094.png)上一致收敛。      10分
+级数$\displaystyle\sum_{n=1}^\infty\frac{(-1)^n(1-e^{-nx})}{n^2+x^2}$ 在 $[0,+\infty)$上一致收敛。      10分
 
 <!-- question: engineering-mathematical-analysis-2-017-Q6 -->
 

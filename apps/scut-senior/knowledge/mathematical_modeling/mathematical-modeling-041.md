@@ -12,54 +12,54 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/mathematical-modeling-041/image-001.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 1
 - 数学建模与实验
-![image](assets/mathematical-modeling-041/image-002.png)
-![image](assets/mathematical-modeling-041/image-003.png)
-![image](assets/mathematical-modeling-041/image-004.jpg)
-![image](assets/mathematical-modeling-041/image-005.png)
-![image](assets/mathematical-modeling-041/image-006.jpg)
-![image](assets/mathematical-modeling-041/image-007.png)
-![image](assets/mathematical-modeling-041/image-008.jpg)
+
+
+校园石刻：励学。
+
+
+
+
 - 差分方程模型
 
 <!-- slide: 2 -->
 
 ## 对变化进行建模
 
-![image](assets/mathematical-modeling-041/image-009.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 定义
 
 <!-- slide: 3 -->
 
 ## 对变化进行建模
 
-![image](assets/mathematical-modeling-041/image-010.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 例 1 (储蓄存单)
 - 考虑一开始价值为1000美元的储蓄存单在月利率为1%的条件下的累积价值，下面的数列表示该储蓄存单逐月的价值
-![image](assets/mathematical-modeling-041/image-011.png)
+$A=(1000,1010,1020.10,1030.30,\ldots)$
 - 分析存单价值的变化
 
 <!-- slide: 4 -->
 
 ## 对变化进行建模
 
-![image](assets/mathematical-modeling-041/image-012.jpg)
-![image](assets/mathematical-modeling-041/image-013.png)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
+$$\begin{aligned}\Delta a_0&=a_1-a_0=1010-1000=10\\\Delta a_1&=a_2-a_1=1020.10-1010=10.10\\\Delta a_2&=a_3-a_2=1030.30-1020.10=10.20\end{aligned}$$
 - 一阶差分结果如下：
 - 若n是月数，而an是n个月后储蓄存单的价值，那么每个月价值的变化（或利息增长）由第n个差分来表示：
-![image](assets/mathematical-modeling-041/image-014.png)
+$\Delta a_n=a_{n+1}-a_n=0.01a_n$
 - 该表达式也可以改写如下：
-![image](assets/mathematical-modeling-041/image-015.png)
+$a_{n+1}=a_n+0.01a_n$
 
 <!-- slide: 5 -->
 
 ## 对变化进行建模
 
-![image](assets/mathematical-modeling-041/image-016.jpg)
-![image](assets/mathematical-modeling-041/image-017.png)
-![image](assets/mathematical-modeling-041/image-018.png)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
+$$a_{n+1}=1.01a_n,\quad n=0,1,2,3,\ldots\\a_0=1000$$
+$\text{change}=\Delta a_n=a_{n+1}-a_n=f(\text{terms in the sequence, external terms})$
 - Dynamical systems（动力系统）能够描述从一个周期到下一个周期的变化。知道了该序列中的某一项就可以通过差分方程算出紧跟着它的下一项，但是不能直接算出任意特定项的值（如100个周期后的储蓄值），我们可以迭代这个序列到a100来得到该项的值。
 - 在大部分例子中，用数学方式描述变化不会像这里所说的那么精确，常常需要画出变化，观察模式，然后用数学描述变化，即，试图寻求函数
 
@@ -67,73 +67,206 @@ locator_type: slide
 
 ## 对变化进行建模
 
-![image](assets/mathematical-modeling-041/image-019.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 例2 (酵母培养物的增长)
 - 图中数据是从测量酵母培养物增长的实验收集来的，可以假设种群的变化和当前种群量的大小成比例
 - 请分析酵母增长的规律
-![image](assets/mathematical-modeling-041/image-020.png)
-![image](assets/mathematical-modeling-041/image-021.png)
+
+
+| Time in hours $n$ | Observed yeast biomass $p_n$ | Change in biomass $p_{n+1}-p_n$ |
+|---:|---:|---:|
+|0|9.6|8.7|
+|1|18.3|10.7|
+|2|29.0|18.2|
+|3|47.2|23.9|
+|4|71.1|48.0|
+|5|119.1|55.5|
+|6|174.6|82.7|
+|7|257.3| |
+
+Change in biomass vs. biomass：以 Biomass ($p_n$) 为横轴、Change in biomass ($\Delta p_n$) 为纵轴，散点为上述前7行；整体随生物量增加而上升。
+
+
+Growth of a yeast culture versus time in hours; data from R. Pearl, “The Growth of Population,” Quart. Rev. Biol. 2(1927): 532–548
 
 <!-- slide: 7 -->
 
 ## 对变化进行建模
 
-![image](assets/mathematical-modeling-041/image-022.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 上图假设酵母菌的增长是与当前值呈正比：
 - 估算该直线的斜率为k=0.5:
-![image](assets/mathematical-modeling-041/image-023.png)
-![image](assets/mathematical-modeling-041/image-024.png)
-![image](assets/mathematical-modeling-041/image-025.png)
-![image](assets/mathematical-modeling-041/image-026.png)
+That is, $\Delta p_n=(p_{n+1}-p_n)=kp_n$.
+$\Delta p_n=p_{n+1}-p_n=0.5p_n$
+$p_{n+1}=1.5p_n$
+
+
+| Time in hours $n$ | Observed yeast biomass $p_n$ | Change in biomass $p_{n+1}-p_n$ |
+|---:|---:|---:|
+|0|9.6|8.7|
+|1|18.3|10.7|
+|2|29.0|18.2|
+|3|47.2|23.9|
+|4|71.1|48.0|
+|5|119.1|55.5|
+|6|174.6|82.7|
+|7|257.3| |
+
+Change in biomass vs. biomass：以 Biomass ($p_n$) 为横轴、Change in biomass ($\Delta p_n$) 为纵轴，散点为上述前7行；整体随生物量增加而上升。
+
+
 - 种群量总是增长！！！
 
 <!-- slide: 8 -->
 
 ## 对变化进行建模
 
-![image](assets/mathematical-modeling-041/image-027.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 受限区域内（如某些资源只能支持最大限度的种群量而无法支持无限增长的种群量）酵母培养增长情况
-![image](assets/mathematical-modeling-041/image-028.png)
+
+
+| Time in hours $n$ | Yeast biomass $p_n$ | Change/hour $p_{n+1}-p_n$ |
+|---:|---:|---:|
+|0|9.6|8.7|
+|1|18.3|10.7|
+|2|29.0|18.2|
+|3|47.2|23.9|
+|4|71.1|48.0|
+|5|119.1|55.5|
+|6|174.6|82.7|
+|7|257.3|93.4|
+|8|350.7|90.3|
+|9|441.0|72.3|
+|10|513.3|46.4|
+|11|559.7|35.1|
+|12|594.8|34.6|
+|13|629.4|11.4|
+|14|640.8|10.3|
+|15|651.1|4.8|
+|16|655.9|3.7|
+|17|659.6|2.2|
+|18|661.8| |
+
+Growth in a yeast culture：散点图横轴 Time in hours ($n$)，纵轴 Yeast biomass ($p_n$)。上述数据呈 S 形并趋近约665。
+
+
 
 <!-- slide: 9 -->
 
 ## 对变化进行建模
 
-![image](assets/mathematical-modeling-041/image-029.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 从种群量对时间的图形看，种群量趋于一个极限值或容纳量.
 - 估计容纳量为665.
-![image](assets/mathematical-modeling-041/image-030.png)
+
+
+| Time in hours $n$ | Yeast biomass $p_n$ | Change/hour $p_{n+1}-p_n$ |
+|---:|---:|---:|
+|0|9.6|8.7|
+|1|18.3|10.7|
+|2|29.0|18.2|
+|3|47.2|23.9|
+|4|71.1|48.0|
+|5|119.1|55.5|
+|6|174.6|82.7|
+|7|257.3|93.4|
+|8|350.7|90.3|
+|9|441.0|72.3|
+|10|513.3|46.4|
+|11|559.7|35.1|
+|12|594.8|34.6|
+|13|629.4|11.4|
+|14|640.8|10.3|
+|15|651.1|4.8|
+|16|655.9|3.7|
+|17|659.6|2.2|
+|18|661.8| |
+
+Growth in a yeast culture：散点图横轴 Time in hours ($n$)，纵轴 Yeast biomass ($p_n$)。上述数据呈 S 形并趋近约665。
+
+
 - 基于容纳量，改进模型如下：
-![image](assets/mathematical-modeling-041/image-031.png)
+$\Delta p_n=p_{n+1}-p_n=k(665-p_n)p_n$
 - 注：当pn趋近665时，变化变得越来越小
 
 <!-- slide: 10 -->
 
 ## 对变化进行建模
 
-![image](assets/mathematical-modeling-041/image-032.jpg)
-![image](assets/mathematical-modeling-041/image-033.png)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
+$\Delta p_n=p_{n+1}-p_n=k(665-p_n)p_n$
 - 画出pn+1-pn对                  的图形.
-![image](assets/mathematical-modeling-041/image-034.png)
-![image](assets/mathematical-modeling-041/image-035.png)
-![image](assets/mathematical-modeling-041/image-036.png)
+
+
+| $p_{n+1}-p_n$ | $p_n(665-p_n)$ |
+|---:|---:|
+|8.7|6291.84|
+|10.7|11,834.61|
+|18.2|18,444.00|
+|23.9|29,160.16|
+|48.0|42,226.29|
+|55.5|65,016.69|
+|82.7|85,623.84|
+|93.4|104,901.21|
+|90.3|110,225.01|
+|72.3|98,784.00|
+|46.4|77,867.61|
+|35.1|58,936.41|
+|34.6|41,754.96|
+|11.4|22,406.64|
+|10.3|15,507.36|
+|4.8|9050.29|
+|3.7|5968.69|
+|2.2|3561.84|
+
+Growth constrained by resources：横轴 $p_n(665-p_n)$、纵轴 $p_{n+1}-p_n$。散点大致沿经过原点的上升直线分布；原图另有约 (110000,0) 的散点。
+
+
+$p_{n+1}-p_n=0.00082(665-p_n)p_n$
+$\Delta p_n=p_{n+1}-p_n=k(665-p_n)p_n$
 
 <!-- slide: 11 -->
 
 ## 对变化进行建模
 
-![image](assets/mathematical-modeling-041/image-037.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 上述方程是非线性，通常无法求，得用n来表示pn的公式解。
 - 但是可以通过迭代的方式给出p1, p2, …, pn。
-![image](assets/mathematical-modeling-041/image-038.png)
-![image](assets/mathematical-modeling-041/image-039.png)
+$p_{n+1}-p_n=0.00082(665-p_n)p_n$
+
+
+|Time in hours|Observation|Prediction|
+|---:|---:|---:|
+|0|9.6|9.6|
+|1|18.3|14.8|
+|2|29.0|22.6|
+|3|47.2|34.5|
+|4|71.1|52.4|
+|5|119.1|78.7|
+|6|174.6|116.6|
+|7|257.3|169.0|
+|8|350.7|237.8|
+|9|441.0|321.1|
+|10|513.3|411.6|
+|11|559.7|497.1|
+|12|594.8|565.6|
+|13|629.4|611.7|
+|14|640.8|638.4|
+|15|651.1|652.3|
+|16|655.9|659.1|
+|17|659.6|662.3|
+|18|661.8|663.8|
+
+Growth in a yeast culture：横轴 Time in hours ($n$)，纵轴 Yeast biomass ($p_n$)，实心圆为 Observations，空心圆为 Predictions；两组均为 S 形，预测起初低于观测，后期接近。
+
+
 
 <!-- slide: 12 -->
 
 ## 线性动力系统
 
-![image](assets/mathematical-modeling-041/image-040.jpg)
-![image](assets/mathematical-modeling-041/image-041.png)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
+$$\begin{aligned}a_1&=ra_0\\a_2&=ra_1=r(ra_0)=r^2a_0\\a_3&=ra_2=r(r^2a_0)=r^3a_0\\a_4&=ra_3=r(r^3a_0)=r^4a_0\end{aligned}$$
 - 线性动力系统：an+1=ran，其中r为任意非零常数
 - ak=rka0
 - 其中a0为给定的初值
@@ -142,8 +275,8 @@ locator_type: slide
 
 ## 线性动力系统
 
-![image](assets/mathematical-modeling-041/image-042.jpg)
-![image](assets/mathematical-modeling-041/image-043.png)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
+横轴 $n$、纵轴 $a_n$。三条水平方向离散序列：实心圆 $a_n=100$，空心圆 $a_n=50$，实心方块 $a_n=25$；从 $n=0$ 至 $12$ 均保持初值。
 - r = 1
 - an+1=ran（r为常数）时的长期行为
 - an+1=an
@@ -152,20 +285,70 @@ locator_type: slide
 
 ## 线性动力系统
 
-![image](assets/mathematical-modeling-041/image-044.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - an+1=ran（r为常数）时的长期行为
-![image](assets/mathematical-modeling-041/image-045.png)
+![image](../_visuals/1d4ed122ce08590c1ad169c1d74bd5fcefbc2e2cae6447c9d702923c2d7818a1.png)
+
+横轴 $n$（0–100），纵轴 $a_n$（约 −3000 至 3000）。离散序列在正负值之间交替振荡，幅度由约1000逐渐增大至约2700。
+
+
 - r为负数时
 
 <!-- slide: 15 -->
 
 ## 线性动力系统
 
-![image](assets/mathematical-modeling-041/image-046.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - an+1=ran（r为常数）时的长期行为
 - 0 < r < 1
-![image](assets/mathematical-modeling-041/image-047.png)
-![image](assets/mathematical-modeling-041/image-048.png)
+
+
+|n|$a_n$|
+|---:|---:|
+|0|0.5|
+|1|0.3450|
+|2|0.23805|
+|3|0.164255|
+|4|0.1133356|
+|5|0.078210157|
+|6|0.053959082|
+|7|0.037231766|
+|8|0.0256899187|
+|9|0.0177726044|
+|10|0.0122309703|
+|11|0.0084393695|
+|12|0.0058231649|
+|13|0.0040179838|
+|14|0.0027724088|
+|15|0.0019296209|
+
+折线图横轴 $n$，纵轴 $a_n$，正值随 $n$ 单调递减趋于0。
+
+
+
+
+|n|$a_n$|
+|---:|---:|
+|0|0.6|
+|1|−0.3|
+|2|0.15|
+|3|−0.075|
+|4|0.0375|
+|5|−0.01875|
+|6|0.009375|
+|7|−0.0046875|
+|8|0.00234375|
+|9|−0.00117188|
+|10|0.00058594|
+|11|−0.00029297|
+|12|0.00014648|
+|13|−7.3242E-05|
+|14|3.6621E-05|
+|15|−1.8311E-05|
+
+序列折线横轴 $n$，纵轴 $a_n$，正负交替，振幅衰减至0。
+
+
 - -1 < r < 0
 - 0附近振荡
 - 衰减至0
@@ -174,7 +357,7 @@ locator_type: slide
 
 ## 线性动力系统
 
-![image](assets/mathematical-modeling-041/image-049.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 线性动力系统：an+1=ran+b，其中r和b均为常数
 - 定义 当a0=a时，如果对所有的k=1, 2, …，均有ak=a，则将数a称为动力系统an+1=f(an)的平衡点或不动点，即ak=a是该动力系统的常数解。
 - 在了解诸如an+1=ran+b动力系统的长期行为时，上述平衡点是有作用的。
@@ -183,44 +366,90 @@ locator_type: slide
 
 ## 线性动力系统
 
-![image](assets/mathematical-modeling-041/image-050.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 例 3 (地高辛处方)
 - 地高辛用于治疗心脏病患者，存在问题：如何考虑地高辛在血液中的衰减问题以开出能使地高辛浓度保持在可接受水平上的剂量处方？
 - 假定开了每日0.1毫克的地高辛剂量处方，且知道在每个剂量周期末还剩留一半地高辛。则可以得出：
-![image](assets/mathematical-modeling-041/image-051.png)
+$a_{n+1}=0.5a_n+0.1$
 
 <!-- slide: 18 -->
 
 ## 线性动力系统
 
-![image](assets/mathematical-modeling-041/image-052.jpg)
-![image](assets/mathematical-modeling-041/image-053.png)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
+$a_{n+1}=0.5a_n+0.1$
 - 考虑三个不同的初始值或初始剂量
-![image](assets/mathematical-modeling-041/image-054.png)
-![image](assets/mathematical-modeling-041/image-055.png)
+A: $a_0=0.1$；B: $a_0=0.2$；C: $a_0=0.3$
+
+
+|n|A: $a_n$|B: $a_n$|C: $a_n$|
+|---:|---:|---:|---:|
+|0|0.1|0.2|0.3|
+|1|0.15|0.2|0.25|
+|2|0.175|0.2|0.225|
+|3|0.1875|0.2|0.2125|
+|4|0.19375|0.2|0.20625|
+|5|0.196875|0.2|0.203125|
+|6|0.1984375|0.2|0.2015625|
+|7|0.19921875|0.2|0.20078125|
+|8|0.19960938|0.2|0.20039063|
+|9|0.19980469|0.2|0.20019531|
+|10|0.19990234|0.2|0.20009766|
+|11|0.19995117|0.2|0.20004883|
+|12|0.19997559|0.2|0.20002441|
+|13|0.19998779|0.2|0.20001221|
+|14|0.1999939|0.2|0.2000061|
+|15|0.19999695|0.2|0.20000305|
+
+A（空心圆）从0.1向上趋近0.2，B（方块）恒为0.2，C（实心圆）从0.3向下趋近0.2。
+
+
 - 平衡点
 
 <!-- slide: 19 -->
 
 ## 线性动力系统
 
-![image](assets/mathematical-modeling-041/image-056.jpg)
-![image](assets/mathematical-modeling-041/image-057.png)
-![image](assets/mathematical-modeling-041/image-058.png)
-![image](assets/mathematical-modeling-041/image-059.png)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
+$a_{n+1}=1.01a_n-1000$
+A: $a_0=90,000$；B: $a_0=100,000$；C: $a_0=110,000$
+
+
+|n|A: $a_n$|B: $a_n$|C: $a_n$|
+|---:|---:|---:|---:|
+|0|90000|100000|110000|
+|1|89900|100000|110100|
+|2|89799|100000|110201|
+|3|89697|100000|110303|
+|4|89594|100000|110406|
+|5|89490|100000|110510|
+|6|89385|100000|110615|
+|7|89279|100000|110721|
+|8|89171|100000|110829|
+|9|89063|100000|110937|
+|10|88954|100000|111046|
+|11|88843|100000|111157|
+|12|88732|100000|111268|
+|13|88619|100000|111381|
+|14|88505|100000|111495|
+|15|88390|100000|111610|
+
+图示横轴 $n$ 标至100，纵轴 $a_n$ 标至140,000，A（实心方块）下降，B（空心方块）恒定于100,000，C（实心圆）上升。
+
+
 - 平衡点
 
 <!-- slide: 20 -->
 
 ## 线性动力系统
 
-![image](assets/mathematical-modeling-041/image-060.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 
 <!-- slide: 21 -->
 
 ## 线性动力系统
 
-![image](assets/mathematical-modeling-041/image-061.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 对于动力系统
 - an+1=ran+b,  b0
 - 1）若|r|<1，稳定平衡点
@@ -231,20 +460,24 @@ locator_type: slide
 
 ## 线性动力系统
 
-![image](assets/mathematical-modeling-041/image-062.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 
 <!-- slide: 23 -->
 
 ## 非线性动力系统
 
-![image](assets/mathematical-modeling-041/image-063.jpg)
-![image](assets/mathematical-modeling-041/image-064.png)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
+$p_{n+1}=p_n+0.00082(665-p_n)p_n$
 - 上述公式可重写为：
 - 其中
 - 测试：a0=0.1 以及不同的r取值:
-![image](assets/mathematical-modeling-041/image-065.png)
-![image](assets/mathematical-modeling-041/image-066.png)
-![image](assets/mathematical-modeling-041/image-067.png)
+$a_{n+1}=r(1-a_n)a_n$
+$a_n=0.0005306p_n$, and $r=1.546$.
+![image](../_visuals/2428fb3d6ae0440b9128039708ec3d82b308c004d98b80935d1b4ab356f40579.png)
+
+纵轴 Population，横轴 Stage $n$。a. $r=1.546$，阶段 0–100，Population 从约0.1快速上升并趋近0.35；b. $r=2.750$，阶段0–100，Population 初期振荡，最终趋近约0.64。
+
+
 - 趋近0.35
 - 0.65附近震荡
 
@@ -252,8 +485,17 @@ locator_type: slide
 
 ## 非线性动力系统
 
-![image](assets/mathematical-modeling-041/image-068.jpg)
-![image](assets/mathematical-modeling-041/image-069.png)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
+![image](../_visuals/e5aad64fe705414c7ae0ccacf0927138197561b9f22275701fb56133c5ca9984.png)
+
+横轴 Stage $n$，纵轴 Population。
+
+- c. $r=3.250$：0–100阶段，种群逐渐收敛至约0.5和0.8两个周期值。
+- d. $r=3.525$：0–200阶段，约0.37、0.51、0.82、0.88四条周期分支。
+- e. $r=3.555$：0–200阶段，多个离散周期分支。
+- f. $r=3.750$：0–200阶段，Population 散点在更宽范围内不规则变化。
+
+
 - 振荡趋于0.5、0.8
 - 四循环
 - 八循环
@@ -263,64 +505,181 @@ locator_type: slide
 
 ## 差分方程组
 
-![image](assets/mathematical-modeling-041/image-070.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 例: 斑点猫头鹰和隼
 - 一种斑点猫头鹰在其栖息地（该栖息地也支持隼的生存），假定在没有其他种群存在的情形下，每个单独的种群都可无限地增长，即，在一个时间区间里其种群量的变化与该时间区间开始时的种群量成正比。
 - On: 斑点猫头鹰在第n天结束时的种群量；Hn:与之竞争的隼的种群量。则：
 - 其中k1与k2 是增长率，都是正常数。
 - 第二个种群的存在是为了降低另一个种群的增长率，反之亦然。
-![image](assets/mathematical-modeling-041/image-071.png)
+$\Delta O_n=k_1 O_n$ and $\Delta H_n=k_2 H_n$.
 
 <!-- slide: 26 -->
 
 ## 差分方程组
 
-![image](assets/mathematical-modeling-041/image-072.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 假设增长率的减少与On与Hn的乘积成比例：
 - 对第n+1项表示的上述方程组为：
 - 假设k1 =0.2, k2 =0.3, k3 =0.001，k4 =0.002, 则
-![image](assets/mathematical-modeling-041/image-073.png)
-![image](assets/mathematical-modeling-041/image-074.png)
-![image](assets/mathematical-modeling-041/image-075.png)
+$$\begin{aligned}\Delta O_n&=k_1 O_n-k_3 O_n H_n\\\Delta H_n&=k_2 H_n-k_4 O_n H_n\end{aligned}$$
+$$\begin{aligned}O_{n+1}&=1.2 O_n-0.001 O_n H_n\\H_{n+1}&=1.3 H_n-0.002 O_n H_n\end{aligned}$$
+$$\begin{aligned}O_{n+1}&=(1+k_1)O_n-k_3 O_n H_n\\H_{n+1}&=(1+k_2)H_n-k_4 O_n H_n\end{aligned}$$
 
 <!-- slide: 27 -->
 
 ## 差分方程组
 
-![image](assets/mathematical-modeling-041/image-076.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 根据平衡点定义：
 - 代入方程：
-![image](assets/mathematical-modeling-041/image-077.png)
+纵轴 Population，横轴 Number of days。Hawk population（实心点）在所有绘制日期等于200；Owl population（空心点）在所有绘制日期等于150。两组均为水平点列。
 - (O = 0, H = 0)
 - (O = 150, H = 200)
-![image](assets/mathematical-modeling-041/image-078.png)
-![image](assets/mathematical-modeling-041/image-079.png)
-![image](assets/mathematical-modeling-041/image-080.png)
-![image](assets/mathematical-modeling-041/image-081.png)
+$O=O_{n+1}=O_n$ and $T=T_{n+1}=T_n$.
+$H=H_{n+1}=H_n$
+$$\begin{aligned}O&=1.2O-0.001OH\\H&=1.3H-0.002OH\end{aligned}$$
+$$\begin{aligned}0&=0.2O-0.001OH=O(0.2-0.001H)\\0&=0.3H-0.002OH=H(0.3-0.002O)\end{aligned}$$
 
 <!-- slide: 28 -->
 
 ## 差分方程组
 
-![image](assets/mathematical-modeling-041/image-082.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 敏感性分析：假设栖息地放置了350头猫头鹰和隼
-![image](assets/mathematical-modeling-041/image-083.png)
+
+
+a. Case 1
+
+|n|Owls|Hawks|
+|---:|---:|---:|
+|1|151|199|
+|2|151.151|198.602|
+|3|151.3623|198.1448|
+|4|151.6431|197.6049|
+|5|152.0063|196.9556|
+|6|152.4691|196.1653|
+|7|153.0538|195.1966|
+|8|153.7889|194.0044|
+|9|154.711|192.5343|
+|10|155.866|190.7202|
+|11|157.3124|188.4827|
+|12|159.1242|185.7261|
+|13|161.3956|182.3369|
+|14|164.2463|178.1812|
+|15|167.83|173.1044|
+|16|172.3438|166.9315|
+|17|178.043|159.4717|
+|18|185.2588|150.5276|
+|19|194.424|139.9128|
+|20|206.1064|127.4818|
+|21|221.0528|113.1767|
+|22|240.2454|97.09366|
+|23|264.9681|79.56915|
+|24|296.8785|61.27332|
+|25|338.0634|43.27385|
+|26|391.0468|26.99739|
+|27|458.6989|13.98212|
+|28|544.0252|5.349589|
+|29|649.9199|1.133844|
+|30|779.1669|0.000182|
+
+图横轴 Days（0–30），纵轴 Birds（0、200、400、600、800）。实心点 Owls，空心点 Hawks。Owls 后期迅速增长，Hawks 后期趋近0。
+
+
 - 1）如果151头为猫头鹰，猫头鹰将无限增长，而隼会消失
 
 <!-- slide: 29 -->
 
 ## 差分方程组
 
-![image](assets/mathematical-modeling-041/image-084.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 敏感性分析：假设栖息地放置了350头猫头鹰和隼
-![image](assets/mathematical-modeling-041/image-085.png)
+
+
+b. Case 2
+
+|n|Owls|Hawks|
+|---:|---:|---:|
+|1|149|201|
+|2|148.851|201.402|
+|3|148.6423|201.8648|
+|4|148.3651|202.413|
+|5|148.0071|203.0748|
+|6|147.552|203.8842|
+|7|146.9789|204.8824|
+|8|146.2613|206.1204|
+|9|145.3661|207.6616|
+|10|144.2524|209.5862|
+|11|142.8696|211.9954|
+|12|141.1558|215.0186|
+|13|139.0358|218.822|
+|14|136.4189|223.6204|
+|15|133.1966|229.6944|
+|16|129.2414|237.4137|
+|17|124.406|247.2705|
+|18|118.5253|259.9277|
+|19|111.4223|276.29|
+|20|102.9219|297.6073|
+|21|92.87598|325.6289|
+|22|81.20808|362.8313|
+|23|67.98486|412.751|
+|24|53.52101|480.4547|
+|25|38.51079|573.1623|
+|26|24.14002|700.9651|
+|27|12.04671|877.412|
+|28|3.886124|1119.496|
+|29|0.31285|1446.643|
+|30|-0.07716|1879.731|
+
+图横轴 Days，纵轴 Birds（−500、0、500、1000、1500、2000）。实心点 Owls，空心点 Hawks。Hawks 后期迅速增长，Owls 后期趋近0。
+
+
 - 2）如果149头为猫头鹰，隼将无限增长，而猫头鹰将会消失
 
 <!-- slide: 30 -->
 
 ## 差分方程组
 
-![image](assets/mathematical-modeling-041/image-086.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 敏感性分析：假设栖息地放置了350头猫头鹰和隼
-![image](assets/mathematical-modeling-041/image-087.png)
+
+
+b. Case 2
+
+|n|Owls|Hawks|
+|---:|---:|---:|
+|1|149|201|
+|2|148.851|201.402|
+|3|148.6423|201.8648|
+|4|148.3651|202.413|
+|5|148.0071|203.0748|
+|6|147.552|203.8842|
+|7|146.9789|204.8824|
+|8|146.2613|206.1204|
+|9|145.3661|207.6616|
+|10|144.2524|209.5862|
+|11|142.8696|211.9954|
+|12|141.1558|215.0186|
+|13|139.0358|218.822|
+|14|136.4189|223.6204|
+|15|133.1966|229.6944|
+|16|129.2414|237.4137|
+|17|124.406|247.2705|
+|18|118.5253|259.9277|
+|19|111.4223|276.29|
+|20|102.9219|297.6073|
+|21|92.87598|325.6289|
+|22|81.20808|362.8313|
+|23|67.98486|412.751|
+|24|53.52101|480.4547|
+|25|38.51079|573.1623|
+|26|24.14002|700.9651|
+|27|12.04671|877.412|
+|28|3.886124|1119.496|
+|29|0.31285|1446.643|
+|30|-0.07716|1879.731|
+
+图横轴 Days，纵轴 Birds（−500、0、500、1000、1500、2000）。实心点 Owls，空心点 Hawks。Hawks 后期迅速增长，Owls 后期趋近0。
+
+
 - 2）如果149头为猫头鹰，隼将无限增长，而猫头鹰将会消失

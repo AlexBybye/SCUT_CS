@@ -35,7 +35,14 @@ locator_type: none
 
 1. W  model
 
-![image](assets/software-testing-027/image-001.png)
+
+
+3.2 W模型
+开发流程：需求分析→概要设计→详细设计→编码→集成→确认→交付。
+相应测试流程：需求测试→功能测试→设计测试→单元测试→集成测试→确认测试→系统测试。
+中国软件评测中心。
+
+
 
 <!-- question: software-testing-027-Q2 -->
 
@@ -60,7 +67,20 @@ TDD测试驱动开发的基本思想就是在开发功能代码之前，先编�
 - **Answer the** **following** **questions briefly** **in your own words(32 points)**
   - Briefly describe  JUnit  framework through drawing its structure graph?  （**6** **points**）
 
-![image](assets/software-testing-027/image-002.png)
+
+
+JUnit框架 UML 图：
+|类型|属性/方法|设计模式标注|
+|---|---|---|
+|Test|run(TestResult)|Composite:Component|
+|TestCase|run(TestResult), runTest(), setUp(), tearDown(); fName|Command, Template Method, Composite:Leaf, Pluggable Selector|
+|TestSuite|run(TestResult), addTest(Test)|Composite|
+|TestResult||Collecting Parameter|
+|未命名子类|runTest()|Adapter (Class)|
+
+TestCase 与 TestSuite 实现 Test；TestSuite 聚合 Test（fTests）；TestCase 关联 TestResult；未命名子类继承 TestCase。
+
+
   - Briefly describe  the bug management process？（**6 points**）
   - What the software  maintenance  and the process of Software Configuration Management.  （**8 points**）
 
@@ -139,7 +159,17 @@ c>0 ,a<0; c>0 ,a>=0; c<=0 , a<0; c<=0 , a>=0;
 
 1. **(25 points=15points+10points)**
 
-![image](assets/software-testing-027/image-003.jpeg)
+
+
+所在地：中国大陆（下拉）
+手机号码：0086 请输入您的手机号码；提示：请输入手机号码
+没有手机？用邮箱注册
+设置密码：[输入框]；提示：请输入密码
+昵称：[输入框]；提示：请输入昵称
+激活码：[免费获取短信激活码] [输入框]
+[立即注册]
+
+
 
 <!-- question: software-testing-027-Q6 -->
 

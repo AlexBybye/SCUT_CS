@@ -24,7 +24,7 @@ locator_type: slide
 <!-- slide: 2 -->
 
 - 6.5 聚类
-![image](assets/artificial-intelligence-intro-019/image-001.png)
+
 
 <!-- slide: 3 -->
 
@@ -186,8 +186,35 @@ locator_type: slide
 - 3
 - 4
 - 5
-![image](assets/artificial-intelligence-intro-019/image-002.png)
-![image](assets/artificial-intelligence-intro-019/image-003.jpg)
+
+
+层次聚类树状图（dendrogram），叶节点从左到右为 3、6、2、5、4、1，纵轴刻度 0、0.05、0.10、0.15、0.20。
+
+| 合并 | 高度（按图上刻度约读） |
+|---|---:|
+| 3 与 6 | 0.11 |
+| 2 与 5 | 0.14 |
+| {3,6} 与 {2,5} | 约 0.148（略低于0.15） |
+| {2,3,5,6} 与 4 | 约 0.151（略高于0.15） |
+| {2,3,4,5,6} 与 1 | 约 0.22 |
+
+合并层级可写为 $((((3,6),(2,5)),4),1)$。
+
+
+
+
+Euclidean distance matrix for 6 points.
+
+| | p1 | p2 | p3 | p4 | p5 | p6 |
+|---|---:|---:|---:|---:|---:|---:|
+| p1 | 0.00 | 0.24 | 0.22 | 0.37 | 0.34 | 0.23 |
+| p2 | 0.24 | 0.00 | 0.15 | 0.20 | 0.14 | 0.25 |
+| p3 | 0.22 | 0.15 | 0.00 | 0.15 | 0.28 | 0.11 |
+| p4 | 0.37 | 0.20 | 0.15 | 0.00 | 0.29 | 0.22 |
+| p5 | 0.34 | 0.14 | 0.28 | 0.29 | 0.00 | 0.39 |
+| p6 | 0.23 | 0.25 | 0.11 | 0.22 | 0.39 | 0.00 |
+
+
 - Dist({3,6},{2,5}) = min(dist(3,2), dist(6,2), dist(3,5), dist(6,5))
 - = min(0.15,0.25,0.28,0.39)
 - = 0.15
@@ -376,8 +403,16 @@ locator_type: slide
 
 ## K-means的局限性: 簇大小悬殊时
 
-![image](assets/artificial-intelligence-intro-019/image-004.png)
-![image](assets/artificial-intelligence-intro-019/image-005.png)
+![image](../_visuals/5a6e8ccc565cfa5b3a2b4f56d6b6f6b7b9732457c44340af7e3c4a03e9a9b7be.png)
+
+三类二维散点原始分布：左侧蓝色空心方块（约 x=-4），中间红色空心圆（密度较高、纵向跨度大，约 x=-2 至 2、y=-2 至2.5），右侧绿色倒三角（约 x=3 至4.5）。各簇大小/分布差异明显，保留原图区分实际点形与分布。
+
+
+![image](../_visuals/4d787c08f6e77c6acfdbd4f4cc1e59ff44ba79440b555b10af64e13484a38eef.png)
+
+同一平面散点中以方块、圆、倒三角保留原点形，颜色展示聚类划分：左侧方块及中部左上许多圆呈绿色，中部下方圆呈红色，右侧倒三角及中部右方一部分圆呈蓝色。三个黑色十字分别大致位于 (-2,0.65)、(-0.2,-1.15)、(2.4,0.4)，示意各簇中心。保留原图供比较原始类别与算法划分。
+
+
 - 原始数据点
 - K-means3个簇
 
@@ -385,8 +420,16 @@ locator_type: slide
 
 ## K-means的局限性: 簇密度悬殊时
 
-![image](assets/artificial-intelligence-intro-019/image-006.png)
-![image](assets/artificial-intelligence-intro-019/image-007.png)
+![image](../_visuals/5ca5959cf7b6e0208ec6e2d138c7e0c92d8f73509d50abeb613d9795a7fe1f88.png)
+
+二维散点分布：左侧红色空心圆形成宽广稀疏的点群（约 x=-2.5 至 3,y=-2.8 至2.9）；右上蓝色方块相对密集（约 x=5 至7,y=0.4 至2.3）；右下绿色倒三角同样密集（约 x=5 至7,y=-2.3 至-0.4）。保留原图以表达各簇形状、分布与密度。
+
+
+![image](../_visuals/bb353ae67445339f2c4fee5b03703f9ccf5f71b610974e1f4298644eb700a2f8.png)
+
+图中左侧原圆点群被分为绿色和蓝色两部分，右上方块簇及右下倒三角簇被同着红色。三个黑色十字约位于 (-1,0.4)、(1.2,-0.4)、(6,0)。保留图像比较真实分组、点的形状和聚类颜色的对应关系。
+
+
 - 原始数据点
 - K-means3个簇
 
@@ -394,8 +437,16 @@ locator_type: slide
 
 ## K-means的局限性: 非球形簇
 
-![image](assets/artificial-intelligence-intro-019/image-008.png)
-![image](assets/artificial-intelligence-intro-019/image-009.png)
+![image](../_visuals/db1018645f2b981feed6f72d7f9581706d4b43eba13232e9e47aa8406bcfa132.png)
+
+二维散点图显示两个交错的 C 形/月牙状簇：红色空心圆由左上向左弯曲再至下方，蓝色空心方块位于右上、右侧并向中间下方弯曲；两簇非凸、形状弯曲但彼此分离。横轴约 −15 至 15，纵轴约 −10 至18，保留原图说明非球状数据的聚类难点。
+
+
+![image](../_visuals/551c3a08d4b3ccf509e46e7d190d7faf9aff4a5efd4cc2346ccbbff184cfb1f3.png)
+
+K-means 的局限性：非球形簇。二维散点图，横轴 x、纵轴 y；点用空心圆和空心方块表示两个弯曲、相嵌的非球形形态，而 K-means 的两个颜色分簇（上部蓝色、下部红色）各包含了部分不同形状的样本，未能沿原有弧形正确分开。
+
+
 - 原始数据点
 - K-means2个簇
 
@@ -458,7 +509,7 @@ locator_type: slide
 
 ## DBSCAN算法
 
-![image](assets/artificial-intelligence-intro-019/image-010.png)
+DBSCAN 三类点的邻域示意：Eps = 1，MinPts = 4。图中三个紫色叉号分别标记 Noise Point（噪音点，上部）、Border Point（边界点，左下）、Core Point（核心点，右下）；以各点为中心画出半径 Eps 的虚线圆。核心点的邻域含足够多的蓝色样本点，左下边界点的邻域较稀疏但它处在核心点邻域内，上部噪音点周围孤立，亦不在标出的核心点邻域内。
 - 核心点
   - 核心点的Eps邻域中的数
   - 据点数目大于MinPts
@@ -499,8 +550,16 @@ locator_type: slide
 
 ## DBSCAN算法的优点
 
-![image](assets/artificial-intelligence-intro-019/image-011.png)
-![image](assets/artificial-intelligence-intro-019/image-012.png)
+![image](../_visuals/6fdcda9634acce67f0a9eeb7fa72e16cb1f349270a3ec95e6babab7027d4aab3.png)
+
+DBSCAN原始数据点示意：全部蓝色样本构成多个相邻但不同几何形状的高密度带状、弯曲区域，且周围存在稀疏散点噪声。
+
+
+![image](../_visuals/c5babd45e4d13cd92b4413c47823ef38ea518029f8e4f84ef6f2eae38e6a8b87.png)
+
+DBSCAN处理后簇集合：原始样本被划分为多个不同形状及大小的彩色簇，包括深红、蓝、橙红、浅绿、黄色、青色区域；外围及簇间保留部分深蓝色散点作为噪音，体现抗噪和发现任意形状簇的能力。
+
+
 - 抗噪
 - 可以处理不同形状和大小的簇
 - 原始数据点
@@ -511,7 +570,7 @@ locator_type: slide
 ## DBSCAN算法的局限性
 
 - 原始数据点
-![image](assets/artificial-intelligence-intro-019/image-013.png)
+DBSCAN 的局限性示意：左侧为一个较高而稀疏的绿色菱形点椭圆簇，中间为一个较小且点密集的红色方块椭圆簇，右侧为一个较大且密度不均的黄色三角形点椭圆簇，其中又有三个用小黑色椭圆圈出的高密度区域（右上、右中、右下）。当簇密度悬殊时，单一密度阈值难以兼顾所有区域。
 - (MinPts=4, Eps=9.75).
 - (MinPts=4, Eps=9.92)
 - 簇的密度不同

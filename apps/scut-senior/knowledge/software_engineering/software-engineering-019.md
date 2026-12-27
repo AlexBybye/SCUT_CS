@@ -228,7 +228,22 @@ locator_type: slide
 
 - 培训系统可以给用户呈现实际皮卡地里系统的屏幕
 - 可以增加培训软件来使用户理解每个系统的本质和目的
-![image](assets/software-engineering-019/image-001.jpg)
+
+
+## Thirty-second Spot Rates
+Rates effective 1 January 1998
+
+|SEGMENT Mon.-Fri.|Fixed|Broad|ROD|ROW|
+|---|---:|---:|---:|---:|
+|Up to 1630|$1500|$1000|$800|$500|
+|1630-1759|$2500|$2300|$2000|$1200|
+|1800-129|$7500|$5000|$4000|$3500|
+|2230-2400|$6500|$6000|$5500|$4000|
+
+Buttons: Select rate / Change rate / Customer list / Change segment / HELP.
+Navigation: Previous screen (left arrow), Next Screen (right arrow).
+
+
 
 <!-- slide: 24 -->
 

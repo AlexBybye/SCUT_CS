@@ -246,7 +246,7 @@ E
 《操作系统》试卷
 第4 页共7 页
 
-![image](assets/operating-systems-018/image-001.jpeg)
+Job entry → Quantum = 3 → Qouput1；未完成下移至 Quantum = 4 → Qouput2；仍未完成下移至 Shortest-Job First → Qouput3。（Qouput 为图中原拼写）
 
 <!-- page: 5 -->
 
@@ -273,7 +273,15 @@ Solution:
 《操作系统》试卷
 第5 页共7 页
 
-![image](assets/operating-systems-018/image-002.jpeg)
+
+
+调度时间片（每格一个时间单位）：AAA BBB CCC DDD EE AAAA BBBB C DDDDD BB。
+A enters Q2：第3格后；B enters Q2：第6格后；C enters Q2：第9格后；D enters Q2：第12格后；B enters Q3 (B=2)：第二段BBBB后；D enters Q3 (D=1)：第二段D的第4格后。
+B in：第2格后；C in：第5格后；D in：第7格后；E in：第8格后。
+Turnaround Time：
+A=18；B=28；C=18；D=21；E=6。Average=91/5=18.2。
+
+
 
 <!-- page: 6 -->
 
@@ -309,7 +317,14 @@ Size of page table = 232 * 32 bits = 234 bytes
 《操作系统》试卷
 第6 页共7 页
 
-![image](assets/operating-systems-018/image-003.jpeg)
+
+
+资源分配图：
+- 资源A（2个实例）：一个分配给P3，一个分配给P2；P1请求A。
+- 资源B（3个实例）：两个分配给P3，一个分配给P1；P2请求B。
+- 资源C（3个实例）：一个分配给P3，一个分配给P1，中间一个未分配。
+
+
 
 <!-- page: 7 -->
 
@@ -349,8 +364,19 @@ Adding these up, we get a maximum file size of 262,664 blocks, which is about 0.
 
 <!-- page: 8 -->
 
-![image](assets/operating-systems-018/image-004.png)
+
 
 <!-- page: 9 -->
 
-![image](assets/operating-systems-018/image-005.jpeg)
+
+
+华工包打听 资料声明
+
+关于资料：来源：由同学投稿，包打听有偿收集、整理。分享：资料无偿分享给同学使用。
+注意事项：资料不保证100%正确，仅供参考，切勿依赖；资料如有错误，请反馈给包打听微信；未经授权不能转作他用。
+
+华工新生答疑、校园指引、入学考试、感情树洞、华工黑市群、学习群、闲置群、校园资讯、校内通知、吃喝玩乐、兼职、家教、大学学车、考研、留学四六级（星球包）等一站式服务。最全能校园服务平台，校园大小事皆可打听。
+微信号——即时互动，丰富社群，校园生活资讯。公众号——学习资料、校园百事、学校通知。包星球——吃喝玩乐、兼职考研留学信息，应有尽有。QQ号——空间动态，百事打听！
+图中时间线标注2017、2018、2019、2020、2022；渠道包括卫星站、包打听、包打听QQ、包打听公众号、SCUT包打听、星球包、包子妹妹。二维码为宣传渠道，不含课程试题或公式。
+
+

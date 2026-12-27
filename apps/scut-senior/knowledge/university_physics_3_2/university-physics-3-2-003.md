@@ -60,7 +60,7 @@ $F=\frac {{q}_{0}\lambda l} {4{\pi \varepsilon }_{0}d\left ( {d+l}\right )}$    
 
 解法2：选杆的右端为坐标原点，*x*轴沿杆的方向指向左。在*x*处取一电荷元**d*x*，它在点电荷所在处产生场强为：
 
-![formula-object](assets/university-physics-3-2-003/image-005.png)         4分
+$$\mathrm dE=\frac{\lambda\mathrm dx}{4\pi\varepsilon_0(d+l-x)^2}$$         4分
 
 整个杆上电荷在该点的场强为：
 

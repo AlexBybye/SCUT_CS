@@ -600,7 +600,17 @@ locator_type: slide
   - T→*FT | 
   - F→(E) | i
 - 输入串为i1*i2+i3，利用分析表进行预测分析
-![image](assets/compiler-principles-001/image-001.png)
+
+
+|非终结符|i|+|*|(|)|#|
+|---|---|---|---|---|---|---|
+|E|E→TE′|||E→TE′|||
+|E′||E′→+TE′|||E′→ε|E′→ε|
+|T|T→FT′|||T→FT′|||
+|T′||T′→ε|T′→*FT′||T′→ε|T′→ε|
+|F|F→i|||F→(E)|||
+
+
 
 <!-- slide: 38 -->
 
@@ -610,7 +620,17 @@ locator_type: slide
 - 1			#ET		i1*i2+i3#   E→TE
 - 2			#ETF	i1*i2+i3#   T→FT
 - 3			#ETi	i1*i2+i3# 	 F→i
-![image](assets/compiler-principles-001/image-002.png)
+
+
+|非终结符|i|+|*|(|)|#|
+|---|---|---|---|---|---|---|
+|E|E→TE′|||E→TE′|||
+|E′||E′→+TE′|||E′→ε|E′→ε|
+|T|T→FT′|||T→FT′|||
+|T′||T′→ε|T′→*FT′||T′→ε|T′→ε|
+|F|F→i|||F→(E)|||
+
+
 
 <!-- slide: 39 -->
 
@@ -621,7 +641,17 @@ locator_type: slide
 - 5			#ETF*	*i2+i3#	   T→*FT
 - 6			#ETF       i2+i3#　　匹配*
 - 7			#ETi	i2+i3#         F→i
-![image](assets/compiler-principles-001/image-003.png)
+
+
+|非终结符|i|+|*|(|)|#|
+|---|---|---|---|---|---|---|
+|E|E→TE′|||E→TE′|||
+|E′||E′→+TE′|||E′→ε|E′→ε|
+|T|T→FT′|||T→FT′|||
+|T′||T′→ε|T′→*FT′||T′→ε|T′→ε|
+|F|F→i|||F→(E)|||
+
+
 
 <!-- slide: 40 -->
 
@@ -632,7 +662,17 @@ locator_type: slide
 - 9			#E		+i3#		   T→
 - 10			#ET+	+i3#		   E→+TE
 - 11			#ET		i3#.            匹配+
-![image](assets/compiler-principles-001/image-004.png)
+
+
+|非终结符|i|+|*|(|)|#|
+|---|---|---|---|---|---|---|
+|E|E→TE′|||E→TE′|||
+|E′||E′→+TE′|||E′→ε|E′→ε|
+|T|T→FT′|||T→FT′|||
+|T′||T′→ε|T′→*FT′||T′→ε|T′→ε|
+|F|F→i|||F→(E)|||
+
+
 
 <!-- slide: 41 -->
 
@@ -644,7 +684,17 @@ locator_type: slide
 - 14			#ET	#.             匹配i3
 - 15			#E		#          	 T→
 - 16			#		#          	 E→
-![image](assets/compiler-principles-001/image-005.png)
+
+
+|非终结符|i|+|*|(|)|#|
+|---|---|---|---|---|---|---|
+|E|E→TE′|||E→TE′|||
+|E′||E′→+TE′|||E′→ε|E′→ε|
+|T|T→FT′|||T→FT′|||
+|T′||T′→ε|T′→*FT′||T′→ε|T′→ε|
+|F|F→i|||F→(E)|||
+
+
 
 <!-- slide: 42 -->
 
@@ -780,7 +830,28 @@ locator_type: slide
 ## 确定化
 
 - *
-![image](assets/compiler-principles-001/image-006.png)
+
+
+项目集（中心点记为 ·）：
+- 0: S′→·S；S→·AS；S→·b；A→·SA；A→·a
+- 1: A→a·
+- 2: S→b·
+- 3: S′→S·；A→S·A；A→·SA；A→·a；S→·AS；S→·b
+- 4: S→A·S；S→·AS；S→·b；A→·SA；A→·a
+- 5: A→S·A；S→·AS；S→·b；A→·SA；A→·a
+- 6: A→SA·；S→A·S；S→·AS；S→·b；A→·SA；A→·a
+- 7: S→AS·；A→S·A；S→·AS；S→·b；A→·SA；A→·a
+
+|状态|a|b|S|A|
+|---|---|---|---|---|
+|0|1|2|3|4|
+|3|1|2|5|6|
+|4|1|2|7|4|
+|5|1|2|5|6|
+|6|1|2|7|4|
+|7|1|2|5|6|
+
+
 
 <!-- slide: 52 -->
 
@@ -964,7 +1035,20 @@ locator_type: slide
 
 ## if A<D or A>C then A:=A+1                                else  A :=1;
 
-![image](assets/compiler-principles-001/image-007.jpg)
+
+
+|序号|原四元式|图中回填或批注|
+|---|---|---|
+|100|(j<,A,D,0)|真链回填→(j<,A,D,104)|
+|101|(jump,-,-,0)|直接确定→(jump,-,-,102)|
+|102|(j<,A,C,0)|串真链，随后真链回填→(j<,A,C,104)|
+|103|(jump,-,-,0)|假链回填→(jump,-,-,106)|
+|104|(+,A,2,t1)||
+|105|(=,t1,-,A)||
+|106|(jump,-,-,0)|真出口跳转至假出口（图中手写批注）|
+|107|(=,1,-,A)||
+
+
 
 <!-- slide: 68 -->
 
@@ -981,7 +1065,21 @@ locator_type: slide
 
 <!-- slide: 70 -->
 
-![image](assets/compiler-principles-001/image-008.jpg)
+
+
+|序号|原四元式|回填结果|
+|---|---|---|
+|100|(j<,A,C,0)|(j<,A,C,102)|
+|101|(jump,-,-,0)||
+|102|(j<,B,C,0)|(j<,B,C,104)（末项有改写痕迹）|
+|103|(jump,-,-,0)|(jump,-,-,101)，假链|
+|104|(j=,A,'1',0)|(j=,A,'1',106)|
+|105|(jump,-,-,0)|(jump,-,-,100)，回填|
+|106|（+,C,'1',T1）||
+|107|（:=,T1,-,C）||
+|108|（jump,-,-,100）||
+
+
 - 直接确定
 - 直接确定
 - 直接确定

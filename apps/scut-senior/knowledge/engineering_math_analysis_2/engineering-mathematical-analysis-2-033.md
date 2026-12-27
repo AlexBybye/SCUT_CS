@@ -10,7 +10,7 @@ locator_type: none
 
 # 2018级工科数学分析（二）B附解答
 
-![image](assets/engineering-mathematical-analysis-2-033/image-001.png)**诚信应考，考试作弊将带来严重后果！**
+姓名________ 学号□□□□□□□□□□□□ 学院________ 专业班级________ 座位号________。密封线内不答题。密封线。**诚信应考，考试作弊将带来严重后果！**
 
 **华南理工大学本科生期末考试**
 
@@ -36,7 +36,7 @@ locator_type: none
 1. 设函数$u(x,y,z)=\sqrt{x^{2}+y^{2}+z^{2}}$,  则$div(gradu)=$$\frac{2}{\sqrt{x^{2}+y^{2}+z^{2}}}$；
 1. 交换积分次序，则$\int_0^2dy\int_{y^2}^4f(x,y)dx=$$\int_{0}^{4}dx\int_{0}^{\sqrt{x}}f(x,y)dy$；
 1. 设曲线$L:\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1$，取顺时针方向，则$\int_L(x-y)dx+(x+y)dy=$$-2\pi ab$；
-1. 若级数$\sum_{n=1}^\infty\frac{(-1)^n(n+2)}{n^p}$条件收敛，则常数$p$的取值范围为![formula-object](assets/engineering-mathematical-analysis-2-033/image-012.png)；
+1. 若级数$\sum_{n=1}^\infty\frac{(-1)^n(n+2)}{n^p}$条件收敛，则常数$p$的取值范围为$(1,2]$；
 1. 设$f(x)=\begin{cases}-1,&-1<x\leq0\\x^2+2,&0<x\leq1\end{cases}$，设$S(x)$为$f(x)$的展成以$2$为周期的傅里叶（Fourier）级数的和函数，则$S(0)=$$\frac{1}{2}$.
 
 **二、计算题**（每小题9分，共36分）**.**

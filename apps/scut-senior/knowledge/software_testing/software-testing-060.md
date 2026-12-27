@@ -415,11 +415,25 @@ Microsoft STRIDE 是常用的威胁分类方法。
 
 ## Briefly describe JUnit framework through drawing its structure graph? （**6** **points**）
 
-![img](assets/software-testing-060/remote-23.png)
+
+
+Classes and relationships:
+- Test: run(TestResult); Composite: Component.
+- TestCase: run(TestResult), runTest(), setUp(), tearDown(), fName. Patterns: Command, Template Method, Composite: Leaf, Pluggable Selector.
+- TestSuite: run(TestResult), addTest(Test). Composite; fTests aggregates Test (open diamond at TestSuite).
+- TestResult: Collecting Parameter. Association with TestCase.
+- TestCase, TestSuite realize Test (dashed line, open triangle). Unnamed subclass with runTest() inherits TestCase; Adapter (Class).
+
+
 
 ## Briefly describe the bug management process？
 
-![img](assets/software-testing-060/remote-24.png)
+
+
+Bug处理流程：测试 → 发现 → Bug审查。Bug审查可进入打开、设计或需求需要修改、延期、关闭。
+打开 → 是否清晰可再现？否→测试，是→修复。修复→测试。设计或需求需要修改→测试。另有测试通过上侧外部路径直接至关闭。原透明PNG白底合成后确认箭头。
+
+
 
 ## Please describe how to finish Unit Testing? 
 

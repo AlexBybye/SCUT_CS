@@ -107,9 +107,9 @@ x2+y2−1 .
 2024/3/1
 5 / 30
 
-![image](assets/engineering-mathematical-analysis-2-004/image-001.png)
+无界闭区域：第一、第三象限的斜线阴影区域，含相应坐标轴边界，在原点O处相接；可表示为$\{(x,y):xy\ge0\}$。
 
-![image](assets/engineering-mathematical-analysis-2-004/image-002.png)
+有界半开半闭区域：取右侧实线圆内部及其边界，去掉与左侧红色虚线圆相交的部分及该虚线边界；所得月牙形区域为阴影部分，图中右圆半径标1。
 
 <!-- page: 6 -->
 
@@ -135,7 +135,7 @@ R2 −x2 −y2 的图形是以原点为中心, R为半径的上半球面.
 2024/3/1
 6 / 30
 
-![image](assets/engineering-mathematical-analysis-2-004/image-003.png)
+曲面$z=f(x,y)$位于其定义域D上方。定义域D中点$P=(x,y)$在曲面上对应点$M=(x,y,f(x,y))$，两者沿铅直方向投影对应。
 
 <!-- page: 7 -->
 
@@ -190,7 +190,7 @@ f (x, y).
 2024/3/1
 8 / 30
 
-![image](assets/engineering-mathematical-analysis-2-004/image-004.png)
+二元函数极限：动点$(x,y)$可以从各个直线方向（左图）或沿曲线路径（右图）趋于定点$(x_0,y_0)$。
 
 <!-- page: 9 -->
 
@@ -934,9 +934,13 @@ x = x0
 2024/3/1
 25 / 30
 
-![image](assets/engineering-mathematical-analysis-2-004/image-005.png)
+曲面$z=f(x,y)$上的点$M_0=(x_0,y_0,f(x_0,y_0))$。固定$y=y_0$的竖直平面与曲面相交得到曲线$z=f(x,y_0)$（图中红线）；该截线经过M0，用于说明对x的偏导数。
 
-![image](assets/engineering-mathematical-analysis-2-004/image-006.png)
+![image](../_visuals/8cade844d3789552b412f1d5fd6f7b5786f1fb8115729da9cc575fee15784f8d.png)
+
+曲面$z=f(x,y)$在$M_0$处两条坐标截线：$z=f(x,y_0)$（红色），对应切线$T_x$；$z=f(x_0,y)$（绿色），对应切线$T_y$。
+
+
 
 <!-- page: 26 -->
 

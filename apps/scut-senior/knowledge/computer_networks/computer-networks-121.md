@@ -10,4 +10,4 @@ locator_type: none
 
 # 网络应用
 
-![page-001.png](assets/computer-networks-121/page-001.png)
+网络应用：万维网WWW、域名系统DNS、动态主机配置DHCP、电子邮件、文件传送FTP和P2P文件共享、多媒体网络应用。

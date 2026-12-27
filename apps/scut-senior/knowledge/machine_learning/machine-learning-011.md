@@ -10,4 +10,12 @@ locator_type: none
 
 # 微信图片_20260607143301
 
-![page-001.jpg](assets/machine-learning-011/page-001.jpg)
+
+
+10. 在神经网络的反向传播（Backpropagation）算法中，其核心是利用（）来计算损失函数对各个权重的梯度。
+A. 梯度下降法
+B. 链式法则
+C. 拉格朗日乘数法
+D. 牛顿法
+
+

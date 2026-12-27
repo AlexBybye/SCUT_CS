@@ -17,52 +17,150 @@ locator_type: none
 
 1. 补码加减法
 
-![image](assets/computer-organization-004/image-001.png)
+
+
+【例2.14】已知 $[x]_{\text{补}}=1.1010,\ [y]_{\text{补}}=1.0110$，求 $[x-y]_{\text{补}}$。
+解：
+$$[x-y]_{\text{补}}=[x]_{\text{补}}+[-y]_{\text{补}}$$
+$$[-y]_{\text{补}}=0.1010$$
+$$\therefore [x-y]_{\text{补}}=1.1010+0.1010=10.0100=0.0100\ (\bmod 2)$$
+用真值运算并加以验算：
+$$\because x=-0.0110,\quad y=-0.1010$$
+$$\therefore x-y=-0.0110-(-0.1010)=+0.0100$$
+
+
 <!-- question: computer-organization-004-Q2 -->
 
 1. 754标准规格化
 
-![image](assets/computer-organization-004/image-002.png)
+
+
+【例2.1】x的754标准 $(41360000)_{16}=(?)_{10}$
+二进制：0100 0001 0011 0110 0000 0000 0000 0000
+字段：S，阶码（8位），尾数（23位）。重点！
+解：指数 e = 阶码−127
+$$=10000010-01111111=00000011=(3)_{10}$$
+$$1.M=1.01101100000000000000000=1.011011$$
+$$x=(-1)^s\times1.M\times2^e=(1.011011)\times2^3=1011.011=(11.375)_{10}$$
+
+
 <!-- question: computer-organization-004-Q3 -->
 
 1. 浮点加减法
 
-![image](assets/computer-organization-004/image-003.png)
+
+
+## 2.6.1 浮点加减法运算
+$$x\pm y=(M_x\pm M_y\times2^{E_y-E_x})\times2^{E_x}\quad(E_x\ge E_y)$$
+1. 对阶——使两个浮点数阶码取得一致的过程。
+2. 取大阶Max(Ex,Ey)，尾数相加减。
+3. 结果规格化（尾数是规格化的数）。
+4. 舍入处理：尾数右移时，为减少误差，需进行舍入处理。
+5. 溢出及其处理。
+
+
 
 第三章
 <!-- question: computer-organization-004-Q4 -->
 
 1. 存储容量扩展
 
-**![image](assets/computer-organization-004/image-004.png)**
+**
+
+### 第1题（重点）
+已知某16位机主存采用半导体存储器，其地址码为20位，若使用16K×8位的SRAM芯片组成该机所允许的最大主存空间，并选用模块板结构形式，问：
+1. 若每个模块板为128K×16位，共需几个模块板？
+2. 每个模块板内共有多少SRAM芯片？
+3. 主存共需多少RAM芯片？CPU如何选择各模块板？
+
+第1题解答：
+1. 所需模块板 $N=2^{20}\div(128\times2^{10})=8$（块）。
+2. 每个模块板内所需的SRAM芯片数为 $n=(128K\div16K)\times(16\div8)=16$（片）。
+3. 主存共需SRAM芯片数 $M=16\times8=128$。CPU通过最高三位地址A19–A17，经译码选择各模块板。
+
+**
 <!-- question: computer-organization-004-Q5 -->
 
 1. Cache命中率计算
 
-![image](assets/computer-organization-004/image-005.png)
+
+
+【例5】CPU执行一段程序时，cache完成存取的次数为1900次，主存完成存取的次数为100次，已知cache存取周期为50ns，主存存取周期为250ns，求cache/主存系统的效率和平均访问时间。
+【解】（重点）
+命中率 $h=\frac{N_C}{N_C+N_M}=\frac{1900}{1900+100}=0.95$。
+主存慢于cache的倍率 $r=\frac{t_m}{t_c}=\frac{250ns}{50ns}=5$。
+访问效率 $e=\frac{1}{r+(1-r)h}=\frac{1}{5+(1-5)\times0.95}=83.3\%$。
+平均周期 $t_a=\frac{t_c}{e}=\frac{50ns}{0.833}=60ns$。
+
+
 
 第四章
 <!-- question: computer-organization-004-Q6 -->
 
 1. 寻址方式
 
-![image](assets/computer-organization-004/image-006.png)
+
+
+### 指令的基本寻址方式
+1. 立即寻址（Immediate Addressing）
+2. 直接寻址（Direct Addressing）
+3. 间接寻址（Indirect Addressing）
+4. 寄存器寻址方式（Register Addressing）
+5. 寄存器间接寻址方式（Register Indirect Addressing）
+6. 变址寻址（Indexed Addressing）
+7. 基址寻址（Based Addressing）
+8. 相对寻址（Relative Addressing）
+9. 堆栈寻址（Stack Addressing）
+10. 顺序寻址（PC+1）
+
+
 
 第五章
 <!-- question: computer-organization-004-Q7 -->
 
 1. 微指令编码
 
-![image](assets/computer-organization-004/image-007.png)
+
+
+### 附加题（重点）
+某32位机共有微操作控制信号52个，构成5个相斥类的微命令组，各组分别包含了4、5、8、15和20个微命令。已知可判断的外部条件有CY和ZF两个，微指令字长29位。求：
+（1）给出水平型的微指令格式。
+（2）控制存储器的容量应为多少位？
+|位段|D28–D26|D25–D23|D22–D19|D18–D15|D14–D10|D9–D8|D7–D0|
+|---|---|---|---|---|---|---|---|
+|字段|4个微命令|5个微命令|8个微命令|15个微命令|20个微命令|条件测试字段|下一地址字段|
+|位数|3|3|4|4|5|2|8|
+控制存储器容量为 $2^8\times29=256\times29$ 位。
+
+
 <!-- question: computer-organization-004-Q8 -->
 
 1. 微程序框图
 
-![image](assets/computer-organization-004/image-008.png)
+![必要图示](../_visuals/48c42d20c6d6dcb7a204034e1b896aeb37a16b95bc2cbcb6f78c6313d079684d.png)
+
+1. 如下图模型计算机系统结构的数据通路，IR为指令寄存器，PC为程序计数器，MEM为主存，AR为主存地址寄存器，ALU由加、减控制信号决定完成何种操作，R0-R3为通用寄存器。
+图示含ALU、DA1/DA2、AR、MEM（A7-A0、D7-D0）、R0–R3、PC、IR、指令译码器、微控器及双向数据总线；控制信号包括ALU-B、B-DA1、B-DA2、B-AR、M-W、M-R、B-R0～B-R3、R0-B～R3-B、B-PC、PC-B、PC+1、B-IR、J1（图中的横线表示低有效或相应控制标记）。
+（1）“ADD R1,R3”（寄存器寻址），为单字长指令，完成R1+R3→R1的功能操作，假设该指令的地址已放入PC中。请画出该指令的微程序流程图，并标出相应的微程序控制信号序列，不用考虑后继微地址。
+（2）“SUB R0,#2EH”（立即寻址），为双字长指令，第2字为立即数#2EH，完成R0-2EH→R0的功能操作。假设该指令的地址已放入PC中。请画出该指令的微程序流程图，并列出相应的微程序控制信号序列，不用考虑后继微地址。
+（3）“ADD R1,08H”（直接寻址），为双字长指令，第2字08H为操作数的地址，目的操作数R1，完成R1+(08H)→R1的功能操作，假设该指令的地址已放入PC中。请画出该指令的微程序流程图，并标出相应的微程序控制信号序列，不用考虑后继微地址。
+（4）“JMP 02H”（跳跃寻址），为双字长指令，第2字02H为跳转地址，完成02H→PC的功能操作，假设该指令的地址已放入PC中。请画出该指令的微程序流程图，并标出相应的微程序控制信号序列，不用考虑后继微地址。
+
+
 
 第七章
 <!-- question: computer-organization-004-Q9 -->
 
 1. 磁盘计算
 
-![image](assets/computer-organization-004/image-009.png)
+
+
+8. 磁盘组有6片磁盘，每片有两个记录面，存储区域内直径22cm，外直径33cm，道密度40道/cm，内层位密度400位/cm，转速2400转/分，问：（重点）
+（1）共有多少个存储面可用？
+（2）共有多少柱面？
+（3）盘组的总存储容量是多少？
+（4）数据传输速率是多少？
+（5）如采用定长数据块记录格式，直接寻址的最小单位是什么？在寻址命令中如何表示磁盘地址？
+（6）如果某文件长度超过了一个磁道的容量，应将它记录在同一个存储面上，还是记录在同一个柱面上？
+
+

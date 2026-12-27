@@ -14,7 +14,7 @@ locator_type: slide
 
 ## Lecture 18
 
-![image](assets/web-frontend-fundamentals-011/image-001.png)
+MVC 设计模式
 
 <!-- slide: 2 -->
 
@@ -30,52 +30,110 @@ locator_type: slide
 
 ## 设计原则
 
-![image](assets/web-frontend-fundamentals-011/image-002.png)
-![image](assets/web-frontend-fundamentals-011/image-003.png)
+
+
+1、单一职责原则（Single Responsibility Principle）：每个方法或类应当有且仅有一个改变的理由。这意味着每个方法或类应当做一件事情，或者只有一项职责。
+2、开闭原则（Open Close Principle） 开闭原则就是说对扩展开放，对修改关闭。
+3、里氏代换原则（Liskov Substitution Principle）里氏代换原则中说，任何基类可以出现的地方，子类一定可以出现。
+
+
+
+
+4、接口隔离原则（Interface Segregation Principle）这个原则的意思是：使用多个隔离的接口，比使用单个接口要好。
+5、依赖倒转原则（Dependence Inversion Principle）针对接口编程，依赖于抽象而不依赖于具体。
+
+
 
 <!-- slide: 4 -->
 
 ## 设计模式
 
-![image](assets/web-frontend-fundamentals-011/image-004.png)
-![image](assets/web-frontend-fundamentals-011/image-005.png)
+
+
+Patterns，顾名思义，具有某种重复性规律的方案。
+定义1：Design Patterns，就是设计过程中可以反复使用的、可以解决特定问题的设计方法。
+定义2：Design Pattern is a solution to a problem in a context. 也就是说，设计模式是针对特定上下文的特定问题的解决方案，这种解决方案被抽象化、模版化，就是设计模式。
+
+
+设计模式是前人留下的经验，相当于武侠小说中的武林秘籍，所谓的编程语言，就是内功招式。其实设计模式的核心就是高内聚，低耦合。
 
 <!-- slide: 5 -->
 
 ## MVC设计模式
 
-![image](assets/web-frontend-fundamentals-011/image-006.png)
+
+
+MVC模式（Model-View-Controller）是软件工程中的一种软件架构模式，把软件系统分为三个基本部分：模型（Model）、视图（View）和控制器（Controller）。
+MVC模式的目的是实现一种动态的程式设计，使后续对程序的修改和扩展简化，并且使程序某一部分的重复利用成为可能。
+除此之外，此模式通过对复杂度的简化，使程序结构更加直观。
+
+
 
 <!-- slide: 6 -->
 
 ## MVC设计模式
 
 - 传统Web开发模式与MVC模式的比较
-![image](assets/web-frontend-fundamentals-011/image-007.png)
+
+
+- 传统web开发模式基本上分为视图、业务逻辑2层，是水平方向的划分。
+- MVC模式是物理性的划分为3层，是垂直方向的划分。
+
+
 
 <!-- slide: 7 -->
 
 ## MVC设计模式
 
-![image](assets/web-frontend-fundamentals-011/image-009.png)
+
+
+MVC=Model+View+Controller
+- 模型(Model) — 模型持有所有的数据、状态和程序逻辑，是应用程序的核心。
+- 视图(View) — 代表用户交互界面，用来显示数据。
+- 控制器(Controller) — 负责转发请求，对请求进行处理。
+
+
 
 <!-- slide: 8 -->
 
 ## MVC设计模式
 
-![image](assets/web-frontend-fundamentals-011/image-010.png)
+
+
+MVC模式关系：
+1. View → Controller：用户请求（虚线，事件）
+2. Controller → Model：改变状态（实线，方法调用）
+3. Controller → View：改变显示（实线）
+4. Model → View：通知改变（虚线，事件）
+5. View → Model：状态查询（实线）
+图例：实线为方法调用，虚线为事件。
+
+
 
 <!-- slide: 9 -->
 
 ## MVC设计模式
 
-![image](assets/web-frontend-fundamentals-011/image-011.png)
+
+
+## Model2-基于MVC模式的架构
+浏览器 → (1 请求) → Servlet（控制器）；Servlet → (2 实例化，虚线) → JavaBean（模型）；Servlet → (3 向下) → JSP（视图）；JavaBean ←→ 企业数据库；JSP → (5 响应) → 浏览器。Servlet、JSP、JavaBean 位于同一虚线框内，企业数据库位于独立虚线框内。
+
+
 
 <!-- slide: 10 -->
 
 ## 常用于MVC开发的语言与工具
 
-![image](assets/web-frontend-fundamentals-011/image-012.png)
+
+
+MVC 框架举例（课件所列）
+- PHP: FleaPHP, CakePHP, Joomla
+- JAVA: Struts, Spring
+- Python: Django, Quixote
+- Ruby: Ruby On Rails
+
+
 - (SSH)
 
 <!-- slide: 11 -->
@@ -123,7 +181,19 @@ locator_type: slide
 
 ## MVC框架模式与SpringMVC框架
 
-![image](assets/web-frontend-fundamentals-011/image-013.png)
+
+
+Spring MVC 请求处理流程：
+1. 浏览器 → DispatcherServlet：HTTP请求。
+2. DispatcherServlet → HandlerMapping：寻找处理器；DispatcherServlet与 `<servlet-name>servlet.xml` 以虚线连接（配置）。
+3. DispatcherServlet → Controller：调用处理器。
+4. Controller → xxxService：调用模型处理业务。
+5. Controller → ModelAndView → DispatcherServlet：得到处理结果。
+6. DispatcherServlet → ViewResolver：处理视图映射。
+7. DispatcherServlet → Model → View (JSP, JSTL, PDF..)：将模型数据传给View显示。
+8. View → 浏览器：HTTP响应。
+
+
 - SpringMVC的工作流程
 
 <!-- slide: 17 -->
@@ -150,19 +220,57 @@ locator_type: slide
 
 ## B/S系统下的MVC和SpringMVC的设计模式对比
 
-![image](assets/web-frontend-fundamentals-011/image-014.png)
+
+
+## B/S下MVC设计模式
+客户端与控制器、模型、视图关系：
+1. 客户端 → C控制器(Controller)：请求 request。
+2. C控制器 → M模型(model)：使用模型处理（数据处理、逻辑处理等，service, pojo, dao）。
+3. M模型 → C控制器：返回处理结果。
+4. C控制器 → V视图(view)：视图渲染、填充 Request 域。
+5. C控制器 → 客户端：响应 response。
+C控制器承担接收请求、返回响应。
+原图标注日期：2018年12月28日，星期五，14:11。
+
+
 
 <!-- slide: 20 -->
 
 ## B/S系统下的MVC和SpringMVC的设计模式对比
 
-![image](assets/web-frontend-fundamentals-011/image-015.png)
+
+
+springMVC原理图（2018年12月28日，星期五，14:26，Sirm23333）。
+
+C控制器(Controller)：前端控制器 DispatcherServlet，接收请求、返回响应。
+M模型(model)：处理器映射器 HandlerMapping、处理器适配器 HandlerAdapter、Handler处理器。
+V视图(view)：视图view、视图解析器 View resolver。
+
+1. 客户端→DispatcherServlet：请求request。
+2. DispatcherServlet→HandlerMapping：请求查找Handler。
+3. HandlerMapping→DispatcherServlet：返回Handler执行链HandlerExecutionChain。
+4. DispatcherServlet→HandlerAdapter：请求执行Handler。
+5. HandlerAdapter→Handler处理器：执行Handler。
+6. Handler处理器→HandlerAdapter：返回ModelAndView。
+7. HandlerAdapter→DispatcherServlet：返回ModelAndView。
+8. DispatcherServlet→View resolver：请求视图解析。
+9. View resolver→DispatcherServlet：返回view。
+10. DispatcherServlet→view：填充Request域，视图渲染。
+11. DispatcherServlet→客户端：响应response。
+
+
 
 <!-- slide: 21 -->
 
 ## JSP + Servlet + JavaBean的MVC
 
-![image](assets/web-frontend-fundamentals-011/image-016.png)
+
+
+- JSP作为视图，只用于显示。
+- Servlet作为控制器，所有的请求、跳转都由servlet完成。
+- 业务逻辑部分由javabean完成。
+
+
 - 流程：
 
 <!-- slide: 22 -->
@@ -170,74 +278,196 @@ locator_type: slide
 ## JSP + Servlet + JavaBean的MVC
 
 - 技术要点：
-![image](assets/web-frontend-fundamentals-011/image-017.png)
+
+
+视图上用javabean来传递数据：
+
+```jsp
+<jsp:useBean id="user" scope="request" class="com.yidaba.bean.UserBean">
+```
+
+在servlet中完成具体的业务逻辑。保存执行结果，并把数据派发到视图。
+
+```java
+request.setAttribute("messages",ret);
+Requestdispatcher
+    rd=request.getRequestDispatcher("index.jsp");
+Requestdispatcher.forward(request,response);
+```
+
+在jsp中通过`reuest.getAttribute("messages")`来接收这个数据，也可以通过标签（taglib）来接收这个数据，比如 `<html:text property="UserBean.age">`。（原图变量及大小写按原样转录。）
+
+
 
 <!-- slide: 23 -->
 
 ## JSP + Servlet + JavaBean的MVC
 
 - 结构图：
-![image](assets/web-frontend-fundamentals-011/image-018.png)
+
+
+MVC Design Pattern. BROWSER、Servlet Container、EIS。
+1. BROWSER→(Controller) Servlet: Request。
+2. Servlet→(Model) Java Bean: Instantiate。
+3. Servlet↔(View) JSP: Redirect。
+4. JSP↔Java Bean：模型与视图交互；Java Bean↔EIS（企业信息系统）。
+5. JSP→BROWSER: Response。
+
+
 
 <!-- slide: 24 -->
 
 ## MVC设计模式优缺点
 
-![image](assets/web-frontend-fundamentals-011/image-019.png)
+
+
+## MVC的优点
+1）分工明确：使用MVC可以把数据库开发、程序业务逻辑开发、页面开发分开，每一层都具有相同的特征，方便以后的代码维护。方便多开发人员间的分工。
+2）松耦合：视图层和业务层分离，这样就允许更改视图层代码而不用重新编译模型和控制器代码，同样，一个应用的业务流程或者业务规则的改变只需要改动MVC的模型层即可。
+
+
 
 <!-- slide: 25 -->
 
 ## MVC设计模式优缺点
 
-![image](assets/web-frontend-fundamentals-011/image-020.png)
+
+
+3）重用性高：视图控制模型分离，提高代码重用性。
+
+4）可移植性：因为模型是独立于视图的，所以可以把一个模型独立地移植到新的平台工作。需要做的只是在新平台上对视图和控制器进行新的修改。
+
+
 
 <!-- slide: 26 -->
 
 ## MVC设计模式优缺点
 
-![image](assets/web-frontend-fundamentals-011/image-021.png)
+
+
+## MVC的缺点
+1）清晰的构架以代码的复杂性为代价，对小项目优可能反而降低开发效率。（保留原图文字。）
+2）运行效率相对较低。
+3）控制层和表现层有时会过于紧密，导致没有真正分离和重用。
+
+
 
 <!-- slide: 27 -->
 
 ## MVC设计模式
 
-![image](assets/web-frontend-fundamentals-011/image-022.png)
-![image](assets/web-frontend-fundamentals-011/image-023.png)
+MVC本质上是解耦，让UI和逻辑、数据分离。
+MVC设计模式是一个很好创建软件的途径，它所提倡的一些原则，像数据和显示互相分离可能比较好理解。但是如果你要隔离模型、视图和控制器的组件，你可能需要重新思考你的程序，尤其是程序的构架方面。如果你肯接受MVC，并且有能力应付它所带来的额外的工作和复杂性，MVC将会使你的软件在健壮性、代码重用和结构方面上一个新的台阶。
 
 <!-- slide: 28 -->
 
 ## MVC设计案例一
 
-![image](assets/web-frontend-fundamentals-011/image-024.png)
-![image](assets/web-frontend-fundamentals-011/image-025.png)
+基于SSH架构的网上商城系统
+
+
+MVC实例——网上商城系统
+
+基于JavaEE的多层体系结构：浏览器↔Web服务器↔数据库服务器。Web服务器内部自上而下为显示层、业务逻辑层、数据访问层、持久化层。
+
+项目树：
+```text
+src
+  cpacm.action
+  cpacm.dao
+  cpacm.pojo
+  cpacm.service
+  applicationContext.xml
+  log4j.properties
+  struts.xml
+JRE System Library [JavaSE-1.7]
+Apache Tomcat v7.0 [Tomcat7]
+Struts2
+Hibernate-3.6.10
+WebRoot
+```
+
+
 
 <!-- slide: 29 -->
 
 ## MVC设计案例一
 
-![image](assets/web-frontend-fundamentals-011/image-026.png)
-![image](assets/web-frontend-fundamentals-011/image-027.png)
+基于SSH架构的网上商城系统
+
+
+MVC实例——网上商城系统。MVC基于JavaEE的应用模型图。
+
+浏览器↔Web服务器中的 Controller Servlet/Action 和 VIEW `*.jsp/*.html`（显示层）；Controller↔VIEW。Controller↔Model，Model包含业务逻辑（业务层）和数据访问（数据层），数据访问↔数据库服务器。
+
+
 
 <!-- slide: 30 -->
 
 ## MVC设计案例一
 
-![image](assets/web-frontend-fundamentals-011/image-028.png)
-![image](assets/web-frontend-fundamentals-011/image-029.png)
+基于SSH架构的网上商城系统
+
+
+视图：BLUE SKY 蓝天在线｜用户登录。
+登录界面的主要字段：请输入用户名/手机号/邮箱、请输入用户名、密码输入框、请输入验证码（示例验证码5C97）、换一个、记住我、忘记密码？、登录、QQ登录。如果您还没有蓝天在线帐号，立即注册。
+配图文字：看不懂？？赶紧登录去学习吧！
+
+
 
 <!-- slide: 31 -->
 
 ## MVC设计案例一
 
-![image](assets/web-frontend-fundamentals-011/image-030.png)
-![image](assets/web-frontend-fundamentals-011/image-031.png)
+基于SSH架构的网上商城系统
+
+
+控制器
+
+```java
+// 用户和密码正确，添加会话
+// 此处调用Model的对象
+if (userService.loginUser(un, ps)) {
+    session.removeAttribute("userName");
+    session.setAttribute("userName", un);
+    session.setAttribute("nonMessageCount",
+        list.size());
+    // struts通过预先设置好的struts.xml，跳转到显示层
+    return SUCCESS;
+} else {
+    result = "用户名或密码错误！";
+    ctx.getSession().put("loginCount", loginCount);
+    ctx.put("message", result);
+    return ERROR;
+}
+```
+
+
 
 <!-- slide: 32 -->
 
 ## MVC设计案例一
 
-![image](assets/web-frontend-fundamentals-011/image-032.png)
-![image](assets/web-frontend-fundamentals-011/image-033.png)
+基于SSH架构的网上商城系统
+
+
+模型
+
+```java
+// 判断用户登录状态
+public boolean loginUser(String username, String
+password) {
+    User user = userDao.findByUsername(username);
+    if (user != null &&
+        user.getPassword().equals(MD5Main(password))) {
+        return true;
+    } else {
+        return false;
+    }
+}
+```
+
+
 
 <!-- slide: 33 -->
 
@@ -326,7 +556,16 @@ locator_type: slide
 
 ## 金融业量化系统架构
 
-![image](assets/web-frontend-fundamentals-011/image-034.png)
+
+
+上层应用平台：量化投资平台。
+- 量化投资管理系统：量化投资程序化交易系统、量化投资决策系统、量化投资策略系统、量化投资分析系统。
+
+底层国内金融系统的数据平台向上提供支持：
+- 数据：股票板块、财务报表数据；股票数据（A股、B股）；基金数据（上海、深圳）；指数数据（上海、深圳）；国内债券市场数据；商品期货市场数据。
+- 支持模块：文件支持模块、目录支持模块、算法支持模块、参数支持模块。
+
+
 
 <!-- slide: 39 -->
 
@@ -350,20 +589,26 @@ locator_type: slide
 
 <!-- slide: 40 -->
 
-![image](assets/web-frontend-fundamentals-011/image-035.png)
-![image](assets/web-frontend-fundamentals-011/image-036.png)
+文件支持模块、目录支持模块、算法支持模块、参数支持模块。
+股票板块、财务报表数据；股票数据（A股、B股）；基金数据（上海、深圳）；指数数据（上海、深圳）；国内债券市场数据；商品期货市场数据。
 
 <!-- slide: 41 -->
 
 ## 各类不同应用：量化系统
 
-![image](assets/web-frontend-fundamentals-011/image-037.png)
+量化投资管理系统包括量化投资程序化交易系统、量化投资决策系统、量化投资策略系统、量化投资分析系统。
 
 <!-- slide: 42 -->
 
 ## MVC设计案例三
 
-![image](assets/web-frontend-fundamentals-011/image-038.png)
+
+
+模型(Model)－模型持有所有的数据、状态和程序逻辑，是应用程序的核心。
+视图(View)－代表用户交互界面，用来显示数据。
+控制器(Controller)－负责转发请求，对请求进行处理。
+
+
 - MVC都可以是复杂的结构，复杂的模型、复杂的控制器、复杂的视图
 
 <!-- slide: 43 -->
@@ -374,7 +619,16 @@ locator_type: slide
 - 表示层：通过JSP页面实现交互界面，负责传送请求(Request)和接收响应(Response)，然后Struts根据配置文件(struts-config.xml)将ActionServlet接收到的Request委派给相应的Action处理。
 - 业务层：管理服务组件的Spring IoC容器负责向Action提供业务模型(Model)组件和该组件的协作对象数据处理(DAO)组件完成业务逻辑，并提供事务处理、缓冲池等容器组件以提升系统性能和保证数据的完整性。
 - 持久层：依赖于Hibernate的对象化映射和数据库交互，处理DAO组件请求的数据，并返回处理结果。
-![image](assets/web-frontend-fundamentals-011/image-039.png)
+
+
+SSH架构分层：
+- UI Layer：Struts - MVC；Struts Action, ActionForm, JSP, struts-config.xml, etc。
+- Business Layer：Spring；Transactions；Hibernate Session Management；Business Service Classes。
+- Persistence Layer：Hibernate；DataSource/Connection Pool；Query Language Support and other Hibernate services。
+
+UI Layer↔Business Layer：ServiceLocator；Business Layer↔Persistence Layer：DAO Classes。底部 Domain Model Business Objects 横跨三层。
+
+
 
 <!-- slide: 44 -->
 
@@ -382,7 +636,7 @@ locator_type: slide
 
 - Struts 是Apache 项目，Struts的前身是Craig R.McClanahan编写的JSP Model2 架构。Struts 在英文中是"支架、支撑"的意思，这表明了 Struts 在Web 应用开发中的巨大作用，采用 Struts 可以更好地遵循 MVC 模式。此外， Struts 提供了一套完备的规范，以及基础类库，可以充分利用 JSP/Servlet 的优点，减轻程序员的工作量，具有很强的可扩展性。
 - Struts作为MVC模式的典型实现，对Model、 View和Controller都提供了对应的实现组件，其具体的实现如图所示。
-![image](assets/web-frontend-fundamentals-011/image-040.png)
+Client→ActionServlet：HTTP Request；ActionServlet→Action：Dispatch；ActionServlet读取struts-config.xml；Action→Model：Invoke；ActionServlet→JSP：Forward；Model→JSP：Get；JSP→Client：HTTP Response。
 - Struts框架结构图
 
 <!-- slide: 45 -->
@@ -481,7 +735,7 @@ locator_type: slide
 ## Spring介绍
 
 - Spring是一个开源框架，Spring是于2003年兴起的一个轻量级的Java 开发框架，由Rod Johnson 在其著作Expert One-On-One J2EE Development and Design中阐述的部分理念和原型衍生而来。它是为了解决企业应用开发的复杂性而创建的。框架的主要优势之一就是其分层架构，分层架构允许使用者选择使用哪一个组件，同时为 J2EE 应用程序开发提供集成的框架。
-![image](assets/web-frontend-fundamentals-011/image-041.jpg)
+Spring — Java Application Framework
 
 <!-- slide: 51 -->
 
@@ -540,7 +794,16 @@ locator_type: slide
 ## Hibernate框架图
 
 - Hibernate作为面向对象编程的对象和传统数据库打交道的中介，需要完成对象到数据库表中数据的相互转换，Hibernate框架图如下所示：
-![image](assets/web-frontend-fundamentals-011/image-042.jpg)
+
+
+Hibernate结构示意，由上至下：
+- Application（TransientObject、Collection）
+- Persistent Object
+- SessionFactory、Session、Transaction；SessionFactory之下为TransactionFactory、ConnectionProvider
+- JNDI、JDBC、JTA
+- Database。
+
+
 
 <!-- slide: 57 -->
 
@@ -558,7 +821,19 @@ locator_type: slide
 ## 基于SSH的应用开发案例
 
 - 本节所讲的案例就是一所高等院校的一个信息管理系统的简化模型。首先，一个学校成立之初，随着学校的发展，可能会新增加二级学院，另外一方面也可能由于某些原因，学校需要撤掉某些学院，或者需要修改学院的信息（比如学院名字），有时候还可能要查询学校总共有哪些学院。系统的ER图如下：
-![image](assets/web-frontend-fundamentals-011/image-043.png)
+
+
+| 表 | 主键（PK） | 其他字段 |
+|---|---|---|
+| Student（学生表） | id | studentId, name, sex, birthdate, classId, contact |
+| Jclass（班级表） | id | className, academyId |
+| Academy（学院表） | id | academyName, schoolId |
+
+关系：
+- Student 属于 Jclass（多对一），Student.classId → Jclass.id。
+- Jclass 属于 Academy（多对一），Jclass.academyId → Academy.id。
+
+
 - 系统的ER图
 
 <!-- slide: 59 -->
@@ -566,9 +841,27 @@ locator_type: slide
 ## 基于SSH的应用开发案例
 
 - 如图，其中register.jsp页面是用做前端显示的。用户可通过此页面，填写学生的基本信息，如姓名、性别、出生年月日等，register.jsp充当的是视图（View）功能。而Student及StudentDao是负责与实际数据库软件打交道的程序，在学生填好register.jsp的信息之后，需要通过StudentDao的数据库操作，把信息更新到数据库中去，其充当的是模型(Model)的功能。而这一切都是在Spring的控制下，进行控制和跳转的，SpringDao和RegisterAction充当的是控制器(Controller)的角色，在整个系统中处于核心的控制功能，从页面的跳转都数据库的更新查询等操作，这一切都是在控制器的控制下进行操作的。
-![image](assets/web-frontend-fundamentals-011/image-044.png)
+
+
+- View：JSP（register.jsp）。
+- Model：Hibernate（Student.java、StudentDao.java）。
+- Control：Spring（SpringDao、RegisterAction.java）。
+- Database：table（Student）。
+
+箭头关系：JSP → Hibernate；Hibernate ↔ Spring；Hibernate → table。
+
+
 
 <!-- slide: 60 -->
 
-![image](assets/web-frontend-fundamentals-011/image-045.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - Thank you!

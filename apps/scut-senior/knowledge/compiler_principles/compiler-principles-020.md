@@ -10,4 +10,13 @@ locator_type: none
 
 # ACTION和GOTO表合并
 
-![page-001.png](assets/compiler-principles-020/page-001.png)
+
+
+|状态|ACTION a|c|e|b|d|#|GOTO S|A|B|
+|---|---|---|---|---|---|---|---|---|---|
+|0|S2||||||1|||
+|1||||||acc||||
+|2||S1||S3||||||
+|3|r2|r2|r2|r2|r2|r2||||
+
+

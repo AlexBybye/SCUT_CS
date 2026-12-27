@@ -10,7 +10,7 @@ locator_type: none
 
 # 2017级工科数学分析期末试卷A
 
-![image](assets/engineering-mathematical-analysis-2-026/image-001.png)**诚信应考，考试作弊将带来严重后果！**
+姓名________ 学号□□□□□□□□□□□□ 学院________ 专业班级________ 座位号________。密封线内不答题。密封线。**诚信应考，考试作弊将带来严重后果！**
 
 **华南理工大学本科生期末考试**
 
@@ -81,7 +81,7 @@ C.  $0<p?1$;						D.  $p>1$.
 
 **四、证明题：共1题，每题1分，共8分。**
 
-证明函数项级数$\sum_{n=0}^{\infty}x^{2}e^{-nx}$在![formula-object](assets/engineering-mathematical-analysis-2-026/image-055.png)一致收敛.
+证明函数项级数$\sum_{n=0}^{\infty}x^{2}e^{-nx}$在$[0,+\infty)$一致收敛.
 
 **五、简答题：共4题，每题10分，共40分。**
 

@@ -12,7 +12,7 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/operating-systems-045/image-001.png)
+
 - 操 作 系 统
 - Operation System
 - 杨 灿
@@ -29,7 +29,7 @@ locator_type: slide
 - 钟竞辉
 - 办公室：B3-515
 - 电子邮箱：jinghuizhong@scut.edu.cn
-![image](assets/operating-systems-045/image-002.png)
+
 
 <!-- slide: 3 -->
 
@@ -45,7 +45,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-045/image-003.png)
+
 
 <!-- slide: 4 -->
 
@@ -61,7 +61,7 @@ locator_type: slide
 - 提交
 - 多选题
 - 1分
-![image](assets/operating-systems-045/image-004.png)
+
 
 <!-- slide: 5 -->
 
@@ -77,7 +77,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-045/image-005.png)
+
 
 <!-- slide: 6 -->
 
@@ -93,7 +93,7 @@ locator_type: slide
 - 提交
 - 多选题
 - 1分
-![image](assets/operating-systems-045/image-006.png)
+
 
 <!-- slide: 7 -->
 
@@ -109,7 +109,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-045/image-007.png)
+
 
 <!-- slide: 8 -->
 
@@ -117,7 +117,7 @@ locator_type: slide
 - 作答
 - 主观题
 - 10分
-![image](assets/operating-systems-045/image-008.png)
+
 
 <!-- slide: 9 -->
 
@@ -130,7 +130,7 @@ locator_type: slide
 - 作答
 - 主观题
 - 10分
-![image](assets/operating-systems-045/image-009.png)
+
 
 <!-- slide: 11 -->
 
@@ -148,11 +148,18 @@ locator_type: slide
 - 目前存在很多文件系统：Ext2, UFS(Solaris), NFS, Ext3, Ext4, Veritas, ReiserFS, XFS, ISO9660 (CD), UDF (DVD) etc.
 - 虚拟文件系统抽象出所有文件系统的共有部分，并将这部分代码放在单独的一层。所有和文件相关的系统调用都先指向虚拟文件系统。
 - “虚拟文件系统（VFS：Virtual File System）” 是 操作系统文件管理子系统的核心抽象层，它让 不同文件系统（如 ext4、NTFS、FAT32、NFS 等）能够共存并以统一接口访问。
-![image](assets/operating-systems-045/image-010.png)
+用户进程 → POSIX → 虚拟文件系统 → VFS接口 → FS1、FS2、FS3。三个文件系统均双向连接高速缓冲区。
 
 <!-- slide: 13 -->
 
-![image](assets/operating-systems-045/image-011.png)
+
+
+file-system interface → VFS interface →
+- local file system type 1 → disk
+- local file system type 2 → disk
+- remote file system type 1 → network
+
+
 - 虚拟文件系统
 - 对不同的文件系统使用相同的API
 - 将文件操作与具体的文件系统实现分开；
@@ -293,7 +300,11 @@ locator_type: slide
 - 实线（右边标度）给出磁盘空间利用率
   - 随着块size的增大而减小 ？
     - 碎片占比增大
-![image](assets/operating-systems-045/image-012.png)
+![image](../_visuals/cc9ef695e702921cd8b9194b71bf46f51a961cbfa23d905374ab0d4abb4aa60a.png)
+
+横轴块大小（1 KB、4 KB、16 KB、64 KB、256 KB、1 MB）；左纵轴 Data rate (MB/sec) 0–60，右纵轴 Disk space utilization 0–100%；实线与虚线呈相反趋势。
+
+
 - block size
 
 <!-- slide: 19 -->
@@ -350,8 +361,16 @@ locator_type: slide
 
 - 32
 - 具体的例子：磁盘容量分别为： 1T，2T，4TB，8TB，16TB， 每个磁盘块号的位数D = 16， 块大小为 4kB；分别计算空闲块占比 5%，10%，20%，40%， 80% 的情况下，空闲表和位图分别所占空间比较图。
-![image](assets/operating-systems-045/image-013.png)
-![image](assets/operating-systems-045/image-014.png)
+![image](../_visuals/75b253f3a5d37f5b6d2d0c972e083c8eab29790e606c861462ecdc2e1d66864f.png)
+
+Bitmap (MB) 与 FreeList (MB) 柱状图。五组磁盘：1 TB、2 TB、4 TB、8 TB、16 TB，block=4096B, D=16 bits；每组比较 BMP 5%,10%,20%,40%,80% 和 FL 5%,10%,20%,40%,80%。纵轴 Size (MB)。Bitmap 随空闲比例保持不变；FreeList 随空闲比例增加。
+
+
+![image](../_visuals/30c55b19ef817a9814ad197b3f48efbf4ba04185cadb40a7f231685800991e81.png)
+
+Free Ratio = 5%、10%、20%、40%、80% — block=4096B, D=16 bits。各组比较 BMP 1 TB、2 TB、4 TB、8 TB、16 TB，FL 1 TB、2 TB、4 TB、8 TB、16 TB；纵轴 Size (MB)，图例 Bitmap (MB)、FreeList (MB)。
+
+
 - 应用
 - 早期文件系统（如 UNIX V6、MS-DOS FAT12）使用空闲表。
 - 现代系统由于磁盘大、空闲比例高，已几乎全面转向
@@ -376,7 +395,7 @@ locator_type: slide
 - 正常使用主观题需2.0以上版本雨课堂
 - 主观题
 - 1分
-![image](assets/operating-systems-045/image-015.png)
+
 
 <!-- slide: 24 -->
 
@@ -388,7 +407,11 @@ locator_type: slide
 
 <!-- slide: 25 -->
 
-![image](assets/operating-systems-045/image-016.jpg)
+![image](../_visuals/a1cd311c10090d55716e5e973f9e6f93f0b7acea9dd7b8b566b9f1abd6a9428a.jpg)
+
+Main memory、Disk 的三种空闲块管理状态：(a) 主存一列部分填充、磁盘三列；(b) 主存一列几乎空、磁盘四列；(c) 主存一列部分填充、磁盘四列，其中第一列部分为空。保留精确占用格布局。
+
+
 - 记录空闲块
 - 内存中一个被指向空闲磁盘块的指针几乎充满的块；
 - 释放三个磁盘块后的结果；
@@ -420,7 +443,13 @@ locator_type: slide
 
 <!-- slide: 28 -->
 
-![image](assets/operating-systems-045/image-017.jpg)
+
+
+Root directory = 1。目录（方框）→ 子目录/文件编号（圆圈为文件）：
+1→2,5,16,18,27；2→3,4；5→6；6→7,10；7→8,9；10→11,14；11→12,13；14→15；16→17；18→19；19→20,22；20→21；22→23；23→24,25,26；27→28,29；29→30；30→31,32。
+图中灰色目录：16,20,22；灰色文件：3,8,9,17,21,24,26。Directory that has not changed: 7；File that has changed: 21；File that has not changed: 31。
+
+
 - File that has
 - not changed
 - 逻辑转储
@@ -438,7 +467,15 @@ locator_type: slide
 
 <!-- slide: 29 -->
 
-![image](assets/operating-systems-045/image-018.jpg)
+
+
+编号1–32的四组位图（灰色格编号，所有其余格为白色）：
+(a) 1,2,3,5,6,7,8,9,10,11,14,16,17,18,19,20,21,22,23,24,26,27,29,30。
+(b) 1,2,3,5,6,7,8,9,16,17,18,19,20,21,22,23,24,26。
+(c) 1,2,5,6,7,16,18,19,20,22,23。
+(d) 3,8,9,17,21,24,26。
+
+
 - 逻辑转储
 - 逻辑转储算法所使用的位图
 - (完成逻辑转储需要经过 4 个步骤操作)
@@ -533,7 +570,18 @@ locator_type: slide
 - （c）空闲块重复 – 重新建立空闲列表
 - （d）数据块重复 – 分配一个空闲块，复制重复的内容至该块，插入到其中一个文件中。
 - 42
-![image](assets/operating-systems-045/image-019.png)
+
+
+Block number: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+
+|Case|Blocks in use (0–15)|Free blocks (0–15)|
+|---|---|---|
+|(a)|1 1 0 1 0 1 1 1 1 0 0 1 1 1 0 0|0 0 1 0 1 0 0 0 0 1 1 0 0 0 1 1|
+|(b)|1 1 0 1 0 1 1 1 1 0 0 1 1 1 0 0|0 0 0 0 1 0 0 0 0 1 1 0 0 0 1 1|
+|(c)|1 1 0 1 0 1 1 1 1 0 0 1 1 1 0 0|0 0 1 0 2 0 0 0 0 1 1 0 0 0 1 1|
+|(d)|1 1 0 1 0 2 1 1 1 0 0 1 1 1 0 0|0 0 1 0 1 0 0 0 0 1 1 0 0 0 1 1|
+
+
 - 第一张表记录块在文件中出现的次数；
 - 第二张表记录块在空闲列表中的出现状态。
 
@@ -561,7 +609,7 @@ locator_type: slide
 - 正常使用主观题需2.0以上版本雨课堂
 - 主观题
 - 1分
-![image](assets/operating-systems-045/image-020.png)
+
 
 <!-- slide: 36 -->
 
@@ -583,7 +631,7 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-045/image-021.png)
+
 
 <!-- slide: 38 -->
 
@@ -599,10 +647,14 @@ locator_type: slide
 - 提交
 - 单选题
 - 1分
-![image](assets/operating-systems-045/image-022.png)
+
 
 <!-- slide: 39 -->
 
-![image](assets/operating-systems-045/image-023.jpg)
-![image](assets/operating-systems-045/image-024.jpg)
-![image](assets/operating-systems-045/image-025.png)
+![image](../_visuals/406310eaebc2e0280cdc84fdf4f2ba2456277667035b16054f8ec563879ad934.jpg)
+
+Unix及衍生操作系统历史时间线图。Legend: Open Source（绿色）、Mixed/Shared Source（黄色）、Closed Source（红色）。分支关系与年代交叉复杂，需原图。
+
+
+
+

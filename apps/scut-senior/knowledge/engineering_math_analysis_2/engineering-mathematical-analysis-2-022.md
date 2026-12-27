@@ -61,7 +61,7 @@ locator_type: none
 
 1．设$f(x)\in C[a,b]$，证明：$\int_{a}^{b}dx\int_{a}^{x}f(y)dy=\int_{a}^{b}f(y)(b-y)dy$。
 
-2． 证明：函数项级数$\sum_{n=1}^{\infty}\frac{(-1)^n(1-e^{-nx})}{n^2+x^2}$在![formula-object](assets/engineering-mathematical-analysis-2-022/image-040.png)上一致收敛。
+2． 证明：函数项级数$\sum_{n=1}^{\infty}\frac{(-1)^n(1-e^{-nx})}{n^2+x^2}$在$[0,+\infty)$上一致收敛。
 
 五、应用题（本题9分）
 

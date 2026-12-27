@@ -43,9 +43,9 @@ locator_type: slide
 <!-- slide: 5 -->
 
 - 1921-1927年：向农村革命的转变
-![image](assets/mao-zedong-thought-overview-001/image-001.png)
-![image](assets/mao-zedong-thought-overview-001/image-002.png)
-![image](assets/mao-zedong-thought-overview-001/image-003.png)
+
+
+
 - 历史背景
 - 国共合作初期与城市工人运动的结合、 1927年国民党对中共的清洗与城市战略失败、中共策略转向农村根据地与革命道路调整
 - 事件
@@ -55,9 +55,9 @@ locator_type: slide
 
 <!-- slide: 6 -->
 
-![image](assets/mao-zedong-thought-overview-001/image-004.png)
-![image](assets/mao-zedong-thought-overview-001/image-005.png)
-![image](assets/mao-zedong-thought-overview-001/image-006.png)
+
+
+
 - 主要事件：“八七会议”召开
 - 1.对大革命失败的总结与策略转向的决策
 - （1）清算右倾错误与确定新方针
@@ -75,15 +75,15 @@ locator_type: slide
 - 产生”。——毛泽东《中国的红色政权为什么能够存在？》
 - 中国革命不能依赖单纯的“全国范围的武装起义”，而应通过“建立巩固的农村根据地”，
 - 以农村革命力量逐步积累，最终夺取全国政权。——毛泽东《星星之火，可以燎原》
-![image](assets/mao-zedong-thought-overview-001/image-007.jpg)
+插图：油画《八七会议》，室内多人围坐会议桌，一人站立发言。
 - 油画《八七会议》
 
 <!-- slide: 7 -->
 
 - 1927-1937年：古田会议与遵义会议
-![image](assets/mao-zedong-thought-overview-001/image-008.png)
-![image](assets/mao-zedong-thought-overview-001/image-009.png)
-![image](assets/mao-zedong-thought-overview-001/image-010.png)
+
+
+
 - 01
 - 02
 - 03
@@ -95,14 +95,14 @@ locator_type: slide
 - 1、确立人民军队建设的基本原则
 - 2、.推动革命根据地建设
 - 古田会议是“党和军队建设史上的重要里程碑”，标志着人民军队从旧式军队向新型人民军队的转变。（新华网，2019年12月28日）
-![image](assets/mao-zedong-thought-overview-001/image-011.png)
+插图：古田会议场景，毛泽东站立讲话，周围军人坐立听讲，背景悬挂红旗。
 
 <!-- slide: 8 -->
 
 - 1927-1937年：古田会议与遵义会议
-![image](assets/mao-zedong-thought-overview-001/image-012.png)
-![image](assets/mao-zedong-thought-overview-001/image-013.png)
-![image](assets/mao-zedong-thought-overview-001/image-014.png)
+
+
+
 - 遵义会议历史背景
 - （1）博古、李德的错误指挥
 - （2）战略转移的被动性
@@ -113,15 +113,15 @@ locator_type: slide
 - （1）红军进入贵州遵义
 - （2）党内对错误指挥的反思
 - 遵义会议结束了“左”倾教条主义在党内的统治，确立了以毛泽东为代表的正确路线，成为党的历史上一个生死攸关的转折点。（中国共产党新闻网，2016年10月18日）
-![image](assets/mao-zedong-thought-overview-001/image-015.jpg)
+插图：《遵义会议》，多名人物在传统建筑前列队合影式构图。
 - 《遵义会议》
 
 <!-- slide: 9 -->
 
 - 1937-1949年：从整风到建国
-![image](assets/mao-zedong-thought-overview-001/image-016.png)
-![image](assets/mao-zedong-thought-overview-001/image-017.png)
-![image](assets/mao-zedong-thought-overview-001/image-018.png)
+
+
+
 - 历史背景
 - 抗日战争，延安时期，官僚主义，派系斗争，意识形态偏差，党组织扩大；
 - 抗战胜利，内战胜利，执政挑战
@@ -152,7 +152,12 @@ locator_type: slide
 - 国内国际形势
 - 国内：1949年中华人民共和国的建立标志着中国历史上旧有封建社会和半殖民地化状态的彻底终结，开始进入社会主义建设的新时期。长期战争后百废待兴，人民渴望和平稳定，政权急需巩固。
 - 国际：冷战格局初现，两大阵营对峙，中国面临外部压力与机遇。
-![image](assets/mao-zedong-thought-overview-001/image-019.jpg)
+
+
+鼓足干劲，力争上游，多快好省地建设社会主义！
+（宣传画：工农兵等人物在红旗下。）
+
+
 
 <!-- slide: 13 -->
 
@@ -166,7 +171,7 @@ locator_type: slide
 - 主要事件
 - 3、抗美援朝战争（1950-1953）
 - 新中国在朝鲜战争爆发后积极援助朝鲜，抗美援朝战争不仅提升了国家的国际地位，还增强了国内的政治团结和民族凝聚力。
-![image](assets/mao-zedong-thought-overview-001/image-020.jpg)
+历史绘画插图：开国大典，天安门城楼上宣读公告，广场群众集会。
 
 <!-- slide: 14 -->
 
@@ -195,8 +200,13 @@ locator_type: slide
 - 大跃进是中国政府提出的一个宏大的经济和社会改革计划，旨在通过集体化生产、发展重工业、提高农业生产来实现迅速的经济增长。然而，由于过度理想化的目标和急功近利的政策，导致了农业大规模的生产失败，人民公社体系崩溃，造成严重的粮食短缺和大规模饥荒，经济发展停滞，甚至出现倒退。
 - 由于大跃进的失败和其带来的巨大经济损失，政府对经济进行了大规模调整和修复。通过实行一些实际的经济政策，转向以恢复农业生产为主，减少集体化的压力。
 - 大量的外资援助和合作使得中国逐步走出了大跃进的困境，尤其是与东欧国家和其他社会主义国家的合作帮助缓解了部分困难。
-![image](assets/mao-zedong-thought-overview-001/image-021.jpg)
-![image](assets/mao-zedong-thought-overview-001/image-022.jpg)
+钢；以钢为纲，全面跃进。（宣传画表现群众以钢铁生产为号召。）
+
+
+吃饭不花钱，努力搞生产。
+历史照片：人民公社公共食堂，多人共同用餐。
+
+
 
 <!-- slide: 17 -->
 
@@ -206,8 +216,31 @@ locator_type: slide
 - 由于在社会主义建设、经济发展模式和国际政治立场上存在分歧，中国与苏联的关系逐渐恶化。1959年，苏联停止向中国提供技术援助和经济支持，这加剧了中国的独立性，尤其是在中苏边界问题上，出现了公开的冲突。
 - 苏联单方面撕毁中苏经济合作协议，停止对中国的技术援助和设备供应。
 - 中国不得不加强国防建设，应对苏联的军事威胁，导致国防开支增加。
-![image](assets/mao-zedong-thought-overview-001/image-023.gif)
-![image](assets/mao-zedong-thought-overview-001/image-024.jpg)
+
+
+《交大》，交通大学（西安部分）校刊编辑室出版，第279期，1959.9.9，本期4版。
+反右倾　鼓干劲
+师生员工万人集会誓师继续跃进
+苏庄同志在会上作了重要讲话。
+（报刊上半部为万人集会照片；左下角部分细小正文无法辨认。）
+
+
+
+
+## 一五计划时期的中苏经济合作
+复旦大学中华文明国际研究中心访问学者讲谈会（四）
+主持人：金光耀，复旦大学
+主讲人：平田康治，剑桥大学
+与谈人：初金一，耶鲁大学
+2021年1月11日 13:30
+复旦大学智库楼209会议室
+
+主讲人简介：平田康治（Koji HIRATA），英国剑桥大学伊曼纽尔学院研究员。美国斯坦福大学历史系博士，英国布里斯托大学历史系硕士，日本东京大学法学部硕士，复旦大学中华文明国际研究中心访问学者。主要研究近现代中国的企业史、经济史、外交史。目前的研究方向是二十世纪东北工业史。先后在American Historical Review、Modern Asian Studies等SSCI期刊发表多篇论文。
+
+主办单位：复旦大学中华文明国际研究中心（International Center for Studies of Chinese Civilization, Fudan University）。
+插图：中苏两国人物在工业建设背景下握手，两国国旗分列两侧。
+
+
 
 <!-- slide: 18 -->
 
@@ -228,7 +261,7 @@ locator_type: slide
 - 国际：
 - 中苏对抗：1969年珍宝岛冲突后，苏联在中苏边境陈兵百万，威胁使用核武器，中国启动“深挖洞、广积粮”的全民备战运动。
 - 中美缓和：1971年基辛格秘密访华，1972年《中美联合公报》发表，打破外交孤立；1971年中国恢复联合国合法席位，外交转向“一条线、一大片”战略（联合美欧对抗苏联）。
-![image](assets/mao-zedong-thought-overview-001/image-025.jpg)
+历史照片：中美外交接触时期，两位代表共同用餐；左侧为中方代表，右侧为戴眼镜的美方代表。
 
 <!-- slide: 20 -->
 
@@ -243,8 +276,19 @@ locator_type: slide
 - 混乱与军管（1969-1971）
 - ​
 - 发动阶段（1966-1969）
-![image](assets/mao-zedong-thought-overview-001/image-026.jpg)
-![image](assets/mao-zedong-thought-overview-001/image-027.jpg)
+
+
+《人民日报》，1967年5月17日。
+
+通知
+中国共产党中央委员会（一九六六年五月十六日）
+
+毛主席指出：混进党里、政府里、军队里和各种文化界的资产阶级代表人物，是一批反革命的修正主义分子。一旦时机成熟，他们就会要夺取政权，由无产阶级专政变为资产阶级专政。这些人物，有些已被我们识破了，有些则还没有被识破，有些正在受到我们信用、被培养为我们的接班人，例如赫鲁晓夫那样的人物。他们现正睡在我们的身旁，各级党委务必充分注意这一点。
+
+[下部三栏通知正文原始图像过小、模糊，无法完整可靠辨读。]
+
+
+中国共产党第九次全国代表大会。（会场全景照片。）
 
 <!-- slide: 21 -->
 
@@ -255,8 +299,8 @@ locator_type: slide
 - ​1974年"批林批孔"运动：江青集团借批判孔子影射周恩来。
 - ​1976年四五运动：民众借悼念周恩来反对"四人帮"，为文革终结铺垫。
 - ​1976年10月：粉碎"四人帮"，文革正式结束。
-![image](assets/mao-zedong-thought-overview-001/image-028.jpg)
-![image](assets/mao-zedong-thought-overview-001/image-029.jpg)
+历史人物照片拼图：与本页“四人帮”历史主题相应的四位人物。
+历史照片：群众抬着覆盖黑纱的周恩来遗像，表达悼念。
 
 <!-- slide: 22 -->
 
@@ -285,7 +329,7 @@ locator_type: slide
 
 <!-- slide: 25 -->
 
-![image](assets/mao-zedong-thought-overview-001/image-030.png)
+
 - 真理标准问题大讨论
 - ——冲破思想桎梏，开启改革开放新篇章
 - 01
@@ -293,12 +337,18 @@ locator_type: slide
 - 真理标准大讨论
 - 1976年“文化大革命”结束后，中国社会面临思想、政治、经济等多方面的混乱与困境。尽管“四人帮”被粉碎，但“左”倾思想仍然盛行，尤其是“两个凡是”（的方针严重束缚了人们的思想，阻碍了拨乱反正和改革开放的进程。思想界迫切需要一场解放运动，以打破教条主义和个人崇拜的桎梏。
 - 历史背景
-![image](assets/mao-zedong-thought-overview-001/image-031.jpg)
-![image](assets/mao-zedong-thought-overview-001/image-032.jpg)
+
+
+光明日报（GUANG MING RI BAO）
+实践是检验真理的唯一标准。
+（剪纸风格插画：人们共同举起报纸。）
+
+
+历史照片：天安门广场群众集会。横幅：打倒王洪文、张春桥、江青、姚文元反党集团！
 
 <!-- slide: 26 -->
 
-![image](assets/mao-zedong-thought-overview-001/image-033.png)
+
 - 恢复党的纪律检查机关：加强党内监督，维护党的团结统一
 - “文化大革命”对党内监督的破坏
 - 01
@@ -333,7 +383,7 @@ locator_type: slide
 - 维护党的团结统一
 - 纪律检查机关的监督作用，确保了党的路线方针政策在各级党组织和党员干部中得到不折不扣的贯彻执行。有力地推动了改革开放和社会主义现代化建设的顺利进行，为国家的发展提供了坚实的纪律保障。
 - 恢复纪律检查机关，有效解决了党内存在的矛盾和问题，维护了党的团结统一。增强了党组织的凝聚力和战斗力，使党能够更好地应对各种挑战，带领全国各族人民实现中华民族的伟大复兴。
-![image](assets/mao-zedong-thought-overview-001/image-034.jpg)
+
 
 <!-- slide: 29 -->
 
@@ -348,16 +398,25 @@ locator_type: slide
 - 03
 - 01
 - 03
-![image](assets/mao-zedong-thought-overview-001/image-035.png)
+
 
 <!-- slide: 30 -->
 
 - 成效与意义
-![image](assets/mao-zedong-thought-overview-001/image-036.png)
+
+
+### 01 提高党员素质
+整党运动通过学习教育和思想整顿，使广大党员干部的思想得到洗礼，政治觉悟和理论水平显著提高。增强了党员的党性修养和纪律意识，为党的事业发展培养了高素质的干部队伍。
+### 02 增强党组织战斗力
+通过整顿作风和加强纪律，党组织的凝聚力和战斗力得到显著增强。解决了党内存在的突出问题，消除了影响党的先进性和纯洁性的因素，使党组织更加坚强有力。
+### 03 保持党的先进性和纯洁性
+整党运动有效解决了党内存在的思想、作风、组织等方面的问题，保持了党的先进性和纯洁性。为改革开放和社会主义现代化建设提供了坚强的组织保证，推动了党的事业不断向前发展。
+
+
 
 <!-- slide: 31 -->
 
-![image](assets/mao-zedong-thought-overview-001/image-037.png)
+
 - 国际背景：
   - 1991年苏联解体后，全球社会主义国家从23个减少到5个
   - 西方舆论：“中国崩溃论”与“历史终结论”双重压力
@@ -367,16 +426,21 @@ locator_type: slide
 - 04
 - 建立社会主义市场经济体制
 - ——突破传统观念，开创中国特色社会主义道路
-![image](assets/mao-zedong-thought-overview-001/image-038.jpg)
-![image](assets/mao-zedong-thought-overview-001/image-039.jpg)
+成都企业债券，1000，壹仟圆。票面有风景图与盖章。1989年10月1日（票面印刷字样，其他小字和章不清）。
+红旗落地　苏联解体（СССР；苏联镰刀锤头与红星图案）。
 
 <!-- slide: 32 -->
 
 - 社会主义市场经济体制的建立
 - 关键事件与突破
-![image](assets/mao-zedong-thought-overview-001/image-040.jpg)
-![image](assets/mao-zedong-thought-overview-001/image-041.jpg)
-![image](assets/mao-zedong-thought-overview-001/image-042.jpg)
+中华人民共和国第十四届全国人民代表大会第一次会议（会场全景）。
+历史照片：邓小平等人在建设中的城市高处眺望施工楼宇，南方谈话相关主题。
+
+
+1980.08.26 中国设立经济特区。
+改革开放深刻地改变了中国和世界的经济。
+
+
 - 1978年十一届三中全会作出改革开放决策，启动农村改革和设立经济特区
 - 1992年，邓小平同志发表南方谈话，强调“发展才是硬道理”，回答了长期束缚人们思想的许多重大认识问题，为改革注入强大动力。
 - 1992年，党的十四大明确提出建立社会主义市场经济体制的改革目标，标志着中国改革开放进入新阶段。
@@ -392,8 +456,24 @@ locator_type: slide
 
 <!-- slide: 34 -->
 
-![image](assets/mao-zedong-thought-overview-001/image-043.jpg)
-![image](assets/mao-zedong-thought-overview-001/image-044.png)
+
+
+# 1993年：建立社会主义市场经济体制
+百个瞬间说百年
+
+1993年11月，党的十四届三中全会审议通过《中共中央关于建立社会主义市场经济体制若干问题的决定》，制定了建立社会主义市场经济体制的总体规划，其基本框架为：在坚持以公有制为主体、多种经济成分共同发展的基础上，建立现代企业制度、全国统一开放的市场体系、完善的宏观调控体系、合理的收入分配制度和多层次的社会保障制度。
+
+1993年11月14日，党的十四届三中全会在北京闭幕。会议审议并通过了《中共中央关于建立社会主义市场经济体制若干问题的决定》。
+
+1993年，我国取消粮票。图为1955年我国发行的第一版全国粮票。（图中粮票署中华人民共和国粮食部、全国通用粮票，1955；面额肆市两、半市斤、壹市斤、伍市斤、叁市斤。）
+来源：新华网 www.news.cn
+
+
+![image](../_visuals/e23e843881db8498632f3c2bd3bb5dfbf03b35dce0ac33caab4e99fd09a32dac.png)
+
+图2 中国GDP增长率和CPI情况（1978~2018年）。资料来源：《中国统计年鉴》(2017)。橙色线：GDP增长率；蓝色线：CPI波动。横轴1978–2018年，纵轴-5至30。两条曲线表现不同年份的变动；CPI在1994年前后达到图示峰值约24。
+
+
 - 社会主义市场经济体制的建立使中国经济持续快速增长，GDP年均增长约9.5%，经济总量增长200多倍，市场调节价比重从3%上升到近98%，市场主体从不足50万户增加到1亿户以上，推动了中国从计划经济向市场经济的转型，有效提高了经济效率和国际竞争力。
 
 <!-- slide: 35 -->
@@ -404,9 +484,9 @@ locator_type: slide
 <!-- slide: 36 -->
 
 - 历史沿革中的关键事件
-![image](assets/mao-zedong-thought-overview-001/image-045.png)
-![image](assets/mao-zedong-thought-overview-001/image-046.png)
-![image](assets/mao-zedong-thought-overview-001/image-047.png)
+
+
+
 - 2007年：十七大提出“反腐倡廉建设”新定位
 - 2012年：十八大提出“全面从严治党”战略
 - 2021年：建党百年提出“自我革命是跳出历史周期率的第二个答案”
@@ -417,24 +497,31 @@ locator_type: slide
 
 <!-- slide: 37 -->
 
-![image](assets/mao-zedong-thought-overview-001/image-048.png)
+
 - 中共中央、国务院发出《关于开展扫黑除恶专项斗争的通知》
 - 2018年1月：
-![image](assets/mao-zedong-thought-overview-001/image-049.jpg)
+
+
+“老虎”要露头就打，“苍蝇”乱飞也要拍。要推动全面从严治党向基层延伸，严厉整治发生在群众身边的腐败问题。要把扫黑除恶同反腐败结合起来，既抓涉黑组织，也抓后面的“保护伞”。
+
+习近平在中国共产党第十九届中央纪律检查委员会第二次全体会议上的讲话（2018年1月11日）
+人民网·时习之
+
+
 
 <!-- slide: 38 -->
 
-![image](assets/mao-zedong-thought-overview-001/image-050.png)
+
 - 中华人民共和国国家监察委员会成立
 - 2018年3月：
-![image](assets/mao-zedong-thought-overview-001/image-051.png)
+中华人民共和国国家监察委员会（机关挂牌仪式照片）。
 
 <!-- slide: 39 -->
 
 - 2018年中央纪委国家监委的设立
-![image](assets/mao-zedong-thought-overview-001/image-052.png)
-![image](assets/mao-zedong-thought-overview-001/image-053.png)
-![image](assets/mao-zedong-thought-overview-001/image-054.png)
+
+
+
 - 01
 - 03
 - 02
@@ -448,9 +535,9 @@ locator_type: slide
 <!-- slide: 40 -->
 
 - 扫黑除恶专项斗争正式开展
-![image](assets/mao-zedong-thought-overview-001/image-055.png)
-![image](assets/mao-zedong-thought-overview-001/image-056.png)
-![image](assets/mao-zedong-thought-overview-001/image-057.png)
+
+
+
 - ——“老虎要露头就打，“苍蝇”乱飞也要拍
 - “保护伞”
 - 刘汉案，充分暴露了“保护伞”对黑恶势力蔓延、猖獗的助长作用

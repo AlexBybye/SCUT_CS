@@ -327,7 +327,36 @@ D.  本地回路、交换局、干线
 
 《计算机网络》试卷A 第 5 页 共 8 页
 
-![image](assets/computer-networks-014/image-001.png)
+
+
+```text
+Frame 1 (87 bytes on wire, 87 bytes captured)
+Ethernet II, Src: 202.112.18.128 (00:01:4a:83:72:1c), Dst: 202.112.18.254 (00:04:96:10:1a:a0)
+    Destination: 202.112.18.254 (00:04:96:10:1a:a0)
+    Source: 202.112.18.128 (00:01:4a:83:72:1c)
+    Type: IP (0x0800)
+Internet Protocol, Src: 202.112.18.128 (202.112.18.128), Dst: 202.112.17.33 (202.112.17.33)
+    Version: 4
+    Header length: 20 bytes
+    Differentiated Services Field: 0x00 (DSCP 0x00: Default; ECN: 0x00)
+    Total Length: 73
+    Identification: 0x464b (17995)
+    Flags: 0x00
+    Fragment offset: 0
+    Time to live: 128
+    Protocol: UDP (0x11)
+    Header checksum: 0x3bd7 [correct]
+    Source: 202.112.18.128 (202.112.18.128)
+    Destination: 202.112.17.33 (202.112.17.33)
+User Datagram Protocol, Src Port: 1890 (1890), Dst Port: domain (53)
+    Source port: 1890 (1890)
+    Destination port: domain (53)
+    Length: 53
+    Checksum: 0x872d [correct]
+Domain Name System (query)
+```
+
+
 
 <!-- page: 6 -->
 

@@ -349,23 +349,23 @@ $$
 
 3,  1,  3,  0,  3,  1,  2,  3.
 
-求![image](assets/probability-theory-010/image-101.png)的矩估计和最大似然估计.
+求$\theta$的矩估计和最大似然估计.
 
-**解**        ![image](assets/probability-theory-010/image-102.png)
+**解**        $EX=0\times\theta^2+1\times2\theta(1-\theta)+2\times\theta^2+3\times(1-2\theta)=3-4\theta$
 
-![image](assets/probability-theory-010/image-103.png)
+$\overline X=\frac18\times(3+1+3+0+3+1+2+3)=2$
 
-令$3-4\hat{\theta}=2$，解得![image](assets/probability-theory-010/image-105.png)的矩估计$\hat{\theta}_M=\frac{1}{4}$.      (5分)
+令$3-4\hat{\theta}=2$，解得$\theta$的矩估计$\hat{\theta}_M=\frac{1}{4}$.      (5分)
 
 对于给定的样本值,似然函数为
 
-![image](assets/probability-theory-010/image-107.png)
+$L(\theta)=4\theta^6(1-\theta)^2(1-2\theta)^4$
 
-![image](assets/probability-theory-010/image-108.png)
+$\ln L(\theta)=\ln4+6\ln\theta+2\ln(1-\theta)+4\ln(1-2\theta)$
 
-![image](assets/probability-theory-010/image-109.png)
+$\frac{d\ln L(\theta)}{d\theta}=\frac6\theta-\frac2{1-\theta}-\frac8{1-2\theta}=\frac{6-28\theta+24\theta^2}{\theta(1-\theta)(1-2\theta)}$
 
-令![image](assets/probability-theory-010/image-110.png),解得![image](assets/probability-theory-010/image-111.png).因![image](assets/probability-theory-010/image-112.png)不合题意,所以![image](assets/probability-theory-010/image-113.png)的最大似然估计为$\hat{\theta}_L=\frac{7-\sqrt{13}}{12}$.   (5分)
+令$\frac{d\ln L(\theta)}{d\theta}=0$,解得$\theta_{1,2}=\frac{7\pm\sqrt{13}}{12}$.因$\frac{7+\sqrt{13}}{12}>\frac12$不合题意,所以$\theta$的最大似然估计为$\hat{\theta}_L=\frac{7-\sqrt{13}}{12}$.   (5分)
 
 **七、(14分)**  设随机变量  $X$  与  $Y$  的概率分布分别为
 

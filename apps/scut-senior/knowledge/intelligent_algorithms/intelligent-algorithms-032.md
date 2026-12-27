@@ -10,4 +10,8 @@ locator_type: none
 
 # FEs
 
-![page-001.png](assets/intelligent-algorithms-032/page-001.png)
+![page-001.png](../_visuals/0da58e0057a6db3980c73036358c2e887983f51437e9300fde17ba7c6171459a.png)
+
+FEs数值随Terrain变化。横轴 Terrain；纵轴 FEs数值。图例：BBO_EACO、DE、PSO、SHADE、CMAES、Random_search。
+
+

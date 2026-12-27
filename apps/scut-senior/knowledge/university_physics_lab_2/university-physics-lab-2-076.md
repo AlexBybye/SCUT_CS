@@ -12,4 +12,4 @@ locator_type: page
 
 <!-- page: 1 -->
 
-![page-001.jpg](assets/university-physics-lab-2-076/page-001.jpg)
+

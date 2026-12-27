@@ -97,7 +97,15 @@ locator_type: slide
 
 ## McCall软件质量模型
 
-![image](assets/software-testing-036/image-001.png)
+
+
+**产品修正 PRODUCT REVITION**：可维护性(Maintainability)、可测试性(Testability)、灵活性(Flexibility)。
+
+**产品转移 PRODUCT TRANSITION**：互连性(Interoperability)、可移植性(Portability)、复用性(Reusability)。
+
+**产品运行 PRODUCT OPERATIONS**：正确性(Correctness)、可靠性(Reliability)、可使用性(Usability)、效率(Efficiency)、完整性(Integrity)。
+
+
 
 <!-- slide: 10 -->
 
@@ -108,7 +116,11 @@ locator_type: slide
 
 <!-- slide: 11 -->
 
-![image](assets/software-testing-036/image-002.png)
+![image](../_visuals/997732c2f20bbb82d653c50465de4e4b67d714428ede12634a4b3d91b9b571fb.png)
+
+软件质量 → 可移植性、可使用性、可维护性。可使用性包括可靠性、效率、人类工程；可维护性包括可测试性、可理解性、可修改性。右侧质量要素为设备独立性、自包含性、正确性、完备性、健壮性、一致性、可计测性、设备效率、可存取性、通信性、自描述性、结构化性、简单性、清晰性、可扩充性；详细多对多连线见图。
+
+
 
 <!-- slide: 12 -->
 
@@ -140,7 +152,17 @@ locator_type: slide
 
 ## ISO 9126质量模型
 
-![image](assets/software-testing-036/image-003.jpg)
+
+
+外部和内部质量：
+- 功能性：适合性、准确性、互操作性、保密安全性、功能性的依从性。
+- 可靠性：成熟性、容错性、易恢复性、可靠性的依从性。
+- 易用性：易理解性、易学性、易操作性、吸引性、易用性的依从性。
+- 效率：时间特性、资源利用性、效率依从性。
+- 维护性：易分析性、易改变性、稳定性、易测试性、维护性的依从性。
+- 可移植性：适应性、易安装性、共存性、易替换性、可移植性的依从性。
+
+
 
 <!-- slide: 15 -->
 
@@ -417,7 +439,29 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 
 ## 练习：请计算最大嵌套层次
 
-![image](assets/software-testing-036/image-007.png)
+
+
+```c
+void _near _pascal CloseAllChildren ()
+{
+    register HWND hwndT;
+
+    ShowWindow(hwndMDIClient,0);
+
+    while ( hwndT = GetWindow (hwndMDIClient, 5)){
+
+    while (hwndT && GetWindow (hwndT, 4))
+        hwndT = GetWindow (hwndT, 2);
+
+    if (!hwndT)
+        break;
+
+    SendMessage (hwndMDIClient, 0x0221, (WORD)hwndT, 0L);
+    }
+}
+```
+
+
 - 1
 - 2
 - 3
@@ -440,7 +484,21 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 
 - 《结构化测试：使用圈复杂度的一种测试方法学》
 - NIST(美国标准技术协会)的测试标准
-![image](assets/software-testing-036/image-008.png)
+
+
+NIST Special Publication 500-235
+
+Structured Testing: A Testing Methodology Using the Cyclomatic Complexity Metric
+
+Arthur H. Watson; Thomas J. McCabe
+
+Prepared under NIST Contract 43NANB517266
+
+Dolores R. Wallace, Editor
+
+Computer Systems Laboratory, National Institute of Standards and Technology, Gaithersburg, MD 20899-0001. September 1996.
+
+
 
 <!-- slide: 38 -->
 
@@ -829,7 +887,11 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 
 ## 例子1
 
-![image](assets/software-testing-036/image-014.png)
+![image](../_visuals/8df1f4c41c8430580e8533aa2c03523c5ca221b1ab18ca18b454cce69b9bec2e.png)
+
+Flowgraphs for 'lowrisk' in 'graphs'. Page 1 of 3, 3X. Program: graphs; File: graphs.c; lowrisk (A); Language: c; Cyclomatic Graph; Cyclomatic 7; Essential 1; Design 4. 05/10/96. Superimposed, Upward Flows, Loop Exits, Plain Edges. 节点0–20。
+
+
 - 可靠
   - 逻辑简单
   - 不易犯错
@@ -851,7 +913,11 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
   - 可以被理解
   - 可以被修改
   - 复杂度可以被降低
-![image](assets/software-testing-036/image-015.png)
+![image](../_visuals/595acd3dca86e690352aabf3382b35620afa1913d23e4c1776f0b5c15f24e83f.png)
+
+Flowgraphs for 'unreliable' in 'graphs'. Page 1 of 3, 3X. Program: graphs; File: graphs.c; unreliable (B); Language: c; Cyclomatic Graph; Cyclomatic 16; Essential 1; Design 3. 05/10/96. Superimposed, Upward Flows, Loop Exits, Plain Edges. 节点0–40。
+
+
 
 <!-- slide: 63 -->
 
@@ -864,7 +930,11 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
   - 难以理解
   - 难以修改
   - 难以降低复杂度
-![image](assets/software-testing-036/image-016.png)
+![image](../_visuals/5968d8db45edad35314c4550cfda650161e1391f55b665d1bc7b6d828712031c.png)
+
+Flowgraphs for 'unmaintainable' in 'graphs'. Page 1 of 3, 3X. Program: graphs; File: graphs.c; unmaintainable (C); Language: c; Cyclomatic Graph; Cyclomatic 22; Essential 22; Design 6. 05/10/96. Superimposed, Upward Flows, Loop Exits, Plain Edges.
+
+
 
 <!-- slide: 64 -->
 
@@ -875,7 +945,11 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
   - 修正起来太复杂
 - 结论: 在开发过程或维护过程中控制复杂度
   - 远离度量的门限
-![image](assets/software-testing-036/image-017.png)
+![image](../_visuals/ecb3a9f41a31e29eb66d3a0c46d9b99a8af5dce802a895f58fd1a92b8a2b7579.png)
+
+Zoom Graphics. Page 1 of 1, 3X. Program: tricky; RUNCOM (D); Cyclomatic Graph; Cyclomatic 192; Essential 151; Design 36. 05/10/96. Superimposed, Upward Flows, Loop Exits, Plain Edges.
+
+
   - 重新开发过于庞大
 
 <!-- slide: 65 -->
@@ -1102,7 +1176,7 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 ## VNF示例
 
 - 将A && (B || C)误写成
-![image](assets/software-testing-036/image-018.png)
+$\overline{A} \land (B\lor C)$（原图使用 `&&`、`||`）。
 - F
 - T
 - T
@@ -1146,7 +1220,7 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 | 4 | T | F | F | F | F |
 | 5 | F | T | T | T | T |
 
-![image](assets/software-testing-036/image-019.png)
+$\overline{A}$
 
 <!-- slide: 80 -->
 
@@ -1199,7 +1273,15 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 
 <!-- slide: 85 -->
 
-![image](assets/software-testing-036/image-020.png)
+
+
+缺陷过程：新建 → 打开 → 已修复 → 已关闭。
+
+变更过程：已输入 → 在评审 → 已分派 → 已解决 → 结束。其中已分派 → 在评审（重新考虑）；已解决 → 已分派（重做）；已分派与实施双向连接，实施包含分派任务及文件/目录。
+
+同步关系：新建↔已输入；打开↔在评审/已分派；已修复↔已解决；已关闭↔结束。
+
+
 
 <!-- slide: 86 -->
 
@@ -1408,7 +1490,7 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 - Tom McCabe 1976年发表《软件复杂度》的论文
 - 1977年建立McCabe&Associates公司，推广结构测试方法
 - 1982年发表论文《结构测试：使用圈复杂度的软件测试方法》（美国国家标准局专刊500-99），McCabe测试技术被美国国家标准技术学会（NIST）采用
-![image](assets/software-testing-036/image-022.jpg)
+NIST Special Publication 500-235. Structured Testing: A Testing Methodology Using the Cyclomatic Complexity Metric. McCabe & Associates.
 
 <!-- slide: 103 -->
 
@@ -1458,33 +1540,63 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 ## McCabe EQ
 
 - 怎样度量和提高软件质量?
-![image](assets/software-testing-036/image-023.jpg)
-![image](assets/software-testing-036/image-024.jpg)
-![image](assets/software-testing-036/image-025.png)
+![image](../_visuals/9d10389908ca1f49eb3d75e03d4d1af86270063afd99290f86535be54bd49896.jpg)
+
+Battlemap. Program Multipad, Functional View, Standard Mode. System Metrics: S0=100, S1=83, ObjectS1=83 [root: MPFrameWndProc]. Coloring on metrics evg and vg (primary/secondary). 节点颜色绿/黄/红区分指标；根节点 MPFrameWndProc，CommandHandler，以及 ReadFile、ChangeFile、PrintFile、Find、FindNext、FindPrev、QueryCloseAllChildren、AlreadyOpen、AddFile、GetPrinterDC、MyFindText、LoadFile、RealSlowCompare 等调用节点。Program 'Multipad' loaded.
+
+
+
+
+Module Metrics, Page 1, 03/11/98. Program: cache.
+
+| Module Name | Mod # | v(G) | ev(G) | iv(G) | # Lines | Line # |
+|---|---:|---:|---:|---:|---:|---:|
+| main | 2 | 15 | 1 | 14 | 115 | 240 |
+| cache:BlockToReplace | 18 | 9 | 1 | 3 | 40 | 171 |
+| cache:PlaceAddressInCache | 15 | 5 | 3 | 2 | 26 | 213 |
+| cache:fAddressInCache | 14 | 5 | 3 | 2 | 24 | 110 |
+| cache:DisplayCache | 6 | 3 | 1 | 3 | 20 | 88 |
+| cache:WriteAddress | 10 | 3 | 1 | 2 | 16 | 153 |
+| cache:log2 | 4 | 3 | 1 | 1 | 12 | 58 |
+| cache:ReadAddress | 9 | 2 | 1 | 2 | 15 | 136 |
+| cache:CreateCache | 5 | 2 | 1 | 2 | 14 | 72 |
+| cache:SetNumFromBlockFrame | 17 | 1 | 1 | 1 | 9 | 368 |
+| cache:BlockFrameFromAddress | 16 | 1 | 1 | 1 | 9 | 357 |
+| Total | | 49 | 15 | 33 | 300 | |
+| Average | | 4.45 | 1.36 | 3.00 | 27.27 | |
+
+Rows in Report: 11.
+
+
+Metric Trends — Page 1 of 5 v(G)。Program: pget3；Metric: v(G) (02/19/98 to current)；Thr 10.00；Min 1.00。趋势图绿色折线从高于黄色阈值线下降到与其相交，随后下降至低于阈值并趋于平坦。Page 1 03/09/98。Module Name / v(G) 02/19/98：do_asku nov1、do_gotu nov1、do_many_avch nov1、do_many_ward nov1、do_many nov1、do_gprec_loop_split nov1、do_gprec_loop nov1、do_gprec nov1、do_match nov1、do_gokay nov1、pget_main 77。Total 77；Average 77.00；Maximum 77；Rows in Report: 11。
 
 <!-- slide: 107 -->
 
 ## 测量软件质量
 
 - 得到代码的流程图
-![image](assets/software-testing-036/image-026.png)
+节点边：0→1*→2→3；3→4*→5→6；3→13*→14→15→16；6→7→12；6→8→9*→10；10以黄色回路回到8；8以紫色弧线连到11；11→12；16→17→18*→19→23；16→20→21*→22→23；12→24；23→24；24→25。星号标记绿色节点。
 - 简单的, 结构好的代码
-![image](assets/software-testing-036/image-027.png)
+向左红箭头（上一页/返回按钮图示）。
 
 <!-- slide: 108 -->
 
 ## 测量软件质量
 
 - 得到代码的流程图
-![image](assets/software-testing-036/image-028.png)
+![image](../_visuals/a80bbf5af569ce888b7567f4bde52de184b1d7adfe6ac14af5b345060251ba13.png)
+
+密集控制流图。节点编号从0至194，可见青色普通连接、灰白标注、绿色星号高亮节点以及黄色、紫色循环弧线；具体路径请见图。
+
+
 - 复杂的, 结构差的代码
-![image](assets/software-testing-036/image-029.png)
+向左红箭头（上一页/返回按钮图示）。
 - 难 于 理 解
-![image](assets/software-testing-036/image-030.png)
+红色方块（停止按钮图示）。
 - 不 好 测 试
-![image](assets/software-testing-036/image-031.png)
+红色方块（停止按钮图示）。
 - 可能带有错误
-![image](assets/software-testing-036/image-032.png)
+红色方块（停止按钮图示）。
 
 <!-- slide: 109 -->
 
@@ -1492,14 +1604,18 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 
 - 强大的图形技术帮助系统分析
 - 散点图比较任意两个度
-![image](assets/software-testing-036/image-033.png)
-![image](assets/software-testing-036/image-034.png)
+向左红箭头（上一页/返回按钮图示）。
+![image](../_visuals/ad77f000ea8764e30ad2db4e794154e825871f2b5122cae6b5ab689c920eae7d.png)
+
+横轴 v(G)、纵轴 ev(G)，标记交点附近坐标 (10.00, 4.00)。绿色星形散点；部分沿底部聚集，另一组总体从左下向右上分布。
+
+
 - Unstructure
 - Logic size
 - 不可信的,难维护的函数
-![image](assets/software-testing-036/image-035.png)
+红色方块（停止按钮图示）。
 - 可信的,易于维护的函数
-![image](assets/software-testing-036/image-036.png)
+红色方块（停止按钮图示）。
 
 <!-- slide: 110 -->
 
@@ -1507,25 +1623,58 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 
 - 颜色可配置
 - 关注模块之间的调用关系
-![image](assets/software-testing-036/image-037.png)
+![image](../_visuals/fc42e089eacd8dc23380fba64fa479ba26f20e6c4b463051bc5d0aff0e1b3d84.png)
+
+节点：2 main（红）、8 commands（红）、26 command:cmd_char（黄）、53 command:cmd_erase、116 caret_char、112 bell、115 control_char、75 backspace、117 vbell、129 tputs、118 putc、126 flush、130 write（绿）。青色连接展示功能调用及共享下级节点。
+
+
 - 内部复杂度低
-![image](assets/software-testing-036/image-038.png)
+
 - 内部复杂度中
-![image](assets/software-testing-036/image-039.png)
+
 - 内部复杂度高
-![image](assets/software-testing-036/image-040.png)
+
 - 提高理解
-![image](assets/software-testing-036/image-041.png)
+向右红箭头（下一页/前进按钮图示）。
 - 部分代码放大
-![image](assets/software-testing-036/image-042.png)
+向右红箭头（下一页/前进按钮图示）。
 
 <!-- slide: 111 -->
 
 ## 软件可视化
 
-![image](assets/software-testing-036/image-043.png)
+![image](../_visuals/3d1827613865117890f104a2a5176a0f29846e4c4900a0e3e3f1e0e822d90d70.png)
+
+AH init_option；源码行341–368：
+```c
+init_option()
+{
+    register struct option *o;
+    register char *p;
+    /* First do special cases, not in option table. */
+    first_cmd = every_first_cmd = (0);
+    f_nbufs = 5; /* -bf */
+    p_nbufs = 12; /* -bp */
+    p = all_options;
+    *p++ = 'b';
+    for (o = option; o->oletter != '\0'; o++)
+    {
+        /* Set each variable to its default.
+         * Also make a list of all options, in "all_options".
+         */
+        *(o->ovar) = o->odefault;
+        *p++ = o->oletter;
+        if (o->otype & 02)
+            *p++ = ((o->oletter)-'a'+'A');
+    }
+    *p = '\0';
+}
+```
+高亮第356行（AH1 AH2）；341行AH0，362行AH3，364行AH4，365行AH5，366行AH6 AH7，368行AH8。
+
+
 - 逻辑图和代码列表
-![image](assets/software-testing-036/image-044.png)
+向左红箭头（上一页/返回按钮图示）。
 - 图形和代码之间
 - 交叉参考
 
@@ -1533,7 +1682,16 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 
 ## 测试路径的设计
 
-![image](assets/software-testing-036/image-045.png)
+![image](../_visuals/bbeff5570c9e5dd329f2c5f88588a041685be0cb2666b43129a55e4a75873ecb.png)
+
+Test Paths for 'convert'; Page 6 of 8 convert; Magnification Level: 2; Graph (45)%；Program Convert；convert (G)；Cyclomatic Test Path (6 of 8)；Cyclomatic 8；Essential 1；Design 2。05/17/02；Superimposed、Upward Flows、Loop Exits、Plain Edges。Cyclomatic Test Path 6 (of 8) 可见序列：0 1 2 3 4 5 6 13 14 15 16 17 18 19 ... 26 27 28 29 30 31 32 33 34（窗口截断中段）。
+- 39(3): ret_val==OK ==> TRUE
+- 45(4): type ==> OCTAL
+- 69(14): ret_val==OK ==> TRUE
+- 83(21): digit>9 ==> TRUE
+- 94(27): temp_number!=0 ==> FALSE
+
+
 
 <!-- slide: 113 -->
 
@@ -1558,9 +1716,50 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 - 评定测试覆盖率
 - 定位测试过的代码
 - 提高软件可靠性，降低风险
-![image](assets/software-testing-036/image-046.jpg)
-![image](assets/software-testing-036/image-047.jpg)
-![image](assets/software-testing-036/image-048.png)
+![image](../_visuals/21df41a8ab86fc6a7de2c4e9d85293e671086ef89eb455dd5cdca8d395603e31.jpg)
+
+Battlemap。Program Multipad, Functional View, Coverage Mode。System Metrics: S0=100, S1=83, ObjectS1=83 [root: MPFrameWndProc]。Coloring on Path Coverage。可见黄色节点5 MPFrameWndProc、22 CommandHandler、50 QueryCloseAllChildren；绿色47 Find；红色40 ReadFile、41 ChangeFile、46 PrintFile、48 FindNext、49 FindPrev、51 CloseAllChildren、62 AddFile、63 GetPrinterDC、64 MyFindText、91 LoadFile、92 RealSlowCompare；底部提示 Import complete。
+
+
+
+
+Test Coverage Report — Page 1 10/02/98
+|Module Name|v(G)|% Paths Covered|iv(G)|% iv(G) Covered|Branches|% Branches Covered|
+|---|---:|---:|---:|---:|---:|---:|
+|AlreadyOpen|9|11.11|5|20.00|17|11.76|
+|AddFile|4|0.00|4|0.00|7|85.71|
+|LoadFile|4|25.00|4|25.00|7|57.14|
+|ReadFile|4|0.00|3|0.00|7|71.43|
+|ChangeFile|3|0.00|3|0.00|5|0.00|
+|RealSlowCompare|6|33.33|3|66.67|11|54.55|
+|MyFindText|5|60.00|5|60.00|9|88.89|
+|FindPrev|1|100.00|1|100.00|1|100.00|
+|FindNext|1|100.00|1|100.00|1|100.00|
+|Find|1|100.00|1|100.00|1|100.00|
+|GetPrinterDC|9|0.00|7|0.00|17|0.00|
+|PrintFile|15|0.00|14|0.00|29|0.00|
+|MPFrameWndProc|8|75.00|8|75.00|10|80.00|
+|InitializeMenu|11|54.55|6|33.33|21|66.67|
+|CloseAllChildren|5|0.00|4|0.00|9|0.00|
+|CommandHandler|27|29.63|26|30.77|31|29.03|
+|MPError|1|100.00|1|100.00|1|100.00|
+|QueryCloseAllChildren|4|25.00|4|25.00|7|71.43|
+|Total|118||100||191||
+|Average|6.56|39.65|5.56|40.88|10.61|56.48|
+Rows in Report: 18（照图记录）。
+
+
+![image](../_visuals/0e455b269d2bc7950a9eb907174465a3fde358d744abef94d4c10aab5a07d8ff.png)
+
+Test Paths for 'main'。Page 1 of 9 main；Program: shape；main (BM)；Cyclomatic Test Path (1 of 9)；Cyclomatic 9；Essential 4；Design 6。路径序列可见 0 1 2 3 4 5 6 7 8 11 ... 33 34 35 40 41 42 47 48 49 50 51 52 53 58 59 60 61（中间被窗口截断）。
+- 1622(6): argc==1 ==> TRUE
+- 1629(15): !strcmp(szAddshape,"y") ==> FALSE
+- 1637(23): !strcmp(szAddshape,"y") ==> FALSE
+- 1647(35): theShapeList.Elements() ==> FALSE
+- 1656(42): theShapeList.Elements() ==> FALSE
+- 1670(53): !strcmp(szAddshape,"y") ==> FALSE
+
+
 
 <!-- slide: 116 -->
 
@@ -1575,10 +1774,44 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 
 ## 聚焦软件测试
 
-![image](assets/software-testing-036/image-049.png)
-![image](assets/software-testing-036/image-050.png)
+![image](../_visuals/a8be66ad355c5f061c85518a522e4bb84fb3d74b963e268c85b94bb495a42d02.png)
+
+软件覆盖视图：大量青色连线与灰色连线交叉构成网络，部分节点以红白微小标记显示；需比较实际图形中覆盖边。
+
+
+
+
+Branch Coverage Metrics — Page 1 08/10/98; Program: chess
+|Module Name|# Branches|# Covered|% Covered|
+|---|---:|---:|---:|
+|UnmakeMove|35|0|0.00|
+|SEARCH:UpdatePieceList|5|0|0.00|
+|SEARCH:EnPassant|5|0|0.00|
+|ShowNodeCnt|3|0|0.00|
+|SMessageBox|1|0|0.00|
+|MakeMove|59|13|22.03|
+|castle|37|10|27.03|
+|VerifyMove|27|13|48.15|
+|SqAtakd|41|20|48.78|
+|algbr|13|7|53.85|
+|SEARCH:LinkMove|27|15|55.56|
+|MoveList|13|8|61.54|
+|SEARCH:GenMoves|21|14|66.67|
+|ElapsedTime|15|11|73.33|
+|UpdateClocks|11|9|81.82|
+|ZeroRPT|5|5|100.00|
+|InitializeStats|11|11|100.00|
+|Total|329|136|738.76|
+|Average|19.35|8.00|43.46|
+Rows in Report: 17
+
+
 - 覆盖率报告
-![image](assets/software-testing-036/image-051.png)
+![image](../_visuals/b0ea9d9504e7724a5ca2d2ba443f2627c79aa139d8013ff7f94c248e9697134c.png)
+
+Slice for 'OutputMove'。Graph (47)%；Program: chess；OutputMove (CE)；Edge Coverage Graph；Cyclomatic 7；Essential 1；Design 7；08/10/98；Superimposed、Upward Flows、Loop Exits、Plain Edges。Annotated Source Listing，Program: chess，File: ..\MSWDSP.i，Language: instc_app；CE OutputMove；v(G)=7, ev(G)=1, iv(G)=7，Start Line 80570。源码高亮多处分支条件：`root->flags & 0x0400`、`root->score == -9999`、`root->score == 9998`、`root->score < -9000`、`root->score > 9000`、`flag.post`，及消息提示、显示更新、节点计数。原图右端截断的代码不补写。
+
+
 - 测试的路径
 - 测试的代码
 
@@ -1586,18 +1819,22 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 
 ## 聚焦软件测试
 
-![image](assets/software-testing-036/image-052.png)
-![image](assets/software-testing-036/image-053.png)
+![image](../_visuals/831fa7499f2a9215f42fd0113e13a758592f2e62bc217e2a565db21de291f110.png)
+
+软件覆盖视图，青色边相较前图呈现不同实际执行覆盖范围；灰色、红白节点标记与青色覆盖连线需保留。
+
+
+Chess；菜单 File / Edit / Options / Skill / Side / Colors / Hint。标准国际象棋初始棋盘（红方棋子在第7–8横排、白方在第1–2横排）；Computer is black；It is White's turn；You: 5:00；Computer 未显示时间。
 - 可以测试任何类型的应用
-![image](assets/software-testing-036/image-054.png)
+向左红箭头（上一页/返回按钮图示）。
 
 <!-- slide: 119 -->
 
 ## 聚焦软件测试
 
 - 走棋…...
-![image](assets/software-testing-036/image-055.png)
-![image](assets/software-testing-036/image-056.png)
+向左红箭头（上一页/返回按钮图示）。
+Chess；菜单 File / Edit / Options / Skill / Side / Colors / Hint。标准国际象棋初始棋盘（红方棋子第7–8横排、白方第1–2横排）；Computer is black；It is White's turn；You: 5:00；Computer 未显示时间。
 
 <!-- slide: 120 -->
 
@@ -1605,17 +1842,21 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 
 - 执行被跟踪…
 - 跟踪文件产生
-![image](assets/software-testing-036/image-057.png)
-![image](assets/software-testing-036/image-058.png)
+向左红箭头（上一页/返回按钮图示）。
+Chess。My move is e7e6；Computer: 5:00；You: 0:00；Computer is black；It is White's turn。画面白兵已从 e2 移到 e4，红方 e7 兵仍显示在 e7，其余可见棋子处于初始位置。
 - 跟踪文件
 - 001000101100
 
 <!-- slide: 121 -->
 
-![image](assets/software-testing-036/image-059.png)
+![image](../_visuals/65a85e44c1d4acbf95c7dc78c5ca550ef2357f6e15e829e5c4f8a900d3b41339.png)
+
+覆盖网络图：主要交叉连线为灰白色而非青色，节点保留红白标记。
+
+
 - 图形显示覆盖率信息
 - 输入跟踪信息
-![image](assets/software-testing-036/image-060.png)
+向左红箭头（上一页/返回按钮图示）。
 - 001000101100
 - 聚焦软件测试
 
@@ -1623,21 +1864,40 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 
 ## 聚焦软件测试
 
-![image](assets/software-testing-036/image-061.png)
+![image](../_visuals/a8be66ad355c5f061c85518a522e4bb84fb3d74b963e268c85b94bb495a42d02.png)
+
+软件覆盖视图：大量青色连线与灰色连线交叉构成网络，部分节点以红白微小标记显示；需比较实际图形中覆盖边。
+
+
 - 显示执行路径
 - 显示测试的程度
-![image](assets/software-testing-036/image-062.png)
+向左红箭头（上一页/返回按钮图示）。
 - 被测的代码
 
 <!-- slide: 123 -->
 
 ## 聚焦软件测试
 
-![image](assets/software-testing-036/image-063.png)
-![image](assets/software-testing-036/image-064.jpg)
+![image](../_visuals/fc42e089eacd8dc23380fba64fa479ba26f20e6c4b463051bc5d0aff0e1b3d84.png)
+
+节点：2 main（红）、8 commands（红）、26 command:cmd_char（黄）、53 command:cmd_erase、116 caret_char、112 bell、115 control_char、75 backspace、117 vbell、129 tputs、118 putc、126 flush、130 write（绿）。青色连接展示功能调用及共享下级节点。
+
+
+
+
+Data Dictionary；File / Reports / Highlight / Help；4 data elements in specified data set；cmd_col ... curr_ac。
+|Dcl Name|Type|Module|
+|---|---|---|
+|glo cmd_col|int|cmd_char|
+|glo cmd_col|int|cmd_erase|
+|glo cmd_col|int|commands|
+|glo curr_ac|int|main|
+Page 1 of 1；Locate Element；Data Set ...；Create Class ...；Find Module on Battlemap。
+
+
 - 数据集合
 - 显示数据集合
-![image](assets/software-testing-036/image-065.png)
+向左红箭头（上一页/返回按钮图示）。
 - 数据字典，分析数据的使用
 
 <!-- slide: 124 -->
@@ -1645,25 +1905,115 @@ N2 =12:   f  1  n  7  i  1  i  n  i  1  f  i
 ## 可视化数据
 
 - 数据可以跟踪
-![image](assets/software-testing-036/image-066.png)
+![image](../_visuals/d37f07af247e78c7455047e22daf785e6ef7049410117bf7b983c9d6fed21df7.png)
+
+节点：2 main、8 commands（灰底红字）；23 cmd_char（灰底红字）；50 cmd_erase、121 caret_char、120 control_char、123 putc（灰底绿字）；117 bell、73 backspace、122 vbell、134 tputs、131 flush、135 write（绿底）。青色连线及箭头详见图。
+
+
 - 数据在这里
 
 <!-- slide: 125 -->
 
 ## 可视化软件
 
-![image](assets/software-testing-036/image-067.png)
+![必要图示](../_visuals/a958e0069ee18af70b0eeadc239eaf9c2e683c330f87d9d014921248f79a0751.png)
+
+McCabe 分析界面：左侧编号 0—37 的控制流图，Loop Exits、Plain Edges；右侧 File: ..\ch.1，Language: c_npp，Module Letter/Name，v(G)=12，ev(G)=5，iv(G)=6，Start Line=278，模块 A fch_get。屏幕右边原本截断，省略号表示截断。
+```c
+fch_get()
+{
+    register struct buf *bp;
+    register int n;
+    register int end;
+    POSITION pos;
+
+    /*
+     * Look for a buffer holding the desired bloc…
+     */
+    for (bp = buf_anchor.next; bp != ((struct bu…
+        if (bp->block == ch_block)
+            goto found;
+    /*
+     * Block is not in a buffer.
+     * Take the least recently used buffer
+     * and read the desired block into it.
+     */
+    bp = buf_anchor.prev;
+    bp->block = ch_block;
+    pos = ch_block * 1024;
+    if (ispipe)
+    {
+        /*
+         * The block requested should be one …
+         * the last block read.
+         */
+        if (ch_block != ++last_piped_block)
+        {
+```
+结构标注：278 A0；288 A1 A2；289 A3*；290 A4；296 A5 A6*；299 A7；305 A8*。
+
+
 - 跟踪到流程图和代码列表中
 - 数据在这里
 - 强大的数据显示工具
-![image](assets/software-testing-036/image-068.png)
+向左红箭头（上一页/返回按钮图示）。
 
 <!-- slide: 126 -->
 
 ## McCabe的质量分析报告
 
-![image](assets/software-testing-036/image-069.png)
-![image](assets/software-testing-036/image-070.png)
+
+
+McCabe质量分析报告（目录节选）：
+
+| 章节 | 页码 |
+|---|---:|
+| 2. 被分析的源代码文件清单 | 2 |
+| 3. 软件质量详细报告 | 3 |
+| 3.1 静态质量分析模型 | 3 |
+| 3.1.1 质量因素 | 3 |
+| 3.1.2 质量标准 | 3 |
+| 3.1.3 复杂度 | 3 |
+| 3.2 函数可测试性的分析报告 | 3 |
+| 3.2.1 质量报告 | 3 |
+| 3.2.2 函数 Metrics 详细描述 | 8 |
+| 3.2.3 函数可视化详细报告 | 9 |
+| 3.3 函数稳定性的分析报告 | 10 |
+| 3.3.1 质量报告 | 10 |
+| 3.3.2 函数 Metrics 详细描述 | 15 |
+| 3.3.3 函数可视化详细报告 | 15 |
+| 3.4 函数可改变性的分析报告 | 16 |
+| 3.4.1 质量报告 | 16 |
+| 3.4.2 函数 Metrics 详细描述 | 21 |
+| 3.4.3 函数可视化详细报告 | 22 |
+| 3.5 函数可分析性的分析报告 | 23 |
+| 3.5.1 质量报告 | 23 |
+| 3.5.2 函数 Metrics 详细描述 | 28 |
+| 3.5.3 函数可视化详细报告 | 28 |
+
+
+
+
+根据以上统计，此被测程序中可分析性质量等级为差的函数共10个，在被分析的源代码中占7.24%，其余统计结果如下：
+
+| 质量因素 | 优秀 | 良好 | 合格 | 差 |
+|---|---:|---:|---:|---:|
+| 可分析性 | 78 | 34 | 16 | 10 |
+
+McCABE IQ 质量分析报告，第27页。
+
+### 3.5.2 函数 Metrics 详细描述
+描述质量报告中处于等级差的函数 Metrics 统计。
+
+| 函数名字 | File | vg | evg | 行数 |
+|---|---|---:|---:|---:|
+| ChessWndProc | D:\chess\CHESS.C | 112 | 23 | 484 |
+| EVAL\KingScan | D:\chess\EVAL.C | 31 | 21 | 74 |
+| EVAL\PawnValue | D:\chess\EVAL.C | 60 | 42 | 124 |
+
+最后一行底部被工具栏遮挡，余下未展示。
+
+
 
 <!-- slide: 127 -->
 
@@ -1866,7 +2216,7 @@ READ !
 - 度量元
 - 极限值
 - [1..10]
-![image](assets/software-testing-036/image-074.jpg)
+灰度质量等级示意条：竖向由白色、浅灰、灰色、灰色至黑色区域组成；前四格等高，下方黑区较长。对应页面另列优秀、一般、好、差等质量等级。
 - 优秀
 - 一般
 - 好

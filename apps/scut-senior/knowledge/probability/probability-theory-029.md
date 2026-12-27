@@ -47,19 +47,19 @@ $$
 
 三、**(10分)**玻璃杯成箱出售，每箱20只。已知任取一箱，箱中0、1、2只残次品的概率相应为0.8、0.1和0.1，某顾客欲购买一箱玻璃杯，在购买时，售货员随意取一箱，而顾客随机地察看4只，若无残次品，则买下该箱玻璃杯，否则退回。试求：（1）顾客买下该箱的概率 ；（2）在顾客买下的该箱中，没有残次品的概率 。
 
-**四、（15）**设二维随机变量![image](assets/probability-theory-029/image-020.png)的概率分布为
+**四、（15）**设二维随机变量$(X,Y)$的概率分布为
 
-![image](assets/probability-theory-029/image-021.png)
+$Y$
 
-![image](assets/probability-theory-029/image-022.png)            -1           0           1
+$X$            -1           0           1
 
--1                ![image](assets/probability-theory-029/image-023.png)          0        0.2
+-1                $a$          0        0.2
 
-0        0.1        ![image](assets/probability-theory-029/image-024.png)        0.2
+0        0.1        $b$        0.2
 
-1         0     0.1        ![image](assets/probability-theory-029/image-025.png)
+1         0     0.1        $c$
 
-其中![image](assets/probability-theory-029/image-026.png)、![image](assets/probability-theory-029/image-027.png)、![image](assets/probability-theory-029/image-028.png)为常数，且![image](assets/probability-theory-029/image-029.png)的数学期望![image](assets/probability-theory-029/image-030.png),![image](assets/probability-theory-029/image-031.png),记![image](assets/probability-theory-029/image-032.png). 求  (1) ![image](assets/probability-theory-029/image-033.png)、![image](assets/probability-theory-029/image-034.png)、![image](assets/probability-theory-029/image-035.png)的值;   (2)![image](assets/probability-theory-029/image-036.png)的概率分布;   (3)![image](assets/probability-theory-029/image-037.png).
+其中$a$、$b$、$c$为常数，且$X$的数学期望$EX=-0.2$,$P\{Y\le0\mid X\le0\}=0.5$,记$Z=X+Y$. 求  (1) $a$、$b$、$c$的值;   (2)$Z$的概率分布;   (3)$P\{X=Z\}$.
 
 **五、（15）**设随机变量$X$的概率密度为
 

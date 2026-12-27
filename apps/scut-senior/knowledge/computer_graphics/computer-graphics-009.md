@@ -18,7 +18,7 @@ locator_type: page
 Email: chhxian@scut.edu.cn
 华南理工大学计算机科学与工程学院
 
-![image](assets/computer-graphics-009/image-001.png)
+
 
 <!-- page: 2 -->
 
@@ -31,9 +31,9 @@ Email: chhxian@scut.edu.cn
 • 办公室：B3-202-2
 • 课程QQ群（见二维码）
 
-![image](assets/computer-graphics-009/image-002.png)
 
-![image](assets/computer-graphics-009/image-003.png)
+
+课程QQ交流群：2025计算机图形学@SCUT；群号：134660465。
 
 <!-- page: 3 -->
 
@@ -67,11 +67,19 @@ Example: Polyhedral wigeon
 
 4
 
-![image](assets/computer-graphics-009/image-004.png)
+鸭子三角网格线框示例：由大量离散顶点和三角形边构成鸭身、头部和上举的翅膀，网格包含6656 faces（面）、3474 vertices（顶点）。
 
-![image](assets/computer-graphics-009/image-005.jpeg)
+![image](../_visuals/6f300c7fe9a92ccb38549797d0ccadcc37cd191b830a8f50b29d743d47b1d662.jpg)
 
-![image](assets/computer-graphics-009/image-006.jpeg)
+鸭子网格模型的平面着色（Flat shading）示例：三角面片之间亮度变化突兀，身体与两翼可见明显多边形棱面；网格含6656面、3474顶点。
+
+
+
+![image](../_visuals/5be47e91cac5b9391b6c6f61fdb664302776a30acb47e45fc01066a28945a13f.jpg)
+
+鸭子网格模型的 Smooth shading（平滑着色）示例：仍是同一几何网格（6656面，3474顶点），面片之间的颜色逐渐过渡，视觉上呈连续、平滑的曲面。
+
+
 
 <!-- page: 5 -->
 
@@ -89,21 +97,21 @@ Example: Polyhedral wigeon
 
 5
 
-![image](assets/computer-graphics-009/image-007.jpeg)
+网格表达示例：同一人像雕塑左侧为较粗且稀疏的四边形网格，右侧为密集四边形网格；提高网格分辨率后轮廓、面部、手臂等形状的几何细节能够具体表达。
 
-![image](assets/computer-graphics-009/image-008.jpeg)
+多边形网格（Polygonal mesh）示例：细长不规则三维物体采用较少且较大的三角面进行近似，轮廓较粗糙，局部形态细节不足。
 
-![image](assets/computer-graphics-009/image-009.jpeg)
+同一细长不规则物体采用更多、较细的三角面表示，轮廓与部分局部凹凸形状更清晰。
 
-![image](assets/computer-graphics-009/image-010.jpeg)
+同一细长不规则物体采用密集的小三角形构成网格，与较粗的网格相比能表现更多曲面变化、细节以及相对平滑的轮廓。
 
 <!-- page: 6 -->
 
 6
 
-![image](assets/computer-graphics-009/image-011.png)
+多边形网格示例：人物胸像由红色线框表示，面部五官和衣领附近的网格较密，其他相对平坦的区域网格较稀疏。
 
-![image](assets/computer-graphics-009/image-012.png)
+与线框胸像相对应的黄色多边形表面渲染：不同多边形面显示不同的颜色明暗，头发、衣服和脸部表面可见明显的几何分片。
 
 <!-- page: 7 -->
 
@@ -145,13 +153,13 @@ Example: Polyhedral wigeon
 
 8
 
-![image](assets/computer-graphics-009/image-013.jpeg)
+建筑物三维点云：黑底上的大量白色离散点构成建筑立面、窗户、平地和树木的空间轮廓。
 
-![image](assets/computer-graphics-009/image-014.jpeg)
+X线断层扫描数据示例：一组4×4排列的头部横断面灰度图像，表示沿头部不同高度获取的一系列二维切片；各层颅骨轮廓与内部组织形态存在变化。
 
-![image](assets/computer-graphics-009/image-015.jpeg)
+断层数据三维重建示例：红色人体头部表面模型，头顶和面部保留了逐层切片所产生的层状纹理及部分表面伪影。
 
-![image](assets/computer-graphics-009/image-016.jpeg)
+植物三维重建示例：大量彩色点呈现植株的主干、分枝和叶片形态。
 
 <!-- page: 9 -->
 
@@ -159,7 +167,7 @@ Example: Polyhedral wigeon
 
 9
 
-![image](assets/computer-graphics-009/image-017.jpeg)
+3D扫描仪应用：设备向大卫雕像头部投射橙红色激光线，由扫描装置读取物体表面几何信息。
 
 <!-- page: 10 -->
 
@@ -167,9 +175,9 @@ Kinect
 
 10
 
-![image](assets/computer-graphics-009/image-018.jpeg)
+Kinect 深度感知设备（XBOX 360 Kinect）：长条形设备正面有多个光学窗口和状态指示灯，下方为支座。
 
-![image](assets/computer-graphics-009/image-019.jpeg)
+Kinect 采集得到的室内三维场景数据：可辨认椅背、座垫、扶手、椅脚与周边物品，表面由密集采样点构成，部分遮挡区域存在数据缺失。
 
 <!-- page: 11 -->
 
@@ -177,7 +185,7 @@ Kinect
 
 11
 
-![image](assets/computer-graphics-009/image-020.jpeg)
+3D Scanners：人体站于扫描区域的立柱之间，计算机显示人体三维重建结果；右侧绿色模型展示胸部、腰部等不同截面或测量位置。
 
 <!-- page: 12 -->
 
@@ -185,7 +193,7 @@ X线断层摄影术(Computed Tomography)
 
 12
 
-![image](assets/computer-graphics-009/image-021.jpeg)
+X线断层摄影术（Computed Tomography，CT）设备：扫描机具有圆环形扫描孔和可以进入圆环的移动检查床。
 
 <!-- page: 13 -->
 
@@ -193,7 +201,15 @@ X线断层摄影术(Computed Tomography)
 
 13
 
-![image](assets/computer-graphics-009/image-022.jpeg)
+
+
+**MonoPerfCap: Human Performance Capture from Monocular Video**（with voiceover）
+
+Weipeng Xu¹, Avishek Chatterjee¹, Michael Zollhöfer¹, Helge Rhodin², Dushyant Mehta¹, Hans-Peter Seidel¹, Christian Theobalt¹
+
+¹Max Planck Institute for Informatics, Saarland Informatics Campus；²EPFL（École Polytechnique Fédérale de Lausanne）
+
+
 
 <!-- page: 14 -->
 
@@ -215,11 +231,19 @@ Implicit surfaces
 
 14
 
-![image](assets/computer-graphics-009/image-023.png)
+多边形网格与平滑曲面渲染对照：左侧为蓝色人体躯干状模型的三角网格线框，右侧为相同几何的蓝色光滑表面渲染。
 
-![image](assets/computer-graphics-009/image-024.png)
+![image](../_visuals/e46ad5a39dfc6419c91982611504cf70388bb56a30ff5dddcdfe4370d1582e0a.png)
 
-![image](assets/computer-graphics-009/image-025.png)
+细分曲面（Subdivision surfaces）示例：从左上粗糙控制网格开始，依次沿上排和下排细分，生成顶点、边和面越来越密集的网格，形状逐渐光滑并逼近最终曲面。图中红色线为坐标轴，蓝色线为不同细分阶段的网格。
+
+
+
+![image](../_visuals/3e00902ba8b914339adda41494e85f671c97e6ff283adf212d7af1f882a7ce8d.png)
+
+隐式曲面（Implicit surfaces）离散示意：上排为从粗到细的三维规则格网与黑色近似球面；格网密度提高后球面近似更加圆滑。下排展示较粗与较密的球面网格。
+
+
 
 <!-- page: 15 -->
 
@@ -283,9 +307,9 @@ OBJ文件格式
 
 17
 
-![image](assets/computer-graphics-009/image-026.png)
+三角面列表（Facet list）示例：展翅的鸭子三维模型采用密集三角网格表达，头部、翅膀、腹部等区域均由相互连接的顶点和三角面组成。
 
-![image](assets/computer-graphics-009/image-027.jpeg)
+对应鸭子模型的着色效果：紫灰色主体、淡黄色鸭嘴、粉色脚和黑色眼睛，翅膀向上张开；三角网格经材质着色后形成完整模型。
 
 <!-- page: 18 -->
 
@@ -352,7 +376,7 @@ f 7//1 8//2 9//3 f ... ...
 
 19
 
-![image](assets/computer-graphics-009/image-028.jpeg)
+OBJ三维模型示例：灰色人物头部模型，表面呈现头发纹理、五官和脸部细节。
 
 <!-- page: 20 -->
 
@@ -388,7 +412,7 @@ v𝑗
 
 20
 
-![image](assets/computer-graphics-009/image-029.jpeg)
+同一细长不规则物体采用更多、较细的三角面表示，轮廓与部分局部凹凸形状更清晰。
 
 <!-- page: 21 -->
 
@@ -440,7 +464,7 @@ vi𝑘−1
 
 21
 
-![image](assets/computer-graphics-009/image-030.jpeg)
+同一细长不规则物体采用更多、较细的三角面表示，轮廓与部分局部凹凸形状更清晰。
 
 <!-- page: 22 -->
 
@@ -459,7 +483,7 @@ vi𝑘−1
 
 22
 
-![image](assets/computer-graphics-009/image-031.jpeg)
+拓扑及邻接关系示例：左侧兔子由稀疏三角网格表示，右侧为密集三角面组成的金色兔子模型，网格密度显著增加。
 
 <!-- page: 23 -->
 
@@ -476,11 +500,19 @@ vi𝑘−1
 
 23
 
-![image](assets/computer-graphics-009/image-032.jpeg)
+莫比乌斯带（Möbius strip）示例：矩形长带一端旋转半圈后与另一端连接，形成具有单一侧面、单条边界且不可定向的曲面。
 
-![image](assets/computer-graphics-009/image-033.jpeg)
+![image](../_visuals/744a78b15f053ad589c01e3fc3600918f94ebfac60021f779e73432ba7457525.jpg)
 
-![image](assets/computer-graphics-009/image-034.png)
+网格邻接/非流形连接的几何示意：左图以红点和黄色面突出显示两个顶点及与其相邻的三角面；中图黄色三角面与绿色三角扇共享红色中心顶点；右图多个异色多边形沿红色边相接。紫色点表示顶点，黑线表示面边界。
+
+
+
+![image](../_visuals/42fe0e8fc24353e4905bf44cf445e5cd275965c73f7fdd1ca892b93ce6820036.png)
+
+半边（half-edge）数据结构引用示意：黄色箭头 to_vertex 指向该半边的终止顶点；绿色 next_halfedge 指向同一面边界环中下一半边；橙红色 opposite_halfedge 指向同一无向边上方向相反的配对半边；紫色 face 指向该半边邻接的面。黑色箭头显示各半边方向。
+
+
 
 <!-- page: 24 -->
 
@@ -506,7 +538,7 @@ HE_edge* next;//下一半边
 
 24
 
-![image](assets/computer-graphics-009/image-035.png)
+半边网格示意：橙色圆点为顶点，蓝色带状箭头表示各多边形面边界的有向半边，黄色小箭头表示半边之间的连接/配对关系；相邻面共用的边具有两条方向相反的半边。
 
 <!-- page: 25 -->
 
@@ -526,7 +558,7 @@ HE_edge* edge;
 
 25
 
-![image](assets/computer-graphics-009/image-036.png)
+半边网格示意：橙色圆点为顶点，蓝色带状箭头表示各多边形面边界的有向半边，黄色小箭头表示半边之间的连接/配对关系；相邻面共用的边具有两条方向相反的半边。
 
 <!-- page: 26 -->
 
@@ -551,7 +583,7 @@ Reference for details：books in computational geometry
 
 26
 
-![image](assets/computer-graphics-009/image-037.png)
+半边网格示意：橙色圆点为顶点，蓝色带状箭头表示各多边形面边界的有向半边，黄色小箭头表示半边之间的连接/配对关系；相邻面共用的边具有两条方向相反的半边。
 
 <!-- page: 27 -->
 
@@ -771,7 +803,7 @@ Delete vertex(删除顶点)
 
 30
 
-![image](assets/computer-graphics-009/image-038.jpeg)
+网格模型示例：办公转椅的靠背、座面、支撑柱、轮脚等组件都用网格曲面表达，能观察到各组件的三角形或多边形网格边界。
 
 <!-- page: 31 -->
 
@@ -795,7 +827,7 @@ Algorithms Library，http://www.cgal.org
 
 31
 
-![image](assets/computer-graphics-009/image-039.jpeg)
+网格处理/可视化示例：绿色多面体表面由多个三角面片构成，白色线段标出它们的网格边，红色线位于其中一条边上。
 
 <!-- page: 32 -->
 
@@ -814,7 +846,7 @@ n𝑖= σ𝑗=1
 
 32
 
-![image](assets/computer-graphics-009/image-040.jpeg)
+顶点法向示意：共享顶点周围有四个面，其面法向分别为 N1、N2、N3、N4（橙色箭头）；综合这些邻接面法向得到最终顶点法向 Nfinal（绿色向上箭头）。
 
 <!-- page: 33 -->
 
@@ -849,9 +881,9 @@ n𝑖= σ𝑗=1
 
 34
 
-![image](assets/computer-graphics-009/image-041.jpeg)
+多边形物体示例：红色人物状模型，表面由多个多边形面片构成，可见明显棱面与高光，几何结构呈现复杂细节。
 
-![image](assets/computer-graphics-009/image-042.jpeg)
+多边形物体示例：红色站立人体模型具备较完整人体比例、面部和服装表面细节，两臂向下斜伸；表面反射及轮廓呈连续外形。
 
 <!-- page: 35 -->
 
@@ -889,9 +921,13 @@ n𝑖= σ𝑗=1
 
 36
 
-![image](assets/computer-graphics-009/image-043.png)
+Input Data（输入数据）：Range-Scan（距离/深度扫描，示例为座姿雕像点云及重建曲面）；CAD（计算机辅助设计，示例为机械部件网格）；Tomography（断层扫描，示例为头部三维断层数据）。
 
-![image](assets/computer-graphics-009/image-044.jpeg)
+![image](../_visuals/1e8733b3038198297eda43a81ae932c5913c3578d738853bd72a29eef6c63989.jpg)
+
+Removal of topological and geometrical errors（去除拓扑与几何错误）：汽车格栅模型中以绿色标出破裂/开口等边界；放大的中图显示原有不规则缺口，右图展示修复后的网格局部。
+
+
 
 <!-- page: 37 -->
 
@@ -913,9 +949,17 @@ n𝑖= σ𝑗=1
 
 37
 
-![image](assets/computer-graphics-009/image-045.jpeg)
+![必要图示](../_visuals/e4a36dc67d47fccf31ed0c9393f7a7230b9ced91837804721f4cbf8722db1aea.png)
 
-![image](assets/computer-graphics-009/image-046.jpeg)
+Analysis of surface quality（曲面质量分析）：同一汽车外壳的三种分析图，前两图使用不同颜色显示表面几何性质的分布，第三幅显示密集曲线纹理，用于观察曲面特征与质量。
+
+
+
+![image](../_visuals/d9e9cfcd7b01fa503b59e4915789cd854484c52695a781b27a0e3e133438c1f4.jpg)
+
+Surface smoothing for noise removal（曲面平滑以去除噪声）：人头像模型及眼部放大图，显示平滑曲面细节和另一种彩色表面分析结果；目标是在保持几何特征与细节前提下消除噪声。
+
+
 
 <!-- page: 38 -->
 
@@ -941,9 +985,9 @@ n𝑖= σ𝑗=1
 
 38
 
-![image](assets/computer-graphics-009/image-047.jpeg)
+Parameterization（参数化）：将汽车外壳的三维曲面设定网格参数坐标（左图为覆盖车身的经纬状线条），并映射/展开成二维参数域（右图为车身展开状图）。可用于纹理映射等。
 
-![image](assets/computer-graphics-009/image-048.png)
+Simplification for complexity reduction（为降低复杂度进行简化）：同一曲面模型由密集三角形网格逐步变成更少、较大的三角面片，同时尽量维持总体轮廓与几何特征。
 
 <!-- page: 39 -->
 
@@ -965,9 +1009,13 @@ n𝑖= σ𝑗=1
 
 39
 
-![image](assets/computer-graphics-009/image-049.jpeg)
+![image](../_visuals/21e274ac899a5bf10c872f26e9a5fb5cf77aae336a25a3775274928266f3cf21.jpg)
 
-![image](assets/computer-graphics-009/image-050.jpeg)
+Remeshing for improving mesh quality（重构网格以提高网格质量）：左侧原始网格局部可见大小悬殊、细长、不规则的三角形；右侧重网格后局部面片大小及形状更均匀，网格划分规则性提高，维持整体外形。
+
+
+
+Freeform and multiresolution modeling（自由形状与多分辨率建模）：从原始汽车前部曲面出发，拖动不同位置的控制点（红色小球/控制杆），局部改变前保险杠或翼子板轮廓，保留其余模型的整体形状。
 
 <!-- page: 40 -->
 
@@ -977,7 +1025,7 @@ n𝑖= σ𝑗=1
 
 40
 
-![image](assets/computer-graphics-009/image-051.jpeg)
+多边形表示的大规模草地场景：草、花朵、树木和远景树林组成复杂三维自然场景；课件标注为 $16.7\times10^6$ 个多边形。
 
 <!-- page: 41 -->
 
@@ -985,7 +1033,7 @@ n𝑖= σ𝑗=1
 
 41
 
-![image](assets/computer-graphics-009/image-052.jpeg)
+多边形表示的复杂物体：油轮及其管道设备的整体与局部三维CAD模型，图中文字为“82 million polygons”（8200万个多边形）。
 
 <!-- page: 42 -->
 
@@ -993,9 +1041,9 @@ n𝑖= σ𝑗=1
 
 42
 
-![image](assets/computer-graphics-009/image-053.jpeg)
+大规模网格模型：David（大卫），56,230,343 polygons；St. Matthew（圣马太），372,422,615 polygons。图示来源：Courtesy Digital Michelangelo Project, Stanford University（斯坦福大学数字米开朗基罗项目）。
 
-![image](assets/computer-graphics-009/image-054.jpeg)
+
 
 <!-- page: 43 -->
 
@@ -1003,15 +1051,15 @@ Michelangelo，1475年3月6日－1564年2月18日
 
 43
 
-![image](assets/computer-graphics-009/image-055.jpeg)
 
-![image](assets/computer-graphics-009/image-056.jpeg)
 
-![image](assets/computer-graphics-009/image-057.jpeg)
+米开朗基罗作品示例：大理石《圣殇》（Pietà），表现圣母抱着基督的雕塑。
 
-![image](assets/computer-graphics-009/image-058.jpeg)
+米开朗基罗作品背景示例：由立柱、龛位和多尊人物雕塑组成的纪念性建筑雕塑构图，中央下方为坐姿雕像。
 
-![image](assets/computer-graphics-009/image-059.jpeg)
+米开朗基罗绘画示例：宗教题材壁画中的人物局部，体现复杂的人体姿态及绘画艺术。
+
+罗马圣彼得大教堂的圆顶，米开朗基罗设计。圆顶在他逝世时还没有完成。
 
 <!-- page: 44 -->
 

@@ -12,160 +12,479 @@ locator_type: page
 
 <!-- page: 1 -->
 
-![page-001.jpg](assets/intelligent-algorithms-015/page-001.jpg)
+
+
+# 智能算法及应用
+## 4. 群体搜索——粒子群优化
+
+
 
 <!-- page: 2 -->
 
-![page-002.jpg](assets/intelligent-algorithms-015/page-002.jpg)
+
+
+进化计算（Evolutionary Computation, EC）包括：
+- 进化算法（Evolutionary Algorithms, EAs）：遗传算法（GA）、进化策略（ES）、遗传编程（GP）、差分进化（DE）、……
+- 群体智能（Swarm Intelligence, SI）：粒子群优化（PSO）、蚁群优化（ACO）、……
+
+
 
 <!-- page: 3 -->
 
-![page-003.jpg](assets/intelligent-algorithms-015/page-003.jpg)
+
+
+## 粒子群优化的提出（PSO提出的背景）
+- 粒子群优化（Particle Swarm Optimization, PSO）是由Kennedy博士（社会心理学领域）和Eberhart博士（计算机和电子工程领域）在1995年共同提出的。
+- PSO通过模拟鱼群、鸟群在觅食过程中表现出的智能行为来求解优化问题，是群体智能（Swarm Intelligence）的代表性算法。
+
+
 
 <!-- page: 4 -->
 
-![page-004.jpg](assets/intelligent-algorithms-015/page-004.jpg)
+
+
+## 粒子群优化的基本思想
+设想这样一个场景：一群鸟在随机的搜索食物。在这个区域里只有一块食物，所有的鸟都不知道食物在哪。但是它们知道自己当前的位置距离食物还有多远。那么找到食物的最优策略是什么？
+最简单有效的就是搜寻目前离食物最近的鸟的周围区域。
+
+
 
 <!-- page: 5 -->
 
-![page-005.jpg](assets/intelligent-algorithms-015/page-005.jpg)
+
+
+## 粒子群优化的基本定义
+|鸟群觅食过程|PSO算法|
+|---|---|
+|食物|最优解的位置|
+|鸟儿的当前位置|待求解问题的一个候选解（粒子）|
+|鸟群的当前位置|待求解问题的一组候选解（粒子群体）|
+|鸟儿离食物的距离|鸟儿离最优解的距离|
+|鸟儿的飞行速度|个体解的变化速度|
+
+
 
 <!-- page: 6 -->
 
-![page-006.jpg](assets/intelligent-algorithms-015/page-006.jpg)
+
+
+## 粒子群优化的基本定义
+|鸟群觅食过程|PSO算法|
+|---|---|
+|鸟儿在寻找食物过程中到达过的离食物最近的位置|个体历史最优解pbest|
+|鸟群在寻找食物过程中到达过的离食物最近的位置|群体全局历史最优解gbest|
+|鸟群在觅食过程中表现出的个体认知与群体协作智能|个体解根据pbest和gbest调整自身的改变速度，并获得新位置|
+
+
 
 <!-- page: 7 -->
 
-![page-007.jpg](assets/intelligent-algorithms-015/page-007.jpg)
+![必要图示](../_visuals/678d85c272939a53cd2ab1544e8d6e6830085d3f567ba3882c011907b9a26a45.png)
+
+## PSO的核心操作
+速度更新：
+$$V_i=\omega V_i+c_1rand_1\otimes(pBest_i-X_i)+c_2rand_2\otimes(gBest-X_i).$$
+分别对应惯量、个体经验、群体认知。
+位置更新：$X_i=X_i+V_i$。
+图例：最优解OPT*（星号）、粒子当前位置 $X_i$（黑点）、个体最优位置 $pBest_i$（灰绿色）、群体最优位置 $gBest_i$（蓝色）。矢量图标出 $X_i(t)$、$V_i(t)$、$pBest_i$、gBest、$X_i(t+1)$、OPT*。
+
+
 
 <!-- page: 8 -->
 
-![page-008.jpg](assets/intelligent-algorithms-015/page-008.jpg)
+
+
+## PSO的整体流程（PSO的流程、关键问题与特点）
+步骤1：设置粒子群的大小（N），惯性权重（w），个体学习因子（c₁）和社会学习因子（c₂）；
+步骤2：随机生成每个粒子i的当前位置 $x_i$，并赋予每个粒子一个初始速度 $v_i$，每个粒子的历史最优位置 $pbest_i=x_i$；
+步骤3：更新gbest，每个粒子执行速度和位置更新。
+- 速度更新：$v_i=wv_i+c_1\cdot r_1\otimes(gbest-x_i)+c_2\cdot r_2\otimes(pbest_i-x_i)$。（按原页，此处c₁和c₂的对象与上一页有互换。）
+- 位置更新：$x_i=x_i+v_i$。
+- 评价每个粒子当前位置对应的解的质量，并相应地更新粒子的pbest；
+步骤4：如果算法满足结束条件，算法结束并返回gbest；否则，返回步骤3进行下一次迭代。
+
+
 
 <!-- page: 9 -->
 
-![page-009.jpg](assets/intelligent-algorithms-015/page-009.jpg)
+
+
+## 粒子的编码
+- 与GA类似，PSO算法同样需要将一个解编码为一个粒子的位置，还需要设计速度的编码来表示解的改变方向和大小。
+- PSO的核心操作是速度和位置的更新。由于更新公式以算术运算为基础，PSO算法常使用实数编码策略，并常用于求解连续优化问题。
+- 以5维的连续函数优化问题为例，一个粒子i的编码包括：
+  - $x_i$：长度为5的向量，其中 $x_{i,j}$ 表示粒子在第j维的当前位置；
+  - $v_i$：长度为5的向量，其中 $v_{i,j}$ 表示粒子在第j维的飞行速度；
+  - $pbest_i$：长度为5的向量，其中 $pbest_{i,j}$ 表示粒子在第j维的历史最优位置。
+
+
 
 <!-- page: 10 -->
 
-![page-010.jpg](assets/intelligent-algorithms-015/page-010.jpg)
+
+
+## 粒子的评价
+与GA的适应值函数类似，PSO的适应值函数（也称目标函数）也需要直观反应粒子位置所对应解的质量优劣。
+值得注意的是，每个粒子i记录它的当前位置 $x_i$ 和历史最优位置 $pbest_i$，两个位置分别对应搜索空间的一个解，因此粒子i有两个目标函数值 $f(x_i)$ 和 $f(pbest_i)$。
+
+
 
 <!-- page: 11 -->
 
-![page-011.jpg](assets/intelligent-algorithms-015/page-011.jpg)
+
+
+## 粒子群的初始化
+以 $D$ 维的最小化函数连续优化问题为例。设粒子群的大小为 $N$，那么PSO需要产生 $N$ 个粒子，每个粒子 $i$ 的产生方式如下：
+- 当前位置（$x_i$）：在每一维的搜索范围 $[l_j,u_j]$ 中产生一个随机数，把这个随机数作为粒子目前在第 $j$ 维的位置 $x_{i,j}$。
+- 飞行速度（$v_i$）：在每一维的速度允许范围 $[-vmax_j,vmax_j]$ 中产生一个随机数，把这个随机数作为粒子目前在第 $j$ 维的速度 $v_{i,j}$。$vmax_j$ 的大小与搜索范围有关，常设 $vmax_j=\alpha(u_j-l_j)$，$\alpha$ 取0.1～0.2。
+- 历史最优位置（$pbest_i$）：等同于 $x_i$。
+全局历史最优解 $gbest=\arg\min_{1\le i\le N} f(pbest_i)$。
+
+
 
 <!-- page: 12 -->
 
-![page-012.jpg](assets/intelligent-algorithms-015/page-012.jpg)
+
+
+## 粒子的速度更新
+以 $D$ 维的最小化函数连续优化问题为例：
+$$v_i=wv_i+c_1\cdot r_1\otimes(pbest_i-x_i)+c_2\cdot r_2\otimes(gbest-x_i).$$
+预设参数 $w,c_1,c_2$；$r_1,r_2$ 为 $D$ 维随机向量；$\otimes$ 表示向量元素分别相乘。原始速度为 $v_i$；$(pbest_i-x_i)$ 是个体历史最优解对粒子的吸引；$(gbest-x_i)$ 是群体历史最优解对粒子的吸引。
+
+拆分到各维 $j\,(j=1,2,\ldots,D)$：
+$$v_{i,j}=wv_{i,j}+c_1r_{1,j}(pbest_{i,j}-x_{i,j})+c_2r_{2,j}(gbest_j-x_{i,j}).$$
+
+
 
 <!-- page: 13 -->
 
-![page-013.jpg](assets/intelligent-algorithms-015/page-013.jpg)
+
+
+## 粒子的位置更新
+以 $D$ 维的最小化函数连续优化问题为例：
+$$x_i=x_i+v_i$$
+（原图公式左侧误写 $v_i$，根据逐维公式和“位置更新”应为 $x_i$。）原始位置加当前飞行速度。
+拆分到各维 $j\,(j=1,2,\ldots,D)$：
+$$x_{i,j}=x_{i,j}+v_{i,j}.$$
+$pbest_i$ 的更新：
+$$pbest_i=\arg\min(f(pbest_i),f(x_i)).$$
+
+
 
 <!-- page: 14 -->
 
-![page-014.jpg](assets/intelligent-algorithms-015/page-014.jpg)
+
+
+## PSO算法的流程图
+开始→种群初始化→速度与位置更新→种群评估→个体与群体最优更新→终止条件？若否，返回速度与位置更新；若是，输出最优个体→结束。右侧示意多个粒子以不同速度在三维目标函数曲面移动，向最优区域搜索。
+
+
 
 <!-- page: 15 -->
 
-![page-015.jpg](assets/intelligent-algorithms-015/page-015.jpg)
+
+
+## 经典粒子群优化算法的优点与问题
+优点：
+- 概念直观、实现简单
+- 收敛速度快（由于gbest的吸引，总是向当前最优解靠近）
+- 具有隐含并行性
+- 参数较少
+问题：
+- 容易早熟收敛（即陷入局部最优）
+- 只能应用于求解连续优化问题。
+
+
 
 <!-- page: 16 -->
 
-![page-016.jpg](assets/intelligent-algorithms-015/page-016.jpg)
+![page-016.jpg](../_visuals/3c4e27a1964e22c4f891ffc673b518431009dc0623a8d4c6a2ab6fcf98ff80c6.jpg)
+
+经典GA、DE、PSO在函数优化中的实验效果对比。测试函数 $f_1=\sum_{i=1}^n x_i^2$，范围 $[-100,100]$，minx=0，miny=0。右图横轴Function evaluations（0、150000、300000），纵轴Error values（对数标度$\sim10^{-20},10^{-50},10^{-80}$）；算法SLO（橙方）、GA（绿圆）、PSO（蓝上三角）、DE/rand/1（蓝下三角）、DE/best/1（紫左三角）。SLO误差持续最快降低，GA几乎停滞，PSO后期下降加速，DE两种算法持续下降。
+
+
 
 <!-- page: 17 -->
 
-![page-017.jpg](assets/intelligent-algorithms-015/page-017.jpg)
+![page-017.jpg](../_visuals/b55dcebcaeb741be8bf651c31cd8a46e1eaa52ad4dd4f36301dab54b7c68e429.jpg)
+
+经典GA、DE、PSO在函数优化中的实验效果对比。$f_8=\sum_{i=1}^n-x_i\sin(\sqrt{|x_i|})$，范围 $[-500,500]$。原图标注 minx maybe=4.209687e+002，miny=−12569.5/30*n。右图横轴函数评价次数（0、150000、300000），纵轴Error values，对数标度$10^4,10^2,10^0,10^{-2},10^{-4}$。SLO较早降至约$10^{-4}$量级，DE/rand/1随后也达到这一量级；GA逐渐下降到约1，PSO、DE/best/1停滞在较高误差水平。
+
+
 
 <!-- page: 18 -->
 
-![page-018.jpg](assets/intelligent-algorithms-015/page-018.jpg)
+
+
+## 控制参数的研究
+经典设置：$N:20\sim100$；$w:0.7298$；$c_1,c_2:1.49618$。
+参数的自适应设置：
+典例1：惯性权重按迭代次数或目标评价次数从0.9线性下降至0.4。
+$$w=0.9-0.5\frac{FEs}{FEs_{\max}},\quad c_1=c_2=2.0.$$
+
+
 
 <!-- page: 19 -->
 
-![page-019.jpg](assets/intelligent-algorithms-015/page-019.jpg)
+
+
+## 控制参数的研究
+参数的自适应设置：典例2，根据粒子群的收敛状态自适应地改变 $w,c_1,c_2$ 的值。
+$$d_i=\frac1{N-1}\sum_{j=1,j\ne i}^N\sqrt{\sum_{k=1}^D(x_i^k-x_j^k)^2}.$$
+evolution factor
+$$f=\frac{d_g-d_{\min}}{d_{\max}-d_{\min}}\in[0,1],\qquad w(f)=\frac1{1+1.5e^{-2.6f}}\in[0.4,0.9].$$
+
+|State|Strategy|c1|c2|
+|---|---|---|---|
+|Exploration|Strategy 1|Increase|Decrease|
+|Exploitation|Strategy 2|Increase slightly|Decrease slightly|
+|Convergence|Strategy 3|Increase slightly|Increase slightly|
+|Jumping-out|Strategy 4|Decrease|Increase|
+
+隶属度函数示意：横轴Evolutionary factor f（0–1），纵轴Membership（0–1）。S3 Convergence 在f≤0.1为1、至0.3线性降为0；S2 Exploitation 从0.2起增、0.3–0.4为1、至0.6降为0；S1 Exploration 从0.4起增、0.6–0.7为1、至0.8降为0；S4 Jumping-out 从0.7起增、0.9–1为1。右图c1、c2按状态S1、S2、S3、S4如表所示变化。
+
+
 
 <!-- page: 20 -->
 
-![page-020.jpg](assets/intelligent-algorithms-015/page-020.jpg)
+
+
+## 拓扑结构的研究
+速度更新：
+$$V_i=\omega V_i+c_1rand_1\otimes(pBest_i-X_i)+c_2rand_2\otimes(lBest_i-X_i).$$
+位置更新：$X_i=X_i+V_i$。
+邻域最优经验 $lBest_i$ 代替全局最优 $gBest$。多个群体引导向量，增强群体搜索多样性，防止算法陷入局部最优。
+示意：在双低谷曲面上，粒子X₁受pBest₁及lBest₁引导，粒子X₂受pBest₂及lBest₂引导；lBest₂位于更低、接近全局OPT*的谷底，多个邻域分别探索。
+
+
 
 <!-- page: 21 -->
 
-![page-021.jpg](assets/intelligent-algorithms-015/page-021.jpg)
+
+
+## 拓扑结构的研究
+定义：拓扑结构又称社会结构，是指算法中的个体按何结构进行相互作用。
+常见的拓扑结构：
+- (a) 环形结构：各节点首尾相连形成环，每个节点连接左右相邻节点。
+- (b) 齿轮形结构：中心节点与各个外围节点相连，呈辐射状。
+- (c) 冯诺依曼结构：规则二维网格，各节点沿水平、竖直方向连接邻居。
+- (d) 随机连接边结构：不同节点间随机连接形成非规则拓扑。
+
+
 
 <!-- page: 22 -->
 
-![page-022.jpg](assets/intelligent-algorithms-015/page-022.jpg)
+
+
+## 小世界拓扑网络
+六度分离理论（Six Degree of Separation）：
+平均来说，社会上两个素不相识的人之间，最多只需六跳便可建立相互联系。——Stanley Milgram，1967（课件引述）。
+图示：YOU → 1 → 2 → 3 → 4 → 5 → 6（George Bush，6th Level），举例说明通过约六层关系连接两个人。
+英文说明：Can you connect yourself to George Bush, the President of the United States, through only 6 degrees of relationship? Yes you can! Through studies and experiments, it is proved that any two persons in the world can be connected by around six people.
+将这个社会联结在一起的并不是群体间的紧密联系，而是跨越两个或两个以上社区的脆弱联系（weak ties）。——Mark Granovetter，1973（课件引述）。
+
+
 
 <!-- page: 23 -->
 
-![page-023.jpg](assets/intelligent-algorithms-015/page-023.jpg)
+
+
+## 小世界拓扑网络
+网络属性：集聚系数C(P)是顶点之间结集成团的程度的系数，决定PSO算法的局部寻优能力（求解精度）；特征路径长度L(P)是网络中任意两个节点的平均跳数，决定PSO算法的收敛速度（求解效率）。采用小世界拓扑有助于同时提高PSO算法的求解精度与效率。
+曲线横轴P，从regular（规则网络）经过SW（小世界）至random（随机网络）：L在P较小时已快速下降，C在P较大时才显著下降。小世界网络具有特征路径长度短、同时集聚系数大的优势；随机网络集聚系数小、局部寻优能力弱。
+
+
 
 <!-- page: 24 -->
 
-![page-024.jpg](assets/intelligent-algorithms-015/page-024.jpg)
+
+
+## 小世界拓扑网络
+定义种群停滞系数 $S_c$，根据 $S_c$ 调节拓扑中邻域大小 $K$ 和小世界概率 $P$。
+将小群体“拉出”局部最优：图中节点1、2、3困于局部峰谷；节点7连接节点1、2、3并与节点8相连；节点12、13、14构成另一小群体。通过增大 $P$ 新增跨群连接（图中3到12的紫色虚线），使陷入局部最优的小群体跨越势阱去探索其他区域。
+
+
 
 <!-- page: 25 -->
 
-![page-025.jpg](assets/intelligent-algorithms-015/page-025.jpg)
+
+
+## 更新公式的研究
+传统更新机制下的粒子震荡示意图：粒子当前位置 $X_i$ 位于左侧峰的 $gBest$ 和右侧峰的 $pBest_i$ 之间。距离分别为 $d_1,d_2$。当 $d_1>d_2$ 时速度箭头朝左、当 $d_1<d_2$ 时速度箭头朝右，形成往复震荡。
+在传统全局和局部版本的PSO算法中，每个粒子 $i$ 都存在 $pBest_i$ 和 $gBest$（或 $lBest_i$）两个引导向量。但这可能造成种群的震荡现象：当两种历史最优位置落于粒子当前位置 $X_i$ 的两个相反方向时，粒子可能始终在 $pBest_i$ 和 $gBest$（或 $lBest_i$）之间一个较差的区域徘徊。这造成个体评估的浪费以及算法搜索效率的低下。
+
+
 
 <!-- page: 26 -->
 
-![page-026.jpg](assets/intelligent-algorithms-015/page-026.jpg)
+
+
+## 更新公式的研究
+基于模范向量的PSO更新公式（构造模范向量）：
+$$V_i=\omega V_i+c\cdot rand\otimes(Exemplar_i-X_i),\quad X_i=X_i+V_i.$$
+核心思想是将 $pBest_i$ 和 $gBest$（或 $lBest_i$）通过一定策略整合成一个模范向量 $Exemplar_i$：
+$$Exemplar_i=[exmp_{i1},exmp_{i2},\ldots,exmp_{iD}].$$
+
+
 
 <!-- page: 27 -->
 
-![page-027.jpg](assets/intelligent-algorithms-015/page-027.jpg)
+
+
+## 更新公式的研究
+充分知情PSO算法（Fully Informed Particle Swarm, FIPS）：
+$$exmp_{id}=\frac{\sum_{k=1}^K w_k\cdot pbest_{n_k,d}}{\sum_{k=1}^K w_k}.$$
+- $Exemplar_i$ 为粒子 $i$ 邻域内所有粒子的pBests的加权平均。
+- 权重也可以根据邻域粒子的适应值来设置，使得粒子更倾向于向更优秀的邻域粒子学习。
+
+
 
 <!-- page: 28 -->
 
-![page-028.jpg](assets/intelligent-algorithms-015/page-028.jpg)
+
+
+## 更新公式的研究
+全面学习粒子群优化算法（Comprehensive Learning PSO, CLPSO）：
+- $Exemplar_i$ 是一个组合向量。
+  - 有 $Pc$ 的概率向自己的pBest的第 $d$ 维学习；
+  - 另外 $(1-Pc)$ 的概率利用锦标赛选择策略（tournament selection）选择某个同伴粒子历史最优位置的这一维进行学习。
+- 粒子模范的更新是每隔一定代数进行的，即粒子 $i$ 第 $d$ 维的模范将保持不变，直至粒子 $i$ 的搜索停滞了一定代数 $rg$。
+
+
 
 <!-- page: 29 -->
 
-![page-029.jpg](assets/intelligent-algorithms-015/page-029.jpg)
+
+
+## 离散化的研究
+经典PSO只能用于求解连续优化问题。将PSO算法的应用领域拓展到离散优化问题，需要注意以下问题：如何表示粒子的位置和速度？如何更新速度和位置？如何保持PSO快速收敛的优点？
+
+
 
 <!-- page: 30 -->
 
-![page-030.jpg](assets/intelligent-algorithms-015/page-030.jpg)
+
+
+## 离散化的研究
+PSO的创始人Kennedy和Eberhart于1997年提出二进制编码的粒子群优化算法（Binary PSO, BPSO），这是最早见报道的离散PSO。算法保留了原始版本PSO的速度更新公式，但粒子速度不再定义为粒子在每一维飞行的步长，而是被解释为粒子 $i$ 第 $d$ 维的位置被更新为0或1的概率，其采用一个sigmoid函数将粒子 $i$ 的当前速度 $v_{id}$ 转化为概率 $p_{id}$：
+$$p_{id}=\frac1{1+\exp(-v_{id})}.$$
+Sigmoid为从0到1的S形单调曲线，在$v_{id}=0$时等于0.5。
+在位置更新时产生一个随机数 $r$，如果 $r<p_{id}$，则 $x_{id}$ 被更新为1；否则，$x_{id}$ 被更新为0。
+
+
 
 <!-- page: 31 -->
 
-![page-031.jpg](assets/intelligent-algorithms-015/page-031.jpg)
+
+
+## 离散化的研究
+整数型离散PSO算法：
+- 仍使用连续域的表示和更新方法，但在转换为最终解时取整。
+  - 优点：简单易实现。
+  - 缺点：效率不佳，且只适用于离散值是连续整数的情况。
+- 利用集合论重新定义表示和更新方法。
+参考：W.-N. Chen, J. Zhang, et al., “A novel set-based particle swarm optimization for discrete optimization problems,” IEEE Trans. Evolutionary Computation, vol. 14, no. 2, 2012（课件原引）。
+
+
 
 <!-- page: 32 -->
 
-![page-032.jpg](assets/intelligent-algorithms-015/page-032.jpg)
+
+
+## PSO的应用案例：资源分配问题
+将Q个资源分配到T个活动，使得分配的总代价最小，或者资源的使用效益最高。典型例子：载荷分配、项目预算等。资源分配问题广泛存在于国防军事、工业生产和社会生活的各个领域。
+
+
 
 <!-- page: 33 -->
 
-![page-033.jpg](assets/intelligent-algorithms-015/page-033.jpg)
+
+
+## 资源分配问题
+决策变量：$\mathbf x=(x_1,x_2,\ldots,x_T)\in S$。
+定义域：$0\le a_i\le x_i\le b_i\le Q,\ x_i\in\mathbb R$。
+目标函数：$\min Z=f(\mathbf x)=f(x_1,x_2,\ldots,x_T)$。
+约束条件：$g(\mathbf x)=\sum_{i=1}^T x_i=Q$。
+求解难点：等式约束条件。
+形如 $g(x)=0$ 的相等约束条件是一类非常强的约束条件，其苛刻性远远强于 $g(x)\le0$ 和 $g(x)<0$。
+- 粒子在搜索过程中找到的候选解大多数是不可行解。
+- 甚至粒子群体在指定的代数内根本找不到一个可行解。
+
+
 
 <!-- page: 34 -->
 
-![page-034.jpg](assets/intelligent-algorithms-015/page-034.jpg)
+
+
+由于等式约束的存在，可行区域在问题空间的比重过小。如果问题空间 $S$ 是一个 $D$ 维的空间，可行域 $F$ 只是 $S$ 中一个 $(D-1)$ 维的超平面。
+
+传统约束处理方案：
+### 惩罚方程（Penalty）？
+$$fitness_i=f(X_i)+penalty(g(X_i)).$$
+- 大多数的粒子都处于被惩罚状态（即在问题空间的不可行区域内进行进化），造成算法效率低下。
+- 在某些情况下，群体在规定的代数内根本找不到一个可行解。
+### 修补策略（Repair）？
+- 修补为可行解的粒子位置在速度和位置的更新后又可能变成一个不可行解。
+- 在算法过程中不断对所有的粒子进行修补会造成群体震荡，导致算法性能下降，在严重情况下PSO甚至可能演变成完全随机搜索算法。
+
+
 
 <!-- page: 35 -->
 
-![page-035.jpg](assets/intelligent-algorithms-015/page-035.jpg)
+
+
+### PSO应用案例：解决方案
+问题空间 S；约束超平面 $g(x)=Q$。$a$ 满足 $g(a)\le Q$，$b$ 满足 $g(b)>Q$，$p$ 满足 $g(p)=Q$；p 是满足约束的可行解。
+$X_i=(x_i,y_i)=(x_i^1,x_i^2,\dots,x_i^T,y_i^1,y_i^2,\dots,y_i^T)$。
+$g(y_i)=\sum_{d=1}^T y_i^d>Q$，$g(x_i)=\sum_{d=1}^T x_i^d\le Q$。
+过 $x_i$ 和 $y_i$ 点的直线必与约束条件表示的线性超平面 $g(x)=Q$ 相交于一点 $p_i=(p_i^1,p_i^2,\dots,p_i^T)$，满足 $g(p_i)=\sum_{d=1}^T p_i^d=Q$。
+
+
 
 <!-- page: 36 -->
 
-![page-036.jpg](assets/intelligent-algorithms-015/page-036.jpg)
+
+
+### PSO应用案例：解决方案
+在粒子更新与评估之间引入解码过程，每个粒子的位置都唯一确定一个可行解。
+$$p_i^j=\frac{(Q-\sum_{d=1}^T y_i^d+y_i^j)x_i^j-(Q-\sum_{d=1}^T x_i^d+x_i^j)y_i^j}{\sum_{d=1}^T x_i^d-\sum_{d=1}^T y_i^d},\quad j=1,\dots,T.$$
+开始 → 种群初始化 → 速度与位置更新 → $X_i=(x_i,y_i)$ → 解码 → $g(p_i)=Q$ → 种群评估 → 个体与群体最优更新 → 终止条件？否：返回速度与位置更新；是：输出最优个体 → 结束。
+
+
 
 <!-- page: 37 -->
 
-![page-037.jpg](assets/intelligent-algorithms-015/page-037.jpg)
+![必要图示](../_visuals/f703b4a09cfc8b814969cc3c600dcaa43bd82843bd4900282f5801a0ab5c9b8d.png)
+
+### PSO应用案例：解决方案
+问题空间 S 中各粒子点对 $x_i,y_i$ 对应约束超平面 $g(x)=Q$ 上的可行解 $p_i$；最优点 OPT*。
+
+
 
 <!-- page: 38 -->
 
-![page-038.jpg](assets/intelligent-algorithms-015/page-038.jpg)
+![必要图示](../_visuals/d79fe67605a9d052338255d9546749ad03d5f3b2639dbdb0dab5f4c3d9126de0.png)
+
+### PSO应用案例：解决方案
+考虑特定 RAP：$T=2,Q=100,\min Z=\max(x_1,x_2)$，$(50,50)$ 是理论最优解。某个粒子所表示的 $(x,y)$ 以及 $p$ 在问题空间中的真实轨迹图。实例一：粒子初始对点在最优解同侧；实例二：粒子初始对点在最优解两侧。
+
+
 
 <!-- page: 39 -->
 
-![page-039.jpg](assets/intelligent-algorithms-015/page-039.jpg)
+![必要图示](../_visuals/f9fefa15649895f0d903a463f87bedfd74dd36263c09b770dd618c2d0f42aad3.png)
+
+### PSO应用案例：解决方案
+对编码方案的消融实验。问题实例1、问题实例2；纵轴 Mean Value，横轴 Iteration。黑线 PSO-nr，红线 PSO-r。两实例中红线均较快下降。
+
+
 
 <!-- page: 40 -->
 
-![page-040.jpg](assets/intelligent-algorithms-015/page-040.jpg)
+![必要图示](../_visuals/96f154cf945c6d32fcc66824ba255462a87af8b2ff92e04cb04e07b4dbcd4889.png)
+
+### PSO应用案例：在医院病床分配问题上的应用
+综合医院的病床分配不合理现象：部分科室的床位大量闲置，造成资源浪费；科室的床位超负荷运行，无空床位提供给有需要的病人。
+总体效果：病人接收率、病床使用率；解1至解10及医院现况。
+
+

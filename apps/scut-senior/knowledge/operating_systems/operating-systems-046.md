@@ -12,7 +12,7 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/operating-systems-046/image-001.png)
+
 - 操 作 系 统
 - Operation System
 - 杨 灿
@@ -74,9 +74,9 @@ locator_type: slide
 - 解密的定义：P = D(C, KD)
 - 柯克霍夫( Kerckhoffs)原则：
   - 加密算法应该公开，加密的安全性由独立于加密算法之外的密钥决定。
-![image](assets/operating-systems-046/image-002.png)
+加密与解密过程：明文输入 $P$ → 加密算法 $E$，使用加密密钥 $K_E$ → 密文 $C=E(P,K_E)$ → 解密算法 $D$，使用解密密钥 $K_D$ → 明文输出 $P=D(C,K_D)$。
 - 明文和密文间的关系
-![image](assets/operating-systems-046/image-003.png)
+Encryption / Decryption: Plaintext in $P$ → Encryption algorithm $E$ (Encryption key $K_E$) → Ciphertext $C=E(P,K_E)$ → Decryption algorithm $D$ (Decryption key $K_D$) → Plaintext out $P=D(C,K_D)$.
 
 <!-- slide: 7 -->
 
@@ -132,7 +132,19 @@ locator_type: slide
 
 - 公钥加密(RSA)
 - 27
-![image](assets/operating-systems-046/image-004.png)
+
+
+|步骤|说明|描述|备注|
+|---|---|---|---|
+|1|找出质数|$P,Q$|—|
+|2|计算公共模数|$N=P\times Q$|—|
+|3|欧拉函数|$\varphi(N)=(P-1)(Q-1)$|—|
+|4|计算公钥E|$1<E<\varphi(N)$|E的取值必须是整数；E和$\varphi(N)$必须是互质数|
+|5|计算私钥D|$E\times D\bmod\varphi(N)=1$|—|
+|6|加密|$C=M^E\bmod N$|C：密文；M：明文|
+|7|解密|$M=C^D\bmod N$|C：密文；M：明文|
+
+
 - RSA = 通过“大整数分解困难性”实现的模幂双向变换：C=Me mod n,M=Cd mod n, 安全性来源于数学不可逆，实用性来源于混合加密。
 
 <!-- slide: 12 -->
@@ -141,10 +153,10 @@ locator_type: slide
 - 一种类似写在纸上的普通的物理签名，但是使用了公钥加密领域的技术实现，用于鉴别数字信息的方法。
 - 只有信息的发送者才能产生的别人无法伪造的一段数字串，这段数字串同时也是对信息的发送者发送信息真实性的一个有效证明。
 - 30
-![image](assets/operating-systems-046/image-005.png)
+数字签名过程：(a) 原始文档 → 文档压缩后得到散列值 → 散列值 → 对散列值运算得到D → $D(散列值)$。(b) 将签名块 $D(散列值)$ 附在原始文档的末尾。
 - Step 1）发送方公开公钥，利用私钥对散列值加密；
 - Step 2）接收方利用公开的公钥处理加密的散列值，并与计算的散列值对比，如果一致，则确认该文档确实由发送方发送。
-![image](assets/operating-systems-046/image-006.png)
+(a) Original document → Document compressed to a hash value → Hash → Hash value run through D → D(Hash). (b) Original document with appended Signature block: D(Hash).
 
 <!-- slide: 13 -->
 
@@ -229,7 +241,17 @@ locator_type: slide
 - 对称加密 vs 非对称加密
 - 请从多个角度比较对称加密算法和非对称加密算法的区别
 - 37
-![image](assets/operating-systems-046/image-007.jpg)
+
+
+|比较内容|对称加密算法|非对称加密算法|
+|---|---|---|
+|密钥的保密性|密钥必须保密，故密钥的传递需要可靠的通道|公开密钥无需保密，可通过一般的通信环境传递；而私用密钥则无需传递|
+|密钥的量|密钥量大，难以管理，如N个用户之间相互保密地传送数据，需要 $N(N-1)/2$ 个密钥|密钥量大大减少，N个用户之间相互保密地传送数据，只需要2N个密钥|
+|加密速度|加密速度快，故适合大量数据的加密|加密速度慢，只适合少量数据的加密|
+|互不相识的用户之间的通信|通信双方需要共享保密的密钥，故无法满足互不相识的用户之间的保密通信|由于公开密钥是公开的，故可以满足互不相识的用户之间的保密通信|
+|数字签名|由于密钥至少是两人共享，故难以解决对数字签名的验证问题|可以完成数字签名|
+
+
 
 | 特性 | 对称加密 | 非对称加密 |
 |---|---|---|
@@ -287,7 +309,7 @@ locator_type: slide
 - **非对称密钥对（公钥/私钥）**只负责安全地传递“会话密钥”；
 - 对称密钥才是真正用于加密通信内容的“工作密钥”；
 - 这种结构既安全又高效，是现代密码通信的标准模型。
-![image](assets/operating-systems-046/image-008.png)
+原图流程：Sender → Public key (from Receiver) → Generate random symmetric key → Receiver。Generate random symmetric key 向下连接标记 $S_{ym}\ 0$ 的方框，再向下连接 Decrypt $p' K_{ey}$；此方框向左连 Encrypt → Encrypt data，向下连 Decrypt data。原图关系与标签照录。
 
 | 协议 / 系统 | 对称算法 | 非对称算法 | 实现位置 |
 |---|---|---|---|

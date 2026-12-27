@@ -118,7 +118,11 @@ A. 1    B. 4       C. 8      D.16
 - 画出单机系统中采用的三种总线结构。
 - 试推导磁盘存贮器读写一块信息所需总时间的公式。
 
-![formula-object](assets/computer-organization-044/image-001.png)图2
+![formula-object](../_visuals/3cba8f4ec75d06bf93a77ab90eba24bc87c62e3a77ab73c4282d9c106cec47d8.png)
+
+16位数据总线、ALU、S_A/S_B寄存器及4个通用寄存器构成数据通路。4个通用寄存器具有控制R、W与RA0/RA1（读选择）、WA0/WA1（写选择）；S_A的装入控制LD S_A，S_B的装入控制LD S_B及CLR，S_B到ALU可选择原值或反码；各数据路径宽16位，具体门控与连线见图。
+
+图2
 
 **九**假设使用50台多处理机系统获得加速比40，求原计算程序中串行部分所占的比例是多少？
 

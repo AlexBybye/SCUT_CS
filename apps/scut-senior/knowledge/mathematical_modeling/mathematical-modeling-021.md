@@ -72,7 +72,7 @@ B,
 
 -386-
 
-![image](assets/mathematical-modeling-021/image-001.jpeg)
+瓶颈设备加工（虚线框包含 B、C）。有向带权连接：D→B（9），E→B（11），F→C（13），G→C（15），B→A（5），C→A（7）。
 
 <!-- page: 2 -->
 
@@ -1236,7 +1236,11 @@ cm2。周
 
 -396-
 
-![image](assets/mathematical-modeling-021/image-002.jpeg)
+![image](../_visuals/5f1467ee832a7b2405126e1c043dbc46a89013b5e5566ec2798dcaec90504f8f.jpg)
+
+模式1：上排3个圆，两侧各3个圆，中间1个竖矩形；模式2：上排3个圆，下部2个竖矩形；模式3：4行×3列圆；模式4：上排4个圆，下部2行×2列矩形。罐体由上盖、罐身、下底组成。
+
+
 
 <!-- page: 12 -->
 
@@ -3832,4 +3836,4 @@ L/min)
 
 -414-
 
-![image](assets/mathematical-modeling-021/image-003.jpeg)
+江水由左向右流动。沿江从上游到下游分别有工厂1→处理站1→江水、工厂2→处理站2→江水、工厂3→处理站3→江水。对应三处下侧居民点1、2、3，各有箭头指向江水。

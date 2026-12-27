@@ -12,7 +12,7 @@ locator_type: none
 
 **一、** **填空题（每小题3分，共18分）**
 
-1．设随机变量![image](assets/probability-theory-033/image-001.png)和![image](assets/probability-theory-033/image-002.png)的数学期望分别为![image](assets/probability-theory-033/image-003.png)和2,方差分别为1和4,而相关系数为![image](assets/probability-theory-033/image-004.png),则根据契比雪夫不等式![image](assets/probability-theory-033/image-005.png)    1/12    .
+1．设随机变量$X$和$Y$的数学期望分别为$-2$和2,方差分别为1和4,而相关系数为$-0.5$,则根据契比雪夫不等式$P\{|X+Y|\quad 6\}\le$    1/12    .
 
 **解**  因为                  $E(X+Y)=EX+EY=0$
 
@@ -36,9 +36,9 @@ $$
 
 所以                         $P\{X+Y|\leq6\}\leq\frac{3}{36}=\frac{1}{12}$
 
-2．设总体![image](assets/probability-theory-033/image-012.png)服从正态分布![image](assets/probability-theory-033/image-013.png),而![image](assets/probability-theory-033/image-014.png)是来自总体![image](assets/probability-theory-033/image-015.png)的简单随机样本,则随机变量
+2．设总体$X$服从正态分布$N(0,2^2)$,而$X_1,X_2,\ldots,X_{15}$是来自总体$X$的简单随机样本,则随机变量
 
-![image](assets/probability-theory-033/image-016.png)
+$$Y=\frac{X_1^2+X_2^2+\cdots+X_{10}^2}{2(X_{11}^2+X_{12}^2+\cdots+X_{15}^2)}$$
 
 服从      F      分布,参数为    (10, 5)    ..
 
@@ -72,7 +72,7 @@ $E(XY^2)=E(X)E(Y^2)=\mu(\sigma^2+\mu^2)$.
 
 $P\{X=1\}=P\{X\leq 1\}-P\{X<1\}=F(1)-F(1-0)=1-e^{-1}-\frac{1}{2}=\frac{1}{2}-e^{-1}$.
 
-6．设随机变量$X$服从参数为1的泊松分布，则$P\left\{X=EX^2\right\}=$![formula-object](assets/probability-theory-033/image-046.png).
+6．设随机变量$X$服从参数为1的泊松分布，则$P\left\{X=EX^2\right\}=$____.
 
 解  由$DX=EX^{2}-(EX)^{2}$，得$EX^{2}=DX+(EX)^{2}$，又因为$X$服从参数为1的泊松分布，所以$DX=EX=1$，所以$EX^2=1+1=2$，所以 $P\{X=2\}=\frac{1_2^2}{2!}e^{-1}=\frac{1}{2}e^{-1}$.
 
@@ -90,11 +90,11 @@ $P\{X=1\}=P\{X\leq 1\}-P\{X<1\}=F(1)-F(1-0)=1-e^{-1}-\frac{1}{2}=\frac{1}{2}-e^{
 
 $\frac{\bar{X}-\mu}{S/\sqrt{n-1}}\sim t(n-1)$; 当$mu=0$,  $n\neq1$时,  $\frac{\bar{X}}{S/\sqrt{n-1}}\sim\frac{\bar{X}}{S}$,所以D项也不正确.
 
-2．设随机变量![image](assets/probability-theory-033/image-069.png)和![image](assets/probability-theory-033/image-070.png)都服从标准正态分布,则(    ).                                                  **[C]**
+2．设随机变量$X$和$Y$都服从标准正态分布,则(    ).                                                  **[C]**
 
-(A)![image](assets/probability-theory-033/image-071.png)服从正态分布                        (B)![image](assets/probability-theory-033/image-072.png)服从![image](assets/probability-theory-033/image-073.png)分布
+(A)$X+Y$服从正态分布                        (B)$X^2+Y^2$服从$\chi^2$分布
 
-(C)![image](assets/probability-theory-033/image-074.png)和![image](assets/probability-theory-033/image-075.png)都服从![image](assets/probability-theory-033/image-076.png)分布                  (D)![image](assets/probability-theory-033/image-077.png)服从![image](assets/probability-theory-033/image-078.png)分布
+(C)$X^2$和$Y^2$都服从$\chi^2$分布                  (D)$X^2/Y^2$服从$F$分布
 
 3．设随机事件A，B满足$A\subset B$且$0<P(A)<1$，则必有（  ）
 

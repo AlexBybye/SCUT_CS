@@ -20,8 +20,27 @@ locator_type: slide
 
 <!-- slide: 3 -->
 
-![image](assets/computer-organization-027/image-001.png)
-![image](assets/computer-organization-027/image-002.png)
+
+
+## 第一节 指令系统的发展与性能要求
+
+### 一 指令系统的发展
+
+1. 指令系统
+   - 指令：命令计算机执行某种操作的命令。
+   - 指令系统：某计算机所能执行的全部指令，称为该机的指令系统。
+2. 指令系统的类型
+   - a. 复杂指令系统计算机 CISC。
+   - b. 精简指令系统计算机 RISC。
+3. 指令系统与软硬件的关系
+   - 按指令系统功能构造硬件组织；
+   - 硬件支持指令系统功能的实现；
+   - 在指令系统的基础上构造系统软件。
+
+关系示意：硬件位于中心，软件位于外围，指令系统位于软件与硬件之间的接口。
+
+
+指令系统与软件、硬件的层次关系：内层为硬件（蓝色），外层为软件（黄色），指令系统（箭头指示的粉色中间环）位于硬件与软件之间。
 - 重点！
 
 <!-- slide: 4 -->
@@ -215,7 +234,24 @@ locator_type: slide
 <!-- slide: 19 -->
 
 - <number>
-![image](assets/computer-organization-027/image-003.jpg)
+
+
+(a) 指令的顺序寻址方式：程序计数器PC顺序取指，每次加1。示例内存：
+
+| 指令地址 | 指令内容 |
+|---:|---|
+| 0 | LAD 200 |
+| 1 | ADD 201 |
+| 2 | INC |
+| 3 | JMP 6 |
+| 4 | LAD 206 |
+| 5 | SUB 207 |
+| 6 | INC |
+| 7 | LAD 200 |
+
+(b) 指令的跳跃寻址方式：程序计数器指向地址3，读取JMP 6，将PC跳转至6执行INC（跳过4、5），之后可顺序执行地址7的LAD 200。
+
+
 - 一、指令寻址
 - 1、  顺序寻址方式
 - 2、跳跃寻址方式
@@ -241,7 +277,13 @@ locator_type: slide
 ## 1、隐含寻址
 
 - <number>
-![image](assets/computer-organization-027/image-004.jpg)
+
+
+- 指令中隐含着操作数的地址。
+- 如某些运算，隐含了累加器AC作为源和目的寄存器。
+  - 如8086汇编中的STC指令，设置标志寄存器的C为1。
+
+
 - 例如：一地址指令
 
 | OP | A |
@@ -269,7 +311,7 @@ locator_type: slide
     - MOV  AL, 5
     - MOV  AX, 3064H
     - MOV  AL, ‘A’
-![image](assets/computer-organization-027/image-005.png)
+图6.3 立即寻址方式示意图：指令格式为 OP | MOD | A。其中 A 字段直接表示操作数本身，不再查找存储器。
 - 优点：操作数直观，速度快。
 - 缺点：不便于更改，降低了程序的通用性和灵活性。
 
@@ -281,7 +323,7 @@ locator_type: slide
 - 操作数位于存储器中，操作数所在的存储器单元的地址存放在指令的地址字段A中，即：
   - DATA＝（EA）
   - EA=A
-![image](assets/computer-organization-027/image-006.png)
+图6.4 直接寻址方式示意图：指令格式 OP | MOD | A。地址字段A直接指向主存中的操作数单元，有效地址 $EA=A$。
 - 有效地址E＝D
 - 操作数S＝(E)＝(D)
 
@@ -294,7 +336,7 @@ locator_type: slide
   - DATA＝（EA）
   - EA=（A）
 - 即：A为操作数地址的地址
-![image](assets/computer-organization-027/image-007.png)
+图6.5 间接寻址方式示意图：指令格式 OP | MOD | A。地址字段A指向主存中的一个存储单元，该单元存放有效地址EA，再访问主存中EA所在位置取得实际操作数。即 $EA=M[A]$，操作数为 $M[EA]$。
 - 一次间址：E=(D)，S=(E)=((D))
 - 二次间址：E=((D))，S=(E)=(((D)))
 - 优点：扩大寻址范围，方便编程。
@@ -327,7 +369,7 @@ locator_type: slide
   - DATA＝（Ri）
   - MOV  AX, BX
   - MOV  AL, BH
-![image](assets/computer-organization-027/image-008.png)
+图6.6 寄存器寻址方式示意图：指令格式 OP | MOD | Ri。从通用寄存器 $R_0,R_1,\ldots,R_n$ 中由Ri字段指定的寄存器直接获得操作数。
 
 <!-- slide: 27 -->
 
@@ -337,7 +379,7 @@ locator_type: slide
 - 操作数位于存储器中，操作数所在的存储器地址存放在寄存器中，而该寄存器编号存放在指令的地址字段A中，即：
   - DATA＝（EA）
   - EA＝（Ri ）
-![image](assets/computer-organization-027/image-009.png)
+图6.7 寄存器间接寻址方式示意图：指令格式 OP | MOD | Ri。Ri指定寄存器组中的一个寄存器，其内容为有效地址EA，EA指向主存中的操作数。即 $EA=R_i$ 的内容，操作数为 $M[EA]$。
 
 <!-- slide: 28 -->
 
@@ -375,7 +417,7 @@ locator_type: slide
 - 操作数位于存储器中，操作数所在的存储器地址EA由变址寄存器RI和指令的地址字段A指出：
   - DATA＝（EA）
   - EA＝（RI ）＋A
-![image](assets/computer-organization-027/image-010.png)
+图6.8 变址寻址方式示意图：指令格式 OP | MOD | RI | A。RI选择变址寄存器，其内容是变址值；指令中A表示基准地址。将变址值与A相加，形成有效地址 $EA=A+(RI)$。图中基准地址与实际操作数地址之间差值为位移量。
 
 <!-- slide: 31 -->
 
@@ -385,7 +427,7 @@ locator_type: slide
 - 操作数位于存储器中，操作数所在的存储器地址EA由基址寄存器Rb和指令的地址字段A指出：
   - DATA＝（EA）
   - EA＝（Rb ）＋A
-![image](assets/computer-organization-027/image-011.png)
+图6.9 基址寻址方式示意图：指令格式 OP | MOD | Rb | A。Rb指定基址寄存器，其内容为基址值，A为位移量；两者相加得到有效地址 $EA=(Rb)+A$，以该地址访问主存中的操作数。
 - 基值寻址与变址寻址的不同之处：
 - 变址寻址在于实现程序块的规律变化。
 - 基址寻址可以扩大寻址范围（整个主存范围）。
@@ -525,13 +567,51 @@ locator_type: slide
 
 <!-- slide: 41 -->
 
-![image](assets/computer-organization-027/image-012.png)
+
+
+2. 假设某计算机指令长度为20位，具有双操作数、单操作数、无操作数三类指令形式，每种操作数地址规定用6位表示。问：
+
+(1) 若操作码字段固定为8位，现已设计出m条双操作数指令，n条无操作数指令，在此情况下，这台计算机最多可以设计出多少条单操作数指令？
+
+(2) 当双操作数指令条数取最大值，且在此基础上单操作数指令条数也取最大值时，则在此情况下，这台计算机最多可以设计出多少条无操作数指令？
+
+
 - 第4章   典型习题与解答
 
 <!-- slide: 42 -->
 
 - 第4章   典型例题
-![image](assets/computer-organization-027/image-013.png)
+
+
+(1) OP固定为8位，则最多可设计出K条单操作数指令：
+
+$$K=2^8-(m+n)$$
+
+(2) 设双操作数指令格式为：
+
+| 19～12位 | 11～6位 | 5～0位 |
+|---|---|---|
+| OP | A1 | A2 |
+
+OP为8位，用00H～FEH共 $2^8-1=255$ 种组合码作为双操作数的操作码。
+
+单操作数指令格式为：
+
+| 19～12位 | 11～6位 | 5～0位 |
+|---|---|---|
+| 11111111 | OP | A |
+
+当 $IR_{19}\sim IR_{12}=11111111$ 时表示不是双操作数指令，$IR_{11}\sim IR_6=00_8\sim76_8$ 共 $2^6-1=63$ 种组合作为单操作数指令的操作码。
+
+无操作数指令格式可为：
+
+| 19～6位 | 5～0位 |
+|---|---|
+| 11111111111111 | OP |
+
+故无操作数指令最多为 $2^6=64$ 种。
+
+
 
 <!-- slide: 43 -->
 
@@ -596,7 +676,7 @@ locator_type: slide
 - 寄存器间接寻址方式：
 - 操作数
 - 存储器
-![image](assets/computer-organization-027/image-014.png)
+
 - 第4章   习题讲解
 
 <!-- slide: 47 -->
@@ -620,7 +700,7 @@ locator_type: slide
 | 31              26 | 25        22 | 21              18 | 17                      0 |
 |---|---|---|---|
 
-![image](assets/computer-organization-027/image-015.png)
+图6.9 基址寻址方式示意图：指令格式 OP | MOD | Rb | A。Rb指定基址寄存器，其内容为基址值，A为位移量；两者相加得到有效地址 $EA=(Rb)+A$，以该地址访问主存中的操作数。
 - ② 位移量D字长18位，可以寻址空间218B；
 
 <!-- slide: 49 -->
@@ -698,16 +778,16 @@ locator_type: slide
 - 通常指令周期的长短与指令的复杂程度有关。
 - （2） CPU周期（机器周期）—内存中读取一个指令字的最短时间，指令周期常用若干个CPU周期数来表示
 - （3） 时钟周期（节拍脉冲）—处理操作的最基本单位（由硬件的时钟频率决定） ， CPU 周期包括若干个时钟周期。
-![image](assets/computer-organization-027/image-016.png)
+图5.2 取指令-执行指令序列：开始→取一条指令→执行该指令→回到取一条指令，循环进行。
 
 <!-- slide: 56 -->
 
 ## 指令周期、机器周期、时钟周期的关系
 
 - <number>
-![image](assets/computer-organization-027/image-017.png)
-![image](assets/computer-organization-027/image-018.png)
-![image](assets/computer-organization-027/image-019.jpg)
+开始→取指令→执行指令→返回取指令，形成循环。
+依次三个机器周期，每个机器周期含四个时钟周期T1、T2、T3、T4。第一个机器周期为取指，第二、第三为执行。指令周期1=取指机器周期+一个执行机器周期（8个时钟周期）；指令周期2=取指机器周期+两个执行机器周期（12个时钟周期）。
+
 - 重点！
 
 <!-- slide: 57 -->
@@ -717,12 +797,24 @@ locator_type: slide
 - 方框 代表一个CPU周期，方框中的内容表示数据通路的操作或某种控制操作。
 - 菱形 通常用来表示某种判别或测试，不过时间上它依附于紧接它的前面一个方框的CPU周期，而不单独占用一个CPU周期。
 - 我们把前面的五条典型指令加以归纳，用方框图语言表示的指令周期。
-![image](assets/computer-organization-027/image-020.png)
-![image](assets/computer-organization-027/image-021.png)
+
+～：公操作
 
 <!-- slide: 58 -->
 
-![image](assets/computer-organization-027/image-022.png)
+
+
+图5.14 用方框图语言表示指令周期。
+- 公共取指操作：PC→ABUS(i)，IBUS→IR，PC+1。
+- 译码后按指令分支执行：
+  - MOV：R1→R0。
+  - LAD：IR→AR；RD(D)；DBUS→DR；DR→R1。
+  - ADD：R1+R2→R2。
+  - STO：R3→AR；WE(D)；R2→DBUS。
+  - JMP：IR→PC。
+各分支完成后结束当前指令周期。
+
+
 - 重点！
 
 <!-- slide: 59 -->
@@ -780,7 +872,7 @@ locator_type: slide
 - CPU周期 = 执行微指令的时间+取出下一条微指令的时间
 - 微指令周期：指从控存中取出并执行一条微指令所需要的时间，一般与一个CPU周期相当。
 - （指令周期、CPU周期、节拍周期的关系？）
-![image](assets/computer-organization-027/image-023.jpg)
+每个CPU周期含T1、T2、T3、T4四个节拍。执行微指令占T1～T3，读微指令占T4。微指令周期从一个CPU周期T4起，到下一个CPU周期T3结束；下一次T4开始读下一条微指令。
 - 重点！
 
 <!-- slide: 62 -->
@@ -792,7 +884,13 @@ locator_type: slide
 - （1）水平型微指令
   - 微指令字采用长格式，也就是控制字段采用直接控制法和字段直接编码法，使一条微指令能控制数据通路中多个功能部件并行操作。
   - 水平型微指令的优点是：一条微指令可同时发送多个微命令，微指令执行效率高，速度快，较灵活，并行操作能力强；水平型微指令构成的微程序较短。它的主要缺点是：微指令字长较长，明显地增加了控制存储器的横向容量。
-![image](assets/computer-organization-027/image-024.png)
+
+
+微指令格式共35位：
+- 控制字段：第1～28位；第1位PC-B#，第2位B-AR，……，第27位Ai#，第28位J1#。
+- 下址字段：第29～35位。
+
+
 
 <!-- slide: 63 -->
 
@@ -803,7 +901,16 @@ locator_type: slide
   - 控制字段采用完全编码的方法，将一套微命令代码化构成微指令。就像计算机机器指令一样，它由微操作码、源地址和目标地址以及其他附带信息构成
   - 垂直型微指令和机器指令一样分成多种类型的微指令，所有微指令构成一个微指令系统。
   - 主要特点：微指令字采用短格式，每条微指令只能控制一二个微操作，并行控制能力差。但由于微指令和机器指令格式相类似，对于用户来说，垂直型微指令比较直观，容易掌握和便于使用。微指令字短，减少了横向控制存储器的容量；但微程序长，影响了执行的速度。
-![image](assets/computer-organization-027/image-025.jpg)
+
+
+| 位号 | 字段 |
+|---|---|
+| 15～13 | 000 |
+| 12～8 | 源寄存器编址 |
+| 7～3 | 目标寄存器编址 |
+| 2～0 | 其他 |
+
+
 - 重点！
 
 <!-- slide: 64 -->
@@ -820,7 +927,22 @@ locator_type: slide
 
 <!-- slide: 65 -->
 
-![image](assets/computer-organization-027/image-026.png)
+![必要图示](../_visuals/cb4a71c071b927f966107bde51e24c412cda7e0206ffa712272d9d06450a3ed6.png)
+
+图5.1 CPU模型。模块：ALU，通用寄存器R0～R3，DR数据缓冲寄存器，PSW状态字寄存器，AR数据地址寄存器，PC程序计数器（+1），IR指令寄存器（OP码、地址码），指令译码器，OC时序发生器/操作控制器（C1、C2、…、Cn），数据cache与指令cache，数据总线DBus、指令总线IBus、数据地址总线、指令地址总线、通往I/O端口。控制信号标C1、C2、C3。
+数据cache：地址5、6、7、10处标“数据”，…，地址30的数据为40，地址31为空。
+
+| 指令cache地址 | op码 | 地址码 |
+|---|---|---|
+| 101 | MOV | R0,R1 |
+| 102 | LAD | R1,6 |
+| 103 | ADD | R1,R2 |
+| 104 | STO | R2,(R3) |
+| 105 | JMP | 101 |
+| 106 | AND | R1,R3 |
+| 107 |  |  |
+
+
 
 <!-- slide: 66 -->
 
@@ -1003,8 +1125,24 @@ locator_type: slide
 <!-- slide: 85 -->
 
 - (1)“ADD R2，R0”指令是一条加法指令，参与运算的两个数放在寄存器R2和R0中，“ADD R2，R0”指令的详细指令周期流程图如图(a)所示，图的右边部分标注了每一个机器周期中用到的微操作控制信号序列。
-![image](assets/computer-organization-027/image-031.png)
-![image](assets/computer-organization-027/image-032.png)
+![必要图示](../_visuals/d4077bf90f50dd8f5e33f9abbd5c0d6ae800cf76fc7b42d29dcea7c6b6fcb998.png)
+
+图5.15 双总线结构机器的数据通路。上方A总线，下方B总线；IR、PC、AR、M、DR、通用寄存器组R1～R4、X、Y、ALU和G门。IR_i/IR_o、PC_i/PC_o、AR_i/AR_o、DR_i/DR_o、R0_i～R3_i、R0_o～R3_o及X_i、Y_i、ALU_o分别控制总线输入输出，M由R/W̅控制，AR向M寻址，M与DR双向连接，X、Y输入ALU（+、−），ALU输出至B总线，G门连接A、B总线。原图寄存器组框内标R1～R4、控制端则为R0～R3。
+
+
+
+
+ADD指令：
+| 阶段 | 微操作 | 控制信号 |
+|---|---|---|
+| 取指 | PC→AR | PC_o,G,AR_i |
+| 取指 | M→DR | R/W=R |
+| 取指 | DR→IR | DR_o,G,IR_i |
+| 执行 | R2→Y | R2_o,G,Y_i |
+| 执行 | R0→X | R0_o,G,X_i |
+| 执行 | Y+X→R0 | +,G,R0_i |
+
+
 
 <!-- slide: 86 -->
 
@@ -1046,7 +1184,14 @@ locator_type: slide
 - 执行指令：
   - M4（取操作数－送地址）：PCAR, PC+1
   - M5（取操作数－读）：RAM PC
-![image](assets/computer-organization-027/image-033.png)
+
+
+公共取指：PC→AR，PC+1；MEM→IR。根据译码分支：
+- ADD：PC→AR，PC+1 → MEM→DA1 → R0→DA2 → DA1+DA2→R0。
+- JMP：PC→AR，PC+1 → MEM→PC。
+ADD和JMP的分支均返回公共取指，执行下一条指令。
+
+
 
 <!-- slide: 89 -->
 
@@ -1128,11 +1273,15 @@ locator_type: slide
 - 总线上的所有模块都在总线公共时钟信号的协调下工作。
 - 所有事件都出现在时针信号的前沿，大多数事件只占据单一
 - 时钟周期。
-![image](assets/computer-organization-027/image-034.png)
+图9-9 同步定时的读数据操作时序：总线时钟连续产生脉冲，启动信号与读命令在第1个脉冲上升沿开始有效，第2个脉冲上升沿结束；地址在线路上在该区间内有效；第3个脉冲上升沿附近数据开始有效，到第4个脉冲上升沿附近结束。
 
 <!-- slide: 96 -->
 
-![image](assets/computer-organization-027/image-035.png)
+![必要图示](../_visuals/1094e604e6fc44dddf4d16dcbf8aa815b5dc0bb6a8784621922abcae04a6744e.png)
+
+图6.12 同步总线操作时序。T1、T2、T3时钟周期；状态线在三周期内提供状态信号；地址线提供稳定的地址；地址允许信号在T1后段为高。读周期：读命令在T2～T3间有效，数据线在T3提供有效数据入。写周期：数据线在T2～T3有效数据出，写命令从T2后段至T3中段有效。
+
+
 
 <!-- slide: 97 -->
 
@@ -1140,12 +1289,12 @@ locator_type: slide
 
 - 后一事件出现在总线上的时刻取决于前一事件的出现，即建立在应-答式或互锁机制的基础上。
 - 特点：无公共时钟信号，可变长度的总线周期。
-![image](assets/computer-organization-027/image-036.png)
+图9-10 异步定时的读数据操作时序。读命令置高，地址开始有效；接收端Ack首先置高确认地址/请求；读命令结束并撤去地址后Ack复位；数据在线路上有效，Ready置高；接收端再次置高Ack；数据与Ready撤去后Ack复位。
 - 重点！
 
 <!-- slide: 98 -->
 
-![image](assets/computer-organization-027/image-037.png)
+图6.13 异步总线操作时序，（a）系统总线读周期。状态线先提供状态信号，地址线提供稳定的地址；读命令由高变低后，数据线上出现有效数据；确认信号由高变低；随后读命令恢复高电平，数据线撤去有效数据，确认信号复位，最后状态信号与地址信号撤去。
 
 <!-- slide: 99 -->
 
@@ -1159,11 +1308,11 @@ locator_type: slide
 
 ## UART总线时序
 
-![image](assets/computer-organization-027/image-040.png)
-![image](assets/computer-organization-027/image-041.png)
+发送端与接收端时序：起始位由空闲高电平1转换为0，依次传输bit0、bit1、bit2、bit3、bit4、bit5、bit6、bit7、bit8、bit9，其中图示bit0为起始位，bit9为结束位；位周期为1/9600 s。接收端在各比特的中间位置进行采样。采样时钟f=16×或者64×波特率。
+第n个字节数据流：起始位0 | 7位有效数据位（最低有效位LSB先、最高有效位MSB后）| 奇偶校验位 | 停止位1；之后为空闲位1。
 - 起始位：先发出一个逻辑”0”信号，表示传输字符的开始 数据位：可以是5~8位逻辑”0”或”1”；如ASCII码（7位），扩展BCD码（8位）；小端传输，即LSB先发，MSB后发校验位：加上这一位后，数据中“1”的位数为偶数(偶校验)或奇数(奇校验)停止位：它是一个字符数据的结束标志。可以是1位、1.5位、2位的高电平（用于双方同步，停止位时间间隔越长，容错能力越强）
 - 空闲位：处于逻辑“1”状态，表示当前线路上没有数据传送
-![image](assets/computer-organization-027/image-042.jpg)
+空闲位（111）→第n个字符：启动位0、字符数据（1/0、1/0、…、1/0、1/0）、奇偶校验位、停止位1→空闲位（1111）→第n+1个字符：启动位0、字符数据（1/0、1/0、…）。
 - 异步串行接口
 - 重点！
 
@@ -1186,37 +1335,91 @@ locator_type: slide
 ## 外围设备的分类
 
 - <number>
-![image](assets/computer-organization-027/image-043.jpg)
+
+
+CPU、主存经系统总线连接I/O接口模块，各I/O模块连接相应设备控制器：
+- 外存设备控制器：光盘、磁带、磁盘。
+- 输入设备控制器：键盘、语声输入、鼠标器、光笔、扫描仪、图像输入设备、其他。
+- 输出设备控制器：CRT、激光打印机、行式打印机、点阵打印机、彩色打印机、音箱。
+- 通信控制器：数据通信设备。
+- 过程控制器：过程控制I/O设备。
+
+
 - 重点！
 
 <!-- slide: 105 -->
 
 <!-- slide: 106 -->
 
-![image](assets/computer-organization-027/image-045.png)
+
+
+8. 磁盘组有6片磁盘，每片有两个记录面，存储区域内直径22cm，外直径33cm，道密度40道/cm，内层位密度400位/cm，转速2400转/分，问：
+(1) 共有多少个存储面可用？
+(2) 共有多少柱面？
+(3) 盘组总存储容量是多少？
+答：
+(1) 共有10个存储面可用，最上下两面不用。
+(2) 有效存储区域=16.5−11=5.5(cm)；按道密度40道/cm，有$5.5\times40=220$个柱面（原图在下一小题中使用220）。
+(3) 因为道密度=40道/cm，内圈磁道周长为$2\pi R=2\times3.14\times11=69.08(cm)$。
+每道的信息量=400位/cm×69.08cm=27632位；
+每面的信息量=27632×220=6079040位；
+盘组总容量=6079040×10=60790400位。
+
+
 - 重点！
 
 <!-- slide: 107 -->
 
 <!-- slide: 108 -->
 
-![image](assets/computer-organization-027/image-047.png)
+
+
+8. 磁盘组有6片磁盘，每片有两个记录面，存储区域内直径22cm，外直径33cm，道密度40道/cm，内层位密度400位/cm，转速2400转/分，问：
+(5) 如采用定长数据块记录格式，直接寻址的最小单位是什么？在寻址命令中如何表示磁盘地址？
+
+答：(5) 采用定长数据块格式，直接寻址的最小单位是一个记录块（一个扇区），每个记录块记录固定字节数目的信息。
+在定长记录的数据块中，活动头磁盘组的编址方式如下：
+| 位号 | 字段 |
+|---|---|
+| 17～16 | 台号 |
+| 15～8 | 圆柱面号（磁道号） |
+| 7～4 | 盘面（磁头号） |
+| 3～0 | 扇区号 |
+此地址格式表示有4台磁盘，每台有16个记录面，每面有$2^8=256$个磁道，每道有16个扇区。
+
+
 
 <!-- slide: 109 -->
 
-![image](assets/computer-organization-027/image-048.png)
+
+
+8. 磁盘组有6片磁盘，每片有两个记录面，存储区域内直径22cm，外直径33cm，道密度40道/cm，内层位密度400位/cm，转速2400转/分，问：
+(6) 如果某文件长度超过了一个磁道的容量，应将它记录在同一个存储面上，还是记录在同一个柱面上？
+答：(6) 如果某文件长度超过了一个磁道的容量，应将它记录在同一个柱面上，因为不需要重新找道，这样数据读写速度快。
+
+
 - 重点！
 
 <!-- slide: 110 -->
 
-![image](assets/computer-organization-027/image-049.png)
+
+
+（4）磁盘上的信息分布及磁盘编址
+① 磁盘记录区的编址（14英寸6片盘组为例）
+- 扇区号：0～13；
+- 记录面号：0～9；
+- 磁道号：0～202（最外磁道为0磁道）
+磁盘编址：（台号）·记录面号·磁道号·扇区号
+图3.51 扇区示意图：多片旋转的盘垂直叠置，盘间有磁头；磁头架沿径向移动；盘面以从外向内的同心圆为磁道（外圈0道，内圈n道），扇区是磁道间分割出的扇形区域。
+
+
 
 <!-- slide: 111 -->
 
 ## 1、硬磁盘存储器
 
 - <number>
-![image](assets/computer-organization-027/image-050.png)
+磁盘组结构示意图：多个盘片同轴旋转；盘面上的同心环为磁道，沿圆心径向分割出的区域为扇区。同一半径各盘面上的磁道组成一个柱面。每个盘面配有磁头，磁头组件沿径向移动。
 - 柱面由一组盘片的同一磁道在纵向上所形成的同心圆构成。
 - 每一个记录面上均有一个磁头，所有记录面上的磁头均固定在步进电机上。
 - 重点！
@@ -1287,7 +1490,16 @@ locator_type: slide
 <!-- slide: 117 -->
 
 - 2．DMA数据传送过程
-![image](assets/computer-organization-027/image-051.png)
+
+
+图8.15 DMA传送数据的流程图
+CPU指令周期（硬件）：取指令 → 执行指令 → 判断DMA请求。
+- 否：当前指令周期结束。
+- 是：进入DMA响应（硬件实现）→ 发送内存地址 → 传送一个字数据 → 检测传送是否结束。
+  - 否：修改地址指针和字计数器，再回到发送内存地址。
+  - 是：DMA结束。
+
+
 
 <!-- slide: 118 -->
 
@@ -1340,13 +1552,32 @@ locator_type: slide
 <!-- slide: 123 -->
 
 - •••
-![image](assets/computer-organization-027/image-053.png)
+
+
+DSP处理器顺序工作方式与FPGA的并行工作方式说明图
+- 传统DSP处理器（顺序工作方式）：DSP引擎连接存储器，串行执行乘加操作（n个时钟）。
+- FPGA器件（并行工作方式）：多行多列的乘加操作单元并行运行（1个时钟并行操作）。
+
+
 - SIMD: 向量处理器
 
 <!-- slide: 124 -->
 
 - •••
-![image](assets/computer-organization-027/image-054.png)
+
+
+## FPGA与DSP处理器运算速度比较
+|功能实现资源需求|TI TMS320VC5402|TI TMS320C6414|ALTERA FPGA EP1S120|
+|---|---|---|---|
+|阶数|224|224|224|
+|乘法累加器数|1|8（最大）|224（28个DSP模块）|
+|内部时钟速度|100MHz|600MHz|250MHz|
+|算出结果的时钟周期数|224|28|1|
+|每秒乘加运算次 GMACs|0.1 GMACs|4.8 GMACs|56 GMACs|
+
+由表可见，EP1S20型的FPGA的每秒乘加速度最快，每秒为56千兆个MAC操作，是TMS320C6414的12倍，TMS320C5402的560倍。而这时，FPGA中采用的内部时钟速度还不到TMS320C6414的1/2。
+
+
 - SIMD: 向量处理器
 
 <!-- slide: 125 -->
@@ -1400,13 +1631,30 @@ locator_type: slide
 <!-- slide: 127 -->
 
 - 对称多处理机(SMP)
-![image](assets/computer-organization-027/image-055.png)
+
+
+SMP定义为具有如下特征的独立计算机系统：
+(1) 有两个以上功能相似的处理机。
+(2) 这些处理机共享同一主存和I/O设施，以总线或其他内部连接机制互连在一起；这样，存储器存取时间对每个处理机都是大致相同的。
+(3) 所有处理机共享对I/O设备的访问，或通过同一通道，或通过提供到同一设备路径的不同通道。
+(4) 所有处理机能完成同样的功能。
+(5) 系统被一个集中式操作系统（OS）控制。
+
+
 - 重点！
 
 <!-- slide: 128 -->
 
-![image](assets/computer-organization-027/image-056.jpg)
-![image](assets/computer-organization-027/image-057.jpg)
+
+
+## SMP的一般结构
+为便利来自I/O处理器的DMA传送，应提供如下特征：
+(1) 寻址
+(2) 仲裁
+(3) 分时共享
+
+
+SMP一般结构示意：多个处理机各自具有一级缓存 L1 Cache 与二级缓存 L2 Cache，各L2 Cache接入同一分时共享总线。总线接入主存储器和I/O子系统（多个I/O适配器）。
 
 <!-- slide: 129 -->
 
@@ -1549,7 +1797,24 @@ locator_type: slide
 
 <!-- slide: 133 -->
 
-![image](assets/computer-organization-027/image-058.png)
-![image](assets/computer-organization-027/image-059.jpg)
-![image](assets/computer-organization-027/image-060.png)
+
+
+
+
+Europäische Kommission
+Generaldirektion Informationsgesellschaft und Medien
+
+RFID in Europa.
+Die nächsten Schritte zu einem „Internet der Dinge”
+
+RFID in Europe.
+The next steps towards the “Internet of Things”
+
+Dr. Peter Friess
+
+05. März 2008
+CeBIT Forum Auto ID/RFID
+Copyright 2008 Europäische Kommission
+
+
 - 谢谢！

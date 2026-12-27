@@ -22,13 +22,35 @@ locator_type: slide
 - 第4章习题：4.1，4.2，4.11，4.17，4.29
 - 主观题
 - 100分
-![image](assets/signals-and-communication-004/image-001.png)
+设置（齿轮图标按钮）。
 
 <!-- slide: 3 -->
 
-![image](assets/signals-and-communication-004/image-002.png)
-![image](assets/signals-and-communication-004/image-003.png)
-![image](assets/signals-and-communication-004/image-004.png)
-![image](assets/signals-and-communication-004/image-005.png)
-![image](assets/signals-and-communication-004/image-006.png)
-![image](assets/signals-and-communication-004/image-007.png)
+
+
+# 第四章 信息论基础
+4.1 某一信源以概率1/2、1/4、1/8、1/16、1/32和1/32产生6种不同的符号 $x_1,x_2,x_3,x_4,x_5,x_6$，每个符号出现是独立的，符号速率为1000（符号）/秒。(1) 请计算每个符号所含的信息量；(2) 求信源的熵；(3) 求单位时间内输出的平均信息量。
+
+
+4.2 一个离散信号源每毫秒发出4种符号中的一个，各相互独立符号出现的概率分别为0.4、0.3、0.2和0.1，求该信号源的平均信息量与信息速率。
+
+
+4.11 已知非对称二进制信道，输入符号的概率场为
+$$\begin{pmatrix}x_1&x_2\\p(x_1)&p(x_2)\end{pmatrix}=\begin{pmatrix}0&1\\1/4&3/4\end{pmatrix}$$
+信道转移概率矩阵为
+$$\begin{pmatrix}p(y_1/x_1)&p(y_2/x_1)\\p(y_1/x_2)&p(y_2/x_2)\end{pmatrix}=\begin{pmatrix}p(0/0)&p(1/0)\\p(0/1)&p(1/1)\end{pmatrix}=\begin{pmatrix}0.8&0.2\\0.1&0.9\end{pmatrix}$$
+
+
+4.17 具有6.5 MHz带宽的某高斯信道，若信道中信号功率与噪声功率谱密度之比为45.5 MHz，试求其信道容量。
+求：（1）输入符号集$X$的平均信息量$H(X)$；（2）输出符号集$Y$的平均信息量$H(Y)$；（3）条件熵$H(X/Y)$和$H(Y/X)$；（4）平均互信息量$I(X,Y)$。
+
+
+4.29 信源$S$的概率场为：
+
+|$S_i$|$S_1$|$S_2$|$S_3$|$S_4$|$S_5$|$S_6$|$S_7$|
+|---|---|---|---|---|---|---|---|
+|$P(S_i)$|0.22|0.20|0.20|0.16|0.14|0.06|0.02|
+
+试用码字符号集$X$：{0,1,2}对信源$S$符号进行霍夫曼编码，并求平均码长。
+
+

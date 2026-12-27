@@ -44,7 +44,7 @@ locator_type: none
 
 三、计算题(每题10分)
 
-21．解：各物体受力情况如图．                                  ![formula-object](assets/university-physics-3-1-006/image-008.png)
+21．解：各物体受力情况如图．                                  双滑轮受力示意：左滑轮上沿绳张力T向右，左侧张力T_A向下，角加速度β顺时针；物块A受T_A向上、mg向下，加速度a向上。右侧大滑轮上沿T向左，右边T_B向下，角加速度β′顺时针；物块B受T_B向上、m′g向下，加速度a向下。
 
 ${T}_{A}-mg=ma$    1分
 

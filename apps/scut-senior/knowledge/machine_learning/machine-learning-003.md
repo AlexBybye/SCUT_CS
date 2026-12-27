@@ -10,4 +10,10 @@ locator_type: none
 
 # 微信图片_20260607143241
 
-![page-001.jpg](assets/machine-learning-003/page-001.jpg)
+
+
+5. 决策树算法中，ID3 算法使用（）作为特征选择的标准。
+A. 信息增益率（Gain Ratio）
+B. 基尼指数（Gini Index）
+
+

@@ -55,7 +55,22 @@ locator_type: slide
 
 <!-- slide: 5 -->
 
-![image](assets/computer-organization-029/image-001.png)
+![必要图示](../_visuals/cb4a71c071b927f966107bde51e24c412cda7e0206ffa712272d9d06450a3ed6.png)
+
+图5.1 CPU模型。模块：ALU，通用寄存器R0～R3，DR数据缓冲寄存器，PSW状态字寄存器，AR数据地址寄存器，PC程序计数器（+1），IR指令寄存器（OP码、地址码），指令译码器，OC时序发生器/操作控制器（C1、C2、…、Cn），数据cache与指令cache，数据总线DBus、指令总线IBus、数据地址总线、指令地址总线、通往I/O端口。控制信号标C1、C2、C3。
+数据cache：地址5、6、7、10处标“数据”，…，地址30的数据为40，地址31为空。
+
+| 指令cache地址 | op码 | 地址码 |
+|---|---|---|
+| 101 | MOV | R0,R1 |
+| 102 | LAD | R1,6 |
+| 103 | ADD | R1,R2 |
+| 104 | STO | R2,(R3) |
+| 105 | JMP | 101 |
+| 106 | AND | R1,R3 |
+| 107 |  |  |
+
+
 
 <!-- slide: 6 -->
 
@@ -132,13 +147,13 @@ locator_type: slide
 
 - <number>
 - 节拍周期
-![image](assets/computer-organization-029/image-002.jpg)
-![image](assets/computer-organization-029/image-003.jpg)
+
+
 
 <!-- slide: 13 -->
 
-![image](assets/computer-organization-029/image-004.png)
-![image](assets/computer-organization-029/image-005.png)
+(b) 不定长CPU周期组成的指令周期。以T周期为单位：第一个CPU周期（取指令）由T1、T2、T3、T4组成；第二个CPU周期（执行指令）由T1、T2、T3组成；整个指令周期为这两个CPU周期（共7个T周期）。
+(a) 定长CPU周期组成的指令周期。以T周期为单位：第一个CPU周期（取指令）由T1、T2、T3、T4组成；第二个CPU周期（执行指令）也由T1、T2、T3、T4组成；整个指令周期由两个相同长度CPU周期组成（共8个T周期）。
 - 在定长CPU周期中，每个CPU周期含有相同的节拍周期数。
 - 在不定长CPU周期中，CPU周期含有不同的节拍周期数。
 
@@ -167,7 +182,7 @@ locator_type: slide
 - CPU周期 = 执行微指令的时间+取出下一条微指令的时间
 - 微指令周期：指从控存中取出并执行一条微指令所需要的时间，一般与一个CPU周期相当。
 - （指令周期、CPU周期、节拍周期的关系？）
-![image](assets/computer-organization-029/image-006.jpg)
+每个CPU周期有T1、T2、T3、T4四拍，T1至T3执行微指令，T4读微指令。图中标示的微指令周期横跨前一个CPU周期的T4和后一个CPU周期的T1、T2、T3。随后再次于T4读微指令。
 
 <!-- slide: 16 -->
 
@@ -551,7 +566,14 @@ locator_type: slide
 - ② 标量流水线从满载起，每经1个周期做完一条指令；
 - ③ 超标量流水线，提高了吞吐量，但需二套（或二
 - 套以上）流水线的硬件及其他电路。（见附图）
-![image](assets/computer-organization-029/image-007.png)
+
+
+3. 流水线分类
+(1) 指令流水线：指令流的并行处理过程。
+(2) 算术流水线：运算操作步骤的并行。
+(3) 处理机流水线：宏流水线，程序步骤的并行。
+
+
 
 <!-- slide: 26 -->
 
@@ -650,17 +672,58 @@ locator_type: slide
 <!-- slide: 33 -->
 
 - (1)“ADD R2，R0”指令是一条加法指令，参与运算的两个数放在寄存器R2和R0中，“ADD R2，R0”指令的详细指令周期流程图如图(a)所示，图的右边部分标注了每一个机器周期中用到的微操作控制信号序列。
-![image](assets/computer-organization-029/image-008.png)
-![image](assets/computer-organization-029/image-009.png)
+![必要图示](../_visuals/d4077bf90f50dd8f5e33f9abbd5c0d6ae800cf76fc7b42d29dcea7c6b6fcb998.png)
+
+图5.15 双总线结构机器的数据通路。上方A总线，下方B总线；IR、PC、AR、M、DR、通用寄存器组R1～R4、X、Y、ALU和G门。IR_i/IR_o、PC_i/PC_o、AR_i/AR_o、DR_i/DR_o、R0_i～R3_i、R0_o～R3_o及X_i、Y_i、ALU_o分别控制总线输入输出，M由R/W̅控制，AR向M寻址，M与DR双向连接，X、Y输入ALU（+、−），ALU输出至B总线，G门连接A、B总线。原图寄存器组框内标R1～R4、控制端则为R0～R3。
+
+
+
+
+ADD指令：
+| 阶段 | 微操作 | 控制信号 |
+|---|---|---|
+| 取指 | PC→AR | PC_o,G,AR_i |
+| 取指 | M→DR | R/W=R |
+| 取指 | DR→IR | DR_o,G,IR_i |
+| 执行 | R2→Y | R2_o,G,Y_i |
+| 执行 | R0→X | R0_o,G,X_i |
+| 执行 | Y+X→R0 | +,G,R0_i |
+
+
 
 <!-- slide: 34 -->
 
-![image](assets/computer-organization-029/image-010.png)
+
+
+3. 某机有8条微指令I1～I8，每条微指令所包含的微命令控制信号如下表所示。
+|微指令|a|b|c|d|e|f|g|h|i|j|
+|---|---|---|---|---|---|---|---|---|---|---|
+|I1|✓|✓|✓|✓|✓||||||
+|I2|✓|||✓||✓|✓||||
+|I3||✓||||||✓|||
+|I4|||✓||||||||
+|I5|||✓||✓||✓||✓||
+|I6|✓|||||||✓||✓|
+|I7|||✓|✓||||✓|||
+|I8|✓|✓||||||✓|||
+
+a～j分别对应10种不同性质的微命令信号。假设一条微指令的控制字段为8位，请安排微指令的控制字段格式。
+
+
 - 题8:
 
 <!-- slide: 35 -->
 
-![image](assets/computer-organization-029/image-011.png)
+
+
+解：为了压缩控制字段的长度，必须设法把一个微指令周期中的相斥性微命令信号组合在一个小组中，进行分组编译。
+经分析，（e，f，h）和（d，i，j）可分别组成两个小组或两个字段，然后进行译码，可得六个微命令信号，剩下的a、b、c、g四个微命令信号可进行直接控制，其整个控制字段组成如下所示：
+- 直接控制字段 a b c g（4位）
+- 第二字段（2位）：00 /（无），01 e，10 f，11 h
+- 第三字段（2位）：00 /（无），01 d，10 i，11 j
+共8位。
+
+
 - 题8:
 
 <!-- slide: 36 -->
@@ -712,4 +775,16 @@ locator_type: slide
 <!-- slide: 38 -->
 
 - 题13 解:
-![image](assets/computer-organization-029/image-012.png)
+
+
+指令流水线时空图：空间S（段号）为IF、ID、EX、MEM、WB；横轴为时间T。20条指令以1个时钟周期为间隔依次进入IF，每条指令无停顿地依次经过ID、EX、MEM、WB各阶段。图中的前部：
+|流水段|0–t1|t1–t2|t2–t3|t3–t4|t4–t5|t5–t6|t6–t7|
+|---|---|---|---|---|---|---|---|
+|WB|||||1|2|3|
+|MEM||||1|2|3|4|
+|EX|||1|2|3|4|5|
+|ID||1|2|3|4|5|6|
+|IF|1|2|3|4|5|6|7|
+后部：20号指令于t19–t20进入IF，t20–t21进入ID，t21–t22进入EX，t22–t23进入MEM，t23–t24进入WB；各条指令在相应WB之后完成，图中标出1、2、3及16、17、18、19、20的完成位置。
+
+

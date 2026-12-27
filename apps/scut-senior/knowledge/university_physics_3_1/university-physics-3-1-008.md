@@ -104,7 +104,7 @@ ${Q}_{bc}={C}_{V}({T}_{c}-{T}_{b})=\frac {i} {2}R({T}_{c}-{T}_{b})$ =3.74×103  
 
 （2） $y=A\cos(500\pi t+\frac{2\pi}{\lambda}x+\frac{\pi}{4})$
 
-将  ![formula-object](assets/university-physics-3-1-008/image-023.png)    $y=A\cos(500\pi t+\frac{\pi}{100}x+\frac{\pi}{4})$           4分
+将  $\lambda=200$ 代入得：    $y=A\cos(500\pi t+\frac{\pi}{100}x+\frac{\pi}{4})$           4分
 
 24．解：(1)  由光栅方程      $(a+b)\sin\theta=k\lambda$            2分
 

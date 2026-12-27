@@ -12,7 +12,7 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/signals-and-communication-017/image-001.png)
+
 - 第7章 有限脉冲响应数字滤波器
 - 数字信号处理
 
@@ -60,27 +60,40 @@ locator_type: slide
 <!-- slide: 7 -->
 
 - 图7-1 群延迟不是常数时的输入输出信号关系
-![image](assets/signals-and-communication-017/image-002.png)
+六幅正弦函数图（横坐标t，范围−10至10）。上排：$\sin(t)$、$\sin(2t)$、$\sin(t)+\sin(2t)$；下排：$\sin(t-2)$、$\sin(2t-3)$、$\sin(t-2)+\sin(2t-3)$。单正弦纵轴范围−1至1，叠加图纵轴−2至2。
 - 7.1 线性相位FIR数字滤波器的性质
 
 <!-- slide: 8 -->
 
 - 7.1.2  线性相位FIR滤波器特性
-![image](assets/signals-and-communication-017/image-003.png)
-![image](assets/signals-and-communication-017/image-004.png)
+$h[n]$偶对称，N为奇数：$N=5$，样本0–4为正且关于n=2对称，中间最大，$h[0]=h[4]<h[1]=h[3]<h[2]$。$h[n]$偶对称，N为偶数：$N=4$，样本0–3关于n=1.5对称，$h[0]=h[3]<h[1]=h[2]$，图中n=4为0。
+$h[n]$奇对称，N为奇数：$N=5$，$h[0]=-h[4]>0,\ h[1]=-h[3]>0,\ h[2]=0$，且$h[1]>h[0]$。$h[n]$奇对称，N为偶数：$N=4$，$h[0]=-h[3]>0,\ h[1]=-h[2]>0,\ h[1]>h[0]$，图中n=4为0。
 - (c)                                        (d)
 - (a)                                       (b)
 - 单位脉冲响应的对称性或反对称性
 
 <!-- slide: 9 -->
 
-![image](assets/signals-and-communication-017/image-005.png)
+![image](../_visuals/74ae58c0c2d6558cd62f3b9a246dd8f352384c4fd30854fff67c1ac8af10fdc8.png)
+
+偶对称单位冲激响应：$h(n)=h(N-1-n)$。两类相位响应$\theta(\omega)=-\omega\left(\frac{N-1}{2}\right)$，直线从(0,0)到$(2\pi,-\pi(N-1))$。
+- I型，N为奇数；$h(n)$关于$(N-1)/2$对称，系数$a(n)$；$H(\omega)=\sum_{n=0}^{(N-1)/2}a(n)\cos n\omega$。
+- II型，N为偶数；$h(n)$偶对称，系数$b(n)$；$H(\omega)=\sum_{n=1}^{N/2}b(n)\cos[(n-\frac12)\omega]$。
+图示每型的时域样本与幅频曲线。
+
+
 - 表7-1四种线性相位滤波器特性
 - 7.1.3 线性相位FIR数字滤波器的幅度特点
 
 <!-- slide: 10 -->
 
-![image](assets/signals-and-communication-017/image-006.png)
+![image](../_visuals/607a63e79e529922489a5e8c16927698c792b45e604d542c96f97eaa506c1b9d.png)
+
+奇对称单位冲激响应：$h(n)=-h(N-1-n)$。两类相位响应$\theta(\omega)=-\omega\left(\frac{N-1}{2}\right)+\frac\pi2$，从$\pi/2$线性下降至$-(N-\frac32)\pi$（$\omega=2\pi$）。
+- III型，N为奇数；$h(n)$奇对称，系数$c(n)$；$H(\omega)=\sum_{n=1}^{(N-1)/2}c(n)\sin(n\omega)$。
+- IV型，N为偶数；$h(n)$奇对称，系数$d(n)$；$H(\omega)=\sum_{n=1}^{N/2}d(n)\sin[\omega(n-\frac12)]$。
+
+
 - 7.1.3 线性相位FIR数字滤波器的幅度特点
 
 <!-- slide: 11 -->
@@ -94,25 +107,25 @@ locator_type: slide
 
 - 7.1.4线性相位FIR数字滤波器零点分布特点
 - (1) zi既不在实轴上，也不在单位圆上，则零点是互为倒数的两组共轭对，如图7-5(a)所示
-![image](assets/signals-and-communication-017/image-007.png)
+(a) z平面，横轴$\operatorname{Re}[z]$、纵轴$j\operatorname{Im}[z]$，单位圆。四个零点：$z_1$和$z_1^*$为单位圆内共轭零点；$1/z_1^*$与$1/z_1$为单位圆外共轭零点，分别在前两者射线上。
 
 <!-- slide: 13 -->
 
 - 7.1.4线性相位FIR数字滤波器零点分布特点
 - (2) zi不在实轴上，但是在单位圆上，则共轭对的倒数是它们本身，故此时零点是一组共轭对，如图7-5(b)所示。
-![image](assets/signals-and-communication-017/image-008.png)
+(b) z平面单位圆上的一对共轭零点，$z_2=1/z_2^*$，$z_2^*=1/z_2$。
 
 <!-- slide: 14 -->
 
 - 7.1.4线性相位FIR数字滤波器零点分布特点
 - (3) zi在实轴上但不在单位圆上，只有倒数部分，无复共轭部分。故零点对如图7-5(c)所示。
-![image](assets/signals-and-communication-017/image-009.png)
+(c) z平面正实轴上的两个实零点，$z_1$在单位圆内，$1/z_1$在单位圆外，互为倒数。
 
 <!-- slide: 15 -->
 
 - 7.1.4线性相位FIR数字滤波器零点分布特点
 - (4) zi既在实轴上又在单位圆上，此时只有一个零点，有两种可能， 或位于z=1， 或位于z=-1，如图7-5(d)、 (e)所示。
-![image](assets/signals-and-communication-017/image-010.png)
+(d) z平面单位圆在实轴正端点z=1处为零点；(e) 在实轴负端点z=−1处为零点。
 
 <!-- slide: 16 -->
 
@@ -190,14 +203,25 @@ locator_type: slide
 <!-- slide: 26 -->
 
 - 图7-8 矩形窗对理想低通幅度特性的影响
-![image](assets/signals-and-communication-017/image-011.png)
+![image](../_visuals/38a638e21253db6768fdb3fac327a38002b1514597bebef9a28af6fdf3e4fe9e.png)
+
+(a) 理想幅频响应$H_d(\theta)$：矩形幅度，$-\omega_c\le\theta\le\omega_c$。
+(b) 矩形窗频域响应$W_R(\theta)$，中心主瓣边界$-2\pi/N,2\pi/N$。
+(c)(d)(e) 将$W_R(\omega-\theta)$主瓣逐渐从矩形通带内部向边缘$\omega_c$再移出通带。
+(f) 实际幅频响应$H(\omega)$：通带理想幅度为1，截止点$-\omega_c,\omega_c$处约0.5，边缘波纹标记0.0895、0.0468和−0.0895。
+
+
 - 7.2用窗函数法设计FIR滤波器
 - 卷积
 
 <!-- slide: 27 -->
 
 - 7.2用窗函数法设计FIR滤波器
-![image](assets/signals-and-communication-017/image-012.png)
+![image](../_visuals/8a3ddae29f3bcb2572f638b2c9ae40f6d32f1cd48904307ef3c0961068474704.png)
+
+横轴ω/π，0至2；纵轴y(ω)，−0.8至0.8。图例：项数=2、项数=5、项数=20；目标在0至1附近为+0.5，1至2附近为−0.5；增加项数后波纹集中于跳变处。
+
+
 
 <!-- slide: 28 -->
 
@@ -255,7 +279,11 @@ locator_type: slide
 <!-- slide: 35 -->
 
 - 图7-11 典型窗函数的时域形状
-![image](assets/signals-and-communication-017/image-013.png)
+![image](../_visuals/ab357be9dc30301cf9b8824697e234f574b431caa1a99ffbfd85c498834e3b51.png)
+
+矩形窗、汉宁窗、海明窗、三角窗、Blackman窗、Kaise窗（原图如此拼写，Kaiser）。横轴n=0至20，纵轴w(n)=0至1。各窗口在n=10附近达到1，矩形窗全段为1，三角窗线性，其他窗平滑衰减。
+
+
 - 7.2.4  用窗函数法设计FIR滤波器方法
 
 <!-- slide: 36 -->
@@ -286,7 +314,11 @@ locator_type: slide
 
 <!-- slide: 39 -->
 
-![image](assets/signals-and-communication-017/image-014.png)
+![image](../_visuals/ed063eaf18f42e9504b94bce6f0305324ea8180e0ff9aac1a35ed3f7f3522f64.png)
+
+(a) 频率抽样示意：$H(\omega)$、$|H_d(e^{j\omega})|$及$H(k)$，采样间隔$2\pi/N$，横轴ω至π；实际响应有过渡和纹波。(b) 加入过渡带采样点后的响应，波纹减弱，采样间隔仍为$2\pi/N$。
+
+
 - 图7-10 频率频率采样的响应
 - 改进措施：(1)适当增加N的值，则误差减小，但会增加成本；
 - (2)在间断点附近增加采样点，可以适当提高阻带衰减，但会加宽过渡带。

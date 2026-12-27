@@ -10,4 +10,11 @@ locator_type: none
 
 # SELECT集
 
-![page-001.png](assets/compiler-principles-029/page-001.png)
+
+
+## 4 选择集合 SELECT(A→α) 的定义
+对给定的上下文无关文法的产生式 $A\to\alpha$，$A\in V_N$，$\alpha\in V^*$，
+- 若 $\alpha\not\Rightarrow^*\varepsilon$，则 $\operatorname{SELECT}(A\to\alpha)=\operatorname{FIRST}(\alpha)$。
+- 若 $\alpha\Rightarrow^*\varepsilon$，则 $\operatorname{SELECT}(A\to\alpha)=(\operatorname{FIRST}(\alpha)-\{\varepsilon\})\cup\operatorname{FOLLOW}(A)$。
+
+

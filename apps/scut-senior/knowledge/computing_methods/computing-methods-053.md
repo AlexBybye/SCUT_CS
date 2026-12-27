@@ -139,11 +139,21 @@ Sharing
 
 ...
 
-![image](assets/computing-methods-053/image-001.jpeg)
 
-![image](assets/computing-methods-053/image-002.png)
 
-![image](assets/computing-methods-053/image-003.png)
+
+
+## DCT-based encoder
+Source image data（源图像数据，8×8 blocks）→ FDCT → Quantizer（量化器）→ Entropy encoder（熵编码器）→ Compressed image data（压缩图像数据）。Quantizer与Entropy encoder分别使用各自的Table specifications（表规范）。
+
+
+
+
+
+### DCT-based decoder
+Compressed image data（压缩图像数据）→ Entropy decoder（熵解码器）→ Dequantizer（反量化器）→ IDCT → Reconstructed image data（重构的图像数据）。两个Table specifications（表规范）为熵解码器和反量化器提供参数；压缩数据中还含所需的表规范。
+
+
 
 <!-- page: 3 -->
 
@@ -270,7 +280,7 @@ indicating a stronger peak zeros or generally smaller values.
 
 ...
 
-![image](assets/computing-methods-053/image-004.jpeg)
+
 
 <!-- page: 4 -->
 
@@ -383,9 +393,13 @@ Sharing
 
 ...
 
-![image](assets/computing-methods-053/image-005.jpeg)
 
-![image](assets/computing-methods-053/image-006.png)
+
+![image](../_visuals/c69d8b792921b398e64eae933873f6155cc0a40209383813452a9eb062236f89.png)
+
+8×8直方图阵列：左上低频位置分布较宽，向右、向下的高频位置直方图集中在近零的狭窄峰附近，体现DCT系数的统计分布及能量集中。
+
+
 
 <!-- page: 5 -->
 
@@ -535,7 +549,7 @@ obtained.
 
 ...
 
-![image](assets/computing-methods-053/image-007.jpeg)
+
 
 <!-- page: 6 -->
 
@@ -699,7 +713,7 @@ N
 
 ...
 
-![image](assets/computing-methods-053/image-008.jpeg)
+
 
 <!-- page: 7 -->
 
@@ -880,7 +894,7 @@ i=1
 
 ...
 
-![image](assets/computing-methods-053/image-009.jpeg)
+
 
 <!-- page: 8 -->
 
@@ -1047,7 +1061,7 @@ where Ψ(·) is Digamma function deﬁned by
 
 ...
 
-![image](assets/computing-methods-053/image-010.jpeg)
+
 
 <!-- page: 9 -->
 
@@ -1326,7 +1340,7 @@ Sharing
 
 ...
 
-![image](assets/computing-methods-053/image-011.jpeg)
+
 
 <!-- page: 10 -->
 
@@ -1439,11 +1453,19 @@ Sharing
 
 ...
 
-![image](assets/computing-methods-053/image-012.jpeg)
+![image](../_visuals/5601566f799e86cfbfe2e956c0baa96f4b8402e5443660bafe496fa7ebca9ef4.jpg)
 
-![image](assets/computing-methods-053/image-013.jpeg)
+原图“华南理工大学”书法字样经过某种变换显示为第一幅灰色噪声图，与第二幅灰色噪声图叠加后，输出图中恢复了可辨认的“华南理工大学”字样。图未注明具体算法参数。
 
-![image](assets/computing-methods-053/image-014.jpeg)
+
+
+![image](../_visuals/f37a7966f77aec84a165c78803ba519b81335c15bc22d169cb8967da4a469247.jpg)
+
+(a) 原图为飞机越过山区的灰度照片；(b) 至(f) 依次显示五幅噪声状灰度图；(g) 恢复可辨识的飞机与山区图像。未给出各中间图的具体算法参数。
+
+
+
+
 
 <!-- page: 11 -->
 
@@ -1575,4 +1597,4 @@ does not suﬃce in order to calculate D.
 
 ...
 
-![image](assets/computing-methods-053/image-015.jpeg)
+

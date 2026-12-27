@@ -101,21 +101,29 @@ $$
 
 **五、结果展示**
 
-![image](assets/university-physics-lab-2-045/image-001.png)   ![image](assets/university-physics-lab-2-045/image-002.png)   ![image](assets/university-physics-lab-2-045/image-003.png) ![image](assets/university-physics-lab-2-045/image-004.png)   ![image](assets/university-physics-lab-2-045/image-005.png)   ![image](assets/university-physics-lab-2-045/image-006.png)![image](assets/university-physics-lab-2-045/image-007.png)   ![image](assets/university-physics-lab-2-045/image-008.png)
+动态光栅动画输入第1帧：深色背景中央偏上五个白点，呈紧密排列的短弧，向右上弯曲。   输入第2帧：深色背景上五个白点呈右上弧，右端白点略下移、间距进一步增大。   输入第3帧：五个白点由左上至右下形成弧形，最上方三点，右部两点沿曲线下降。 输入第4帧：五个白点沿近圆弧区域散布，上方和右侧各有点，底部两个点。   输入第5帧：五个白点由左上经过左侧、底部延伸至右侧，呈U形弧。   输入第6帧：五个白点呈左弧形，两个点在上、一点在左上、另两点延伸至左下和底部。输入第7帧：五个白点呈右上弯曲弧，从左下延伸到右上，间距逐渐缩短。   输入第8帧：五个白点紧密排成向右上弯曲的短弧。
 
 以上为通过处理原始gif选取出的八帧，顺序为从左往右、从上往下
 
-![image](assets/university-physics-lab-2-045/image-009.png)
+![image](../_visuals/11601fee42f78b6365d5702363e2b849435d80845c0f63aab326e727e44fbedf.png)
+
+最终的光栅动画底图作品：白底中央由细竖黑条构成近圆形图案。
+
+
 
 最终的光栅动画底图成品
 
-![image](assets/university-physics-lab-2-045/image-010.png)
+光栅作品：1280×720 RGBA 图，白色为遮盖部分、透明列为透过部分，规则等间距竖直条纹覆盖全图。结合原文实验规则，采用每周期遮盖 $7a$ 像素、透光间隙 $a$ 像素的光栅。原图因白底显示看似空白，深色背景显示时可见条纹。
 
 光栅成品
 
 白色为遮盖部分，黑线为透明部分。因为文档在白色背景下两个部分无法区分，所以在图片底下设置了阴影，使得透明部分表现出灰/黑色。
 
-![image](assets/university-physics-lab-2-045/image-011.gif)
+![image](../_visuals/afde43b574609636fe6642311a28092597d0042bb6dd2acaa62ad897e79de7c2.gif)
+
+动态光栅动画模拟结果：紫色背景上的细条图案在不同帧中呈圆周运动。GIF 100帧，保留原动画。
+
+
 
 利用python模拟上面两个成品表现出的动画样式（pdf中无法展示动画，详见附件）
 

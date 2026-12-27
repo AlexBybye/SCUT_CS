@@ -52,15 +52,15 @@ $$
 
 **三、** **(10分)** 假设一部机器在一天内发生故障的概率为0.2，机器发生故障时全天停止工作，若一周5个工作日里无故障，可获利润10万元；发生一次故障可获利润5万元；发生二次故障所获利润0元；发生三次或三次以上故障就要亏损2万元，求一周内期望利润是多少？
 
-**四、(15分)**  设随机变量![image](assets/probability-theory-030/image-004.png)和![image](assets/probability-theory-030/image-005.png)的联合分布在以点![image](assets/probability-theory-030/image-006.png)为顶点的三角形区域上服从均匀分布,试求 (1)    关于X的边缘密度
+**四、(15分)**  设随机变量$X$和$Y$的联合分布在以点$(0,1),(1,0),(1,1)$为顶点的三角形区域上服从均匀分布,试求 (1)    关于X的边缘密度
 
 <!-- question: probability-theory-030-Q3 -->
 
 (2)  X和Y的协方差
 
-(3)    随机变量![image](assets/probability-theory-030/image-007.png)的方差.
+(3)    随机变量$U=X+Y$的方差.
 
-**五、（12）**向一目标射击，目标中心为坐标原点，已知命中点的横坐标![image](assets/probability-theory-030/image-008.png)和纵坐标![image](assets/probability-theory-030/image-009.png)相互独立，且均服从$N(0,2^{2})$分布.  求
+**五、（12）**向一目标射击，目标中心为坐标原点，已知命中点的横坐标$X$和纵坐标$Y$相互独立，且均服从$N(0,2^{2})$分布.  求
 
 <!-- question: probability-theory-030-Q4 -->
 
@@ -74,7 +74,7 @@ $$
 
 **七、（10分）**
 
-**(1)** 设某机器生产的零件长度（单位：cm）![image](assets/probability-theory-030/image-023.png)，今抽取容量为16的样本，测得样本均值![image](assets/probability-theory-030/image-024.png)，样本方差![image](assets/probability-theory-030/image-025.png). 求![image](assets/probability-theory-030/image-026.png)的置信度为0.95的置信区间.
+**(1)** 设某机器生产的零件长度（单位：cm）$X\sim N(\mu,\sigma^2)$，今抽取容量为16的样本，测得样本均值$\bar x=10$，样本方差$s^2=0.16$. 求$\mu$的置信度为0.95的置信区间.
 
 **(2)** 某涤纶厂的生产的维尼纶的纤度（纤维的粗细程度）在正常生产的条件下，服从正态分布N(1.405 , 0.0482)，某日随机地抽取5根纤维，测得纤度为
 

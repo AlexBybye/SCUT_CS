@@ -412,9 +412,9 @@ locator_type: slide
   - 组件（component）
   - 节点（node）
 - 在这些结构元素中，最常用的包括类、用例、接口、组件等
-![image](assets/software-engineering-040/image-001.png)
-![image](assets/software-engineering-040/image-002.png)
-![image](assets/software-engineering-040/image-003.png)
+Check Pass Word（椭圆形用例符号）。
+ISpelling（圆形接口符号）。
+Shell.cpp（组件符号：矩形框左侧有两个小矩形接头）。
 - <#>
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
@@ -451,7 +451,7 @@ locator_type: slide
   - 事件
   - 由事件引起的状态之间的变迁
   - 以及变迁发生的同时对象所执行的动作
-![image](assets/software-engineering-040/image-004.png)
+Waiting（圆角矩形状态符号）。
 - <#>
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
@@ -661,8 +661,30 @@ locator_type: slide
 
 <!-- slide: 61 -->
 
-![image](assets/software-engineering-040/image-005.png)
-![image](assets/software-engineering-040/image-006.png)
+
+
+Class Specification for NewClass
+
+Tabs: Relations, Components, Nested, Files; General (selected), Detail, Operations, Attributes.
+Name: NewClass; Parent: Logical View; Type: Class; Stereotype: blank.
+Export Control: Public (selected), Protected, Private, Implementation.
+Documentation (empty text box).
+OK, Cancel, Apply (disabled), Browse▼, Help.
+
+
+
+
+Class Specification for NewClass
+
+Tabs: Relations, Components, Nested, Files; General, Detail (selected), Operations, Attributes.
+Multiplicity: n; Space: blank.
+Persistence: Persistent, Transient (selected).
+Concurrency: Sequential (selected), Guarded, Active, Synchronous.
+Abstract (unchecked).
+Formal Arguments: Name | Type | Default Value (empty table).
+OK, Cancel, Apply (disabled), Browse▼, Help.
+
+
 - <#>
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
@@ -962,7 +984,7 @@ locator_type: slide
 - {ordered}
 - 保险合同
 - 个人
-![image](assets/software-engineering-040/image-007.gif)
+
 - 计本学生
 - 软件工程
 - {or}
@@ -977,7 +999,7 @@ locator_type: slide
 - 约束可分为：对泛化的约束、关联的约束
 - 对泛化的约束
 - 应用于泛化的约束，显示在大括号里，若有多个约束，用逗号隔开。如果没有共享，则用一条虚线通过所有继承线，并在虚线的旁边显示约束， 如下图所示：
-![image](assets/software-engineering-040/image-008.gif)
+
 - {constraint2,constraint 3}
 - Class A
 - Class B
@@ -1000,7 +1022,7 @@ locator_type: slide
   - 2、互斥（disjoint）: 父类对象不能有多于一个型的子对象。
   - 3、不完全（incomplete）: 说明不是泛化中所有子元素都已说明，允许再增加其它子元素。
   - 4、重叠（overlapping）: 给定父类对象可有多于一个型的子对象，表示重载。
-![image](assets/software-engineering-040/image-009.gif)
+
 - <#>
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
@@ -1019,7 +1041,7 @@ locator_type: slide
   - 4、只增（addonly）:可在任意时刻增加新的链接。
   - 5、冻结（frozen）:冻结已创建的对象，不能再添加、删除和修改它的链接。
   - 6、xor: “或约束”，某时刻只有一个当前的关联实例。
-![image](assets/software-engineering-040/image-010.gif)
+
 - 关联的约束
 - <#>
 - 华 南 理 工 大 学
@@ -1049,7 +1071,17 @@ locator_type: slide
 <!-- slide: 91 -->
 
 - 标记值：文档某些工具（Rational Rose）将文档作为建模对象的规格说明窗口的一部分
-![image](assets/software-engineering-040/image-011.png)
+
+
+Class Specification for CToolZoom
+
+Tabs: Components, Nested, Files, C++, MSVC; General (selected), Detail, Operations, Attributes, Relations.
+Name: CToolZoom; Parent: 图7.8 继承关[右侧截断]; Type: Class; Stereotype: blank.
+Export Control: Public (selected), Protected, Private, Implementation.
+Documentation (empty text area).
+OK, Cancel, Apply (disabled), Browse▼, Help.
+
+
 - <#>
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模

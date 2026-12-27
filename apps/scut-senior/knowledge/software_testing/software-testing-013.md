@@ -113,7 +113,7 @@ Outputs
 
 5
 
-![image](assets/software-testing-013/image-001.jpeg)
+A large pale-blue elliptical region contains three smaller, partially overlapping pale-yellow elliptical regions. No printed labels or values.
 
 <!-- page: 6 -->
 
@@ -155,7 +155,7 @@ each allowed input and 1 invalid class (the set of all disallowed inputs).
 
 7
 
-![image](assets/software-testing-013/image-002.jpeg)
+A rectangular domain contains dispersed red points, with a single blue elliptical region in the center enclosing a cluster of green points. All green points are inside the ellipse; red points lie outside it.
 
 <!-- page: 8 -->
 
@@ -325,7 +325,13 @@ Elements of partition denoted as :
 
 13
 
-![image](assets/software-testing-013/image-003.jpeg)
+
+
+$$A=A1\cup A2\cup A3$$
+$$B=B1\cup B2\cup B3\cup B4$$
+$$C=C1\cup C2$$
+
+
 
 <!-- page: 14 -->
 
@@ -337,7 +343,16 @@ Weak Equivalence  Class Testing
 
 14
 
-![image](assets/software-testing-013/image-004.jpeg)
+
+
+| Test Case | a | b | c |
+|---:|---|---|---|
+| 1 | a1 | b1 | c1 |
+| 2 | a2 | b2 | c2 |
+| 3 | a3 | b3 | c1 |
+| 4 | a1 | b4 | c2 |
+
+
 
 <!-- page: 15 -->
 
@@ -353,7 +368,13 @@ combination of inputs.
 
 15
 
-![image](assets/software-testing-013/image-005.jpeg)
+
+
+A X B X C will have 3 X 4 X 2 = 24 elements
+
+(a1,b1,c1),(a1,b1,c2),(a1,b2,c1).....
+
+
 
 <!-- page: 16 -->
 
@@ -366,7 +387,19 @@ constraints.
 
 16
 
-![image](assets/software-testing-013/image-006.jpeg)
+
+
+e.g., valid ranges for next date problem
+
+$$1\le month\le 12;\quad1\le day\le31;$$
+$$1812\le year\le2012$$
+
+invalid ranges
+
+$$day>31;\ day<1;\ month<1;\ month>12;$$
+$$year>2012;\ year<1812$$
+
+
 
 <!-- page: 17 -->
 
@@ -385,7 +418,19 @@ the year 1900 is not a leap year.
 
 17
 
-![image](assets/software-testing-013/image-007.jpeg)
+
+
+| Test Case | Month | Day | Year | Expected Output |
+|---:|---:|---:|---:|---|
+| 1 | 6 | 15 | 1912 | 6/16/1912 |
+| 2 | -1 | 15 | 1912 | Invalid Input |
+| 3 | 13 | 15 | 1912 | Invalid Input |
+| 4 | 6 | -1 | 1912 | Invalid Input |
+| 5 | 6 | 32 | 1912 | Invalid Input |
+| 6 | 6 | 15 | 1811 | Invalid Input |
+| 7 | 6 | 15 | 2013 | Invalid Input |
+
+
 
 <!-- page: 18 -->
 
@@ -404,9 +449,55 @@ Classes
 
 18
 
-![image](assets/software-testing-013/image-008.jpeg)
 
-![image](assets/software-testing-013/image-009.jpeg)
+
+| TEST CASE ID | DAY | MONTH | YEAR | EXPECTED OUTPUT |
+|---:|---|---|---|---|
+| 1 | D1 | M1 | Y1 | Increment day |
+| 2 | D1 | M1 | Y2 | Increment day |
+| 3 | D1 | M2 | Y1 | Increment day |
+| 4 | D1 | M2 | Y2 | Increment day |
+| 5 | D1 | M3 | Y1 | Increment day or Reset day and Increment month |
+| 6 | D1 | M3 | Y2 | Increment day or Reset day and Increment month |
+| 7 | D2 | M1 | Y1 | Increment day |
+| 8 | D2 | M1 | Y2 | Increment day |
+| 9 | D2 | M2 | Y1 | Increment day |
+| 10 | D2 | M2 | Y2 | Increment day |
+| 11 | D2 | M3 | Y1 | Reset day and Increment month |
+| 12 | D2 | M3 | Y2 | Invalid Date |
+| 13 | D3 | M1 | Y1 | Reset day and Increment month |
+| 14 | D3 | M1 | Y2 | Reset day and Increment month |
+| 15 | D3 | M2 | Y1 | Increment day |
+| 16 | D3 | M2 | Y2 | Increment day |
+| 17 | D3 | M3 | Y1 | Invalid Date |
+| 18 | D3 | M3 | Y2 | Invalid Date |
+| 19 | D4 | M1 | Y1 | Invalid Date |
+| 20 | D4 | M1 | Y2 | Invalid Date |
+| 21 | D4 | M2 | Y1 | Reset day and Increment month |
+| 22 | D4 | M2 | Y2 | Reset day and Increment month |
+| 23 | D4 | M3 | Y1 | Invalid Date |
+| 24 | D4 | M3 | Y2 | Invalid Date |
+
+
+
+
+
+Day:
+- D1: day between 1 to 28
+- D2: 29
+- D3: 30
+- D4: 31
+
+Month:
+- M1: Month has 30 days
+- M2: Month has 31 days
+- M3: Month is February
+
+Year:
+- Y1: Year is a leap year
+- Y2: Year is a normal year
+
+
 
 <!-- page: 19 -->
 
@@ -424,21 +515,87 @@ required. Both numbers are integers.
 
 19
 
-![image](assets/software-testing-013/image-010.jpeg)
+
+
+## 4.1.2 Specification
+
+**Program Inputs**
+- freeSeats: 0..totalSeats
+- seatsRequired: 1..totalSeats
+
+**Program Outputs**
+return value:
+- false if any inputs are invalid
+- true if seatsRequired ≤ freeSeats
+- false if seatsRequired > freeSeats
+
+Notes: totalSeats is a constant (with value 100)
+
+
 
 <!-- page: 20 -->
 
 20
 
-![image](assets/software-testing-013/image-011.jpeg)
+
+
+**Table 4.1: Input Partitions for seatsAvailable()**
+
+| Parameter | Range |
+|---|---|
+| freeSeats | INT_MIN..-1 |
+| | 0..seatsRequired-1 |
+| | seatsRequired..totalSeats(see note 1) |
+| | totalSeats+1.. INT_MAX |
+| seatsRequired | INT_MIN..0 |
+| | 1..freeSeats |
+| | freeSeats+1..totalSeats (see note 2) |
+| | totalSeats+1..INT_MAX |
+
+**Table 4.2: Output Partitions for seatsAvailable()**
+
+| Parameter | Range |
+|---|---|
+| Return Value | true |
+| | false |
+
+
 
 <!-- page: 21 -->
 
 21
 
-![image](assets/software-testing-013/image-012.jpeg)
 
-![image](assets/software-testing-013/image-013.jpeg)
+
+Table 4.4: EP Tests for seatsAvailable()
+
+|ID|Test Cases Covered|freeSeats|seatsRequired|Expected output: return value|
+|---:|---|---:|---:|---|
+|1|2,7,10|50|75|false|
+|2|3,6,9|50|25|true|
+|3|1*|−100|25|false|
+|4|4*|200|25|false|
+|5|5*|50|−100|false|
+|6|8*|50|200|false|
+
+
+
+
+
+|Case|Parameter|Range|
+|---|---|---|
+|1*|freeSeats|INT_MIN..−1|
+|2|freeSeats|0..seatsRequired−1|
+|3|freeSeats|seatsRequired..totalSeats|
+|4*|freeSeats|totalSeats+1..INT_MAX|
+|5*|seatsRequired|INT_MIN..0|
+|6|seatsRequired|1..freeSeats|
+|7|seatsRequired|freeSeats+1..totalSeats|
+|8*|seatsRequired|totalSeats+1..INT_MAX|
+|9|Return Value|true|
+|10|Return Value|false|
+
+
 
 <!-- page: 22 -->
 
@@ -526,9 +683,17 @@ maximum and minimum values.
 
 25
 
-![image](assets/software-testing-013/image-014.jpeg)
+插图：一辆汽车停在悬崖边缘，象征边界及越界风险，用于边界值分析。
 
-![image](assets/software-testing-013/image-015.jpeg)
+
+
+For the example isNegative(int x), the boundary values for x are as follows:
+1. Integer.MIN VALUE
+2. -1
+3. 0
+4. Integer.MAX VALUE
+
+
 
 <!-- page: 26 -->
 
@@ -559,7 +724,47 @@ Examples from Book (p.64)
 
 27
 
-![image](assets/software-testing-013/image-016.jpeg)
+
+
+|Case|Parameter|Boundary Value|
+|---|---|---|
+|1*|freeSeats|INT_MIN|
+|2*|freeSeats|−1|
+|3|freeSeats|0|
+|4|freeSeats|seatsRequired−1|
+|5|freeSeats|seatsRequired|
+|6|freeSeats|totalSeats|
+|7*|freeSeats|totalSeats+1|
+|8*|freeSeats|INT_MAX|
+|9*|seatsRequired|INT_MIN|
+|10*|seatsRequired|0|
+|11|seatsRequired|1|
+|12|seatsRequired|freeSeats|
+|13|seatsRequired|freeSeats+1|
+|14|seatsRequired|totalSeats|
+|15*|seatsRequired|totalSeats+1|
+|16*|seatsRequired|INT_MAX|
+|17|Return Value|true|
+|18|Return Value|false|
+
+Table 4.7: BV Tests for seatsAvailable()
+
+|ID|Test Cases Covered|freeSeats|seatsRequired|Expected output: return value|
+|---:|---|---|---|---|
+|7|3,11,18|0|1|false|
+|8|4,13,18|49|50|false|
+|9|5,12,17|50|50|true|
+|10|6,12,13,14,17|100|100|true|
+|11|1*|INT_MIN|50|false|
+|12|2*|−1|50|false|
+|13|7*|101|50|false|
+|14|8*|INT_MAX|50|false|
+|15|9*|50|INT_MIN|false|
+|16|10*|50|0|false|
+|17|15*|50|101|false|
+|18|16*|50|INT_MAX|false|
+
+
 
 <!-- page: 28 -->
 
@@ -632,7 +837,22 @@ Each column is referred to as a Rule in the  Truth Table – Each Rule is a diff
 
 31
 
-![image](assets/software-testing-013/image-017.jpeg)
+
+
+Consider the example – boolean isNegative(int x)
+There is a single cause: 1. x<0 (which can be true or false).
+And a single effect: 1. the return value (which can be true or false).
+
+|Rules|1|2|
+|---|---|---|
+|Causes: x<0|T|F|
+|Effects: return value|T|F|
+
+Rule 1 states that if x<0, then the return value is true.
+Rule 2 states that if !(x<0), then the return value is false.
+Each column is referred to as a Rule in the Truth Table – Each Rule is a different test case.
+
+
 
 <!-- page: 32 -->
 
@@ -640,7 +860,21 @@ Example B – largest()
 
 32
 
-![image](assets/software-testing-013/image-018.jpeg)
+
+
+Consider the method – int largest(int x, int y),
+This returns the largest of the two input values.
+The causes are: 1. x>y; 2. x<y.
+And the effects are: 1. return value==x; 2. return value==y.
+
+|Rules|1|2|3|
+|---|---|---|---|
+|Causes: x>y|T|F|F|
+|Causes: x<y|F|T|F|
+|Effects: return value==x|T|F|T|
+|Effects: return value==y|F|T|T|
+
+
 
 <!-- page: 33 -->
 
@@ -673,7 +907,23 @@ does not test all the combinations of causes
 
 34
 
-![image](assets/software-testing-013/image-019.jpeg)
+
+
+Consider the Method – boolean condIsNeg(int x, boolean flag)
+This returns true when x is negative and the value of flag is true, and always returns false if the value of flag is false.
+The causes are: 1. x<0; 2. flag.
+and the effect is: return value (which can be true or false).
+
+|Rules|1|2|3|
+|---|---|---|---|
+|Causes: x<0|T|F|*|
+|Causes: flag|T|T|F|
+|Effects: return value|T|F|F|
+
+The number of tests is reduced using “don't-care” conditions where the value of a particular cause has no effect on the output.
+Combinational Testing does not test all the combinations of causes.
+
+
 
 <!-- page: 35 -->
 
@@ -710,7 +960,21 @@ Decision Tables - Terminology
 
 37
 
-![image](assets/software-testing-013/image-020.jpeg)
+
+
+|Stub|Rule 1|Rule 2|Rules 3,4|Rule 5|Rule 6|Rules 7,8|
+|---|---|---|---|---|---|---|
+|c1|T|T|T|F|F|F|
+|c2|T|T|F|T|T|F|
+|c3|T|F|−|T|F|−|
+|a1|X|X||X|||
+|a2|X||||X||
+|a3||X||X|||
+|a4|||X|||X|
+
+图例：condition stubs、condition entries；action stubs、action entries。
+
+
 
 <!-- page: 38 -->
 
@@ -718,7 +982,26 @@ Decision Tables - Printer Troubleshooting DT
 
 38
 
-![image](assets/software-testing-013/image-021.jpeg)
+
+
+A complete limited entry table
+
+| |1|2|3|4|5|6|7|8|
+|---|---|---|---|---|---|---|---|---|
+|Printer does not print|Y|Y|Y|Y|N|N|N|N|
+|A red light is flashing|Y|Y|N|N|Y|Y|N|N|
+|Printer is unrecognized|Y|N|Y|N|Y|N|Y|N|
+|Check the power cable|||X||||||
+|Check the printer-computer cable|X||X||||||
+|Ensure printer software is installed|X||X||X||X||
+|Check/replace ink|X|X|||X|X|||
+|Check for paper jam||X||X|||||
+
+Conditions are interpreted as: Input; Equivalence classes of inputs.
+Actions are interpreted as: Output; Major functional processing portions.
+With a complete decision table: Have a complete set of test cases.
+
+
 
 <!-- page: 39 -->
 
@@ -744,7 +1027,22 @@ NextDate Equivalence Classes – for 1st try
 
 40
 
-![image](assets/software-testing-013/image-022.jpeg)
+
+
+As in discussion for equivalence classes
+~~~text
+M1 = {month : 1 .. 12 | days(month) = 30 }
+M2 = {month : 1 .. 12 | days(month) = 31 }
+M3 = {month : {2} }
+D1 = {day : 1 .. 28}
+D2 = {day : {29} }
+D3 = {day : {30} }
+D4 = {day : {31} }
+Y1 = {year : 1812 .. 2012 | leap_year (year) }
+Y2 = {year : 1812 .. 2012 | common_year (year) }
+~~~
+
+
 
 <!-- page: 41 -->
 
@@ -752,7 +1050,23 @@ NextDate Decision Table – mutually exclusive conditions
 
 41
 
-![image](assets/software-testing-013/image-023.jpeg)
+
+
+|条件与动作|1|2|3|
+|---|---|---|---|
+|C1: month in M1?|T|−|−|
+|C2: month in M2?|−|T|−|
+|C3: month in M3?|−|−|T|
+|A1: Impossible||||
+|A2: Next Date||||
+
+Because a month is in an equivalence class we cannot have T for more than one entry. The do not care entries are really F.
+- Limited entry tables with N conditions have 2^N rules.
+- Don't care entries reduce the number of explicit rules by implying the existence of non-explicitly stated rules.
+- Each don't care entry in a rule doubles the count for the rule.
+- For each rule determine the corresponding rule count.
+
+
 
 <!-- page: 42 -->
 
@@ -760,7 +1074,29 @@ NextDate Decision Table – (1st try - partial)
 
 42
 
-![image](assets/software-testing-013/image-024.jpeg)
+
+
+How many rules
+- for a complete table?
+- with don't care entries?
+
+以下按原图可见表格从左至右12列，未标记处为空。
+
+| |1|2|3|4|5|6|7|8|9|10|11|12|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|C1: month in M1?|T|T|T|T|T|T|T|T|||||
+|C2: month in M2?|||||||||T|T|T|T|
+|C3: month in M3?|||||||||||||
+|C4: day in D1?|T|T|||||||T|T|||
+|C5: day in D2?|||T|T|||||||T|T|
+|C6: day in D3?|||||T|T|||||||
+|C7: day in D4?|||||||T|T|||||
+|C8: year in Y1?|T||T||T||T||T||T||
+|C9: year in Y2?||T||T||T||T||T||T|
+|A1: Impossible|||||||X|X|||||
+|A2: Next Date|X|X|X|X|X|X|||X|X|X|X|
+
+
 
 <!-- page: 43 -->
 
@@ -770,7 +1106,23 @@ NextDate Decision Table – (2st try - partial)
 
 43
 
-![image](assets/software-testing-013/image-025.jpeg)
+
+
+Extended entry table – more refined actions
+
+| |1|2|3|4|5|6|7|8|
+|---|---|---|---|---|---|---|---|---|
+|C1: month in|M1|M1|M1|M1|M2|M2|M2|M2|
+|C2: day in|D1|D2|D3|D4|D1|D2|D3|D4|
+|C3: year in|−|−|−|−|−|−|−|−|
+|A1: Impossible||||X|||||
+|A2: Increment day|X|X|||X|X|X||
+|A3: Reset day|||X|||||X|
+|A4: Increment month|||X|||||???|
+|A5: reset month||||||||???|
+|A6: Increment year||||||||???|
+
+
 
 <!-- page: 44 -->
 
@@ -778,7 +1130,24 @@ New Equivalence Classes – for 2rd try
 
 44
 
-![image](assets/software-testing-013/image-026.jpeg)
+
+
+Handle end of month and year better
+~~~text
+M1 = {month : 1 .. 12 | days(month) = 30 }
+M2 = {month : 1 .. 12 | days(month) = 31 ∧ month ≠ 12 }
+M3 = {month : {12} }
+M4 = {month : {2} }
+D1 = {day : 1 .. 27}
+D2 = {day : {28} }
+D3 = {day : {29} }
+D4 = {day : {30} }
+D5 = {day : {31} }
+Y1 = {year : 1812 .. 2012 | leap_year (year) }
+Y2 = {year : 1812 .. 2012 | common_year (year) }
+~~~
+
+
 
 <!-- page: 45 -->
 
@@ -786,7 +1155,23 @@ NextDate DT (3rd try - part 1)
 
 45
 
-![image](assets/software-testing-013/image-027.jpeg)
+
+
+A 22 rule table（规则1–10）
+
+| |1|2|3|4|5|6|7|8|9|10|
+|---|---|---|---|---|---|---|---|---|---|---|
+|C1: month in|M1|M1|M1|M1|M1|M2|M2|M2|M2|M2|
+|C2: day in|D1|D2|D3|D4|D5|D1|D2|D3|D4|D5|
+|C3: year in|−|−|−|−|−|−|−|−|−|−|
+|A1: Impossible|||||X||||||
+|A2: Increment day|X|X|X|||X|X|X|X||
+|A3: Reset day||||X||||||X|
+|A4: Increment month||||X||||||X|
+|A5: reset month|||||||||||
+|A6: Increment year|||||||||||
+
+
 
 <!-- page: 46 -->
 
@@ -794,7 +1179,23 @@ NextDate DT (3rd try - part 2)
 
 46
 
-![image](assets/software-testing-013/image-028.jpeg)
+
+
+A 22 rule table（规则11–22）
+
+| |11|12|13|14|15|16|17|18|19|20|21|22|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|C1: month in|M3|M3|M3|M3|M3|M4|M4|M4|M4|M4|M4|M4|
+|C2: day in|D1|D2|D3|D4|D5|D1|D2|D2|D3|D3|D4|D5|
+|C3: year in|−|−|−|−|−|−|Y1|Y2|Y1|Y2|−|−|
+|A1: Impossible||||||||||X|X|X|
+|A2: Increment day|X|X|X|X||X|X||||||
+|A3: Reset day|||||X|||X|X||||
+|A4: Increment month||||||||X|X||||
+|A5: reset month|||||X||||||||
+|A6: Increment year|||||X||||||||
+
+
 
 <!-- page: 47 -->
 
@@ -802,7 +1203,23 @@ Reduced NextDate DT (3rd try - part 1)
 
 47
 
-![image](assets/software-testing-013/image-029.jpeg)
+
+
+Table 7.15 Reduced Decision Table for the NextDate Function
+
+| |1–3|4|5|6–9|10|
+|---|---|---|---|---|---|
+|c1: month in|M1|M1|M1|M2|M2|
+|c2: day in|D1,D2,D3|D4|D5|D1,D2,D3,D4|D5|
+|c3: year in|−|−|−|−|−|
+|Actions: a1: impossible|||X|||
+|a2: increment day|X|||X||
+|a3: reset day||X|||X|
+|a4: increment month||X|||X|
+|a5: reset month||||||
+|a6: increment year||||||
+
+
 
 <!-- page: 48 -->
 
@@ -810,7 +1227,27 @@ NextDate Test Cases
 
 48
 
-![image](assets/software-testing-013/image-030.jpeg)
+
+
+Table 7.16 Decision Table Test Cases for NextDate
+
+|Case ID|Month|Day|Year|Expected Output|
+|---|---|---:|---:|---|
+|1–3|April|15|2001|April 16, 2001|
+|4|April|30|2001|May 1, 2001|
+|5|April|31|2001|Invalid Input Date|
+|6–9|January|15|2001|January 16, 2001|
+|10|January|31|2001|February 1, 2001|
+|11–14|December|15|2001|December 16, 2001|
+|15|December|31|2001|January 1, 2002|
+|16|February|15|2001|February 16, 2001|
+|17|February|28|2004|February 29, 2004|
+|18|February|28|2001|March 1, 2001|
+|19|February|29|2004|March 1, 2004|
+|20|February|29|2001|Invalid Input Date|
+|21,22|February|30|2001|Invalid Input Date|
+
+
 
 <!-- page: 49 -->
 
@@ -852,7 +1289,16 @@ State Diagram
 
 51
 
-![image](assets/software-testing-013/image-031.jpeg)
+
+
+状态机初始：N=0→ZERO。
+- ZERO --dec()/--> ZERO
+- ZERO --inc()/N=1--> NORMAL
+- NORMAL --[N==1]dec()/N=0--> ZERO
+- NORMAL --[N>1]dec()/N-- --> NORMAL
+- NORMAL --inc()/N++--> NORMAL
+
+
 
 <!-- page: 52 -->
 
@@ -879,19 +1325,44 @@ restriction for a transition to fire
 
 52
 
-![image](assets/software-testing-013/image-032.jpeg)
+状态图示意：起始箭头 → initial state / action →（event [ guard ] / action）→ final state / action。
 
 <!-- page: 53 -->
 
 53
 
-![image](assets/software-testing-013/image-033.jpeg)
+
+
+FIGURE 7.12 Statechart for traffic light.
+Initial state --PowerOn--> Off；Off --Reset [NoFault]--> On。
+Superstates：On 包含 Cycling 和 Flashing Red；Cycling 包含 Red、Green、Yellow，初始进入 Red。
+- Red --GreenOn--> Green
+- Green --YellowOn--> Yellow
+- Yellow --RedOn--> Red
+- Cycling --FlashRedOn--> Flashing Red
+- Flashing Red --RedOn--> Red
+- On --LiteOff--> Off；On --Fault--> Off（原图标注 Common to all inner states）。
+
+
 
 <!-- page: 54 -->
 
 54
 
-![image](assets/software-testing-013/image-034.jpeg)
+
+
+状态机：初始→Game started。
+Game started --p1_Start / simulateVolley()--> Player 1 served；Game started --p2_Start / simulateVolley()--> Player 2 served。
+- Player 1 served --p1_WinsVolley [p1_Score<20] / p1AddPoint(); simulateVolley()--> Player 1 served。
+- Player 2 served --p2_WinsVolley [p2_Score<20] / p2AddPoint(); simulateVolley()--> Player 2 served。
+- Player 2 served --p1_WinsVolley / simulateVolley()--> Player 1 served。
+- Player 1 served --p2_WinsVolley / simulateVolley()--> Player 2 served。
+- Player 1 served --p1_WinsVolley [p1_Score=20] / p1AddPoint--> Player 1 won。
+- Player 2 served --p2_WinsVolley [p2_Score=20] / p2AddPoint--> Player 2 won。
+- Player 1 won --p1_IsWinner? / return TRUE--> Player 1 won。
+- Player 2 won --p2_IsWinner? / return TRUE--> Player 2 won。
+
+
 
 <!-- page: 55 -->
 
@@ -940,13 +1411,44 @@ paths from entry to every state need to be identified.
 
 58
 
-![image](assets/software-testing-013/image-035.jpeg)
+
+
+all-states coverage（全状态覆盖）：图中五个状态 Game started、Player 1 served、Player 2 served、Player 1 won、Player 2 won 均红色标出。
+初始→Game started；Game started --p1_Start / simulateVolley()--> Player 1 served；Game started --p2_Start / simulateVolley()--> Player 2 served。
+- Player 1 served --p1_WinsVolley [p1_Score<20] / p1AddPoint(); simulateVolley()--> Player 1 served。
+- Player 2 served --p2_WinsVolley [p2_Score<20] / p2AddPoint(); simulateVolley()--> Player 2 served。
+- Player 2 served --p1_WinsVolley / simulateVolley()--> Player 1 served。
+- Player 1 served --p2_WinsVolley / simulateVolley()--> Player 2 served。
+- Player 1 served --p1_WinsVolley [p1_Score=20] / p1AddPoint--> Player 1 won。
+- Player 2 served --p2_WinsVolley [p2_Score=20] / p2AddPoint--> Player 2 won。
+- Player 1 won --p1_IsWinner? / return TRUE--> Player 1 won。
+- Player 2 won --p2_IsWinner? / return TRUE--> Player 2 won。
+
+
 
 <!-- page: 58 -->
 
 59
 
-![image](assets/software-testing-013/image-036.jpeg)
+
+
+all-transitions coverage
+
+| From | Event / guard / action | To |
+|---|---|---|
+| Initial | — | Game started |
+| Game started | p1_Start / simulateVolley() | Player 1 served |
+| Game started | p2_Start / simulateVolley() | Player 2 served |
+| Player 1 served | p1_WinsVolley [p1_Score < 20] / p1AddPoint(); simulateVolley() | Player 1 served |
+| Player 2 served | p2_WinsVolley [p2_Score < 20] / p2AddPoint(); simulateVolley() | Player 2 served |
+| Player 1 served | p2_WinsVolley / simulateVolley() | Player 2 served |
+| Player 2 served | p1_WinsVolley / simulateVolley() | Player 1 served |
+| Player 1 served | p1_WinsVolley [p1_Score = 20] / p1AddPoint | Player 1 won |
+| Player 2 served | p2_WinsVolley [p2_Score = 20] / p2AddPoint | Player 2 won |
+| Player 1 won | p1_IsWinner ? / return TRUE | Player 1 won |
+| Player 2 won | p2_IsWinner ? / return TRUE | Player 2 won |
+
+
 
 <!-- page: 59 -->
 
@@ -1191,7 +1693,13 @@ flow (such as alternative flows 2 and 4)
 
 69
 
-![image](assets/software-testing-013/image-037.jpeg)
+
+
+Basic flow and Alternative flow: UseCase Start → base flow → UseCase End. Alternative Flow 1 branches from base flow and rejoins it at a later point, Alternative Flow 3 branches and rejoins at an earlier point; Alternative Flow 2 originates from Alternative Flow 1 and terminates rather than rejoining the base flow; Alternative Flow 4 originates from the base flow and terminates.
+The slide states: Basic Flow: The simplest path through the use case, that is, without any error, the program directly from the beginning to the end of the process. The most used operation process by most users, reflecting the main functions and processes of the software. There is only one base flow for a business, and the base flow has only one start and one end.
+Alternative Flow: Start with a base flow, perform under a specific condition, and then rejoin the base flow (such as alternative flows 1 and 3); Or originate from another alternative flow (such as alternative flow 2); Use cases can also be terminated without being added to the base flow (such as alternative flows 2 and 4), reflecting various exception and error conditions.
+
+
 
 <!-- page: 69 -->
 

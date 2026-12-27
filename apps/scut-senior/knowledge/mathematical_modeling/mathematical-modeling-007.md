@@ -3016,7 +3016,11 @@ x
 
 -176-
 
-![image](assets/mathematical-modeling-007/image-001.jpeg)
+![image](../_visuals/2e0913d3a4bea0749c2554c0026f8aaffc137eb1f1dd2740f1c2f9676678434c.jpg)
+
+左图：纵轴 $\varphi(x_1)$，横轴 $x_1$，原点 $o$；峰值 $\varphi_m$，其横坐标为 $x_1^0$；水平线 $\alpha$ 与曲线相交位置为 $x_1',x_1''$。右图：纵轴 $\psi(x_2)$，横轴 $x_2$，原点 $o$；峰值 $\psi_m$，其横坐标为 $x_2^0$；水平线 $\beta$ 对应交点横坐标 $x_2',x_2''$。两条曲线均先升后降。
+
+
 
 <!-- page: 11 -->
 

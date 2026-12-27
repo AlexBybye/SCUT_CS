@@ -34,7 +34,7 @@ locator_type: none
 
 1．（本题3分）
 
-一物体质量为$10kg$。受到方向不变的力$F=3+4t(SI)$的作用，在开始的2s内，此力的冲量大小等于［    ］![formula-object](assets/university-physics-3-1-005/image-003.png)
+一物体质量为$10kg$。受到方向不变的力$F=3+4t(SI)$的作用，在开始的2s内，此力的冲量大小等于［    ］$\mathrm{N\cdot s}$
 
 A、12     B、13    C、14    D、15
 
@@ -44,7 +44,7 @@ A、12     B、13    C、14    D、15
 
 一质量为$m$的滑块，由静止开始沿着1/4圆弧形光滑的木槽滑下．设木槽的质量也是$m$．槽的圆半径为$R$，放在光滑水平地面上，如图所示．则滑块离开槽时的速度是［    ］
 
-![formula-object](assets/university-physics-3-1-005/image-004.png)
+质量均为 $m$ 的小球和带四分之一圆弧轨道的物块。小球从轨道左上端滑到右下端，虚线标出水平半径 $R$ 和垂直半径；离开轨道右端时速度 $v$ 水平向右，底部物块在水平支承面上。
 
 A、$\sqrt {Rg}$     B、$2\sqrt {Rg}$    C、$\sqrt {2Rg}$    D、$\frac {1} {2}\sqrt {Rg}$   E、$\frac {1} {2}\sqrt {2Rg}$
 
@@ -54,7 +54,7 @@ A、$\sqrt {Rg}$     B、$2\sqrt {Rg}$    C、$\sqrt {2Rg}$    D、$\frac {1} {2
 
 已知某简谐振动的振动曲线如图所示，位移的单位为厘米，时间单位为秒．则此简谐振动的振动方程为：
 
-![formula-object](assets/university-physics-3-1-005/image-005.png)
+简谐位移-时间曲线，纵轴 $x$(cm)，横轴 $t$(s)。$t=0$ 时位移−1 cm，曲线向下先到−2 cm波谷（虚线标出，时间未给），继而上升过零，在$t=1$ s达到正向波峰（虚线标出），随后向下过零。
 
 A、$x=2cos(\frac {2} {3}\pi t+\frac {2} {3}\pi )$      B、$x=2cos(\frac {2} {3}\pi t-\frac {2} {3}\pi )$
 
@@ -84,7 +84,11 @@ C、既非明纹也非暗纹              D、无法确定是明纹，还是暗�
 
 用劈尖干涉法可检测工件表面缺陷，当波长为$\lambda$的单色平行光垂直入射时，若观察到的干涉条纹如图所示，每一条纹弯曲部分的顶点恰好与其左边条纹的直线部分的连线相切，则工件表面与条纹弯曲处对应的部分［    ］
 
-![formula-object](assets/university-physics-3-1-005/image-006.png)
+![必要图示](../_visuals/0f190335c6a51229eb461d5f768da15ff1c51be8ac8e21f26025d3aab7b325b8.png)
+
+标注：平玻璃、空气劈尖、工件。平玻璃倾斜覆于水平工件上，左侧接触形成空气劈尖；上方圆形视野中垂直干涉条纹在中部向左弯折。
+
+
 
 A、凸起，且高度为$\lambda /4$      B、凸起，且高度为$\lambda /2$
 
@@ -114,7 +118,11 @@ A、5.98  J·K1      B、6.15  J·K1          C、6.47  J·K1        D�
 
 A、$\overline {{v}_{x}^{2}}=kT/m$     B、$\overline {{v}_{x}^{2}}=\frac {1} {3}\sqrt {\frac {3kT} {m}}$     C、$\overline {{v}_{x}^{2}}=\sqrt {\frac {3kT} {m}}$     D、$\overline {{v}_{x}^{2}}=3kT/m$
 
-![formula-object](assets/university-physics-3-1-005/image-007.png)10．（本题3分）
+![必要图示](../_visuals/9cff2583828a6b3f050feb63770de9f8962c8f3f53c68582a4cd72b4acba0735.png)
+
+纵轴$p$，横轴$V$。两循环共享 A→B；上部曲线 B→C→C′，下部曲线 D′→D→A；C→D 和 C′→D′ 分别组成内外两个闭合顺时针循环。
+
+10．（本题3分）
 
 如图表示的两个卡诺循环，第一个沿$ABCDA$进行，第二个沿${AB \{ C}^{'}{D}^{'}A$进行，这两个循环的效率${\eta }_{1}$和${\eta }_{2}$的关系及这两个循环所做的净功${W}_{1}{和W}_{2}$的关系是［    ］
 

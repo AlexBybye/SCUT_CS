@@ -10,4 +10,12 @@ locator_type: none
 
 # 微信图片_20260607143258
 
-![page-001.jpg](assets/machine-learning-010/page-001.jpg)
+
+
+9. 主成分分析（PCA）是一种常用的无监督降维方法。在进行 PCA 之前，通常需要对数据进行（）处理。
+A. 归一化
+B. 中心化
+C. 离散化
+D. 二值化
+
+

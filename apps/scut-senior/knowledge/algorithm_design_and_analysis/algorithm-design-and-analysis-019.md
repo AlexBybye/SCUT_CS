@@ -90,7 +90,15 @@ How can brewer maximize profit?
 
 5
 
-![image](assets/algorithm-design-and-analysis-019/image-001.png)
+
+
+| Beverage | Corn (pounds) | Hops (ounces) | Malt (pounds) | Profit ($) |
+|---|---:|---:|---:|---:|
+| Ale (barrel) | 5 | 4 | 35 | 13 |
+| Beer (barrel) | 15 | 4 | 20 | 23 |
+| constraint | 480 | 160 | 1190 | |
+
+
 
 <!-- page: 6 -->
 
@@ -98,9 +106,35 @@ Brewery Problem
 
 6
 
-![image](assets/algorithm-design-and-analysis-019/image-002.png)
 
-![image](assets/algorithm-design-and-analysis-019/image-003.png)
+
+CORN：480 POUNDS；HOPS：160 OUNCES；BARLEY MALT：1,190 POUNDS。
+
+三类原料均有箭头指向 ALE 和 BEER 两种产品，表示两种均使用这些原料。每桶用量和利润：
+
+| 产品 | CORN（pounds） | HOPS（ounces） | MALT（pounds） | Profit |
+|---|---:|---:|---:|---:|
+| ALE | 5 | 4 | 35 | $13 |
+| BEER | 15 | 4 | 20 | $23 |
+
+两种产品分别通过利润箭头指向 MOST PROFITABLE PRODUCT MIX（利润最大的产品组合）。
+
+
+
+
+
+$$
+\begin{aligned}
+\max\ &13A+23B &&\text{Profit}\\
+\text{s.t.}\quad&5A+15B\leq480 &&\text{Corn}\\
+&4A+4B\leq160 &&\text{Hops}\\
+&35A+20B\leq1190 &&\text{Malt}\\
+&A,B\geq0
+\end{aligned}
+$$
+$A$ 表示 Ale，$B$ 表示 Beer。objective function（目标函数）：$13A+23B$；constraint（约束）：如 $4A+4B\leq160$；decision variable（决策变量）：如 $B$。
+
+
 
 <!-- page: 7 -->
 
@@ -142,7 +176,19 @@ Standard form？
 
 8
 
-![image](assets/algorithm-design-and-analysis-019/image-004.png)
+
+
+$$
+\begin{aligned}
+\max\ &13A+23B\\
+\text{s.t.}\quad&5A+15B+S_C=480\\
+&4A+4B+S_H=160\\
+&35A+20B+S_M=1190\\
+&A,B,S_C,S_H,S_M\geq0
+\end{aligned}
+$$
+
+
 
 <!-- page: 9 -->
 
@@ -242,7 +288,16 @@ Brewery Problem: Feasible Region
 
 12
 
-![image](assets/algorithm-design-and-analysis-019/image-005.png)
+
+
+横轴为 Ale（$A$），纵轴为 Beer（$B$）。三条资源约束线分别为：
+- Hops：$4A+4B\leq160$；
+- Malt：$35A+20B\leq1190$；
+- Corn：$5A+15B\leq480$。
+
+灰色区域为第一象限内满足三条约束的可行域。其边界顶点依序为 $(0,0)$、$(0,32)$、$(12,28)$、$(26,14)$、$(34,0)$，回到 $(0,0)$。绿色直线表示相应约束的等式边界；蓝点标记这些顶点。
+
+
 
 <!-- page: 13 -->
 
@@ -253,7 +308,7 @@ coefficients, an optimal solution occurs at a vertex.
 
 13
 
-![image](assets/algorithm-design-and-analysis-019/image-006.png)
+横轴 Ale，纵轴 Beer。灰色多边形的蓝色顶点沿边界依序为 (0,0)、(0,32)、(12,28)、(26,14)、(34,0)，回到 (0,0)。图中 vertex（顶点）箭头指向 (26,14)。
 
 <!-- page: 14 -->
 
@@ -261,7 +316,18 @@ Brewery Problem: Objective Function
 
 14
 
-![image](assets/algorithm-design-and-analysis-019/image-007.png)
+
+
+在 Ale（横轴 $A$）与 Beer（纵轴 $B$）坐标系中，灰色可行域的顶点是 $(0,0),(0,32),(12,28),(26,14),(34,0)$。
+
+三条平行绿色虚线（等利润线）：
+- $13A+23B=\$442$：经过 $(34,0)$；
+- $13A+23B=\$800$：经过 $(12,28)$；
+- $13A+23B=\$1600$：在可行域之外。
+
+箭头 Profit 指向右上方，表示利润值增加的方向。
+
+
 
 <!-- page: 15 -->
 
@@ -278,7 +344,7 @@ Observation. LP feasible region is a convex set.
 
 15
 
-![image](assets/algorithm-design-and-analysis-019/image-008.png)
+左图 **convex（凸）**：一个灰色凸五边形，蓝点为 vertex（顶点），内部两个黑点 x、y 的连线完全位于多边形内部。右图 **not convex（非凸）**：上部凹入的灰色多边形，两个内部黑点的连线有一部分越出多边形，经过凹入区域。
 
 <!-- page: 16 -->
 
@@ -289,7 +355,17 @@ independent equations.
 
 16
 
-![image](assets/algorithm-design-and-analysis-019/image-009.png)
+
+
+两条约束线：$4A+4B\leq160$ 和 $35A+20B\leq1190$。两条绿色等式直线相交于灰色可行域的顶点 $(26,14)$，交点由下列方程组确定：
+$$
+\begin{cases}
+4A+4B=160\\
+35A+20B=1190
+\end{cases}
+$$
+
+
 
 <!-- page: 17 -->
 
@@ -371,7 +447,30 @@ Basic feasible solutions.
 
 21
 
-![image](assets/algorithm-design-and-analysis-019/image-010.png)
+
+
+$$
+\begin{aligned}
+\max\ &13A+23B\\
+\text{s.t.}\quad&5A+15B+S_C=480\\
+&4A+4B+S_H=160\\
+&35A+20B+S_M=1190\\
+&A,B,S_C,S_H,S_M\geq0
+\end{aligned}
+$$
+
+横轴 Ale，纵轴 Beer，灰色多边形可行域。图中标注的基（Basis）与解：
+
+| 坐标 $(A,B)$ | 基变量集合 | 可行性 |
+|---|---|---|
+| $(0,0)$ | $\{S_H,S_M,S_C\}$ | 可行 |
+| $(0,32)$ | $\{B,S_H,S_M\}$ | 可行 |
+| $(12,28)$ | $\{A,B,S_M\}$ | 可行 |
+| $(26,14)$ | $\{A,B,S_C\}$ | 可行 |
+| $(34,0)$ | $\{A,S_H,S_C\}$ | 可行 |
+| $(19.41,25.53)$ | $\{A,B,S_H\}$ | Infeasible（不可行，在灰色区域外） |
+
+
 
 <!-- page: 22 -->
 
@@ -385,7 +484,11 @@ Greedy property. BFS optimal iff no adjacent BFS is better.
 
 22
 
-![image](assets/algorithm-design-and-analysis-019/image-011.png)
+![image](../_visuals/0fe8356432e63ea47210067b21a1cfda13eba956b979662b2f85f42a625ce9ef.png)
+
+图示多面体边界由多个多边形面及其棱构成，若干顶点以蓝色圆点标出。红色 edge（棱）箭头沿下部两个相邻蓝色顶点之间的棱由下指向上。
+
+
 
 <!-- page: 23 -->
 
@@ -393,7 +496,21 @@ Simplex Algorithm: Initialization
 
 23
 
-![image](assets/algorithm-design-and-analysis-019/image-012.png)
+
+
+$$
+\begin{aligned}
+&\max Z\text{ subject to}\\
+&13A+23B-Z=0\\
+&5A+15B+S_C=480\\
+&4A+4B+S_H=160\\
+&35A+20B+S_M=1190\\
+&A,B,S_C,S_H,S_M\geq0
+\end{aligned}
+$$
+Basis $=\{S_C,S_H,S_M\}$：$A=B=0$，$Z=0$，$S_C=480$，$S_H=160$，$S_M=1190$。
+
+
 
 <!-- page: 24 -->
 
@@ -401,7 +518,40 @@ Simplex Algorithm: Pivot 1
 
 24
 
-![image](assets/algorithm-design-and-analysis-019/image-013.png)
+
+
+$$
+\begin{aligned}
+&\max Z\text{ subject to}\\
+&13A+23B-Z=0\\
+&5A+15B+S_C=480\\
+&4A+4B+S_H=160\\
+&35A+20B+S_M=1190\\
+&A,B,S_C,S_H,S_M\geq0
+\end{aligned}
+$$
+Basis $=\{S_C,S_H,S_M\}$：$A=B=0$，$Z=0$，$S_C=480$，$S_H=160$，$S_M=1190$。
+
+图中突出显示第一条资源约束中的 $15B$。
+
+Substitute:
+$$B=\frac1{15}(480-5A-S_C).$$
+
+代入后：
+
+$$
+\begin{aligned}
+&\max Z\text{ subject to}\\
+&\frac{16}{3}A-\frac{23}{15}S_C-Z=-736\\
+&\frac13 A+B+\frac1{15}S_C=32\\
+&\frac83 A-\frac4{15}S_C+S_H=32\\
+&\frac{85}{3}A-\frac43 S_C+S_M=550\\
+&A,B,S_C,S_H,S_M\geq0
+\end{aligned}
+$$
+Basis $=\{B,S_H,S_M\}$：$A=S_C=0$，$Z=736$，$B=32$，$S_H=32$，$S_M=550$。
+
+
 
 <!-- page: 25 -->
 
@@ -416,7 +566,23 @@ A. Preserves feasibility by ensuring RHS (Right Hand Side) ≥0.
 
 25
 
-![image](assets/algorithm-design-and-analysis-019/image-014.png)
+
+
+$$
+\begin{aligned}
+&\max Z\text{ subject to}\\
+&13A+23B-Z=0\\
+&5A+15B+S_C=480\\
+&4A+4B+S_H=160\\
+&35A+20B+S_M=1190\\
+&A,B,S_C,S_H,S_M\geq0
+\end{aligned}
+$$
+Basis $=\{S_C,S_H,S_M\}$：$A=B=0$，$Z=0$，$S_C=480$，$S_H=160$，$S_M=1190$。
+
+图中突出显示第一条资源约束的 $15B$。
+
+
 
 <!-- page: 26 -->
 
@@ -424,7 +590,42 @@ Simplex Algorithm: Pivot 2
 
 26
 
-![image](assets/algorithm-design-and-analysis-019/image-015.png)
+
+
+$$
+\begin{aligned}
+&\max Z\text{ subject to}\\
+&\frac{16}{3}A-\frac{23}{15}S_C-Z=-736\\
+&\frac13 A+B+\frac1{15}S_C=32\\
+&\frac83 A-\frac4{15}S_C+S_H=32\\
+&\frac{85}{3}A-\frac43 S_C+S_M=550\\
+&A,B,S_C,S_H,S_M\geq0
+\end{aligned}
+$$
+Basis $=\{B,S_H,S_M\}$：$A=S_C=0$，$Z=736$，$B=32$，$S_H=32$，$S_M=550$。
+
+图中突出显示含 $S_H$ 约束式中的 $\frac{8}{3}A$。
+
+Substitute:
+$$
+A=\frac38\left(32+\frac4{15}S_C-S_H\right).
+$$
+
+代入后：
+
+$$
+\begin{aligned}
+&\max Z\text{ subject to}\\
+&-S_C-2S_H-Z=-800\\
+&B+\frac1{10}S_C+\frac18 S_H=28\\
+&A-\frac1{10}S_C+\frac38 S_H=12\\
+&-\frac{25}{6}S_C-\frac{85}{8}S_H+S_M=110\\
+&A,B,S_C,S_H,S_M\geq0
+\end{aligned}
+$$
+Basis $=\{A,B,S_M\}$：$S_C=S_H=0$，$Z=800$，$B=28$，$A=12$，$S_M=110$。
+
+
 
 <!-- page: 27 -->
 
@@ -441,7 +642,21 @@ A. Any feasible solution satisfies systems of equations in tableau.
 
 27
 
-![image](assets/algorithm-design-and-analysis-019/image-016.png)
+
+
+$$
+\begin{aligned}
+&\max Z\text{ subject to}\\
+&-S_C-2S_H-Z=-800\\
+&B+\frac1{10}S_C+\frac18 S_H=28\\
+&A-\frac1{10}S_C+\frac38 S_H=12\\
+&-\frac{25}{6}S_C-\frac{85}{8}S_H+S_M=110\\
+&A,B,S_C,S_H,S_M\geq0
+\end{aligned}
+$$
+Basis $=\{A,B,S_M\}$：$S_C=S_H=0$，$Z=800$，$B=28$，$A=12$，$S_M=110$。
+
+
 
 <!-- page: 28 -->
 
@@ -492,7 +707,20 @@ Variant Tableau
 
 29
 
-![image](assets/algorithm-design-and-analysis-019/image-017.png)
+
+
+一般形式的单纯形表：
+
+| $c_j$（目标系数） |  | $c_1$ | $c_2$ | $\cdots$ | $c_m$ | $c_{m+1}$ | $\cdots$ | $c_n$ |  |  |
+|---|---|---:|---:|---:|---:|---|---|---|---|---|
+| $C_B$ | $X_B$ | $x_1$ | $x_2$ | $\cdots$ | $x_m$ | $x_{m+1}$ | $\cdots$ | $x_n$ | $b$ | $\theta$ |
+| $c_1$ | $x_1$ | 1 | 0 | $\cdots$ | 0 | $a'_{1,m+1}$ | $\cdots$ | $a'_{1n}$ | $b'_1$ | |
+| $c_2$ | $x_2$ | 0 | 1 | $\cdots$ | 0 | $a'_{2,m+1}$ | $\cdots$ | $a'_{2n}$ | $b'_2$ | |
+| $\vdots$ | $\vdots$ | $\cdots$ | | | | $\cdots$ | | | $\vdots$ | |
+| $c_m$ | $x_m$ | 0 | 0 | $\cdots$ | 1 | $a'_{m,m+1}$ | $\cdots$ | $a'_{mn}$ | $b'_m$ | |
+| | $\sigma_j$ | 0 | 0 | $\cdots$ | 0 | $\displaystyle c_{m+1}-\sum_{i=1}^m c_i a'_{i,m+1}$ | | | | |
+
+
 
 <!-- page: 30 -->
 
@@ -529,7 +757,35 @@ Variant Tableau: An Example
 
 31
 
-![image](assets/algorithm-design-and-analysis-019/image-018.png)
+
+
+原问题：
+$$
+\begin{aligned}
+\max\ z&=2x_1+3x_2\\
+\text{s.t.}&\quad
+\begin{cases}
+2x_1+x_2\leq4\\
+x_1+2x_2\leq5\\
+x_1,x_2\geq0
+\end{cases}
+\end{aligned}
+$$
+
+转换后：
+$$
+\begin{aligned}
+\max\ z&=2x_1+3x_2\\
+\text{s.t.}&\quad
+\begin{cases}
+2x_1+x_2+x_3=4\\
+x_1+2x_2+x_4=5\\
+x_1,x_2,x_3,x_4\geq0
+\end{cases}
+\end{aligned}
+$$
+
+
 
 <!-- page: 32 -->
 
@@ -554,7 +810,23 @@ Pivot row
 
 32
 
-![image](assets/algorithm-design-and-analysis-019/image-019.png)
+
+
+画初始单纯形表：
+
+目标函数系数行：$c_j=(2,3,0,0)$。
+
+| $C_B$ | $X_B$ | $x_1$ | $x_2$ | $x_3$ | $x_4$ | $b$ | $\theta$ |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 0 | $x_3$ | 2 | 1 | 1 | 0 | 4 | 4/1 |
+| 0 | $x_4$ | 1 | 2 | 0 | 1 | 5 | 5/2 |
+|  | $\sigma_j$ | 2 | **3** | 0 | 0 |  |  |
+
+标记的进基列为 $x_2$ 列，出基行为 $x_4$ 行；主元为两者交叉处的 2（图中用红框标示）。
+
+极小正比准则：$5/2<4/1$，所以 $x_4$ 出基；$x_2$ 为进基变量。
+
+
 
 <!-- page: 33 -->
 
@@ -569,7 +841,19 @@ corresponding entry in the column of constants. The ratio 5/2 is less
 then the ratio 4/1, so row 2 is the pivot row.
 33
 
-![image](assets/algorithm-design-and-analysis-019/image-020.png)
+
+
+目标函数系数行：$c_j=(2,3,0,0)$。
+
+| $C_B$ | $X_B$ | $x_1$ | $x_2$ | $x_3$ | $x_4$ | $b$ | $\theta$ |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 0 | $x_3$ | 2 | 1 | 1 | 0 | 4 | 4/1 |
+| 0 | $x_4$ | 1 | 2 | 0 | 1 | 5 | 5/2 |
+|  | $\sigma_j$ | 2 | **3** | 0 | 0 |  |  |
+
+标记的进基列为 $x_2$ 列，出基行为 $x_4$ 行；主元为两者交叉处的 2（图中用红框标示）。
+
+
 
 <!-- page: 34 -->
 
@@ -584,7 +868,19 @@ corresponding entry in the column of constants. The ratio 3/2 is less
 then the ratio 5/2, so row 1 is the pivot row.
 34
 
-![image](assets/algorithm-design-and-analysis-019/image-021.png)
+
+
+目标函数系数行：$c_j=(2,3,0,0)$。
+
+| $C_B$ | $X_B$ | $x_1$ | $x_2$ | $x_3$ | $x_4$ | $b$ | $\theta$ |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 0 | $x_3$ | 3/2 | 0 | 1 | -1/2 | 3/2 | 1 |
+| 3 | $x_2$ | 1/2 | 1 | 0 | 1/2 | 5/2 | 5 |
+| | $\sigma_j$ | **1/2** | 0 | 0 | -3/2 | | |
+
+红框标记 $x_1$ 进基列、$x_3$ 出基行，交叉处主元为 $3/2$；蓝色标出检验数 $\sigma_1=1/2$。
+
+
 
 <!-- page: 35 -->
 
@@ -596,7 +892,17 @@ optimal solution has been reached.
 
 35
 
-![image](assets/algorithm-design-and-analysis-019/image-022.png)
+
+
+目标函数系数行：$c_j=(2,3,0,0)$。
+
+| $C_B$ | $X_B$ | $x_1$ | $x_2$ | $x_3$ | $x_4$ | $b$ | $\theta$ |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 2 | $x_1$ | 1 | 0 | 2/3 | -1/3 | 1 | |
+| 3 | $x_2$ | 0 | 1 | -1/3 | 2/3 | 2 | |
+| | $\sigma_j$ | 0 | 0 | -1/3 | -4/3 | | |
+
+
 
 <!-- page: 36 -->
 
@@ -604,7 +910,35 @@ Matrix Form
 
 36
 
-![image](assets/algorithm-design-and-analysis-019/image-023.png)
+
+
+**Initial simplex tableau**
+
+$$
+\begin{aligned}
+c_B^T x_B+c_N^T x_N&=Z\\
+A_B x_B+A_N x_N&=b\\
+x_B,\ x_N&\geq0
+\end{aligned}
+$$
+
+**Simplex tableau corresponding to basis $B$.**
+
+$$
+\begin{aligned}
+(c_N^T-c_B^T A_B^{-1}A_N)x_N
+&=Z-c_B^T A_B^{-1}b\\
+I x_B+A_B^{-1}A_N x_N&=A_B^{-1}b\\
+x_B,\ x_N&\geq0
+\end{aligned}
+$$
+
+第一式的操作注释：subtract $c_B^T A_B^{-1}$ times constraints。第二式的操作注释：multiply by $A_B^{-1}$。
+
+- basic feasible solution（基本可行解）：$x_B=A_B^{-1}b\geq0,\quad x_N=0$。
+- optimal basis（最优基）：$c_N^T-c_B^T A_B^{-1}A_N\leq0$。
+
+
 
 <!-- page: 37 -->
 

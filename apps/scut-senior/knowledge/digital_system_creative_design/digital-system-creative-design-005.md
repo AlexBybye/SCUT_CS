@@ -72,7 +72,13 @@ o 图执行提供离线图执行、分布式训练所需要的通信接口等功
 
 2.建立好文件夹框架
 
-![image](assets/digital-system-creative-design-005/image-001.jpeg)
+
+
+华为云控制台 → 对象存储服务 → 桶列表。
+
+桶名：mask-detection-jc；存储类别：标准存储；区域：华北-北京四；数据冗余存储策略：单AZ存储；存储用量：91.02 MB；对象数量：1,020；创建时间显示2021/11/06 13:11…（其余在截图截断）。操作：修改存储类别、删除。可创建99个桶。
+
+
 
 <!-- page: 3 -->
 
@@ -82,9 +88,9 @@ o 图执行提供离线图执行、分布式训练所需要的通信接口等功
 
 2.往test 文件夹中上传测试集
 
-![image](assets/digital-system-creative-design-005/image-002.jpeg)
+华为云控制台 → 对象存储服务 → mask-detection-jc → 对象 → jc-mask/data。对象列表包含两个文件夹：`test`、`train`。界面提供上传对象、新建文件夹、恢复、更多及对象名前缀搜索；目录行提供分享、复制路径、更多等操作。顶部显示多版本控制未启用、存储类别标准存储。
 
-![image](assets/digital-system-creative-design-005/image-003.jpeg)
+华为云OBS桶 mask-detection-jc 内训练集路径 `jc-mask/data/train/`。原图可见15条对象，名称均显示截断为 `02-03_video03-…`；全部为标准存储、未加密。依次可见文件大小（KB）：329.29、322.05、331.42、2.77、324.92、329.82、332.50、2.99、328.17、2.56、3.22、3.22、317.67、3.22、321.50。最后修改时间为2021/11/06 13:25:28及13:25:27（具体后缀截断）；操作下载、分享、更多。
 
 <!-- page: 4 -->
 
@@ -93,17 +99,44 @@ o 图执行提供离线图执行、分布式训练所需要的通信接口等功
 
 （ii）在Modelart 中创建数据集，并进行标注。
 
-![image](assets/digital-system-creative-design-005/image-004.jpeg)
 
-![image](assets/digital-system-creative-design-005/image-005.jpeg)
+
+华为云OBS桶 mask-detection-jc 内测试集路径 `jc-mask/data/test/`。全部可见对象为标准存储、未加密，操作包括下载、分享、更多。
+
+| 显示名称（按原图截断） | 大小 | 最后修改时间（按图显示） |
+|---|---:|---|
+| 9a504fc2d5628… | 166.24 KB | 2021/11/13 08:55:08 |
+| 6-160QQ20P92… | 212.49 KB | 2021/11/13 08:55:08 |
+| 201877215445… | 15.66 KB | 2021/11/13 08:55:08 |
+| jDvhaN.jpg | 1.42 MB | 2021/11/09 22:47:50 |
+| hilens_2_-0000… | 42.89 KB | 2021/11/09 17:49:02 |
+| 02-02_video12-… | 426.84 KB | 2021/11/09 17:48:58 |
+| J_video3_clip1-f… | 385.20 KB | 2021/11/09 17:48:57 |
+| 02-03_video01-… | 150.57 KB | 2021/11/09 17:48:57 |
+| H_gate_frames… | 107.60 KB | 2021/11/09 17:48:57 |
+| 02-03_video03-… | 120.58 KB | 2021/11/09 17:48:57 |
+| H_gate_frames… | 113.09 KB | 2021/11/09 17:48:57 |
+| hilens_2_-0000… | 40.79 KB | 2021/11/09 17:48:57 |
+
+
+
+华为云 OBS 对象存储控制台，桶 mask-detection-jc，目录 jc-mask/data/me。显示“任务完成（成功10个，失败0个）”。多版本控制未启用，存储类别标准存储。可上传对象、新建文件夹、下载及分享对象。可见八项均为标准存储、未加密，最后修改时间2021/11/25 00:11:19；大小依次为315.64 KB、187.27 KB、155.78 KB、128.46 KB、111.69 KB、108.14 KB、130.96 KB、68.97 KB。
 
 <!-- page: 5 -->
 
 （iii）将标注数据集导出到train 中
 
-![image](assets/digital-system-creative-design-005/image-006.jpeg)
+![必要图示](../_visuals/34ca13dafc0f2fca935b349e63fb19237f8c7e474600e93babfac9ece13002b9.png)
 
-![image](assets/digital-system-creative-design-005/image-007.jpeg)
+ModelArts 数据集 dataset-eff4，正在标注第8/10张图。照片中佩戴口罩者有三类矩形标注：person（蓝色）、face（紫色）、mask（绿色）。右侧“当前文件标签”列出 mask、face、person，可编辑、删除；完成后保存，可切换上一张/下一张。
+
+
+
+![必要图示](../_visuals/47527ec5381ed668445ac59b8017aea6962a3d8e2edbb7604e6bf02cc9ec688c.png)
+
+ModelArts 第3/10张图的目标检测标注。两名人物分别标记 person、face，佩戴口罩者还标记 mask。右侧当前文件标签列表有 face、person、mask、face、person 共5项，标注完成后保存。
+
+
 
 <!-- page: 6 -->
 
@@ -117,9 +150,9 @@ o 图执行提供离线图执行、分布式训练所需要的通信接口等功
 
 2.上传代码文件
 
-![image](assets/digital-system-creative-design-005/image-008.jpeg)
+ModelArts 数据集 dataset-eff4，全部10、未标注0、已标注10。标签统计：face 12、mask 10、person 13（3类）。可添加图片、删除图片、同步数据源、自动分组、导出，启动智能标注并查看智能标注历史。智能标注任务详情显示创建时间2021/11/25 16:18:00 GMT+08:00。难例提示：数据初始预测结果错误时建议批量选中难例数据，进行数据分析和增强，解决模型深层次问题。数据来源：推理数据采集，指模型部署成功后获得实际推理数据。诊断显示难例0。
 
-![image](assets/digital-system-creative-design-005/image-009.jpeg)
+ModelArts → 开发环境 → Notebook。实例 notebook-e55b，状态停止；镜像 tensorflow1.15-mindspore1.3.0-cann5...；规格 Ascend: 1*Ascend910 | CPU: 24核；创建时间2021/11/06 15:50:47 GMT+...。操作：打开、启动、停止、删除。最多可创建10个 Notebook，当前还可以创建9个。运行中的 Notebook 正在产生费用，不使用时需及时停止；设置自动停止后注意剩余运行时间。
 
 <!-- page: 7 -->
 
@@ -129,9 +162,70 @@ o 图执行提供离线图执行、分布式训练所需要的通信接口等功
 
 桶。
 
-![image](assets/digital-system-creative-design-005/image-010.jpeg)
 
-![image](assets/digital-system-creative-design-005/image-011.jpeg)
+
+JupyterLab 根目录文件列表：
+
+|名称|最后修改时间|
+|---|---|
+|src|19 days ago|
+|somas_meta|12 days ago|
+|kernel_meta|an hour ago|
+|data|5 minutes ago|
+|main.ipynb|5 minutes ago|
+
+选中 main.ipynb。
+
+
+
+
+
+JupyterLab 中 main.ipynb 的 YOLOv3 训练设置（24 vCPU + 96 GiB，MindSpore-python3.7-aarch64）：
+
+```python
+# ----------yolov3 train --------------------------
+cfg = edict({
+    "distribute": False,
+    "device_id": 0,
+    "device_num": 1,
+    "dataset_sink_mode": True,
+
+    "lr": 0.001,
+    "epoch_size": 300,
+    "batch_size": 32,
+    "loss_scale": 1024,
+
+    "pre_trained": None,
+    "pre_trained_epoch_size": 0,
+
+    "ckpt_dir": "./ckpt",
+    "save_checkpoint_epochs": 1,
+    "keep_checkpoint_max": 1,
+
+    "data_url": 'obs://mask-detection-jc/jc-mask/data/',
+    # "train_url": 's3://yyq-2/DATA/code/yolov3/yolov3_out/',
+})
+if os.path.exists(cfg.ckpt_dir):
+    shutil.rmtree(cfg.ckpt_dir)
+data_path = './data/'
+if not os.path.exists(data_path):
+    mox.file.copy_parallel(src_url=cfg.data_url, dst_url=data_path)
+
+mindrecord_dir_train = os.path.join(data_path,'mindrecord/train')
+
+print("Start create dataset!")
+# It will generate mindrecord file in args_opt.mindrecord_dir,and the file name is yolo.mindrecord.
+prefix = "yolo.mindrecord"
+cfg.mindrecord_file = os.path.join(mindrecord_dir_train, prefix)
+if os.path.exists(mindrecord_dir_train+'/'+prefix):#!!!!
+    print('The mindrecord file had exists!')
+else:
+    image_dir = os.path.join(data_path, "train") #!!!!
+    if not os.path.exists(mindrecord_dir_train):
+```
+（此截图末尾被截断，续见下一张。）
+
+
 
 <!-- page: 8 -->
 
@@ -139,11 +233,57 @@ o 图执行提供离线图执行、分布式训练所需要的通信接口等功
 
 在先前数据集基础上增添自己的图片：
 
-![image](assets/digital-system-creative-design-005/image-012.jpeg)
 
-![image](assets/digital-system-creative-design-005/image-013.jpeg)
 
-![image](assets/digital-system-creative-design-005/image-014.jpeg)
+续：YOLOv3 的数据准备与训练。
+
+```python
+if os.path.exists(mindrecord_dir_train+'/'+prefix):#!!!!
+    print('The mindrecord file had exists!')
+else:
+    image_dir = os.path.join(data_path, "train") #!!!!
+    if not os.path.exists(mindrecord_dir_train):
+        os.makedirs(mindrecord_dir_train)
+    print("Create Mindrecord.")
+    data_to_mindrecord_byte_image(image_dir, mindrecord_dir_train, prefix, 1)
+    print("Create Mindrecord Done, at {}".format(mindrecord_dir_train))
+    # if you need use mindrecord file next time, you can save them to yours obs.
+    #mox.file.copy_parallel(src_url=args_opt.mindrecord_dir_train, dst_url=os.path.join(cfg.data_url,'mindspore/train'))
+
+main(cfg)
+# mox.file.copy_parallel(src_url=cfg.ckpt_dir, dst_url=cfg.train_url)
+```
+
+执行输出：
+```text
+Start create dataset!
+Create Mindrecord.
+Create Mindrecord Done, at ./data/mindrecord/train
+The epoch size: 15
+Create dataset done!
+```
+
+多条重复警告：mindspore/common/_decorator.py:33 中 TensorAdd 从版本1.1起已弃用，会在未来版本移除，应改用 Add。开始训练 YOLOv3，第一轮因计算图编译较慢。
+
+|epoch|step|loss|
+|---:|---:|---:|
+|10|15|234.1071|
+|20|15|152.87166|
+|30|15|112.56261|
+
+
+
+![必要图示](../_visuals/6d0a2eb8d1389b46407d3f7b9edeffabd2c704bb41819732e9909f6f129f2fe3.png)
+
+数据集标注示例：佩戴口罩者的 person、face、mask 三个类别分别用矩形框标出；画面中央人物上半张脸已经用黑色涂画遮盖。
+
+
+
+![必要图示](../_visuals/92d7abde8b02336f0097c8f3e4253ecf2e640086b82076f107e7aaadbb7380e6.png)
+
+数据集标注示例：未佩戴口罩者，标注 person 和 face 两类，不标注 mask。中央照片上半张脸已经用黑色涂画遮盖。
+
+
 
 <!-- page: 9 -->
 
@@ -181,9 +321,44 @@ epoch_size 的增加对训练时间的增加基本上是线性的，而如果调
 则会使训练时间大大增加。
 学习心得：
 
-![image](assets/digital-system-creative-design-005/image-015.jpeg)
 
-![image](assets/digital-system-creative-design-005/image-016.png)
+
+Start train YOLOv3, the first epoch will be slower because of the graph compilation.
+
+|epoch|step|loss|
+|---:|---:|---:|
+|10|15|234.1071|
+|20|15|152.87166|
+|30|15|112.56261|
+|40|15|97.20223|
+|50|15|79.41844|
+|60|15|62.26241|
+|70|15|40.32389|
+|80|15|41.39818|
+|90|15|43.943684|
+|100|15|50.158424|
+
+
+
+
+
+训练输出续：
+
+|epoch|step|loss|
+|---:|---:|---:|
+|100|15|50.158424|
+|110|15|49.16987|
+|120|15|53.075577|
+|130|15|40.24592|
+|140|15|46.448975|
+|150|15|36.471695|
+|160|15|43.967144|
+|170|15|47.56786|
+|180|15|35.945976|
+|190|15|50.033905|
+|200|15|39.679398|
+
+
 
 <!-- page: 10 -->
 
@@ -258,7 +433,11 @@ iteration）。
 
  训练效果不佳，只识别了几个人，口罩完全没能识别出来。
 
-![image](assets/digital-system-creative-design-005/image-017.png)
+![必要图示](../_visuals/448f8572568b867af8816c593484db88213ad4f8d64d8b1ba67b509bc002a756.png)
+
+推理控制台输出：total images num: 8；Processing, please wait a moment. 第一幅图是2020-02-01入口行人；第二幅图是2020-02-03闸门行人，显示红色检测框及蓝色类别/置信度文字。
+
+
 
 <!-- page: 12 -->
 
@@ -274,9 +453,19 @@ iteration）。
 
 几个，效果远没有32 时候的好。
 
-![image](assets/digital-system-creative-design-005/image-018.jpeg)
+![必要图示](../_visuals/ed5c0a7ec066546d9ad72f9b0d4e8f6e99cee4eeeda14a5866c43e20d6d142cb.png)
 
-![image](assets/digital-system-creative-design-005/image-019.jpeg)
+推理控制台输出：total images num: 8；Processing, please wait a moment. 第一幅结果图入口区域三名行人有红色检测框，第二幅闸门区域多名行人有红框；蓝色文本为检测类别及得分。
+
+
+
+![必要图示](../_visuals/663f820261875cf1aa10ffe917990d4442fb93cde918cc676b9eaead243ed794.png)
+
+![必要图示](../_visuals/1927c1c3dc683e1564dc5584bb1abe4fa69db444585421b6cb829e14fd5ea8e2.png)
+
+连续推理结果：上方为东门人群图的底部；中间为2018-02-27行人队列与车辆场景，前方部分行人被检测；下方为同类监控场景的检测图。
+
+
 
 <!-- page: 13 -->
 
@@ -288,9 +477,19 @@ iteration）。
 
  效果与上面差不多，还不错。
 
-![image](assets/digital-system-creative-design-005/image-020.jpeg)
+![必要图示](../_visuals/f2f37f6c2c6c3451804f24aaa63dd4fea7224542e4df1b4ebdd66eeb53e93746.png)
 
-![image](assets/digital-system-creative-design-005/image-021.jpeg)
+![必要图示](../_visuals/0e93744ce9095adac947e37286bc581f5bdb316a1e6cc1d8d4bccbddbd3424b4.png)
+
+多目标推理结果：2018-02-27入口监控场景的两张图，多人呈纵向队列，检测结果由红色矩形框和蓝色的 person/face 等类别、置信度文本标明。
+
+
+
+![必要图示](../_visuals/836bde6a7c4a7509f5e18a9328bd691b11e45a53bfd29635a801de02583c5752.png)
+
+main.ipynb 推理输出：同一入口监控的两张图，多人排队行走，红框定位目标、蓝字显示类别和置信度，存在相邻框及标签重叠。
+
+
 
 <!-- page: 14 -->
 
@@ -330,7 +529,11 @@ iteration）。
 
 我们都有了给定的代码，我们只需调整其中的几个参数，对于现
 
-![image](assets/digital-system-creative-design-005/image-022.jpeg)
+![必要图示](../_visuals/3bbf1506d27463654a7e99a653d3e56b1467b3fa6c378ba164b264b75e83cdb4.png)
+
+JupyterLab main.ipynb 推理结果。左侧 ckpt 目录可见 YOLOv3 的 .ckpt 和 .meta 文件。上方为室内多名戴口罩者检测图，下方为单名戴口罩者检测图，均有红框及蓝色预测类别/置信度。
+
+
 
 <!-- page: 15 -->
 

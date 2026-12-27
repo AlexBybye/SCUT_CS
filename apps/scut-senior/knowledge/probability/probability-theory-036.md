@@ -66,9 +66,9 @@ A.  $\frac{1}{\pi(1+y^2)},y\in R$                                          B.  $
 
 C.  $\frac{1}{\pi(1+\frac{y^2}{9})},y\in R$                                          D.  $\frac{1}{\pi(1+9y^2)},\quad y\in R$
 
-5. 设随机变量![image](assets/probability-theory-036/image-044.png)服从正态分布![image](assets/probability-theory-036/image-045.png),对给定的![image](assets/probability-theory-036/image-046.png),数![image](assets/probability-theory-036/image-047.png)满足![image](assets/probability-theory-036/image-048.png).若![image](assets/probability-theory-036/image-049.png),则![image](assets/probability-theory-036/image-050.png)等于(    ).
+5. 设随机变量$X$服从正态分布$N(0,1)$,对给定的$\alpha(0<\alpha<1)$,数$u_\alpha$满足$P\{X>u_\alpha\}=\alpha$.若$P\{|X|<x\}=\alpha$,则$x$等于(    ).
 
-(A)![image](assets/probability-theory-036/image-051.png)                    (B)![image](assets/probability-theory-036/image-052.png)                    (C)![image](assets/probability-theory-036/image-053.png)                    (D)![image](assets/probability-theory-036/image-054.png)
+(A)$u_{\alpha/2}$                    (B)$u_{1-\alpha/2}$                    (C)$u_{(1-\alpha)/2}$                    (D)$u_{1-\alpha}$
 
 6. 设$(X_1,X_2,...,X_n)$为总体$N(1,2^{2})$的一个样本，$\overline{X}$为样本均值，则下列结论中正确的是（    ）。
 
@@ -196,23 +196,23 @@ $\Phi(36C)=0.995$    $36C=2.48$     $C=\frac{2.48}{36}=\frac{31}{450}=0.07$  （
 
 **七、（10分）**
 
-⑴ 设总体![image](assets/probability-theory-036/image-144.png)等可能地取值![image](assets/probability-theory-036/image-145.png)，![image](assets/probability-theory-036/image-146.png)，![image](assets/probability-theory-036/image-147.png)，![image](assets/probability-theory-036/image-148.png)，![image](assets/probability-theory-036/image-149.png)，其中![image](assets/probability-theory-036/image-150.png)是未知的正整数。![image](assets/probability-theory-036/image-151.png)是取自该总体中的一个样本．试求![image](assets/probability-theory-036/image-152.png)的最大似然估计量．（7分）
+⑴ 设总体$X$等可能地取值$1$，$2$，$3$，$\cdots$，$N$，其中$N$是未知的正整数。$(X_1,X_2,\cdots,X_n)$是取自该总体中的一个样本．试求$N$的最大似然估计量．（7分）
 
-⑵ 某单位的自行车棚内存放了![image](assets/probability-theory-036/image-153.png)辆自行车，其编号分别为1，2，3，…，![image](assets/probability-theory-036/image-154.png)，假定职工从车棚中取出自行车是等可能的。某人连续12天记录下他观察到的取走的第一辆自行车的编号为
+⑵ 某单位的自行车棚内存放了$N$辆自行车，其编号分别为1，2，3，…，$N$，假定职工从车棚中取出自行车是等可能的。某人连续12天记录下他观察到的取走的第一辆自行车的编号为
 
 12，    203，    23，    7，    239，    45，    73，    189，    95，    112，    73，    159。
 
-试求在上述样本观测值下，![image](assets/probability-theory-036/image-155.png)的最大似然估计值．（3分）
+试求在上述样本观测值下，$N$的最大似然估计值．（3分）
 
-解： ⑴ 总体![image](assets/probability-theory-036/image-156.png)的分布列为  ![image](assets/probability-theory-036/image-157.png)，   ![image](assets/probability-theory-036/image-158.png)．
+解： ⑴ 总体$X$的分布列为  $P\{X=x\}=\frac1N$，   $(x=1,2,\cdots,N)$．
 
-所以似然函数为  ![image](assets/probability-theory-036/image-159.png)，  ![image](assets/probability-theory-036/image-160.png)．……..3分
+所以似然函数为  $L(N)=\prod_{i=1}^nP\{X_i=x_i\}=\frac1{N^n}$，  $(1\le x_i\le N,\ (i=1,2,\ldots,n))$．……..3分
 
-当![image](assets/probability-theory-036/image-161.png)越小时，似然函数![image](assets/probability-theory-036/image-162.png)越大；另一方面，![image](assets/probability-theory-036/image-163.png)还要满足：![image](assets/probability-theory-036/image-164.png)，即![image](assets/probability-theory-036/image-165.png)．
+当$N$越小时，似然函数$L(N)$越大；另一方面，$N$还要满足：$1\le x_i\le N,\ (i=1,2,\ldots,n)$，即$N\quad\max\{x_1,x_2,\ldots,x_n\}=x_{(n)}$．
 
-所以，![image](assets/probability-theory-036/image-166.png)的最大似然估计量为![image](assets/probability-theory-036/image-167.png)．……..7分
+所以，$N$的最大似然估计量为$\hat N=X_{(n)}$．……..7分
 
-⑵ 由上面的所求，可知![image](assets/probability-theory-036/image-168.png)的最大似然估计值为![image](assets/probability-theory-036/image-169.png)．……..10分
+⑵ 由上面的所求，可知$N$的最大似然估计值为$\hat N=x_{(n)}=239$．……..10分
 
 **八、（10分）**已知多名实习生相互独立地测量同一块土地的面积，设每名实习生得到的测量数据$X$(平方米)服从正态分布$N(\mu,\sigma^{2})$，从这些测量数据中随机抽取7个，经计算，其平均面积为125平方米，修正标准差为$S_n^*=2.71$平方米.
 

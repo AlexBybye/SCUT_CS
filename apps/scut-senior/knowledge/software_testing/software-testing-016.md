@@ -79,9 +79,25 @@ below — the result is a variable cross reference Table.
 
 5
 
-![image](assets/software-testing-016/image-001.jpeg)
 
-![image](assets/software-testing-016/image-002.jpeg)
+
+| | Defined | Used |
+|---|---|---|
+| alpha | 25 | 51, 123 |
+| beta | 18, 123, 124 | 51, 123, 124 |
+| gamma | 51 | 25, 51, 124 |
+
+
+
+
+
+18 beta ← 2
+25 alpha ← 3 × gamma + 1
+51 gamma ← gamma + alpha - beta
+123 beta ← beta + 2 × alpha
+124 beta ← gamma + beta + 1
+
+
 
 <!-- page: 6 -->
 
@@ -148,7 +164,27 @@ Dataflow Testing --- Max Program
 
 9
 
-![image](assets/software-testing-016/image-003.jpeg)
+
+
+```java
+1  int max = 0;
+2  int j = s.nextInt();
+3  while (j > 0)
+4      if (j > max) {
+5          max = j;
+6      }
+7      j = s.nextInt();
+8  }
+9  System.out.println(max);
+```
+
+- Definitions of max: lines 1, 5.
+- A definition of j: line 2; another at line 7.
+- P-uses of j & max: lines 3, 4.
+- A C-use of j: line 5.
+- A C-use of max: line 9.
+
+
 
 <!-- page: 10 -->
 
@@ -174,7 +210,22 @@ D E B F
 
 10
 
-![image](assets/software-testing-016/image-004.jpeg)
+
+
+Legend: A..F Segment name; d defining node for j; u use node for j.
+
+| Segment | Statement | j marker |
+|---|---|---|
+| A | int max = 0; int j = s.nextInt(); | d |
+| B | while (j > 0) | u |
+| C | if (j > max) | u |
+| D | max = j; | u |
+| E | j = s.nextInt(); | d |
+| F | System.out.println(max); | |
+
+Edges: A→B; B→C; B→F; C→D; C→E; D→E; E→B.
+
+
 
 <!-- page: 11 -->
 
@@ -202,7 +253,15 @@ Statement Coverage
 
 11
 
-![image](assets/software-testing-016/image-005.jpeg)
+
+
+All-Paths (Path Coverage) → All-DU-Paths (DU-Pair Testing) → All-Uses.
+
+All-Uses → All-C-uses Some-P-uses; All-Uses → All-P-uses Some-C-uses.
+All-C-uses Some-P-uses → All-Defs.
+All-P-uses Some-C-uses → All-Defs; All-P-uses Some-C-uses → All-P-uses → All-Edges (Branch Coverage) → All-Nodes (Statement Coverage).
+
+
 
 <!-- page: 12 -->
 
@@ -218,7 +277,20 @@ To generate test data to exercise these pairs
 
 12
 
-![image](assets/software-testing-016/image-006.jpeg)
+
+
+```java
+(1) int factorial(int n) {
+(2)     int result=1;
+(3)
+(4)     for (i=2; i<=n; i++) {
+(5)         result = result * i;
+(6)     }
+(7)     return result;
+(8) }
+```
+
+
 
 <!-- page: 13 -->
 
@@ -230,7 +302,23 @@ the definition of the value in a variable and its subsequent use.
 
 13
 
-![image](assets/software-testing-016/image-007.jpeg)
+
+
+Program Code:
+
+```java
+(1) public static Boolean seatsAvailable(
+        int freeSeats, int seatsRequired)
+(2) {
+(3)     boolean rv=false;
+(4)     if ( (freeSeats>=0) && (seatsRequired>=1) &&
+             (seatsRequired<=freeSeats) )
+(5)         rv=true
+(6)     return rv;
+(7) }
+```
+
+
 
 <!-- page: 14 -->
 
@@ -238,11 +326,50 @@ Airline Seat reservation Example
 
 14
 
-![image](assets/software-testing-016/image-008.jpeg)
 
-![image](assets/software-testing-016/image-009.jpeg)
 
-![image](assets/software-testing-016/image-010.jpeg)
+Program Code:
+
+```java
+(1) public static Boolean seatsAvailable(
+        int freeSeats, int seatsRequired)
+(2) {
+(3)     boolean rv=false;
+(4)     if ( (freeSeats>=0) && (seatsRequired>=1) &&
+             (seatsRequired<=freeSeats) )
+(5)         rv=true
+(6)     return rv;
+(7) }
+```
+
+
+
+
+
+du-pairs for freeSeats
+
+|DU-Pair|D|U|
+|---:|---:|---:|
+|1|1|4|
+
+du-pairs for rv
+
+|DU-Pair|D|U|
+|---:|---:|---:|
+|3|3|6|
+|4|5|6|
+
+
+
+
+
+du-pairs for seatsRequired
+
+|DU-Pair|D|U|
+|---:|---:|---:|
+|2|1|4|
+
+
 
 <!-- page: 15 -->
 
@@ -252,7 +379,14 @@ Test Data
 
 15
 
-![image](assets/software-testing-016/image-011.jpeg)
+
+
+|Test No.|Test Cases/Pairs Covered|Inputs: freeSeats|Inputs: seatsRequired|Expected Outputs: Return Value|
+|---:|---|---:|---:|---|
+|1|1, 2, 4|50|50|True|
+|2|1, 2, 3|50|75|False|
+
+
 
 <!-- page: 16 -->
 
@@ -260,9 +394,44 @@ Dataflow Testing Example --- Grade
 
 16
 
-![image](assets/software-testing-016/image-012.jpeg)
 
-![image](assets/software-testing-016/image-013.jpeg)
+
+```text
+1  public static String Grade (int exam, int course) {
+2  String result="null";
+3  long average;
+4  average = Math.round((exam+course)/2);
+5  if ( (exam<0) || (exam>100) || (course<0) || (course>100) )
+6  result="Marks out of range";
+7  else {
+8  if ((exam<50) || (course<50)) {
+9  result="Fail";
+10 }
+11 else if (exam < 60) {
+12 result="Pass,C";
+13 }
+14 else if (average >= 70) {
+15 result="Pass,A";
+16 }
+17 else {
+18 result="Pass,B";
+19 }
+20 }
+21 return result;
+22 }
+```
+
+
+
+
+
+Variables:
+- exam
+- course
+- average
+- result
+
+
 
 <!-- page: 17 -->
 
@@ -270,15 +439,83 @@ Dataflow Testing Example --- Grade
 
 17
 
-![image](assets/software-testing-016/image-014.jpeg)
 
-![image](assets/software-testing-016/image-015.jpeg)
 
-![image](assets/software-testing-016/image-016.jpeg)
+```text
+1  public static String Grade (int exam, int course) {
+2  String result="null";
+3  long average;
+4  average = Math.round((exam+course)/2);
+5  if ( (exam<0) || (exam>100) || (course<0) || (course>100) )
+6  result="Marks out of range";
+7  else {
+8  if ((exam<50) || (course<50)) {
+9  result="Fail";
+10 }
+11 else if (exam < 60) {
+12 result="Pass,C";
+13 }
+14 else if (average >= 70) {
+15 result="Pass,A";
+16 }
+17 else {
+18 result="Pass,B";
+19 }
+20 }
+21 return result;
+22 }
+```
 
-![image](assets/software-testing-016/image-017.jpeg)
 
-![image](assets/software-testing-016/image-018.jpeg)
+
+
+
+DU-Pairs for result
+
+|DU-Pair|D|U|
+|---:|---:|---:|
+|9|6|21|
+|10|9|21|
+|11|12|21|
+|12|15|21|
+|13|18|21|
+
+
+
+
+
+DU-Pairs for exam
+
+|DU-Pair|D|U|
+|---:|---:|---:|
+|1|1|4|
+|2|1|5|
+|3|1|8|
+|4|1|11|
+
+
+
+
+
+DU-Pairs for course
+
+|DU-Pair|D|U|
+|---:|---:|---:|
+|5|1|4|
+|6|1|5|
+|7|1|8|
+
+
+
+
+
+DU-Pairs for average
+
+|DU-Pair|D|U|
+|---:|---:|---:|
+|8|4|14|
+
+
 
 <!-- page: 18 -->
 
@@ -286,7 +523,18 @@ Dataflow Testing Example --- Grade
 
 18
 
-![image](assets/software-testing-016/image-019.jpeg)
+
+
+## Test Data
+|Test No.|Test Cases/DU-Pairs Covered|Inputs: exam|Inputs: course|Expected Outputs: Result|
+|---:|---|---:|---:|---|
+|1|1, 2, 5, 6, 9|-1|1|Marks out of Range|
+|2|1, 2, 3, 5, 6, 7, 10|40|50|Fail|
+|3|1, 2, 3, 4, 5, 6, 7, 11|55|50|Pass, C|
+|4|1, 2, 3, 4, 5, 6, 7, 8, 12|90|50|Pass, A,|
+|5|1, 2, 3, 4, 5, 6, 7, 8, 13|80|50|Pass, B|
+
+
 
 <!-- page: 19 -->
 

@@ -66,7 +66,13 @@ locator_type: page
 
 《工科数学分析》试卷（A）第 1 页 共 8 页
 
-![image](assets/engineering-mathematical-analysis-1-020/image-001.png)
+
+
+|题号|一|二|三|四|五|六|七|八|九|十|总分|
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|得分|||||||||||
+
+
 
 <!-- page: 2 -->
 

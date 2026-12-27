@@ -33,7 +33,13 @@ locator_type: page
 
 𝒙→#\$
 
-![image](assets/engineering-mathematical-analysis-1-022/image-001.png)
+
+
+|题号|一|二|三|四|五|六|七|八|九|十|总分|
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|得分|||||||||||
+
+
 
 <!-- page: 2 -->
 

@@ -12,11 +12,11 @@ locator_type: page
 
 <!-- page: 1 -->
 
-![image](assets/engineering-mathematical-analysis-1-008/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
-![image](assets/engineering-mathematical-analysis-1-008/image-002.png)
+
 
 <!-- page: 3 -->
 

@@ -132,13 +132,42 @@ locator_type: heading
 2. 质量可以通过客观和主观指标的混合来衡量。
 3. 适用于所有软件产品和计算机系统。
 
-![image-20260516152209243](assets/software-testing-047/remote-1.png)
+
+
+| Characteristic | Subcharacteristics |
+|---|---|
+| Functionality | Suitability, accurateness, interoperability, compliance, security |
+| Reliability | Maturity, fault tolerance, recoverability |
+| Usability | Understandability, learnability, operability |
+| Efficiency | Time behavior, resource behavior |
+| Maintainability | Analysability, changeability, stability, testability |
+| Portability | Adaptability, installability, conformance, replaceability |
+
+
 
 ## 3. 什么是 Bug？
 
 **Bug** 是非正式统称，通常用来泛指软件中的问题。严格分析时，应使用 Fault、Error、Failure 等术语。
 
-![image-20260508145957810](assets/software-testing-047/remote-2.png)
+
+
+Bugs a.k.a. …
+- Defect
+- Fault
+- Problem
+- Error
+- Incident
+- Anomaly
+- Variance
+- Failure
+- Inconsistency
+- Product Anomaly
+- Product Incidence
+- Feature :-)
+
+The term Bug is used informally.
+
+
 
 ---
 
@@ -381,7 +410,20 @@ public static double computeMean (int[] arr) {
 
 # 六、软件测试公理
 
-![image-20260508153340410](assets/software-testing-047/remote-3.png)
+
+
+## 2.2 Software Testing Axioms（软件测试九公理）
+1. It is impossible to test a program completely.（不可能完全测试）
+2. Software testing is a risk-based exercise.（高风险）
+3. Testing cannot show the absence of bugs.（当前无bug，未来无bug〔手写含义为测试不能证明无bug〕）
+4. The more bugs you find, the more bugs there are.（bug越多，潜在bug越多）
+5. Not all bugs found will be fixed.（不是所有被发现的bug都应被修复）
+6. It is difficult to say when a bug is indeed a bug.（难以定义）
+7. Specifications are never final.（需求永远不终结）
+8. Software testers are not the most popular members of a project.（测试人员是绿叶）
+9. Software testing is a disciplined and technical profession.（有职业精神）
+
+
 
 核心思想：**穷尽测试通常不现实。**
 
@@ -398,7 +440,7 @@ public static double computeMean (int[] arr) {
 - 尽早发现重要缺陷；
 - 让缺陷尽快被修复。
 
-![image-20260508153207459](assets/software-testing-047/remote-4.png)
+测试权衡示意图：横轴 Amount of Testing，纵轴 Quantity。Number of Missed Bugs 随测试量增加从高到低（开始缓降、中段陡降、最后趋缓）；Cost of Testing 随测试量增加上升，后段越来越陡。两曲线交点标注 Testing Equilibrium。交点左侧为 Under Testing，右侧为 Over Testing。
 
 重要观点：
 
@@ -428,7 +470,7 @@ public static double computeMean (int[] arr) {
 
 ## 1. Waterfall Model：瀑布模型
 
-![image-20260508153450419](assets/software-testing-047/remote-5.png)
+瀑布式流程（从左上向右下逐级转移）：需求收集 SOFTWARE REQUIREMENTS → 需求分析 ANALYSIS → 编程设计 PROGRAM DESIGN → 编码 CODING → 测试 TESTING → 操作 OPERATIONS。
 
 特点：
 
@@ -454,7 +496,17 @@ public static double computeMean (int[] arr) {
 
 ## 2. Spiral Model：螺旋模型
 
-![image-20260508153902923](assets/software-testing-047/remote-6.png)
+
+
+## 2. Spiral Model
+- Risk-driven development process
+- Combination of waterfall model and Rapid Prototype Iteration model
+- Begins with a design goal and ends with the client reviewing the progress.
+
+螺旋模型由内向外展开，纵轴 Cumulative Cost / Progress；横轴左侧 Review。四象限顺序：1 Determine Objectives → 2 Identify Risks → 3 Development and Test → 4 Plan the Next Iteration，再回到1。
+内外圈标签：Requirements plan、Concept of operation、Concept of requirements、Prototype 1、Prototype 2、Operational prototype、Requirements、Draft、Detailed design、Code、Integration、Test、Implementation、Verification & Validation（两处）、Development plan、Test plan；外圈进入 Release。
+
+
 
 特点：
 
@@ -479,9 +531,20 @@ public static double computeMean (int[] arr) {
 
 ## 3. V Model：V 模型
 
-![image-20260508153952444](assets/software-testing-047/remote-7.png)
 
-![image-20260516162521016](assets/software-testing-047/remote-8.png)
+
+V模型（左侧由上往下，右侧由下往上；同层开发和测试之间经过文档确认）：
+| 左侧开发 | 确认 | 右侧测试 |
+|---|---|---|
+| 需求收集 Requirements Gathering | URS 用户需求确认 | 验收测试 Acceptance ~ |
+| 分析 Analysis | SRS 系统需求确认 | 系统测试 System ~ |
+| 设计 Design | SDS 系统设计确认 | 集成测试 Integration ~ |
+| 确认 Specification | DDS 细节设计确认 | 单元测试 Unit ~ |
+底点：编码 Code。
+
+
+
+V model：左边沿向下箭头 Requirements Gathering → Analysis → Design → Specification → Code；沿右边向上箭头 Code → Unit Testing → Integration Testing → System Testing → Acceptance Testing。同高度分别对应 Requirements Gathering/Acceptance Testing、Analysis/System Testing、Design/Integration Testing、Specification/Unit Testing。
 
 特点：
 
@@ -505,9 +568,20 @@ public static double computeMean (int[] arr) {
 
 ## 4. W Model：W 模型
 
-![image-20260508154032097](assets/software-testing-047/remote-9.png)
 
-![image-20260516190400982](assets/software-testing-047/remote-10.png)
+
+W模型示意：
+| 开发阶段 | 同步测试阶段 | 右侧开发/集成 | 右侧测试 |
+|---|---|---|---|
+| 需求收集 Requirements Gathering | 测试需求 Test the Requirements | 系统安装 Install System | 验收测试 Acceptance ~ |
+| 需求说明 Specification | 测试说明 Test the Specifications | 系统搭建 System Software | 系统测试 System ~ |
+| 软件设计 Design | 测试设计 Test the Design | 软件搭建 Build Software | 集成测试 Integration ~ |
+| 编码 Code | 单元测试 Unit ~ | | |
+图中左斜线向下、中部先下后上、右斜线向上，构成W形。
+
+
+
+The W model（W模型）：开发链 Write Requirements → Specify System → Design System → Write Code → Build Software → Build System → Install System。测试链 Test the Requirements → Test the Specifications → Test the Design → Unit Test → Integration Test → System Test → Acceptance Test。开发任务（灰）及对应测试（红）同层并行展开，形成两个 V。
 
 特点：
 
@@ -530,7 +604,16 @@ public static double computeMean (int[] arr) {
 - 优点：产品以更小的部分编写和测试，降低风险并方便纳入变更。客户或用户从一开始就参与其中，这意味着系统更有可能满足他们的需求，他们自己也更投入系统。
 - 缺点：由于文档不足，与其他模型相比，管理起来可能比较困难。软件不断变化，随着体积增长，维护起来变得困难。
 
-![image-20260508154528397](assets/software-testing-047/remote-11.png)
+
+
+### Extreme Programming (XP)
+- Exploration：Stories；Architectural Spikes 经 System Metaphor 指向 Spikes。
+- Iteration Planning：Stories；Estimates 与 Spikes 循环。
+- Iteration：Pair Programming（Development、Testing）；Pair Programming → Collective Codebase → Test → Pair Programming 循环，Continuous Integration。
+- Customer Approval 向下指向 Acceptance Tests；Pair Programming → Acceptance Tests → Release。
+- Small Releases：Release。
+
+
 
 XP 的核心理念：
 
@@ -572,7 +655,12 @@ XP 的测试思想：
 7. 重构代码；
 8. 重复以上过程。
 
-![image-20260508155236045](assets/software-testing-047/remote-12.png)
+
+
+TDD循环：
+Start（开始） → Write a test for new capacity（为新需求编写测试） → Compile（编译） → Fix Compile Errors（修复编译错误） → Run the test And see it fail（运行测试并且观察它失败） → Write the code（写代码） → Run the test And see it pass（运行测试并且观察它通过） → Refactor as needed（根据需求重构代码） → 返回 Write a test for new capacity。
+
+
 
 ## 2. 实践原则
 
@@ -590,7 +678,22 @@ XP 的测试思想：
 - 增强开发者重构代码的信心；
 - 有助于提高代码可维护性。
 
-![image-20260516193902789](assets/software-testing-047/remote-13.png)
+
+
+## Two styles of testing
+**Traditional Testing (Waterfall, etc.)**
+- Verification phase after construction
+- Assumes a clear specification exists ahead of time
+- Assumes developers and testers interpret the spec the same way...
+
+**Agile Testing**
+- Testing throughout development
+- Developers and testers collaborate
+- Development and testing iterate together, rapidly
+- Assumes course-corrections will be required frequently
+- Emphasizes feedback and adaptability
+
+
 
 ---
 

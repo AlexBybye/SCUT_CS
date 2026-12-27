@@ -88,7 +88,11 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-006/image-001.png)
+![image](../_visuals/9b64693127dbd710a72b9bea4fb5c97ace37c80e44fb35519a8871a24f1e9d01.png)
+
+ATM活动图图例：初始→Verify access code→决策，correct→Ask for amount；incorrect→Handle incorrect access code 后若 resolved 返回 Ask for amount，not resolved→终止。Ask for amount 后同步条fork分为并行线程：一支检查 amount available；若 available→Dispense cash，not available时跳过后在decision merge汇合；另一支 Prepare to print receipt。同步条join后 Finish transaction and print receipt→终止。图中标注 Activity state、Alternative threads、Guard condition、Synchronization bar (fork)、Decision (branch)、Concurrent threads、Transition、Decision (merge)、Synchronization bar (join)。保留原始图形符号。
+
+
 
 <!-- slide: 8 -->
 
@@ -156,7 +160,15 @@ locator_type: slide
 - <number>
 - 一个简单的出库单发放活动图
 - 检查合同、核对付款单并发放出库单的活动图
-![image](assets/software-engineering-006/image-003.png)
+
+
+初始→核对付款单→核对合同。
+- [未付款]→排除未付款合同→结束。
+- [已付款] *[对每一订单项]→检查合同定单项。
+  - [有货]→并行制作并发放出库单、更新库存→同步汇合→结束。
+  - [缺货]→并行制作并发放缺货单、制作并发放生产单→同步汇合→结束。
+
+
 
 <!-- slide: 13 -->
 
@@ -418,7 +430,11 @@ locator_type: slide
 - 活动图中可以表示对象在不同活动中的流动，活动可以输入对象，也可输出对象。
 - 对象流用虚箭头表示
 - 一个活动可以有多个输入，有多个输出
-![image](assets/software-engineering-006/image-010.png)
+![image](../_visuals/8169699ffe82edbe3185499301019fb7786c5da60181adb848b8edaa83c1154d.png)
+
+三泳道订单活动图：Customer、Sales、Stockroom。Customer：Request Service→同步分支，直接进入Pay，并通过对象 Order [Placed] 传递给Sales的Take Order；Sales将Order [Entered]传给Stockroom的Fill Order；填货完毕后的Order [Filled]进入同步汇合条，与Customer的Pay汇合；Sales执行Deliver Order，将Order [Delivered]交给Customer的Collect Order。原图示对象流的虚线、活动节点与三泳道位置。
+
+
 
 <!-- slide: 33 -->
 
@@ -428,7 +444,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 某一活动状态可以指向另外一个活动图, 它展示了活动状态的内部结构。也就是说，我们有一个嵌套的活动图。你可以把子图放在活动图中或者让某一个活动状态指向另一张图。
-![image](assets/software-engineering-006/image-011.png)
+复合活动 DoSomething：外部初始节点进入 DoSomething，内部初始→Something1→Something2→内部活动终止，再由复合活动向下进入外部终止节点。
 
 <!-- slide: 34 -->
 
@@ -445,7 +461,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-006/image-012.png)
+DoSomething 的展开/引用示意：左侧 DoSomething 以虚线箭头指向右侧活动流，初始→Something1→Something2→终止。
 - Alternatively, put the subgraph in a separate diagram and let the activity state refer to it
 
 <!-- slide: 36 -->
@@ -499,7 +515,11 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-006/image-013.png)
+![image](../_visuals/2cd7c3dbfb9f7c23aa31b99f5bfd2b913cf495010cb53aaf3ca3196b0d6d3ae1.png)
+
+三泳道：客户、销售、库房。客户请求产品→fork；销售处理订货→库房准备货品→发送；客户分支和发送分支同步，下一fork并行客户接收订货、销售帐单客户；汇合后客户支付帐单→销售结束订货→最终节点。原图保留同步条及跨泳道关系。
+
+
 
 <!-- slide: 40 -->
 
@@ -508,7 +528,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-006/image-014.png)
+建筑工程活动图：初始→提出建筑的基本要求→委托设计单位→制订建筑计划→工程招标→决策（可返回工程招标或继续）→fork，工程施工与材料采购并行→join→工程完工→终止；工程完工有虚线对象流指向「: 房产证」。
 
 <!-- slide: 41 -->
 
@@ -517,8 +537,18 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-006/image-015.png)
-![image](assets/software-engineering-006/image-016.png)
+
+
+程序活动图，初始→判断：若 `[slope=l.slope]`，返回 `Point(0,0)`；若 `[slope!=l.slope]`，依次执行：
+```
+x=(l.delta-delta) / (slope-l.slope);
+y=(slope*x)+delta;
+return Point(x,y)
+```
+→终止。
+
+
+UML活动终止节点符号：实心黑圆外加空心圆环（靶心），上方箭头指向节点。
 
 <!-- slide: 42 -->
 
@@ -527,8 +557,14 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-006/image-017.png)
-![image](assets/software-engineering-006/image-019.png)
+
+
+
+找饮料的活动图：初始→找饮料。
+- [没有咖啡]：决策，[找到可口可乐]→取一杯可口可乐→喝饮料→终止；[没有找到可口可乐]→终止。
+- [找到了咖啡]→同步fork，分别执行（1）将咖啡放到过滤器中→把过滤器放到咖啡炉上，（2）加水到容器中，（3）取出咖啡杯。前两支join→点燃咖啡炉→冲调咖啡→熄灭咖啡炉；再与取出咖啡杯支join→倒咖啡→喝饮料→终止。
+
+
 
 <!-- slide: 43 -->
 
@@ -537,7 +573,11 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-006/image-020.png)
+![image](../_visuals/d231cee48ec31f3d90b69dc7ca03008905497c1fc7479749e3cebfd73fbe5419.png)
+
+三泳道：财务管理、订单处理、仓库管理。订单处理收到订单后并行去财务付款认可，并对每一个订单项检查订单项→分配订单；付款认可失败→取消订单，认可→最后同步。库存分支：[有库存] 指向最终分配/付款认可同步；[需要订购]→订购货物；仓库管理另有收到订单→订单处理选出未付款的订单项→对每一个选中的订单项按订单分配货物→同步，将库存货物分配给每一个订单项并认可付款后发送订单；剩余货物入库→终止。保留原跨泳道同步条结构。
+
+
 
 <!-- slide: 44 -->
 
@@ -564,7 +604,7 @@ locator_type: slide
 - 1.对象的节点:明确一个活动的输入和输出.
 - 也称为活动参数节点：定义了了活动输入和输出的对象节点。
 - 对象节点代表了一个对象值，它存在于计算过程中的某个时刻。对象可以是一个活动节点的输出，并作为其他活动节点的输入。
-![image](assets/software-engineering-006/image-021.png)
+Activity Parameter Example：活动边界上有 Input、Output 两个活动参数节点，内部顺序为 Input→Action1→Action2→Output。
 
 <!-- slide: 46 -->
 
@@ -573,7 +613,7 @@ locator_type: slide
 - <number>
 - 活动图中的一个对象节点，它从多个对象节点接收输入，或者为多个对象节点产生输出，或者两者。从中央缓冲节点触发的流不直接与动作相连。
 - 中央缓冲节点对传统的缓冲建模，它可以保存多个来源的值以及向多个目的地发送值。
-![image](assets/software-engineering-006/image-022.png)
+中心缓冲节点：Receive phone order 及 Receive internat order（按图中文字）两路输出对象 Order → `<<centralBuffer>> Order` → 两路输出 Order 分别进入 Process order 和 Defer order。
 
 <!-- slide: 47 -->
 
@@ -591,7 +631,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - （1）交互发生交互发生引用现有的交互图。显示为一个引用框，左上角显示 "ref" 。被引用的图名显示在框的中央
-![image](assets/software-engineering-006/image-023.png)
+`sd Interaction Overview` 交互概览框内嵌入 `ref Activity Diagram` 引用框。
 
 <!-- slide: 49 -->
 
@@ -599,7 +639,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - （2）交互元素交互元素与交互发生相似之处在于都是在一个矩形框中显示一个现有的交互图。不同之处在内部显示参考图的内容不同。
-![image](assets/software-engineering-006/image-024.png)
+`sd Interaction Overview` 交互概览框内嵌 `ad Activity Diagram` 活动图框，其中初始实心圆→Action→最终靶心节点。
 
 <!-- slide: 50 -->
 
@@ -613,7 +653,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-006/image-025.png)
+`sd Sale` 交互概览图：RequestItem（初始）→`ref SearchForItem`→决策：item not found 返回 SearchForItem；item found→`ref Checkout`→Sale Finalized?。No→`ref CancelSale`→终止；Yes→`ref CreateRecord`→终止。
 
 <!-- slide: 52 -->
 
@@ -657,7 +697,11 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-006/image-026.png)
+![image](../_visuals/fd86ac81ba0816bb5c7b2d11904603d1989d7cbaf5d3fc47c2569feb18ebd94e.png)
+
+会议申请活动图。四泳道：会议申请人、办公室主任、会议办理人、记录起草人。申请人初始→分支：新拟会议申请或[使用暂存的申请]修改会议申请→汇合→完成拟稿→分支：暂存申请→终止；[立即提交]提交申请→主任阅读会议申请→签署修改意见→决策，[需要修改]返回申请人修改会议申请，否则会议办理人发会议通知→会议通知发送完成（注释：收到所有参会人员的确认信息）→记录起草人分支选择起草会议纪要或[使用暂存纪要]修改会议纪要→汇合→纪要完成→分支：发给申请人→归档→申请人终止；图中右支标[立即提交]→暂存系统→起草人终止（按原图标签）。保留原UML泳道及分支关系。
+
+
 
 <!-- slide: 55 -->
 
@@ -665,4 +709,4 @@ locator_type: slide
 
 - <number>
 - www.themegallery.com
-![image](assets/software-engineering-006/image-027.png)
+问题？

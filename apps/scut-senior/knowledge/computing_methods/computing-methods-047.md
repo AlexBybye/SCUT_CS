@@ -29,9 +29,17 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-047/image-001.jpeg)
+![image](../_visuals/b8fe8a2519cc1fb671fd9768818c0227431fd534c72abcbe24115aac7a24ea6c.jpg)
 
-![image](assets/computing-methods-047/image-002.jpeg)
+横轴0–10、纵轴−1～1；11个圆点在整数位置x=0…10采样并以直线相连，走势接近正弦，x≈2、8为局部高点，x≈5为低点。
+
+
+
+![image](../_visuals/747057a9bfa0a0ca9bb7c473cc3e9c9680266670806ab302e46845a3295355f6.jpg)
+
+散点平滑示例：Original Data（蓝色点）；Smoothed Data Using 'rloess'（平滑曲线）。x轴0–15、y轴−1.5～3.5；大多数点呈周期振荡，x约14.3、y约3处有明显离群点，而平滑曲线仍贴近正常数据分布。
+
+
 
 <!-- page: 3 -->
 
@@ -353,7 +361,18 @@ o 多变量线性拟合
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-047/image-003.png)
+
+
+原图所列方程组（按原式转录）：
+$$\begin{cases}
+na_0+a_1\sum_{m=1}^n x_{m1}+a_2\sum_{m=1}^n x_{m2}+\cdots+a_k\sum_{m=1}^n x_{mk}=\sum_{m=1}^n y_m\\
+a_0\sum_{m=1}^n x_{m1}x_{m1}+a_1\sum_{m=1}^n x_{m1}+a_2\sum_{m=1}^n x_{m2}x_{m1}+\cdots+a_k\sum_{m=1}^n x_{mk}x_{m1}=\sum_{m=1}^n y_mx_{m1}\\
+a_0\sum_{m=1}^n x_{m2}+a_1\sum_{m=1}^n x_{m1}x_{m2}+a_2\sum_{m=1}^n x_{m2}x_{m2}+\cdots+a_k\sum_{m=1}^n x_{mk}x_{m2}=\sum_{m=1}^n y_mx_{m2}\\
+a_0\sum_{m=1}^n x_{mk}+a_1\sum_{m=1}^n x_{m1}x_{mk}+a_2\sum_{m=1}^n x_{m2}x_{mk}+\cdots+a_k\sum_{m=1}^n x_{mk}x_{mk}=\sum_{m=1}^n y_mx_{mk}
+\end{cases}$$
+第二式前两项为原图写法；按通常最小二乘正规方程，应分别为$a_0\sum x_{m1}$、$a_1\sum x_{m1}^2$。
+
+
 
 <!-- page: 12 -->
 
@@ -873,4 +892,4 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-047/image-004.jpeg)
+

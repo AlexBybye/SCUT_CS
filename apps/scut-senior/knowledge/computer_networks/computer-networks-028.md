@@ -20,9 +20,9 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-028/image-001.jpeg)
 
-![image](assets/computer-networks-028/image-002.jpeg)
+
+Google（图中被红线划掉）与 ChatGPT（突出展示）对照图。
 
 <!-- page: 2 -->
 
@@ -42,7 +42,7 @@ locator_type: page
 
 2
 
-![image](assets/computer-networks-028/image-003.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -54,11 +54,42 @@ locator_type: page
 
 3
 
-![image](assets/computer-networks-028/image-004.jpeg)
 
-![image](assets/computer-networks-028/image-005.jpeg)
 
-![image](assets/computer-networks-028/image-006.jpeg)
+
+
+## 网民规模和互联网普及率
+
+单位：万人；来源：CNNIC 中国互联网络发展状况统计调查（2021.6）。
+
+| 日期 | 网民规模（万人） | 互联网普及率 |
+|---|---:|---:|
+| 2018.6 | 80166 | 57.7% |
+| 2018.12 | 82851 | 59.6% |
+| 2019.6 | 85449 | 61.2% |
+| 2020.3 | 90359 | 64.5% |
+| 2020.6 | 93984 | 67.0% |
+| 2020.12 | 98899 | 70.4% |
+| 2021.6 | 101074 | 71.6% |
+
+
+
+
+
+### Internet World Penetration Rates by Geographic Regions – 2022（2022年世界各地互联网普及率）
+
+| 地区 | 普及率 |
+|---|---:|
+| North America（北美） | 93.4% |
+| Europe（欧洲） | 89.2% |
+| Latin America / Caribbean（拉美及加勒比） | 80.5% |
+| Middle East（中东） | 77.1% |
+| Oceania（大洋洲） | 70.1% |
+| World, Avg.（全球平均） | 67.9% |
+| Asia（亚洲） | 67.0% |
+| Africa（非洲） | 43.2% |
+
+
 
 <!-- page: 4 -->
 
@@ -76,7 +107,7 @@ locator_type: page
 
 4
 
-![image](assets/computer-networks-028/image-007.jpeg)
+
 
 <!-- page: 5 -->
 
@@ -92,9 +123,25 @@ locator_type: page
 
 5
 
-![image](assets/computer-networks-028/image-008.jpeg)
 
-![image](assets/computer-networks-028/image-009.jpeg)
+
+
+
+### 手机网民规模及其占网民比例
+
+单位：万人；来源：CNNIC 中国互联网络发展状况统计调查（2021.6）。
+
+| 日期 | 手机网民规模（万人） | 手机网民占整体网民比例 |
+|---|---:|---:|
+| 2018.6 | 78774 | 98.3% |
+| 2018.12 | 81698 | 98.6% |
+| 2019.6 | 84681 | 99.1% |
+| 2020.3 | 89690 | 99.3% |
+| 2020.6 | 93236 | 99.2% |
+| 2020.12 | 98576 | 99.7% |
+| 2021.6 | 100668 | 99.6% |
+
+
 
 <!-- page: 6 -->
 
@@ -102,9 +149,26 @@ locator_type: page
 
 6
 
-![image](assets/computer-networks-028/image-010.jpeg)
 
-![image](assets/computer-networks-028/image-011.jpeg)
+
+
+
+### 网民人均每周上网时长
+单位：小时
+
+| 日期 | 时长 |
+|---|---:|
+| 2018.6 | 27.7 |
+| 2018.12 | 27.6 |
+| 2019.6 | 27.9 |
+| 2020.3 | 30.8 |
+| 2020.6 | 28.0 |
+| 2020.12 | 26.2 |
+| 2021.6 | 26.9 |
+
+来源：CNNIC 中国互联网络发展状况统计调查，2021.6。
+
+
 
 <!-- page: 7 -->
 
@@ -113,15 +177,15 @@ locator_type: page
 7
 完全在你！认知、态度和行动！
 
-![image](assets/computer-networks-028/image-012.jpeg)
 
-![image](assets/computer-networks-028/image-013.jpeg)
 
-![image](assets/computer-networks-028/image-014.jpeg)
 
-![image](assets/computer-networks-028/image-015.jpeg)
 
-![image](assets/computer-networks-028/image-016.jpeg)
+
+
+
+
+
 
 <!-- page: 8 -->
 
@@ -131,9 +195,18 @@ locator_type: page
 
 8
 
-![image](assets/computer-networks-028/image-017.jpeg)
 
-![image](assets/computer-networks-028/image-018.jpeg)
+
+
+
+| 网络 | 国际出口带宽数（Mbps） |
+|---|---:|
+| 中国电信 中国联通 中国移动 | 11,243,109 |
+| 中国科技网 | 114,688 |
+| 中国教育和科研计算机网 | 153,600 |
+| 合计 | 11,511,397 |
+
+
 
 <!-- page: 9 -->
 
@@ -146,9 +219,24 @@ locator_type: page
 
 9
 
-![image](assets/computer-networks-028/image-019.jpeg)
 
-![image](assets/computer-networks-028/image-020.jpeg)
+
+
+
+### 国际出口带宽数及增长率
+单位：Mbps
+
+| 年份 | 国际出口带宽 | 增长率 |
+|---|---:|---:|
+| 2014 | 4,118,663 | 20.9% |
+| 2015 | 5,392,116 | 30.9% |
+| 2016 | 6,640,291 | 23.1% |
+| 2017 | 7,320,180 | 10.2% |
+| 2018 | 7,371,738 | 0.7% |
+| 2019 | 8,827,751 | 19.8% |
+| 2020 | 11,511,397 | 30.4% |
+
+
 
 <!-- page: 10 -->
 
@@ -158,11 +246,49 @@ locator_type: page
 
 10
 
-![image](assets/computer-networks-028/image-021.jpeg)
 
-![image](assets/computer-networks-028/image-022.jpeg)
 
-![image](assets/computer-networks-028/image-023.jpeg)
+
+
+### IPv4地址数量
+单位：万个
+
+| 日期 | 地址数量 |
+|---|---:|
+| 2018.6 | 38558 |
+| 2018.12 | 38584 |
+| 2019.6 | 38598 |
+| 2019.12 | 38751 |
+| 2020.6 | 38907 |
+| 2020.12 | 38923 |
+| 2021.6 | 39319 |
+
+来源：CNNIC 中国互联网络发展状况统计调查，2021.6。
+
+
+
+
+
+### 中国IPv4地址数及其增长率
+单位：万个
+
+| 日期 | IPv4地址数 |
+|---|---:|
+| 2009.6 | 20503 |
+| 2009.12 | 23245 |
+| 2010.6 | 25045 |
+| 2010.12 | 27764 |
+| 2011.6 | 33163 |
+| 2011.12 | 33044 |
+| 2012.6 | 33047 |
+| 2012.12 | 33053 |
+| 2013.6 | 33062 |
+| 2013.12 | 33031 |
+| 2014.6 | 33041 |
+
+原图仅显示地址数柱状数据，并未显示单独的增长率数值。
+
+
 
 <!-- page: 11 -->
 
@@ -172,13 +298,63 @@ IPv6地址资源
 
 11
 
-![image](assets/computer-networks-028/image-024.jpeg)
 
-![image](assets/computer-networks-028/image-025.jpeg)
 
-![image](assets/computer-networks-028/image-026.jpeg)
 
-![image](assets/computer-networks-028/image-027.jpeg)
+
+IPv6地址数量（原图标题、单位裁去）
+
+| 年份 | 数量 |
+|---|---:|
+| 2010 | 401 |
+| 2011 | 9398 |
+| 2012 | 12535 |
+| 2013 | 16670 |
+| 2014 | 18797 |
+| 2015 | 20594 |
+| 2016 | 21188 |
+| 2017 | 23430 |
+
+
+
+
+
+### IPv6地址数量
+单位：块/32
+
+| 年份 | 数量 |
+|---|---:|
+| 2011 | 9398 |
+| 2012 | 12535 |
+| 2013 | 16670 |
+| 2014 | 18797 |
+| 2015 | 20594 |
+| 2016 | 21188 |
+| 2017 | 23430 |
+| 2018 | 41079 |
+
+来源：CNNIC 中国互联网络发展状况统计调查，2018.12。
+
+
+
+
+
+### IPv6地址数量
+单位：块/32
+
+| 年份 | 数量 |
+|---|---:|
+| 2014 | 21358 |
+| 2015 | 23207 |
+| 2016 | 23835 |
+| 2017 | 26160 |
+| 2018 | 43985 |
+| 2019 | 50877 |
+| 2020 | 57634 |
+
+来源：CNNIC 中国互联网络发展状况统计调查，2020.12。
+
+
 
 <!-- page: 12 -->
 
@@ -307,7 +483,7 @@ Pop
 
 亚
 
-![image](assets/computer-networks-028/image-028.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -329,9 +505,20 @@ Pop
 
 13
 
-![image](assets/computer-networks-028/image-029.jpeg)
 
-![image](assets/computer-networks-028/image-030.jpeg)
+
+
+
+### 新型基础建设包含的七大领域
+1. 5G基站建设
+2. 特高压
+3. 城际高速铁路和城市轨道交通
+4. 人工智能
+5. 大数据中心
+6. 工业互联网
+7. 新能源汽车充电桩
+
+
 
 <!-- page: 14 -->
 
@@ -355,7 +542,7 @@ Pop
 
 14
 
-![image](assets/computer-networks-028/image-031.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -375,7 +562,7 @@ Pop
 
 15
 
-![image](assets/computer-networks-028/image-032.jpeg)
+
 
 <!-- page: 16 -->
 
@@ -462,7 +649,7 @@ PC
 
 16
 
-![image](assets/computer-networks-028/image-033.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -482,7 +669,7 @@ PC
 
 17
 
-![image](assets/computer-networks-028/image-034.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -504,9 +691,20 @@ PC
 
 18
 
-![image](assets/computer-networks-028/image-035.jpeg)
 
-![image](assets/computer-networks-028/image-036.jpeg)
+
+
+
+### Examples of Networks
+- Communications: Internet; Postal Service; TV/Radio; Pager/Cellular; Credit Verify; LANs/WANs; Telephone.
+- Utilities: Fresh Water; Sewerage; Power Grid.
+- Transportation: Highway System; Air Traffic System; Water Transport.
+- Biological: Neurological; Ecosystems.
+- Social: Family; Friends; Cities.
+
+© Cisco Systems, Inc. 1999
+
+
 
 <!-- page: 19 -->
 
@@ -516,9 +714,9 @@ PC
 
 19
 
-![image](assets/computer-networks-028/image-037.jpeg)
 
-![image](assets/computer-networks-028/image-038.jpeg)
+
+Cloud computing（云计算）：云端连接三个计算机终端。
 
 <!-- page: 20 -->
 
@@ -540,7 +738,7 @@ history-internet
 
 20
 
-![image](assets/computer-networks-028/image-039.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -570,9 +768,9 @@ history-internet
 Open
 Open
 
-![image](assets/computer-networks-028/image-040.jpeg)
 
-![image](assets/computer-networks-028/image-041.jpeg)
+
+
 
 <!-- page: 22 -->
 
@@ -608,9 +806,13 @@ Open
 
 22
 
-![image](assets/computer-networks-028/image-042.jpeg)
 
-![image](assets/computer-networks-028/image-043.jpeg)
+
+![image](../_visuals/a971e74b670e92fa300676c4c48fba5e2c44226563fec828947e18bbbc49f145.jpg)
+
+早期网络节点拓扑图。标注包括 SRI、LBL、MCCLELLAN、UTAH、ILLINOIS、MIT、AMES TIP、AMES IMP、STANFORD、X-PARC、FNWC、RAND、TINKER、UCSB、UCSD、UCLA、SDC、USC、NOAA、GWC、CASE、CCA、BBN、HARVARD、ABERDEEN、NBS、ETAC、ARPA、MITRE、SAAC、BELVOIR、CMU、LINC、RADC；具体节点间连接与拓扑结构见图。
+
+
 
 <!-- page: 23 -->
 
@@ -657,9 +859,13 @@ IXP
 
 23
 
-![image](assets/computer-networks-028/image-044.jpeg)
 
-![image](assets/computer-networks-028/image-045.jpeg)
+
+![image](../_visuals/6ae8c3033710ecd40577d19634b0a17b225232351d10c9eef25e5b163d37d24f.jpg)
+
+互联网结构示意。图中标有 Tier 1 ISP、Backbone、Router、Data center、Peering at IXP、Other ISPs、POP、Fiber (FTTH)、Dialup、DSL、DSL modem、DSLAM、3G mobile phone、Cable、Cable modem、CMTS、Data path。表示终端通过各类接入技术进入 ISP，多个 ISP 与一级骨干 ISP 互联，数据中心接入骨干网络。
+
+
 
 <!-- page: 24 -->
 
@@ -696,7 +902,7 @@ F
 
 24
 
-![image](assets/computer-networks-028/image-046.jpeg)
+
 
 <!-- page: 25 -->
 
@@ -722,7 +928,7 @@ F
 
 25
 
-![image](assets/computer-networks-028/image-047.jpeg)
+
 
 <!-- page: 26 -->
 
@@ -746,7 +952,7 @@ F
 
 26
 
-![image](assets/computer-networks-028/image-048.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -762,11 +968,36 @@ F
 
 27
 
-![image](assets/computer-networks-028/image-049.jpeg)
 
-![image](assets/computer-networks-028/image-050.jpeg)
 
-![image](assets/computer-networks-028/image-051.jpeg)
+
+
+译者序
+
+引言
+
+第一部分　可繁殖网络的兴起和停滞
+- 第一章　盒子的战争
+- 第二章　网络的战争
+- 第三章　网络安全与自我繁殖的两难
+
+第二部分　停滞之后
+- 第四章　自我繁殖系统的模式
+- 第五章　受缚的封闭设备、服务即软件，以及完美的执行
+- 第六章　维基百科的教训
+
+第三部分　解决方案
+- 第七章　阻止互联网的未来：自我繁殖网络的稳固
+- 第八章　对付自我繁殖网络未来的策略
+- 第九章　直面自我繁殖网络的风险：隐私2.0
+
+结语
+
+致谢
+
+
+
+
 
 <!-- page: 28 -->
 
@@ -784,11 +1015,11 @@ F
 
 28
 
-![image](assets/computer-networks-028/image-052.jpeg)
 
-![image](assets/computer-networks-028/image-053.jpeg)
 
-![image](assets/computer-networks-028/image-054.jpeg)
+参考书目：《维多利亚时代的互联网》（THE VICTORIAN INTERNET），副标题“人类第一次大连接”，作者 TOM STANDAGE。英文副题：The Remarkable Story of the Telegraph and the Nineteenth Century’s On-line Pioneers。
+
+
 
 <!-- page: 29 -->
 
@@ -808,7 +1039,7 @@ F
 
 29
 
-![image](assets/computer-networks-028/image-055.jpeg)
+
 
 <!-- page: 30 -->
 
@@ -820,9 +1051,19 @@ F
 
 30
 
-![image](assets/computer-networks-028/image-056.jpeg)
 
-![image](assets/computer-networks-028/image-057.jpeg)
+
+
+
+### Physical Topologies（物理拓扑结构）
+- Bus Topology（总线型）：节点通过支线接入同一条公共总线。
+- Ring Topology（环型）：各节点沿闭环依次连接，每个节点连接环上的两个邻居。
+- Star Topology（星型）：所有外围节点分别连接中央节点。
+- Extended Star Topology（扩展星型）：多个星型子网的中心节点与中央节点连接。
+- Hierarchical Topology（层次型）：节点按照根节点、分支节点、叶节点形成树状层次。
+- Mesh Topology（网状）：节点之间构成多个互联路径；图示为五个节点相互连接。
+
+
 
 <!-- page: 31 -->
 
@@ -850,7 +1091,7 @@ D
 提交
 31
 
-![image](assets/computer-networks-028/image-058.jpeg)
+
 
 <!-- page: 32 -->
 
@@ -864,11 +1105,18 @@ D
 
 32
 
-![image](assets/computer-networks-028/image-059.jpeg)
 
-![image](assets/computer-networks-028/image-060.jpeg)
 
-![image](assets/computer-networks-028/image-061.jpeg)
+协议与服务的区别：两侧各有 Layer k + 1、Layer k、Layer k - 1。纵向双箭头表示相邻层之间的交互，其中 Layer k 向 Layer k + 1 提供服务（Service provided by layer k）。两侧同层 Layer k 之间的水平虚线双向箭头表示 Protocol（协议），即对等实体之间的逻辑通信。
+
+
+
+**Pipe Analogy for Bandwidth**
+- Bandwidth is like pipewidth.
+- Network devices are like pumps, valves, fittings, and taps.
+- Packets are like water.
+
+
 
 <!-- page: 33 -->
 
@@ -878,9 +1126,20 @@ D
 
 33
 
-![image](assets/computer-networks-028/image-062.jpeg)
 
-![image](assets/computer-networks-028/image-063.png)
+
+
+
+**Units of Bandwidth**
+
+|Unit of Bandwidth|Abbrev.|Equivalence|
+|---|---|---|
+|Bits per second|bps|1 bps = fundamental unit of bandwidth|
+|Kilobits per second|kbps|1 kbps = 1,000 bps = 10³ bps|
+|Megabits per second|Mbps|1 Mbps = 1,000,000 bps = 10⁶ bps|
+|Gigabits per second|Gbps|1 Gbps = 1,000,000,000 bps = 10⁹ bps|
+
+
 
 <!-- page: 34 -->
 
@@ -890,9 +1149,22 @@ D
 
 34
 
-![image](assets/computer-networks-028/image-064.jpeg)
 
-![image](assets/computer-networks-028/image-065.jpeg)
+
+
+
+|Exp.|Explicit|Prefix|Exp.|Explicit|Prefix|
+|---|---|---|---|---|---|
+|10⁻³|0.001|milli|10³|1,000|Kilo|
+|10⁻⁶|0.000001|micro|10⁶|1,000,000|Mega|
+|10⁻⁹|0.000000001|nano|10⁹|1,000,000,000|Giga|
+|10⁻¹²|0.000000000001|pico|10¹²|1,000,000,000,000|Tera|
+|10⁻¹⁵|0.000000000000001|femto|10¹⁵|1,000,000,000,000,000|Peta|
+|10⁻¹⁸|0.000000000000000001|atto|10¹⁸|1,000,000,000,000,000,000|Exa|
+|10⁻²¹|0.000000000000000000001|zepto|10²¹|1,000,000,000,000,000,000,000|Zetta|
+|10⁻²⁴|0.000000000000000000000001|yocto|10²⁴|1,000,000,000,000,000,000,000,000|Yotta|
+
+
 
 <!-- page: 35 -->
 
@@ -916,9 +1188,9 @@ D
 
 35
 
-![image](assets/computer-networks-028/image-066.jpeg)
 
-![image](assets/computer-networks-028/image-067.jpeg)
+
+示意图：一条水平基线，上方是长短不一的蓝色脉冲线，下方是反方向、长短不一的黄色脉冲线；沿水平方向的脉冲高度及间隔变化，无刻度或数值标签。
 
 <!-- page: 36 -->
 
@@ -995,7 +1267,7 @@ hd
 
 36
 
-![image](assets/computer-networks-028/image-068.jpeg)
+
 
 <!-- page: 37 -->
 
@@ -1031,7 +1303,7 @@ D
 提交
 37
 
-![image](assets/computer-networks-028/image-069.jpeg)
+
 
 <!-- page: 38 -->
 
@@ -1061,7 +1333,7 @@ D
 
 38
 
-![image](assets/computer-networks-028/image-070.jpeg)
+
 
 <!-- page: 39 -->
 
@@ -1077,7 +1349,7 @@ D
 
 39
 
-![image](assets/computer-networks-028/image-071.jpeg)
+
 
 <!-- page: 40 -->
 
@@ -1117,7 +1389,7 @@ PC2
 
 40
 
-![image](assets/computer-networks-028/image-072.jpeg)
+
 
 <!-- page: 41 -->
 
@@ -1146,7 +1418,7 @@ PC2
 
 41
 
-![image](assets/computer-networks-028/image-073.jpeg)
+
 
 <!-- page: 42 -->
 
@@ -1168,9 +1440,9 @@ PC2
 
 42
 
-![image](assets/computer-networks-028/image-074.jpeg)
 
-![image](assets/computer-networks-028/image-075.jpeg)
+
+两台对讲机之间的通信示意：左方 → 右方为允许时，右方 → 左方不允许；OR，右方 → 左方为允许时，左方 → 右方不允许。二者可以交替进行，不能同时发生。
 
 <!-- page: 43 -->
 
@@ -1212,7 +1484,7 @@ PC2
 
 43
 
-![image](assets/computer-networks-028/image-076.jpeg)
+
 
 <!-- page: 44 -->
 
@@ -1230,9 +1502,9 @@ PC2
 
 44
 
-![image](assets/computer-networks-028/image-077.jpeg)
 
-![image](assets/computer-networks-028/image-078.jpeg)
+
+两种网络拓扑。左图：6 台 Computer 共用同一条 Cable（总线拓扑）；右图：8 台 Computer 沿闭合环路依次连接（环形拓扑）。
 
 <!-- page: 45 -->
 
@@ -1244,9 +1516,9 @@ PC2
 
 45
 
-![image](assets/computer-networks-028/image-079.jpeg)
 
-![image](assets/computer-networks-028/image-080.jpeg)
+
+Antenna 和 Internet 均接入 Head end（前端）；Head end 分成三条线路，每一条经 Junction box（接线盒）接入各自的一根共享干线；每根干线连接 4 户家庭。
 
 <!-- page: 46 -->
 
@@ -1259,9 +1531,20 @@ PC2
 
 46
 
-![image](assets/computer-networks-028/image-081.jpeg)
 
-![image](assets/computer-networks-028/image-082.jpeg)
+
+
+
+Subnet（通信子网）含 6 个 Router（路由器）。将其按图中位置记为左上、左下、中左、中右、右上、右下，内部连接如下：
+- 左上 ↔ 中左
+- 左下 ↔ 中左
+- 中左 ↔ 中右
+- 中右 ↔ 右上
+- 中右 ↔ 右下
+- 左下 ↔ 右下
+左上、左下、右上、右下路由器分别接入四组 LAN；每组 LAN 对应的 Host 数从左上、左下、右上、右下依次为 3、3、4、3。
+
+
 
 <!-- page: 47 -->
 
@@ -1273,9 +1556,9 @@ PC2
 
 47
 
-![image](assets/computer-networks-028/image-083.jpeg)
 
-![image](assets/computer-networks-028/image-084.jpeg)
+
+Sending host / Sending process → Packet → Subnet → Receiving host / Receiving process。子网内 Router 为 A、B、C、D、E：链路 A–B、A–C、B–D、C–D、C–E、D–E；示例数据包路径为 Sending process → A → C → E → Receiving process。Router C makes a choice to forward packets to E and not to D.
 
 <!-- page: 48 -->
 
@@ -1295,7 +1578,7 @@ PC2
 
 48
 
-![image](assets/computer-networks-028/image-085.jpeg)
+
 
 <!-- page: 49 -->
 
@@ -1323,7 +1606,7 @@ PC2
 
 49
 
-![image](assets/computer-networks-028/image-086.jpeg)
+
 
 <!-- page: 50 -->
 
@@ -1343,7 +1626,7 @@ PC2
 
 50
 
-![image](assets/computer-networks-028/image-087.jpeg)
+
 
 <!-- page: 51 -->
 
@@ -1351,6 +1634,6 @@ PC2
 
 51
 
-![image](assets/computer-networks-028/image-088.jpeg)
 
-![image](assets/computer-networks-028/image-089.jpeg)
+
+

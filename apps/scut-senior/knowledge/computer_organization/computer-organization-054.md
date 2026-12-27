@@ -69,11 +69,24 @@ locator_type: none
 1. 用  MREQ  作为2  ：4译码器使能控制端，该信号低电平（有效）时，译码器工作。
 1. CPU的R / W  信 号与SRAM的WE端连接，当R / W = 1时存储器执行读操作， 当R / W = 0时，存储器执行写操作。如图3
 
-![image](assets/computer-organization-054/image-001.png)
+
+
+|地址范围（十六进制）|对象|容量|
+|---|---|---|
+|0000～1FFF|ROM|8K|
+|2000～3FFF|RAM1|8K|
+|4000～5FFF|RAM2|8K|
+|6000～7FFF|未分配（图中空白）|8K|
+
+
 
 **图2**
 
-![image](assets/computer-organization-054/image-002.png)
+![image](../_visuals/f202ac10d7e8a8926e2ea56f0c75b9290c107ebdfae61ad5368fe0be8fee8c54.png)
+
+存储器扩展电路：CPU侧MREQ、地址线A14～A0、R/W；74LS139译码器输入A14、A13，输出Y0～Y3用于片选；ROM及四片8K×4 RAM，RAM每两片并联为8位；各片地址A12～A0，数据总线D7～D0，分高四位D7～D4和低四位D3～D0，片选CS及读写连接见原图。
+
+
 
 **图3**
 
@@ -95,7 +108,17 @@ Ck  =T1/T2＝n×k/[k+(n-1)]                     ⑶
 
 **六、解：**PCI总线结构框图如图4示：
 
-![image](assets/computer-organization-054/image-003.png)
+
+
+PCI多级总线结构：
+
+- HOST总线接两个处理器/cache、主存控制器（再与主存相连）、HOST桥。
+- HOST桥连接HOST总线与下一层PCI总线。
+- 第一层PCI总线接两个PCI设备，并连接一个含主设备、目标设备RAM、目标设备I/O的PCI设备；还接PCI/LAGACY总线桥和PCI/PCI桥。
+- PCI/LAGACY总线桥连接LAGACY总线（ISA、EISA…），其上连接两个LAGACY设备（原图拼写LAGACY）。
+- PCI/PCI桥连接下一层PCI总线，其上连接两个PCI设备。
+
+
 
 **图4**
 
@@ -116,7 +139,18 @@ tC  = 2TM  + TDC  + TS  + TC  + TR
 
 达到中断饱和的时间为：  T =  tA +  tB +  tC      中断极限频率为：f  = 1 / T
 
-![image](assets/computer-organization-054/image-004.png)
+
+
+CPU中断服务流程及时间划分：
+
+- 指令周期：取指令（$T_M$）、执行指令（$T_M$）。
+- 中断周期（硬件）：中断判定，持续 $T_{DC}$。
+- 中断服务程序：
+  1. 保存现场（$T_S$）。
+  2. 设备服务程序（$T_A,T_B,T_C$，依设备而定）。
+  3. 恢复现场（$T_R$）。
+
+
 
 **图5**
 

@@ -12,7 +12,23 @@ locator_type: page
 
 <!-- page: 1 -->
 
-![image](assets/engineering-mathematical-analysis-2-042/image-001.png)
+
+
+# 《工科数学分析（二）》2023—2024学年第二学期期末考试试卷（A）卷
+注意事项：1. 开考前请将密封线内各项信息填写清楚；2. 所有答案请直接答在试卷上；3. 考试形式：闭卷；4. 本试卷共五个大题，满分100分，考试时间120分钟。
+## 一、填空题（共5小题，每小题2分，共10分）
+1. 方程 $y'-\frac yx=x^2$ 的通解为______；
+2. 设 $z=\ln(x^2+y^2),\vec n=(\cos\frac\pi3,\sin\frac\pi3)$。则 $\left.\frac{\partial z}{\partial \vec n}\right|_{(1,1)}=$______；
+3. 设 $\Omega=\{(x,y,z):x^2+y^2+z^2\le1\}$，则 $\iiint_\Omega(x^2+y^2+z^2)\,dV=$______；
+4. 设 $C$ 是从点 $A=(3,2,1)$ 到点 $B=(0,0,0)$ 的直线段，则 $\int_C x^3dx+y^3dy+z^3dz=$______；
+5. 设 $f(x)$ 是以 $2\pi$ 为周期的函数，它在 $[-\pi,\pi)$ 上的表达式是 $f(x)=\begin{cases}x+1,&-\pi\le x<0\\x^2,&0\le x<\pi.\end{cases}$ 若它的 Fourier 级数的和函数是 $S(x)$，则 $S(-\pi)=$______。
+
+## 二、计算题（共4小题，每小题9分，共36分）
+1. 求方程 $y''-y=\sin^2x$ 的通解。
+
+《工科数学分析（二）》试卷 第1页 共6页
+
+
 
 <!-- page: 2 -->
 
@@ -92,7 +108,11 @@ cosሺ𝑥െ𝑦ሻsinሺ𝑥൅
 
 《  工科数学分析（二） 》试卷 第 4 页 共 6 页
 
-![image](assets/engineering-mathematical-analysis-2-042/image-002.jpeg)
+![image](../_visuals/c37fb271415d7fae3fdf969f62b900f7c69f1d5e0cb97d940de2d091fb800119.jpg)
+
+三维坐标轴x、y、z，球面上的有向闭曲线L和法向量n；蓝色虚线表示隐藏部分。
+
+
 
 <!-- page: 5 -->
 

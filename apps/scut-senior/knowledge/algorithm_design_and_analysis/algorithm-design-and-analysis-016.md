@@ -92,7 +92,18 @@ are sorted.
 • If 𝑎𝑖> 𝑏𝑗, then 𝑏𝑗is inverted with every element left in A.
 • Append smaller element to sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-001.png)
+
+
+**count inversions $(a,b)$ with $a\in A$ and $b\in B$**
+
+- 列表 A：$3,\ 7,\ 10,\ a_i,\ 18$（箭头指向当前元素 $a_i$）。
+- 列表 B：$2,\ 11,\ b_j,\ 20,\ 23$（箭头指向当前元素 $b_j$）。
+- A 中已处理元素 3、7、10 及 B 中已处理元素 2、11 显示为灰色。
+- B 中元素 2、11 下分别标出 5、2（已归入逆序计数）。
+
+**merge to form sorted list C**：$2,\ 3,\ 7,\ 10,\ 11$，箭头指向下一个待写入的位置。
+
+
 
 <!-- page: 8 -->
 
@@ -100,7 +111,30 @@ Counting Inversions: Merge-and-Count
 
 How about the running time?
 
-![image](assets/algorithm-design-and-analysis-016/image-002.png)
+
+
+**Merge-and-Count(A,B)**
+
+```text
+Maintain a Current pointer into each list, initialized to
+    point to the front elements
+Maintain a variable Count for the number of inversions,
+    initialized to 0
+While both lists are nonempty:
+    Let a_i and b_j be the elements pointed to by the Current pointer
+    Append the smaller of these two to the output list
+    If b_j is the smaller element then
+        Increment Count by the number of elements remaining in A
+    Endif
+    Advance the Current pointer in the list from which the
+        smaller element was selected.
+EndWhile
+Once one list is empty, append the remainder of the other list
+    to the output
+Return Count and the merged list
+```
+
+
 
 <!-- page: 9 -->
 
@@ -158,7 +192,13 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-003.png)
+
+
+sorted list A：3, 7, 10, 14, 18
+
+sorted list B：2, 11, 16, 20, 23
+
+
 
 <!-- page: 13 -->
 
@@ -168,7 +208,15 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-004.png)
+
+
+sorted list A：[3, 7, 10, 14, 18]（当前指针 3）；sorted list B：[2, 11, 16, 20, 23]（当前指针 2）；sorted list C：[]（写入位置为首位）。
+
+compare minimum entry in each list: copy 2 and add x to inversion count（比较两列表最小元素，复制 2，逆序计数增加 x）。
+
+$x=5$（number of elements remaining in A），inversions = 0（操作前状态）。
+
+
 
 <!-- page: 14 -->
 
@@ -178,7 +226,15 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-005.png)
+
+
+sorted list A 剩余 [3, 7, 10, 14, 18]，指针 3；sorted list B 剩余 [11, 16, 20, 23]，指针 11（2 已取出，贡献 5 个逆序）；sorted list C：[2]。
+
+compare minimum entry in each list: copy 3 and decrement x（复制 3 并使 x 减一）。
+
+操作前：$x=5$，inversions = 5。
+
+
 
 <!-- page: 15 -->
 
@@ -188,7 +244,15 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-006.png)
+
+
+sorted list A 剩余 [7, 10, 14, 18]，指针 7；sorted list B 剩余 [11, 16, 20, 23]，指针 11（2 已取出，贡献 5 个逆序）；sorted list C：[2, 3]。
+
+compare minimum entry in each list: copy 7 and decrement x（复制 7 并使 x 减一）。
+
+操作前：$x=4$，inversions = 5。
+
+
 
 <!-- page: 16 -->
 
@@ -198,7 +262,15 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-007.png)
+
+
+sorted list A 剩余 [10, 14, 18]，指针 10；sorted list B 剩余 [11, 16, 20, 23]，指针 11（2 已取出，贡献 5 个逆序）；sorted list C：[2, 3, 7]。
+
+compare minimum entry in each list: copy 10 and decrement x（复制 10 并使 x 减一）。
+
+操作前：$x=3$，inversions = 5。
+
+
 
 <!-- page: 17 -->
 
@@ -208,7 +280,15 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-008.png)
+
+
+sorted list A 剩余 [14, 18]，指针 14；sorted list B 剩余 [11, 16, 20, 23]，指针 11（2 已取出，贡献 5 个逆序）；sorted list C：[2, 3, 7, 10]。
+
+compare minimum entry in each list: copy 11 and add x to increment count（复制 11，并给计数加 x）。
+
+操作前：$x=2$，inversions = 5。
+
+
 
 <!-- page: 18 -->
 
@@ -218,7 +298,15 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-009.png)
+
+
+sorted list A 剩余 [14, 18]，指针 14；sorted list B 剩余 [16, 20, 23]，指针 16（2、11 已取出，逆序贡献分别为 5、2）；sorted list C：[2, 3, 7, 10, 11]。
+
+compare minimum entry in each list: copy 14 and decrement x（复制 14 并使 x 减一）。
+
+操作前：$x=2$，inversions = 7。
+
+
 
 <!-- page: 19 -->
 
@@ -228,7 +316,15 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-010.png)
+
+
+sorted list A 剩余 [18]，指针 18；sorted list B 剩余 [16, 20, 23]，指针 16（2、11 已取出，逆序贡献分别为 5、2）；sorted list C：[2, 3, 7, 10, 11, 14]。
+
+compare minimum entry in each list: copy 16 and add x to increment count（复制 16，并给计数加 x）。
+
+操作前：$x=1$，inversions = 7。
+
+
 
 <!-- page: 20 -->
 
@@ -238,7 +334,15 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-011.png)
+
+
+sorted list A 剩余 [18]，指针 18；sorted list B 剩余 [20, 23]，指针 20（2、11、16 已取出，逆序贡献分别为 5、2、1）；sorted list C：[2, 3, 7, 10, 11, 14, 16]。
+
+compare minimum entry in each list: copy 18 and decrement x（复制 18 并使 x 减一）。
+
+操作前：$x=1$，inversions = 8。
+
+
 
 <!-- page: 21 -->
 
@@ -248,7 +352,15 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-012.png)
+
+
+sorted list A 已耗尽；sorted list B 剩余 [20, 23]，指针 20（2、11、16 已取出，逆序贡献分别为 5、2、1）；sorted list C：[2, 3, 7, 10, 11, 14, 16, 18]。
+
+list A exhausted: copy 20（A 已耗尽，复制 20）。
+
+$x=0$，inversions = 8。
+
+
 
 <!-- page: 22 -->
 
@@ -258,7 +370,15 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-013.png)
+
+
+sorted list A 已耗尽；sorted list B 剩余 [23]，指针 23（2、11、16、20 已取出，逆序贡献分别为 5、2、1、0）；sorted list C：[2, 3, 7, 10, 11, 14, 16, 18, 20]。
+
+list A exhausted: copy 23（A 已耗尽，复制 23）。
+
+$x=0$，inversions = 8。
+
+
 
 <!-- page: 23 -->
 
@@ -268,7 +388,17 @@ Given two sorted lists A and B,
 • Count number of inversions (a, b) with 𝑎∈𝐴and 𝑏∈𝐵.
 • Merge A and B into sorted list C.
 
-![image](assets/algorithm-design-and-analysis-016/image-014.png)
+
+
+sorted list A：[3, 7, 10, 14, 18] 已耗尽；sorted list B：[2, 11, 16, 20, 23] 已耗尽。B 各元素对应的逆序数贡献依次为 5、2、1、0、0。
+
+sorted list C：[2, 3, 7, 10, 11, 14, 16, 18, 20, 23]。
+
+$x=0$，inversions = 8。
+
+**done: return 8 inversions**（完成，返回 8 个逆序对）。
+
+
 
 <!-- page: 24 -->
 
@@ -289,7 +419,45 @@ compute 𝐶= 𝐴𝐵.
 
 Block Matrix Multiplication
 
-![image](assets/algorithm-design-and-analysis-016/image-015.png)
+
+
+$$
+C=
+\begin{bmatrix}
+152&158&164&170\\
+504&526&548&570\\
+856&894&932&970\\
+1208&1262&1316&1370
+\end{bmatrix}
+=
+\begin{bmatrix}
+0&1&2&3\\
+4&5&6&7\\
+8&9&10&11\\
+12&13&14&15
+\end{bmatrix}
+\times
+\begin{bmatrix}
+16&17&18&19\\
+20&21&22&23\\
+24&25&26&27\\
+28&29&30&31
+\end{bmatrix}
+=A\times B.
+$$
+
+三个矩阵均按 $2\times2$ 子矩阵分块。图中标出 $C_{11}$（结果左上）、$A_{11}$（左矩阵左上）、$A_{12}$（左矩阵右上）、$B_{11}$（右矩阵左上）、$B_{21}$（右矩阵左下）。
+
+$$
+C_{11}=A_{11}\times B_{11}+A_{12}\times B_{21}
+=\begin{bmatrix}0&1\\4&5\end{bmatrix}
+\times\begin{bmatrix}16&17\\20&21\end{bmatrix}
++\begin{bmatrix}2&3\\6&7\end{bmatrix}
+\times\begin{bmatrix}24&25\\28&29\end{bmatrix}
+=\begin{bmatrix}152&158\\504&526\end{bmatrix}.
+$$
+
+
 
 <!-- page: 26 -->
 
@@ -325,7 +493,26 @@ additions.
 4 matrix additions
 Running time. 𝑇𝑛= ？
 
-![image](assets/algorithm-design-and-analysis-016/image-016.png)
+
+
+$$
+C=A\times B
+$$
+$$
+\begin{bmatrix}C_{11}&C_{12}\\C_{21}&C_{22}\end{bmatrix}
+=\begin{bmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{bmatrix}
+\times\begin{bmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{bmatrix}
+$$
+$$
+\begin{aligned}
+C_{11}&=(A_{11}\times B_{11})+(A_{12}\times B_{21})\\
+C_{12}&=(A_{11}\times B_{12})+(A_{12}\times B_{22})\\
+C_{21}&=(A_{21}\times B_{11})+(A_{22}\times B_{21})\\
+C_{22}&=(A_{21}\times B_{12})+(A_{22}\times B_{22})
+\end{aligned}
+$$
+
+
 
 <!-- page: 27 -->
 
@@ -367,7 +554,26 @@ Running time. 𝑇𝑛= 8𝑇
 ⇒
 𝑇𝑛=?
 
-![image](assets/algorithm-design-and-analysis-016/image-017.png)
+
+
+$$
+C=A\times B
+$$
+$$
+\begin{bmatrix}C_{11}&C_{12}\\C_{21}&C_{22}\end{bmatrix}
+=\begin{bmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{bmatrix}
+\times\begin{bmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{bmatrix}
+$$
+$$
+\begin{aligned}
+C_{11}&=(A_{11}\times B_{11})+(A_{12}\times B_{21})\\
+C_{12}&=(A_{11}\times B_{12})+(A_{12}\times B_{22})\\
+C_{21}&=(A_{21}\times B_{11})+(A_{22}\times B_{21})\\
+C_{22}&=(A_{21}\times B_{12})+(A_{22}\times B_{22})
+\end{aligned}
+$$
+
+
 
 <!-- page: 28 -->
 
@@ -409,7 +615,26 @@ Running time. Apply Case 1 of the master theorem.
 ⇒
 𝑇𝑛= Θ 𝑛3
 
-![image](assets/algorithm-design-and-analysis-016/image-018.png)
+
+
+$$
+C=A\times B
+$$
+$$
+\begin{bmatrix}C_{11}&C_{12}\\C_{21}&C_{22}\end{bmatrix}
+=\begin{bmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{bmatrix}
+\times\begin{bmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{bmatrix}
+$$
+$$
+\begin{aligned}
+C_{11}&=(A_{11}\times B_{11})+(A_{12}\times B_{21})\\
+C_{12}&=(A_{11}\times B_{12})+(A_{12}\times B_{22})\\
+C_{21}&=(A_{21}\times B_{11})+(A_{22}\times B_{21})\\
+C_{22}&=(A_{21}\times B_{12})+(A_{22}\times B_{22})
+\end{aligned}
+$$
+
+
 
 <!-- page: 29 -->
 
@@ -418,7 +643,22 @@ Strassen’s Trick
 Key idea. Can multiply two 2-by-2 matrices via 7 scalar
 matrix multiplications (plus 11 additions and 7 subtractions).
 
-![image](assets/algorithm-design-and-analysis-016/image-019.png)
+
+
+scalars（箭头指向 $A_{11}$ 与 $A_{12}$）
+
+$$\begin{bmatrix} C_{11}&C_{12}\\ C_{21}&C_{22}\end{bmatrix}=\begin{bmatrix} A_{11}&A_{12}\\ A_{21}&A_{22}\end{bmatrix}\times\begin{bmatrix} B_{11}&B_{12}\\ B_{21}&B_{22}\end{bmatrix}$$
+
+$$\begin{aligned}C_{11}&=P_5+P_4-P_2+P_6\\C_{12}&=P_1+P_2\\C_{21}&=P_3+P_4\\C_{22}&=P_1+P_5-P_3-P_7\end{aligned}$$
+
+$$\begin{aligned}P_1&\leftarrow A_{11}\times(B_{12}-B_{22})\\P_2&\leftarrow(A_{11}+A_{12})\times B_{22}\\P_3&\leftarrow(A_{21}+A_{22})\times B_{11}\\P_4&\leftarrow A_{22}\times(B_{21}-B_{11})\\P_5&\leftarrow(A_{11}+A_{22})\times(B_{11}+B_{22})\\P_6&\leftarrow(A_{12}-A_{22})\times(B_{21}+B_{22})\\P_7&\leftarrow(A_{11}-A_{21})\times(B_{11}+B_{12})\end{aligned}$$
+
+Pf.
+$$\begin{aligned}C_{12}&=P_1+P_2\\&=A_{11}\times(B_{12}-B_{22})+(A_{11}+A_{12})\times B_{22}\\&=A_{11}\times B_{12}+A_{12}\times B_{22}.\end{aligned}$$
+
+7 scalar multiplications
+
+
 
 <!-- page: 30 -->
 
@@ -434,7 +674,22 @@ Key idea. Can multiply two n-by-n matrices via 7
 2
 multiplications (plus 11 additions and 7 subtractions).
 
-![image](assets/algorithm-design-and-analysis-016/image-020.png)
+
+
+$\tfrac12n$-by-$\tfrac12n$ matrices（箭头指向 $A_{11}$ 与 $A_{12}$）
+
+$$\begin{bmatrix} C_{11}&C_{12}\\ C_{21}&C_{22}\end{bmatrix}=\begin{bmatrix} A_{11}&A_{12}\\ A_{21}&A_{22}\end{bmatrix}\times\begin{bmatrix} B_{11}&B_{12}\\ B_{21}&B_{22}\end{bmatrix}$$
+
+$$\begin{aligned}C_{11}&=P_5+P_4-P_2+P_6\\C_{12}&=P_1+P_2\\C_{21}&=P_3+P_4\\C_{22}&=P_1+P_5-P_3-P_7\end{aligned}$$
+
+$$\begin{aligned}P_1&\leftarrow A_{11}\times(B_{12}-B_{22})\\P_2&\leftarrow(A_{11}+A_{12})\times B_{22}\\P_3&\leftarrow(A_{21}+A_{22})\times B_{11}\\P_4&\leftarrow A_{22}\times(B_{21}-B_{11})\\P_5&\leftarrow(A_{11}+A_{22})\times(B_{11}+B_{22})\\P_6&\leftarrow(A_{12}-A_{22})\times(B_{21}+B_{22})\\P_7&\leftarrow(A_{11}-A_{21})\times(B_{11}+B_{12})\end{aligned}$$
+
+Pf.
+$$\begin{aligned}C_{12}&=P_1+P_2\\&=A_{11}\times(B_{12}-B_{22})+(A_{11}+A_{12})\times B_{22}\\&=A_{11}\times B_{12}+A_{12}\times B_{22}.\end{aligned}$$
+
+7 matrix multiplications (of $\tfrac12n$-by-$\tfrac12n$ matrices)
+
+
 
 <!-- page: 31 -->
 
@@ -535,7 +790,32 @@ Sort an array of n distinct elements is 𝑂(𝑛𝑙𝑜𝑔𝑛).
 
 Pf. Consider BST representation of partitioning elements.
 
-![image](assets/algorithm-design-and-analysis-016/image-021.png)
+
+
+the original array of elements A: $7,6,12,3,11,8,9,1,4,10,2,13,5$（9 为淡红色高亮元素）。
+
+树结构（L/R 表示左/右子节点，空缺表示无子节点）：
+
+| 节点 | L | R |
+|---|---|---|
+| 9 | 3 | 11 |
+| 3 | 1 | 8 |
+| 1 | — | 2 |
+| 8 | 4 | — |
+| 4 | — | 6 |
+| 6 | 5 | 7 |
+| 11 | 10 | 13 |
+| 13 | 12 | — |
+
+叶节点：2, 5, 7, 10, 12。
+
+first partitioning element (chosen uniformly at random): 9
+
+first partitioning element in left subarray: 3
+
+根节点 9 为淡红色高亮。
+
+
 
 <!-- page: 36 -->
 
@@ -548,7 +828,32 @@ Pf. Consider BST representation of partitioning elements.
 • An element is compared with only its ancestors and
 descendants.
 
-![image](assets/algorithm-design-and-analysis-016/image-022.png)
+
+
+树结构（L/R 表示左/右子节点，空缺表示无子节点）：
+
+| 节点 | L | R |
+|---|---|---|
+| 9 | 3 | 11 |
+| 3 | 1 | 8 |
+| 1 | — | 2 |
+| 8 | 4 | — |
+| 4 | — | 6 |
+| 6 | 5 | 7 |
+| 11 | 10 | 13 |
+| 13 | 12 | — |
+
+叶节点：2, 5, 7, 10, 12。
+
+first partitioning element (chosen uniformly at random): 9
+
+first partitioning element in left subarray: 3
+
+节点 3 和 6 为蓝色高亮。
+
+3 and 6 are compared (when 3 is partitioning element)
+
+
 
 <!-- page: 37 -->
 
@@ -561,7 +866,32 @@ Pf. Consider BST representation of partitioning elements.
 • An element is compared with only its ancestors and
 descendants.
 
-![image](assets/algorithm-design-and-analysis-016/image-023.png)
+
+
+树结构（L/R 表示左/右子节点，空缺表示无子节点）：
+
+| 节点 | L | R |
+|---|---|---|
+| 9 | 3 | 11 |
+| 3 | 1 | 8 |
+| 1 | — | 2 |
+| 8 | 4 | — |
+| 4 | — | 6 |
+| 6 | 5 | 7 |
+| 11 | 10 | 13 |
+| 13 | 12 | — |
+
+叶节点：2, 5, 7, 10, 12。
+
+first partitioning element (chosen uniformly at random): 9
+
+first partitioning element in left subarray: 3
+
+节点 3 为淡红色高亮，2 和 8 为蓝色高亮。
+
+2 and 8 are not compared (because 3 partitions them)
+
+
 
 <!-- page: 38 -->
 
@@ -575,7 +905,32 @@ Pf. Consider BST representation of partitioning elements.
 descendants.
 • Pr[𝑎𝑖and 𝑎𝑗are compared] = 2/(j-i+1), where i<j.
 
-![image](assets/algorithm-design-and-analysis-016/image-024.png)
+
+
+树结构（L/R 表示左/右子节点，空缺表示无子节点）：
+
+| 节点 | L | R |
+|---|---|---|
+| 9 | 3 | 11 |
+| 3 | 1 | 8 |
+| 1 | — | 2 |
+| 8 | 4 | — |
+| 4 | — | 6 |
+| 6 | 5 | 7 |
+| 11 | 10 | 13 |
+| 13 | 12 | — |
+
+叶节点：2, 5, 7, 10, 12。
+
+first partitioning element (chosen uniformly at random): 9
+
+first partitioning element in left subarray: 3
+
+节点 2 和 8 为蓝色高亮。
+
+Pr[2 and 8 compared] = 2/7 (compared if either 2 or 8 are chosen as partition before 3, 4, 5, 6 or 7)
+
+
 
 <!-- page: 39 -->
 

@@ -70,7 +70,7 @@ A.    1        B.    2       C.    3      D.  0
 
 3.  设随机变量$X$的分布函数为$F(x)=0.5\Phi(x)+0.5\Phi(\frac{x-4}{2})$，其中$\Phi(x)$为标准正态分布函数，则$EX=$ _______。
 
-4.  设随机变量![image](assets/probability-theory-034/image-057.png)和![image](assets/probability-theory-034/image-058.png)的数学期望分别为![image](assets/probability-theory-034/image-059.png)和2,方差分别为1和4,而相关系数为![image](assets/probability-theory-034/image-060.png),则根据契比雪夫不等式![image](assets/probability-theory-034/image-061.png)         。
+4.  设随机变量$X$和$Y$的数学期望分别为$-2$和2,方差分别为1和4,而相关系数为$-0.5$,则根据契比雪夫不等式$P\{|X+Y|\quad 6\}\le$         。
 
 5. 设随机变量$\xi \sim B(n,p),E(\xi)=3,Var(\xi)=1.2$，则*n*=________。
 
@@ -80,7 +80,7 @@ $$
 Y=\frac{X_1^2+X_2^2+\cdots+X_{10}^2}{2(X_{11}^2+X_{12}^2+\cdots+X_{15}^2)}
 $$
 
-服从的分布是![formula-object](assets/probability-theory-034/image-068.png)(包括分布参数)。
+服从的分布是________(包括分布参数)。
 
 答案： 1.  $\overline{\mu_2}$        2.  **$\frac{1}{9}$**    3.    2      4.    1/12    5.    5  6.    F(10,5)
 
@@ -142,7 +142,15 @@ $$
 \begin{aligned}&p\{30\leq X\leq 50\}=p\left\{\frac{30-np}{\sqrt{np(1-p)}}\leq\frac{X-np}{\sqrt{np(1-p)}}\leq\frac{50-np}{\sqrt{np(1-p)}}\right\}\quad\text{（5分）}\\&=p\left\{-\frac{10}{6}\leq\frac{X-np}{\sqrt{np(1-p)}}\leq\frac{10}{6}\right\}\\&=\Phi(1.67)-\Phi(-1.67)\\&=0.9525\times 2-1=0.905\quad\text{（10分）}\end{aligned}
 $$
 
-![formula-object](assets/probability-theory-034/image-089.png)
+
+
+六.（10分）设 $X_1,X_2,\cdots,X_n$ 是取自双参数指数分布总体的一组样本，密度函数为
+
+$$f(x;\theta,\mu)=\begin{cases}\frac1\theta e^{-\frac{x-\mu}{\theta}}&x>\mu\\0&\text{其它}\end{cases}$$
+
+其中 $\theta,\mu$ 是未知参数，$x_1,x_2,\cdots,x_n$ 是一组样本值，求 $\theta,\mu$ 的最大似然估计量。
+
+
 
 解：
 
@@ -150,29 +158,29 @@ $$
 L(\mu,\theta)=\frac{1}{\theta^n}\exp\left\{-\frac{1}{\theta}\left(\sum_{i=1}^nx_i-n\mu\right)\right\},\quad \mu <\min\{x_1,\cdots,x_n\}
 $$
 
-**七、(12分)** 设随机变量![image](assets/probability-theory-034/image-091.png)和![image](assets/probability-theory-034/image-092.png)的联合分布在以点![image](assets/probability-theory-034/image-093.png)为顶点的三角形区域上服从均匀分布，求随机变量*U*=*X*+*Y*的方差.
+**七、(12分)** 设随机变量$X$和$Y$的联合分布在以点$(0,1),(1,0),(1,1)$为顶点的三角形区域上服从均匀分布，求随机变量*U*=*X*+*Y*的方差.
 
-**解：** 三角形区域为![image](assets/probability-theory-034/image-094.png);随机变量![image](assets/probability-theory-034/image-095.png)和![image](assets/probability-theory-034/image-096.png)的联合密度为
+**解：** 三角形区域为$G=\{(x,y):0\le x\le1,0\le y\le1,x+y\ \ 1\}$（原图 x+y 与 1 之间无可见关系符号）;随机变量$X$和$Y$的联合密度为
 
-![image](assets/probability-theory-034/image-097.png)     （3分）
+$f(x,y)=\begin{cases}2,&\text{当 }(x,y)\in G\\0,&\text{当 }(x,y)\notin G\end{cases}$     （3分）
 
-以![image](assets/probability-theory-034/image-098.png)表示![image](assets/probability-theory-034/image-099.png)的概率密度,则当![image](assets/probability-theory-034/image-100.png)或![image](assets/probability-theory-034/image-101.png)时,  ![image](assets/probability-theory-034/image-102.png);当![image](assets/probability-theory-034/image-103.png)时,有
+以$f_1(x)$表示$X$的概率密度,则当$x\le0$或$x\ \ 1$（原图中间无可见关系符号）时,  $f_1(x)=0$;当$0<x<1$时,有
 
-![image](assets/probability-theory-034/image-104.png)
+$f_1(x)=\int_{-\infty}^{\infty}f(x,y)\,dy=\int_{1-x}^12\,dy=2x$
 
-因此                 ![image](assets/probability-theory-034/image-105.png)   （5分）
+因此                 $EX=\int_0^12x^2\,dx=\frac23,\quad EX^2=\int_0^12x^3\,dx=\frac12$   （5分）
 
-![image](assets/probability-theory-034/image-106.png)   （6分）
+$$DX=EX^2-(EX)^2=\frac12-\frac49=\frac1{18}$$   （6分）
 
-同理可得,  ![image](assets/probability-theory-034/image-107.png).     （8分）
+同理可得,  $$EY=\frac23,DY=\frac1{18}$$.     （8分）
 
-现在求![image](assets/probability-theory-034/image-108.png)和![image](assets/probability-theory-034/image-109.png)的协方差
+现在求$X$和$Y$的协方差
 
-![image](assets/probability-theory-034/image-110.png)    （9分）
+$$EXY=\iint_G2xy\,dxdy=2\int_0^1x\,dx\int_{1-x}^1y\,dy=\frac5{12}$$    （9分）
 
-![image](assets/probability-theory-034/image-111.png)   （10分）
+$$\operatorname{cov}(X,Y)=EXY-EX\cdot EY=\frac5{12}-\frac49=-\frac1{36}$$   （10分）
 
-于是      ![image](assets/probability-theory-034/image-112.png)   （12分）
+于是      $$DU=D(X+Y)=DX+DY+2\operatorname{cov}(X,Y)=\frac1{18}+\frac1{18}-\frac2{36}=\frac1{18}$$   （12分）
 
 **八、（12分）**设随机变量$X,Y$相互独立，且$X$的概率分布为$P\{X=0\}=P\{X=1\}=\frac{1}{2}$，$Y$的概率密度为$f(y)=\begin{cases}2y,&0<y<1,\\0,&\text{其他}.\end{cases}$
 

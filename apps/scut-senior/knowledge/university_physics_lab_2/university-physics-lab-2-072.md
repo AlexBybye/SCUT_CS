@@ -36,49 +36,53 @@ COC--BWHL变温霍尔效应实验平台，COC-BWHL-C变温霍尔效应测试仪�
 
 如图所示，磁场*B*位于Z的正向，与之垂直的半导体薄片上X正向通以工作电流*I**S*，假设载流子为电子（N型半导体材料），它沿着与电流*I**S*相反的X负向运动。
 
-![image](assets/university-physics-lab-2-072/image-001.png)
+![image](../_visuals/110febae9feec850b29c5a28558c7f9be3fa9ae09420e92aedc6bb8cec4ba423.png)
+
+霍尔效应示意：X轴水平向右、Y轴斜向右上、Z轴竖直向上。薄板长L、宽l、厚d，边(a)有正电荷、对边(b)有负电荷；电流 $I_s$ 向右，电子平均漂移速度 $\bar V$ 向左，磁感应强度 B 向上，电子受洛伦兹力 $f_L$ 朝b一侧与电场力 $f_E$ 朝a一侧。a、b之间产生霍尔电压 $V_H$。
+
+
 
 洛伦兹力用矢量式表示为：
 
-![image](assets/university-physics-lab-2-072/image-002.png)（1）
+$$f_L=-e\overline V\times B.$$（1）
 
-式中*e*为电子电量，![image](assets/university-physics-lab-2-072/image-003.png)为电子运动平均速度，*B*为磁感应强度。
+式中*e*为电子电量，$\overline V$为电子运动平均速度，*B*为磁感应强度。
 
 由于洛伦兹力*f**L*的作用，电子即向图中虚线箭头所指的位于Y轴负方向的a侧偏转，并使b侧积累电子，而相对的a侧形成正电荷积累。与此同时运动的电子还受到由于两种积累的异种电荷形成的反向电场力*f**E*的作用。随着电荷积累量的增加，*f**E*增大，当两力大小相等（方向相反）时，*f**L*=  *-f**E*，则电子积累便达到动态平衡。这时在a、b两端面之间建立的电场称为霍尔电场*E**H*，相应的电势差称为霍尔电势*V**H*。
 
 电场作用于电子的力为：
 
-![image](assets/university-physics-lab-2-072/image-004.png)（2）
+$$f_E=-eE_H=-eV_H/l.$$（2）
 
 当达到动态平衡时：
 
-![image](assets/university-physics-lab-2-072/image-005.png)（3）
+$$\overline VB=V_H/l.$$（3）
 
-设霍尔元件宽度为![image](assets/university-physics-lab-2-072/image-006.png)，厚度为*d*，载流子浓度为*n*，则霍尔元件的工作电流为：
+设霍尔元件宽度为$l$，厚度为*d*，载流子浓度为*n*，则霍尔元件的工作电流为：
 
-![image](assets/university-physics-lab-2-072/image-007.png)（4）
+$$I_s=ne\overline Vld.$$（4）
 
 由（3）、（4）两式可得：
 
-![image](assets/university-physics-lab-2-072/image-008.png)（5）
+$$V_H=\frac1{ne}\cdot\frac{I_sB}{d}.$$（5）
 
 即霍尔电压*V*H与*I*S、*B*的乘积成正比，与霍尔元件的厚度*d*成反比。
 
-取霍尔系数![image](assets/university-physics-lab-2-072/image-009.png)，则有：
+取霍尔系数$$R_H=\frac1{ne}.$$，则有：
 
-![image](assets/university-physics-lab-2-072/image-010.png)                                                                （6）
+$$V_H=R_H\cdot\frac{I_sB}{d}.$$                                                                （6）
 
 对于*d*已知的霍尔元件，其霍尔元件灵敏度*K**H*为：
 
-![image](assets/university-physics-lab-2-072/image-011.png)                                                      （7）
+$$K_H=\frac{V_H}{I_sB}=\frac{R_H}{d}=\frac1{ned}.$$                                                      （7）
 
 由于电导率*σ*与载流子浓度*n*以及载流子迁移率*μ*之间关系如下：
 
-![image](assets/university-physics-lab-2-072/image-012.png)                                                                      （8）
+$$\sigma=|ne|\mu.$$                                                                      （8）
 
 故在得到霍尔系数*R**H*后，只需测得其电导率*σ*或电阻率*ρ*，即可求出载流子迁移率*μ*为：
 
-![image](assets/university-physics-lab-2-072/image-013.png)                                                                （9）
+$$\mu=|R_H|\sigma=\frac{|R_H|}{\rho}.$$                                                                （9）
 
 **2.** **用对称测量法消除相关副效应**
 
@@ -87,14 +91,18 @@ COC--BWHL变温霍尔效应实验平台，COC-BWHL-C变温霍尔效应测试仪�
 
 由于制作时，两个霍尔电极不可能绝对对称地焊在霍尔元件两侧（图 2a）、霍尔元件电阻率不均匀、工作电流极的端面接触不良（图 2b）都可能造成C、D两极不处在同一等位面上，此时虽未加磁场，但C、D间存在电势差*V**0*，称为不等位电势，*V*0=*I**S**R**0*，*R**0*是C、D两极间的不等位电阻。由此可见，在*R**0*确定的情况下，*V**0*与*I**S*的大小成正比，且其正负随*I**S*的方向改变而改变。
 
-![image](assets/university-physics-lab-2-072/image-014.jpeg)
+![image](../_visuals/7c72c17db48ed7d7578714f4763a2bfe823641a38d12229ad37102a66f9bb360.jpg)
+
+图(a)(b)：矩形霍尔元件上端电极C、下端电极D，电流 $I_s$ 从左侧引线进入、从右侧引线流出。(a)元件内两条竖直虚线不重合，中心标有相对位置偏差；(b)元件内多条斜弯虚线分布，中心也标有偏差。
+
+
 
 图 2 不等位电势
 1. 爱廷豪森（Eting hausen）效应
 
 当霍尔元件的X方向通以工作电流*I**S*，Z方向加磁场*B*时，由于霍尔元件内的载流子速度服从统计分布，有快有慢。在达到动态平衡时，在磁场的作用下慢速与快速的载流子将在洛伦兹力和霍尔电场的共同作用下，沿Y轴分别向相反的两侧偏转，这些载流子的动能将转化为热能，使两侧的温度不同，因而造成Y方向上两侧出现温差（*ΔT=T**C**–T**D*）。
 
-![image](assets/university-physics-lab-2-072/image-015.jpeg)
+霍尔元件示意：X轴向右、Y轴斜向右上、Z轴向上。电流 I 沿X正向，电子负电荷的漂移速度 v 指向X负向；另两电子速度 v′、v″ 分别偏向左上和左下。后侧C电极积累正电荷，前侧D电极积累负电荷，外接两端测得霍尔电压 $V_H$。
 
 图 3 霍尔元件中电子实际运动情况（图中v΄<v ，v΄΄>v）
 
@@ -128,11 +136,11 @@ COC--BWHL变温霍尔效应实验平台，COC-BWHL-C变温霍尔效应测试仪�
 
 对以上四式作如下运算：
 
-![image](assets/university-physics-lab-2-072/image-016.png)	（10）
+$$\frac14(V_{CD1}-V_{CD2}+V_{CD3}-V_{CD4})=V_H+V_E$$	（10）
 
 可见，除爱廷豪森效应以外的其他副效应产生的电势差会全部消除，因爱廷豪森效应所产生的电势差*V**E*的符号和霍尔电势*V**H*的符号，与*I**S*及*B*的方向关系相同，故无法消除，但在非大电流、非强磁场下，*V**H**>>V**E*，因而*V**E*可以忽略不计，故有：
 
-![image](assets/university-physics-lab-2-072/image-017.png)	（11）
+$$V_H\approx V_H+V_E=\frac14(V_{CD1}-V_{CD2}+V_{CD3}-V_{CD4})$$	（11）
 
 **3.** **霍尔系数随温度的变化的关系式，及半导体的禁带宽度测量方法**
 
@@ -146,13 +154,17 @@ COC--BWHL变温霍尔效应实验平台，COC-BWHL-C变温霍尔效应测试仪�
 
 当半导体处于本征区时，本征激发产生的载流子浓度*n**i*为：
 
-![image](assets/university-physics-lab-2-072/image-018.png)                （12）
+$$n_i=n_n=n_p=(N_cN_v)^{\frac12}\exp\left(-\frac{E_c-E_v}{2k_BT}\right)=K'T^{\frac32}\exp\left(-\frac{E_g}{2k_BT}\right)$$                （12）
 
 式中*n**n*为电子浓度，*n**p*为空穴浓度，*N**C*和*N**V*分别为导带和价带有效能级密度，*E**C*和*E**V*分别为导带底和价带顶的能量，*K’*为常数，*T*为热力学温度，*E**g*为禁带宽度，*k**B*为玻尔兹曼常量。
 
 由于载流子浓度随温度变化，N型和P型半导体中霍尔系数*R**H*和温度*T*的关系大致如图 4所示：
 
-![image](assets/university-physics-lab-2-072/image-019.png)
+![image](../_visuals/a7f55f31feac7ac1416227db4df40d294f3b765d02fcfb4f64b49b412896a085.png)
+
+纵轴 $\ln|R_H|$，横轴 $1/T(\mathrm K)$；P曲线先升至a附近极大，b附近出现剧烈下降，随后再次增大趋平；N曲线逐渐增加到平台。a、b为两条竖虚线标注位置。
+
+
 
 图 4
 
@@ -164,23 +176,23 @@ COC--BWHL变温霍尔效应实验平台，COC-BWHL-C变温霍尔效应测试仪�
 
 对于电子和空穴混合导电的半导体，在只考虑晶格散射及弱磁场的条件下，半导体的霍尔系数为：
 
-![image](assets/university-physics-lab-2-072/image-020.png)                 （13）
+$$R_H=\frac{3\pi}{8e}\cdot\frac{n_p\mu_p^2-n_n\mu_n^2}{(n_p\mu_p+n_n\mu_n)^2}=\frac{3\pi}{8e}\cdot\frac{n_p-n_nb^2}{(n_p+n_nb)^2}$$                 （13）
 
 其中*e*为电子电荷，对于本征导电区的半导体，*n**n**=n**p*，则：
 
-![image](assets/university-physics-lab-2-072/image-021.png)                              （14）
+$$R_H=\frac{3\pi}{8n_ne}\cdot\frac{1-b}{1+b}$$                              （14）
 
 根据公式（12）和（14）则可得：
 
-![image](assets/university-physics-lab-2-072/image-022.png)                         （15）
+$$R_H=AT^{-3/2}\exp\left(\frac{E_g}{2k_BT}\right)$$                         （15）
 
 在高温时，（*T**-3/2*）项对*R**H*的影响远小于exp(*E**g**/2k**B**T*)的影响，取对数可得：
 
-![image](assets/university-physics-lab-2-072/image-023.png)                           （16）
+$$\ln|R_H|=\ln B+\frac{E_g}{2k_BT}$$                           （16）
 
-根据本征区的实验结果，做出![image](assets/university-physics-lab-2-072/image-024.png)的曲线，通过最小二乘拟合得到禁带宽度：
+根据本征区的实验结果，做出$$\ln|R_H|\sim\frac{1}{T}$$的曲线，通过最小二乘拟合得到禁带宽度：
 
-![image](assets/university-physics-lab-2-072/image-025.png)                            （17）
+$$E_g=\frac{2k_B\Delta\ln(|R_H|)}{\Delta(1/T)}$$                            （17）
 
 **四、实验内容**
 
@@ -254,9 +266,9 @@ COC--BWHL变温霍尔效应实验平台，COC-BWHL-C变温霍尔效应测试仪�
 
 根据公式*V**H* *= K**H* *I**S* *B*，由最小二乘法求不同温度下样品的*V**H*-*I**S* *B*图象：
 
-![image](assets/university-physics-lab-2-072/image-026.png)![image](assets/university-physics-lab-2-072/image-027.png)
+25℃：$V_H$ 对 $I_SB$ 的线性拟合 $y=0.1365x+39.889$。原正文对应工作电流 $I_S$=2、2.4、2.8、3.2、3.6、4 mA；霍尔电压 $V_H$=244.89、290.14、333.64、376.06、415.55、452.60 mV。六个测点近似线性增加。30℃：$V_H$ 对 $I_SB$ 的线性拟合 $y=0.1266x+33.073$。原正文对应 $I_S$=2、2.4、2.8、3.2、3.6、4 mA；$V_H$=224.86、266.87、307.14、345.59、383.67、419.13 mV。
 
-![image](assets/university-physics-lab-2-072/image-028.png)![image](assets/university-physics-lab-2-072/image-029.png)
+35℃：$V_H$ 对 $I_SB$ 的线性拟合 $y=0.1169x+30.431$。原正文对应 $I_S$=2、2.4、2.8、3.2、3.6、4 mA；$V_H$=207.43、246.12、283.02、318.87、353.11、386.97 mV。40℃：$V_H$ 对 $I_SB$ 的线性拟合 $y=0.1136x+26.918$。原正文对应 $I_S$=2、2.4、2.8、3.2、3.6、4 mA；$V_H$=191.49、227.43、261.35、294.44、326.52、358.47 mV。
 
 其斜率即为KH，进而由公式${R}_{H}={K}_{H}\cdot d$可得RH：
 
@@ -265,11 +277,11 @@ COC--BWHL变温霍尔效应实验平台，COC-BWHL-C变温霍尔效应测试仪�
 | KH | 0.1365 | 0.1266 | 0.1169 | 0.1136 |
 | RH | 1.71×10-4 | 1.58×10-4 | 1.46×10-4 | 1.42×10-4 |
 
-1. 在取得4组以上不同温度点的霍尔系数RH后，根据公式![image](assets/university-physics-lab-2-072/image-030.png)使用最小二乘法，绘制![image](assets/university-physics-lab-2-072/image-031.png)图象。（相关参数：玻尔兹曼常数：kB=1.3806505×10-23J/K，电子电荷e=1.602176634×10-19C，绝对零度0K=-273.15℃，常温下锑化铟禁带宽度：Eg=0.18eV）
+1. 在取得4组以上不同温度点的霍尔系数RH后，根据公式$$\ln|R_H|=\ln B+\frac{E_g}{2k_BT}$$使用最小二乘法，绘制$$\ln|R_H|\sim\frac{1}{T}$$图象。（相关参数：玻尔兹曼常数：kB=1.3806505×10-23J/K，电子电荷e=1.602176634×10-19C，绝对零度0K=-273.15℃，常温下锑化铟禁带宽度：Eg=0.18eV）
 
-![image](assets/university-physics-lab-2-072/image-032.png)
+$\ln|R_H|$ 对 $1/T$ 的四点线性拟合：$y=1180.2x-12.642$。横轴约0.00318–0.00338，纵轴约−8.90至−8.65。原正文表格：25℃、30℃、35℃、40℃的 $R_H$ 分别为 $1.71\times10^{-4}$、$1.58\times10^{-4}$、$1.46\times10^{-4}$、$1.42\times10^{-4}$。
 
-其斜率为1180.2，由公式![image](assets/university-physics-lab-2-072/image-033.png)可得，半导体的禁带宽度*E*g=0.203eV，与常温下标准值比较，不确定度为12.78%。
+其斜率为1180.2，由公式$$E_g=\frac{2k_B\Delta\ln(|R_H|)}{\Delta(1/T)}$$可得，半导体的禁带宽度*E*g=0.203eV，与常温下标准值比较，不确定度为12.78%。
 
 **五、实验总结**
 
@@ -300,29 +312,37 @@ COC--BWHL变温霍尔效应实验平台，COC-BWHL-C变温霍尔效应测试仪�
 
 **2.三线摆测物体转动惯量**
 
-![image](assets/university-physics-lab-2-072/image-034.png)
+![image](../_visuals/82a2d3a2be5caf4c916ca817c4fab7a5e2c584cd0abbd3fe11f582c47b56033a.png)
 
-上图是三线摆实验装置的示意图。上、下圆盘均处于水平，悬挂在横梁上。三个对称分布的等长悬线将两圆盘相连。上圆盘固定，下圆盘可绕中心轴![image](assets/university-physics-lab-2-072/image-035.png)作扭摆运动。当下盘转动角度很小，且略去空气阻力时，扭摆的运动可近似看作简谐运动。根据能量守恒定律和刚体转动定律均可以导出物体绕中心轴![image](assets/university-physics-lab-2-072/image-036.png)的转动惯量。
+三线摆测转动惯量实验装置示意：悬臂、立杆、摆盘、光电门、底板；上盘固定于悬臂，下摆盘通过悬线悬挂，光电门布置在摆盘旁。
 
-![image](assets/university-physics-lab-2-072/image-037.png)
 
-其中，![image](assets/university-physics-lab-2-072/image-038.png)为下盘的质量；![image](assets/university-physics-lab-2-072/image-039.png)、![image](assets/university-physics-lab-2-072/image-040.png)分别为上下悬点离各自圆盘中心的距离；![image](assets/university-physics-lab-2-072/image-041.png)为平衡时上下盘间的垂直距离；![image](assets/university-physics-lab-2-072/image-042.png)为下盘作简谐运动的周期，![image](assets/university-physics-lab-2-072/image-043.png)为重力加速度。
 
-将质量为![image](assets/university-physics-lab-2-072/image-044.png)的待测物体放在下盘上，并使待测刚体的转轴与![image](assets/university-physics-lab-2-072/image-045.jpeg)轴重合。测出此时三线摆摆动周期![image](assets/university-physics-lab-2-072/image-046.jpeg)和上下圆盘间的垂直距离![image](assets/university-physics-lab-2-072/image-047.jpeg)。同理可求得待测刚体和下圆盘对中心转轴![image](assets/university-physics-lab-2-072/image-048.jpeg)的总转动惯量为:
+上图是三线摆实验装置的示意图。上、下圆盘均处于水平，悬挂在横梁上。三个对称分布的等长悬线将两圆盘相连。上圆盘固定，下圆盘可绕中心轴$OO'$作扭摆运动。当下盘转动角度很小，且略去空气阻力时，扭摆的运动可近似看作简谐运动。根据能量守恒定律和刚体转动定律均可以导出物体绕中心轴$OO'$的转动惯量。
 
-![image](assets/university-physics-lab-2-072/image-049.png)
+$$I_0=\frac{m_0\cdot g\cdot r\cdot R}{4\pi^2\cdot H_0}\cdot T_0^2$$
 
-如不计因重量变化而引起的悬线伸长，即![image](assets/university-physics-lab-2-072/image-050.png)，则待测物体绕中心轴的转动惯量为：
+其中，$m_0$为下盘的质量；$r$、$R$分别为上下悬点离各自圆盘中心的距离；$H_0$为平衡时上下盘间的垂直距离；$T_0$为下盘作简谐运动的周期，$g$为重力加速度。
 
-![image](assets/university-physics-lab-2-072/image-051.png)
+将质量为$m$的待测物体放在下盘上，并使待测刚体的转轴与$OO'$轴重合。测出此时三线摆摆动周期$T_1$和上下圆盘间的垂直距离$H$。同理可求得待测刚体和下圆盘对中心转轴$OO'$的总转动惯量为:
 
-因此，通过长度、质量和时间的测量，便可求出刚体绕![image](assets/university-physics-lab-2-072/image-052.jpeg)轴的转动惯量。
+$$I_1=\frac{(m_0+m)\cdot g\cdot R\cdot r}{4\pi^2\cdot H}\cdot T_1^2$$
+
+如不计因重量变化而引起的悬线伸长，即$$H\approx H_0$$，则待测物体绕中心轴的转动惯量为：
+
+$$I=I_1-I_0=\frac{g\cdot R\cdot r}{4\pi^2\cdot H}\cdot\left[(m+m_0)\cdot T_1^2-m_0\cdot T_0^2\right]$$
+
+因此，通过长度、质量和时间的测量，便可求出刚体绕$OO'$轴的转动惯量。
 
 **四、实验内容**
 
 **1．测量悬盘的转动惯量*****J******0***
 
-**![image](assets/university-physics-lab-2-072/image-053.png)**
+**![image](../_visuals/ccac10d0c7476e4f2aee08f1cfe31f69f19c6d59ee5c669ec196128b84a0907a.png)
+
+三线摆：上盘中心 $O_1$、下盘中心 $O_2$；上盘悬点 $A_1,A_2,A_3$，半径 $r$；下盘悬点 $B_1,B_2,B_3$，半径 $R$；上、下对应悬点由三根等长悬线连接，两中心垂直距离 $H$。
+
+**
 
 m0  = 600g,  H =  67.43cm,  R =  8.05cm,  r =  3.12cm, g=9.8m/s2；
 
@@ -332,7 +352,7 @@ m0  = 600g,  H =  67.43cm,  R =  8.05cm,  r =  3.12cm, g=9.8m/s2；
 
 **2．测量小圆柱体的转动惯量*****J***
 
-![image](assets/university-physics-lab-2-072/image-054.png)
+三线摆负载状态：上盘中心 $O_1$，悬点 $A_1,A_2,A_3$，半径r；下盘悬点 $B_1,B_2,B_3$，半径R；上下盘间距H。与空盘结构一致，在下盘中心转轴处放置竖直圆柱形待测刚体，使其轴线与摆盘中心轴重合。
 
 小圆柱体:  *m*(质量) =  58.5g          2*R**x*(直径) =  3.20cm
 
@@ -343,13 +363,13 @@ m0  = 600g,  H =  67.43cm,  R =  8.05cm,  r =  3.12cm, g=9.8m/s2；
 数据处理：
 1. 计算悬盘的转动惯量J0。
 
-由公式**![image](assets/university-physics-lab-2-072/image-055.png)**及测得数据可得，悬盘的转动惯量J0 =2.625×10-3  kg·m2
+由公式**$$J_0=\frac{m_0gRr}{4\pi^2H}T_0^2$$**及测得数据可得，悬盘的转动惯量J0 =2.625×10-3  kg·m2
 
-2.计算小圆柱体的转动惯量J，将测得值的与理论公式  ![image](assets/university-physics-lab-2-072/image-056.png)计算值相比较，计算不确定度。
+2.计算小圆柱体的转动惯量J，将测得值的与理论公式  $$I=\frac{m}{2}R_x^2$$计算值相比较，计算不确定度。
 
-由公式![image](assets/university-physics-lab-2-072/image-057.png)及测得数据可得，小圆柱体的转动惯量J  =6.673×10-6  kg·m2
+由公式$$J=\frac{(m+m_0)gRr}{4\pi^2H}T^2-J_0$$及测得数据可得，小圆柱体的转动惯量J  =6.673×10-6  kg·m2
 
-由公式![image](assets/university-physics-lab-2-072/image-058.png)得，小圆柱体的转动惯量理论值为I =7.488×10-6  kg·m2
+由公式$$I=\frac{m}{2}R_x^2$$得，小圆柱体的转动惯量理论值为I =7.488×10-6  kg·m2
 
 不确定度为| (J - I) / I | = 10.88%
 

@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-040/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -40,15 +40,23 @@ IPv4回顾（弹幕）
 
 你认为IPv4有什么缺点？
 
-![image](assets/computer-networks-040/image-002.jpeg)
+
 
 <!-- page: 3 -->
 
 IPv6的主要内容
 
-![image](assets/computer-networks-040/image-003.jpeg)
 
-![image](assets/computer-networks-040/image-004.png)
+
+
+
+## IPv6
+- IPv6分组：基本头部+可选扩展头部+数据。
+  - 新增；删除；修改。
+- IPv6地址：表示方法；特殊IPv6地址；分类；子网规划。
+- 过渡技术。
+
+
 
 <!-- page: 4 -->
 
@@ -71,7 +79,7 @@ IPv6的主要改进P354
 
 质量
 
-![image](assets/computer-networks-040/image-005.jpeg)
+
 
 <!-- page: 5 -->
 
@@ -100,15 +108,23 @@ IPv6基本术语
 
 网络
 
-![image](assets/computer-networks-040/image-006.jpeg)
+
 
 <!-- page: 6 -->
 
 IPv6地址
 
-![image](assets/computer-networks-040/image-007.jpeg)
 
-![image](assets/computer-networks-040/image-008.jpeg)
+
+
+
+### IPv6地址
+- 表示方法：冒分十六进制；省略前导“0”；忽略全“0”；只允许单个“::”。
+- 特殊IPv6地址：未指定地址 ::/128；环回地址 ::1/128；兼容地址；映射地址；组播地址 FF00::/8。
+- 分类：单播地址（链路本地、站点本地、全球单播）；组播地址；任播地址。
+- 子网规划。
+
+
 
 <!-- page: 7 -->
 
@@ -132,7 +148,7 @@ IPv6的最显著变化—地址空间
 
 可以说，世界上每一粒沙子都可以分到一个IP地址
 
-![image](assets/computer-networks-040/image-009.jpeg)
+
 
 <!-- page: 8 -->
 
@@ -146,7 +162,7 @@ IPv6地址首选格式：冒分十六进制
 
 8
 
-![image](assets/computer-networks-040/image-010.jpeg)
+
 
 <!-- page: 9 -->
 
@@ -168,7 +184,7 @@ IPv6地址表示（1/3）
 
 2001:410:0:1::45ff
 
-![image](assets/computer-networks-040/image-011.jpeg)
+
 
 <!-- page: 10 -->
 
@@ -197,7 +213,7 @@ D
 
 提交
 
-![image](assets/computer-networks-040/image-012.jpeg)
+
 
 <!-- page: 11 -->
 
@@ -215,7 +231,7 @@ IPv6地址的分类
 
 任播地址（Anycast Address）
 
-![image](assets/computer-networks-040/image-013.jpeg)
+
 
 <!-- page: 12 -->
 
@@ -247,7 +263,7 @@ ccccccug cccccccc cccccccc
 0
 Interface ID
 
-![image](assets/computer-networks-040/image-014.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -267,7 +283,7 @@ Interface ID
 
 也可利用DHCP获得上网所需的IP地址、网关、DNS服务器等
 
-![image](assets/computer-networks-040/image-015.jpeg)
+
 
 <!-- page: 14 -->
 
@@ -295,7 +311,7 @@ FE80::/10
 网点本地地址1111111011
 FEC0::/10
 
-![image](assets/computer-networks-040/image-016.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -329,7 +345,7 @@ Interface ID
 接口ID
 Site
 
-![image](assets/computer-networks-040/image-017.jpeg)
+
 
 <!-- page: 16 -->
 
@@ -353,7 +369,7 @@ Scope:
 
 组播组ID
 
-![image](assets/computer-networks-040/image-018.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -365,7 +381,7 @@ IPv6地址新类型 — 任播（Anycast）
 
 适合于One to One-of-Many的通讯场合
 
-![image](assets/computer-networks-040/image-019.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -373,9 +389,17 @@ IPv6地址新类型 — 任播（Anycast）
 
 18
 
-![image](assets/computer-networks-040/image-020.jpeg)
 
-![image](assets/computer-networks-040/image-021.jpeg)
+
+
+
+IPv6地址作用域和网络拓扑：四台主机分为两对邻节点，每对分别连接一段局域网；左侧局域网经交换机连接内部子网路由器，路由器连接右侧局域网；右侧通过另一台路由器与其他子网相连。
+- 节点本地：单一主机范围。
+- 链路本地：同一链路范围，图中浅蓝椭圆包含左边两台主机、交换机与内部子网路由器的一侧。
+- 站点本地：图中深蓝椭圆的站点范围，包括四台主机与内部子网路由器等。
+- 自小到大标示：局域网段、链路、子网、网络。
+
+
 
 <!-- page: 19 -->
 
@@ -389,9 +413,9 @@ IPv6地址子网规划
 
 19
 
-![image](assets/computer-networks-040/image-022.jpeg)
 
-![image](assets/computer-networks-040/image-023.png)
+
+IPv6全局单播地址结构：全局路由前缀48位（/48），子网ID 16位（到/64），接口ID 64位。子网ID从0000、0001、0002、0003、0004、0005、0006、0007、0008、0009、000A、…、FFFE、FFFF，共65,536个子网。
 
 <!-- page: 20 -->
 
@@ -401,9 +425,25 @@ IPv6地址子网规划
 
 20
 
-![image](assets/computer-networks-040/image-024.jpeg)
 
-![image](assets/computer-networks-040/image-025.png)
+
+
+
+全局路由前缀48位（/48）；子网ID扩展16+4=20位（/68）；接口ID 64−4=60位。
+子网前缀/68示例：
+~~~text
+2001:0DB8:ACAD:0000:0000::/68
+2001:0DB8:ACAD:0000:1000::/68
+2001:0DB8:ACAD:0000:2000::/68
+2001:0DB8:ACAD:0000:3000::/68
+2001:0DB8:ACAD:0000:4000::/68
+…
+2001:0DB8:ACAD:FFFF:E000::/68
+2001:0DB8:ACAD:FFFF:F000::/68
+~~~
+子网ID扩展了1个半字节（4位）。半字节＝4位（1个十六进制数）。
+
+
 
 <!-- page: 21 -->
 
@@ -430,7 +470,7 @@ D
 
 提交
 
-![image](assets/computer-networks-040/image-026.jpeg)
+
 
 <!-- page: 22 -->
 
@@ -442,9 +482,16 @@ IPv6地址的分配情况（截止到2023年4月）
 
 https://www.china-ipv6.cn/#/
 
-![image](assets/computer-networks-040/image-027.jpeg)
 
-![image](assets/computer-networks-040/image-028.jpeg)
+
+
+
+IPv6地址拥有量（原图所示历史数据）：中国内地（不含港澳台）IPv6地址数量64,325块/32，全球排名2。
+|美国|中国|德国|英国|俄罗斯|法国|荷兰|意大利|日本|澳大利亚|
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|19.42%|17.2%|6.28%|6.12%|4.1%|3.98%|3.14%|2.78%|2.72%|2.54%|
+
+
 
 <!-- page: 23 -->
 
@@ -477,7 +524,7 @@ D
 关于
 手机
 
-![image](assets/computer-networks-040/image-029.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -489,9 +536,9 @@ IPv6分组(packet)
 
 三部分：基本头部+扩展头+数据
 
-![image](assets/computer-networks-040/image-030.jpeg)
 
-![image](assets/computer-networks-040/image-031.png)
+
+IPv6 PDU：IPv6 Header（Fixed 40 octets）→ Extension Header ... Extension Header（0 or more）→ Transport-level PDU。原图上方标注maximum 65535 octets（原图标注范围包含整段；按通常IPv6定义，65535字节为有效载荷长度上限，不包括固定40字节首部）。
 
 <!-- page: 25 -->
 
@@ -505,9 +552,19 @@ IPv6基本头（固定头） P355
 
 IPv4的选项字段？
 
-![image](assets/computer-networks-040/image-032.jpeg)
 
-![image](assets/computer-networks-040/image-033.jpeg)
+
+
+
+IPv6固定首部（每行32 bits）
+|行|字段|
+|---|---|
+|1|Version（4位）｜Traffic class（8位）｜Flow label（20位）|
+|2|Payload length（16位）｜Next header（8位）｜Hop limit（8位）|
+|3–6|Source address（16 bytes）|
+|7–10|Destination address（16 bytes）|
+
+
 
 <!-- page: 26 -->
 
@@ -530,11 +587,34 @@ ARP
 0x8100
 802.1Q
 
-![image](assets/computer-networks-040/image-034.jpeg)
 
-![image](assets/computer-networks-040/image-035.png)
 
-![image](assets/computer-networks-040/image-036.png)
+
+
+IPv6基本头部格式（字段按从左到右及从上到下顺序）：
+
+| 32位字段行 | 字段及长度 |
+|---|---|
+| 1 | 版本（4 bit）、业务等级（8 bit）、流标记（20 bit） |
+| 2 | 净荷长度（16 bit）、下一个头（8 bit）、跳数限制（8 bit） |
+| 3–6 | 信源地址（128 bit） |
+| 7–10 | 信宿地址（128 bit） |
+
+
+
+
+
+IPv4报头格式（自上而下）：
+
+1. 版本、报头长、服务类型、数据总长度。
+2. 标识符、标志、分段偏移量。
+3. 生存时间、协议、报头校验和。
+4. 信源地址。
+5. 信宿地址。
+6. 选项、填充。
+7. 数据区（可变长度）。
+
+
 
 <!-- page: 27 -->
 
@@ -564,9 +644,17 @@ ARP
 
 增加的：Flow Label field added
 
-![image](assets/computer-networks-040/image-037.jpeg)
 
-![image](assets/computer-networks-040/image-038.png)
+
+
+
+IPv6分组：基本头部 + 可选扩展头部 + 数据。
+
+- 新增：流标签。
+- 删除：分片、选项、头部长度、总长度。
+- 修改：地址的长度扩展为128位；生命周期更名跳数限制；用户协议扩展为下一个头（星标）；服务类型更名为业务等级。
+
+
 
 <!-- page: 28 -->
 
@@ -582,9 +670,20 @@ IPv6 扩展头 P354
 
 每个可变项都被编码成 (Type, Length, Value) 三元组
 
-![image](assets/computer-networks-040/image-039.jpeg)
 
-![image](assets/computer-networks-040/image-040.jpeg)
+
+
+
+| Extension header | Description |
+|---|---|
+| Hop-by-hop options | Miscellaneous information for routers |
+| Destination options | Additional information for the destination |
+| Routing | Loose list of routers to visit |
+| Fragmentation | Management of datagram fragments |
+| Authentication | Verification of the sender's identity |
+| Encrypted security payload | Information about the encrypted contents |
+
+
 
 <!-- page: 29 -->
 
@@ -619,7 +718,7 @@ Next Header=51
 
 TCP段
 
-![image](assets/computer-networks-040/image-041.jpeg)
+
 
 <!-- page: 30 -->
 
@@ -629,7 +728,7 @@ TCP段
 
 ICMP消息
 
-![image](assets/computer-networks-040/image-042.jpeg)
+
 
 <!-- page: 31 -->
 
@@ -656,7 +755,7 @@ D
 
 提交
 
-![image](assets/computer-networks-040/image-043.jpeg)
+
 
 <!-- page: 32 -->
 
@@ -683,7 +782,7 @@ D
 
 提交
 
-![image](assets/computer-networks-040/image-044.jpeg)
+
 
 <!-- page: 33 -->
 
@@ -701,7 +800,7 @@ IPv4-IPv6过渡技术
 
 IPv4-IPv6网关
 
-![image](assets/computer-networks-040/image-045.jpeg)
+
 
 <!-- page: 34 -->
 
@@ -726,7 +825,7 @@ C
 
 34
 
-![image](assets/computer-networks-040/image-046.jpeg)
+
 
 <!-- page: 35 -->
 
@@ -744,7 +843,7 @@ C
 
 http://ipv6.ustb.edu.cn/
 
-![image](assets/computer-networks-040/image-047.jpeg)
+
 
 <!-- page: 36 -->
 
@@ -752,9 +851,24 @@ C
 
 http://test-ipv6.com/
 
-![image](assets/computer-networks-040/image-048.jpeg)
 
-![image](assets/computer-networks-040/image-049.jpeg)
+
+
+
+### IPv6连接测试（历史截图）
+
+- 您在公网上的IPv4地址是 183.62.57.254（CHINANET-BACKBONE No.31, Jin-rong Street,CN）。
+- 您在公网上的IPv6地址是 2001:250:3000:4000:5d46:515d:b275:77f0（CNGI-CERNET2-AS-AP China Next Generation Internet CERNET2,CN）。
+- Since you have IPv6, we are including a tab that shows how well you can reach other IPv6 sites.
+- It appears that you use a tunnel mechanism for either IPv4 or IPv6.
+- 好消息！您当前位置当前电脑上的浏览器，预计将在IPv6启动之后继续正常运行。
+- 您的浏览器屏蔽了我们的测试地址。我们将尝试替代方案进行测试，但该方案可能无法显示您的IP地址并且有可能会影响我们的信息质量。
+- 您的浏览器屏蔽了 http://[2001:470:1:18::119]:80/ip/?callback=?
+- 您的DNS服务器（通常由您的网络服务商提供）已经可以接入IPv6互联网了。
+
+网络得分：10/10。访问仅支持IPv6的网站时，您的IPv6稳定性得分。
+
+
 
 <!-- page: 37 -->
 
@@ -776,7 +890,7 @@ LTE网络IPv6活跃连接数达到8亿
 
 全部13个互联网骨干直联点IPv6改造
 
-![image](assets/computer-networks-040/image-050.jpeg)
+
 
 <!-- page: 38 -->
 
@@ -792,19 +906,19 @@ LTE网络IPv6活跃连接数达到8亿
 
 进IPv6规模部署专家委员会
 
-![image](assets/computer-networks-040/image-051.jpeg)
 
-![image](assets/computer-networks-040/image-052.jpeg)
 
-![image](assets/computer-networks-040/image-053.jpeg)
+IPv6发展数据导航：发展指标、活跃用户、宽带用户、流量统计、基础资源、云端就绪、网络就绪、终端就绪、网站应用。
+
+IPv6互联网发展监测历史截图：当前网站访问IP地址183.40.241.115。IPv6互联网活跃用户7.585亿，占71.08%。IPv6流量：移动核心网入口IPv6流量占比51.2%；移动核心网出口IPv6流量占比51.04%。
 
 <!-- page: 39 -->
 
 云服务就绪度100%
 
-![image](assets/computer-networks-040/image-054.jpeg)
 
-![image](assets/computer-networks-040/image-055.jpeg)
+
+云服务（纳入平台监测的Top 11云平台的云服务）：截图显示100%。柱状图按图序列出阿里云、腾讯云、华为云、天翼云、金山云、百度云、沃云、移动云、京东云、UCloud、青云。百度云与京东云柱最长；UCloud与沃云柱最短。悬浮提示阿里云：云服务产品总数73个，支持IPv6数量73个，支持IPv6占比100.0%。其余柱未标出精确数值。
 
 <!-- page: 40 -->
 
@@ -816,9 +930,23 @@ LTE网络IPv6活跃连接数达到8亿
 
 网骨干直联点、国际出口等
 
-![image](assets/computer-networks-040/image-056.jpeg)
 
-![image](assets/computer-networks-040/image-057.jpeg)
+
+
+
+骨干直联点（14/14）：100%。地点：北京、上海、广州、沈阳、南京、西安、成都、重庆、武汉、郑州、杭州、贵阳贵安、福州、呼和浩特。
+
+国际出口（5/5）：1310G。
+
+| 运营方 | 城市 | 容量 |
+|---|---|---:|
+| 中国电信 | 上海 | 20G |
+| 中国移动 | 上海 | 1250G |
+| 中国联通 | 上海 | 10G |
+| 中国联通 | 北京 | 10G |
+| 教育网 | 北京 | 20G |
+
+
 
 <!-- page: 41 -->
 
@@ -830,21 +958,60 @@ LTE网络IPv6活跃连接数达到8亿
 
 LTE移动终端
 
-![image](assets/computer-networks-040/image-058.jpeg)
 
-![image](assets/computer-networks-040/image-059.jpeg)
 
-![image](assets/computer-networks-040/image-060.jpeg)
 
-![image](assets/computer-networks-040/image-061.jpeg)
+
+国家IPv6发展监测平台（china-ipv6.cn），终端就绪→家用路由器。并列导航：家用路由器、智能家庭网关、LTE移动终端。
+
+厂商整体IPv6支持率：TP-LINK普联100%（15张绿色型号卡）；小米78%（7张绿色、2张红色型号卡）；华为100%（本图可见6张绿色型号卡）。
+
+[具体型号名称及部分年份无法可靠辨读。]
+
+
+
+
+
+国家IPv6发展监测平台：智能家庭网关。中兴100%（2张绿色型号卡）；华为100%（2张绿色型号卡）；友华100%（下部略截断，可见1张绿色型号卡）。
+
+[具体型号字母数字不能全部可靠辨读。]
+
+
+
+
+
+LTE移动终端的IPv6支持情况（历史截图）。
+
+- 小米：100%；绿色型号包括小米10 Pro、小米10、小米CC9 Pro、小米CC9、小米CC9e、小米9、小米9se、Redmi K30、Redmi 8A、Redmi 8、NOTE 8Pro、NOTE 8、K20 Pro、Redmi 7、Redmi 7A、小米5S、小米6等。
+- 华为：65%；绿色型号包括 Mate30 5G、Mate30 Pro 5G、Mate30、Mate30 Pro、Mate20 X、P20、P20 Pro、Mate20、Mate20 Pro、P30、P30 Pro、Mate40、Mate40 Pro、P40、P40 Pro；红色型号为 nova 6、nova 6 SE、nova 5、nova 5z、nova 5i Pro、nova 5i、nova 4e、nova 4。
+- 苹果：占比数值在原图下方被截断；可见绿色型号 iPhone 11、iPhone 11Pro、iPhone 11ProMAX、iPhone XS MAX、iPhone XS、iPhone XR、iPhone X、iPhone 8Plus、iPhone 8、iPhone 7、iPhone 7Plus、iPhone 6S。
+
+绿色/红色为图中显示状态。
+
+
 
 <!-- page: 42 -->
 
 网站支持率
 
-![image](assets/computer-networks-040/image-062.jpeg)
 
-![image](assets/computer-networks-040/image-063.jpeg)
+
+
+
+### 网站应用IPv6支持率（历史截图）
+
+| 网站类型 | IPv6支持率 |
+|---|---:|
+| 中央部委、省级政府门户网站 | 93.81% |
+| 中央企业门户网站 | 95.15% |
+| 中央重点新闻媒体网站 | 100% |
+| 金融央企门户网站 | 100% |
+| 双一流大学网站 | 97.81% |
+| 工信部下属单位网站 | 78.85% |
+| Top 100互联网网站 | 73.91% |
+| Top 100移动互联网应用 | 99% |
+
+
 
 <!-- page: 43 -->
 
@@ -862,10 +1029,10 @@ LTE网络IPv6活跃连接数达到8亿
 
 我自己：电信接入的可以访问，办公室的可以；有线电视接入的不可以
 
-![image](assets/computer-networks-040/image-064.jpeg)
+
 
 <!-- page: 44 -->
 
 Thanks！
 
-![image](assets/computer-networks-040/image-065.jpeg)
+

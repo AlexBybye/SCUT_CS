@@ -12,16 +12,16 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/mathematical-modeling-040/image-001.jpg)
+华南理工大学（SOUTH CHINA UNIVERSITY OF TECHNOLOGY），1934。
 - 1
 - 数学建模与实验
-![image](assets/mathematical-modeling-040/image-002.png)
-![image](assets/mathematical-modeling-040/image-003.png)
-![image](assets/mathematical-modeling-040/image-004.jpg)
-![image](assets/mathematical-modeling-040/image-005.png)
-![image](assets/mathematical-modeling-040/image-006.jpg)
-![image](assets/mathematical-modeling-040/image-007.png)
-![image](assets/mathematical-modeling-040/image-008.jpg)
+
+
+校园石刻：励学。
+
+
+
+
 - 方程模型
 
 <!-- slide: 2 -->
@@ -86,7 +86,7 @@ locator_type: slide
 <!-- slide: 8 -->
 
 - 模型检验
-![image](assets/mathematical-modeling-040/image-009.png)
+
 - 用近两个世纪的美国人口统计数据（以百万作单位），对模型作检验。
 - 参数估计：
 - r，x0可用已知数据估计
@@ -99,7 +99,7 @@ locator_type: slide
 <!-- slide: 9 -->
 
 - Matlab计算示范
-![image](assets/mathematical-modeling-040/image-010.png)
+
 - 以1790-1900年共计12个数据为例进行拟合：
 - t=[0：11]；       %输入数据
 - x=[3.9 5.3 7.2 9.6 12.9 17.1 23.2 31.4 38.6 50.2 62.9 76];
@@ -113,7 +113,11 @@ locator_type: slide
 
 <!-- slide: 10 -->
 
-![image](assets/mathematical-modeling-040/image-011.png)
+![必要图示](../_visuals/e49ba73a51270cad5ded7fcc99f6e8411782ebbc80e3e0f2c6b96c8267ad2a1b.png)
+
+马尔萨斯模型人口预测。横轴 t/年（1950–2200），纵轴 N/人（×10^11），指数式增长曲线。
+
+
 - 模型预测
 - 假如人口数真能保持以每（ln2/r）年增加一倍，那么人口数将以几何级数的方式增长。例如，到2510年，人口达2×1014个，即使海洋全部变成陆地，每人也只有9.3平方英尺的活动范围，而到2670年，人口达36×1015，只好一个人站在另一人的肩上排成二层了。 故马尔萨斯模型是不完善的。
 - 几何级数的增长
@@ -153,7 +157,7 @@ locator_type: slide
 - 练习：
 - （1）参照中国近20年期间人口数量，求出Logistic模型人口随时间变化的函数关系式，并估计出未来20年人口数量；
 - （2）对计算出来的结果和原始数据进行比较（可通过画图等方式），并予以解释。
-![image](assets/mathematical-modeling-040/image-012.png)
+
 - 模型检验
 - 13
 
@@ -163,16 +167,20 @@ locator_type: slide
 - 用Logistic模型来描述种群增长的规律效果如何呢？1945年克朗皮克（Crombic）做了一个人工饲养小谷虫的实验，数学生物学家高斯（E·F·Gauss）也做了一个原生物草履虫实验，实验结果都和Logistic曲线十分吻合。
 - 大量实验资料表明用Logistic模型来描述种群的增长，效果还是相当不错的。例如，高斯把5只草履虫放进一个盛有0.5cm3营养液的小试管，他发现，开始时草履虫以每天230.9%的速率增长，此后增长速度不断减慢，到第五天达到最大量375个，实验数据与r=2.309，a=0.006157，x(0)=5的Logistic曲线：
 - 几乎完全吻合，见图。
-![image](assets/mathematical-modeling-040/image-013.png)
+![image](../_visuals/193f3dec448fc37a9b06c20ace0224ea2887a21db2f8174bc6b15cc3f1a4baae.png)
+
+S形增长曲线，K=375，N0=5；横轴0–5，纵轴0–400，虚线标示K。
+
+
 - 14
 
 <!-- slide: 15 -->
 
 - Malthus模型和Logistic模型的总结
 - Malthus模型和Logistic模型均为对微分方程所作的模拟近似方程。前一模型假设了种群增长率r为一常数，（r被称为该种群的内禀增长率）。后一模型则假设环境只能供养一定数量的种群，从而引入了一个竞争项。
-![image](assets/mathematical-modeling-040/image-014.png)
+
 - 用模拟近似法建立微分方程来研究实际问题时必须对求得的解进行检验，看其是否与实际情况相符或基本相符。相符性越好则模拟得越好，否则就得找出不相符的主要原因，对模型进行修改。
-![image](assets/mathematical-modeling-040/image-015.png)
+
 - Malthus模型与Logistic模型虽然都是为了研究种群数量的增长情况而建立的，但它们也可用来研究其他实际问题，只要这些实际问题的数学模型有相同的微分方程即可。
 - 15
 
@@ -181,7 +189,7 @@ locator_type: slide
 ## 新产品的推广
 
 - 经济学家和社会学家一直很关心新产品的推销速度问题。怎样建立一个数学模型来描述它，并由此分析出一些有用的结果以指导生产呢？以下是第二次世界大战后日本家电业界建立的电饭煲销售模型。
-![image](assets/mathematical-modeling-040/image-016.gif)
+
 - 设需求量有一个上界，并记此上界为K，记t时刻已销售出的电饭煲数量为x(t)，则尚未使用的人数大致为K－x(t)，于是由统计筹算律：
 - 记比例系数为k，则x(t)满足：
 - 此方程即Logistic模型，解为：
@@ -192,11 +200,19 @@ locator_type: slide
 <!-- slide: 17 -->
 
 - 容易看出，x’(t)>0，即x(t)单调增加。
-![image](assets/mathematical-modeling-040/image-017.png)
-![image](assets/mathematical-modeling-040/image-018.png)
+![image](../_visuals/baf16d25cd8c5c3d0e7925c36bdc587bb6c097835025917be1c6caa566478608.png)
+
+x'(t) 的单峰曲线；横轴0–1，纵轴0–0.03，峰值位于K/2（横坐标0.5）。
+
+
+![image](../_visuals/04fc2b23023a18f6beae5b15bc394ee7d436aa0713bb9c2e885f60ca5a66e85e.png)
+
+x(t) 的S形曲线，横轴0–60，纵轴0–1；虚线在0.5（K/2）和1处。
+
+
 - 由x’’(t0)=0，可以得出             =1，此时，              。
 - 当t<t0时，x’’(t)>0，x’(t)单调增加，而当t>t0时，x’’(t)<0，x’(t)单调减小。实际调查表明，销售曲线与Logistic曲线十分接近，尤其是在销售后期，两者几乎完全吻合。
-![image](assets/mathematical-modeling-040/image-019.png)
+
 - 在销出量小于最大需求量的一半时，销售速度是不断增大的，销出量达到最大需求量的一半时，该产品最为畅销，接着销售速度将开始下降。
 - 所以初期应采取小批量生产并加以广告宣传；从有20%用户到有80%用户这段时期，应该大批量生产；后期则应适时转产，这样做可以取得较高的经济效果。
 - 17
@@ -204,7 +220,7 @@ locator_type: slide
 <!-- slide: 18 -->
 
 - 差分方程建模
-![image](assets/mathematical-modeling-040/image-020.png)
+
 - •处理动态的离散型的问题
 - •处理对象虽然涉及的变量(如时间)是连续的，但是从建模的目的考虑，把连续变量离散化更为合适，将连续变量作离散化处理，从而将连续模型(微分方程)化为离散型(差分方程)问题
 - 18
@@ -213,7 +229,7 @@ locator_type: slide
 
 - 银行复利问题
 - 抵押贷款买房问题
-![image](assets/mathematical-modeling-040/image-021.png)
+
 - 19
 
 <!-- slide: 20 -->

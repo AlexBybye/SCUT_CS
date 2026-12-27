@@ -38,7 +38,24 @@ MAC寻址定位发生在局域网，为什
 
 2
 
-![image](assets/computer-networks-036/image-001.jpeg)
+
+
+## 介质访问子层
+- 介质访问控制（为什么要控制介质访问？）
+  - 确定性MAC（无冲突）
+  - 随机MAC〔旗标〕
+- 以太网
+  - 类型
+  - 拓扑结构〔旗标〕
+  - MAC：CSMA/CD〔星标〕
+  - 编码
+  - 重要技术参数〔星标〕
+  - 以太帧帧结构
+- 二层交换
+  - 原理〔星标〕
+  - 设备
+
+
 
 <!-- page: 3 -->
 
@@ -112,7 +129,20 @@ MAC寻址定位发生在局域网，为什
 6
 4.5 无线局域网
 
-![image](assets/computer-networks-036/image-002.jpeg)
+
+
+| 年份 | 标准 | 工作频段 | 特性/最大速率 |
+|---|---|---|---|
+| 1997 | 802.11 | 2.4G | 2Mbps |
+| 1999 | 802.11b | 2.4G | 11Mbps |
+| 1999 | 801.11a（原图标作801.11a，应为802.11a） | 5G | 54Mbps |
+| 2003 | 802.11g | 2.4G | 54Mbps |
+| 2009（Wi-Fi 4） | 802.11n | 2.4G和5G | 支持MIMO，600Mbps |
+| 2013（Wi-Fi 5） | 802.11ac wave1 | 5G | 1.73G |
+| 2015（Wi-Fi 5） | 802.11ac wave2 | 5G | 支持MU-MIMO，3.47G |
+| 2019（Wi-Fi 6） | 802.11ax | 2.4G和5G | 支持OFDMA、MU-MIMO，9.6G |
+
+
 
 <!-- page: 7 -->
 
@@ -209,9 +239,17 @@ IBSS
 9
 4.5 无线局域网
 
-![image](assets/computer-networks-036/image-003.png)
+协议分层（从上到下）：LLC层 → MAC层 → PLCP层 → PMD层。其中 PLCP层、PMD层合称物理层。
 
-![image](assets/computer-networks-036/image-004.png)
+
+
+网络层数据单元的逐层封装：
+1. `[网络层数据单元]`
+2. `[LLC层头][网络层数据单元]`
+3. `[MAC层头][LLC层头][网络层数据单元][MAC层尾]`
+4. `[PLCP层头][MAC层头][LLC层头][网络层数据单元][MAC层尾]`
+
+
 
 <!-- page: 10 -->
 
@@ -281,7 +319,21 @@ IEEE 802.11物理层
 11
 4.5 无线局域网
 
-![image](assets/computer-networks-036/image-005.png)
+
+
+顶层：逻辑链路控制子层（LLC）。下一层：介质访问控制子层（MAC）。下方各802.11标准及最高速率：
+
+| 标准 | 最高速率 |
+|---|---|
+| 802.11 | 2Mbps |
+| 802.11b | 11Mbps |
+| 802.11a | 54Mbps |
+| 802.11g | 54Mbps |
+| 802.11n | 600Mbps |
+| 802.11ac | 3.47Gbps |
+| 802.11ax | 9.6Mbps（原图如此；与前页9.6G不一致，应为9.6Gbps） |
+
+
 
 <!-- page: 12 -->
 
@@ -457,7 +509,11 @@ IEEE 802.11介质访问控制P242
 4.5 无线局域网
 16
 
-![image](assets/computer-networks-036/image-006.jpeg)
+![image](../_visuals/03771c09a51ae47afb6b1f43e302b89006f6373606547d3876938902f8ed3b1a.jpg)
+
+CSMA/CA站点退避时序：A向D发送数据帧，D向A确认；B、C准备发送，等待信道空闲后同时开始后退。C先结束后退并向D发送帧、D向C确认；B在此期间暂停后退、等待空闲，再完成剩余后退，随后向D发送帧、D向B确认。横轴为时间。
+
+
 
 <!-- page: 17 -->
 
@@ -666,7 +722,25 @@ IEEE 802.11帧格式
 4.5 无线局域网
 20
 
-![image](assets/computer-networks-036/image-007.jpeg)
+
+
+| 字段（顺序） | 位数 |
+|---|---:|
+| 协议版本 | 2 |
+| 帧类型 | 2 |
+| 子类型 | 4 |
+| 去往DS | 1 |
+| 来自DS | 1 |
+| 更多段 | 1 |
+| 重传 | 1 |
+| 电源管理 | 1 |
+| 更多数据 | 1 |
+| 安全保护 | 1 |
+| 顺序 | 1 |
+
+合计16比特。
+
+
 
 <!-- page: 21 -->
 
@@ -817,7 +891,47 @@ SSID等
 
 23
 
-![image](assets/computer-networks-036/image-008.jpeg)
+
+
+```text
+Frame 13063: 265 bytes on wire (2120 bits), 265 bytes captured (2120 bits) on interface 0
+Radiotap Header v0, Length 54
+802.11 radio information
+IEEE 802.11 Beacon frame, Flags: ........
+  Type/Subtype: Beacon frame (0x0008)
+  Frame Control Field: 0x8000
+    Version: 0
+    Type: Management frame (0)
+    Subtype: 8
+  Flags: 0x00
+    DS status: Not leaving DS or network is operating in AD-HOC mode (To DS: 0 From DS: 0) (0x0)
+    More Fragments: This is the last fragment
+    Retry: Frame is not being retransmitted
+    PWR MGT: STA will stay up
+    More Data: No data buffered
+    Protected flag: Data is not protected
+    Order flag: Not strictly ordered
+  Duration: 0 microseconds
+  Receiver address: Broadcast (ff:ff:ff:ff:ff:ff)
+  Destination address: Broadcast (ff:ff:ff:ff:ff:ff)
+  Transmitter address: HuaweiTe_1e:8c:70 (d4:94:e8:1e:8c:70)
+  Source address: HuaweiTe_1e:8c:70 (d4:94:e8:1e:8c:70)
+  BSS Id: HuaweiTe_1e:8c:70 (d4:94:e8:1e:8c:70)
+  Fragment number: 0
+  Sequence number: 981
+IEEE 802.11 wireless LAN
+  Fixed parameters (12 bytes)
+    Timestamp: 0x0000012dfa87e03b
+    Beacon Interval: 0.102400 [Seconds]
+    Capabilities Information: 0x1501
+  Tagged parameters (175 bytes)
+    Tag: SSID parameter set: NKU_WLAN
+    Tag: Supported Rates 12(B), 18, 24(B), 36(B), 48, 54, [Mbit/sec]
+    Tag: DS Parameter set: Current Channel: 60
+    Tag: Traffic Indication Map (TIM): DTIM 0 of 0 bitmap
+```
+
+
 
 <!-- page: 24 -->
 
@@ -938,7 +1052,11 @@ QoS无数据帧（QoS Null）
 引自：XXXXX（如果需要）
 26
 
-![image](assets/computer-networks-036/image-009.jpeg)
+![image](../_visuals/331bc50d884b2b92d96d00c82edc85325574394899ba72e75f56249c22a72b5a.jpg)
+
+网络拓扑局部：交换机S连接DHCP服务器（192.168.0.2/25，00-11-11-11-11-B1）与AP（00-11-11-11-11-C1）。H4：192.168.0.3/25，00-11-11-11-11-D1；H5：192.168.0.4/25，00-11-11-11-11-E1；还可见 H3 但其地址在裁切范围之外，以及左上方被裁去的地址末尾 11-11-11-A1。
+
+
 
 <!-- page: 27 -->
 
@@ -1229,7 +1347,19 @@ AP2
 4.5 无线局域网
 36
 
-![image](assets/computer-networks-036/image-010.jpeg)
+
+
+TIM位图示意，宽8位，行数1～251。图中三行示例：
+```text
+1 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 1
+```
+原图标出 STA0 对应第一行第1列的1，STA4 对应第一行第5列的0，STA24 指向第三行末尾的1（按图原标识）。
+- 0: No data buffered
+- 1: date buffered（原图如此，意为 data buffered）
+
+
 
 <!-- page: 37 -->
 
@@ -1248,7 +1378,11 @@ Wi-Fi 6 核心技术概览
 
 37
 
-![image](assets/computer-networks-036/image-011.jpeg)
+![image](../_visuals/392344e93a3cf97e2c44d846e365df1d781275e8ce67f19ace9bece94a59391c.jpg)
+
+802.11n、802.11ac、802.11ax 应用能力对比。纵轴速率可见 5～10Mbps 和10～70Mbps，横轴接入量可见50～100、200～400。应用包括邮件、上网、微信、视频、视频监控、无线办公、电话、移动教学、物联网终端、视频会议、3D诊断、4K视频、VR/AR、互动游戏。802.11ax 覆盖的速率与接入量范围最大。
+
+
 
 <!-- page: 38 -->
 
@@ -1390,7 +1524,7 @@ Wi-Fi 6 核心技术概览
 
 42
 
-![image](assets/computer-networks-036/image-012.png)
+SU-MIMO 与 MU-MIMO 对比：纵轴为4×4 AP的容量，横轴为时间。SU-MIMO：3个单流用户，按时间依次服务，总容量350 Mbps，每个用户获得约117 Mbps。MU-MIMO：一个MU组，包含3个单流用户，在同一时间并行服务，容量910 Mbps，每个用户获得约303 Mbps。
 
 <!-- page: 43 -->
 
@@ -1411,9 +1545,9 @@ Wi-Fi 6 核心技术概览
 
 43
 
-![image](assets/computer-networks-036/image-013.jpeg)
+802.11ax：1024-QAM，32×32的规则星座点阵，共1024个点，沿横纵轴对称。
 
-![image](assets/computer-networks-036/image-014.jpeg)
+802.11ac：256-QAM，16×16的规则星座点阵，共256个点，沿横纵轴对称。
 
 <!-- page: 44 -->
 
@@ -1517,7 +1651,17 @@ TWT：Target Wakeup Time
 引自：XXXXX（如果需要）
 47
 
-![image](assets/computer-networks-036/image-015.jpeg)
+
+
+### 5G M-MIMO，持续领先
+- 1st Gen：128阵子。
+- 1st Gen → 2nd Gen：+20%体验提升，+1.7dB覆盖增益。
+- 2nd Gen：192阵子。
+- 2nd Gen → 3rd Gen：+30%体验提升，+3dB覆盖增益，-30%能耗节约。
+- 3rd Gen：384阵子，+算法 AHR Turbo。
+图下文字：友商 — Continuous lead — 华为。（厂商宣传图所列指标）
+
+
 
 <!-- page: 48 -->
 

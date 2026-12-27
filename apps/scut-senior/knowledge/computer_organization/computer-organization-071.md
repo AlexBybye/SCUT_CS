@@ -91,7 +91,11 @@ X
 1. 是“见1就翻制”（NRZ1）。
 - 解：1)
 
-![formula-object](assets/computer-organization-071/image-001.png)
+![必要图示](../_visuals/a997d1ff8dad4419052cd2da7c5235b9412b64a867bc5a5139af4baee4a09af8.png)
+
+8个处理机（编号0～7）通过K0、K1、K2三个交换级（第0级、第1级、第2级）与右侧8个处理机（0～7）互连。各级4个双端口节点，具体交叉与直连依图。
+
+
 
 2）输入4号处理机与输出2号处理机相连
 

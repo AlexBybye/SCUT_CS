@@ -53,7 +53,13 @@ testing is complete.
 
 3
 
-![image](assets/software-testing-011/image-001.jpeg)
+
+
+SOFTWARE REQUIREMENTS → ANALYSIS → PROGRAM DESIGN → CODING → TESTING → OPERATIONS.
+
+Figure 2. Implementation steps to develop a large computer program for delivery to a customer.
+
+
 
 <!-- page: 4 -->
 
@@ -63,9 +69,14 @@ The caption immediately below that figure, in the original paper,  is:
 
 4
 
-![image](assets/software-testing-011/image-002.jpeg)
+I believe in this concept, but the implementation described above is risky and invites failure. The problem is illustrated in Figure 4. The testing phase which occurs at the end of the development cycle is the first event for which timing, storage, input/output transfers, etc., are experienced as distinguished from analyzed. These phenomena are not precisely analyzable. They are not the solutions to the standard partial differential equations of mathematical physics for instance. Yet if these phenomena fail to satisfy the various external constraints, then invariably a major redesign is required. A simple octal patch or redo of some isolated code will not fix these kinds of difficulties. The required design changes are likely to be so disruptive that the software requirements upon which the design is based and which provides the rationale for everything are violated. Either the requirements must be modified, or a substantial change in the design is required. In effect the development process has returned to the origin and one can expect up to a 100-percent overrun in schedule and/or costs.
 
-![image](assets/software-testing-011/image-003.jpeg)
+
+
+## Key Sentence
+I believe in this concept, but the implementation described above is risky and invites failure.
+
+
 
 <!-- page: 5 -->
 
@@ -127,7 +138,18 @@ reviewing the progress.
 
 7
 
-![image](assets/software-testing-011/image-004.jpeg)
+![image](../_visuals/c6f01395187463cc36d8d9959dd29c0243cc7c5515c75cd618531b7b41368b35.jpg)
+
+Spiral model.
+- Cumulative Cost; Progress (arrow).
+- 1 Determine Objectives; 2 Identify Risks; 3 Development and Test; 4 Plan the Next Iteration.
+- Review (left horizontal axis); Release (lower vertical axis).
+- Plan-side labels: Requirements plan, Concept of operation, Development plan, Test plan.
+- Risk-side labels: Prototype 1, Prototype 2, Operational prototype.
+- Development and test labels: Concept of requirements, Requirements, Draft, Detailed design, Code, Integration, Test, Implementation, Verification & Validation (twice, in successive cycles).
+The spiral proceeds outwards through successive iterations. Right-side solid black and blue regions have no visible text; the readable model is wholly in the left region.
+
+
 
 <!-- page: 8 -->
 
@@ -183,7 +205,12 @@ phase is completed
 
 9
 
-![image](assets/software-testing-011/image-005.jpeg)
+
+
+V model:
+Requirements Gathering ↓ Analysis ↓ Design ↓ Specification ↓ Code ↑ Unit Testing ↑ Integration Testing ↑ System Testing ↑ Acceptance Testing.
+
+
 
 <!-- page: 10 -->
 
@@ -201,7 +228,19 @@ V Model
 
 10
 
-![image](assets/software-testing-011/image-006.jpeg)
+
+
+V model with test basis:
+|Development phase|Document|Corresponding test|
+|---|---|---|
+|Requirements Gathering|URS|Acceptance Testing|
+|Analysis|SS|System Testing|
+|Design|SDS|Integration Testing|
+|Specification|DDS|Unit Testing|
+
+Development arrow descends to Code; testing arrow ascends from Code.
+
+
 
 <!-- page: 11 -->
 
@@ -261,7 +300,16 @@ evaluation of test cases.
 
 12
 
-![image](assets/software-testing-011/image-007.jpeg)
+
+
+## The W model
+Development (gray W):
+Write Requirements → Specify System → Design System → Write Code → Build Software → Build System → Install System.
+Testing (red W):
+Test the Requirements → Test the Specifications → Test the Design → Unit Test → Integration Test → System Test → Acceptance Test.
+The two W sequences overlap, linking early test design/requirements testing and later software verification.
+
+
 
 <!-- page: 13 -->
 
@@ -363,7 +411,21 @@ difficult to maintain as it grows in size.
 
 17
 
-![image](assets/software-testing-011/image-008.jpeg)
+
+
+Phase1, Phase2, Etc.
+
+| Stage | Phase1 | Phase2 |
+|---|---:|---:|
+| Requirements | 1 | 6 |
+| Design | 2 | 7 |
+| Code | 3 | 8 |
+| Test | 4 | 9 |
+| Release | 5 | 10 |
+
+Each phase proceeds Requirements → Design → Code → Test → Release; successive phases overlap along the stage timeline.
+
+
 
 <!-- page: 18 -->
 
@@ -426,7 +488,18 @@ requirements
 
 19
 
-![image](assets/software-testing-011/image-009.jpeg)
+
+
+**Extreme Programming -Value**
+
+Three nested rings (clockwise):
+- Outer ring (orange): Whole Team; Planning Game; Small Releases; Customer Tests.
+- Middle ring (green): Collective Ownership; Coding Standard; Sustainable Pace; Continuous Integration.
+- Inner ring (blue): Test-Driven-Development; Refactoring; Simple Design; Pair Programming.
+
+左侧原页文字列举 Communication、Simplicity、Feedback、Courage 的具体实践，原MD正文已有全文。
+
+
 
 <!-- page: 20 -->
 
@@ -434,7 +507,17 @@ Extreme Programming - Process
 
 20
 
-![image](assets/software-testing-011/image-010.jpeg)
+
+
+# Extreme Programming (XP)
+
+Phases: Exploration → Iteration Planning → Iteration → Customer Approval → Small Releases.
+- Exploration: Stories; Architectural Spikes → (System Metaphor) Spikes.
+- Iteration Planning: Stories; iterative Estimates ↔ Spikes.
+- Iteration: Pair Programming (Development, Testing) → via Continuous Integration → Collective Codebase → Test → Pair Programming.
+- Pair Programming → Acceptance Tests; Customer Approval → Acceptance Tests; Acceptance Tests → Release (Small Releases).
+
+
 
 <!-- page: 21 -->
 
@@ -442,7 +525,19 @@ Extreme Programming - Process
 
 21
 
-![image](assets/software-testing-011/image-011.jpeg)
+
+
+Nested XP planning and development cycles:
+- RELEASE PLAN → (months) ITERATION PLAN
+- ITERATION PLAN → (weeks) ACCEPTANCE TEST
+- ACCEPTANCE TEST → (days) STAND UP MEETING
+- STAND UP MEETING → (one day) PAIR NEGOTIATION
+- PAIR NEGOTIATION → (hours) UNIT TEST
+- UNIT TEST → (minutes) PAIR PROGRAMMING
+- PAIR PROGRAMMING → (seconds) CODE.
+Arcs return from the code end back toward the corresponding plan, test, meeting and negotiation levels.
+
+
 
 <!-- page: 22 -->
 
@@ -469,7 +564,28 @@ the sequence of user actions?
 
 22
 
-![image](assets/software-testing-011/image-012.jpeg)
+
+
+**STORY CARD NO: 16** | Project Name E-Commerce | Estimation: 4 Hours
+Story Name: User Registration
+Date: 16/08/2007 1:30 PM
+
+**STORY:** User needs to register with unique username and password before purchasing anything from the online store
+
+**Acceptance Test:**
+1. User Id must be unique
+2. Try to register with duplicate user id and Password
+3. Try to register user name only
+4. Try to register with password only
+5. Forget Password Link
+
+**Note:** User Can View or Visit store as a Visitor but needs to register before purchasing anything
+
+Risk: Low
+
+Points to be Consider: There isn't any non-functional requirement at this stage
+
+
 
 <!-- page: 23 -->
 
@@ -610,4 +726,18 @@ Two styles of testing
 
 24
 
-![image](assets/software-testing-011/image-013.jpeg)
+
+
+**Traditional Testing (Waterfall, etc.)**
+- Verification phase after construction
+- Assumes a clear specification exists ahead of time
+- Assumes developers and testers interpret the spec the same way...
+
+**Agile Testing**
+- Testing throughout development
+- Developers and testers collaborate
+- Development and testing iterate together, rapidly
+- Assumes course-corrections will be required frequently
+- Emphasizes feedback and adaptability
+
+

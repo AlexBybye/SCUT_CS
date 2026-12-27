@@ -58,7 +58,11 @@ locator_type: slide
 
 ## 难点分析
 
-![image](assets/university-physics-lab-2-047/image-001.jpg)
+![image](../_visuals/cb3c826e30ca7210bee0623f4584aea2bf8a3dbc377e6dfe8ee584503c75149a.jpg)
+
+磁滞回线测量连接：左侧信号源连至环形磁芯初级线圈，初级串联可调电阻 $R_1$ 并接地；次级接 $R_2$、$C$ 积分支路；示波器连接相应电压及公共地。
+
+
 - R的影响
   - 改变电阻R1，R2观察图形的变化。
 - f的影响
@@ -100,7 +104,11 @@ locator_type: slide
 - 从“幻灯片放映”菜单中选择“动作设置”
 - 单击“对象动作”，并选择“编辑”
 - 单击“确定”
-![image](assets/university-physics-lab-2-047/image-002.png)
+![image](../_visuals/1511d917ac541e5517b0dcb1260d7594748dccd385e401adf7c017b918e10593.png)
+
+示波器蓝色坐标网格上显示一条倾斜细长闭合磁滞回线，左下至右上，右端可见窄回环。
+
+
 
 <!-- slide: 6 -->
 
@@ -143,8 +151,16 @@ locator_type: slide
 - 从“幻灯片放映”菜单中选择“动作设置”
 - 单击“对象动作”，并选择“编辑”
 - 单击“确定”
-![image](assets/university-physics-lab-2-047/image-003.jpg)
-![image](assets/university-physics-lab-2-047/image-004.png)
+![image](../_visuals/d3e2ea8e7cfaeb501b05e05b1abc863501eb91d1d1d809d4d80532dc0aabe80f.jpg)
+
+FB310型动态磁滞回线实验仪。显示49.90 Hz；样品1、样品2；信号源输出、信号源波形、幅度调节、频率调节、磁化信号输入；$R_1$倍率×1Ω、×0.1Ω；$R_2$倍率×10KΩ、×1KΩ；$C=1\mu F$；X输入、Y输入；杭州富阳精科仪器有限公司。
+
+
+![image](../_visuals/39e0ff819e5a3bda26243826e6902d1954be79a01f4b41aef5728107e9b7d5b3.png)
+
+SS-7802A 20MHz 示波器。可见磁滞回线部分及控制面板：FUNCTION、TRIG LEVEL、POSITION、CURSORS、HOLD OFF、SWEEP MODE、HORIZ DISPLAY、TIME/DIV、CH1、CH2、VOLTS/DIV、DC AC/GND、EXT TRIG 等。
+
+
 - 调R1
 - 调R2
 - 调输出电压
@@ -154,8 +170,16 @@ locator_type: slide
 
 <!-- slide: 8 -->
 
-![image](assets/university-physics-lab-2-047/image-005.jpg)
-![image](assets/university-physics-lab-2-047/image-006.jpg)
+![必要图示](../_visuals/2675d1d539b842a09d05af54cfb1de323eb8c9ff0db71aa8f0fcde6b9332fc96.png)
+
+IWATSU示波器：A，EXT −DC 498mV?；f:Y-C1；ΔV1=1.37V，ΔV2=27.4mV，f=0.0000Hz；1: 1V，2:20mV。蓝底网格中亮绿色回线窄长、倾斜，局部强光过曝。
+
+
+![必要图示](../_visuals/a4778f53ae37a701baca44a5984596b1d665c1d363127867644f1746525c2af2.png)
+
+IWATSU示波器：A，CH1 +AC 5.000V?，f:Y-C2；ΔV2=11.60mV；1:500mV，2:5mV；f=0.0000Hz。回线左下到右上，右上及下侧形成粗亮散光区域。
+
+
 - 调亮度，聚焦
 - 线路接触不良
 
@@ -178,7 +202,16 @@ locator_type: slide
 
 ## 起始磁化曲线
 
-![image](assets/university-physics-lab-2-047/image-007.png)
+
+
+式中，$r$为环的平均半径，$n$为螺绕环单位长度的匝数。若改变环中的电流$I$，依次测出铁磁质中相应的$H$值和$B$值，并由$\mu=\dfrac BH$计算出铁磁质相应的磁导率，就可以画出如图21-6所示的$H-B$关系曲线和图21-7所示的$\mu-H$关系曲线。
+- 图21-5 密绕螺绕环内的磁场。图像上端截断，环形绕组及电流$I$方向可见。
+- 图21-6 起始磁化曲线：横轴H、纵轴B、原点O，曲线从原点起先缓慢、继而快速上升，最后趋于饱和$B_s$，终点a。
+- 图21-7 $\mu-H$曲线：横轴H、纵轴μ；H=0时为初始磁导率$\mu_i$，随后迅速升到最大磁导率$\mu_m$，再随H增大非线性下降并逐渐平缓。
+由图21-6知，若从铁磁质完全没有磁化开始，逐渐增加H，当H较小时，B随H线性地增大；当H稍大一点时，B将随H非线性地增大；当H达到某一值后，B将不再随H的增大而增大，这时铁磁质达到了一种磁饱和状态，相应的饱和值$B_s$和$M_s$分别称为饱和磁感应强度（Saturation Magnetic Induction）和饱和磁化强度（Saturation…）（原图末行被截断）。
+手写可辨：B=μH，磁导率。
+
+
 - B =μH
 - 铁磁材料在外加磁场中被磁化，外加磁场强度H与铁磁材料内部的磁感应强度B的关系为B =μH，其中磁导率μ不是常量。
 - 正顶点、
@@ -231,7 +264,7 @@ locator_type: slide
 - ⑤铁磁材料在磁化一周期内所损耗
 - 的能量（也称损耗）的大小就等于磁滞回线所包围的面积的大小；
 - ⑥在测样品的磁滞回线前，必须对样品先进行退磁处理。
-![image](assets/university-physics-lab-2-047/image-008.png)
+磁滞回线：纵轴B、横轴H、原点O。绿色闭合曲线按箭头a→b→c→d→e→f→a：a位于第一象限右上饱和端，b为H=0时正向剩磁，c为B=0时负向矫顽力，d为第三象限左下饱和端，e为H=0时负向剩磁，f为B=0时正向矫顽力。
 
 <!-- slide: 13 -->
 
@@ -258,7 +291,7 @@ locator_type: slide
 - 硬磁与软磁材料的磁滞曲线
 - B
 - H
-![image](assets/university-physics-lab-2-047/image-009.png)
+绿色磁滞回线轮廓，整体沿左下—右上方向，两个S形分支在顶点和底点闭合；无轴、无数据标签。
 - B
 - H
 
@@ -276,15 +309,23 @@ locator_type: slide
 
 ## 磁滞实验仪
 
-![image](assets/university-physics-lab-2-047/image-010.jpg)
+![必要图示](../_visuals/585abc80332cbde1fba6a5714cab04233b1b97aab737c3c834453e9439c78cbd.png)
+
+FB310型动态磁滞回线实验仪，顶部频率显示Hz；信号源输出、幅度调节、频率调节；样品2（红线圈）、样品1（绿色线圈）、磁化信号输入；R₁调节×1Ω、×0.1Ω，R₂调节，X轴和Y轴输出接口U₁、U₂；电容C=1μF。面板有红蓝实物跳线，右下信号线接出。照片日期09/02/2006。
+
+
 - 振幅调节（输出电压）
 - 频率调节
 - 频率显示
 
 <!-- slide: 17 -->
 
-![image](assets/university-physics-lab-2-047/image-011.jpg)
-![image](assets/university-physics-lab-2-047/image-012.jpg)
+![必要图示](../_visuals/e80ac83fe7a4b3d12e040a1e7fa1b5853d17a3eede8a4da2cb89b1b55c818bf4.png)
+
+IWATSU示波器：A，LINE −HF-R 100%；1:200mV，2:100mV，f=0.0000Hz。屏幕曲线为由左下到右上的斜椭圆形闭合回线，光迹较细而清晰。
+
+
+示波器屏幕有蓝色网格和室内灯具反光，未见可辨的回线，用作亮度/聚焦设置异常的示例。
 - 亮度
 - 聚焦
 - 示波器
@@ -295,15 +336,33 @@ locator_type: slide
 
 <!-- slide: 18 -->
 
-![image](assets/university-physics-lab-2-047/image-013.jpg)
+![必要图示](../_visuals/0caa7701f9e3ddeff4ce73219931d9a2363f00fdac64bd2fb290812dbd416ec8.png)
+
+IWATSU示波器：A，CH2 −HF-R 500.0mV?；f:Y-C1；ΔV2=−107.0mV；1:200mV，2:50mV；f=0.0000Hz。磁滞回线叠加两条水平虚线光标，其中一条过零附近、另一条过回线左下端。
+
+
 
 <!-- slide: 19 -->
 
-![image](assets/university-physics-lab-2-047/image-014.jpg)
+![必要图示](../_visuals/68244bf24d6b17e411a00f161510fef31c0de3ace9a955fefff921f6c906e86e.png)
+
+IWATSU示波器：A，CH2 −HF-R 500.0mV?；f:X-C2；ΔV1=0.376V；1:200mV，2:50mV；f=0.0000Hz。磁滞回线叠加两条垂直虚线光标，其中一条近中心轴，另一条过右上端点。
+
+
 
 <!-- slide: 20 -->
 
-![image](assets/university-physics-lab-2-047/image-015.jpg)
+
+
+IWATSU SS-7802A 20MHz示波器控制面板：
+- FUNCTION / COARSE；TRIG LEVEL (READY、TRIG)，POSITION，FINE，TIME/DIV / VARIABLE，SLOPE，MAG ×10
+- CURSORS：ΔV·Δt·OFF，TCK/C2；HOLDOFF；SOURCE、COUPL、TV
+- SWEEP MODE：AUTO、NORM、SGL/RST；HORIZ DISPLAY：A、X-Y
+- CH1/CH2 分别有 POSITION、VOLTS/DIV / VARIABLE，ADD、INV、DC/AC、GND 等相关开关；底部BNC输入接口 CH1、CH2、EXT TRIG IN。
+- CAL、TRACE ROTATION、POWER、INTEN、READOUT、FOCUS（部分边缘可见）。
+图中 CH1 和 CH2 均接线。
+
+
 - CH1信号位置和衰减
 - CH2信号位置和衰减
 - 示波器
@@ -315,10 +374,14 @@ locator_type: slide
 
 ## 实验装置
 
-![image](assets/university-physics-lab-2-047/image-016.jpg)
+![必要图示](../_visuals/b15d2a1007a15c715fa9d63d8a0e4428e6d50aa60f6e2d093ab6f807bc8cefa8.png)
+
+实验装置：左侧FB310型动态磁滞回线实验仪（红、绿环形线圈）；右侧数字示波器。两根同轴线由磁滞回线实验仪输出端分别连至示波器的两个输入端。日期09/02/2006。
+
+
 - 软磁铁
 - 硬磁铁
-![image](assets/university-physics-lab-2-047/image-017.png)
+
 - 示波器
 
 <!-- slide: 22 -->
@@ -330,4 +393,4 @@ locator_type: slide
 - N1=100 T, N2=100 T
 - C=1.0*10-6 F
 - R1= ？   R2= ?    第？号实验台
-![image](assets/university-physics-lab-2-047/image-018.png)
+磁滞回线：纵轴B、横轴H、原点O。绿色闭合曲线按箭头a→b→c→d→e→f→a：a位于第一象限右上饱和端，b为H=0时正向剩磁，c为B=0时负向矫顽力，d为第三象限左下饱和端，e为H=0时负向剩磁，f为B=0时正向矫顽力。

@@ -10,4 +10,13 @@ locator_type: none
 
 # 直接封装RIP、OSPF、BGP的协议
 
-![page-001.png](assets/computer-networks-084/page-001.png)
+
+
+【2017年 题37】直接封装RIP、OSPF、BGP报文的协议分别是：
+A. TCP、UDP、IP；B. TCP、IP、UDP；C. UDP、TCP、IP；D. UDP、IP、TCP。答案D。
+【解析】
+- RIP→UDP（端口号520）→IP（协议字段的值17）。
+- OSPF→IP（协议字段的值89）。
+- BGP→TCP（端口号179）→IP（协议字段的值6）。
+
+

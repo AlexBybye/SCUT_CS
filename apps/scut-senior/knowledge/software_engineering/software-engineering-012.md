@@ -143,7 +143,7 @@ locator_type: slide
 
 - 瀑布模型没有循环
 - 大多数软件开发应用了大量的迭代
-![image](assets/software-engineering-012/image-001.jpg)
+软件开发阶段（环形，阶段间有广泛的相互连接）：REQUIREMENTS ANALYSIS → SYSTEM DESIGN → PROGRAM DESIGN → PROGRAM IMPLEMENTATION → UNIT TESTING → INTEGRATION TESTING → SYSTEM TESTING → DELIVERY → MAINTENANCE → REQUIREMENTS ANALYSIS。
 
 <!-- slide: 15 -->
 
@@ -169,7 +169,7 @@ locator_type: slide
 ## 2.2 软件过程模型原型化瀑布模型 (continued)
 
 - 原型化瀑布模型
-![image](assets/software-engineering-012/image-002.jpg)
+REQUIREMENTS ANALYSIS → SYSTEM DESIGN → PROGRAM DESIGN → CODING → UNIT & INTEGRATION TESTING → SYSTEM TESTING → ACCEPTANCE TESTING → OPERATION & MAINTENANCE。Prototyping 与 REQUIREMENTS ANALYSIS、SYSTEM DESIGN、PROGRAM DESIGN 相互连接；SYSTEM TESTING 有反馈虚线返回 REQUIREMENTS ANALYSIS 和 SYSTEM DESIGN。
 
 <!-- slide: 18 -->
 
@@ -185,7 +185,7 @@ locator_type: slide
 
 ## 2.2 Software Process ModelsV 模型 (continued)
 
-![image](assets/software-engineering-012/image-003.jpg)
+V-model: REQUIREMENTS ANALYSIS → SYSTEM DESIGN → PROGRAM DESIGN → CODING → UNIT & INTEGRATION TESTING → SYSTEM TESTING → ACCEPTANCE TESTING → OPERATION & MAINTENANCE. Cross-checks: ACCEPTANCE TESTING ↔ REQUIREMENTS ANALYSIS (Validate requirements); SYSTEM TESTING ↔ SYSTEM DESIGN (Verify design); UNIT & INTEGRATION TESTING ↔ PROGRAM DESIGN.
 
 <!-- slide: 20 -->
 
@@ -231,7 +231,7 @@ locator_type: slide
 
 - 在开发过程早期检查需求及其隐含意义
 - 功能和设计可以合并
-![image](assets/software-engineering-012/image-004.jpg)
+SYSTEM REQUIREMENTS (sometimes informal or incomplete) → OPERATIONAL SPECIFICATION (problem-oriented) ↔ Execute and Revise. OPERATIONAL SPECIFICATION → TRANSFORMED SPECIFICATION (implementation-oriented) → TEST → DELIVERED SYSTEM.
 
 <!-- slide: 24 -->
 
@@ -261,7 +261,7 @@ locator_type: slide
 
 ## 2.2 软件过程模型阶段化开发: 增量和迭代(continued)
 
-![image](assets/software-engineering-012/image-005.jpg)
+Development systems / DEVELOPERS: Build Release 1 → Build Release 2 → Build Release 3 (Time). Each release is delivered to the corresponding USERS / Production systems: Use Release 1, Use Release 2, Use Release 3.
 
 <!-- slide: 27 -->
 
@@ -299,7 +299,12 @@ locator_type: slide
 
 - 增量开发: 先定义一个小的功能子系统，再在每个新的发布中增加新功能
 - 迭代开发: 一开始就提交完整的系统，再在每一个新的发布中改变每个子系统的功能
-![image](assets/software-engineering-012/image-006.jpg)
+
+
+INCREMENTAL DEVELOPMENT：初始系统只有底部不规则组件，第二阶段增加上部横向组件，第三阶段再增加左侧竖向组件；每次增添新组件。
+ITERATIVE DEVELOPMENT：各阶段包含同样三个组件，第二阶段上部组件变灰表示改进，第三阶段上部组件变深色且左侧组件灰色表示继续改进；组件不断迭代而非仅新增。
+
+
 
 <!-- slide: 29 -->
 
@@ -390,7 +395,7 @@ locator_type: slide
 <!-- slide: 37 -->
 
 - 软件生产线
-![image](assets/software-engineering-012/image-007.png)
+应用构件提取车间（领域1、领域2、…）→ 应用构件库 → 构件生产车间（1基础构件、2功能构件、3接口构件、4用户界面构件）→ 构件库 → 组装车间 → 应用系统；应用构件库另有一条上方直连组装车间的路径。
 
 <!-- slide: 38 -->
 
@@ -491,14 +496,22 @@ locator_type: slide
 ## 2.3 过程建模的工具和技术静态模型: Lai 表示 (continued)
 
 - 汽车启动过程
-![image](assets/software-engineering-012/image-008.jpg)
+![image](../_visuals/a0d8dace5ecc1f935fa267932a697e42e91ba4ea87d30c4cd17e74d98dcb106a.jpg)
+
+汽车状态模型：
+- initiate 输入属性 car.engine=off, driver.=out_car, key.=in_pocket, key.=in_purse, car.gear=park, car.speed=stand；输出 car.engine=on, driver.=in_car, car.gear=drive, car.speed=stand。事件 elec_on, elec_off, go, open_door, close_door, lock, release_key, put_key_in, take_key_out, drive, turn_key_in_to_init, unlock。
+- park 输入 car.engine=on, driver.=in_car, car.gear=drive, car.speed=stand；输出 car.engine=off, driver.=out_car, car.gear=park, car.speed=stand。事件 turn_off, get_off, ready_to_park, open_door, close_door。
+- drive 输入及输出 car.engine=on, driver.=in_car, car.gear=drive, car.speed=stand。事件 ready_for_tow, back, forward, uphill, drive, speed_up, slow_down, open_door, close_door, lock, unlock。
+实际连线跨越多个属性框，保留原图。
+
+
 
 <!-- slide: 48 -->
 
 ## 2.3 过程建模的工具和技术静态建模: Lai 表示(continued)
 
 - 汽车的转移图
-![image](assets/software-engineering-012/image-009.jpg)
+状态转换：Parked → Initiated（initiate）；Initiated → Parked（get-out）；Initiated → Moving（go）；Moving → Initiated（stop）。
 
 <!-- slide: 49 -->
 
@@ -522,13 +535,31 @@ Abdel-Hamid 和Madnick 把它应用到软件开发中
 
 - 图形表示影响生产率的因素
 - 箭头表明一个因素中的变化如何影响另一个因素中的变化
-![image](assets/software-engineering-012/image-010.jpg)
+
+
+软件开发生产率因素图：
+- Experienced staff nominal potential productivity、Fraction of staff experienced、New staff nominal potential productivity → Average nominal potential productivity。
+- Percent of project completed → Learning multiplier。
+- Average nominal potential productivity、Learning multiplier → Potential productivity → Software development productivity。
+- Over/under work tolerances、Schedule pressure → Actual fraction of person-day on project → Motivation and communication losses。
+- Staff size → Communication overhead → Motivation and communication losses → Software development productivity。
+
+
 
 <!-- slide: 52 -->
 
 ## 2.3 过程建模的工具和技术动态建模: 系统动力学 (continued)
 
-![image](assets/software-engineering-012/image-011.jpg)
+![image](../_visuals/15a0ec05f0914eab6dfa9e2527d484e48cf31645b99319bb88265f3e44ac59fe.jpg)
+
+软件项目动态因果网络分四大子系统：
+SOFTWARE PRODUCTION: Process losses, Potential productivity, Actual productivity, Software development rate, Learning, Error rate, Error detection and correction, Quality assurance effort.
+HUMAN RESOURCE MANAGEMENT: Hiring rate, Turnover rate, Workforce, Workforce experience mix.
+PLANNING: Schedule pressure, Scheduled completion date, Forecasted completion date, Adjustments to workforce and schedule, Workforce level perceived needed.
+CONTROL: Perceived productivity, Level of accuracy in measuring progress, Project tasks perceived complete, Effort perceived still needed, Perceived project state.
+子系统间有实线和虚线反馈路径，完整图保留。
+
+
 - 一个系统动力学模型包含了影响生产率的四个主要方面
 
 <!-- slide: 53 -->
@@ -568,7 +599,13 @@ Abdel-Hamid 和Madnick 把它应用到软件开发中
 ## 2.4 实际的过程建模Marvel 案例研究 (continued)
 
 - 信号故障解析过程
-![image](assets/software-engineering-012/image-012.jpg)
+![image](../_visuals/4a165f5fd6c515b17038e37b6381b7ce2d5fa244abaa00d7136b4254d0c3315a.jpg)
+
+WORKCENTER 1 SUBPROCESS：Monitoring tool → Detect trouble → Initiate process → Create ticket（Database） → Diagnose → Terminal equipment failure? Yes: Refer to Workcenter 3 → Resolved? Yes: Close ticket；No: Diagnose。No: Refer to Workcenter 2。
+WORKCENTER 2 SUBPROCESS：Database → Create ticket → Diagnose → Facility failure? Yes: Refer to Workcenter 3。No: Transm. failure? Yes: Refer to Workcenter 3；No: Resolve problem → Close ticket。
+Workcenter 3: Fix equipment problem。两工作中心的跨界转接及反馈关系见原图。
+
+
 
 <!-- slide: 57 -->
 
@@ -627,7 +664,17 @@ Abdel-Hamid 和Madnick 把它应用到软件开发中
 ## 2.6 实施系统的例子阿丽亚娜-5 软件 (continued)
 
 - 过程复用模型
-![image](assets/software-engineering-012/image-013.jpg)
+
+
+Software reuse workflow:
+- (Changing) Missions, Software from previous airframe, and Business strategies → Identify reusable subprocesses.
+- Subprocesses → Describe sub-process 1 (multiple descriptions); Experience base also feeds description.
+- Reusable subprocesses → Populate domain library. Reusable and nonreusable Components, Unmet domain needs (labels above library input).
+- Populate domain library → Requirements analysis (Requirements for new airframe, Potential reusable components).
+- Requirements analysis → Revised requirements → Design airframe software.
+- Design airframe software → Design → Evaluate and certify selected reusable components → Certified components → Build or change software → Software.
+
+
 
 <!-- slide: 64 -->
 

@@ -10,391 +10,320 @@ locator_type: slide
 
 # 2022-2023年度线代解几期末卷A答案
 
+2022-2023-1 学期《线性代数与解析几何》试卷（A 卷）
+
 <!-- slide: 1 -->
 
-- 2022-2023-1 学期《线性代数与解析几何》试卷(A 卷)
-- 一、选择题(共 11 题，每题 3 分，共 33 分)
-![image](assets/linear-algebra-023/image-001.png)
-- 2.
-![image](assets/linear-algebra-023/image-002.png)
-- 3.
-![image](assets/linear-algebra-023/image-003.png)
-![image](assets/linear-algebra-023/image-004.png)
-![image](assets/linear-algebra-023/image-005.png)
-- D
-![image](assets/linear-algebra-023/image-006.png)
-![image](assets/linear-algebra-023/image-007.png)
-![image](assets/linear-algebra-023/image-008.png)
-![image](assets/linear-algebra-023/image-009.png)
-![image](assets/linear-algebra-023/image-010.png)
-![image](assets/linear-algebra-023/image-011.png)
-- 二、(8 分)
-- =
-![image](assets/linear-algebra-023/image-012.png)
-![image](assets/linear-algebra-023/image-013.png)
-- 1 2
-- 2 2
-- 3 3 ⋮ ⋮
-![image](assets/linear-algebra-023/image-014.png)
-![image](assets/linear-algebra-023/image-015.png)
-- 3 ⋯
-- 3 ⋯
-![image](assets/linear-algebra-023/image-016.png)
-- 3 ⋮
-![image](assets/linear-algebra-023/image-017.png)
-![image](assets/linear-algebra-023/image-018.png)
-- ⋯ ⋮ ⋯
-![image](assets/linear-algebra-023/image-019.png)
-- =
-- 1 1 2 ⋮
-![image](assets/linear-algebra-023/image-020.png)
-![image](assets/linear-algebra-023/image-021.png)
-- 1 0 ⋮ ⋮
-- 2 3
-- 0 0
-![image](assets/linear-algebra-023/image-022.png)
-![image](assets/linear-algebra-023/image-023.png)
-![image](assets/linear-algebra-023/image-024.png)
-![image](assets/linear-algebra-023/image-025.png)
-- ⋯
-- ⋯ 0
-- ⋯ 0  ⋯ 0 ⋯ 1
-- ⋯ ⋮
-![image](assets/linear-algebra-023/image-026.png)
-- 0 0 ⋮ 0 0
-- 解：(α1́ α2́ α3́ β1́ β2́ β3́ ) =
-- 1 2 3 3 5
-- 2 3 7 1 2
-- 1 3 1 4 1
-- 1
-- 1 −6
-- 1 0 0 −27 → 0 1 0 9
-- 0 0 1 4
-![image](assets/linear-algebra-023/image-027.png)
-![image](assets/linear-algebra-023/image-028.png)
-- = ( − 1)
-- −71 −41 20 9
-- 12 8
-- 三、(8 分)
+## 一、选择题（共 11 题，每题 3 分，共 33 分）
 
-|  | −27 | −71 | −41 |
-|---|---|---|---|
-| 故所求过渡矩阵为 | 9 | 20 | 9 |
-|  | 4 | 12 | 8 |
+| 题号 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 原答案 | C | B | B | C | C | D | C | C | A | D | D |
 
-![image](assets/linear-algebra-023/image-029.png)
-![image](assets/linear-algebra-023/image-030.png)
+> 原题第 3 题重复标出两个 B；本答案仍按原件记录为 B。第 11 题原题中 $tx_2$ 疑漏平方上标，本答案 D 与按二次型 $tx_2^2$ 理解相符。
 
-| 四、(15 分) |  |  |  |  |
-|---|---|---|---|---|
-|  | 1 | 2 |  |  |
-| 解： | 1 | 3 |  |  |
-|  | 1 |  |  |  |
+## 二、（8 分）
 
-![image](assets/linear-algebra-023/image-031.png)
-![image](assets/linear-algebra-023/image-032.png)
-![image](assets/linear-algebra-023/image-033.png)
-![image](assets/linear-algebra-023/image-034.png)
-![image](assets/linear-algebra-023/image-035.png)
-- 1 2 1 1
-- 1 3 1 1
-- 1 4 1 1
-- 1 0 1 1
-- → 0 1 0 0 ，有无穷多解。
-- 0 0 0 0
-![image](assets/linear-algebra-023/image-036.png)
-![image](assets/linear-algebra-023/image-037.png)
-![image](assets/linear-algebra-023/image-038.png)
-![image](assets/linear-algebra-023/image-039.png)
-- 3
-![image](assets/linear-algebra-023/image-040.png)
-![image](assets/linear-algebra-023/image-041.png)
-![image](assets/linear-algebra-023/image-042.png)
-![image](assets/linear-algebra-023/image-043.png)
-- 解为 21 = 0 3为自由未知量， 故方程组有一特解
-- 其导出组的一个基础解系为
-![image](assets/linear-algebra-023/image-044.png)
+解：
 
-|  | 1 | 2 | −1 | 1 |  | 1 | 2 | −1 | 1 |  |
-|---|---|---|---|---|---|---|---|---|---|---|
-|  | 1 | 3 | −3 | 1 | → | 0 | 1 | −2 | 0 | ，无解。 |
-|  | 1 | 2 | −1 | −3 |  | 0 | 0 | 0 | 1 |  |
+$$
+\begin{aligned}
+D_n
+&=\begin{vmatrix}
+1&2&3&\cdots&n\\
+2&2&3&\cdots&n\\
+3&3&3&\cdots&n\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+n&n&n&\cdots&n
+\end{vmatrix}\\
+&=\begin{vmatrix}
+1&2&3&\cdots&n-1&n\\
+1&0&0&\cdots&0&0\\
+2&1&0&\cdots&0&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
+n-2&n-3&n-4&\cdots&0&0\\
+n-1&n-2&n-3&\cdots&1&0
+\end{vmatrix}
+=(-1)^{n+1}n.
+\end{aligned}
+$$
 
-![image](assets/linear-algebra-023/image-045.png)
-![image](assets/linear-algebra-023/image-046.png)
-![image](assets/linear-algebra-023/image-047.png)
-![image](assets/linear-algebra-023/image-048.png)
-![image](assets/linear-algebra-023/image-049.png)
-![image](assets/linear-algebra-023/image-050.png)
-![image](assets/linear-algebra-023/image-051.png)
-![image](assets/linear-algebra-023/image-052.png)
-![image](assets/linear-algebra-023/image-053.png)
-![image](assets/linear-algebra-023/image-054.png)
-![image](assets/linear-algebra-023/image-055.png)
-![image](assets/linear-algebra-023/image-056.png)
-![image](assets/linear-algebra-023/image-057.png)
-![image](assets/linear-algebra-023/image-058.png)
-![image](assets/linear-algebra-023/image-059.png)
-![image](assets/linear-algebra-023/image-060.png)
-![image](assets/linear-algebra-023/image-061.png)
-- 五、(15 分)
-- 1法向量为 1 = (1,1,1) 2法向量为 2 = (0,1, − 1)
-- = 1 × 2 −2	= 1 = 1
-- = ( − 2,1, − 1), × = 6 = 3
-![image](assets/linear-algebra-023/image-062.png)
-![image](assets/linear-algebra-023/image-063.png)
-![image](assets/linear-algebra-023/image-064.png)
-![image](assets/linear-algebra-023/image-065.png)
-![image](assets/linear-algebra-023/image-066.png)
-![image](assets/linear-algebra-023/image-067.png)
-![image](assets/linear-algebra-023/image-068.png)
-- ×
-![image](assets/linear-algebra-023/image-069.png)
-- 2 5 30
-![image](assets/linear-algebra-023/image-070.png)
-![image](assets/linear-algebra-023/image-071.png)
-![image](assets/linear-algebra-023/image-072.png)
-![image](assets/linear-algebra-023/image-073.png)
-![image](assets/linear-algebra-023/image-074.png)
-![image](assets/linear-algebra-023/image-075.png)
-- |
-![image](assets/linear-algebra-023/image-076.png)
-- ∙
-![image](assets/linear-algebra-023/image-077.png)
-![image](assets/linear-algebra-023/image-078.png)
-- |
-![image](assets/linear-algebra-023/image-079.png)
-![image](assets/linear-algebra-023/image-080.png)
-- |
-![image](assets/linear-algebra-023/image-081.png)
-![image](assets/linear-algebra-023/image-082.png)
-- ����||����| =
-![image](assets/linear-algebra-023/image-083.png)
-- 2
-- =
-- 6 3
-- 2,
-- 3
-- 2
-![image](assets/linear-algebra-023/image-084.png)
-- 3
-- … … …
+## 三、（8 分）
+
+解：
+
+$$
+\begin{aligned}
+(\alpha_1\ \alpha_2\ \alpha_3\ \beta_1\ \beta_2\ \beta_3)
+&=\begin{pmatrix}
+1&2&3&3&5&1\\
+2&3&7&1&2&1\\
+1&3&1&4&1&-6
+\end{pmatrix}\\
+&\longrightarrow\begin{pmatrix}
+1&0&0&-27&-71&-41\\
+0&1&0&9&20&9\\
+0&0&1&4&12&8
+\end{pmatrix}.
+\end{aligned}
+$$
+
+故所求过渡矩阵为
+
+$$
+\begin{pmatrix}
+-27&-71&-41\\
+9&20&9\\
+4&12&8
+\end{pmatrix}.
+$$
+
+> 原件增广矩阵化简结果有字符错位，按紧接其后的完整过渡矩阵恢复列位置。
+
+## 四、（15 分）
+
+解：
+
+$$
+\begin{vmatrix}
+1&2&a\\
+1&3&2a-1\\
+1&a+3&a
+\end{vmatrix}
+=-(a+1)(a-1).
+$$
+
+当 $a\ne\pm1$ 时，方程组有唯一解。
+
+当 $a=1$ 时，
+
+$$
+\begin{pmatrix}
+1&2&1&1\\
+1&3&1&1\\
+1&4&1&1
+\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}
+1&0&1&1\\
+0&1&0&0\\
+0&0&0&0
+\end{pmatrix},
+$$
+
+有无穷多解。
+
+解为
+
+$$
+\begin{cases}
+x_1=1-x_3,\\
+x_2=0,
+\end{cases}
+$$
+
+$x_3$ 为自由未知量，故方程组有一特解 $\alpha=(1,0,0)'$，其导出组的一个基础解系为 $\beta=(-1,0,1)'$，通解为 $\alpha+k\beta$，其中 $k$ 为任意常数。
+
+当 $a=-1$ 时，
+
+$$
+\begin{pmatrix}
+1&2&-1&1\\
+1&3&-3&1\\
+1&2&-1&-3
+\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}
+1&2&-1&1\\
+0&1&-2&0\\
+0&0&0&1
+\end{pmatrix},
+$$
+
+无解。
+
+## 五、（15 分）
+
+解：
+
+（1）平面 $\pi_1$ 法向量为 $\vec n_1=(1,1,1)$，平面 $\pi_2$ 法向量为 $\vec n_2=(0,1,-1)$，则直线 $l$ 的方向向量 $\vec s=\vec n_1\times\vec n_2=(-2,1,1)$，从而直线 $l$ 的方程为
+
+$$
+\frac{x-3}{-2}=\frac{y-1}{1}=\frac{z-2}{1}.
+$$
+
+（2）$\overrightarrow{AB}=(-2,1,-1)$，$\vec s\times\overrightarrow{AB}=(-2,-4,0)$，
+
+$$
+d(B,l)=\frac{|\vec s\times\overrightarrow{AB}|}{|\vec s|}
+=\frac{2\sqrt5}{\sqrt6}=\frac{\sqrt{30}}{3}.
+$$
+
+（3）平面 $\pi:x-y+z+3=0$ 的法向量 $\vec n=(1,-1,1)$，
+
+$$
+\sin\theta=\frac{|\vec s\cdot\vec n|}{|\vec s|\,|\vec n|}
+=\frac{2}{\sqrt6\sqrt3}=\frac{\sqrt2}{3},
+$$
+
+故
+
+$$
+\theta=\arcsin\frac{\sqrt2}{3}.
+$$
+
+> 原件第（1）小题末项分母 1 被移到下一行；第（2）小题根号、分数排版重叠；第（3）小题点积上下方数个装饰字形显示为方框。上述按可见向量、分式和原件清楚的最终结果统一为标准数学记法，方框字形不作为独立文字收入。
 
 <!-- slide: 2 -->
 
-![image](assets/linear-algebra-023/image-085.png)
-![image](assets/linear-algebra-023/image-086.png)
-![image](assets/linear-algebra-023/image-087.png)
-- 六、（15 分）
-![image](assets/linear-algebra-023/image-088.png)
-![image](assets/linear-algebra-023/image-089.png)
-![image](assets/linear-algebra-023/image-090.png)
-- '
-![image](assets/linear-algebra-023/image-091.png)
-![image](assets/linear-algebra-023/image-092.png)
-![image](assets/linear-algebra-023/image-093.png)
-![image](assets/linear-algebra-023/image-094.png)
-![image](assets/linear-algebra-023/image-095.png)
-![image](assets/linear-algebra-023/image-096.png)
-![image](assets/linear-algebra-023/image-097.png)
-![image](assets/linear-algebra-023/image-098.png)
-![image](assets/linear-algebra-023/image-099.png)
-![image](assets/linear-algebra-023/image-100.png)
-![image](assets/linear-algebra-023/image-101.png)
-![image](assets/linear-algebra-023/image-102.png)
-- =
-![image](assets/linear-algebra-023/image-103.png)
-![image](assets/linear-algebra-023/image-104.png)
-![image](assets/linear-algebra-023/image-105.png)
-![image](assets/linear-algebra-023/image-106.png)
-![image](assets/linear-algebra-023/image-107.png)
-![image](assets/linear-algebra-023/image-108.png)
-![image](assets/linear-algebra-023/image-109.png)
-![image](assets/linear-algebra-023/image-110.png)
-- −
-![image](assets/linear-algebra-023/image-111.png)
-- =
-![image](assets/linear-algebra-023/image-112.png)
-![image](assets/linear-algebra-023/image-113.png)
-![image](assets/linear-algebra-023/image-114.png)
-![image](assets/linear-algebra-023/image-115.png)
-![image](assets/linear-algebra-023/image-116.png)
-![image](assets/linear-algebra-023/image-117.png)
-- 二重 ＝10
-![image](assets/linear-algebra-023/image-118.png)
-![image](assets/linear-algebra-023/image-119.png)
-![image](assets/linear-algebra-023/image-120.png)
-![image](assets/linear-algebra-023/image-121.png)
-![image](assets/linear-algebra-023/image-122.png)
-![image](assets/linear-algebra-023/image-123.png)
+## 六、（15 分）
 
-|  |  |  |
-|---|---|---|
-|  |  |  |
+解：
 
-![image](assets/linear-algebra-023/image-124.png)
-![image](assets/linear-algebra-023/image-125.png)
-![image](assets/linear-algebra-023/image-126.png)
-![image](assets/linear-algebra-023/image-127.png)
-![image](assets/linear-algebra-023/image-128.png)
-![image](assets/linear-algebra-023/image-129.png)
-![image](assets/linear-algebra-023/image-130.png)
-![image](assets/linear-algebra-023/image-131.png)
-![image](assets/linear-algebra-023/image-132.png)
-- →
-![image](assets/linear-algebra-023/image-133.png)
-![image](assets/linear-algebra-023/image-134.png)
-![image](assets/linear-algebra-023/image-135.png)
-![image](assets/linear-algebra-023/image-136.png)
-![image](assets/linear-algebra-023/image-137.png)
-![image](assets/linear-algebra-023/image-138.png)
-![image](assets/linear-algebra-023/image-139.png)
-- 为自由未知量，
-![image](assets/linear-algebra-023/image-140.png)
-![image](assets/linear-algebra-023/image-141.png)
-![image](assets/linear-algebra-023/image-142.png)
-![image](assets/linear-algebra-023/image-143.png)
-![image](assets/linear-algebra-023/image-144.png)
-![image](assets/linear-algebra-023/image-145.png)
-- 从而 = '
-![image](assets/linear-algebra-023/image-146.png)
-![image](assets/linear-algebra-023/image-147.png)
-![image](assets/linear-algebra-023/image-148.png)
-![image](assets/linear-algebra-023/image-149.png)
-![image](assets/linear-algebra-023/image-150.png)
-![image](assets/linear-algebra-023/image-151.png)
-- −
-![image](assets/linear-algebra-023/image-152.png)
-![image](assets/linear-algebra-023/image-153.png)
-![image](assets/linear-algebra-023/image-154.png)
-![image](assets/linear-algebra-023/image-155.png)
-![image](assets/linear-algebra-023/image-156.png)
-![image](assets/linear-algebra-023/image-157.png)
-![image](assets/linear-algebra-023/image-158.png)
-![image](assets/linear-algebra-023/image-159.png)
-![image](assets/linear-algebra-023/image-160.png)
-- = ( � ,�
-![image](assets/linear-algebra-023/image-161.png)
-![image](assets/linear-algebra-023/image-162.png)
-- =
-![image](assets/linear-algebra-023/image-163.png)
-![image](assets/linear-algebra-023/image-164.png)
-- −
-![image](assets/linear-algebra-023/image-165.png)
-![image](assets/linear-algebra-023/image-166.png)
-![image](assets/linear-algebra-023/image-167.png)
-![image](assets/linear-algebra-023/image-168.png)
-- '
-![image](assets/linear-algebra-023/image-169.png)
-![image](assets/linear-algebra-023/image-170.png)
-![image](assets/linear-algebra-023/image-171.png)
-- = (
-![image](assets/linear-algebra-023/image-172.png)
-![image](assets/linear-algebra-023/image-173.png)
-![image](assets/linear-algebra-023/image-174.png)
-![image](assets/linear-algebra-023/image-175.png)
-![image](assets/linear-algebra-023/image-176.png)
-![image](assets/linear-algebra-023/image-177.png)
-![image](assets/linear-algebra-023/image-178.png)
-![image](assets/linear-algebra-023/image-179.png)
-![image](assets/linear-algebra-023/image-180.png)
-- −
-![image](assets/linear-algebra-023/image-181.png)
-![image](assets/linear-algebra-023/image-182.png)
-![image](assets/linear-algebra-023/image-183.png)
-![image](assets/linear-algebra-023/image-184.png)
-![image](assets/linear-algebra-023/image-185.png)
-![image](assets/linear-algebra-023/image-186.png)
-![image](assets/linear-algebra-023/image-187.png)
-![image](assets/linear-algebra-023/image-188.png)
-- →
-![image](assets/linear-algebra-023/image-189.png)
-![image](assets/linear-algebra-023/image-190.png)
-![image](assets/linear-algebra-023/image-191.png)
-![image](assets/linear-algebra-023/image-192.png)
-![image](assets/linear-algebra-023/image-193.png)
-![image](assets/linear-algebra-023/image-194.png)
-![image](assets/linear-algebra-023/image-195.png)
-![image](assets/linear-algebra-023/image-196.png)
-![image](assets/linear-algebra-023/image-197.png)
-- 故 为自由未知量，
-- 从而 = '
-![image](assets/linear-algebra-023/image-198.png)
-![image](assets/linear-algebra-023/image-199.png)
-![image](assets/linear-algebra-023/image-200.png)
-![image](assets/linear-algebra-023/image-201.png)
-![image](assets/linear-algebra-023/image-202.png)
-![image](assets/linear-algebra-023/image-203.png)
-![image](assets/linear-algebra-023/image-204.png)
-![image](assets/linear-algebra-023/image-205.png)
-- =
-![image](assets/linear-algebra-023/image-206.png)
-![image](assets/linear-algebra-023/image-207.png)
-![image](assets/linear-algebra-023/image-208.png)
-![image](assets/linear-algebra-023/image-209.png)
-- '
-![image](assets/linear-algebra-023/image-210.png)
-- , , −
-![image](assets/linear-algebra-023/image-211.png)
-![image](assets/linear-algebra-023/image-212.png)
-![image](assets/linear-algebra-023/image-213.png)
-- ) =
-![image](assets/linear-algebra-023/image-214.png)
-![image](assets/linear-algebra-023/image-215.png)
-![image](assets/linear-algebra-023/image-216.png)
-![image](assets/linear-algebra-023/image-217.png)
-![image](assets/linear-algebra-023/image-218.png)
-![image](assets/linear-algebra-023/image-219.png)
-![image](assets/linear-algebra-023/image-220.png)
-![image](assets/linear-algebra-023/image-221.png)
-- −
-![image](assets/linear-algebra-023/image-222.png)
-![image](assets/linear-algebra-023/image-223.png)
-![image](assets/linear-algebra-023/image-224.png)
-![image](assets/linear-algebra-023/image-225.png)
-![image](assets/linear-algebra-023/image-226.png)
-![image](assets/linear-algebra-023/image-227.png)
-![image](assets/linear-algebra-023/image-228.png)
-![image](assets/linear-algebra-023/image-229.png)
-![image](assets/linear-algebra-023/image-230.png)
-![image](assets/linear-algebra-023/image-231.png)
-![image](assets/linear-algebra-023/image-232.png)
-![image](assets/linear-algebra-023/image-233.png)
-![image](assets/linear-algebra-023/image-234.png)
-![image](assets/linear-algebra-023/image-235.png)
-![image](assets/linear-algebra-023/image-236.png)
-![image](assets/linear-algebra-023/image-237.png)
-![image](assets/linear-algebra-023/image-238.png)
-![image](assets/linear-algebra-023/image-239.png)
-![image](assets/linear-algebra-023/image-240.png)
-![image](assets/linear-algebra-023/image-241.png)
-![image](assets/linear-algebra-023/image-242.png)
-- (2) r(f)=3, 正惯性指数为 3，负惯性指数为 0.
-- 七、(6 分)
-![image](assets/linear-algebra-023/image-243.png)
-![image](assets/linear-algebra-023/image-244.png)
-![image](assets/linear-algebra-023/image-245.png)
-![image](assets/linear-algebra-023/image-246.png)
-- 0
-- 0 0
-![image](assets/linear-algebra-023/image-247.png)
-![image](assets/linear-algebra-023/image-248.png)
-![image](assets/linear-algebra-023/image-249.png)
-![image](assets/linear-algebra-023/image-250.png)
-- =1
-![image](assets/linear-algebra-023/image-251.png)
-![image](assets/linear-algebra-023/image-252.png)
-![image](assets/linear-algebra-023/image-253.png)
-![image](assets/linear-algebra-023/image-254.png)
-![image](assets/linear-algebra-023/image-255.png)
-![image](assets/linear-algebra-023/image-256.png)
-![image](assets/linear-algebra-023/image-257.png)
-![image](assets/linear-algebra-023/image-258.png)
-![image](assets/linear-algebra-023/image-259.png)
-- =1 。
-![image](assets/linear-algebra-023/image-260.png)
-![image](assets/linear-algebra-023/image-261.png)
-![image](assets/linear-algebra-023/image-262.png)
-![image](assets/linear-algebra-023/image-263.png)
-![image](assets/linear-algebra-023/image-264.png)
-![image](assets/linear-algebra-023/image-265.png)
+（1）记二次型 $f(x_1,x_2,x_3)=X'AX$，则其矩阵
+
+$$
+A=\begin{pmatrix}
+2&2&-2\\
+2&5&-4\\
+-2&-4&5
+\end{pmatrix}.
+$$
+
+$$
+|\lambda E-A|=
+\begin{vmatrix}
+\lambda-2&-2&2\\
+-2&\lambda-5&4\\
+2&4&\lambda-5
+\end{vmatrix}
+=(\lambda-1)^2(\lambda-10).
+$$
+
+故 $A$ 的特征值为 $\lambda_1=1$（二重），$\lambda_2=10$。
+
+> 原件特征行列式右下角显示为 $\lambda\ 5$（减号缺字）；根据同一原件明示的矩阵 $A$ 与 $\lambda E-A$，上式补注为 $\lambda-5$，并非另行修改原答案结论。
+
+当 $\lambda=1$ 时，
+
+$$
+E-A=\begin{pmatrix}
+-1&-2&2\\
+-2&-4&4\\
+2&4&-4
+\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}
+1&2&-2\\
+0&0&0\\
+0&0&0
+\end{pmatrix}.
+$$
+
+故 $x_1=-2x_2+2x_3$，其中 $x_2,x_3$ 为自由未知量，从而 $(E-A)X=0$ 有一个基础解系：
+
+$$
+\alpha_1=(-2,1,0)',\qquad
+\alpha_2=(2,0,1)'.
+$$
+
+对 $\alpha_1,\alpha_2$ 作施密特正交化得：
+
+$$
+\beta_1=\alpha_1,\qquad
+\beta_2=\alpha_2-\frac{(\alpha_2,\beta_1)}{(\beta_1,\beta_1)}\beta_1
+=\left(\frac25,\frac45,1\right)'.
+$$
+
+对 $\beta_1,\beta_2$ 作单位化得：
+
+$$
+\gamma_1=\left(-\frac25\sqrt5,\frac15\sqrt5,0\right)',\qquad
+\gamma_2=\left(\frac{2}{15}\sqrt5,\frac{4}{15}\sqrt5,\frac13\sqrt5\right)'.
+$$
+
+> 原件 $\beta_2$ 前两项分母字形、$\gamma_2$ 第三项分数显示方框。$\gamma_2$ 第三项可由本页下方完整矩阵对应位置恢复，$\beta_2$ 分母 5 则由同一原件上式所示内积确定。此处标明可核算的补注，不声称方框本身可读。
+
+当 $\lambda=10$ 时，
+
+$$
+10E-A=\begin{pmatrix}
+8&-2&2\\
+-2&5&4\\
+2&4&5
+\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}
+2&0&1\\
+-2&1&0\\
+0&0&0
+\end{pmatrix}.
+$$
+
+故
+
+$$
+\begin{cases}
+x_2=2x_1,\\
+x_3=-2x_1,
+\end{cases}
+$$
+
+其中 $x_1$ 为自由未知量，从而 $(10E-A)X=0$ 有一个基础解系：
+
+$$
+\alpha_3=(1,2,-2)'.
+$$
+
+对 $\alpha_3$ 作单位化得
+
+$$
+\gamma_3=\left(\frac13,\frac23,-\frac23\right)'.
+$$
+
+令
+
+$$
+P=(\gamma_1,\gamma_2,\gamma_3)=
+\begin{pmatrix}
+-\frac25\sqrt5&\frac{2}{15}\sqrt5&\frac13\\
+\frac15\sqrt5&\frac{4}{15}\sqrt5&\frac23\\
+0&\frac13\sqrt5&-\frac23
+\end{pmatrix}.
+$$
+
+则 $P$ 为正交矩阵，令 $X=PY$，可得二次型的标准形：
+
+$$
+f(X)=y_1^2+y_2^2+10y_3^2.
+$$
+
+> 原件矩阵右下角分数显示方框，按同页上一行完整可辨的 $\gamma_3$ 恢复。
+
+（2）$r(f)=3$，正惯性指数为 3，负惯性指数为 0。
+
+## 七、（6 分）
+
+证明：设 $A$ 是任一 $m\times n$ 矩阵，$r(A)=r$，则存在 $m$ 阶可逆矩阵 $P$ 和 $n$ 阶可逆矩阵 $Q$，使得
+
+$$
+A=P\begin{pmatrix}
+E_r&0\\
+0&0
+\end{pmatrix}Q,
+$$
+
+则
+
+$$
+A=\sum_{i=1}^r PE_{ii}Q,
+$$
+
+其中 $E_{ii}$ 为 $(i,i)$ 元素为 1，其余元素为 0 的 $m\times n$ 矩阵。
+
+令 $A_i=PE_{ii}Q$，则
+
+$$
+r(A_i)=r(PE_{ii}Q)=r(E_{ii})=1,
+\qquad A=\sum_{i=1}^r A_i.
+$$

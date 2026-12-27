@@ -10,4 +10,11 @@ locator_type: none
 
 # Pasted image 20260416134908
 
-![page-001.png](assets/computing-methods-027/page-001.png)
+
+
+## 表2-22 函数表
+| x | 1 | 2 | 4 | 6 |
+|---|---:|---:|---:|---:|
+| $y=f(x)$ | 4 | 1 | 0 | 1 |
+
+

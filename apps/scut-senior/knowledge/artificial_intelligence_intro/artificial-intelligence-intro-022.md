@@ -98,9 +98,9 @@ September 24, 2019
 
 Lecture 7 - 4
 
-![image](assets/artificial-intelligence-intro-022/image-001.png)
+$$f=Wx$$
 
-![image](assets/artificial-intelligence-intro-022/image-002.png)
+$$L_i=\sum_{j\ne y_i}\max(0,s_j-s_{y_i}+1)$$
 
 <!-- page: 5 -->
 
@@ -151,11 +151,15 @@ Justin Johnson
 September 24, 2019
 Lecture 7 - 5
 
-![image](assets/artificial-intelligence-intro-022/image-003.png)
+猫图像示例（缩小图）：银灰色虎斑猫的头部及上半身，图像文件尺寸为 144×141 像素。
 
-![image](assets/artificial-intelligence-intro-022/image-004.png)
+![image](../_visuals/4072ffb0386d59d6fa03e6171d1c4ebb6ba2c2a249e6989f43e1474d79f0cbcc.png)
 
-![image](assets/artificial-intelligence-intro-022/image-005.png)
+坐标原点标为 0。蓝色边界为 airplane classifier，红色边界为 car classifier，绿色边界为 deer classifier。图中样本小图位于相应特征位置；三类不同的分数平面和类权重模板也在同一图中示出。
+
+
+
+$$f=W_2\max(0,W_1x)$$
 
 <!-- page: 6 -->
 
@@ -210,11 +214,15 @@ Justin Johnson
 September 24, 2019
 Lecture 7 - 6
 
-![image](assets/artificial-intelligence-intro-022/image-006.png)
+猫图像示例（缩小图）：银灰色虎斑猫的头部及上半身，图像文件尺寸为 144×141 像素。
 
-![image](assets/artificial-intelligence-intro-022/image-007.png)
+$$f=W_2\max(0,W_1x)$$
 
-![image](assets/artificial-intelligence-intro-022/image-008.png)
+![image](../_visuals/4072ffb0386d59d6fa03e6171d1c4ebb6ba2c2a249e6989f43e1474d79f0cbcc.png)
+
+坐标原点标为 0。蓝色边界为 airplane classifier，红色边界为 car classifier，绿色边界为 deer classifier。图中样本小图位于相应特征位置；三类不同的分数平面和类权重模板也在同一图中示出。
+
+
 
 <!-- page: 7 -->
 
@@ -232,7 +240,7 @@ September 24, 2019
 
 Lecture 7 - 7
 
-![image](assets/artificial-intelligence-intro-022/image-009.png)
+Rectified Linear Unit (ReLU)：$$f(x)=\max(0,x)=\begin{cases}0,&x\le0,\\x,&x>0.\end{cases}$$ 图中横轴为 -10 至 10，负半轴函数值为 0，正半轴按斜率 1 线性增长至 10。
 
 <!-- page: 8 -->
 
@@ -255,11 +263,11 @@ September 24, 2019
 
 Lecture 7 - 8
 
-![image](assets/artificial-intelligence-intro-022/image-010.png)
+$$\widehat{x}_{i,j}=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}$$
 
-![image](assets/artificial-intelligence-intro-022/image-011.png)
+Pool（池化）示意：输入特征张量尺寸为 $224\times224\times64$，池化后输出为 $112\times112\times64$，通道数64不变，宽和高各缩小一半。图中抽取一个输入通道的 $224\times224$ 特征图，经 downsampling（降采样）得到 $112\times112$ 的对应特征图，再组成输出张量。
 
-![image](assets/artificial-intelligence-intro-022/image-012.png)
+Rectified Linear Unit (ReLU)：$$f(x)=\max(0,x)=\begin{cases}0,&x\le0,\\x,&x>0.\end{cases}$$ 图中横轴为 -10 至 10，负半轴函数值为 0，正半轴按斜率 1 线性增长至 10。
 
 <!-- page: 9 -->
 
@@ -282,11 +290,11 @@ September 24, 2019
 
 Lecture 7 - 9
 
-![image](assets/artificial-intelligence-intro-022/image-013.png)
+$$\widehat{x}_{i,j}=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}$$
 
-![image](assets/artificial-intelligence-intro-022/image-014.png)
+Pool（池化）示意：输入特征张量尺寸为 $224\times224\times64$，池化后输出为 $112\times112\times64$，通道数64不变，宽和高各缩小一半。图中抽取一个输入通道的 $224\times224$ 特征图，经 downsampling（降采样）得到 $112\times112$ 的对应特征图，再组成输出张量。
 
-![image](assets/artificial-intelligence-intro-022/image-015.png)
+Rectified Linear Unit (ReLU)：$$f(x)=\max(0,x)=\begin{cases}0,&x\le0,\\x,&x>0.\end{cases}$$ 图中横轴为 -10 至 10，负半轴函数值为 0，正半轴按斜率 1 线性增长至 10。
 
 <!-- page: 10 -->
 
@@ -446,7 +454,7 @@ September 24, 2019
 
 Lecture 7 - 15
 
-![image](assets/artificial-intelligence-intro-022/image-016.png)
+$$w^T x+b$$
 
 <!-- page: 16 -->
 
@@ -922,9 +930,9 @@ Justin Johnson
 September 24, 2019
 Lecture 7 - 27
 
-![image](assets/artificial-intelligence-intro-022/image-017.png)
+线性分类器的五个类别权重模板（由左至右）：dog（棕灰）、frog（黄绿）、horse（棕红/绿）、ship（蓝）、truck（灰紫）。
 
-![image](assets/artificial-intelligence-intro-022/image-018.png)
+线性分类器的五个类别权重模板（由左至右）：plane（蓝）、car（紫褐）、bird（绿）、cat（红褐/灰）、deer（绿棕）。
 
 <!-- page: 28 -->
 
@@ -960,7 +968,11 @@ Justin Johnson
 September 24, 2019
 Lecture 7 - 28
 
-![image](assets/artificial-intelligence-intro-022/image-019.png)
+![image](../_visuals/5e072bdd92e3fc2e4107961ceffd85786fbd96d301912a76b4fc3a0e28702ca3.png)
+
+一组视觉特征模板以 8×8 方格排列，共 64 个彩色小图，展示不同颜色、局部结构及纹理分布。
+
+
 
 <!-- page: 29 -->
 
@@ -999,7 +1011,11 @@ Justin Johnson
 September 24, 2019
 Lecture 7 - 29
 
-![image](assets/artificial-intelligence-intro-022/image-020.png)
+![image](../_visuals/9879c6206ea07d17fd1985bf7f0e28b5a149b0f2ebf4347976d2f08288f75c00.png)
+
+8×8 网格的实际卷积核可视化。各滤波器呈现不同方向的条纹、斜边、色彩梯度、颜色斑点及局部高频纹理；保留原图以展示学习到的多样视觉模式。
+
+
 
 <!-- page: 30 -->
 
@@ -1701,7 +1717,22 @@ Justin Johnson
 September 24, 2019
 Lecture 7 - 60
 
-![image](assets/artificial-intelligence-intro-022/image-021.png)
+
+
+## Conv2d
+
+```python
+torch.nn.Conv2d(in_channels, out_channels, kernel_size, stride=1, padding=0,
+                dilation=1, groups=1, bias=True, padding_mode='zeros')
+```
+
+Applies a 2D convolution over an input signal composed of several input planes.
+
+In the simplest case, the output value of the layer with input size $(N,C_{\mathrm{in}},H,W)$ and output $(N,C_{\mathrm{out}},H_{\mathrm{out}},W_{\mathrm{out}})$ can be precisely described as:
+
+$$\operatorname{out}(N_i,C_{\mathrm{out}_j})=\operatorname{bias}(C_{\mathrm{out}_j})+\sum_{k=0}^{C_{\mathrm{in}}-1}\operatorname{weight}(C_{\mathrm{out}_j},k)\star\operatorname{input}(N_i,k).$$
+
+
 
 <!-- page: 61 -->
 
@@ -1711,11 +1742,44 @@ Justin Johnson
 September 24, 2019
 Lecture 7 - 61
 
-![image](assets/artificial-intelligence-intro-022/image-022.png)
 
-![image](assets/artificial-intelligence-intro-022/image-023.png)
 
-![image](assets/artificial-intelligence-intro-022/image-024.png)
+## Conv3d
+
+```python
+torch.nn.Conv3d(in_channels, out_channels, kernel_size, stride=1, padding=0,
+                dilation=1, groups=1, bias=True, padding_mode='zeros')
+```
+
+
+
+
+
+## Conv2d
+
+```python
+torch.nn.Conv2d(in_channels, out_channels, kernel_size, stride=1, padding=0,
+                dilation=1, groups=1, bias=True, padding_mode='zeros')
+```
+
+Applies a 2D convolution over an input signal composed of several input planes.
+
+In the simplest case, the output value of the layer with input size $(N,C_{\mathrm{in}},H,W)$ and output $(N,C_{\mathrm{out}},H_{\mathrm{out}},W_{\mathrm{out}})$ can be precisely described as:
+
+$$\operatorname{out}(N_i,C_{\mathrm{out}_j})=\operatorname{bias}(C_{\mathrm{out}_j})+\sum_{k=0}^{C_{\mathrm{in}}-1}\operatorname{weight}(C_{\mathrm{out}_j},k)\star\operatorname{input}(N_i,k).$$
+
+
+
+
+
+## Conv1d
+
+```python
+torch.nn.Conv1d(in_channels, out_channels, kernel_size, stride=1, padding=0,
+                dilation=1, groups=1, bias=True, padding_mode='zeros')
+```
+
+
 
 <!-- page: 62 -->
 
@@ -1738,11 +1802,11 @@ September 24, 2019
 
 Lecture 7 - 62
 
-![image](assets/artificial-intelligence-intro-022/image-025.png)
+Pool（池化）示意：输入特征张量尺寸为 $224\times224\times64$，池化后输出为 $112\times112\times64$，通道数64不变，宽和高各缩小一半。图中抽取一个输入通道的 $224\times224$ 特征图，经 downsampling（降采样）得到 $112\times112$ 的对应特征图，再组成输出张量。
 
-![image](assets/artificial-intelligence-intro-022/image-026.png)
+$$\widehat{x}_{i,j}=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}$$
 
-![image](assets/artificial-intelligence-intro-022/image-027.png)
+Rectified Linear Unit (ReLU)：$$f(x)=\max(0,x)=\begin{cases}0,&x\le0,\\x,&x>0.\end{cases}$$ 图中横轴为 -10 至 10，负半轴函数值为 0，正半轴按斜率 1 线性增长至 10。
 
 <!-- page: 63 -->
 
@@ -1758,7 +1822,7 @@ September 24, 2019
 
 Lecture 7 - 63
 
-![image](assets/artificial-intelligence-intro-022/image-028.png)
+Pool（池化）示意：输入特征张量尺寸为 $224\times224\times64$，池化后输出为 $112\times112\times64$，通道数64不变，宽和高各缩小一半。图中抽取一个输入通道的 $224\times224$ 特征图，经 downsampling（降采样）得到 $112\times112$ 的对应特征图，再组成输出张量。
 
 <!-- page: 64 -->
 
@@ -1807,7 +1871,7 @@ September 24, 2019
 
 Lecture 7 - 64
 
-![image](assets/artificial-intelligence-intro-022/image-029.png)
+特征张量尺寸：$224\times224\times64$（宽、高各为 224，共 64 个通道）；图中突出展示单个通道平面。
 
 <!-- page: 65 -->
 
@@ -1858,11 +1922,11 @@ September 24, 2019
 
 Lecture 7 - 66
 
-![image](assets/artificial-intelligence-intro-022/image-030.png)
+Rectified Linear Unit (ReLU)：$$f(x)=\max(0,x)=\begin{cases}0,&x\le0,\\x,&x>0.\end{cases}$$ 图中横轴为 -10 至 10，负半轴函数值为 0，正半轴按斜率 1 线性增长至 10。
 
-![image](assets/artificial-intelligence-intro-022/image-031.png)
+$$\widehat{x}_{i,j}=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}$$
 
-![image](assets/artificial-intelligence-intro-022/image-032.png)
+Pool（池化）示意：输入特征张量尺寸为 $224\times224\times64$，池化后输出为 $112\times112\times64$，通道数64不变，宽和高各缩小一半。图中抽取一个输入通道的 $224\times224$ 特征图，经 downsampling（降采样）得到 $112\times112$ 的对应特征图，再组成输出张量。
 
 <!-- page: 67 -->
 
@@ -1879,7 +1943,7 @@ September 24, 2019
 
 Lecture 7 - 67
 
-![image](assets/artificial-intelligence-intro-022/image-033.png)
+卷积神经网络示意：最左侧输入图为字符 `K`，局部小窗口通过连线映射至第一组较大的绿色多通道特征图；后续橙色、绿色特征图依次缩小空间尺寸，仍具有多通道和局部连接。最后一组尺寸更小的橙色特征图经连线进入右侧的多层输出（由局部空间特征进一步汇聚）。
 
 <!-- page: 68 -->
 
@@ -1933,7 +1997,7 @@ September 24, 2019
 
 Lecture 7 - 68
 
-![image](assets/artificial-intelligence-intro-022/image-034.png)
+卷积神经网络示意：最左侧输入图为字符 `K`，局部小窗口通过连线映射至第一组较大的绿色多通道特征图；后续橙色、绿色特征图依次缩小空间尺寸，仍具有多通道和局部连接。最后一组尺寸更小的橙色特征图经连线进入右侧的多层输出（由局部空间特征进一步汇聚）。
 
 <!-- page: 69 -->
 
@@ -1987,7 +2051,7 @@ September 24, 2019
 
 Lecture 7 - 69
 
-![image](assets/artificial-intelligence-intro-022/image-035.png)
+卷积神经网络示意：最左侧输入图为字符 `K`，局部小窗口通过连线映射至第一组较大的绿色多通道特征图；后续橙色、绿色特征图依次缩小空间尺寸，仍具有多通道和局部连接。最后一组尺寸更小的橙色特征图经连线进入右侧的多层输出（由局部空间特征进一步汇聚）。
 
 <!-- page: 70 -->
 
@@ -2041,7 +2105,7 @@ September 24, 2019
 
 Lecture 7 - 70
 
-![image](assets/artificial-intelligence-intro-022/image-036.png)
+卷积神经网络示意：最左侧输入图为字符 `K`，局部小窗口通过连线映射至第一组较大的绿色多通道特征图；后续橙色、绿色特征图依次缩小空间尺寸，仍具有多通道和局部连接。最后一组尺寸更小的橙色特征图经连线进入右侧的多层输出（由局部空间特征进一步汇聚）。
 
 <!-- page: 71 -->
 
@@ -2095,7 +2159,7 @@ September 24, 2019
 
 Lecture 7 - 71
 
-![image](assets/artificial-intelligence-intro-022/image-037.png)
+卷积神经网络示意：最左侧输入图为字符 `K`，局部小窗口通过连线映射至第一组较大的绿色多通道特征图；后续橙色、绿色特征图依次缩小空间尺寸，仍具有多通道和局部连接。最后一组尺寸更小的橙色特征图经连线进入右侧的多层输出（由局部空间特征进一步汇聚）。
 
 <!-- page: 72 -->
 
@@ -2149,7 +2213,7 @@ September 24, 2019
 
 Lecture 7 - 72
 
-![image](assets/artificial-intelligence-intro-022/image-038.png)
+卷积神经网络示意：最左侧输入图为字符 `K`，局部小窗口通过连线映射至第一组较大的绿色多通道特征图；后续橙色、绿色特征图依次缩小空间尺寸，仍具有多通道和局部连接。最后一组尺寸更小的橙色特征图经连线进入右侧的多层输出（由局部空间特征进一步汇聚）。
 
 <!-- page: 73 -->
 
@@ -2203,7 +2267,7 @@ September 24, 2019
 
 Lecture 7 - 73
 
-![image](assets/artificial-intelligence-intro-022/image-039.png)
+卷积神经网络示意：最左侧输入图为字符 `K`，局部小窗口通过连线映射至第一组较大的绿色多通道特征图；后续橙色、绿色特征图依次缩小空间尺寸，仍具有多通道和局部连接。最后一组尺寸更小的橙色特征图经连线进入右侧的多层输出（由局部空间特征进一步汇聚）。
 
 <!-- page: 74 -->
 
@@ -2257,7 +2321,7 @@ September 24, 2019
 
 Lecture 7 - 74
 
-![image](assets/artificial-intelligence-intro-022/image-040.png)
+卷积神经网络示意：最左侧输入图为字符 `K`，局部小窗口通过连线映射至第一组较大的绿色多通道特征图；后续橙色、绿色特征图依次缩小空间尺寸，仍具有多通道和局部连接。最后一组尺寸更小的橙色特征图经连线进入右侧的多层输出（由局部空间特征进一步汇聚）。
 
 <!-- page: 75 -->
 
@@ -2311,7 +2375,7 @@ September 24, 2019
 
 Lecture 7 - 75
 
-![image](assets/artificial-intelligence-intro-022/image-041.png)
+卷积神经网络示意：最左侧输入图为字符 `K`，局部小窗口通过连线映射至第一组较大的绿色多通道特征图；后续橙色、绿色特征图依次缩小空间尺寸，仍具有多通道和局部连接。最后一组尺寸更小的橙色特征图经连线进入右侧的多层输出（由局部空间特征进一步汇聚）。
 
 <!-- page: 76 -->
 
@@ -2373,7 +2437,7 @@ September 24, 2019
 
 Lecture 7 - 76
 
-![image](assets/artificial-intelligence-intro-022/image-042.png)
+卷积神经网络示意：最左侧输入图为字符 `K`，局部小窗口通过连线映射至第一组较大的绿色多通道特征图；后续橙色、绿色特征图依次缩小空间尺寸，仍具有多通道和局部连接。最后一组尺寸更小的橙色特征图经连线进入右侧的多层输出（由局部空间特征进一步汇聚）。
 
 <!-- page: 77 -->
 
@@ -2405,11 +2469,11 @@ September 24, 2019
 
 Lecture 7 - 78
 
-![image](assets/artificial-intelligence-intro-022/image-043.png)
+Rectified Linear Unit (ReLU)：$$f(x)=\max(0,x)=\begin{cases}0,&x\le0,\\x,&x>0.\end{cases}$$ 图中横轴为 -10 至 10，负半轴函数值为 0，正半轴按斜率 1 线性增长至 10。
 
-![image](assets/artificial-intelligence-intro-022/image-044.png)
+Pool（池化）示意：输入特征张量尺寸为 $224\times224\times64$，池化后输出为 $112\times112\times64$，通道数64不变，宽和高各缩小一半。图中抽取一个输入通道的 $224\times224$ 特征图，经 downsampling（降采样）得到 $112\times112$ 的对应特征图，再组成输出张量。
 
-![image](assets/artificial-intelligence-intro-022/image-045.png)
+$$\widehat{x}_{i,j}=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}$$
 
 <!-- page: 79 -->
 
@@ -2433,7 +2497,7 @@ September 24, 2019
 
 Lecture 7 - 79
 
-![image](assets/artificial-intelligence-intro-022/image-046.png)
+$$\widehat{x}^{(k)}=\frac{x^{(k)}-\mathrm{E}[x^{(k)}]}{\sqrt{\mathrm{Var}[x^{(k)}]}}$$
 
 <!-- page: 80 -->
 
@@ -2461,7 +2525,13 @@ September 24, 2019
 
 Lecture 7 - 80
 
-![image](assets/artificial-intelligence-intro-022/image-047.png)
+
+
+$$\begin{aligned}\mu_j&=\frac1N\sum_{i=1}^{N}x_{i,j}\\
+\sigma_j^2&=\frac1N\sum_{i=1}^{N}(x_{i,j}-\mu_j)^2\\
+\widehat{x}_{i,j}&=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}.\end{aligned}$$
+
+
 
 <!-- page: 81 -->
 
@@ -2491,7 +2561,13 @@ September 24, 2019
 
 Lecture 7 - 81
 
-![image](assets/artificial-intelligence-intro-022/image-048.png)
+
+
+$$\begin{aligned}\mu_j&=\frac1N\sum_{i=1}^{N}x_{i,j}\\
+\sigma_j^2&=\frac1N\sum_{i=1}^{N}(x_{i,j}-\mu_j)^2\\
+\widehat{x}_{i,j}&=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}.\end{aligned}$$
+
+
 
 <!-- page: 82 -->
 
@@ -2523,7 +2599,14 @@ September 24, 2019
 
 Lecture 7 - 82
 
-![image](assets/artificial-intelligence-intro-022/image-049.png)
+
+
+$$\begin{aligned}\mu_j&=\frac1N\sum_{i=1}^{N}x_{i,j}\\
+\sigma_j^2&=\frac1N\sum_{i=1}^{N}(x_{i,j}-\mu_j)^2\\
+\widehat{x}_{i,j}&=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}\\
+y_{i,j}&=\gamma_j\widehat{x}_{i,j}+\beta_j.\end{aligned}$$
+
+
 
 <!-- page: 83 -->
 
@@ -2558,7 +2641,14 @@ September 24, 2019
 
 Lecture 7 - 83
 
-![image](assets/artificial-intelligence-intro-022/image-050.png)
+
+
+$$\begin{aligned}\mu_j&=\frac1N\sum_{i=1}^{N}x_{i,j}\\
+\sigma_j^2&=\frac1N\sum_{i=1}^{N}(x_{i,j}-\mu_j)^2\\
+\widehat{x}_{i,j}&=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}\\
+y_{i,j}&=\gamma_j\widehat{x}_{i,j}+\beta_j.\end{aligned}$$
+
+
 
 <!-- page: 84 -->
 
@@ -2598,7 +2688,14 @@ September 24, 2019
 
 Lecture 7 - 84
 
-![image](assets/artificial-intelligence-intro-022/image-051.png)
+
+
+$$\begin{aligned}\mu_j&=\frac1N\sum_{i=1}^{N}x_{i,j}\\
+\sigma_j^2&=\frac1N\sum_{i=1}^{N}(x_{i,j}-\mu_j)^2\\
+\widehat{x}_{i,j}&=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}\\
+y_{i,j}&=\gamma_j\widehat{x}_{i,j}+\beta_j.\end{aligned}$$
+
+
 
 <!-- page: 85 -->
 
@@ -2638,7 +2735,14 @@ September 24, 2019
 
 Lecture 7 - 85
 
-![image](assets/artificial-intelligence-intro-022/image-052.png)
+
+
+$$\begin{aligned}\mu_j&=\frac1N\sum_{i=1}^{N}x_{i,j}\\
+\sigma_j^2&=\frac1N\sum_{i=1}^{N}(x_{i,j}-\mu_j)^2\\
+\widehat{x}_{i,j}&=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}\\
+y_{i,j}&=\gamma_j\widehat{x}_{i,j}+\beta_j.\end{aligned}$$
+
+
 
 <!-- page: 86 -->
 
@@ -2699,7 +2803,7 @@ September 24, 2019
 
 Lecture 7 - 87
 
-![image](assets/artificial-intelligence-intro-022/image-053.png)
+$$\widehat{x}^{(k)}=\frac{x^{(k)}-\mathrm{E}[x^{(k)}]}{\sqrt{\mathrm{Var}[x^{(k)}]}}$$
 
 <!-- page: 88 -->
 
@@ -2741,7 +2845,11 @@ September 24, 2019
 
 Lecture 7 - 88
 
-![image](assets/artificial-intelligence-intro-022/image-054.png)
+![image](../_visuals/19272c1ae429066e4a20804c60c3397900d29c43208765234bafc98174cfb11e.png)
+
+训练曲线对比图：纵轴 0.4–0.8，横轴训练步数 5M–30M。图例：Inception（黑色虚线）、BN–Baseline（红色点划线）、BN–x5（蓝色点线）、BN–x30（蓝实线）、BN–x5–Sigmoid（洋红加号/点线），蓝色菱形表示 Steps to match Inception。Inception 接近 30M 步到约0.72；BN variants 更早达该水平，BN–x30 蓝线约 6M 步达到约0.75，Sigmoid 线约0.69附近趋稳。保留实际曲线以呈现经验数据与步数对比。
+
+
 
 <!-- page: 89 -->
 
@@ -2859,7 +2967,19 @@ September 24, 2019
 
 Lecture 7 - 92
 
-![image](assets/artificial-intelligence-intro-022/image-055.png)
+
+
+张量的三个方向在图中标为 $N$（样本/批次）、$C$（通道）、$H,W$（空间维度）。蓝色方块为同组参与均值和方差计算的元素，灰白色为其他元素。
+
+| 归一化 | 固定的维度 | 同一组归一化的维度 |
+|---|---|---|
+| Batch Norm | 固定一个通道 $C$ | $N,H,W$ |
+| Layer Norm | 固定一个样本 $N$ | $C,H,W$ |
+| Instance Norm | 固定一个样本 $N$ 和一个通道 $C$ | $H,W$ |
+
+对应图形：Batch Norm 选横跨多个样本的蓝色平面；Layer Norm 选同一样本全部通道的蓝色平面；Instance Norm 仅选单个样本单一通道的蓝色列。
+
+
 
 <!-- page: 93 -->
 
@@ -2872,7 +2992,20 @@ September 24, 2019
 
 Lecture 7 - 93
 
-![image](assets/artificial-intelligence-intro-022/image-056.png)
+
+
+张量的三个方向在图中标为 $N$（样本/批次）、$C$（通道）、$H,W$（空间维度）。蓝色方块为同组参与均值和方差计算的元素，灰白色为其他元素。
+
+| 归一化 | 固定维度 | 归一化范围 |
+|---|---|---|
+| Batch Norm | 单个 $C$ | $N,H,W$ |
+| Layer Norm | 单个 $N$ | $C,H,W$ |
+| Instance Norm | 单个 $N,C$ | $H,W$ |
+| Group Norm | 单个 $N$，一组通道 | 每组内的 $C,H,W$ |
+
+Group Norm 的蓝色区域是一个样本中相邻的多个通道（图示两列），其余通道分属其他组。
+
+
 
 <!-- page: 94 -->
 
@@ -2895,11 +3028,11 @@ September 24, 2019
 
 Lecture 7 - 94
 
-![image](assets/artificial-intelligence-intro-022/image-057.png)
+Rectified Linear Unit (ReLU)：$$f(x)=\max(0,x)=\begin{cases}0,&x\le0,\\x,&x>0.\end{cases}$$ 图中横轴为 -10 至 10，负半轴函数值为 0，正半轴按斜率 1 线性增长至 10。
 
-![image](assets/artificial-intelligence-intro-022/image-058.png)
+Pool（池化）示意：输入特征张量尺寸为 $224\times224\times64$，池化后输出为 $112\times112\times64$，通道数64不变，宽和高各缩小一半。图中抽取一个输入通道的 $224\times224$ 特征图，经 downsampling（降采样）得到 $112\times112$ 的对应特征图，再组成输出张量。
 
-![image](assets/artificial-intelligence-intro-022/image-059.png)
+$$\widehat{x}_{i,j}=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}$$
 
 <!-- page: 95 -->
 
@@ -2927,11 +3060,11 @@ September 24, 2019
 
 Lecture 7 - 95
 
-![image](assets/artificial-intelligence-intro-022/image-060.png)
+Pool（池化）示意：输入特征张量尺寸为 $224\times224\times64$，池化后输出为 $112\times112\times64$，通道数64不变，宽和高各缩小一半。图中抽取一个输入通道的 $224\times224$ 特征图，经 downsampling（降采样）得到 $112\times112$ 的对应特征图，再组成输出张量。
 
-![image](assets/artificial-intelligence-intro-022/image-061.png)
+Rectified Linear Unit (ReLU)：$$f(x)=\max(0,x)=\begin{cases}0,&x\le0,\\x,&x>0.\end{cases}$$ 图中横轴为 -10 至 10，负半轴函数值为 0，正半轴按斜率 1 线性增长至 10。
 
-![image](assets/artificial-intelligence-intro-022/image-062.png)
+$$\widehat{x}_{i,j}=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}$$
 
 <!-- page: 96 -->
 
@@ -2953,11 +3086,11 @@ Justin Johnson
 September 24, 2019
 Lecture 7 - 96
 
-![image](assets/artificial-intelligence-intro-022/image-063.png)
+$$\widehat{x}_{i,j}=\frac{x_{i,j}-\mu_j}{\sqrt{\sigma_j^2+\varepsilon}}$$
 
-![image](assets/artificial-intelligence-intro-022/image-064.png)
+Pool（池化）示意：输入特征张量尺寸为 $224\times224\times64$，池化后输出为 $112\times112\times64$，通道数64不变，宽和高各缩小一半。图中抽取一个输入通道的 $224\times224$ 特征图，经 downsampling（降采样）得到 $112\times112$ 的对应特征图，再组成输出张量。
 
-![image](assets/artificial-intelligence-intro-022/image-065.png)
+Rectified Linear Unit (ReLU)：$$f(x)=\max(0,x)=\begin{cases}0,&x\le0,\\x,&x>0.\end{cases}$$ 图中横轴为 -10 至 10，负半轴函数值为 0，正半轴按斜率 1 线性增长至 10。
 
 <!-- page: 97 -->
 
@@ -2969,7 +3102,7 @@ Justin Johnson
 September 24, 2019
 Lecture 7 - 97
 
-![image](assets/artificial-intelligence-intro-022/image-066.png)
+卷积神经网络示意：最左侧输入图为字符 `K`，局部小窗口通过连线映射至第一组较大的绿色多通道特征图；后续橙色、绿色特征图依次缩小空间尺寸，仍具有多通道和局部连接。最后一组尺寸更小的橙色特征图经连线进入右侧的多层输出（由局部空间特征进一步汇聚）。
 
 <!-- page: 98 -->
 

@@ -158,7 +158,16 @@ locator_type: slide
 
 - 性能测试的重要性
   - 产品的性能对用户是否会持续使用该产品影响很大
-![image](assets/software-testing-034/image-001.png)
+
+
+| 页面加载时间 | 愿意等待的用户比例 |
+|---|---|
+| 10秒 | 84% |
+| 15秒 | 51% |
+| 20秒 | 26% |
+| 30秒 | 5% |
+
+
 
 <!-- slide: 16 -->
 
@@ -184,7 +193,11 @@ locator_type: slide
 - 18
 - 负载测试
   - 下图是某网站随着用户数量的增加，对应的响应时间也在增加的趋势图
-![image](assets/software-testing-034/image-002.png)
+![image](../_visuals/5449d875484ee131d44b7a78c49861f033c1fc5f2125d55bb67070b94933d6e6.png)
+
+纵轴：响应时间(秒)，刻度1、2、3；横轴：在线用户(个)，刻度0、100、200、300、400、500、600、700、800。曲线单调向上，在线用户数较少时响应时间变化较小，人数增多后上升愈快。没有给定精确公式。
+
+
 
 <!-- slide: 19 -->
 
@@ -201,7 +214,16 @@ locator_type: slide
 
 - 负载测试
   - 例2
-![image](assets/software-testing-034/image-003.png)
+
+
+Vertical axis: Response Time (Sec), 0 to 18 in intervals of 2. Horizontal axis: number of users. Red annotation **Performance Plateau** circles the curves around 10–100 users.
+
+| Users | 1 | 10 | 25 | 50 | 75 | 100 | 125 | 150 | 175 | 200 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| HomePage | 6.38 | 4.25 | 4.14 | 4.48 | 4.59 | 4.48 | 5.07 | 5.33 | 6.89 | 15.70 |
+| Page 1 | 4.77 | 4.01 | 3.67 | 3.60 | 3.81 | 3.71 | 4.19 | 4.71 | 4.85 | 12.10 |
+
+
 
 <!-- slide: 21 -->
 
@@ -226,8 +248,26 @@ locator_type: slide
 ## 基本概念
 
 - 压力测试
-![image](assets/software-testing-034/image-004.png)
-![image](assets/software-testing-034/image-005.png)
+
+
+Response Time (Sec) vs. users, vertical ticks 0–18 by 2. Red annotation **Stress Region** circles the curves around 100–175 users.
+
+| Users | 1 | 10 | 25 | 50 | 75 | 100 | 125 | 150 | 175 | 200 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| HomePage | 6.38 | 4.25 | 4.14 | 4.48 | 4.59 | 4.48 | 5.07 | 5.33 | 6.89 | 15.70 |
+| Page 1 | 4.77 | 4.01 | 3.67 | 3.60 | 3.81 | 3.71 | 4.19 | 4.71 | 4.85 | 12.10 |
+
+
+
+
+Vertical axis: Response Time (Sec), 0 to 18 in intervals of 2. Horizontal axis: number of users. Red annotation **Performance Plateau** circles the curves around 10–100 users.
+
+| Users | 1 | 10 | 25 | 50 | 75 | 100 | 125 | 150 | 175 | 200 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| HomePage | 6.38 | 4.25 | 4.14 | 4.48 | 4.59 | 4.48 | 5.07 | 5.33 | 6.89 | 15.70 |
+| Page 1 | 4.77 | 4.01 | 3.67 | 3.60 | 3.81 | 3.71 | 4.19 | 4.71 | 4.85 | 12.10 |
+
+
 
 <!-- slide: 24 -->
 
@@ -263,7 +303,13 @@ locator_type: slide
 ## 基本概念
 
 - 响应时间
-![image](assets/software-testing-034/image-006.png)
+
+
+时间轴从左至右：
+用户开始 →（操作）→ 用户结束 →（网络传输）→ 系统开始 →（系统处理）→ 系统结束 →（网络传输）→ 传输结束 →（思考）→ 用户开始下一个操作。
+响应：从用户结束到传输结束（包含两段网络传输与系统处理）。
+
+
 
 <!-- slide: 28 -->
 
@@ -355,7 +401,16 @@ locator_type: slide
 ## 基本概念
 
 - 并发量响应时间关系
-![image](assets/software-testing-034/image-007.png)
+
+
+Response Time (Sec) vs. users, y-axis 0–18 by 2.
+
+| Users | 1 | 10 | 25 | 50 | 75 | 100 | 125 | 150 | 175 | 200 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Home Page | 6.38 | 4.25 | 4.14 | 4.48 | 4.59 | 4.48 | 5.07 | 5.33 | 6.89 | 15.74 |
+| Page 1 | 4.77 | 4.01 | 3.67 | 3.6 | 3.81 | 3.71 | 4.19 | 4.71 | 4.85 | 12.12 |
+
+
 
 <!-- slide: 38 -->
 
@@ -619,66 +674,214 @@ locator_type: slide
 - JMeter介绍
   - 运行/停止测试计划
     - 运行一个测试计划，只需要点击“play”按钮：
-![image](assets/software-testing-034/image-008.png)
+
+
+Apache JMeter (2.11 r1554548); JavaCodeGeeks.jmx
+
+Tree: Java Code Geeks Web HTTP; Java Code Geeks Web Thread Group (selected), DB MySQL Thread Group, JUnit Test Plan; WorkBench.
+
+Thread Group
+- Name: Java Code Geeks Web Thread Group
+- Comments: empty
+- Action to be taken after a Sampler error: Continue (selected), Start Next Thread Loop, Stop Thread, Stop Test, Stop Test Now.
+- Thread Properties: Number of Threads (users): 5; Ramp-Up Period (in seconds): 1; Loop Count: 10; Forever unchecked; Delay Thread creation until needed unchecked; Scheduler unchecked.
+
+Toolbar: green triangle **Start** highlighted.
+
+
 
 <!-- slide: 59 -->
 
 - JMeter介绍
   - 运行/停止测试计划
     - 通过点击“停止”按钮，可以停止测试：
-![image](assets/software-testing-034/image-009.png)
+
+
+Apache JMeter (2.11 r1554548); JavaCodeGeeks.jmx
+
+Tree: Java Code Geeks Web HTTP; Java Code Geeks Web Thread Group (selected), DB MySQL Thread Group, JUnit Test Plan; WorkBench.
+
+Thread Group
+- Name: Java Code Geeks Web Thread Group
+- Comments: empty
+- Action to be taken after a Sampler error: Continue (selected), Start Next Thread Loop, Stop Thread, Stop Test, Stop Test Now.
+- Thread Properties: Number of Threads (users): 5; Ramp-Up Period (in seconds): 1; Loop Count: 10; Forever unchecked; Delay Thread creation until needed unchecked; Scheduler unchecked.
+
+Toolbar: red **Stop** button highlighted.
+
+
 
 <!-- slide: 60 -->
 
 - JMeter介绍
   - 运行/停止测试计划
     - 通过点击“停止”按钮，可以停止测试：
-![image](assets/software-testing-034/image-010.png)
+
+
+Apache JMeter (2.11 r1554548); JavaCodeGeeks.jmx
+
+Tree: Java Code Geeks Web HTTP; Java Code Geeks Web Thread Group (selected), DB MySQL Thread Group, JUnit Test Plan; WorkBench.
+
+Thread Group
+- Name: Java Code Geeks Web Thread Group
+- Comments: empty
+- Action to be taken after a Sampler error: Continue (selected), Start Next Thread Loop, Stop Thread, Stop Test, Stop Test Now.
+- Thread Properties: Number of Threads (users): 5; Ramp-Up Period (in seconds): 1; Loop Count: 10; Forever unchecked; Delay Thread creation until needed unchecked; Scheduler unchecked.
+
+Toolbar: red **Stop** button highlighted.
+
+
 
 <!-- slide: 61 -->
 
 - JMeter Web测试计划实例1
   - 通过实际例子，了解如何通过HTTP协议测试一个特定的网页的测试计划。
   - HTTP协议：协议是指计算机通信网络中两台计算机之间进行通信所必须共同遵守的规定或规则，超文本传输协议(HTTP)是一种通信协议，它允许将超文本标记语言(HTML)文档从Web服务器传送到客户端的浏览器
-![image](assets/software-testing-034/image-011.png)
+Google Chrome、Safari、Firefox、Internet Explorer（浏览器）→ Request → Web Server；Web Server → Response → 浏览器。
 
 <!-- slide: 62 -->
 
 - JMeter Web测试计划实例1
   - 命名测试计划
   - 保存测试计划
-![image](assets/software-testing-034/image-012.png)
+
+
+Apache JMeter (3.1 r1770033). 菜单：文件、编辑、Search、运行、选项、帮助。
+树节点：Test Baidu（选中，测试计划）；工作台。
+测试计划：名称 Test Baidu；注释空。
+
+
 
 <!-- slide: 63 -->
 
 - JMeter Web测试计划实例1
   - 添加线程组
     - 设置线程数，过渡时期，迭代次数，以及发生错误后的处理方式等
-![image](assets/software-testing-034/image-013.png)
+
+
+Apache JMeter (3.1 r1770033)
+树：Test Baidu → 线程组；工作台。
+线程组名称：LinkTest；注释空。
+在取样器错误后要执行的动作。
+线程属性：线程数1；Ramp-Up Period (in seconds) 1；循环次数1，永远未选；Delay Thread creation until needed 未选；调度器未选。
+调度器配置：持续时间（秒）空；启动延迟（秒）空；启动时间2017/04/04 16:15:28；结束时间2017/04/04 16:15:28。
+
+
 
 <!-- slide: 64 -->
 
 - JMeter Web测试计划实例1
   - 添加HTTP请求取样器
-![image](assets/software-testing-034/image-014.png)
+
+
+Apache JMeter (3.1 r1770033)
+树：Test Baidu → LinkTest → RequestBaidu；工作台。
+HTTP请求，名称 RequestBaidu，注释空；Web服务器：服务器名称或IP www.baidu.com；协议 http，方法 GET；路径空。
+Basic / Advanced; Implementation blank; Content encoding blank; 自动重定向未选，跟随重定向和 Use KeepAlive 已选，Use multipart/form-data for POST 和 Browser-compatible headers 未选。Parameters / Body Data / Files Upload (Parameters selected, empty).
+
+
 
 <!-- slide: 65 -->
 
 - JMeter Web测试计划实例1
   - 添加结果监听器
-![image](assets/software-testing-034/image-015.png)
+
+
+Apache JMeter (3.1 r1770033)
+树：Test Baidu → LinkTest → RequestBaidu；察看结果树；工作台。
+察看结果树：名称 RequestBaidu-tree-result；注释空。所有数据写入一个文件，文件名空。Search 输入框、Case sensitive、Regular exp.、Search、Reset。显示格式 Text；取样器结果。
+
+
 
 <!-- slide: 66 -->
 
 - JMeter Web测试计划实例1
   - 保存并运行测试计划
-![image](assets/software-testing-034/image-016.png)
+
+
+RequestBaidu-tree-result.jmx - Apache JMeter 3.1
+树：Test Baidu → LinkTest → RequestBaidu、RequestBaidu-tree-result；工作台。
+察看结果树名称 RequestBaidu-tree-result；所有数据写入一个文件：文件名空。Search、Case sensitive、Regular exp.、Search、Reset。Text，RequestBaidu（绿色成功）；选项卡：取样器结果、请求、响应数据。
+
+Thread Name: LinkTest 1-1
+Sample Start: 2017-04-04 16:25:01 CST
+Load time: 212
+Connect Time: 175
+Latency: 212
+Size in bytes: 2781
+Sent bytes:182
+Headers size in bytes: 400
+Body size in bytes: 2381
+Sample Count: 1
+Error Count: 0
+Data type ("text"|"bin"|""): text
+Response code: 200
+Response message: OK
+
+Response headers:
+HTTP/1.1 200 OK
+Server: bfe/1.0.8.18
+Date: Tue, 04 Apr 2017 08:24:59 GMT
+Content-Type: text/html
+Content-Length: 2381
+Last-Modified: Mon, 23 Jan 2017 13:27:49 GMT
+Connection: Keep-Alive
+ETag: "588604d5-94d"
+Cache-Control: private, no-cache, no-store, proxy-revalidate, no-transform
+Pragma: no-cache
+Set-Cookie: BDORZ=27315; max-age=86400; domain=.baidu.com; path=/
+Accept-Ranges: bytes
+
+HTTPSampleResult fields:
+ContentType: text/html
+DataEncoding: null
+
+
 
 <!-- slide: 67 -->
 
 - JMeter Web测试计划实例1
   - 保存并运行测试计划
-![image](assets/software-testing-034/image-017.png)
+
+
+RequestBaidu-tree-result.jmx - Apache JMeter 3.1
+树：Test Baidu → LinkTest → RequestBaidu、RequestBaidu-tree-result；工作台。
+察看结果树名称 RequestBaidu-tree-result；所有数据写入一个文件：文件名空。Search、Case sensitive、Regular exp.、Search、Reset。Text，RequestBaidu（绿色成功）；选项卡：取样器结果、请求、响应数据。
+
+Thread Name: LinkTest 1-1
+Sample Start: 2017-04-04 16:25:01 CST
+Load time: 212
+Connect Time: 175
+Latency: 212
+Size in bytes: 2781
+Sent bytes:182
+Headers size in bytes: 400
+Body size in bytes: 2381
+Sample Count: 1
+Error Count: 0
+Data type ("text"|"bin"|""): text
+Response code: 200
+Response message: OK
+
+Response headers:
+HTTP/1.1 200 OK
+Server: bfe/1.0.8.18
+Date: Tue, 04 Apr 2017 08:24:59 GMT
+Content-Type: text/html
+Content-Length: 2381
+Last-Modified: Mon, 23 Jan 2017 13:27:49 GMT
+Connection: Keep-Alive
+ETag: "588604d5-94d"
+Cache-Control: private, no-cache, no-store, proxy-revalidate, no-transform
+Pragma: no-cache
+Set-Cookie: BDORZ=27315; max-age=86400; domain=.baidu.com; path=/
+Accept-Ranges: bytes
+
+HTTPSampleResult fields:
+ContentType: text/html
+DataEncoding: null
+
+
 
 <!-- slide: 68 -->
 
@@ -686,14 +889,26 @@ locator_type: slide
   - 添加定时器
   - 需要改变线程组循环次数
   - 改变线程延迟，查看效果
-![image](assets/software-testing-034/image-018.png)
+
+
+RequestBaidu-tree-result.jmx - Apache JMeter
+树：Test Baidu → LinkTest → RequestBaidu、RequestBaidu-tree-result、TimerForRequestBaidu；工作台。
+固定定时器：名称 TimerForRequestBaidu；注释空；线程延迟（毫秒）：2000。
+
+
 
 <!-- slide: 69 -->
 
 - JMeter Web测试计划实例1
   - 添加断言
     - 响应时间断言
-![image](assets/software-testing-034/image-019.png)
+
+
+RequestBaidu-tree-result.jmx - Apache JMeter
+树：Test Baidu → LinkTest → RequestBaidu、RequestBaidu-tree-result、TimerForRequestBaidu、DurationAsseration；工作台。
+断言持续时间：名称 DurationAsseration；注释空；Apply to: Main sample and sub-samples / Main sample only（选中）/ Sub-samples only；持续时间（毫秒）50。
+
+
 
 <!-- slide: 70 -->
 
@@ -701,7 +916,16 @@ locator_type: slide
   - 添加断言
     - 响应时间断言
     - 响应尺寸断言
-![image](assets/software-testing-034/image-020.png)
+
+
+RequestBaidu-tree-result.jmx - Apache JMeter (3.1 r1770033)
+树：Test Baidu → LinkTest → RequestBaidu、RequestBaidu-tree-result、TimerForRequestBaidu、DurationAsseration、Baidu-Size- Assertion。
+Size Assertion；名称 Baidu-Size- Assertion；注释空。
+Apply to: Main sample and sub-samples; Main sample only (selected); Sub-samples only; JMeter Variable.
+Response Size Field to Test: Full Response (selected); Response Headers; Response Body; 响应代码；右侧剩余选项被裁断。
+Size to Assert: 字节大小30000；比较类型 =, !=, >, < (selected), >=, <=。
+
+
 
 <!-- slide: 71 -->
 
@@ -731,7 +955,22 @@ http://www.weather.com.cn/weather/101230101.shtml
         - http://toy1.weather.com.cn
   - 设置查询路径和查询内容：/search?cityname=上海
     - 了解URL相关知识
-![image](assets/software-testing-034/image-021.png)
+
+
+URL(Uniform Resource Locator) 地址用于描述一个网络上的资源，基本格式如下
+
+`schema://host[:port#]/path/.../[?query-string][#anchor]`
+
+| 字段 | 说明 |
+|---|---|
+| scheme | 指定底层使用的协议(例如：http, https, ftp) |
+| host | HTTP服务器的IP地址或者域名 |
+| port# | HTTP服务器的默认端口是80，这种情况下端口号可以省略。如果使用了别的端口（原图行末裁断） |
+| path | 访问资源的路径 |
+| query-string | 发送给http服务器的数据 |
+| anchor- | 锚 |
+
+
 
 <!-- slide: 73 -->
 
@@ -741,7 +980,14 @@ http://www.weather.com.cn/weather/101230101.shtml
         - http://toy1.weather.com.cn
   - 设置查询路径和查询内容：/search?cityname=上海
     - 了解URL相关知识
-![image](assets/software-testing-034/image-022.png)
+
+
+Variable.jmx - Apache JMeter (3.1 r1770033)
+树：VariableTestPlan → VariableThreadGroup → HTTP请求；工作台。
+名称 HTTP请求；注释空；Web服务器 toy1.weather.com.cn；协议 http；方法 GET；路径 `/search?cityname=上海`。
+Basic / Advanced; Implementation blank; Content encoding blank; 自动重定向未选，跟随重定向和 Use KeepAlive 已选，Use multipart/form-data for POST 和 Browser-compatible headers 未选。Parameters / Body Data / Files Upload (Parameters selected, empty).
+
+
 
 <!-- slide: 74 -->
 
@@ -752,7 +998,16 @@ http://www.weather.com.cn/weather/101230101.shtml
   - 设置查询路径和查询内容：/search?cityname=上海
     - 了解URL相关知识
   - 为请求的信息头管理器中添加Referer信息，建立请求的上下文
-![image](assets/software-testing-034/image-023.png)
+
+
+Variable.jmx - Apache JMeter (3.1 r1770033)
+树：VariableTestPlan → VariableThreadGroup → Request1 → headmanager1；viewresult1；工作台。
+HTTP信息头管理器：名称 headmanager1；注释空；信息头存储在信息头管理器中。
+| 名称 | 值 |
+|---|---|
+| Referer | http://www.weather.com.cn |
+
+
 
 <!-- slide: 75 -->
 
@@ -760,14 +1015,46 @@ http://www.weather.com.cn/weather/101230101.shtml
   - 建立监听器
   - 保存并执行测试计划
   - 查看监听结果
-![image](assets/software-testing-034/image-024.png)
+
+
+JSON：两个 Request1 均为绿色成功；选项卡 取样器结果、请求、响应数据（选中）。
+
+可见响应数据（原图末尾截断）：
+```json
+(
+[
+ {
+  "ref":"10102010003A~shanghai~上海犹太难民纪念馆~Shanghai Jewish Refugees Museum~上海犹太难民纪念馆~Shanghai Jewish Refugees Museum~~200000~~上海市景点"
+ },
+ {
+  "ref":"10102010005A~shanghai~上海城市景点规划展示馆~Shanghai Urban Planning Exhibition Center~上海城市景点规划展示馆~Shanghai Urban Planning Exhibition Center~~200000~~上海市景点"
+ },
+ {
+  "ref":"10102010009A~shanghai~上海自然博物馆(上海科技馆分馆)~Shanghai Natural History Museum~上海自然博物馆(上海科技馆分馆)~Shanghai Natural History Museum~~200000~~上海市景点"
+ },
+ {
+  "ref":"10102010011A~shanghai~上海博物馆~Shanghai Museum~上海博物馆~Shanghai Museum~~200000~~上海市景点"
+ },
+ {
+  "ref":"10102010016A~shanghai~上海动物园~Shanghai Zoo~上海动物园~Shanghai Zoo~~200000~~上海市景点"
+ },
+```
+
+
 
 <!-- slide: 76 -->
 
 - JMeter Web测试计划实例2
   - 添加Response Asseration
     - （上一个例子中看到了Duration与Size断言）
-![image](assets/software-testing-034/image-025.png)
+
+
+Variable.jmx - Apache JMeter
+树：VariableTestPlan → VariableThreadGroup → Request1 → headmanager1、ResponseAsseration1；viewresult1；工作台。
+响应断言：名称 ResponseAsseration1；注释空；Apply to: Main sample only (selected), Main sample and sub-samples。
+要测试的响应字段；模式匹配规则（选项未显示）；要测试的模式：上海。
+
+
 
 <!-- slide: 77 -->
 
@@ -775,7 +1062,16 @@ http://www.weather.com.cn/weather/101230101.shtml
   - 添加Response Asseration
     - （上一个例子中看到了Duration与Size断言）
   - 使用用户自定义的变量（在配置元件中）
-![image](assets/software-testing-034/image-026.png)
+
+
+Variable.jmx - Apache JMeter (3.1 r1770033)
+树：VariableTestPlan → VariableThreadGroup → Request1 → headmanager1、ResponseAsseration1、userdefinedvariable1；viewresult1；工作台。
+用户定义的变量：名称 userdefinedvariable1；注释空。
+| 名称 | 值 |
+|---|---|
+| city | 上海 |
+
+
 
 <!-- slide: 78 -->
 
@@ -783,7 +1079,18 @@ http://www.weather.com.cn/weather/101230101.shtml
   - 从第一个请求返回的信息中，获取上海的城市代码
   - 通过添加一个后置的正则表达式处理器实现
   - (\d{9}?)~.*?~上海
-![image](assets/software-testing-034/image-027.png)
+
+
+Variable.jmx - Apache JMeter (3.1 r1770033)
+树：VariableTestPlan → VariableThreadGroup → Request1 → headmanager1、ResponseAsseration1、userdefinedvariable1、Regular Expression 1；viewresult1；Request2；工作台。
+正则表达式提取器：名称 Regular Expression 1；注释空。Apply to: Main sample and sub-samples; Main sample only (selected); Sub-samples only; JMeter Variable. 要检查的响应字段。
+引用名称：shanghaicode
+正则表达式：`(\d{9}?)~.*?~上海`
+模板：$1$
+匹配数字（0代表随机）：0
+缺省值：空；Use empty default value 未选。
+
+
 
 <!-- slide: 79 -->
 
@@ -794,13 +1101,36 @@ http://www.weather.com.cn/weather/101230101.shtml
   - 建立第二个HTTP Request
     - 配置服务器为www.weather.com.cn
     - 配置请求路径为/weather2d/${citycode}.shtml
-![image](assets/software-testing-034/image-028.png)
+
+
+Variable.jmx - Apache JMeter (3.1 r1770033)
+树：VariableTestPlan → VariableThreadGroup → Request1 → RegularExpression1、headmanager1、ResponseAsseration1、userdefinedvariable1；viewresult1；Request2；工作台。
+HTTP请求名称 Request2；注释空；Web服务器 www.weather.com.cn；协议 http；方法 GET；路径 `/weather2d/${citycode}.shtml`。
+Basic / Advanced; Implementation blank; Content encoding blank; 自动重定向未选，跟随重定向和 Use KeepAlive 已选，Use multipart/form-data for POST 和 Browser-compatible headers 未选。Parameters / Body Data / Files Upload (Parameters selected, empty).
+
+
 
 <!-- slide: 80 -->
 
 - JMeter Web测试计划实例2
   - 查看结果
-![image](assets/software-testing-034/image-029.png)
+
+
+察看结果树：文件名、Search、Case sensitive、Regular exp.、Search、Reset。显示格式 HTML (download resources)，选项卡取样器结果、请求、响应数据。左侧多个 Request1 和 Request2 结果，大部分绿色成功，3个 Request1 红色失败（第一个展开有 ResponseAsseration1），另一个 Request2 红色失败；最后选中绿色 Request2。
+响应数据中天气网站可见文本：
+今天是　设为首页 保存至桌面 省级站 English
+输入景点名、城市名 查天气
+首页
+天气：国内 国际 预警 雷达 云图 现在天气 专业产品
+今日天气重点
+北方局部气温或创新低 南方多雨阴冷
+资讯：新闻 图片 视频 台风 专题
+热门资讯
+-40℃下的生活
+新闻 图片 视频 台风 专题
+（底部页面被裁断）
+
+
 
 <!-- slide: 81 -->
 
@@ -848,7 +1178,19 @@ http://www.weather.com.cn/weather/101230101.shtml
   - 然后为HTTP采样器建立BeanShell PostProcesser元素
   - 在BeanShell PostProcesser中编写如下脚本：
         - print(ctx.getCurrentSampler());
-![image](assets/software-testing-034/image-030.png)
+
+
+Apache JMeter：BeanShell Sampler script.jmx（C:\Users\nyw\Desktop\测试课程\BeanShell Sampler script.jmx）。测试计划 → setUp Thread Group → HTTP请求 → BeanShell PostProcessor（选中）；线程组下另有查看结果树；工作台。
+- 名称：BeanShell PostProcessor；注释：空。
+- Reset bsh.Interpreter before each call：Reset Interpreter: False
+- Parameters to be passed to BeanShell (-> String Parameters and String []bsh.args)：Parameters 空
+- Script file (overrides script)：File Name 空
+- Script (variables: ctx vars props prev data log)：
+```java
+print(ctx.getCurrentSampler());
+```
+
+
 
 <!-- slide: 86 -->
 
@@ -860,8 +1202,8 @@ http://www.weather.com.cn/weather/101230101.shtml
   - 运行JMeter，输出为：
   - ctx即JMeter运行环境提供的一个变量，代表整个上下文
   - 通过控制ctx调用JMeter API，可以获得更多的信息
-![image](assets/software-testing-034/image-031.png)
-![image](assets/software-testing-034/image-032.png)
+控制台输出：`http:/`（原截图仅一个斜杠）。
+控制台输出：`http://baidu.com/`。
 
 <!-- slide: 87 -->
 
@@ -873,17 +1215,54 @@ http://www.weather.com.cn/weather/101230101.shtml
   - 运行JMeter，输出为：
   - ctx即JMeter运行环境提供的一个变量，代表整个上下文
   - 通过控制ctx调用JMeter API，可以获得更多的信息
-![image](assets/software-testing-034/image-033.png)
-![image](assets/software-testing-034/image-034.png)
-![image](assets/software-testing-034/image-035.png)
+控制台输出：`http:/`（原截图仅一个斜杠）。
+控制台输出：`http://baidu.com/`。
+
+
+### Method Summary
+
+| Return type | Method | Description |
+|---|---|---|
+| void | `cleanAfterSample()` | Clean cached data after sample |
+| void | `clear()` | |
+| Sampler | `getCurrentSampler()` | |
+| StandardJMeterEngine | `getEngine()` | |
+| SampleResult | `getPreviousResult()` | |
+| Sampler | `getPreviousSampler()` | Returns the previousSampler. |
+| `Map<String,Object>` | `getSamplerContext()` | Sampler context is cleaned up as soon as Post-Processor have ended |
+| JMeterThread | `getThread()` | |
+| AbstractThreadGroup | `getThreadGroup()` | |
+| int | `getThreadNum()` | Returns the threadNum. |
+| JMeterVariables | `getVariables()` | Gives access to the JMeter variables for the current thread. |
+| boolean | `isReinitializingSubControllers()` | |
+| boolean | `isRestartNextLoop()` | a restart of the loop was required ? |
+| boolean | `isSamplingStarted()` | |
+| void | `setCurrentSampler(Sampler sampler)` | |
+
+
 
 <!-- slide: 88 -->
 
 - JMeter 脚本编写
   - 为HTTP请求采样器添加一个Cookie
   - 继续在BeanShell PostProcesser中编写如下脚本：print(ctx.getCurrentSampler().getCookieManager().get(0).toString());
-![image](assets/software-testing-034/image-036.png)
-![image](assets/software-testing-034/image-037.png)
+
+
+Apache JMeter (3.1 r1770033)，BeanShell Sampler script.jmx。测试计划 → setUp Thread Group → HTTP请求 → HTTP Cookie 管理器（与 BeanShell PostProcessor 并列）；另有查看结果树、工作台。
+- 名称：HTTP Cookie 管理器；注释：空。
+- Options：「每次反复清除Cookies？」未勾选。
+- Implementation: HC4CookieHandler；Cookie Policy: standard。
+- 存储在Cookie管理器中的Cookie：名称 aaa；值 333；域 localhost；最右一格可见 `/`（列名被裁切）。
+
+
+
+
+Cookie 记录（制表符分隔）：
+```text
+localhost	TRUE	/	FALSE	0	aaa	333
+```
+
+
 
 <!-- slide: 89 -->
 
@@ -912,14 +1291,38 @@ http://www.weather.com.cn/weather/101230101.shtml
 - JMeter做压力测试
   - 实例： 在一台电脑用JMeter模拟200个用户，同时去使用百度搜索不同的关键字， 查看页面返回的时间是否在正常范围内
   - 首先，新建一个txt文档，写入搜索关键字
-![image](assets/software-testing-034/image-038.png)
+
+
+keyword.txt（记事本）：
+```text
+软件测试， 白盒
+软件测试， 黑盒
+软件测试， 质量保证
+软件测试， 自动化测试
+```
+
+
 
 <!-- slide: 93 -->
 
 - JMeter做压力测试
   - 其次，打开JMeter，新建测试计划，并加入线程组
   - 然后，新建配置元件：CSV Data Set Config，用以配置关键字所在文件的相关信息
-![image](assets/software-testing-034/image-039.png)
+
+
+Apache JMeter 3.1 r1770033，StressTest.jmx（C:\Users\nyw\Desktop\测试课程\StressTest.jmx）。StressTest → 线程组 → CSV Data Set Config（选中）；工作台。
+名称：CSV Data Set Config；注释：空。
+Configure the CSV Data Source:
+- Filename: C:\Users\nyw\Desktop\测试课程\keyword.txt
+- File encoding: utf-8
+- Variable Names (comma-delimited): Course,Content
+- Delimiter (use '\t' for tab): ,
+- Allow quoted data?: False
+- Recycle on EOF ?: True
+- Stop thread on EOF ?: False
+- Sharing mode: All threads
+
+
 
 <!-- slide: 94 -->
 
@@ -927,15 +1330,24 @@ http://www.weather.com.cn/weather/101230101.shtml
   - 其次，打开JMeter，新建测试计划，并加入线程组
   - 然后，新建配置元件：CSV Data Set Config，用以配置关键字所在文件的相关信息
   - 接着，添加HTTP请求采样器，并进行配置
-![image](assets/software-testing-034/image-040.png)
-![image](assets/software-testing-034/image-041.png)
+服务器名称或IP：`cn.bing.com`。
+路径：`/search?q=${Course}+${Content}`。
 
 <!-- slide: 95 -->
 
 - JMeter做压力测试
   - 接着， 设置Thread Group， 控制模拟多少用户
     - 其中Ramp-up Period表示在该时间内完成所有线程
-![image](assets/software-testing-034/image-042.png)
+
+
+线程属性：
+- 线程数：200
+- Ramp-Up Period (in seconds): 10
+- 循环次数：10；「永远」未勾选
+- Delay Thread creation until needed：未勾选
+- 调度器：未勾选
+
+
 
 <!-- slide: 96 -->
 
@@ -944,19 +1356,40 @@ http://www.weather.com.cn/weather/101230101.shtml
     - 线程数：一个用户占一个线程，  200个线程就是模拟200个用户
     - Ramp-up Period： 设置线程需要多长时间全部启动。如果线程数为200 ，准备时长为10 ，那么需要1秒钟启动20个线程
     - 每个线程发送请求的次数。如果线程数为200 ，循环次数为10 ，那么每个线程发送10次请求。总请求数为200*10=2000
-![image](assets/software-testing-034/image-043.png)
+
+
+线程属性：
+- 线程数：200
+- Ramp-Up Period (in seconds): 10
+- 循环次数：10；「永远」未勾选
+- Delay Thread creation until needed：未勾选
+- 调度器：未勾选
+
+
 
 <!-- slide: 97 -->
 
 - JMeter做压力测试
   - 最后， 添加聚合报告监听器，并运行JMeter
-![image](assets/software-testing-034/image-044.png)
+Apache JMeter，StressTest.jmx。树状结构：StressTest → 线程组 → CSV Data Set Config、HTTP请求、查看结果树、聚合报告（选中）；工作台。聚合报告：名称「聚合报告」，注释空，所有数据写入一个文件，文件名空。表头可见 Label、# Samples、Average（右部截断）；总体行 # Samples=0。
 
 <!-- slide: 98 -->
 
 - JMeter做压力测试
   - 通过聚合报告，查看结果：
-![image](assets/software-testing-034/image-045.png)
+
+
+Apache JMeter (2.11 r1554548)，Thread Group.jmx（C:\Users\xiaot\Desktop\Thread Group.jmx）。Test Plan → Thread Group → CSV Data Set Config、HTTP Request、Summary Report（选中）；WorkBench。
+Summary Report：Name: Summary Report；Comments 空；Write results to file / Read from file；Filename 空；Browse...；Log/Display Only（Errors、Successes 未勾选）；Configure。
+| Label | # Samples | Average | Min | Max | Std. Dev. | Error % | Throughput | KB/sec | Avg. Bytes |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|
+| HTTP Re... | 2000 | 1483 | 84 | 10950 | 1386.34 | 0.00% | 106.2/sec | 3314.64 | 31966.5 |
+| TOTAL | 2000 | 1483 | 84 | 10950 | 1386.34 | 0.00% | 106.2/sec | 3314.64 | 31966.5 |
+
+红色标注：发送了2000个请求；平均返回时间是1.4秒，非常快；没有出现错误。
+底部：Include group name in label? 未选；Save Table Data；Save Table Header 已选。
+
+
 
 <!-- slide: 99 -->
 

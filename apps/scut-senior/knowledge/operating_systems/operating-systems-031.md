@@ -259,7 +259,18 @@ JOB4
 18D 19A
 20B
 
-![image](assets/operating-systems-031/image-001.jpeg)
+
+
+|Process|Allocation A|B|C|Max A|B|C|
+|---|---:|---:|---:|---:|---:|---:|
+|P0|0|1|0|7|5|3|
+|P1|3|0|2|3|2|2|
+|P2|3|0|2|9|0|2|
+|P3|2|1|1|2|2|2|
+|P4|0|0|2|4|3|3|
+Available (A,B,C) = (2,3,0).
+
+
 
 <!-- page: 4 -->
 

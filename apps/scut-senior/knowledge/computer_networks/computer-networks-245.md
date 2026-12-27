@@ -10,4 +10,14 @@ locator_type: none
 
 # PDU各层名称
 
-![page-001.png](assets/computer-networks-245/page-001.png)
+
+
+| TCP/IP各层 | PDU名称 |
+|---|---|
+| 应用层 | APDU |
+| 运输层 | 段 |
+| 网络层 | 分组 |
+| 数据链路层 | 帧 |
+| 物理层 | 比特流 |
+
+

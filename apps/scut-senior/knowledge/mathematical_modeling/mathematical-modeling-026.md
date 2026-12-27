@@ -1188,7 +1188,7 @@ i
 
 -763-
 
-![image](assets/mathematical-modeling-026/image-001.png)
+支持向量机示意：中央分类超平面 $\omega\cdot x+b=0$，两侧平行边界 $\omega\cdot x+b=-1$、$\omega\cdot x+b=1$。方形点分布在负侧，圆形点分布在正侧；两条边界分别标有内侧、外侧，支持向量位于边界上。
 
 <!-- page: 4 -->
 
@@ -1983,7 +1983,7 @@ j <
 
 -765-
 
-![image](assets/mathematical-modeling-026/image-002.png)
+中央分类超平面 $\omega\cdot x+b=0$，两侧平行边界 $\omega\cdot x+b=-1$、$\omega\cdot x+b=1$。方形与圆形样本各有部分落在间隔内部或错误侧；边界标注内侧、外侧。
 
 <!-- page: 6 -->
 
@@ -5404,7 +5404,7 @@ i
 
 -773-
 
-![image](assets/mathematical-modeling-026/image-003.png)
+(a) 两类样本（左下圆点、右上方点）由近竖直分隔线隔开，平行间隔线距离窄；(b) 同一组样本由左上至右下倾斜的分隔线隔开，垂直间隔更宽。说明可分超平面中应选择间隔最大的方案。
 
 <!-- page: 14 -->
 

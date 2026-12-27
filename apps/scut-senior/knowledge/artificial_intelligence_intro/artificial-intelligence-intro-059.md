@@ -16,8 +16,8 @@ locator_type: slide
 
 - 课件采用鲍军鹏 博士的课件版本：2.0
 - 2010年1月
-![image](assets/artificial-intelligence-intro-059/image-001.png)
-![image](assets/artificial-intelligence-intro-059/image-002.png)
+
+A.I. — ARTIFICIAL INTELLIGENCE
 - 主讲：文贵华
 - crghwen@scut.edu.cn
 
@@ -56,7 +56,7 @@ locator_type: slide
 
 - 神经细胞是构成神经系统的基本单元，称之为生物神经元，或者简称为神经元。神经元主要由三个部分组成：细胞体、轴突、树突。
 - 神经元解剖结构
-![image](assets/artificial-intelligence-intro-059/image-003.png)
+神经元结构与神经冲动传导示意。图由左至右分为感受部、传导部、效应部。感受部包括树突、细胞体；中央为轴突，右端分支为轴突末梢。图中另标出突触。神经冲动传导方向箭头从左至右，即由细胞体一端沿轴突通向轴突末梢。
 
 <!-- slide: 6 -->
 
@@ -76,14 +76,18 @@ locator_type: slide
 ## 生物神经元兴奋脉冲
 
 - 神经元的兴奋过程电位变化
-![image](assets/artificial-intelligence-intro-059/image-004.jpg)
+![image](../_visuals/6de06d5717d6847baacbe576881ca0a8936354bea53bd5857c33e27fd25bb24c.jpg)
+
+纵轴为 mv（毫伏），从约 -100 到 +80；横轴为 $t$。静息电位标在约 -80 mV，阈值标在约 -45 mV。膜电位先在静息电位与阈值之间小幅变化，达到阈值后急剧上升至约 +75 mV，再回落并穿过阈值，图示兴奋电脉冲的阈值以上时间约 1 ms；随后继续回落至静息电位附近/以下。
+
+
 
 <!-- slide: 8 -->
 
 ## 生物神经元突触结构
 
 - 突触结构
-![image](assets/artificial-intelligence-intro-059/image-005.jpg)
+神经元突触示意：上方的轴突末梢膨大形成末端，其内部含多个囊泡；末梢下方为突触间隙；间隙另一侧为树突膜，树突膜上标有受体。原图标签：轴突末梢、囊泡、突触间隙、树突膜、受体。
 
 <!-- slide: 9 -->
 
@@ -229,7 +233,7 @@ locator_type: slide
 - ui——代表神经元i的活跃值，即神经元状态；
 - yj——代表神经元j的输出。对于多层网络而言，也是另外一个神经元的一个输入；
 - θi——代表神经元i的阈值。
-![image](assets/artificial-intelligence-intro-059/image-006.png)
+单个人工神经元示意：输入 $v_1,v_2,v_3,\ldots,v_i,\ldots,v_n$ 沿箭头分别通过权重 $w_{11},w_{12},w_{13},\ldots,w_{1i},\ldots,w_{1n}$ 连接至神经元节点 $u_1$，该圆形节点中标记阈值 $\theta_1$；节点输出通过矩形函数模块 $f(u_1)$ 后向右输出。
 
 <!-- slide: 22 -->
 
@@ -245,7 +249,7 @@ locator_type: slide
 
 - 为用连续型的函数表达神经元的非线性变换能力，常采用s型函数:
 - MP模型在发表时并没有给出一个学习算法来调整神经元之间的连接权。但是，我们可以根据需要，采用一些常见的算法来调整神经元连接权，以达到学习目的。
-![image](assets/artificial-intelligence-intro-059/image-007.png)
+图中纵轴为 $f(u)$，横轴为 $u$，原点标为 0。S 形曲线单调上升，在较负的 $u$ 时趋于 0，在较正的 $u$ 时趋于 1（上方虚线为 $f(u)=1$）。
 
 <!-- slide: 24 -->
 
@@ -267,13 +271,25 @@ locator_type: slide
 
 - 前向网络
 - 神经元分层排列，分别组成输入层、中间层（隐层）和输出层。每一层神经元只接收来自前一层神经元的输出。
-![image](assets/artificial-intelligence-intro-059/image-008.png)
+
+
+**多级网**
+
+输入层：$x_1,x_2,\ldots,x_n$ → 多层隐藏层 → 输出层：$o_1,o_2,\ldots,o_m$。图中输入层每个圆形输入节点与下一隐藏层的各矩形节点连接；相邻两个画出的隐藏层同样有多个交叉和水平的向右连线；以省略号和箭头表示继续传输至输出层。输出层由各矩形节点向右输出各 $o_j$。
+
+2004-2-18　74。
+
+
 
 <!-- slide: 26 -->
 
 ## 从输出层到输入层有反馈的网络
 
-![image](assets/artificial-intelligence-intro-059/image-009.png)
+![必要图示](../_visuals/8b430380d6562451eb042afbbef6d044f26baf4a57d556e01f9709616fc73440.png)
+
+循环网（2004-2-18，第80页）：输入层 $x_1,x_2,\ldots,x_n$，输出层 $o_1,o_2,\ldots,o_m$；中间为多层神经元，层间有前向连接，输出又经反馈路径返回前面的神经元。
+
+
 
 <!-- slide: 27 -->
 
@@ -361,7 +377,7 @@ locator_type: slide
 - 其结构如下图所示
   - 感知器处理单元对n个输入进行加权和操作y即：
   - 其中，wi为第i个输入到处理单元的连接权值,θ为阈值, f取阶跃函数
-![image](assets/artificial-intelligence-intro-059/image-010.png)
+图2.2 感知器处理单元：输入 $x_1,x_2,\ldots,x_n$ 分别经权值 $w_1,w_2,\ldots,w_n$ 输入处理单元（阈值 $\theta$），输出为 $f(\cdot)$。
 
 <!-- slide: 37 -->
 
@@ -375,7 +391,16 @@ locator_type: slide
 - 当取wl＝w2＝1， θ ＝0.5时，上式完成逻辑“或”的运算。
 - (3)“非”运算，
 - 当取wl=-1，w2＝0， θ ＝-1时,完成逻辑“非”的运算。
-![image](assets/artificial-intelligence-intro-059/image-011.png)
+
+
+| $x_1$ | $x_2$ | $y=x_1\land x_2$ | $y=x_1\lor x_2$ | $\bar{x}_1$ |
+|---|---|---|---|---|
+|0|0|0|0|1|
+|0|1|0|1|1|
+|1|0|0|1|0|
+|1|1|1|1|0|
+
+
 
 <!-- slide: 38 -->
 
@@ -385,7 +410,7 @@ locator_type: slide
   - 对于一个两输入的简单感知器，每个输入取值为0和1，如上面结出的逻辑运算，所有输入样本有四个，记为(x1，x2)：(0，0)，(0，1)，(1，0)，(1，1)，构成了样本输入空间。
   - 例如，在二维平面上，对于“或”运算，各个样本的分布如下图所示。
   - 直线 1*x1+1*x2-0.5＝0 将二维平面分为两部分，上部为激发区(y=1，用★表示)，下部为抑制区(y＝0，用☆表示)。
-![image](assets/artificial-intelligence-intro-059/image-012.png)
+图中横坐标为 $x_1$，纵坐标为 $x_2$；四点为 $(0,0),(0,1),(1,0),(1,1)$，向右下倾斜的分界线把原点与其他三点分开（截距均约为0.5）。
 
 <!-- slide: 39 -->
 
@@ -433,7 +458,7 @@ locator_type: slide
 ## 用多层感知器解决异或问题
 
 - 对于上面述及的异或问题，用一个简单的二层感知器就可得到解决
-![image](assets/artificial-intelligence-intro-059/image-013.png)
+$$\begin{aligned}x_1^{(1)}&=f(1\cdot x_1^{(0)}+1\cdot x_2^{(0)}-0.5),\\x_2^{(1)}&=f((-1)\cdot x_1^{(0)}+(-1)\cdot x_2^{(0)}-(-1.5)),\\y&=f(1\cdot x_1^{(1)}+1\cdot x_2^{(1)}-1.5).\end{aligned}$$
 
 <!-- slide: 45 -->
 
@@ -494,8 +519,8 @@ locator_type: slide
 
 ## BP算法中的激活函数
 
-![image](assets/artificial-intelligence-intro-059/image-014.png)
-![image](assets/artificial-intelligence-intro-059/image-015.png)
+以输出 $o$ 为横坐标、$f'(net)$ 为纵坐标，曲线在 $o=0,1$ 处为零，在 $o=0.5$ 时达到峰值0.25，关于 $o=0.5$ 对称。
+$$o=\frac1{1+e^{-net}}$$
 - 可以用其它的函数作为激活函数，只要该函数是处处可导的。
 
 <!-- slide: 51 -->
@@ -520,7 +545,7 @@ locator_type: slide
 - （2）按极小化误差的方式调整权矩阵。
 - （3）累计网络关于整个样本集的误差。
 - 4、如果网络误差足够小，则停止训练。否则重复第2、3步。
-![image](assets/artificial-intelligence-intro-059/image-016.png)
+$$E=\sum_p E_p$$
 
 <!-- slide: 53 -->
 
@@ -576,9 +601,9 @@ locator_type: slide
 ## 最速下降法
 
 - 最速下降法，要求E的极小点
-![image](assets/artificial-intelligence-intro-059/image-017.png)
-![image](assets/artificial-intelligence-intro-059/image-018.png)
-![image](assets/artificial-intelligence-intro-059/image-019.png)
+$$\Delta w_{ij}\propto-\frac{\partial E}{\partial w_{ij}}$$
+误差 $E$ 随 $w_{ij}$ 形成谷底曲线：位于谷底右侧时，切线斜率为正，即 $\frac{\partial E}{\partial w_{ij}}>0$，因此 $\Delta w_{ij}<0$。
+误差 $E$ 随 $w_{ij}$ 形成谷底曲线：位于谷底左侧时，切线斜率为负，即 $\frac{\partial E}{\partial w_{ij}}<0$，因此 $\Delta w_{ij}>0$。
 
 <!-- slide: 58 -->
 

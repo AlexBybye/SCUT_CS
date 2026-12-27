@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-039/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -38,7 +38,7 @@ IP是什么？
 
 IP地址编址
 
-![image](assets/computer-networks-039/image-002.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -83,7 +83,7 @@ B
 
 3
 
-![image](assets/computer-networks-039/image-003.jpeg)
+
 
 <!-- page: 4 -->
 
@@ -130,25 +130,49 @@ B
 
 数据
 
-![image](assets/computer-networks-039/image-004.jpeg)
+
 
 <!-- page: 5 -->
 
 真实的IP分组长什么样？
 
-![image](assets/computer-networks-039/image-005.jpeg)
 
-![image](assets/computer-networks-039/image-006.jpeg)
+
+
+
+Wireshark抓包实例。菜单File、Edit、View、Go、Capture、Analyze、Statistics、Help；Filter、Expression、Clear、Apply。
+|No.|Time|Source|Destination|Protocol|
+|---|---:|---|---|---|
+|515|8.540885|125.217.241.254|125.217.241.245|ARP|
+|516|8.541290|125.217.241.254|125.217.241.245|ARP|
+|517|8.583122|222.201.156.38|255.255.255.255|UDP|
+|518|8.601524|222.201.156.43|222.201.156.127|BROWSE|
+|519|8.601783|00000000.0011d8841|00000000.ffffffff|BROWSE|
+|520|8.733506|125.217.241.254|192.168.1.100|ARP|
+Info列：ARP 125.217.241.254 is at 00:30:18:aa:23…；UDP Source port:1004，Destination port（右侧截断）；BROWSE Local Master Announcement JUJUMAO…；BROWSE Host Announcement JUJUMAO…。
+选择的Frame 340（232 bytes on wire, 232 bytes captured）；Ethernet II，Src:222.201.156.43 (00:11:d8:84:19:5a)，Dst:Broadcast (ff:ff:ff:ff:ff:ff)，Type: IP (0x0800)。
+Internet Protocol：Src 222.201.156.43，Dst 222.201.156.127；Version 4；Header length 20 bytes；Differentiated Services Field 0x00 (DSCP 0x00: Default; ECN 0x00)；Total Length 218；Identification 0xedd6 (60886)；Flags 0x00，Reserved bit、Don't fragment、More fragments均Not set；Fragment offset 0；Time to live 128；Protocol UDP (0x11)；Header Checksum 0x55fe [correct]；Source 222.201.156.43；Destination 222.201.156.127。
+User Datagram Protocol：Src Port netbios-dgm (138)，Dst Port netbios-dgm (138)。下部其余内容被截图边界截断。
+
+
 
 <!-- page: 6 -->
 
 No.4得分率 49%
 
-![image](assets/computer-networks-039/image-007.jpeg)
 
-![image](assets/computer-networks-039/image-008.jpeg)
 
-![image](assets/computer-networks-039/image-009.jpeg)
+
+
+多选题（2分）No.4：IPv4分组中，如果头部长度字段HL的二进制值是0101，则，关于这个分组，哪些说法是错误的？（多选）
+A. 头部长度有5个字节
+B. 头部长度有20个字节
+C. 这个分组的选项有5个字节
+D. 这个分组没有选项
+
+
+
+答题统计：完成人数61/76，完成率80%，正确率49%。A、C为绿色（正确选项），B、D为红色（错误选项）；柱高按图刻度约A50、B12、C37、D23，图中未标精确数。
 
 <!-- page: 7 -->
 
@@ -175,7 +199,7 @@ D
 
 提交
 
-![image](assets/computer-networks-039/image-010.jpeg)
+
 
 <!-- page: 8 -->
 
@@ -208,7 +232,7 @@ D
 
 提交
 
-![image](assets/computer-networks-039/image-011.jpeg)
+
 
 <!-- page: 9 -->
 
@@ -216,9 +240,9 @@ D
 
 Fragment！
 
-![image](assets/computer-networks-039/image-012.jpeg)
 
-![image](assets/computer-networks-039/image-013.jpeg)
+
+IPv4分片相关字段（按图中顺序）：数据报标识号｜标志｜分片偏移。
 
 <!-- page: 10 -->
 
@@ -265,7 +289,7 @@ Fragment！
 
 数据
 
-![image](assets/computer-networks-039/image-014.jpeg)
+
 
 <!-- page: 11 -->
 
@@ -291,7 +315,7 @@ MF
 
 2**13=8192，以8字节为单位
 
-![image](assets/computer-networks-039/image-015.jpeg)
+
 
 <!-- page: 12 -->
 
@@ -320,7 +344,7 @@ MTU
 
 式中，数据字段的最大尺寸。
 
-![image](assets/computer-networks-039/image-016.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -350,7 +374,7 @@ X.25
 802.11
 2272
 
-![image](assets/computer-networks-039/image-017.jpeg)
+
 
 <!-- page: 14 -->
 
@@ -372,7 +396,7 @@ X.25
 
 除了最后一个分片，其余分片均为最大。
 
-![image](assets/computer-networks-039/image-018.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -403,7 +427,7 @@ R2
 
 MTU=620
 
-![image](assets/computer-networks-039/image-019.jpeg)
+
 
 <!-- page: 16 -->
 
@@ -423,7 +447,7 @@ MTU=620
 
 错信息。
 
-![image](assets/computer-networks-039/image-020.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -446,7 +470,7 @@ MTU=620
 
 2^13=8192片
 
-![image](assets/computer-networks-039/image-021.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -465,7 +489,7 @@ MTU=620
 1500B
 1500B
 
-![image](assets/computer-networks-039/image-022.jpeg)
+
 
 <!-- page: 19 -->
 
@@ -485,7 +509,7 @@ MTU=620
 
 第三个分片：370~500,1020B（F3：？）
 
-![image](assets/computer-networks-039/image-023.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -514,7 +538,7 @@ D
 
 提交
 
-![image](assets/computer-networks-039/image-024.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -555,7 +579,7 @@ n
 
 所需总的分片数是：                     （上取整）
 
-![image](assets/computer-networks-039/image-025.jpeg)
+
 
 <!-- page: 22 -->
 
@@ -628,7 +652,7 @@ n
 
 i
 
-![image](assets/computer-networks-039/image-026.jpeg)
+
 
 <!-- page: 23 -->
 
@@ -641,7 +665,7 @@ i
 
 作答
 
-![image](assets/computer-networks-039/image-027.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -657,9 +681,9 @@ i
 
 PMTU（Path MTU）（类型3代码4 ICMP消息）
 
-![image](assets/computer-networks-039/image-028.jpeg)
 
-![image](assets/computer-networks-039/image-029.jpeg)
+
+数据包（有长度字段）路径MTU探测示意：源端发送长度1400的数据包，第一个路由器向源端返回“Try 1200”；源端改发1200，第二个路由器返回“Try 900”；长度900的数据包到达目标端。
 
 <!-- page: 25 -->
 
@@ -667,7 +691,7 @@ i
 
 IPv4有什么缺点？
 
-![image](assets/computer-networks-039/image-030.jpeg)
+
 
 <!-- page: 26 -->
 
@@ -689,10 +713,10 @@ IPv4有什么缺点？
 
 分片偏移量的计算
 
-![image](assets/computer-networks-039/image-031.jpeg)
+
 
 <!-- page: 27 -->
 
 有问题吗？
 
-![image](assets/computer-networks-039/image-032.jpeg)
+

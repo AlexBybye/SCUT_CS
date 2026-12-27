@@ -126,7 +126,13 @@ Contents of Acceptance Testing
 
 7
 
-![image](assets/software-testing-007/image-001.jpeg)
+
+
+- Source program、Coding list、Technical documentation、Management documentation → Software Configuration Review → Effective Configuration → User Approval。
+- Requirement specification、Project contract、User documentation、System software → Software Validity Testing → Effective Software → User Approval。
+- User Approval → Software Delivery。
+
+
 
 <!-- page: 8 -->
 
@@ -228,7 +234,17 @@ Alpha Testing & Beta Testing
 
 13
 
-![image](assets/software-testing-007/image-002.jpeg)
+
+
+| Alpha Testing | Beta Testing |
+|---|---|
+| **Basic Understanding** | |
+| First phase of testing in Customer Validation | Second phase of testing in Customer Validation |
+| Performed at developer's site - testing environment. Hence, the activities can be controlled | Performed in real environment, and hence activities cannot be controlled |
+| Build released for Alpha Testing is called Alpha Release | Build released for Beta Testing is called Beta Release |
+| Issues / Bugs are logged into the identified tool directly and are fixed by developer at high priority | Issues / Bugs are collected from real users in the form of suggestions / feedbacks and are considered as improvements for future releases. |
+
+
 
 <!-- page: 14 -->
 
@@ -236,7 +252,15 @@ Alpha Testing & Beta Testing
 
 14
 
-![image](assets/software-testing-007/image-003.jpeg)
+
+
+| | Alpha Testing | Beta Testing |
+|---|---|---|
+| Participants | Technical Experts, Specialized Testers with good domain knowledge (new or who were already part of System Testing phase), Subject Matter Expertise | End users to whom the product is designed |
+| Test Duration | Many test cycles conducted | Only 1 or 2 test cycles conducted |
+| Rewards | No specific rewards or prizes for participants | Participants are rewarded |
+
+
 
 <!-- page: 15 -->
 

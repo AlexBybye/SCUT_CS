@@ -21,7 +21,7 @@ locator_type: slide
 <!-- slide: 2 -->
 
 - 2.1 概述
-![image](assets/artificial-intelligence-intro-010/image-001.png)
+
 
 <!-- slide: 3 -->
 
@@ -96,7 +96,7 @@ locator_type: slide
 <!-- slide: 10 -->
 
 - 2.2 知识表示方法
-![image](assets/artificial-intelligence-intro-010/image-002.png)
+
 
 <!-- slide: 11 -->
 
@@ -404,7 +404,7 @@ locator_type: slide
 <!-- slide: 41 -->
 
 - 2.3 知识获取与管理
-![image](assets/artificial-intelligence-intro-010/image-003.png)
+
 
 <!-- slide: 42 -->
 
@@ -529,8 +529,29 @@ locator_type: slide
 - R是知识库中的关系集合，
 - SE×R×E代表知识库中的三元组集合。
 - 一个例子
-![image](assets/artificial-intelligence-intro-010/image-004.png)
-![image](assets/artificial-intelligence-intro-010/image-005.png)
+
+
+| 实体 | 关系 | 实体值 |
+|---|---|---|
+| 广东增值税电子普通发票 | 校验码 | 17866792090175297885 |
+| 广东增值税电子普通发票 | 校验码 | 05160031932430170487 |
+| 广东增值税电子普通发票 | 开票人 | 黄大吉 |
+| 广东增值税电子普通发票 | 开票人 | 张帆 |
+| 广东增值税电子普通发票 | 开票人 | 郭之卉 |
+| 广东增值税电子普通发票 | 开户行账号 | 中国工商银行广州天河支行（右侧如有后续内容已截断） |
+| 广东增值税电子普通发票 | 开户行账号 | 建行增城碧桂园分理处440…（原图截断） |
+| 广东增值税电子普通发票 | 地址、电话 | 广州中新广州知识城凤凰三…（原图截断） |
+| 广东增值税电子普通发票 | 地址、电话 | 广州市增城区荔城街北三环…（原图截断） |
+| 广东增值税电子普通发票 | 复核 | 邓柳燕 |
+
+原图底部另外有被裁去的行，不能可靠读取。
+
+
+![image](../_visuals/e6c0c2f7760b515b2a1c04d8469e0c891981e61e2d13b7dcbabb9793ad862cf0.png)
+
+知识图谱示例：红色节点为广东、山东、湖南、江西、湖北等增值税发票实体，蓝色节点为名称、金额、校验码、购买方地址电话、开票人、复核、开户行等实体或值，箭头旁标注实体关系。多个发票节点通过购买方地址、电话这一关系连接到共同的蓝色节点“武汉经济…”。节点及标签中省略部分为原图界面中的截断，不补全。
+
+
 
 <!-- slide: 54 -->
 
@@ -625,7 +646,7 @@ locator_type: slide
 <!-- slide: 61 -->
 
 - 2.4 基于知识的系统
-![image](assets/artificial-intelligence-intro-010/image-006.png)
+
 
 <!-- slide: 62 -->
 
@@ -702,13 +723,21 @@ locator_type: slide
 <!-- slide: 69 -->
 
 - 2.4.4 知识系统举例
-![image](assets/artificial-intelligence-intro-010/image-007.png)
+江西省图书馆机器人对话视频画面（爱奇艺 iQIYI 标志）。字幕：“我要去了一楼就把你扔到六楼去”。
 - 江西省图书馆内两个机器人吵架？！
 - 你如何看待？
-![image](assets/artificial-intelligence-intro-010/image-008.png)
+江西省图书馆（JIANGXI PROVINCIAL LIBRARY）两台机器人对话画面。字幕：“图图我们不吵架了好不好呀”。
   - 视频地址
   - https://www.bilibili.com/video/BV14V41187sj/?spm_id_from=autoNext
-![image](assets/artificial-intelligence-intro-010/image-009.png)
+
+
+百度为您找到相关结果约922,000个　搜索工具
+
+**江西省图书馆两名机器人吵架火遍全网:这吵架对话让网友笑趴**
+
+2021年1月1日　近日,江西南昌。江西省图书馆发布“两名机器人吵架”视频引发关注,不少网友纷纷表示,这对机器人的对话实在是太搞笑了。从视频中可以看出,两个“小家伙”开启日常…（原截图摘要截断。）
+
+
 
 <!-- slide: 70 -->
 

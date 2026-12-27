@@ -59,7 +59,7 @@ locator_type: slide
 - 设计是一个两个部分的迭代过程
   - 概念设计 (系统设计)
   - 技术设计
-![image](assets/software-engineering-015/image-001.jpg)
+System designers（系统设计者）分别制定CONCEPTUAL DESIGN（概念设计，WHAT、function）以及TECHNICAL DESIGN（技术设计，HOW、form）。概念设计面向Customers（客户）；技术设计面向System builders（系统构建者）。
 
 <!-- slide: 6 -->
 
@@ -89,7 +89,18 @@ locator_type: slide
 ## 5.1 设计是什么?概念设计 (continued)
 
 - 两种设计文档的区别
-![image](assets/software-engineering-015/image-002.jpg)
+
+
+CONCEPTUAL DESIGN:
+“The user will be able to route messages to any other user on any other network computer.”
+
+TECHNICAL DESIGN:
+Network topology
+Protocol used
+Prescribed bps rate
+...
+
+
 
 <!-- slide: 9 -->
 
@@ -148,7 +159,7 @@ locator_type: slide
 - 系统有
   - 数据流（管道）作为输入和输出
   - 数据从输入到输出的转换 (过滤器)
-![image](assets/software-engineering-015/image-003.jpg)
+Pipe and Filter（管道-过滤器）示意：箭头=Pipe，方框=Filter。命名六个未标名的过滤器F1–F6（从左、上中、下中、中右、上右、下右）：输入→F1；F1分叉→F2、F3；F2与F3分别→F4；F4经两条并行管道→F5，F5→输出；F3→F6，F6→另一输出，并通过反馈管道回到F3。
 
 <!-- slide: 15 -->
 
@@ -206,7 +217,7 @@ locator_type: slide
 
 ## 5.3体系结构风格和策略分层系统的例子
 
-![image](assets/software-engineering-015/image-004.png)
+OSI参考模型（自上而下）：应用层、表示层、会话层、传输层、网络层、数据链路层、物理层。
 
 <!-- slide: 20 -->
 
@@ -226,7 +237,7 @@ locator_type: slide
 - 主要优点: 开放性
   - 数据表示对不同的厂商都是可用的，这样厂商可以构建工具来访问信息库
   - 缺点: 数据必须是所有知识源可接受的形式
-![image](assets/software-engineering-015/image-005.jpg)
+Repository (Shared Data)为中心共享数据仓库；Knowledge source 1、2、3、4、5、6分别与Repository双向交换数据。
 
 <!-- slide: 22 -->
 
@@ -247,7 +258,7 @@ locator_type: slide
 
 - 分布式系统通常用拓扑结构对它们进行描述
 - 可以将其组织为如图所示的环形结构或星形结构
-![image](assets/software-engineering-015/image-006.jpg)
+Ring topology（环型拓扑）：6台计算机首尾相连构成环。Star topology（星型拓扑）：1台中心计算机分别连接5台外围计算机，形成星型。
 
 <!-- slide: 24 -->
 
@@ -327,7 +338,18 @@ locator_type: slide
 - 根据设计空间考虑设计原则
 - 每个权衡至少反映两个纬度的选择
 - 典型的设计空间：
-![image](assets/software-engineering-015/image-007.jpg)
+
+
+Data entry（数据输入）与Ease of use（易用性）示意：
+|输入方式|易用性|
+|---|---|
+|Voice recognition|High|
+|Command line|Low|
+|Forms|Medium|
+|Touch screen|High|
+|OCR|Medium|
+
+
 
 <!-- slide: 31 -->
 
@@ -370,7 +392,7 @@ locator_type: slide
 - 高度耦合：当两个构件之间有大量依赖关系的时候
 - 松散耦合：当两个构件具有某种程度的依赖，但他们之间的相互连接比较弱
 - 非耦合：构件之间不存在相互连接
-![image](assets/software-engineering-015/image-008.jpg)
+Uncoupled - no dependencies（无耦合：四个独立模块，彼此没有依赖）；Loosely coupled - some dependencies（松耦合：四个模块间少量相互依赖）；Highly coupled - many dependencies（高耦合：四个模块间密集、多重相互依赖）。
 
 <!-- slide: 35 -->
 
@@ -382,7 +404,7 @@ locator_type: slide
   - 构件控制其他构件的数量
   - 构件之间接口的复杂程度
 - 耦合度测量的范围：
-![image](assets/software-engineering-015/image-009.jpg)
+耦合由高至低（HIGH COUPLING→LOW，LOOSE）：Content coupling（内容耦合）→Common coupling（公共耦合）→Control coupling（控制耦合）→Stamp coupling（标记耦合）→Data coupling（数据耦合）→Uncoupled（无耦合）。
 
 <!-- slide: 36 -->
 
@@ -399,14 +421,14 @@ locator_type: slide
 ## 5.5好设计的特性内容耦合
 
 - 当一个构件修改了另一个构件的内部数据项时，或一个构件内的分支转移到另外一个构件中的时候，可能出现内容耦合
-![image](assets/software-engineering-015/image-010.jpg)
+内容耦合示例：模块层次A→B、C；C→D、E；B的代码（Component B）中含Go to D1，D代码（Component D）也含Go to D1及内部标号D1:，图中用虚箭头表示B直接跳转到D内部位置，越过模块边界。
 
 <!-- slide: 38 -->
 
 ## 5.5好设计的特性公共耦合
 
 - 对公共数据的改变意味着需要通过反向跟踪所有访问过该数据的构件来评估该改变的影响
-![image](assets/software-engineering-015/image-011.jpg)
+公共耦合示例：Common data area and variable names。Global: A1,A2,A3；Variables: V1,V2。Component X：Change V1 to zero；Component Y：Increment V1；Component Z：V1 = V2 + A1。三个组件共享并访问同一全局数据与变量。
 
 <!-- slide: 39 -->
 
@@ -414,13 +436,24 @@ locator_type: slide
 
 - 如果构件的所有元素都是直接面向执行同一个任务的并且必须的，那么该构件是内聚的
 - 内建的类型
-![image](assets/software-engineering-015/image-012.jpg)
+内聚由高（HIGH COHESION）至低（LOW）：Functional（功能）→Sequential（顺序）→Communicational（通信）→Procedural（过程）→Temporal（时间）→Logical（逻辑）→Coincidental（偶然）。
 
 <!-- slide: 40 -->
 
 ## 5.5好设计的特性内聚的例子
 
-![image](assets/software-engineering-015/image-013.jpg)
+
+
+内聚类型示意：
+- Coincidental — Parts unrelated：FUNCTION A、B、C、D、E彼此无关。
+- Logical — Similar functions：FUNCTION A、A'、A''经logic逻辑选择。
+- Temporal — Related by time：TIME T0、TIME T0+X、TIME T0+2X。
+- Procedural — Related by order of functions：FUNCTION A、B、C按顺序排列。
+- Functional（原图如此标注）— Access same data：FUNCTION A、B、C访问相同DATA。
+- Sequential — Output of one part is input to next：FUNCTION A→FUNCTION B→FUNCTION C。
+- Functional — Sequential with complete, related functions：FUNCTION A - part 1、part 2、part 3。
+
+
 
 <!-- slide: 41 -->
 
@@ -443,7 +476,12 @@ locator_type: slide
   - 扇入 是控制一个特定构建的那些构件的个数
   - 扇出 是受该构件控制的那些构件的个数
 - 拥有低扇出的系统设计好
-![image](assets/software-engineering-015/image-014.jpg)
+
+
+System 1：A→B、C、D；B→E；C→F、G。
+System 2：A→B、C、D、E、F；C→G。比较两个系统的模块层次及扇出。
+
+
 
 <!-- slide: 43 -->
 
@@ -489,7 +527,7 @@ locator_type: slide
 
 - 发电厂控制系统的部分
 - 从这个故障树我们可以构造另一棵树
-![image](assets/software-engineering-015/image-015.jpg)
+故障树：Failure（Cooling system overflows）。OR（Either event can occur）：Valve stuck in open position 或 Fill mode remains on。Fill mode remains on由AND门（Both events must occur）产生：Timeout control fails 且 Sensor fails。Basic events：Valve stuck in open position、Timeout control fails、Sensor fails。
 
 <!-- slide: 48 -->
 

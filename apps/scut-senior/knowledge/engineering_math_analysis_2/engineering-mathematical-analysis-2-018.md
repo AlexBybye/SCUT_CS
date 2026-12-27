@@ -51,7 +51,7 @@ locator_type: none
 | A | $(-2,2)$ | B | $[-2,2]$ | C | $(-2,2]$ | D | $[-2,2)$ |
 |---|---|---|---|---|---|---|---|
 
-5.  设$f(x)$是周期为$2$的周期函数，它在区间![formula-object](assets/engineering-mathematical-analysis-2-018/image-023.png)上的表达式为$f(x)=\begin{cases}2,&-1<x\leq0\\x^3,&0<x\leq1\end{cases}$，则$f(x)$的Fourier级数在$x=1$处收敛于（        ）
+5.  设$f(x)$是周期为$2$的周期函数，它在区间$(-1,1]$上的表达式为$f(x)=\begin{cases}2,&-1<x\leq0\\x^3,&0<x\leq1\end{cases}$，则$f(x)$的Fourier级数在$x=1$处收敛于（        ）
 
 | A | $1$ | B | $0$ | C | $\frac{3}{2}$ | D | $\frac{3}{2}$ |
 |---|---|---|---|---|---|---|---|

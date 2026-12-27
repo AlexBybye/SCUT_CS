@@ -70,7 +70,7 @@ dQ/dt=-λSdT/dx                        （4.6 – 1）
 
 四、实验内容与主要步骤
 
-![image](assets/university-physics-lab-2-014/image-001.png)根据我们推导出的导热系数公式：
+$$\lambda=-m_P c_P\frac{2h_p+R_p}{2h_p+2R_p}\cdot\frac{1}{\pi R_B^2}\cdot\frac{h_B}{T_1-T_2}\cdot\left.\frac{dT}{dt}\right|_{T=T_2}$$根据我们推导出的导热系数公式：
 
 可以把实验步骤大致分成三步：基本参数的测定（mp、hp、Rp、RB、hB）；测量稳态时上下铜板的温度（T1、T2）；测定下铜板在T2的冷却速率。
 
@@ -113,7 +113,7 @@ dQ/dt=-λSdT/dx                        （4.6 – 1）
 
 用逐差法求得$\frac {dT} {dt}{|}_{T={T}_{2}}=\frac {(59.3-63.8)+(58.5-61.6)+(57.8-60.7)+(57.2-59.9)} {120}=-0.11$，已知${C}_{Cu}=0.09179cal\cdot {g}^{-1}\cdot {(^{\circ} C)}^{-1}$，用下面的公式
 
-![image](assets/university-physics-lab-2-014/image-002.png)可求出
+$$\lambda=-m_P c_P\frac{2h_p+R_p}{2h_p+2R_p}\cdot\frac{1}{\pi R_B^2}\cdot\frac{h_B}{T_1-T_2}\cdot\left.\frac{dT}{dt}\right|_{T=T_2}$$可求出
 
 $$
 \lambda =-851\cdot 0.09179\cdot \frac {2∗0.75+6.49} {2∗0.75+2∗6.49}\cdot \frac {1} {\pi ∗4}\cdot \frac {10.13} {78.6-60.7}\cdot (-0.11)=0.209Cal\cdot {s}^{-1}\cdot {cm}^{-1}\cdot {(^{\circ} C)}^{-1}=89.397

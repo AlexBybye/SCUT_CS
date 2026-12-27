@@ -68,7 +68,21 @@ Etymology.
 
 4
 
-![image](assets/algorithm-design-and-analysis-021/image-001.jpeg)
+
+
+图左为 Richard Bellman 的肖像。图右原文：
+
+**THE THEORY OF DYNAMIC PROGRAMMING**
+
+RICHARD BELLMAN
+
+**1. Introduction.** Before turning to a discussion of some representative problems which will permit us to exhibit various mathematical features of the theory, let us present a brief survey of the fundamental concepts, hopes, and aspirations of dynamic programming.
+
+To begin with, the theory was created to treat the mathematical problems arising from the study of various multi-stage decision processes, which may roughly be described in the following way: We have a physical system whose state at any time $t$ is determined by a set of quantities which we call state parameters, or state variables. At certain times, which may be prescribed in advance, or which may be determined by the process itself, we are called upon to make decisions which will affect the state of the system. These decisions are equivalent to transformations of the state variables, the choice of a decision being identical with the choice of a transformation. The outcome of the preceding decisions is to be used to guide the choice of future ones, with the purpose of the whole process that of maximizing some function of the parameters describing the final state.
+
+Examples of processes fitting this loose description are furnished by virtually every phase of modern life, from the planning of industrial production lines to the scheduling of patients at a medical clinic; from the determination of long-term investment programs for universities to the determination of a replacement policy for machinery in factories; from the programming of training policies for skilled and unskilled labor to the choice of optimal purchasing and inventory policies for department stores and military establishments.
+
+
 
 <!-- page: 5 -->
 
@@ -103,7 +117,22 @@ jobs.
 
 6
 
-![image](assets/algorithm-design-and-analysis-021/image-002.png)
+
+
+图中时间轴（time）从 0 到 11；任务 $j$ 的横条起点标 $s_j$、终点标 $f_j$，任务收益用钞票图标标记为 $v_j$。
+
+| 任务 | 开始时间 | 结束时间 |
+|---|---:|---:|
+| a | 0 | 6 |
+| b | 1 | 4 |
+| c | 3 | 5 |
+| d | 3 | 8 |
+| e | 4 | 7 |
+| f | 5 | 9 |
+| g | 6 | 10 |
+| h | 8 | 11 |
+
+
 
 <!-- page: 7 -->
 
@@ -121,7 +150,17 @@ Observation. Greedy algorithm fails spectacularly for weighted version.
 
 7
 
-![image](assets/algorithm-design-and-analysis-021/image-003.png)
+
+
+时间轴（time）：0 至 11。
+
+| 任务 | 开始时间 | 结束时间 | weight |
+|---|---:|---:|---:|
+| b | 0 | 10 | 999 |
+| a | 0 | 3 | 1 |
+| h | 8 | 11 | 1 |
+
+
 
 <!-- page: 8 -->
 
@@ -135,7 +174,22 @@ Ex. 𝑝1 , 𝑝2 , 𝑝3 , 𝑝4 , 𝑝5 , 𝑝6 , 𝑝7 , 𝑝8 .
 
 8
 
-![image](assets/algorithm-design-and-analysis-021/image-004.png)
+
+
+时间轴（time）从 0 到 11。
+
+| 任务 | 开始时间 | 结束时间 |
+|---|---:|---:|
+| 1 | 1 | 4 |
+| 2 | 3 | 5 |
+| 3 | 0 | 6 |
+| 4 | 4 | 7 |
+| 5 | 3 | 8 |
+| 6 | 5 | 9 |
+| 7 | 6 | 10 |
+| 8 | 8 | 11 |
+
+
 
 <!-- page: 9 -->
 
@@ -157,7 +211,22 @@ Ex.
 
 9
 
-![image](assets/algorithm-design-and-analysis-021/image-005.png)
+
+
+时间轴（time）从 0 到 11。
+
+| 任务 | 开始时间 | 结束时间 |
+|---|---:|---:|
+| 1 | 1 | 4 |
+| 2 | 3 | 5 |
+| 3 | 0 | 6 |
+| 4 | 4 | 7 |
+| 5 | 3 | 8 |
+| 6 | 5 | 9 |
+| 7 | 6 | 10 |
+| 8 | 8 | 11 |
+
+
 
 <!-- page: 10 -->
 
@@ -349,7 +418,17 @@ Weighted Interval Scheduling: Demo
 
 19
 
-![image](assets/algorithm-design-and-analysis-021/image-006.png)
+
+
+5 个带权时间区间（无数值时间轴）：按图中顺序编号 1 至 5，权重 $v_j$ 分别为 10、20、5、20、15。图中的前驱箭头表示 $p(1)=0,p(2)=0,p(3)=1,p(4)=1,p(5)=3$，其中 $M[0]=0$。
+
+| $j$ | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| $M[j]$ | — | — | — | — | — |
+| $v_j+M[p(j)]$ | — | — | — | — | — |
+| $M[j-1]$ | — | — | — | — | — |
+
+
 
 <!-- page: 20 -->
 
@@ -357,7 +436,19 @@ Weighted Interval Scheduling: Demo
 
 20
 
-![image](assets/algorithm-design-and-analysis-021/image-007.png)
+
+
+5 个带权时间区间（无数值时间轴）：按图中顺序编号 1 至 5，权重 $v_j$ 分别为 10、20、5、20、15。图中的前驱箭头表示 $p(1)=0,p(2)=0,p(3)=1,p(4)=1,p(5)=3$，其中 $M[0]=0$。
+
+| $j$ | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| $M[j]$ | 10 | — | — | — | — |
+| $v_j+M[p(j)]$ | 10 | — | — | — | — |
+| $M[j-1]$ | 0 | — | — | — | — |
+
+图中每列取值较大的候选以红字标出；“—”为尚未填入。
+
+
 
 <!-- page: 21 -->
 
@@ -365,7 +456,19 @@ Weighted Interval Scheduling: Demo
 
 21
 
-![image](assets/algorithm-design-and-analysis-021/image-008.png)
+
+
+5 个带权时间区间（无数值时间轴）：按图中顺序编号 1 至 5，权重 $v_j$ 分别为 10、20、5、20、15。图中的前驱箭头表示 $p(1)=0,p(2)=0,p(3)=1,p(4)=1,p(5)=3$，其中 $M[0]=0$。
+
+| $j$ | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| $M[j]$ | 10 | 20 | — | — | — |
+| $v_j+M[p(j)]$ | 10 | 20 | — | — | — |
+| $M[j-1]$ | 0 | 10 | — | — | — |
+
+图中每列取值较大的候选以红字标出；“—”为尚未填入。
+
+
 
 <!-- page: 22 -->
 
@@ -373,7 +476,19 @@ Weighted Interval Scheduling: Demo
 
 22
 
-![image](assets/algorithm-design-and-analysis-021/image-009.png)
+
+
+5 个带权时间区间（无数值时间轴）：按图中顺序编号 1 至 5，权重 $v_j$ 分别为 10、20、5、20、15。图中的前驱箭头表示 $p(1)=0,p(2)=0,p(3)=1,p(4)=1,p(5)=3$，其中 $M[0]=0$。
+
+| $j$ | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| $M[j]$ | 10 | 20 | 20 | — | — |
+| $v_j+M[p(j)]$ | 10 | 20 | 15 | — | — |
+| $M[j-1]$ | 0 | 10 | 20 | — | — |
+
+图中每列取值较大的候选以红字标出；“—”为尚未填入。
+
+
 
 <!-- page: 23 -->
 
@@ -381,7 +496,19 @@ Weighted Interval Scheduling: Demo
 
 23
 
-![image](assets/algorithm-design-and-analysis-021/image-010.png)
+
+
+5 个带权时间区间（无数值时间轴）：按图中顺序编号 1 至 5，权重 $v_j$ 分别为 10、20、5、20、15。图中的前驱箭头表示 $p(1)=0,p(2)=0,p(3)=1,p(4)=1,p(5)=3$，其中 $M[0]=0$。
+
+| $j$ | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| $M[j]$ | 10 | 20 | 20 | 30 | — |
+| $v_j+M[p(j)]$ | 10 | 20 | 15 | 30 | — |
+| $M[j-1]$ | 0 | 10 | 20 | 20 | — |
+
+图中每列取值较大的候选以红字标出；“—”为尚未填入。
+
+
 
 <!-- page: 24 -->
 
@@ -389,7 +516,19 @@ Weighted Interval Scheduling: Demo
 
 24
 
-![image](assets/algorithm-design-and-analysis-021/image-011.png)
+
+
+5 个带权时间区间（无数值时间轴）：按图中顺序编号 1 至 5，权重 $v_j$ 分别为 10、20、5、20、15。图中的前驱箭头表示 $p(1)=0,p(2)=0,p(3)=1,p(4)=1,p(5)=3$，其中 $M[0]=0$。
+
+| $j$ | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| $M[j]$ | 10 | 20 | 20 | 30 | 35 |
+| $v_j+M[p(j)]$ | 10 | 20 | 15 | 30 | 35 |
+| $M[j-1]$ | 0 | 10 | 20 | 20 | 30 |
+
+图中每列取值较大的候选以红字标出；“—”为尚未填入。
+
+
 
 <!-- page: 25 -->
 
@@ -397,7 +536,21 @@ Weighted Interval Scheduling: Demo
 
 25
 
-![image](assets/algorithm-design-and-analysis-021/image-012.png)
+
+
+5 个带权时间区间（无数值时间轴）：按图中顺序编号 1 至 5，权重 $v_j$ 分别为 10、20、5、20、15。图中的前驱箭头表示 $p(1)=0,p(2)=0,p(3)=1,p(4)=1,p(5)=3$，其中 $M[0]=0$。
+
+| $j$ | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| $M[j]$ | 10 | 20 | 20 | 30 | 35 |
+| $v_j+M[p(j)]$ | 10 | 20 | 15 | 30 | 35 |
+| $M[j-1]$ | 0 | 10 | 20 | 20 | 30 |
+
+图中每列取值较大的候选以红字标出；“—”为尚未填入。
+
+回溯标记：$j=5$ 的 $v_5+M[p(5)]=35$ 和 $j=2$ 的 $v_2+M[p(2)]=20$ 为实线圆圈；$j=3$ 的 $M[2]=20$ 为虚线圆圈。
+
+
 
 <!-- page: 26 -->
 
@@ -678,7 +831,22 @@ max 𝑂𝑃𝑇𝑖−1, 𝑤, 𝑣𝑖+ 𝑂𝑃𝑇𝑖−1, 𝑤−𝑤𝑖
 
 39
 
-![image](assets/algorithm-design-and-analysis-021/image-013.png)
+
+
+纵轴：subset of items $1,\ldots,i$；横轴：weight limit $w$。
+
+| 子集 / $w$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $\{\}$ | — | — | — | — | — | — | — | — | — | — | — | — |
+| $\{1\}$ | — | — | — | — | — | — | — | — | — | — | — | — |
+| $\{1,2\}$ | — | — | — | — | — | — | — | — | — | — | — | — |
+| $\{1,2,3\}$ | — | — | — | — | — | — | — | — | — | — | — | — |
+| $\{1,2,3,4\}$ | — | — | — | — | — | — | — | — | — | — | — | — |
+| $\{1,2,3,4,5\}$ | — | — | — | — | — | — | — | — | — | — | — | — |
+
+原图表格内部未填入数值。
+
+
 
 <!-- page: 40 -->
 
@@ -696,4 +864,21 @@ max 𝑂𝑃𝑇𝑖−1, 𝑤, 𝑣𝑖+ 𝑂𝑃𝑇𝑖−1, 𝑤−𝑤𝑖
 
 40
 
-![image](assets/algorithm-design-and-analysis-021/image-014.png)
+
+
+纵轴：subset of items $1,\ldots,i$；横轴：weight limit $w$。
+
+| 子集 / $w$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $\{\}$ | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| $\{1\}$ | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| $\{1,2\}$ | 0 | 1 | 6 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 | 7 |
+| $\{1,2,3\}$ | 0 | 1 | 6 | 7 | 7 | 18 | 19 | 24 | 25 | 25 | 25 | 25 |
+| $\{1,2,3,4\}$ | 0 | 1 | 6 | 7 | 7 | 18 | 22 | 24 | 28 | 29 | 29 | 40 |
+| $\{1,2,3,4,5\}$ | 0 | 1 | 6 | 7 | 7 | 18 | 22 | 28 | 29 | 34 | 35 | 40 |
+
+图中回溯箭头：$(i,w)=(5,11)\to(4,11)\to(3,5)\to(2,0)\to(1,0)\to(0,0)$；$(5,11)$ 的 40 用红圈标出。
+
+OPT(i, w) = max-profit subset of items 1, ..., i with weight limit w.
+
+

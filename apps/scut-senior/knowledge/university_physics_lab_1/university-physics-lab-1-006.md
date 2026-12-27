@@ -25,11 +25,20 @@ FQJ型非平衡电桥、平衡指示仪(检流计)、电阻箱、待测电阻、
 
 把待测电阻${\mathrm {R}}_{\mathrm {X}}$与另外3个可变电阻${\mathrm {R}}_{\mathrm {1}}\mathrm {、}{\mathrm {R}}_{\mathrm {2}}\mathrm {、}{\mathrm {R}}_{\mathrm {3}}$连接成一个闭路的电阻四边形电路(如图)
 
-![image](assets/university-physics-lab-1-006/image-001.png)
+![必要图示](../_visuals/de6d8aeca489fbf4f54db319e00eecc5d40e626147145935602177a9fc29d397.png)
+
+电桥菱形四顶点 A、B、C、D；AC为 $R_x$、CB为 $R_0$、AD为 $R_1$、DB为 $R_2$；CD为保护电阻和检流计G的支路；外部电源E、限流电阻接到A/B；图示各支路电流方向。
+
+
 
 电池E通过与四边形的两个相对顶端A和B相连，在另外两个相对顶端C 和D之间接入检流计。这样连接的电路称为惠斯登电桥。电阻R1、R2、R3、R4,称为“桥臂”，接入检流计的对角线CD称为“桥”。检流计的作用是对“桥”的两端点的电位直接进行比较。当C、D两点电位相等时，检流计中无电流通过，电桥达到平衡，即${V}_{AC}\mathrm {=}{V}_{AD}\mathrm {;}{I}_{R\mathrm {1}}\mathrm {=}{I}_{R\mathrm {2}}\mathrm {,}{I}_{R\mathrm {0}}\mathrm {=}{I}_{RX}$。可得
 
-![image](assets/university-physics-lab-1-006/image-002.png)
+
+
+$$\frac{R_1}{R_2}=\frac{R_x}{R_0}$$
+$$R_x=\frac{R_1}{R_2}R_0=kR_0\tag{3.7-1}$$
+
+
 
 式中，k=R1/R2称为比率。若${R}_{\mathrm {1}}\mathrm {、}{R}_{\mathrm {2}}\mathrm {、}{R}_{\mathrm {0}}$  (或k和${R}_{\mathrm {0}}$)已知，${R}_{X}$即可由上式求出。
 
@@ -37,7 +46,7 @@ FQJ型非平衡电桥、平衡指示仪(检流计)、电阻箱、待测电阻、
 
 公式(3.7-1)是在电桥平衡条件下的结果，而电桥是否平衡，实际上是看检流计有无偏转来判断的。而检流计的灵敏度总是有限的。如我们实验所用的检流计，指针偏转1格所对应的电流大约为${\mathrm {10}}^{\mathrm {-6}}$A,当通过它的电流比${\mathrm {10}}^{\mathrm {-7}}$A还要小时，指针的偏转小于0. 1格，我们就很难察觉出来(数字检流计小于${\mathrm {10}}^{\mathrm {-8}}$A)。假设电桥在$\frac {{R}_{\mathrm {1}}} {{R}_{\mathrm {2}}}\mathrm {=1}$时调整到了平衡，则有${R}_{X}\mathrm {=}{R}_{\mathrm {0}}$。这时，若${R}_{\mathrm {0}}$改变一个量${\mathrm {∆}R}_{\mathrm {0}}$，电桥就失去平衡，从而有电流${I}_{G}$流过检流计。但如果${I}_{G}$小到使检流计的偏转觉察不出来，我们就会认为电流还是平衡的，因而得出${R}_{X}\mathrm {=}{R}_{\mathrm {0}}\mathrm {+∆}{R}_{\mathrm {0}}$。$\mathrm {∆}{R}_{\mathrm {0}}$就是由于检流计灵敏度不够而带来的测量误差$\mathrm {∆}{R}_{X}$。对此，我们引入电桥灵敏度S的概念，并定义为
 
-![image](assets/university-physics-lab-1-006/image-003.png)
+$$S=\frac{\Delta n}{\dfrac{\Delta R_x}{R_x}}\tag{3.7-2}$$
 
 式中，$\mathrm {∆}{R}_{X}$是在电桥平衡后的${R}_{X}$微小改变量(实际上待测电阻${R}_{X}$是不变的，改变的是电阻${R}_{\mathrm {0}}$);  $\mathrm {∆}n$是由电桥偏离平衡而引起检流计指针偏转的格数。S越大，说明电桥越灵敏，误差也就越小。例如，S等于一格除以1%，也就是当${R}_{X}$改变1%时(实际上是${R}_{\mathrm {0}}\mathrm {改变}$1%时)，检流计可以有1格的偏转。通常我们能觉察到1/5格的偏转，也就是说，当电桥平衡后，${R}_{X}$只要改变0.2%，我们就可以觉察出来。这样，由电桥灵敏度的限制所带来的误差不会大于0.2%。
 
@@ -51,25 +60,25 @@ $$
 
 可以证明，由于桥臂电阻所处位置的对称性，改变任一桥臂电阻得到的电桥灵敏度是相同的。在实验中，通常${R}_{\mathrm {0}}$是可变的，因此有
 
-![image](assets/university-physics-lab-1-006/image-005.png)
+$$S=\frac{\Delta n}{\dfrac{\Delta R_0}{R_0}}\tag{3.7-4}$$
 
 **3.电桥的测量误差估算**
 
 当在符合仪器规定的参考条件下使用时，根据JJQ125- 1986 文件规定，电桥的其+误差极限可用下式表示
 
-![image](assets/university-physics-lab-1-006/image-006.png)
+$$E_{\mathrm{lim}}=\pm\frac{\alpha}{100}\left(\frac{R_N}{10}+R_0\right)\cdot k\tag{3.7-5}$$
 
 式中，a为电桥的准确度等级; k为缩放因子，取电桥的比率;  ${R}_{\mathrm {0}}$为测量盘示值;  ${R}_{N}$为基准值，各有效量程的基准值应为该量程内最大值的10的整数幂。例如，量程为1111.1n,此量程的基准值为10000Ω。准确度等级α不但反映了电桥中各标准电阻(比率k和测量臂${R}_{\mathrm {0}}$)的准确度及检流计的灵敏度，而且还与测量范围、电源电压等因素有关(请参阅本实验附录)。
 
 一般在实验中由电桥的灵敏度引人的误差$\mathrm {∆}R$是这样估算的：在电桥平衡时，将${R}_{\mathrm {0}}$改变${\mathrm {∆}R}_{\mathrm {0}}$使检流计指针偏转的格数$\mathrm {∆}n$=2，而人的眼睛觉察到的界限是0.2格，所以取
 
-![image](assets/university-physics-lab-1-006/image-007.png)
+$$\Delta R=0.2\times\frac{\Delta R_0}{2}\tag{3.7-6}$$
 
 $\mathrm {∆}R$反映了平衡判断中可能包含的误差。AR 越大，电桥越不灵敏。
 
 测量结果的总误差可表示为
 
-![image](assets/university-physics-lab-1-006/image-008.png)
+$$\sigma_R=\sqrt{E_{\mathrm{lim}}^2+(\Delta R)^2}\tag{3.7-7}$$
 - **内容步骤**
 
 ①首先熟悉电桥结构，再按面板上的电路Ⅰ连接电路。
@@ -86,7 +95,13 @@ $\mathrm {∆}R$反映了平衡判断中可能包含的误差。AR 越大，电�
 
 ③"功能、电压选择”开关置于“平衡(5 V)”或“平衡15 V"(可按表3.7-1选择)，并接通电源。
 
-![image](assets/university-physics-lab-1-006/image-009.png)
+![image](../_visuals/c61b773f1be4c93ae42d7aa2ba7dfef1eb1e7d6d73c51e5e5f001381d63dd257.png)
+
+图3.7-3 二端法测电阻电路。
+(a) FQJ-II 电桥：端子1、2、3；$R_x$ 接于1、2；2与3相连；端子2标 $R_x$、3标 $R_{x1}$。
+(b) 电路包含 $R_1,R_2,R_3$、检流计 G、待测电阻 $R_x$、两段导线电阻 r、$R_{x1}$端和电源 $U_s$。
+
+
 
 ④按图3.7-3所示接上被测电阻，${R}_{\mathrm {3}}$测量盘打到等于被测电阻的标称值除以倍率的商的数字，旋下G、B按钮，调节${R}_{\mathrm {3}}$使电桥平衡(电流表示值为0)，则被测电阻阻值${R}_{X}\mathrm {=}{R}_{\mathrm {1}}\mathrm {∙}\frac {{R}_{\mathrm {1}}} {{R}_{\mathrm {2}}}\mathrm {=}k\mathrm {∙}{R}_{\mathrm {3}}$
 

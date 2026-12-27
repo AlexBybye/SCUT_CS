@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-034/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -66,7 +66,7 @@ FDDI
 
 为什么叫以太网？
 
-![image](assets/computer-networks-034/image-002.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -94,13 +94,13 @@ FDDI
 https://www.slideshare.net/citizenearth/bridge-to-tera-bit-ethernet
 图片来源
 
-![image](assets/computer-networks-034/image-003.jpeg)
 
-![image](assets/computer-networks-034/image-004.jpeg)
 
-![image](assets/computer-networks-034/image-005.jpeg)
+1976 — First paper published（第一篇论文发表）。
 
-![image](assets/computer-networks-034/image-006.jpeg)
+1973 — Bob Metcalfe writes memo（Bob Metcalfe撰写备忘录）。草图标注：THE ETHER（共享总线）上接多个站点，通过TAP（分接点）连接TRANSCEIVER（收发器）；INTERFACE CABLE（接口电缆）连接STATION（站点）中的INTERFACE/CONTROLLER（接口/控制器）；总线末端标有TERMINATOR（终端器）。
+
+1979 — Metcalfe founds 3COM（Metcalfe创立3COM）。
 
 <!-- page: 4 -->
 
@@ -137,11 +137,11 @@ LAN技术
 https://www.slideshare.net/citizenearth/bridge-to-tera-bit-ethernet
 图片来源
 
-![image](assets/computer-networks-034/image-007.jpeg)
 
-![image](assets/computer-networks-034/image-008.jpeg)
 
-![image](assets/computer-networks-034/image-009.jpeg)
+1985 — IEEE takes over as Ethernet standards body（IEEE成为以太网标准组织）。
+
+1986 — Ethernet over garden hose（外观像花园水管的粗同轴电缆以太网）。
 
 <!-- page: 5 -->
 
@@ -171,13 +171,13 @@ https://www.slideshare.net/citizenearth/bridge-to-tera-bit-ethernet
 图片来源
 4.3 以太网
 
-![image](assets/computer-networks-034/image-010.jpeg)
 
-![image](assets/computer-networks-034/image-011.jpeg)
 
-![image](assets/computer-networks-034/image-012.jpeg)
+1989 — Kalpana ships first Ethernet switch（Kalpana出货第一台以太网交换机）。
 
-![image](assets/computer-networks-034/image-013.jpeg)
+1991 — Twisted pair to the rescue（双绞线用于以太网）。
+
+1994 — Ethernet over fibre（光纤以太网）。
 
 <!-- page: 6 -->
 
@@ -205,13 +205,13 @@ https://www.slideshare.net/citizenearth/bridge-to-tera-bit-ethernet
 https://www.slideshare.net/citizenearth/bridge-to-tera-bit-ethernet
 图片来源
 
-![image](assets/computer-networks-034/image-014.jpeg)
 
-![image](assets/computer-networks-034/image-015.jpeg)
 
-![image](assets/computer-networks-034/image-016.jpeg)
+1995 — Fast Ethernet（快速以太网）。配图为Silicom的Fast Ethernet CardBus网卡。
 
-![image](assets/computer-networks-034/image-017.jpeg)
+1998 — From fast to even faster（从快速到更快速的以太网），配图显示交换机及网线。
+
+2002 — 10Gig Ethernet（10吉比特以太网）。
 
 <!-- page: 7 -->
 
@@ -235,9 +235,9 @@ P802.3bs
 https://ethernetalliance.org/technology/2020-roadmap/
 图片来源
 
-![image](assets/computer-networks-034/image-018.jpeg)
 
-![image](assets/computer-networks-034/image-019.jpeg)
+
+ETHERNET SPEEDS（Ethernet Alliance 历史图）：横轴 Standard Completed（标准完成年份，1980—2030），纵轴 Link Speed (b/s)，对数形式标记10M、100M、1G、10G、40G、100G、400G、1T。图中已出现的速率点：约1983年10 Mb/s Ethernet、1995年100 Mb/s Ethernet、1998年GbE、2002年10GbE、2010年40GbE和100GbE、2016年前后2.5GbE/5GbE/25GbE、2017年前后400GbE及200GbE、2018年前后50GbE。白色虚线框标记 Possible Future Speed（图中当时预计的未来速度）：800GbE、1.6TbE。年份为按图位置粗略读取。
 
 <!-- page: 8 -->
 
@@ -251,11 +251,27 @@ https://ethernetalliance.org/technology/2020-roadmap/
 
 8
 
-![image](assets/computer-networks-034/image-020.jpeg)
 
-![image](assets/computer-networks-034/image-021.jpeg)
 
-![image](assets/computer-networks-034/image-022.jpeg)
+
+
+经典以太网连接方式：
+(a) 主机 Controller（控制器）经 Transceiver cable（收发器电缆）连接外置 Transceiver（收发器），后者通过 Vampire tap（穿刺式分接头）接入粗同轴电缆的 Core（芯线）。
+(b) 主机内置 Transceiver + controller（收发器和控制器），以电缆经 Connector（连接器）接入同轴电缆。
+(c) 主机内 Controller（控制器）经 Twisted pair（双绞线）分别接到 Hub（集线器）各端口。
+
+
+
+
+
+|Name|Cable|Max. seg.|Nodes/seg.|Advantages|
+|---|---|---|---|---|
+|10Base5|Thick coax（粗同轴）|500 m|100|Original cable; now obsolete|
+|10Base2|Thin coax（细同轴）|185 m|30|No hub needed|
+|10Base-T|Twisted pair（双绞线）|100 m|1024|Cheapest system|
+|10Base-F|Fiber optics（光纤）|2000 m|1024|Best between buildings|
+
+
 
 <!-- page: 9 -->
 
@@ -285,9 +301,17 @@ PC3
 
 PC2
 
-![image](assets/computer-networks-034/image-023.jpeg)
 
-![image](assets/computer-networks-034/image-024.jpeg)
+
+
+
+No.3：经典以太网的逻辑拓扑是什么？
+A. 层次拓扑
+B. 总线拓扑
+C. 星型拓扑/扩展星型拓扑
+D. 环拓扑
+
+
 
 <!-- page: 10 -->
 
@@ -316,7 +340,7 @@ D
 
 提交
 
-![image](assets/computer-networks-034/image-025.jpeg)
+
 
 <!-- page: 11 -->
 
@@ -342,9 +366,22 @@ IEEE 802.3和以太网帧的比较P224
 帧开始定界
 符（SOF）
 
-![image](assets/computer-networks-034/image-026.jpeg)
 
-![image](assets/computer-networks-034/image-027.jpeg)
+
+
+
+|字段|字节数|以太网帧|802.3帧|
+|---|---|---|---|
+|先导字段|7|10101010（重复）|10101010（重复）|
+|帧开始字符|1|10101011|10101011|
+|目的地址|2/6|目的地址|目的地址|
+|源地址|2/6|源地址|源地址|
+|类型/长度|2|类型：表示上层使用的协议，如IP协议为2048|数据字段长度|
+|数据|0～1500|数据|数据|
+|填充字符|0～46|填充字符|填充字符|
+|校验和|4|校验和|校验和|
+
+
 
 <!-- page: 12 -->
 
@@ -371,7 +408,7 @@ D
 
 提交
 
-![image](assets/computer-networks-034/image-028.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -391,9 +428,19 @@ D
 
 13
 
-![image](assets/computer-networks-034/image-029.jpeg)
 
-![image](assets/computer-networks-034/image-030.png)
+
+
+
+Frame 916: 60 bytes on wire (480 bits), 60 bytes ca…（图中右缘截断）
+Ethernet II, Src: DigitalC_60:ba:24 (00:03:0f:60:ba:24)
+- Destination: Broadcast (ff:ff:ff:ff:ff:ff)
+- Source: DigitalC_60:ba:24 (00:03:0f:60:ba:24)
+- Type: ARP (0x0806)
+- Padding: 000000000000000000000000000000000000（全零）
+Address Resolution Protocol (request)
+
+
 
 <!-- page: 14 -->
 
@@ -413,7 +460,7 @@ D
 
 14
 
-![image](assets/computer-networks-034/image-031.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -436,7 +483,7 @@ D
 
 15
 
-![image](assets/computer-networks-034/image-032.jpeg)
+
 
 <!-- page: 16 -->
 
@@ -467,7 +514,7 @@ D
 
 提交
 
-![image](assets/computer-networks-034/image-033.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -527,7 +574,7 @@ Retry Random Time Range
 
 17
 
-![image](assets/computer-networks-034/image-034.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -545,7 +592,7 @@ Retry Random Time Range
 
 18
 
-![image](assets/computer-networks-034/image-035.jpeg)
+
 
 <!-- page: 19 -->
 
@@ -555,7 +602,7 @@ Retry Random Time Range
 
 如果没有了CSMA/CD，是不是没有二进制指数回退算法了？
 
-![image](assets/computer-networks-034/image-036.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -577,9 +624,9 @@ MTU
 
 1522字节？
 
-![image](assets/computer-networks-034/image-037.jpeg)
 
-![image](assets/computer-networks-034/image-038.jpeg)
+
+802.1Q 帧字段顺序：Destination address → Source address → VLAN协议 ID (0x8100) → Tag → Length → Data → Pad → Checksum。Tag字段细分为 Pri、CFI、VLAN Identifier。
 
 <!-- page: 21 -->
 
@@ -601,7 +648,7 @@ MTU
 
 实验：9000字节（jumbo）
 
-![image](assets/computer-networks-034/image-039.jpeg)
+
 
 <!-- page: 22 -->
 
@@ -628,7 +675,7 @@ MTU
 
 22
 
-![image](assets/computer-networks-034/image-040.jpeg)
+
 
 <!-- page: 23 -->
 
@@ -642,9 +689,15 @@ MTU
 
 23
 
-![image](assets/computer-networks-034/image-041.jpeg)
 
-![image](assets/computer-networks-034/image-042.png)
+
+
+
+帧寻址：目的地址 CC:CC:CC:CC:CC:CC；源地址 AA:AA:AA:AA:AA:AA；数据：封装的数据。
+
+同一总线连接主机：H1（源 AA:AA:AA:AA:AA:AA）、H2（BB:BB:BB:BB:BB:BB）、H3（目的 CC:CC:CC:CC:CC:CC）、H4（DD:DD:DD:DD:DD:DD）。H1发送时，H3识别“这是我的地址”；H2、H4识别“这不是指向我的地址，我将会忽略它”。
+
+
 
 <!-- page: 24 -->
 
@@ -660,7 +713,7 @@ MTU
 
 24
 
-![image](assets/computer-networks-034/image-043.jpeg)
+
 
 <!-- page: 25 -->
 
@@ -670,9 +723,9 @@ MTU
 
 亿）
 
-![image](assets/computer-networks-034/image-044.jpeg)
 
-![image](assets/computer-networks-034/image-045.jpeg)
+
+
 
 <!-- page: 26 -->
 
@@ -723,9 +776,22 @@ Andrew S.Tanenbaum, 潘爱民. 计算机网络[M]. 清华大学出版社, 2012.
 图片来源
 4.3 以太网
 
-![image](assets/computer-networks-034/image-046.jpeg)
 
-![image](assets/computer-networks-034/image-047.jpeg)
+
+
+
+信道效率（Channel efficiency，纵轴0～1）与试图发送的站点数（Number of stations trying to send，横轴1、2、4、8、16、32、64、128、256）的关系。五条曲线分别对应1024、512、256、128、64字节帧，帧越长则效率越高；站点数增加时效率下降，并逐渐趋缓。
+
+|帧长|站点数1时（约）|站点数256时（约）|
+|---|---|---|
+|1024 bytes|0.94|0.84|
+|512 bytes|0.87|0.72|
+|256 bytes|0.78|0.58|
+|128 bytes|0.65|0.40|
+|64 bytes|0.49|0.24|
+数值由图估读。
+
+
 
 <!-- page: 27 -->
 
@@ -755,9 +821,9 @@ to the rescue!
 
 4.3 以太网
 
-![image](assets/computer-networks-034/image-048.jpeg)
 
-![image](assets/computer-networks-034/image-049.png)
+
+三个HUB级联：顶层集线器连接两台子集线器，左侧子集线器接主机A、B、C，右侧接D、E、F。所有设备仍在同一冲突域内；A向B发送时，E不能同时向D发送（图中标为不能发送）。
 
 <!-- page: 28 -->
 
@@ -779,11 +845,22 @@ to the rescue!
 
 4.3 以太网
 
-![image](assets/computer-networks-034/image-050.jpeg)
 
-![image](assets/computer-networks-034/image-051.png)
 
-![image](assets/computer-networks-034/image-052.jpeg)
+
+
+交换机两个端口连接主机：端口1连接MAC A、MAC B，端口2连接MAC C、MAC D。MAC address/Port表：
+
+|MAC address|Port|
+|---|---|
+|MAC A|1|
+|MAC B|1|
+|MAC C|2|
+|MAC D|2|
+
+
+
+交换机实物示例：前面板带有多组网络端口（Port），红色箭头指向其中两个端口。
 
 <!-- page: 29 -->
 
@@ -811,11 +888,11 @@ CSMA/CD协议
 Andrew S.Tanenbaum, 潘爱民. 计算机网络[M]. 清华大学出版社, 2012.
 图片来源
 
-![image](assets/computer-networks-034/image-053.jpeg)
 
-![image](assets/computer-networks-034/image-054.jpeg)
 
-![image](assets/computer-networks-034/image-055.jpeg)
+(a) 集线器：多条线路通过各自端口接入设备内部，端口在内部汇合为一个共同连接点。
+
+(b) 交换机：多条线路通过各自端口接入交换机内部的交叉连接矩阵；每一行和列的交叉点可用于连接相应端口，实现端口间选择性交换。
 
 <!-- page: 30 -->
 
@@ -875,7 +952,7 @@ Andrew S.Tanenbaum, 潘爱民. 计算机网络[M]. 清华大学出版社, 2012.
 
 4.3 以太网
 
-![image](assets/computer-networks-034/image-056.jpeg)
+
 
 <!-- page: 31 -->
 
@@ -936,7 +1013,7 @@ Andrew S.Tanenbaum, 潘爱民. 计算机网络[M]. 清华大学出版社, 2012.
 
 31
 
-![image](assets/computer-networks-034/image-057.jpeg)
+
 
 <!-- page: 32 -->
 
@@ -998,9 +1075,9 @@ Andrew S.Tanenbaum, 潘爱民. 计算机网络[M]. 清华大学出版社, 2012.
 https://en.wikipedia.org/wiki/10_Gigabit_Ethernet
 图片来源
 
-![image](assets/computer-networks-034/image-058.jpeg)
 
-![image](assets/computer-networks-034/image-059.jpeg)
+
+光模块实物示例：LR-LINK 金属外壳的可插拔光收发模块，一端为光连接器，另一端接入网络设备的模块插槽。
 
 <!-- page: 33 -->
 
@@ -1027,13 +1104,13 @@ https://www.optcore.net/understanding-100g-ethernet
 
 4.3 以太网
 
-![image](assets/computer-networks-034/image-060.jpeg)
 
-![image](assets/computer-networks-034/image-061.jpeg)
 
-![image](assets/computer-networks-034/image-062.jpeg)
+不同体积的可插拔收发模块与插槽：网络设备电路板上安装多种大小的金属模块接口，前方放置与其相配的光模块，以展示不同封装/接口形式。
 
-![image](assets/computer-networks-034/image-063.jpeg)
+40G SFP并行通道示意：两端均为40G SFP，模块内部有MUX与4组10G收发通道。各10G通道分别具有Tx和Rx，左右端Tx与对端Rx相连、Rx与对端Tx相连；四组并行通道合计40G。
+
+10×10G LAG示意：两端分别为Switch Port A和Switch Port B，每端有10个10G SFP接口；10条10G并行链路构成聚合组。图中 Pkt 0、Pkt 10 在第一条链路，Pkt 1 在第二条、Pkt 2 在第三条……Pkt 9 在第十条，展示多个数据包由不同成员链路传输。
 
 <!-- page: 34 -->
 
@@ -1116,7 +1193,7 @@ https://www.optcore.net/understanding-100g-ethernet
 
 34
 
-![image](assets/computer-networks-034/image-064.jpeg)
+
 
 <!-- page: 35 -->
 
@@ -1138,9 +1215,9 @@ https://www.optcore.net/understanding-100g-ethernet
 https://blogs.arubanetworks.com/solutions/accelerate-network-performance-and-lower-costs-with-hpe-25-100gbe/
 图片来源
 
-![image](assets/computer-networks-034/image-065.jpeg)
 
-![image](assets/computer-networks-034/image-066.png)
+
+并行通道演进示意：4×10 Gb（四条10 Gb通道，合计40 Gb）→2×25 Gb（合计50 Gb）→4×25 Gb（合计100 Gb）。图中每组通道均位于发送/接收端之间。
 
 <!-- page: 36 -->
 
@@ -1162,7 +1239,7 @@ https://blogs.arubanetworks.com/solutions/accelerate-network-performance-and-low
 36
 4.3 以太网
 
-![image](assets/computer-networks-034/image-067.jpeg)
+
 
 <!-- page: 37 -->
 
@@ -1179,11 +1256,17 @@ https://ethernetalliance.org/technology/2020-roadmap/
 
 37
 
-![image](assets/computer-networks-034/image-068.jpeg)
 
-![image](assets/computer-networks-034/image-069.jpeg)
 
-![image](assets/computer-networks-034/image-070.jpeg)
+
+
+BRIDGE TO TERABIT ETHERNET（迈向太比特以太网）。原图为以太网发展历史时间线，展示早期以太网、线缆、网络接口及交换设备等演进实例，并含3COM、IEEE标识。
+
+[时间线逐年事件的微小印刷文字无法可靠辨读，原图信息不完整。]
+
+
+
+ETHERNET SPEEDS：横轴 Standard Completed（1980—2030年），纵轴 Link Speed (b/s)。以太网图中历史速率点为10 Mb/s、100 Mb/s、GbE、10GbE、40GbE、100GbE、2.5GbE、5GbE、25GbE、50GbE、200GbE和400GbE；绿色代表Ethernet Speed，白色虚线标出的800GbE、1.6TbE代表当时的Possible Future Speed。
 
 <!-- page: 38 -->
 
@@ -1205,7 +1288,7 @@ https://ethernetalliance.org/technology/2020-roadmap/
 
 交换式以太网的典型物理拓扑是什么？
 
-![image](assets/computer-networks-034/image-071.jpeg)
+
 
 <!-- page: 39 -->
 
@@ -1229,9 +1312,15 @@ https://ethernetalliance.org/technology/2020-roadmap/
 
 39
 
-![image](assets/computer-networks-034/image-072.jpeg)
 
-![image](assets/computer-networks-034/image-073.jpeg)
+
+
+
+ETHERNET。图示五类以太网应用场景：AUTOMATION（自动化）、AUTOMOTIVE（汽车）、ENTERPRISE（企业）、CLOUD PROVIDERS（云服务提供方）、SERVICE PROVIDERS（服务提供方）。左表盘 LANE RATE (Gb/s)，右表盘 SWITCH CAPACITY。各扇区含相应传感器/自动化设备、汽车、企业设备、云端基础设施、服务网络设备等示意。
+
+[详细标签和表盘数值原图过小，不作猜测。]
+
+
 
 <!-- page: 40 -->
 
@@ -1239,9 +1328,25 @@ https://ethernetalliance.org/technology/2020-roadmap/
 
 40
 
-![image](assets/computer-networks-034/image-074.jpeg)
 
-![image](assets/computer-networks-034/image-075.png)
+
+
+
+|标准|年份|说明（原图可见文字）|
+|---|---|---|
+|802.3j|1993|10BASE-F 10 Mbit/s (1.25 MB/s) over Fiber-Optic|
+|802.3u|1995|100BASE-TX, 100BASE-T4, 100BASE-FX Fast Ethernet at 100 Mbit/s (12.5 MB/s) w/au…（原图右缘截断）|
+|802.3x|1997|Full Duplex and flow control; also incorporates DIX framing, so there’s no long…（原图右缘截断）|
+|802.3y|1998|100BASE-T2 100 Mbit/s (12.5 MB/s) over low quality twisted pair|
+|802.3z|1998|1000BASE-X Gbit/s Ethernet over Fiber-Optic at 1 Gbit/s (125 MB/s)|
+|802.3-1998|1998|A revision of base standard incorporating the above amendments and errata|
+|802.3ab|1999|1000BASE-T Gbit/s Ethernet over twisted pair at 1 Gbit/s (125 MB/s)|
+|802.3ac|1998|Max frame size extended to 1522 bytes (to allow “Q-tag”) The Q-tag includes 802…（原图右缘截断）|
+|802.3ad|2000|Link aggregation for parallel links, since moved to IEEE 802.1AX|
+|802.3-2002|2002|A revision of base standard incorporating the three prior amendments and errata|
+|802.3ae|2002|10 Gigabit Ethernet over fiber: 10GBASE-SR, 10GBASE-LR, 10GBASE-ER, 10GBASE-SW, …（原图右缘截断）|
+
+
 
 <!-- page: 41 -->
 
@@ -1270,7 +1375,7 @@ D
 
 提交
 
-![image](assets/computer-networks-034/image-076.jpeg)
+
 
 <!-- page: 42 -->
 
@@ -1314,7 +1419,7 @@ FDDI
 
 二层交换设备：交换机
 
-![image](assets/computer-networks-034/image-077.jpeg)
+
 
 <!-- page: 43 -->
 
@@ -1340,7 +1445,7 @@ FDDI
 
 段上的每个设备的地址
 
-![image](assets/computer-networks-034/image-078.jpeg)
+
 
 <!-- page: 44 -->
 
@@ -1360,7 +1465,7 @@ FDDI
 
 弹幕：为什么PoE交换机并不常见？
 
-![image](assets/computer-networks-034/image-079.jpeg)
+
 
 <!-- page: 45 -->
 
@@ -1372,9 +1477,22 @@ FDDI
 
 无分片交换：二者的折衷
 
-![image](assets/computer-networks-034/image-080.jpeg)
 
-![image](assets/computer-networks-034/image-081.jpeg)
+
+
+
+以太网帧各字段顺序：
+
+| Preamble 前导码 | SFD | Dest. Address 目的地址 | Source Address 源地址 | Length 长度 | Data 数据 | FCS |
+|---|---|---|---|---|---|---|
+| 7 bytes | 1 byte | 6 bytes | 6 bytes | 2 bytes | Max 1500 bytes | 4 bytes |
+
+三种转发方式：
+- Fast Forward（直通交换）：箭头指向目的地址，Lowest Latency（最低延迟），No error checking（不检查错误），Default（默认）。
+- Fragment Free（无分片交换）：箭头指向数据区域，Low Latency（低延迟），Checks for collisions（检查冲突），Filters most errors（过滤大多数错误）。
+- Store-and-Forward（存储转发）：箭头指向FCS，Highest Latency（最高延迟），All errors filtered（过滤所有错误）。
+
+
 
 <!-- page: 46 -->
 
@@ -1412,7 +1530,7 @@ FCS
 4.4 数据链路层交换
 46
 
-![image](assets/computer-networks-034/image-082.jpeg)
+
 
 <!-- page: 47 -->
 
@@ -1448,7 +1566,7 @@ FCS
 4.4 数据链路层交换
 47
 
-![image](assets/computer-networks-034/image-083.jpeg)
+
 
 <!-- page: 48 -->
 
@@ -1493,7 +1611,7 @@ FCS
 
 48
 
-![image](assets/computer-networks-034/image-084.jpeg)
+
 
 <!-- page: 49 -->
 
@@ -1522,9 +1640,24 @@ D
 
 提交
 
-![image](assets/computer-networks-034/image-085.jpeg)
 
-![image](assets/computer-networks-034/image-086.png)
+
+
+
+网络拓扑与端口：
+
+| 设备/端口 | 连接对象 |
+|---|---|
+| B1 FE0/0 | 主机A，MAC(a) |
+| B1 FE0/1 | 主机B，MAC(b) |
+| B1 FE0/2 | B2 FE0/2 |
+| B2 FE0/1 | 主机C，MAC(c) |
+| B2 FE0/0 | 集线器 |
+| 集线器 | 主机D，MAC(d)；主机E，MAC(e) |
+
+B1与B2由FE0/2相连，D、E共享集线器。
+
+
 
 <!-- page: 50 -->
 
@@ -1557,7 +1690,7 @@ D
 
 提交
 
-![image](assets/computer-networks-034/image-087.jpeg)
+
 
 <!-- page: 51 -->
 
@@ -1582,9 +1715,9 @@ D
 4.4 数据链路层交换
 51
 
-![image](assets/computer-networks-034/image-088.jpeg)
 
-![image](assets/computer-networks-034/image-089.jpeg)
+
+交换机树状网络示例：1台上层交换机连接3台下层交换机，每台下层交换机再连接4台终端（共12台），形成分层交换网络。
 
 <!-- page: 52 -->
 
@@ -1609,9 +1742,16 @@ D
 4.4 数据链路层交换
 52
 
-![image](assets/computer-networks-034/image-090.jpeg)
 
-![image](assets/computer-networks-034/image-091.jpeg)
+
+
+
+Traditional LAN Segmentation（传统LAN分段）与VLAN Segmentation（VLAN分段）：
+
+- 传统LAN：Floor 1、Floor 2、Floor 3各有一个Shared hub（共享集线器），分别连接本层终端，形成LAN 1、LAN 2、LAN 3，各集线器通过路由器连接。
+- VLAN：三层各有交换机，各交换机相互连接并连接路由器；每层三台终端分别属于VLAN 1、VLAN 2、VLAN 3，同一纵列跨楼层终端归在同一个VLAN。因此分组不受物理楼层限制。
+
+
 
 <!-- page: 53 -->
 
@@ -1646,7 +1786,7 @@ D
 4.4 数据链路层交换
 53
 
-![image](assets/computer-networks-034/image-092.jpeg)
+
 
 <!-- page: 54 -->
 
@@ -1679,7 +1819,7 @@ D
 4.4 数据链路层交换
 54
 
-![image](assets/computer-networks-034/image-093.jpeg)
+
 
 <!-- page: 55 -->
 
@@ -1700,9 +1840,9 @@ VLAN?
 4.4 数据链路层交换
 55
 
-![image](assets/computer-networks-034/image-094.jpeg)
 
-![image](assets/computer-networks-034/image-095.jpeg)
+
+VLAN跨交换机传输示例：上层两台交换机互连，各连接两台下层交换机。底部6台主机从左到右为 VLAN 2、VLAN 2、VLAN 1、VLAN 1、VLAN 1、VLAN 2。红箭头显示由最左侧VLAN 2主机发出的数据，经左侧上层交换机分别转发至左侧另一VLAN 2主机和右侧上层交换机，最终抵达最右侧VLAN 2主机；不向VLAN 1主机转发。
 
 <!-- page: 56 -->
 
@@ -1751,7 +1891,7 @@ VLAN 20
 4.4 数据链路层交换
 56
 
-![image](assets/computer-networks-034/image-096.jpeg)
+
 
 <!-- page: 57 -->
 
@@ -1764,9 +1904,17 @@ VLAN 20
 4.4 数据链路层交换
 57
 
-![image](assets/computer-networks-034/image-097.jpeg)
 
-![image](assets/computer-networks-034/image-098.jpeg)
+
+
+
+VLAN标记和端口颜色示意：灰色站属于G，白色站属于W；端口标记G（灰色端口）、W（白色端口）、GW（灰色和白色端口）。
+
+- 网桥B1：上方3个灰色站，下方3个灰色站，各自经G端口相连；B1右侧GW端口连接网桥B2左侧G端口（按图标注）。
+- 网桥B2：上方连接2个白色站（W端口），右上方GW端口连接Hub；Hub连接上方灰色站、中间白色站、下方灰色站。
+- B2下方连接1个灰色站（G端口）和2个白色站（W端口）。
+
+
 
 <!-- page: 58 -->
 
@@ -1817,7 +1965,7 @@ IEEE802.1Q帧格式
 
 （3bit)   （1bit）
 
-![image](assets/computer-networks-034/image-099.jpeg)
+
 
 <!-- page: 59 -->
 
@@ -1907,7 +2055,7 @@ PVID:20
 4.4 数据链路层交换
 59
 
-![image](assets/computer-networks-034/image-100.jpeg)
+
 
 <!-- page: 60 -->
 
@@ -1934,7 +2082,7 @@ PVID:20
 4.4 数据链路层交换
 60
 
-![image](assets/computer-networks-034/image-101.jpeg)
+
 
 <!-- page: 61 -->
 
@@ -1952,9 +2100,9 @@ PVID:20
 
 所以，Perlman发明了生成树
 
-![image](assets/computer-networks-034/image-102.jpeg)
 
-![image](assets/computer-networks-034/image-103.jpeg)
+
+
 
 <!-- page: 62 -->
 
@@ -1992,7 +2140,7 @@ Switch B
 4.4 数据链路层交换
 62
 
-![image](assets/computer-networks-034/image-104.jpeg)
+
 
 <!-- page: 63 -->
 
@@ -2043,7 +2191,7 @@ MAC_X    端口2
 4.4 数据链路层交换
 63
 
-![image](assets/computer-networks-034/image-105.jpeg)
+
 
 <!-- page: 64 -->
 
@@ -2074,7 +2222,7 @@ Switch B
 4.4 数据链路层交换
 64
 
-![image](assets/computer-networks-034/image-106.jpeg)
+
 
 <!-- page: 65 -->
 
@@ -2122,9 +2270,9 @@ Then bridges find a spanning tree.
 4.4 数据链路层交换
 65
 
-![image](assets/computer-networks-034/image-107.jpeg)
 
-![image](assets/computer-networks-034/image-108.jpeg)
+
+
 
 <!-- page: 66 -->
 
@@ -2146,9 +2294,22 @@ STP的运作（802.3D、802.3W）
 
 可能不是最短路径！
 
-![image](assets/computer-networks-034/image-109.jpeg)
 
-![image](assets/computer-networks-034/image-110.png)
+
+
+
+生成树协议例图：Root Bridge（根桥）为 Cat-A。Cat-A 与 Cat-B、Cat-C 直连；Cat-B、Cat-C 又通过底部链路相连。三条链路的 Cost 均为19。
+
+| 交换机 | 端口 | 角色 | 图标开销 |
+|---|---|---|---|
+| Cat-A | 1/1（至B） | Designated Port（指定端口） | 0 |
+| Cat-A | 1/2（至C） | Designated Port（指定端口） | 0 |
+| Cat-B | 1/1（至A） | Root Port（根端口） | 19 |
+| Cat-B | 1/2（至C所在链路） | Designated Port（指定端口） | 38 |
+| Cat-C | 1/1（至A） | Root Port（根端口） | 19 |
+| Cat-C | 1/2（至B所在链路） | Non-Designated Port（非指定端口，红叉阻塞） | 38 |
+
+
 
 <!-- page: 67 -->
 
@@ -2157,11 +2318,11 @@ STP的运作（802.3D、802.3W）
 交换机的
 堆叠、级联
 
-![image](assets/computer-networks-034/image-111.jpeg)
 
-![image](assets/computer-networks-034/image-112.jpeg)
 
-![image](assets/computer-networks-034/image-113.jpeg)
+交换机堆叠实例：四台交换机纵向叠放，背部专用堆叠端口通过线缆依次连接，并用额外线缆首尾闭合。
+
+交换机堆叠连接示例：4台交换机背面均有标注Down（左）和Up（右）的堆叠端口。按图从上至下编号1～4，黄色连接线将1的Down接2的Up、2的Down接3的Up、3的Down接4的Up，并将1的Up与4的Down连接，形成闭环。
 
 <!-- page: 68 -->
 
@@ -2185,7 +2346,7 @@ STP的运作（802.3D、802.3W）
 
 使Telnet服务不可用
 
-![image](assets/computer-networks-034/image-114.jpeg)
+
 
 <!-- page: 69 -->
 
@@ -2209,7 +2370,7 @@ SNMP陷阱、计入日志、违规计数器
 
 关闭：立刻关闭端口，LED灯灭，同时发送。。。。
 
-![image](assets/computer-networks-034/image-115.jpeg)
+
 
 <!-- page: 70 -->
 
@@ -2231,7 +2392,7 @@ violation    Security violation mode
 
 dynamic模式下不可用
 
-![image](assets/computer-networks-034/image-116.jpeg)
+
 
 <!-- page: 71 -->
 
@@ -2253,7 +2414,7 @@ Access
 
 交换机和PC
 
-![image](assets/computer-networks-034/image-117.jpeg)
+
 
 <!-- page: 72 -->
 
@@ -2270,7 +2431,7 @@ restrict Security violation restrict mode
 
 shutdown Security violation shutdown mode
 
-![image](assets/computer-networks-034/image-118.jpeg)
+
 
 <!-- page: 73 -->
 
@@ -2282,14 +2443,14 @@ shutdown Security violation shutdown mode
 
 （3）安装WireShark，抓包，理解帧格式
 
-![image](assets/computer-networks-034/image-119.jpeg)
 
-![image](assets/computer-networks-034/image-120.jpeg)
+
+
 
 <!-- page: 74 -->
 
 有问题吗？
 
-![image](assets/computer-networks-034/image-121.jpeg)
 
-![image](assets/computer-networks-034/image-122.jpeg)
+
+

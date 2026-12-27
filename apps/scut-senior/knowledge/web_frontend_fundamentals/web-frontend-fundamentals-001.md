@@ -34,7 +34,16 @@ locator_type: slide
 
 <!-- slide: 3 -->
 
-![image](assets/web-frontend-fundamentals-001/image-001.png)
+
+
+课程表（2025-2026第2学期，上午，大学城校区）：
+- 星期一第1–2节（1–12周）：The Design and Analysis of Computer Algorithms；A1105；教学班(2025-2026-2)-045100123-01，24计科全英创新班、24计算机科学与技术（拔尖基地班）；理论48、实验16。
+- 星期一第3–4节（1–16周）：分布式计算技术；A1105；教学班(2025-2026-2)-045101552-01，23计科全英创新班、23计算机科学与技术（拔尖基地班）；理论32、实验16。
+- 星期二上午第1–4节空白。
+- 星期三第1–2节（1–12周）：The Design and Analysis of Computer Algorithms；A2206；教学班(2025-2026-2)-045100123-01，24计科全英创新班、24计算机科学与技术（拔尖基地班）；理论48、实验16。
+- 星期三第3–4节（1–16周）：WEB开发前端技术基础；A2203；教学班(2025-2026-2)-045102961-01，23计算机科学与技术1班、23计算机科学与技术2班、23计算机科学与技术双学位班、23金融学双学位班、24信息安全；理论32、实验16。
+
+
 
 <!-- slide: 4 -->
 
@@ -84,5 +93,14 @@ locator_type: slide
 
 <!-- slide: 9 -->
 
-![image](assets/web-frontend-fundamentals-001/image-002.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - 谢谢!

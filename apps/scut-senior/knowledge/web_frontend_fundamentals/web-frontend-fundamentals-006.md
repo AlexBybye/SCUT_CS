@@ -30,7 +30,27 @@ locator_type: slide
 
 - 浏览器如何与用户交互?
 - 它什么时候发送一个请求?
-![image](assets/web-frontend-fundamentals-006/image-001.png)
+
+
+Web Browser（User’s Computer）显示 `http://example.com/hello.php`，页面 Hello world!；浏览器向 Web Server（Server Computer）发送 `GET hello.php`，服务器 Execute script（PHP Script），生成 HTML Output，再返回浏览器。
+
+PHP Script 可见片段（右侧截断）：
+```php
+<?php
+include('header.p
+if (isset($_GET['
+  page = $_GET['p
+} else {
+```
+HTML Output 可见片段（截断）：
+```html
+<!DOCTYPE html PU
+<html xmlns="http
+  <head>
+    <title>Hello
+```
+
+
 
 <!-- slide: 4 -->
 
@@ -39,7 +59,7 @@ locator_type: slide
 - 同步: 用户必须等待新的页面加载完毕
   - 在网页中使用传统的通信模式(点击, 等待, 刷新)
 - 几乎所有带有新数据的变化都会导致页面刷新
-![image](assets/web-frontend-fundamentals-006/image-002.png)
+传统同步网页请求时序（Time 向右）：User → View page → EVENT! → 向 Server 发请求 → User waits for response；服务器 Generate and send page → 返回 User → View page。上述过程重复两次，每次用户都等待服务器生成完整页面后才能继续。
 
 <!-- slide: 5 -->
 
@@ -54,8 +74,8 @@ locator_type: slide
   - 允许动态更新一个页面
   - 避免“点击-等待-刷新” 模式
   - 例子:  Google Suggest
-![image](assets/web-frontend-fundamentals-006/image-003.png)
-![image](assets/web-frontend-fundamentals-006/image-004.png)
+
+
 
 <!-- slide: 6 -->
 
@@ -79,7 +99,7 @@ locator_type: slide
 - 异步: 当页面装载数据的时候, 用户仍然能够保持交互
   - 通信模式因为Ajax而成为可能
 - 更新数据而网页不用刷新
-![image](assets/web-frontend-fundamentals-006/image-005.png)
+Ajax异步时序（Time向右）：User层 View page 持续向右，无需暂停；两次 EVENT! 陆续交给中间 Ajax 层，Ajax 再向 Server 发出请求；Server Generate and send partial page，将不同请求的部分页面数据返回 Ajax；Ajax 分别把结果传到 User（View result）。第三次 EVENT! 再经 Ajax 向 Server 发送请求；用户仍可操作。
 
 <!-- slide: 9 -->
 
@@ -90,13 +110,26 @@ locator_type: slide
 - HTML被设计用来描述网页上的内容，是网页内容的载体
 - XML被设计用来传输和存储数据，是数据的载体
 - 然后再更新页面中需要更新的数据即可。
-![image](assets/web-frontend-fundamentals-006/image-006.png)
+web服务器 ——传输网页内容（HTML）→ 用户的电脑（客户端）。
 
 <!-- slide: 10 -->
 
 ## AJAX如何工作
 
-![image](assets/web-frontend-fundamentals-006/image-007.png)
+
+
+# AJAX 如何工作
+浏览器：发生某个事件… → 创建 XMLHttpRequest 对象 → 发送 HttpRequest → Internet → 服务器：处理 HttpRequest，创建响应并将数据返回浏览器 → Internet → 浏览器：使用 JS 处理被返回的数据，更新页面内容。
+
+1. 网页中发生一个事件（页面加载、按钮点击）
+2. 由 JavaScript 创建 XMLHttpRequest 对象
+3. XMLHttpRequest 对象向 web 服务器发送请求
+4. 服务器处理该请求
+5. 服务器将响应发送回网页
+6. 由 JavaScript 读取响应
+7. 由 JavaScript 执行正确的动作（比如更新页面）
+
+
 
 <!-- slide: 11 -->
 
@@ -122,7 +155,22 @@ locator_type: slide
 
 <!-- slide: 13 -->
 
-![image](assets/web-frontend-fundamentals-006/image-008.png)
+
+
+# XMLHttpRequest 对象方法
+
+|方法|描述|
+|---|---|
+|`new XMLHttpRequest()`|创建新的 XMLHttpRequest 对象|
+|`abort()`|取消当前请求|
+|`getAllResponseHeaders()`|返回头部信息|
+|`getResponseHeader()`|返回特定的头部信息|
+|`open(method, url, async, user, psw)`|规定请求；method：请求类型 GET 或 POST；url：文件位置；async：true（异步）或 false（同步）；user：可选的用户名称；psw：可选的密码|
+|`send()`|将请求发送到服务器，用于 GET 请求|
+|`send(string)`|将请求发送到服务器，用于 POST 请求|
+|`setRequestHeader()`|向要发送的报头添加标签/值对|
+
+
 - XMLHttpRequest
 
 <!-- slide: 14 -->
@@ -137,7 +185,7 @@ locator_type: slide
   - 这事件通常叫做 callback
   - 你能够对这个事件附加一个句柄函数
 - 你能够调用事件句柄处理并显示这些数据
-![image](assets/web-frontend-fundamentals-006/image-009.png)
+Browser Client 和 Server-side Systems：① User Interface 通过 JavaScript call → ② XMLHttpRequest；③ XMLHttpRequest → HTTP Request → Web Server；Web Server 与 datastores 双向 data exchange；④ Web Server → Data → XMLHttpRequest callback()；⑤ callback() → HTML & CSS data → User Interface。
 
 <!-- slide: 15 -->
 
@@ -158,7 +206,20 @@ locator_type: slide
   - 需要获取的URL, 以字符串的形式,
   - 一系列的选项, 以 key : value 配对的形式组成一个数组放在 {} 括号中 (一个匿名JS对象)
 - 把粗糙的XMLHttpRequest中的难看的细节隐藏起来; 在所有的浏览器中都能运行得很好
-![image](assets/web-frontend-fundamentals-006/image-010.png)
+
+
+```javascript
+new Ajax.Request("url",
+    {
+        option : value,
+        option : value,
+        ...
+        option : value
+    }
+);
+```
+
+
 
 <!-- slide: 17 -->
 
@@ -187,7 +248,23 @@ locator_type: slide
 - 课程中大部分Ajax的请求都是GET请求
 - 附加一个句柄去处理onSuccess事件
 - 这个句柄接受一个Ajax response对象作为参数, 我们把它命名为ajax
-![image](assets/web-frontend-fundamentals-006/image-011.png)
+
+
+```javascript
+new Ajax.Request("url",
+    {
+        method: "get",
+        onSuccess: functionName
+    }
+);
+...
+
+function functionName(ajax) {
+    do something with ajax.responseText;
+}
+```
+
+
 
 <!-- slide: 19 -->
 
@@ -202,7 +279,15 @@ locator_type: slide
 | responseText | 以String的形式获取页面的全部文本, |
 | responseXML | 以XML的DOM树形式获取页面的全部文本内容,(稍后将会看到) |
 
-![image](assets/web-frontend-fundamentals-006/image-012.png)
+
+
+```javascript
+function handleRequest(ajax) {
+    alert(ajax.responseText);
+}
+```
+
+
 
 <!-- slide: 20 -->
 
@@ -211,7 +296,19 @@ locator_type: slide
 - Ajax.Updater 获取一个文件并把它的内容注入到一个元素的innerHTML中
 - 第一个参数指定需要注入的元素的id
 - 不需要onSuccess句柄(但onFailure, onException 句柄仍可能有用)
-![image](assets/web-frontend-fundamentals-006/image-013.png)
+
+
+```javascript
+new Ajax.Updater(
+    "id",
+    "url",
+    {
+        method: "get"
+    }
+);
+```
+
+
 
 <!-- slide: 21 -->
 
@@ -222,7 +319,21 @@ locator_type: slide
 - 任何一个查询参数应该置于 parameters 参数中传递
   - 以一系列 name : value 配对放在{}括号之中(又一种匿名对象)
   - get 请求的参数也可以以这种方式传递
-![image](assets/web-frontend-fundamentals-006/image-014.png)
+
+
+```javascript
+new Ajax.Request("url",
+    {
+        method: "post",    // optional
+        parameters: { name: value, name: value, ..., name: value },
+        onSuccess: functionName,
+        onFailure: functionName,
+        onException: functionName
+    }
+);
+```
+
+
 
 <!-- slide: 22 -->
 
@@ -241,7 +352,13 @@ locator_type: slide
 - 不能在你硬盘上存储的网页中运行
 - 只能运行于储存在服务器上的网页
 - SOP
-![image](assets/web-frontend-fundamentals-006/image-015.png)
+
+
+浏览器地址栏：`file:///C:/Documents%20and%...`（截断）。页面 Student UWNetID: `essigw`；按钮 Get ASCIImation；下方调试器 Inspect、Clear、Profile；Console、HTML、CSS、Script、DOM、Net、Options。
+Console 报错：`uncaught exception: Permission denied to call method XMLHttpRequest.open`。
+底部 Done，1 Error，Adblock。
+
+
 
 <!-- slide: 24 -->
 
@@ -259,7 +376,28 @@ locator_type: slide
 
 - HTTP 1.1 (RFC 2616) 指出单一用户不应该维持与服务器或者代理器超过2条的请求.
 - 大部分浏览器 (包括IE) 遵守这条规则
-![image](assets/web-frontend-fundamentals-006/image-016.png)
+![image](../_visuals/17405aa997d77efff46261793dab1376035cf5fe5a1700356841c7aea8464425.png)
+
+|请求|域名|大小|耗时|
+|---|---|---|---:|
+|prototypejs.org|prototypejs.org|2 KB|17ms|
+|home.css|prototypejs.org|2 KB|159ms|
+|prototype.js|prototypejs.org|18 KB|112ms|
+|code_highlighter.j…|prototypejs.org|3 KB|52ms|
+|javascript.js|prototypejs.org|422 b|10ms|
+|html.js|prototypejs.org|279 b|9ms|
+|css.js|prototypejs.org|267 b|6ms|
+|ruby.js|prototypejs.org|316 b|7ms|
+|ebnf.js|prototypejs.org|146 b|4ms|
+|urchin.js|google-analytics.com|6 KB|45ms|
+|__utm.gif|google-analytics.com|35 b|140ms|
+|hdrtile-home.gif|prototypejs.org|3 KB|138ms|
+|codesample1.gif|prototypejs.org|6 KB|348ms|
+|tagline-home.gif|prototypejs.org|8 KB|346ms|
+
+合计：14 requests，45 KB，743ms。
+
+
 
 <!-- slide: 26 -->
 
@@ -276,7 +414,29 @@ locator_type: slide
 ## 处理Ajax错误
 
 - 为了用户(和开发者)的利益, 当请求失败之后应该显示一条错误信息.
-![image](assets/web-frontend-fundamentals-006/image-017.png)
+
+
+```javascript
+new Ajax.Request("url",
+    {
+        method: "get",
+        onSuccess: functionName,
+        onFailure: ajaxFailure,
+        onException: ajaxFailure
+    }
+);
+...
+function ajaxFailure(ajax, exception) {
+    alert("Error making Ajax request:" +
+        "\n\nServer status:\n" + ajax.status + " " + ajax.statusText +
+        "\n\nServer response text:\n" + ajax.responseText);
+    if (exception) {
+        throw exception;
+    }
+}
+```
+
+
 
 <!-- slide: 28 -->
 
@@ -284,7 +444,27 @@ locator_type: slide
 
 - Net 标签展示每个请求, 和它的参数, 反馈和任何错误.
 - 使用 + 展开一个请求并通过 Response 标签去查看 Ajax 的结果
-![image](assets/web-frontend-fundamentals-006/image-018.png)
+
+
+浏览器开发工具网络监控（Net 标签选中，红圈强调）。请求列表：
+| 文件 | 主机 | 大小 | 时间 |
+|---|---|---|---|
+| names.html | faculty.washington.edu | 2KB（部分遮挡） | 10ms |
+| names_style.css | faculty.washington.edu | 2KB | 100ms |
+| names_script.js | faculty.washington.edu | 2KB | 100ms |
+| babynames.php | faculty.washington.edu | ? | 340ms |
+
+展开 babynames.php，选中 Response 页签（红圈强调）；另有 Params、Headers。
+可见响应开头（其后被截图截断）：
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<baby name="Martin">
+    <rank year="1900">66</rank>
+    <rank year="1910">79</rank>
+```
+上部网页部分被截断，可见粉色柱图与 W3C XHTML 1.1、W3C CSS 图标。
+
+
 
 <!-- slide: 29 -->
 
@@ -326,5 +506,14 @@ locator_type: slide
 
 <!-- slide: 32 -->
 
-![image](assets/web-frontend-fundamentals-006/image-019.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - 谢谢!

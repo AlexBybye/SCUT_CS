@@ -175,9 +175,9 @@ point. 曲率不畸变
 
 ...
 
-![image](assets/computing-methods-052/image-001.jpeg)
+曲线板（French curves）：用于描绘不同曲率的平滑曲线。图示三种形状。
 
-![image](assets/computing-methods-052/image-002.jpeg)
+
 
 <!-- page: 3 -->
 
@@ -332,7 +332,7 @@ Suitability
 
 ...
 
-![image](assets/computing-methods-052/image-003.jpeg)
+
 
 <!-- page: 4 -->
 
@@ -483,7 +483,7 @@ order derivatives at the end points (x0, y0) and (xN, yN).
 
 ...
 
-![image](assets/computing-methods-052/image-004.jpeg)
+
 
 <!-- page: 5 -->
 
@@ -636,7 +636,7 @@ How to construct 怎样构建
 
 ...
 
-![image](assets/computing-methods-052/image-005.jpeg)
+
 
 <!-- page: 6 -->
 
@@ -795,7 +795,7 @@ where xk ≤x ≤xk+1, k = 0, 1, · · · , N −1
 
 ...
 
-![image](assets/computing-methods-052/image-006.jpeg)
+
 
 <!-- page: 7 -->
 
@@ -983,7 +983,7 @@ hk
 
 ...
 
-![image](assets/computing-methods-052/image-007.jpeg)
+
 
 <!-- page: 8 -->
 
@@ -1165,7 +1165,7 @@ where uk = 6(dk −dk−1) and k = 1, . . . , N −1
 
 ...
 
-![image](assets/computing-methods-052/image-008.jpeg)
+
 
 <!-- page: 9 -->
 
@@ -1383,7 +1383,7 @@ uN−1 −hN−1mN
 
 ...
 
-![image](assets/computing-methods-052/image-009.jpeg)
+
 
 <!-- page: 10 -->
 
@@ -1551,7 +1551,7 @@ sk,3 = 1
 
 ...
 
-![image](assets/computing-methods-052/image-010.jpeg)
+
 
 <!-- page: 11 -->
 
@@ -1780,7 +1780,7 @@ smooth curve through several points.
 
 ...
 
-![image](assets/computing-methods-052/image-011.jpeg)
+
 
 <!-- page: 12 -->
 
@@ -2001,7 +2001,7 @@ signiﬁcant to several signiﬁcant digits.
 
 ...
 
-![image](assets/computing-methods-052/image-012.jpeg)
+
 
 <!-- page: 13 -->
 
@@ -2228,7 +2228,7 @@ hN−2 −
 
 ...
 
-![image](assets/computing-methods-052/image-013.jpeg)
+
 
 <!-- page: 14 -->
 
@@ -2450,7 +2450,7 @@ Suitability
 
 ...
 
-![image](assets/computing-methods-052/image-014.jpeg)
+
 
 <!-- page: 15 -->
 
@@ -2663,7 +2663,7 @@ adjust the Curvature at each endpoint.
 
 ...
 
-![image](assets/computing-methods-052/image-015.jpeg)
+
 
 <!-- page: 16 -->
 
@@ -2813,7 +2813,7 @@ S′′(3) = 3.3.
 
 ...
 
-![image](assets/computing-methods-052/image-016.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -3094,7 +3094,7 @@ Strickly diagonally dominant and has a unique solution.
 
 ...
 
-![image](assets/computing-methods-052/image-017.jpeg)
+
 
 <!-- page: 18 -->
 
@@ -3242,7 +3242,7 @@ Suitability
 
 ...
 
-![image](assets/computing-methods-052/image-018.jpeg)
+
 
 <!-- page: 19 -->
 
@@ -3392,7 +3392,7 @@ M(N+1)=3*(dxn−D(N ))/ H(N)−M(N )/2;
 
 ...
 
-![image](assets/computing-methods-052/image-019.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -3542,7 +3542,7 @@ Suitability
 
 ...
 
-![image](assets/computing-methods-052/image-020.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -3700,7 +3700,7 @@ a
 
 ...
 
-![image](assets/computing-methods-052/image-021.jpeg)
+
 
 <!-- page: 22 -->
 
@@ -3885,7 +3885,7 @@ a
 
 ...
 
-![image](assets/computing-methods-052/image-022.jpeg)
+
 
 <!-- page: 23 -->
 
@@ -4073,4 +4073,4 @@ a
 
 ...
 
-![image](assets/computing-methods-052/image-023.jpeg)
+

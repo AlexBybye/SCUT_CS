@@ -10,4 +10,8 @@ locator_type: none
 
 # Gap_C
 
-![page-001.png](assets/intelligent-algorithms-034/page-001.png)
+![page-001.png](../_visuals/5c47152190288ac486caf422be79eacd9203dbf34f83002f326d712446bb8689.png)
+
+Gap数值随Terrain变化。横轴 Terrain；纵轴 Gap数值。图例：BBO_EACO、DE、PSO、SHADE、CMAES、Random_search。
+
+

@@ -74,7 +74,14 @@ locator_type: slide
 
 <!-- slide: 6 -->
 
-![image](assets/software-engineering-016/image-001.png)
+
+
+# Weather system description
+A weather data collection system is required to generate weather maps on a regular basis using data collected from remote, unattended weather stations and other data sources such as weather observers, balloons and satellites. Weather stations transmit their data to the area computer in response to a request from that machine.
+
+The area computer validates the collected data and integrates it with the data from different sources. The integrated data is archived and, using data from this archive and a digitised map database a set of local weather maps is created. Maps may be printed for distribution on a special-purpose map printer or may be displayed in a number of different formats.
+
+
 
 <!-- slide: 7 -->
 
@@ -105,7 +112,7 @@ locator_type: slide
 ## 6.1 什么是 OO?对象和类 (continued)
 
 - 对象分组为类的例子
-![image](assets/software-engineering-016/image-002.jpg)
+对象分类示意图：自行车、咖啡杯、大象（两种形象归为同类）、飞机（四种飞机形象归为同类）分别画在各自轮廓区域内，示意对象类别与实例。
 
 <!-- slide: 10 -->
 
@@ -116,7 +123,13 @@ locator_type: slide
   - 对象名
   - 属性
   - 行为
-![image](assets/software-engineering-016/image-003.jpg)
+
+
+## Elephant
+属性：Color: text；Number_of_tusks: Integer；Location: text；Weight: float；Height: float。
+方法：move_to(location)；wash(date)；feed(amount, date, time)。
+
+
 
 <!-- slide: 11 -->
 
@@ -134,7 +147,12 @@ locator_type: slide
 ## 6.1 什么是 OO?类层次 (continued)
 
 - 类层次形成的例子
-![image](assets/software-engineering-016/image-004.jpg)
+
+
+Before：Diesel Fuel、Auto Fuel两个类分别拥有Octane、Cost_per_gallon、amount_remaining()。
+After：抽象类（Abstract class）Fuel拥有Octane、Cost_per_gallon、amount_remaining()；Diesel Fuel与Auto Fuel分别继承Fuel，不再各自重复定义共有成员。
+
+
 
 <!-- slide: 13 -->
 
@@ -180,7 +198,7 @@ locator_type: slide
 ## 6.2 OO 开发过程OO 编码和测试 (continued)
 
 - 不同类型的测试与OO结构的关系
-![image](assets/software-engineering-016/image-005.jpg)
+测试层次与抽象级别（Abstraction level，向上升高）：Class→Class Hierarchy→Subsystem→System。Unit testing（单元测试）覆盖 Class、Class Hierarchy；System testing（系统测试）覆盖 Subsystem、System。Integration testing（集成测试）由低层向上；Acceptance testing（验收测试）处于高层。
 
 <!-- slide: 18 -->
 
@@ -198,28 +216,28 @@ locator_type: slide
 ## 6.3用例用例的例子
 
 - 皇家汽车服务站需求概述
-![image](assets/software-engineering-016/image-006.jpg)
+Customer（客户）关联 Billing Services（账单服务）；Refueling（加油）、Parking（停车）、Maintenance（维修）三个用例的箭头均指向 Billing Services。
 
 <!-- slide: 20 -->
 
 ## 6.3用例用例的例子 (continued)
 
 - 皇家汽车服务站图的第一次扩充，使其包括预防性维护
-![image](assets/software-engineering-016/image-007.jpg)
+用例关系：Manager、Customer 均分别关联 Parking、Refueling 和 Maintenance Services；Preventive Maintenance（预防性维修）以 extends 扩展 Maintenance Services。
 
 <!-- slide: 21 -->
 
 ## 6.3用例用例的例子 (continued)
 
 - 对皇家汽车服务站的第二次扩充，使其包括信用卡系统
-![image](assets/software-engineering-016/image-008.jpg)
+Billing Services 关联 Customer、Credit Card System、Manager；Refuel、Parking、Maintenance 三个用例的箭头均指向 Billing Services。
 
 <!-- slide: 22 -->
 
 ## 6.3用例用例的例子 (continued)
 
 - 对皇家汽车服务站的第三次扩展，使其包括库存和会计
-![image](assets/software-engineering-016/image-009.jpg)
+业务用例关系：Customer—Billing Services；Printer System—Billing Services、Accounting Services；Credit Card System—Maintenance Services。Fuel Services、Parking Services、Maintenance Services 的箭头均指向 Billing Services。Accounting Services→Manager，Controlling Inventory→Manager；Controlling Inventory—Fuel Ordering System、Parts Ordering System。
 
 <!-- slide: 23 -->
 
@@ -248,7 +266,14 @@ locator_type: slide
 ## 6.4 OO的表示：一个使用UML的例子（2）
 
 - 如何将UML用于需求规格说明、设计和编码中。
-![image](assets/software-engineering-016/image-010.jpg)
+
+
+## UML在需求、设计和编码各阶段中的应用
+- Requirements：Object models、UML use case descriptions and diagrams→Requirements Specifications；Workflow diagrams、Class definitions and relationships→Scenarios。
+- Design：Requirements Specifications→UML activity diagrams；Scenarios→UML sequence diagrams。States 类图：UML activity diagrams、UML state diagrams；Class Structure：UML class diagrams、UML object diagrams；Interactions：UML sequence diagrams、UML collaboration diagrams。类图与对象图双向关联；类图→state diagrams，对象图→state diagrams；类图与sequence diagrams双向联系，类图→collaboration diagrams；sequence 与collaboration diagrams 双向关联。
+- Coding：UML package diagrams、UML component diagrams、UML deployment diagrams。
+
+
 
 <!-- slide: 26 -->
 
@@ -319,15 +344,22 @@ locator_type: slide
 ## 6.5 OO 系统设计UML 方框
 
 - UML方框是为了表示类之间的关系
-![image](assets/software-engineering-016/image-011.jpg)
+
+
+UML类的三层表示：Class name；Attribute : type = initial value；Operation(arg list) : return type。
+类 Bill：
+- 属性：`Issue_date : Date`、`Payment_date : Date`。
+- 操作：`price()`、`taxes()`、`customer()`、`purchases()`、`add_to_bill(customer, amount, date)`。
+
+
 
 <!-- slide: 33 -->
 
 ## 6.5 OO 系统设计UML 方框描述类关系
 
 - 继承关系 (is-a relationship): 允许下面的方框继承上面方框的属性和行为
-![image](assets/software-engineering-016/image-012.jpg)
-![image](assets/software-engineering-016/image-013.png)
+继承（Inheritance，is-a）：Subclass/Subtype `Parking`（属性 `Price : number = 5.00`）的箭头指向 Superclass/Supertype `Services`（属性 `Discount_rate : number`、操作 `price()`）。
+空心三角形符号（尖端朝上，UML泛化箭头头部）。
 
 <!-- slide: 34 -->
 
@@ -335,40 +367,55 @@ locator_type: slide
 
 - 每个订单都和一个销售员相关联 (相关联的)
 - 订单项是订单的一部分 (组合)
-![image](assets/software-engineering-016/image-014.jpg)
+类图：Salesperson — receives — Order，Salesperson端基数1，Order端基数1..*；Order — includes — Ordered item 为组合（Order端实心菱形，基数1；Ordered item端1..*）；Order — has — Customer 为聚合（Order端空心菱形），未标基数。
 
 <!-- slide: 35 -->
 
 ## 其他几种表示类之间关系的方法
 
 - 6.5 OO 系统设计 UML 方框描述类关系（3） (详细解说UML类图关系)
-![image](assets/software-engineering-016/image-015.jpg)
-![image](assets/software-engineering-016/image-016.png)
+类之间五种关系线：association（关联，两类之间实线）；composition（组合，实线及菱形端点）；aggregation（聚合，实线及菱形端点）；dependency（依赖，虚线箭头）；navigation（导航，实线箭头）。原图两个菱形色深接近，按各自标签区分。
+空心三角形符号，尖端朝右。
 
 <!-- slide: 36 -->
 
 ## 6.5 OO 系统设计 用注释和限定词描述UML
 
 - 如何用注释和限定词来进一步描述类的关联
-![image](assets/software-engineering-016/image-017.jpg)
+UML关系补充：class A、class B 以实线关联；该关联线中部的虚线连接 associative class（关联类）。class B 另外以虚线连接折角矩形 note（注释）。下方 qualified association（限定关联）：class（类方框）与实线之间嵌入一个小矩形 qualifier（限定符）。
 
 <!-- slide: 37 -->
 
 ## 6.5 OO 系统设计皇家汽车服务站第一次设计
 
-![image](assets/software-engineering-016/image-018.jpg)
+![image](../_visuals/dc680511e9ad3c49635046dc8ff9618bece1cc0ab3f3a2f076a0e0f31d02a5e0.jpg)
+
+类图阶段一。类及属性：Periodic Messages(text)、Customer(name,address,birth_date)、Warning Letters(text)、Account(account_number)、Credit Card System、Purchase(date,tax_rate)、Bill(issue_date,payment_date)、Station Manager、Vehicle Maintenance(price)、Part(part_number,price,discount_rate,min_quantity=2,current_quantity)、Fuel(price,discount_rate,min_quantity=100,current_quantity)、Parking(location,price)、Inventory、Parts Ordering System、Fuel Ordering System。
+关系：Customer与Periodic Messages、Warning Letters、Account相连；Account—Purchase；Purchase—Bill、Fuel、Vehicle Maintenance、Parking；Vehicle Maintenance—Part；Parking—Fuel、Inventory；Inventory—Part、Parts Ordering System、Fuel Ordering System。具体实线、菱形端点保留原类图。
+
+
 
 <!-- slide: 38 -->
 
 ## 6.5 OO 系统设计皇家汽车服务站第二次设计
 
-![image](assets/software-engineering-016/image-019.jpg)
+![image](../_visuals/56111e92e21cf3b008eb4b982e6cbae0a92967abfa1112573eeab2d49e452b52.jpg)
+
+类图阶段二。类及属性：Customer(name,address,birth_date,account_number)、Message(text)、Warning Letters(text)、Periodic Messages(text)、Purchase(date,tax_rate)、Credit Card System、Bill(issue_date,payment_date)、Station Manager、Services(price,discount_rate)、Vehicle Maintenance(price)、Parking Space(location)、Parking(location,price)、Refuel(gallons,price)、Inventory、Fuel(min_quantity=100,current_quantity)、Parts Ordering System、Fuel Ordering System、Part(part_number,price,discount_rate,min_quantity=2,current_quantity)。
+关系：Periodic Messages、Warning Letters 指向 Message；Customer—Message、Purchase；Credit Card System—Purchase；Purchase—Bill、Services；Warning Letters—Bill；Parking Space—Parking；Parking、Vehicle Maintenance 指向 Services；Vehicle Maintenance—Part；Refuel—Fuel；Inventory以菱形连Fuel和Part，并连Parts Ordering System和Fuel Ordering System。
+
+
 
 <!-- slide: 39 -->
 
 ## 6.5 OO 系统设计皇家汽车服务站第三次设计
 
-![image](assets/software-engineering-016/image-020.jpg)
+![image](../_visuals/8f41ec88a28b7b8940c38c378800b5e954f9fff2c8696625e24d2b1266a9a780.jpg)
+
+类图阶段三（补充操作、多重度与服务站）。类及成员：Message(text)、Warning Letters、Periodic Messages、Customer(name,address,birth_date,account_number)、Purchase(date,tax_rate;price(),tax())、Bill(issue_date,payment_date;price(),tax())、Credit Card System、Service Station(dormant_account())、Services(discount_rate;price())、Parking(price)、Parking Space(location;is_available())、Refuel(gallons,price;price())、Vehicle Maintenance(price;price())、Fuel(min_quantity=100,current_quantity)、Part(part_number,price,discount_rate,min_quantity=2,current_quantity)、Inventory(order_fuel(),order_part())、Parts Ordering System、Fuel Ordering System。
+关系图含 Message 的泛化箭头；Customer与Purchase相连（Customer端0..*，Purchase端1）；Purchase与Bill相连（Purchase端1，Bill端1..*，Bill端菱形）；Service Station—Credit Card System及Purchase（Purchase端1..*）；Parking—Parking Space（1与0..1）；Parking、Refuel、Vehicle Maintenance 指向Services；Fuel—Refuel（0..*与1），Fuel—Inventory（1与1）；Part—Vehicle Maintenance（0..*及1），Part—Inventory（图示菱形及1..*），Inventory—Parts Ordering System、Fuel Ordering System。原图保留所有端点及多重度。
+
+
 
 <!-- slide: 40 -->
 
@@ -435,7 +482,7 @@ locator_type: slide
 
 - 这里有四个主要包
 - 服务包由五个关键类组成
-![image](assets/software-engineering-016/image-021.jpg)
+包图：Products → External Systems（虚线依赖箭头），Customers→Products、Customers→Services（虚线）。Services 包内容（图中虚线引出）：类 Services（price()、discount_rate）；Parking（price）、Refuel（Gallons、price、price()）、Vehicle Maintenance（price、price()）分别指向 Services。Parking — Parking Space（location、is_available()），Parking端1、Parking Space端0..1。
 
 <!-- slide: 44 -->
 
@@ -451,14 +498,14 @@ locator_type: slide
 ## 6.5 OO 系统设计皇家汽车服务站的时序图
 
 - 显示的是 refuel 类的用例
-![image](assets/software-engineering-016/image-022.jpg)
+顺序图，自左至右生命线：Customer、Service Station、Credit Card System、Purchase、Refuel。消息：Customer→Service Station: `refuel()`；Service Station→Credit Card System: `verify customer(credit_card_num, amount)`；Service Station→Customer: `pay_by_cash()`，附注 cancel credit card transaction；Service Station→Purchase: `new_purchase(customer, refuel, date, gallons)`，附注 transaction okay；Purchase→Refuel: `new_refuel(customer, date, gallons)`。
 
 <!-- slide: 46 -->
 
 ## 6.5 OO 系统设计皇家汽车服务站的协作图
 
 - 显示停车用例
-![image](assets/software-engineering-016/image-023.jpg)
+协作/通信图：对象 Customer、Parking Space、Service Station、Purchase、Parking。按编号消息：1 Customer→Parking Space `parking()`；2 Parking Space→Service Station `next_available()`；3 Parking Space→Customer `parking_at(location)`；4 Parking Space→Purchase `new_purchase(customer, parking, date, location)`；5 Purchase→Parking `new_parking(customer, location)`。
 
 <!-- slide: 47 -->
 
@@ -479,21 +526,27 @@ locator_type: slide
 - 白点中放一个小黑点: 结束节点
 - 矩形: 状态
 - 箭头: 状态转移
-![image](assets/software-engineering-016/image-024.jpg)
+状态图：初始→Authorizing，自循环守卫 `[time <= 7]`。Authorizing→Authorized，Authorized经 `[payment okay]`→Purchased→终止。Authorizing经 `[payment not okay]`→Rejected→终止。
 
 <!-- slide: 49 -->
 
 ## 6.5 OO 系统设计皇家汽车服务站的状态图
 
 - fuel 和 parts 类的状态图
-![image](assets/software-engineering-016/image-025.jpg)
+
+
+两个库存状态机：
+- Fuel：属性 min_quantity=100, current_quantity；初始→Normal stock，Normal stock在 `[amount of fuel >= minimum]` 自循环；进入 Low stock，Low stock在 `[amount of fuel < minimum]` 自循环；`[delivery of new fuel]` 返回 Normal stock；Normal stock可到终止。
+- Part：属性 part_number、price、discount_rate、min_quantity=2、current_quantity；初始→Normal stock，Normal stock在 `[number of parts >= minimum]` 自循环；进入 Low stock，Low stock在 `[amount of parts < minimum]` 自循环；`[delivery of new parts]` 返回 Normal stock；Normal stock可到终止。
+
+
 
 <!-- slide: 50 -->
 
 ## 6.5 OO 系统设计皇家汽车服务站的状态图
 
 - inventory 类的状态图, 订购零配件或燃料: 不同的条件会触发每一个状态
-![image](assets/software-engineering-016/image-026.jpg)
+Inventory（操作 `order_fuel()`、`order_part()`）状态机：初始→Normal stock，可直接结束。Normal stock经 `[fuel low in stock]`→Low fuel→Order fuel，Order fuel有自循环，经 `[deliver fuel]` 返回Normal stock；Normal stock经 `[parts low in stock]`→Low parts→Order parts，Order parts有自循环，经 `[deliver parts]` 返回Normal stock。
 
 <!-- slide: 51 -->
 
@@ -501,7 +554,7 @@ locator_type: slide
 
 - 用来建模类中的过程或活动流
 - 当用条件判断调用哪个活动时，活动图就用判定节点来表示选择
-![image](assets/software-engineering-016/image-027.jpg)
+活动图：初始→Activity A→Activity B→决策菱形，右支 output X；下支分叉到 Activity C、Activity D，两支活动均指向最终节点。
 
 <!-- slide: 52 -->
 
@@ -511,7 +564,7 @@ locator_type: slide
 - 可能有两个判定
   - 一个用于验证是否有足够的燃料
   - 另一个用于验证零配件是否在库存中
-![image](assets/software-engineering-016/image-028.jpg)
+活动图：初始→verify stock→分两支 verify fuel stock、verify parts stock。燃料支若 okay，则向左经菱形直接进入最终节点；否则进入 order fuel 后终止。零件支若 okay，则向右经菱形直接进入最终节点；否则 order parts 后终止。
 
 <!-- slide: 53 -->
 
@@ -577,14 +630,61 @@ locator_type: slide
 
 - 用户界面设计的第一步是以书面的形式布置交互
 - 左边的图给出了纸质账单，右边的部分实现开账单过程自动化
-![image](assets/software-engineering-016/image-029.jpg)
+![必要图示](../_visuals/3eeecb070c730fe9370939962e95465498a82d9763c52a675cbf313509ca8a81.png)
+
+**Before**
+
+Royal Service Station
+65 Ninth Avenue
+New York City, NY
+BILL
+
+Customer: ______
+Date: ______
+
+Purchases
+
+| Date | Type | Amount |
+|---|---|---|
+| | | |
+
+Total:
+
+**After**
+
+BILL
+
+Customer name: [input]
+Issue date: [input]
+
+Purchases
+
+| Date | Type | Amount |
+|---|---|---|
+| | | |
+
+OK? [button]; purchases list with vertical scrollbar; Total: [input].
+
+
 
 <!-- slide: 59 -->
 
 ## 6.6 OO 程序设计用户界面设计的例子
 
 - 新的付账屏幕的可能涉及
-![image](assets/software-engineering-016/image-030.jpg)
+
+
+| Class | Members |
+|---|---|
+| Window | size; width; customer(); issue_date(); total; purchases; show_bill() |
+| Bill | issue_date : DateTime; payment_date : DateTime; price(); tax(); customer(); list_purchases() |
+| Purchase | tax(); Tax_rate(); date : DateTime; Price() |
+| OK_button | |
+| Text Box | |
+
+Window aggregates Bill, OK_button and Text Box (open diamonds at Window). Bill–Purchase association: 1 at Bill, 1..* at Purchase.
+
+
 
 <!-- slide: 60 -->
 
@@ -602,7 +702,42 @@ locator_type: slide
 ## 6.6 OO 程序设计数据管理设计: 应用关系数据库
 
 - 数据库跟踪车辆维护和零配件
-![image](assets/software-engineering-016/image-031.jpg)
+
+
+Classes:
+
+- Services: discount_rate : float = 0.0; price()
+- Vehicle Maintenance: price; price()
+- Part: part_number; discount_rate
+- Product: min_quantity : float; current_quantity : float; price : float
+
+Vehicle Maintenance → Services; Part → Product; Vehicle Maintenance–Part: 0..* at both ends.
+
+**vehicle maintenance**
+
+| ID | discount_rate | price |
+|---|---|---|
+| 1 | 10 | 20 |
+| 2 | 10 | 35 |
+| 3 | 15 | 5 |
+
+**part X vehicle**
+
+| ID | part_number |
+|---|---|
+| 1 | 1 |
+| 2 | 12 |
+| 3 | 6 |
+
+**part**
+
+| part_number | min_quantity | current_quantity | price | discount |
+|---|---|---|---|---|
+| 1 | 10 | 20 | 134.00 | 0.0 |
+| 2 | 10 | 14 | 6.50 | 0.0 |
+| 3 | 15 | 25 | 21.75 | 5.0 |
+
+
 
 <!-- slide: 62 -->
 
@@ -645,14 +780,38 @@ locator_type: slide
 ## 6.6 OO 程序设计观察者模式 (continued)
 
 - 下图表示了观察者模式概念之间的关系
-![image](assets/software-engineering-016/image-032.jpg)
+
+
+- Subject: attach(Observer); detach(Observer); notify()
+- Observer: update()
+- Concrete Subject: getState(); setState(); subjectState
+- Concrete Observer: update(); observerState
+
+Subject → Observer (observers). Concrete Subject → Subject; Concrete Observer → Observer; Concrete Observer → Concrete Subject.
+
+Subject.notify(): for all I in observers { update() }
+Concrete Subject.getState(): return subject State
+Concrete Observer.update(): observerState = subject->getState()
+
+
 
 <!-- slide: 66 -->
 
 ## 6.6 OO 程序设计观察者模式 (continued)
 
 - 观察者模式的时序图，说明4个概念是如何交互的
-![image](assets/software-engineering-016/image-033.jpg)
+
+
+Lifelines: Concrete Subject, Concrete Observer 1, Concrete Observer 2.
+
+1. Concrete Observer 1 → Concrete Subject: setState()
+2. Concrete Subject → itself: notify()
+3. Concrete Subject → Concrete Observer 1: update()
+4. Concrete Observer 1 → Concrete Subject: getState()
+5. Concrete Subject → Concrete Observer 2: update()
+6. Concrete Observer 2 → Concrete Subject: getState()
+
+
 
 <!-- slide: 67 -->
 
@@ -692,13 +851,63 @@ locator_type: slide
 ## 6.7 OO 测度皇家汽车服务站的OO视图
 
 - 用Lorenz 和Kidd 的度量，场景脚本的数目等于6
-![image](assets/software-engineering-016/image-034.jpg)
+
+
+Actors: Customer; Credit Card System; Printer System; Manager; Fuel Ordering System; Parts Ordering System.
+
+Use cases: Biling Services [原图拼写]; Fuel Services; Maintenance Services; Parking Services; Accounting Services; Controlling Inventory.
+
+Connections: Customer–Biling Services; Printer System–Biling Services; Printer System–Accounting Services; Credit Card System–Maintenance Services; Fuel Services → Biling Services; Parking Services → Biling Services; Maintenance Services → Biling Services; Accounting Services → Manager; Controlling Inventory–Manager; Controlling Inventory–Fuel Ordering System; Controlling Inventory–Parts Ordering System.
+
+
 
 <!-- slide: 70 -->
 
 ## 6.7 OO 测度皇家汽车服务站的类层次，以及 Lorenz和 Kidd 测度
 
-![image](assets/software-engineering-016/image-035.jpg)
+
+
+| Metric | Min | Max |
+|---|---:|---:|
+| Number of Key Classes | 17 | 17 |
+| Class Size | 1 | 7 |
+| Number of Operations Overridden | 0 | 1 |
+| Number of Operations Added | 0 | 0 |
+| Specialization Index | 0 | 1 |
+
+Classes:
+- Message: text
+- Warning Letters
+- Periodic Messages
+- Customer: name, address, birth_date, account_number
+- Purchase: date, tax_rate, price(), tax()
+- Bill: issue_date, payment_date, price(), tax()
+- Credit Card System
+- Service Station: dormant_account()
+- Parking: price
+- Services: discount_rate, price()
+- Parking Space: location, is_available()
+- Fuel: min_quantity=100, current_quantity
+- Refuel: gallons, price, price()
+- Vehicle Maintenance: price, price()
+- Part: part_number, price, discount_rate, min_quantity=2, current_quantity
+- Inventory: order_fuel(), order_part()
+- Parts Ordering System
+- Fuel Ordering System
+
+Relationships:
+- Warning Letters → Message; Periodic Messages → Message; Warning Letters–Bill.
+- Customer (0..*)–Purchase (1); Purchase (1)–Bill (1..*, filled diamond at Bill).
+- Service Station → Purchase (1..* at Purchase); Service Station–Credit Card System.
+- Parking → Services (0..* at Services); Refuel → Services; Vehicle Maintenance → Services.
+- Parking (1)–Parking Space (0..1).
+- Fuel (0..*)–Refuel (1).
+- Fuel (1)–Inventory (1, filled diamond at Inventory).
+- Vehicle Maintenance–Part (0..* at Part).
+- Part (1)–Inventory (1..*, filled diamond at Inventory).
+- Inventory–Parts Ordering System; Inventory–Fuel Ordering System.
+
+
 
 <!-- slide: 71 -->
 
@@ -730,7 +939,22 @@ locator_type: slide
 
 ## 6.7 OO 测度Chidamber-Kemerer 度量应用于皇家汽车服务站系统设计
 
-![image](assets/software-engineering-016/image-036.jpg)
+
+
+Classes: Message (text); Warning Letters; Periodic Messages; Customer (name, address, birth_date, account_number); Purchase (date, tax_rate*, price(), tax()); Bill (issue_date, payment_date, price(), tax()).
+
+Warning Letters → Message; Periodic Messages → Message; Warning Letters–Bill. Customer (0..*)–Purchase (1); Purchase (1)–Bill (1..*, filled diamond at Bill). Two cropped connections at Purchase: incoming arrow; line with 1..* at Purchase and 0..* at cropped end.
+
+| Metric | Bill | Purchase | Warning Letters | Periodic Messages | Message | Customer |
+|---|---:|---:|---:|---:|---:|---:|
+| Weighted Methods / Class | 4 | 2 | 0 | 0 | 0 | 2 |
+| Number of Children | 0 | 0 | 0 | 2 | 2 | 0 |
+| Depth of Inheritance Tree | 0 | 0 | 1 | 0 | 0 | 0 |
+| Response for a Class | - | - | - | - | - | - |
+| Coupling Between Objects | 2 | 4 | 1 | 1 | 1 | 2 |
+| Lack of Cohesion in Methods | - | - | - | - | - | - |
+
+
 
 <!-- slide: 74 -->
 
@@ -750,7 +974,28 @@ locator_type: slide
 
 ## 6.7 OO 测度Chidamber-Kemerer 度量应用于皇家汽车服务站的程序设计
 
-![image](assets/software-engineering-016/image-037.jpg)
+
+
+Classes:
+- Window: size, width, customer(), issue_date(), total, purchases; show_bill()
+- Bill: issue_date : DateTime; payment_date : DateTime; price(), tax(), customer(), list_purchases()
+- Warning Letters
+- Purchase: date : DateTime; tax_rate : float; price(), tax()
+- OK_button
+- Text Box
+
+Window composition of Bill, OK_button, Text Box (filled diamonds at Window). Bill–Warning Letters. Bill (1..*)–Purchase (1, filled diamond at Bill). Purchase has two cropped connections: upper 1 to 0..*, lower 1..* to 0.
+
+| Metric | Bill | Purchase | Warning Letters | Okay button | Window | Textbox |
+|---|---:|---:|---:|---:|---:|---:|
+| WMC | 4 | 2 | 0 | 0 | 1 | 0 |
+| NOC | 0 | 0 | 0 | 0 | 0 | 0 |
+| DIT | 0 | 0 | 1 | 0 | 1 | 0 |
+| RFC | - | - | - | - | - | - |
+| CBO | 3 | 4 | 2 | 1 | 3 | 1 |
+| LCOM | - | - | - | - | - | - |
+
+
 
 <!-- slide: 76 -->
 
@@ -767,7 +1012,22 @@ locator_type: slide
 
 ## 6.7 OO 测度Travassos 度量应用于皇家汽车服务站的时序图
 
-![image](assets/software-engineering-016/image-038.jpg)
+
+
+| Metric | Min | Max |
+|---|---:|---:|
+| Average operation size | 5 | 5 |
+| Average number of parameters per operation | 0 | 4 |
+
+Participants: Customer, Service Station, Parking Space, Purchase, Parking.
+
+1. Customer → Service Station: Parking()
+2. Service Station → Parking Space: next_available()
+3. Service Station → Customer: parking_at(location); note: space is available
+4. Service Station → Purchase: new_purchase(customer, parking, date, location)
+5. Purchase → Parking: new_parking(customer, date, location)
+
+
 
 <!-- slide: 78 -->
 
@@ -802,14 +1062,53 @@ locator_type: slide
 
 ## 6.8 信息系统的例子皮卡地里系统用例的数据流图
 
-![image](assets/software-engineering-016/image-039.jpg)
+
+
+Processes: Select Suitable time; Price the time; Create Suggested campaign. External entity: Advertising agencies.
+
+- Episode → Select Suitable time
+- Breakchart day → Select Suitable time
+- Predicted rating → Select Suitable time
+- Commercial break → Select Suitable time
+- Select Suitable time → Price the time: Suitable time
+- Select Suitable time → Commercial spot
+- Select Suitable time → Advertising agencies: Unavailable campaign
+- Advertising agencies → Select Suitable time: Campaign requirements
+- Commercial break → Price the time
+- Ratecard segment → Price the time
+- Spot rate → Price the time
+- Ratecard period → Price the time
+- Price the time → Create Suggested campaign: Priced time
+- Commercial spot → Create Suggested campaign
+- Advertising agencies → Create Suggested campaign: Campaign requirements
+- Create Suggested campaign → Advertising agencies: Suggested campaign
+- Create Suggested campaign → Advertising agencies: Unavailable campaign
+- Advertising agency records → Create Suggested campaign
+- Create Suggested campaign → Advertising campaign
+- Create Suggested campaign → Product
+
+
 
 <!-- slide: 80 -->
 
 ## 6.8 信息系统的例子广告活动的类图
 
 - 第一次设计的处理收视率预测的两个类
-![image](assets/software-engineering-016/image-040.jpg)
+
+
+**Advertising Agency**
+- agency_name, agency_address, agency_phone_number
+- create_agency, delete_agency, calculate_budget, summarize_campaigns, reference_agency_names, update_agency_name, reference_agency_address
+
+**Predicted Rating**
+- rating_date, rating_time, rating_value, rating_type
+- create_rating, delete_rating, calculate_average_ratings, reference_rating_value, update_rating_value, reference_rating_date, update_rating_date
+
+Message: Summarize campaigns → Advertising Agency.
+Advertising Agency → Predicted Rating: Message: Calculate average ratings.
+Predicted Rating → Advertising Agency: Return: Average ratings.
+
+
 
 <!-- slide: 81 -->
 

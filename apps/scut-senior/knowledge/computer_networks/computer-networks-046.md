@@ -72,7 +72,19 @@ locator_type: page
 
 了解计算机网络的相关标准
 
-![image](assets/computer-networks-046/image-001.jpeg)
+
+
+## 引言
+
+- 参考模型相关的概念
+- 参考模型
+- 常用的基本概念
+- 互联网发展史
+- 中国网络史
+- 互联网标准
+- 重要数据（截止到2018年，红旗）
+
+
 
 <!-- page: 5 -->
 
@@ -92,7 +104,19 @@ locator_type: page
 
 <!-- page: 6 -->
 
-![image](assets/computer-networks-046/image-002.jpeg)
+
+
+### Data Encapsulation Example（数据封装示例）
+
+E-mail message（电子邮件消息）经逐层封装：
+
+1. Data：Email + Data。
+2. Segment（报文段）：数据被分成多个 Data 单元。
+3. Packet（分组）：Network Header +（报文段头部）+ Data。
+4. Frame (medium dependent)（帧，取决于传输介质）：Frame Header + Network Header +（报文段头部）+ Data + Frame Trailer。
+5. Bits（比特）：将帧转换成二进制比特流，经网络设备送入网络。
+
+
 
 <!-- page: 7 -->
 
@@ -109,7 +133,19 @@ locator_type: page
 了解有线电视网络和ADSL
 了解物理层的设备
 
-![image](assets/computer-networks-046/image-003.png)
+
+
+## 物理层
+
+功能：进行透明的比特流传输（做什么？）。
+
+- 怎么共享信道？复用技术：时分多路复用TDM（星标）、频分多路复用FDM（星标）、码分多路复用CDMA（红旗）。
+- 怎么传？两类传输方案：基带传输（线路编码）、通带传输（调制技术）。
+- 传输速率跟什么有关？物理带宽。
+- 用什么传？传输介质：光纤（星标）、铜介质。
+- 有什么设备？物理层设备。
+
+
 
 <!-- page: 8 -->
 
@@ -119,9 +155,30 @@ locator_type: page
 
 本书参考模型
 
-![image](assets/computer-networks-046/image-004.jpeg)
 
-![image](assets/computer-networks-046/image-005.jpeg)
+
+| 层号 | 英文 | 中文 |
+|---:|---|---|
+| 5 | Application layer | 应用层 |
+| 4 | Transport layer | 运输层 |
+| 3 | Network layer | 网络层 |
+| 2 | Data link layer | 数据链路层 |
+| 1 | Physical layer | 物理层 |
+
+
+
+
+
+**Comparing TCP/IP with OSI**
+
+|TCP/IP Model|Category|OSI Model (corresponding layers)|
+|---|---|---|
+|Application|Protocols|Application, Presentation, Session (Application Layers)|
+|Transport|Protocols|Transport (Data Flow Layers)|
+|Internet|Networks|Network (Data Flow Layers)|
+|Network Access|Networks|Data Link, Physical (Data Flow Layers)|
+
+
 
 <!-- page: 9 -->
 
@@ -256,7 +313,19 @@ N
 
 线路编码
 
-![image](assets/computer-networks-046/image-006.jpeg)
+![image](../_visuals/0f3e88079223e09d0dd9184d6baccbf07649242ae52fbb493cfa5c460610fea2.jpg)
+
+比特序列：1 0 0 0 0 1 0 1 1 1 1。
+
+- (a) Bit stream（比特流）。
+- (b) Non-Return to Zero（NRZ，不归零码）。
+- (c) NRZ Invert（NRZI，不归零反转编码）。
+- (d) Manchester（曼彻斯特编码），Clock that is XORed with bits（与比特进行异或的时钟信号）。
+- (e) Bipolar encoding（双极性编码，Alternate Mark Inversion，AMI）。
+
+图中各行对齐相同的比特时间边界，直接展示电平和跃迁区别。
+
+
 
 <!-- page: 16 -->
 
@@ -293,7 +362,11 @@ Modems
 
 (a) V.32 for 9600 bps             (b) V.32 bis for 14,400 bps.
 
-![image](assets/computer-networks-046/image-007.jpeg)
+![image](../_visuals/45de28c596ec33966cb9be2447333bc21753d808ae4c2ca3baaf628294895857.jpg)
+
+两种不同密度的星座图对照：(b)较稀疏的点阵，(c)较密集的菱形点阵。两图均在0°、90°、180°、270°处标出坐标轴方向，各符号点分布在不同振幅与相位的位置。
+
+
 
 <!-- page: 19 -->
 
@@ -315,7 +388,11 @@ Modems
 
 OC-1基本帧构成（不要求）
 
-![image](assets/computer-networks-046/image-008.png)
+![image](../_visuals/da977d058a36691df7b858d090a1487db8ca74fca5c9aececfdd9f71f9e581a7.png)
+
+SONET帧图：每帧为9 Rows，前3 Columns for overhead，后87 Columns。两个连续Sonet frame各125 μsec。图例：Section overhead（段开销）、Line overhead（线路开销）、Path overhead（通道开销）、SPE（同步净荷包络）。SPE起始位置可偏移，图中深灰净荷区域跨越两个相邻帧，箭头表示开销指向路径开销的位置。
+
+
 
 <!-- page: 21 -->
 
@@ -383,7 +460,20 @@ CDMA原理
 
 复用信号
 
-![image](assets/computer-networks-046/image-009.png)
+
+
+CDMA发送信号的叠加（四列分别为A、B、C、D；—表示不发送）：
+
+| A | B | C | D | 组合 | 信号向量 |
+|---|---|---|---|---|---|
+| — | — | 1 | — | $C$ | $S_1=(-1,+1,-1,+1,+1,+1,-1,-1)$ |
+| — | 1 | 1 | — | $B+C$ | $S_2=(-2,0,0,0,+2,+2,0,-2)$ |
+| 1 | 0 | — | — | $A+\overline B$ | $S_3=(0,0,-2,+2,0,-2,0,+2)$ |
+| 1 | 0 | 1 | — | $A+\overline B+C$ | $S_4=(-1,+1,-3,+3,-1,-1,-1,+1)$ |
+| 1 | 1 | 1 | 1 | $A+B+C+D$ | $S_5=(-4,0,-2,0,+2,0,+2,-2)$ |
+| 1 | 1 | 0 | 1 | $A+B+\overline C+D$ | $S_6=(-2,-2,0,-2,0,-2,+4,0)$ |
+
+
 
 <!-- page: 26 -->
 
@@ -411,7 +501,22 @@ S x C =( Ā+ B + C ) x C
 
 表示发送了0
 
-![image](assets/computer-networks-046/image-010.png)
+
+
+接收方用C的码片序列计算归一化内积：
+
+$$
+\begin{aligned}
+S_1\cdot C&=(1+1+1+1+1+1+1+1)/8=1\\
+S_2\cdot C&=(2+0+0+0+2+2+0+2)/8=1\\
+S_3\cdot C&=(0+0+2+2+0-2+0-2)/8=0\\
+S_4\cdot C&=(1+1+3+3+1-1+1-1)/8=1\\
+S_5\cdot C&=(4+0+2+0+2+0-2+2)/8=1\\
+S_6\cdot C&=(2-2+0-2+0-2-4+0)/8=-1
+\end{aligned}
+$$
+
+
 
 <!-- page: 28 -->
 
@@ -427,13 +532,24 @@ S x C =( Ā+ B + C ) x C
 
 <!-- page: 29 -->
 
-![image](assets/computer-networks-046/image-011.png)
+冲突域隔离示意：一条水平10 Mbps共享网段为Collision Domain 4（冲突域4），其中分别连接Bridge（网桥）、LAN Switch（局域网交换机）、Router（路由器）。三设备下方各自连接独立的10 Mbps共享网段，包含多台服务器与终端，分别为Collision Domain 1、2、3。因此图中共有4个冲突域。
 
 <!-- page: 30 -->
 
 第三章思维导图
 
-![image](assets/computer-networks-046/image-012.jpeg)
+
+
+## 数据链路层
+
+- 协议实例。
+- 6个模拟协议。
+- 功能是什么？可靠的帧传输。
+  - 怎么组成帧？成帧方法。
+  - 怎么保证可靠？差错处理。
+  - 怎么保证可靠？流量控制。
+
+
 
 <!-- page: 31 -->
 
@@ -642,7 +758,26 @@ m
 7位
 数据位
 
-![image](assets/computer-networks-046/image-013.jpeg)
+
+
+Hamming code（海明码）示例：字符串“Hamming code”按字符从上到下依序传输（Order of bit transmission）。右侧码字的第1、2、4、8位为Check bits（校验位）。
+
+| Char. | ASCII | 加入校验位的码字 |
+|---|---|---|
+| H | 1001000 | 00110010000 |
+| a | 1100001 | 10111001001 |
+| m | 1101101 | 11101010101 |
+| m | 1101101 | 11101010101 |
+| i | 1101001 | 01101011001 |
+| n | 1101110 | 01101010110 |
+| g | 1100111 | 01111001111 |
+| 空格 | 0100000 | 10011000000 |
+| c | 1100011 | 11111000011 |
+| o | 1101111 | 10101011111 |
+| d | 1100100 | 11111001100 |
+| e | 1100101 | 00111000101 |
+
+
 
 <!-- page: 43 -->
 
@@ -860,7 +995,18 @@ r=4， ??1?010?1111
 
 CRC码计算举例
 
-![image](assets/computer-networks-046/image-014.png)
+
+
+CRC循环冗余校验例：
+
+- 帧数据：`1101011011`
+- 除数：`10011`
+- 帧数据后添4个0：`11010110110000`，作模2除法。
+- 图中商：`1100001010`
+- 余数：`1110`
+- 传输帧：`11010110111110`（前10位是帧数据，最后4位是余数）。
+
+
 
 <!-- page: 49 -->
 
@@ -884,7 +1030,25 @@ CRC码计算举例
 
 第四章思维导图
 
-![image](assets/computer-networks-046/image-015.png)
+
+
+## 介质访问子层
+
+- 介质访问控制（为什么要控制介质访问？）
+  - 确定性MAC（无冲突）
+  - 随机MAC（红旗）
+- 以太网
+  - 类型
+  - 拓扑结构（红旗）
+  - MAC：CSMA/CD（星标）
+  - 编码
+  - 重要技术参数（星标）
+  - 以太帧结构
+- 二层交换
+  - 原理（星标）
+  - 设备
+
+
 
 <!-- page: 51 -->
 
@@ -924,7 +1088,16 @@ CRC码计算举例
 
 18.4
 
-![image](assets/computer-networks-046/image-016.jpeg)
+
+
+纯ALOHA与分槽ALOHA吞吐量：
+
+- 横轴：$G$（每包时的尝试次数），范围0～3.0；纵轴：$S$（每帧时的吞吐量）。
+- 纯ALOHA：$S=Ge^{-2G}$，在 $G=0.5$ 时取最大值约0.184。
+- 分槽ALOHA：$S=Ge^{-G}$，在 $G=1.0$ 时取最大值约0.368。
+- 分槽ALOHA的峰值是纯ALOHA的两倍；超过各自峰值后，随尝试次数增加，吞吐量下降。
+
+
 
 <!-- page: 53 -->
 
@@ -968,7 +1141,15 @@ IEEE以太网命名规则
 
 –F：表示光缆
 
-![image](assets/computer-networks-046/image-017.jpeg)
+
+
+三种传统以太网接入结构：
+
+- (a) Controller（控制器）通过Transceiver cable（收发器电缆）接入外置Transceiver（收发器），采用Vampire tap（刺入式分接头）与同轴电缆Core（芯线）相连。
+- (b) Transceiver + controller（收发器和控制器合一）经Connector（连接器）接入同轴电缆。
+- (c) Controller（控制器）通过Twisted pair（双绞线）接入Hub（集线器），其他终端也经各自双绞线接入集线器。
+
+
 
 <!-- page: 56 -->
 
@@ -977,7 +1158,26 @@ IEEE以太网命名规则
 帧开始定界
 符（SOF）
 
-![image](assets/computer-networks-046/image-018.jpeg)
+
+
+### 以太网的帧结构与802.3的帧结构
+
+两种帧的字段按顺序及字节数：
+
+| 字段 | 以太网 | 802.3 |
+|---|---|---|
+| 先导字段（10101010） | 7 | 7 |
+| 帧开始字符（10101011） | 1 | 1 |
+| 目的地址 | 2/6 | 2/6 |
+| 源地址 | 2/6 | 2/6 |
+| 类型 / 数据字段长度 | 2（类型） | 2（数据字段长度） |
+| 数据 | 0～1500 | 0～1500 |
+| 填充字符 | 0～46 | 0～46 |
+| 校验和 | 4 | 4 |
+
+以太网中的类型字段表示上层使用的协议，如IP协议为2048；802.3中的该字段表示数据字段长度。表中2/6为原图标注。
+
+
 
 <!-- page: 57 -->
 
@@ -1029,13 +1229,33 @@ IEEE以太网命名规则
 
 无分片交换：二者的折衷
 
-![image](assets/computer-networks-046/image-019.png)
+
+
+以太网帧：Preamble（7 bytes）→SFD（1 byte）→Dest. Address（6 bytes）→Source Address（6 bytes）→Length（2 bytes）→Data（Max 1500 bytes）→FCS（4 bytes）。
+
+- Fast Forward（直通）：读取目的地址后转发，最低延迟，无错误检查（Default）。
+- Fragment Free（无分片）：检查冲突，低延迟，过滤大多数错误，图中箭头指向Data区域。
+- Store-and-Forward（存储转发）：完整接收并检查FCS，最高延迟，过滤所有错误。
+
+
 
 <!-- page: 60 -->
 
 第五章 思维导图
 
-![image](assets/computer-networks-046/image-020.png)
+
+
+## 网络层：将分组从源一路送到目的
+
+- 被路由协议：
+  - IPv4：分组（红旗）、地址（红旗）。
+  - IPv6：分组（红旗）、地址（红旗）。
+- 路由选择：
+  - IGP：距离矢量路由 DV、链路状态路由 LS。
+  - BGP（红旗）。
+- 其它：IP相关、服务质量 QoS。
+
+
 
 <!-- page: 61 -->
 
@@ -1203,7 +1423,15 @@ IP地址的点分十进制表示
 
 但须 内网唯一
 
-![image](assets/computer-networks-046/image-021.png)
+
+
+| 地址类别 | 地址 |
+|---|---|
+| A类 | 10.0.0.0 - 10.255.255.255 |
+| B类 | 172.16.0.0 - 172.31.255.255 |
+| C类 | 192.168.0.0 - 192.168.255.255 |
+
+
 
 <!-- page: 69 -->
 
@@ -1225,7 +1453,7 @@ IP地址的点分十进制表示
 
 192.168.15.0/24
 
-![image](assets/computer-networks-046/image-022.jpeg)
+四个建筑物网络及主机数：Building A（58 hosts）接R1，Building B（28 hosts）接R2，Building C（10 hosts）接R3，Building D（10 hosts）接R4。路由器之间按 R1—R2—R3—R4 顺序以链路相连。
 
 <!-- page: 71 -->
 
@@ -1332,7 +1560,18 @@ IPv6基本头（固定头）
 
 IPv4的选项字段？
 
-![image](assets/computer-networks-046/image-023.jpeg)
+
+
+IPv6首部按每行32 Bits表示：
+
+| 32位行 | 字段 |
+|---|---|
+| 1 | Version、Traffic class、Flow label |
+| 2 | Payload length、Next header、Hop limit |
+| 3–6 | Source address（16 bytes） |
+| 7–10 | Destination address（16 bytes） |
+
+
 
 <!-- page: 76 -->
 
@@ -1358,13 +1597,22 @@ IPv4的选项字段？
 
 尽力而为（BestEffort）
 
-![image](assets/computer-networks-046/image-024.jpeg)
+Carrier's equipment 内的 Router 为 A、B、C、D、E，链路为 A–B、A–C、B–D、C–D、C–E、D–E。H1/Process P1 接入 A，E 接到 F；F 和 H2/Process P2 接同一 LAN。 Packet 1 位于链路 A–C 上。
 
 <!-- page: 78 -->
 
 路由总览
 
-![image](assets/computer-networks-046/image-025.jpeg)
+
+
+## 路由选择
+
+- IGP：
+  - 距离矢量路由 DV：基本原理（星标）、典型实例RIP（红旗）、DV的问题（红旗）、解决问题的方法（红旗）。
+  - 链路状态路由 LS：基本原理（星标）：发现、测量、构造、分发、计算；实例OSPF：5种报文（星标）、全毗邻关系建立（星标）、路由维护。
+- BGP（红旗）。
+
+
 
 <!-- page: 79 -->
 
@@ -1414,7 +1662,20 @@ OSPF的运行步骤
 
 维护路由信息
 
-![image](assets/computer-networks-046/image-026.png)
+
+
+链路状态路由示例：
+
+1. 网络的拓扑结构：RTA—RTB的代价为1，RTA—RTC为2，RTB—RTC为5，RTC—RTD为3。
+2. 每台路由器均有链路状态数据库LSDB，包含RTA的LSA、RTB的LSA、RTC的LSA、RTD的LSA。
+3. 由链路状态数据库得到带权有向图，各链路均为双向：A↔B（1）、A↔C（2）、B↔C（5）、C↔D（3）。
+4. 每台路由器分别以自己为根节点计算最小生成树（按原图标题）：
+   - A为根：A→B（1），A→C（2），C→D（3）。
+   - B为根：B→A（1），A→C（2），C→D（3）。
+   - C为根：C→A（2），A→B（1），C→D（3）。
+   - D为根：D→C（3），C→A（2），A→B（1）。
+
+
 
 <!-- page: 82 -->
 
@@ -1424,7 +1685,17 @@ OSPF的运行步骤
 
 使用过之后发生了什么变化
 
-![image](assets/computer-networks-046/image-027.jpeg)
+
+
+| Message type | Description |
+|---|---|
+| Hello | Used to discover who the neighbors are |
+| Link state update | Provides the sender’s costs to its neighbors |
+| Link state ack | Acknowledges link state update |
+| Database description | Announces which updates the sender has |
+| Link state request | Requests information from the partner |
+
+
 
 <!-- page: 83 -->
 
@@ -1464,7 +1735,17 @@ byte/s，最大的输出速率M = 25M byte/s时，如令牌桶已满，
 
 <!-- page: 86 -->
 
-![image](assets/computer-networks-046/image-028.png)
+
+
+横轴：Time (msec)，从0至约500（右边缘数字部分裁切）。各图从第一阶段速率降至第二阶段速率，之后停止：
+| 图号 | 第一阶段速率与时长 | 第二阶段速率与时长 |
+|---|---|---|
+| (c) | 25 MB/sec for 11 msec | 2 MB/sec for 362 msec |
+| (d) | 25 MB/sec for 22 msec | 2 MB/sec for 225 msec |
+| (e) | 25 MB/sec for 33 msec | 2 MB/sec for 88 msec |
+| (f) | 10 MB/sec for 62 msec | 2 MB/sec for 190 msec |
+
+
 
 <!-- page: 87 -->
 
@@ -1514,7 +1795,7 @@ byte/s，最大的输出速率M = 25M byte/s时，如令牌桶已满，
 
 数据报在网络中的传送过程
 
-![image](assets/computer-networks-046/image-029.png)
+八个子网的路由拓扑：Router 1连接Subnet 1（A、B）、Subnet 2（J、K）、Subnet 3（F、G）、Subnet 4（M、N）。Router 2通过Subnet 4一侧的线路连接Router 1，经Subnet 5一侧线路连接Router 3。Router 3连接Subnet 5（P、Q）、Subnet 6（S、T）、Subnet 7（V、W）、Subnet 8（Y、Z）。图中Router 3上方有信封图标，表示待转发分组。
 
 <!-- page: 91 -->
 
@@ -1561,7 +1842,14 @@ MAC地址，还具有其它路由器的IP地址和MAC地址。
 
 址
 
-![image](assets/computer-networks-046/image-030.jpeg)
+
+
+路由器 E1 — HUB — IBM Compatible 主机。
+- E1：IP 202.58.32.1；SM 255.255.255.0。
+- IBM Compatible：IP 202.58.32.2；SM 255.255.255.0；Gateway 202.588.32.1（原图如此，依路由器地址应为202.58.32.1）。
+© Cisco Systems, Inc. 1999
+
+
 
 <!-- page: 94 -->
 
@@ -1591,7 +1879,15 @@ IPv4存在的危机
 
 第六章 思维导图
 
-![image](assets/computer-networks-046/image-031.jpeg)
+
+
+### 传输层
+- 基本概念
+- 用户数据报协议UDP
+- 传输控制协议TCP
+- 二者的比较（UDP与TCP）
+
+
 
 <!-- page: 97 -->
 
@@ -1636,7 +1932,7 @@ IPv4存在的危机
 
 <!-- page: 99 -->
 
-![image](assets/computer-networks-046/image-032.jpeg)
+两台计算机通过Internet互联，每台计算机上有多个进程。IP协议作用域为主机到主机；TCP与UDP协议作用域为两个主机上的进程到进程。
 
 <!-- page: 100 -->
 
@@ -1664,13 +1960,32 @@ UDP 数据段头
 
 UDP比IP好的地方在于它可以使用源端口和目的端口
 
-![image](assets/computer-networks-046/image-033.jpeg)
+
+
+UDP header（每行32 Bits）：
+| 16 Bits | 16 Bits |
+|---|---|
+| Source port | Destination port |
+| UDP length | UDP checksum |
+
+
 
 <!-- page: 102 -->
 
 TCP 数据段（TPDU）格式
 
-![image](assets/computer-networks-046/image-034.jpeg)
+
+
+TCP header (each row: 32 Bits)
+1. Source port (16 bits) | Destination port (16 bits)
+2. Sequence number (32 bits)
+3. Acknowledgement number (32 bits)
+4. TCP header length (4 bits) | Reserved (6 bits) | URG, ACK, PSH, RST, SYN, FIN (1 bit each) | Window size (16 bits)
+5. Checksum (16 bits) | Urgent pointer (16 bits)
+6. Options (0 or more 32-bit words)
+7. Data (optional)
+
+
 
 <!-- page: 103 -->
 
@@ -1812,7 +2127,23 @@ TCP可靠传输的保证
 
 第七章 思维导图
 
-![image](assets/computer-networks-046/image-035.jpeg)
+
+
+### 应用层
+- 用户：提供了丰富的联网界面。
+- 域名系统DNS
+  - 源起
+  - 域名解析〔星标〕：迭代解析、递归解析
+  - 资源记录：权威资源记录〔星标〕
+  - 域名服务器：主域名服务器、次域名服务器
+- Web应用〔星标〕：超级链接、HTTP代理、TCP移交、Cookie
+- 传统应用
+  - 电子邮件EMail〔星标〕：UA、MTA、协议
+  - 文件传输FTP：数据连接、控制连接
+  - 远程登陆Telnet：SSH
+- 新兴应用：流媒体应用、即时通信、实时视音频交互、……
+
+
 
 <!-- page: 111 -->
 
@@ -1862,4 +2193,4 @@ TCP可靠传输的保证
 
 感谢网络上的各种相关文献资料!
 
-![image](assets/computer-networks-046/image-036.jpeg)
+

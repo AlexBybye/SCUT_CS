@@ -223,7 +223,23 @@ locator_type: slide
 ## Counting in Binary/Octal/Decimal
 
 - <number>
-![image](assets/computer-science-intro-006/image-001.jpg)
+
+
+|Binary|Octal|Decimal|
+|---|---|---|
+|0|0|0|
+|1|1|1|
+|10|2|2|
+|11|3|3|
+|100|4|4|
+|101|5|5|
+|110|6|6|
+|111|7|7|
+|1000|10|8|
+|1001|11|9|
+|1010|12|10|
+
+
 
 <!-- slide: 18 -->
 
@@ -262,7 +278,7 @@ locator_type: slide
 ## Abacus
 
 - <number>
-![image](assets/computer-science-intro-006/image-002.jpg)
+传统中国算盘：多档竖杆由横梁分为上、下两部分，每档上方两颗珠、下方五颗珠。
 
 > 备注：Insert picture of an abacus
 
@@ -351,7 +367,7 @@ locator_type: slide
 <!-- slide: 29 -->
 
 - <number>
-![image](assets/computer-science-intro-006/image-003.jpg)
+IBM 650 DATA PROCESSING SYSTEM（IBM 650 数据处理系统的控制面板照片，面板包含多组指示灯、旋钮和控制开关）。
 
 <!-- slide: 30 -->
 
@@ -379,6 +395,6 @@ locator_type: slide
 ## 作业
 
 - <number>
-![image](assets/computer-science-intro-006/image-005.jpg)
+
 - P48:
 - 23.a 23.b 23.c 28.a  29.b 31.b 32.c 33.a

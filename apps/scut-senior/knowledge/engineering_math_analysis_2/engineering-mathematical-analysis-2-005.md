@@ -478,7 +478,19 @@ p
 2024/3/4
 13 / 31
 
-![image](assets/engineering-mathematical-analysis-2-005/image-001.png)
+
+
+**对一元函数的极限、连续、可导、可微间的关系：**
+
+可微 ⇔ 可导 ⇒ 连续 ⇒ 有极限。连续不能推出可导；有极限不能推出连续。
+
+**对多元函数的极限、连续、可导、可微的关系：**
+
+偏导连续 ⇒ 可微 ⇒ 连续 ⇒ 有极限；可微 ⇒ 有偏导。
+
+反向蕴含不成立：可微不推出偏导连续，连续不推出可微，有极限不推出连续，有偏导不推出可微。此外连续与有偏导互不能推出，有极限与有偏导互不能推出。
+
+
 
 <!-- page: 14 -->
 
@@ -821,7 +833,15 @@ z = f ['(x, y), (x, y)]
 2024/3/4
 24 / 31
 
-![image](assets/engineering-mathematical-analysis-2-005/image-002.png)
+
+
+## 网络图
+网络图原则：图中可见中间变量$u,v$，两条不同颜色的依赖链分别对应$x,y$的偏导计算：
+$$\frac{\partial z}{\partial x}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial x}+\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial x}$$
+$$\frac{\partial z}{\partial y}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial y}+\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial y}.$$
+（黑色背景中的其他节点与两个对话框内文字不可辨认；公式明确表达完整两条链式法则。）
+
+
 
 <!-- page: 25 -->
 

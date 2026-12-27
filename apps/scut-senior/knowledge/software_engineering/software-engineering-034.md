@@ -161,7 +161,20 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-002.png)
+
+
+参与对象从左到右：`:馆员`、借书界面、读者、图书、借书记录。
+1. 馆员→借书界面：读者编号。
+2. 借书界面→读者：取读者信息()。
+3. 读者⇢借书界面：读者信息。
+4. 借书界面→借书记录：检查借书记录()。
+5. 借书记录⇢借书界面：借书记录。
+6. 馆员→借书界面：[未借满]图书编号。
+7. 借书界面→图书：取图书信息()。
+8. 图书⇢借书界面：图书信息。
+9. 借书界面→借书记录：登记借书记录()。
+
+
 
 <!-- slide: 14 -->
 
@@ -203,14 +216,38 @@ locator_type: slide
 - <number>
 - 序列图
 - 图7. 序列图、对象生存线、控制焦点
-![image](assets/software-engineering-034/image-003.png)
+
+
+参与对象 `: View`、`c : Controller`、`: Catche`。各自有竖直对象生存线，矩形表示控制焦点，嵌套矩形表示控制焦点的嵌套。
+1. `View → Controller: clickAt(p)`
+1.1. `Controller → Controller: l=findAt(p)`（嵌套控制焦点，自调用）
+1.2. `Controller → Catche: putRecentPick(l)`
+
+
 
 <!-- slide: 18 -->
 
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-004.png)
+
+
+参与者从左到右：`:零售客户`、`:销售员`、客户、计算合计、产品。
+1. 零售客户→销售员：打电话。
+2. 销售员→零售客户：收集顾客信息。
+3. 销售员→客户：建立客户。
+4. 销售员→客户：给客户增加个人信息。
+5. 零售客户→销售员：订购产品。
+6. 销售员→计算合计：产生订单。
+7. 销售员→产品：产生产品。
+8. 销售员→计算合计：给订单增加产品。
+9. 计算合计→产品：增加产品。
+10. 销售员→计算合计：完成订单。
+11. 计算合计→自身：计算合计。
+12. 计算合计⇢销售员：合计。
+13. 销售员⇢零售客户：合计。
+
+
 
 <!-- slide: 19 -->
 
@@ -248,7 +285,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-005.png)
+对象表示法（矩形框内带下划线）：`对象名:类名`、`:类名`、`对象名`。
 - 对象名：类名
 - ：类名
 - ：对象名
@@ -333,7 +370,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 图 3.消息的发送形式
-![image](assets/software-engineering-034/image-010.png)
+对象：`:计算机`、`:打印机服务器`、`:打印机1`、`:打印机2`。外部→计算机：打印（文件）；计算机→打印机服务器：打印（文件）。服务器→打印机1：[打印机1空闲] 打印（文件）；服务器→打印机2：[打印机1忙] 则到打印机2打印（文件）。两打印机分别以虚线返回服务器，服务器再以虚线返回计算机。
 
 <!-- slide: 28 -->
 
@@ -352,7 +389,13 @@ locator_type: slide
     - 垂直方向靠近序列图的顶端的消息先报告
     - 靠近序列图底部的消息后执行
   - 因此，每一消息都有一个顺序号
-![image](assets/software-engineering-034/image-011.png)
+
+
+参与对象 `C : CALLER`、`: Telephone`、`: Exchange`。
+1: `CALLER → Telephone: liftHandset()`
+2: `Telephone → Exchange: assertCall()`
+
+
 - 图 4. 消息、消息名
 - 和调用顺序号
 
@@ -370,7 +413,13 @@ locator_type: slide
     - 单调顺序号（Flag sequence）
     - 单调顺序号严格按照消息的发送顺序排列
       - 如:1，2，3，…，等等（如图5）
-![image](assets/software-engineering-034/image-012.png)
+
+
+参与对象 `C : CALLER`、`: Telephone`、`: Exchange`。
+1: `CALLER → Telephone: liftHandset()`
+2: `Telephone → Exchange: assertCall()`
+
+
 - 图 5. 消息、消息名
 - 和调用顺序号
 
@@ -385,7 +434,14 @@ locator_type: slide
   - 过程顺序号是嵌入式的
     - 当一个消息启动了另一个消息序列的时，此消息序列内的各消息可以重新开始编号
     - 如：消息2发送后，启动了其后的一系列消息，则这些消息可以编号为2.1，2.2，2.3，。。。，等等。（图6）
-![image](assets/software-engineering-034/image-013.png)
+
+
+参与对象 `: View`、`c : Controller`、`: Catche`。
+1. `View → Controller: clickAt(p)`
+1.1. `Controller → Controller: l=findAt(p)`（自调用）
+1.2. `Controller → Catche: putRecentPick(l)`
+
+
 - 图 6. 过程顺序号
 
 <!-- slide: 31 -->
@@ -439,7 +495,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 图.带条件和分支并发执行的序列图
-![image](assets/software-engineering-034/image-015.png)
+对象：`:计算机`、`:打印机服务器`、`:打印机1`、`:打印机2`。外部→计算机：打印（文件）；计算机→打印机服务器：打印（文件）。服务器→打印机1：[打印机1空闲] 打印（文件）；服务器→打印机2：[打印机1忙] 则到打印机2打印（文件）。两打印机分别以虚线返回服务器，服务器再以虚线返回计算机。
 
 <!-- slide: 35 -->
 
@@ -449,7 +505,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 图. 带有时间延迟标记的序列图
-![image](assets/software-engineering-034/image-016.png)
+对象：`:合同管理员`、`图形显示:用户接口`、`:饼形图显示`、`:柱形图显示`。合同管理员→用户接口：显示履约率；用户接口→饼形图显示：显示饼形图；饼形图显示→柱形图显示：柱形图显示；三段虚线依次返回。图中时间标记为 a、b、c；约束 `{b-a<5 sec}`、`{c-b<3 sec}`。
 
 <!-- slide: 36 -->
 
@@ -458,7 +514,14 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-017.png)
+
+
+### 5.3.5 顺序图中的循环处理操作
+对象：`:合同管理员`、`合同管理窗口:用户接口`、`:采购合同容器`、`:采购合同`。合同管理员→合同管理窗口：删除上年履约合同；窗口→采购合同容器：查找合同库；循环框中窗口→采购合同：核对采购合同、删除采购合同，条件 `[直到无上年履约合同]`。
+图5-7 一个带循环标记的顺序图。
+### 5.3.6 对象的创建和消亡
+
+
 
 <!-- slide: 37 -->
 
@@ -466,7 +529,24 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 零售业务序列图
-![image](assets/software-engineering-034/image-018.png)
+
+
+参与者从左到右：`:零售客户`、`:销售员`、客户、计算合计、产品。
+1. 零售客户→销售员：打电话。
+2. 销售员→零售客户：收集顾客信息。
+3. 销售员→客户：建立客户。
+4. 销售员→客户：给客户增加个人信息。
+5. 零售客户→销售员：订购产品。
+6. 销售员→计算合计：产生订单。
+7. 销售员→产品：产生产品。
+8. 销售员→计算合计：给订单增加产品。
+9. 计算合计→产品：增加产品。
+10. 销售员→计算合计：完成订单。
+11. 计算合计→自身：计算合计。
+12. 计算合计⇢销售员：合计。
+13. 销售员⇢零售客户：合计。
+
+
 
 <!-- slide: 38 -->
 
@@ -488,7 +568,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-019.png)
+
 - ① 识别交互过程。
 - 读者在借书时，先由馆员把读者编号输入给系统，系统返回读者的身份信息，以及读者的借阅信息。
 - 如果读者借书数量没有超过借书的上限，则把要借书的图书编号输入系统，系统登记借书信息，并返回借书成功信息，借书过程完成。
@@ -498,10 +578,10 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-021.png)
+
 - ② 识别参与交互过程的对象；
 - ③ 为每一个对象设置生命线,并确定对象的存在期限；
-![image](assets/software-engineering-034/image-023.png)
+顺序图的参与对象，从左到右：`:馆员`、借书界面、读者、图书、借书记录（各对象下方为生命线）。
 - 实例：图书馆借书处理的序列图
 
 <!-- slide: 41 -->
@@ -509,7 +589,20 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-024.png)
+
+
+参与对象从左到右：`:馆员`、借书界面、读者、图书、借书记录。
+1. 馆员→借书界面：读者编号。
+2. 借书界面→读者：取读者信息()。
+3. 读者⇢借书界面：读者信息。
+4. 借书界面→借书记录：检查借书记录()。
+5. 借书记录⇢借书界面：借书记录。
+6. 馆员→借书界面：[未借满]图书编号。
+7. 借书界面→图书：取图书信息()。
+8. 图书⇢借书界面：图书信息。
+9. 借书界面→借书记录：登记借书记录()。
+
+
 - 从引发交互的初始消息开始,在对象生命线上依次画出交互的消息
 
 <!-- slide: 42 -->
@@ -521,7 +614,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 7、协作图
-![image](assets/software-engineering-034/image-025.png)
+协作图：对象 `: View`、`c : Controller`、`: Catche`。连接：View 与 Controller、Controller 与自身、Controller 与 Catche。图上注释“消息”指向消息箭头，“连接”指向对象连线。消息：1. `View → Controller: clickAt(p)`；1.1. `Controller → Controller: l=findAt(p)`；1.2. `Controller → Catche: putRecentPick(l)`。
 - 图 8. 协同图、消息、连接
 
 <!-- slide: 43 -->
@@ -557,7 +650,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 7、协作图
-![image](assets/software-engineering-034/image-026.png)
+协作图：对象 `: View`、`c : Controller`、`: Catche`。连接：View 与 Controller、Controller 与自身、Controller 与 Catche。图上注释“消息”指向消息箭头，“连接”指向对象连线。消息：1. `View → Controller: clickAt(p)`；1.1. `Controller → Controller: l=findAt(p)`；1.2. `Controller → Catche: putRecentPick(l)`。
 - 图 8. 协同图、消息、连接
 
 <!-- slide: 46 -->
@@ -629,7 +722,7 @@ UML为连接关系指定了四种特定的变体
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-027.png)
+对象 :View、c:Controller、:Catche（原图拼写）。链接 :View—c:Controller（G），c:Controller—:Catche（L）。消息：1. :View → c:Controller: clickAt(p)；1.1 c:Controller 自调用：l=findAt(p)；1.2 c:Controller → :Catche: putRecentPick(l)。
 - 图 9. 连接的通路
 
 <!-- slide: 52 -->
@@ -637,7 +730,26 @@ UML为连接关系指定了四种特定的变体
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-028.png)
+
+
+对象：:零售客户、:销售员、客户、计算合计、产品。
+
+消息：
+1. 零售客户→销售员：打电话
+2. 销售员→零售客户：收集顾客信息
+3. 销售员→客户：建立客户
+4. 销售员→客户：给客户增加个人信息
+5. 零售客户→销售员：订购产品
+6. 销售员→计算合计：产生订单
+7. 销售员→产品：产生产品
+8. 销售员→计算合计：给订单增加产品
+9. 计算合计→产品：增加产品
+10. 销售员→计算合计：完成订单
+11. 计算合计自调用：计算合计
+12. 计算合计→销售员：合计
+13. 销售员→零售客户：合计
+
+
 
 <!-- slide: 53 -->
 
@@ -669,7 +781,24 @@ UML为连接关系指定了四种特定的变体
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-029.png)
+
+
+sd ticketing ①；头记号②；生命线；消息。
+
+参与者 kiosk:Kiosk、box office:Box Office、credit card service:Credit Card Service。
+- kiosk → box office：request (count, performance)
+- loop③:
+  - box office → kiosk：show availability (seat-list)
+  - kiosk → box office：select (seats)
+- box office → kiosk：demand payment (cost)
+- kiosk → box office：insert card (card number)
+- box office → credit card service：charge (card number, cost)
+- alt④:
+  - credit card service → box office：authorized；box office → kiosk：print tickets (performance, seats)
+  - credit card service → box office：unauthorized；box office → kiosk：reject
+- box office → kiosk：eject card
+
+
 
 <!-- slide: 56 -->
 
@@ -711,7 +840,7 @@ UML为连接关系指定了四种特定的变体
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 组合区和操作符：为了增强重用，顺序图被划分为区域，该区域被称为组合区或组合片段，组合区有若干运算单元(称为操作数)，监护条件（表示某运算单元是否被执行），并有一个操作符，确定运算单元如何被执行，操作符放在组合区左上角。
-![image](assets/software-engineering-034/image-030.png)
+生命线 :usermanager、:User。:usermanager → :User: create()。组合区，操作符 ref，两个操作数（虚线分隔）：第一操作数 :usermanager → :User: check()；第二操作数监护条件 [pass]，:usermanager → :User: save()。
 
 <!-- slide: 61 -->
 
@@ -720,7 +849,7 @@ UML为连接关系指定了四种特定的变体
 - <number>
 - 常用的操作符有:
 - （1）opt：可选操作符，监护条件为真执行操作符的主体，监护条件是用方括号括起来的布尔表达式，象语言中if语句一样。
-![image](assets/software-engineering-034/image-031.png)
+参与者 :A、:B。组合片段 opt [condition]：:A → :B：op1()。
 
 <!-- slide: 62 -->
 
@@ -728,7 +857,7 @@ UML为连接关系指定了四种特定的变体
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - （2）alt：操作符的主体被分割为几个分区，每一个分区有一个监护条件，如果监护条件为真，就执行这个分区，但只能执行一个分区，所有的条件都为假时，行一个特殊的分区，就象语言中的select…case语句一样。
-![image](assets/software-engineering-034/image-032.png)
+参与者 :A、:B。组合片段 alt，三个操作数：[condition1] :A → :B：op1()；[condition2] :A → :B：op2()；[condition3] :A → :B：op3()。
 
 <!-- slide: 63 -->
 
@@ -736,7 +865,7 @@ UML为连接关系指定了四种特定的变体
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - （3）loop：循环执行，控制符主体内有一个监护条件，只要在每次循环前监护条件成立，循环主体就被重复执行，就象语言中的循环语句一样。
-![image](assets/software-engineering-034/image-033.png)
+参与者 :A、:B。组合片段 loop min,max：:A → :B：op()。
 
 <!-- slide: 64 -->
 
@@ -745,7 +874,7 @@ UML为连接关系指定了四种特定的变体
 - <number>
 - （4）ref：引用，引用其他交互，如子活动或子行为。
 - （5）break：监护为真执行主体，而不是循环的其他部分，而是循环中断以后要执行的内容。
-![image](assets/software-engineering-034/image-034.png)
+参与者 :A、:B。组合片段 loop min,max：:A → :B：op1()；内部组合片段 break：:A → :B：opafterbreak()；其后 :A → :B：op2()。
 
 <!-- slide: 65 -->
 
@@ -753,7 +882,7 @@ UML为连接关系指定了四种特定的变体
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - （6）par：并行执行，操作符的主体被分割为几个分区，每一个分区表示一个并行计算，不同的分区有不同的生命线，进入操作控制符时并发的执行所有分区，各分区内部是顺序执行的。
-![image](assets/software-engineering-034/image-035.png)
+参与者 :A、:B。组合片段 par，两操作数：第一 :A → :B：a()；:B → :A：b()。第二 :A → :B：c()；:B → :A：d()。
 
 <!-- slide: 66 -->
 
@@ -780,7 +909,16 @@ UML为连接关系指定了四种特定的变体
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-036.png)
+
+
+sd 申请提交顺序图
+子元素（生命线自左至右）：会议申请人、会议申请界面、会议申请控制、会议申请、会议室使用、会议申请存储。
+1. 会议申请人→会议申请界面：选择会议室()；界面→会议室使用：查询会议室状态()；会议室使用→界面：成功返回结果；界面→申请人：有空闲。
+2. 申请人→界面：选择暂存申请()；界面→会议申请存储：查询暂存申请()；存储→界面：*；界面→申请人：*。
+3. 申请人→界面：修改申请()；界面→控制：申请校验()；控制→存储：保存入库()；依次从存储→控制→界面→申请人返回 *。
+4. 申请人→界面：起草会议申请()；界面→控制：生成申请()；控制→会议申请：<<Create>>*；会议申请→存储：保存入库()；依次由存储→会议申请→控制→界面→申请人返回 *；控制→会议申请：<<Destroy>>*，会议申请生命线终止。
+
+
 
 <!-- slide: 68 -->
 
@@ -790,7 +928,7 @@ UML为连接关系指定了四种特定的变体
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 在UML2.0中，通信图实际上是以前版本的协作图，使用通信图重点是把消息和对象之间的链直观的布局展示出来，它从空间角度反映对象之间的组织关系。通信图侧重对象之间的交互、对象的结构，有助于验证类间的关联。它同样可以表示消息的类型，如同步消息、异步消息、返回消息、丢失消息、发现消息以及对象的创建消息，但其表示方法和顺序图截然不同。
-![image](assets/software-engineering-034/image-037.png)
+对象 :Waiter 与 :Cook 以链接相连。消息和序列号：1: order()（:Waiter → :Cook）；2: confirm()（:Cook → :Waiter）。
 
 <!-- slide: 69 -->
 
@@ -799,14 +937,46 @@ UML为连接关系指定了四种特定的变体
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-038.png)
+
+
+第一版协作图
+
+对象：kiosk（①，主动对象②）；ticketSeller；db: PerformanceDB（被动对象②）；performanceGuide；:PerformanceDB（多对象④）。
+
+链 kiosk—ticketSeller：
+1: request (count, performance) ↓
+4: offer (seat-list) ↑
+5: buy (seats) ↓
+8: confirm (seats, cost) ↑
+
+ticketSeller—db: PerformanceDB（«local»db，临时链③）：
+3: seat-list := lock (count) →
+6: claim (seats) →
+7: unlock (seat-list) →
+
+ticketSeller—performanceGuide：
+2: db := findDB (performance) ↓（消息）
+performanceGuide—:PerformanceDB（dbs）。
+
+
 
 <!-- slide: 70 -->
 
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-039.png)
+
+
+第二版通信图
+
+kiosk（与主动对象绑定的角色）、ticketSeller、performanceGuide（与被动对象绑定的角色）、guide: DBCluster④ 内含 db: PerformanceDB[*]。
+
+kiosk—ticketSeller（链）：1: request (count, performance) ↓；4: offer (seat-list) ↑；5: buy (seats) ↓；8: confirm (seats, cost) ↑。
+ticketSeller—db（与临时链绑定的连接器）：3: seat-list := lock (count) →；6: claim (seats) →；7: unlock (seat-list) →。
+ticketSeller—performanceGuide：2: db := findDB (performance) ↓（消息）。
+performanceGuide—guide: DBCluster（连接端 guide；与持久链绑定的连接器）。
+
+
 
 <!-- slide: 71 -->
 
@@ -842,7 +1012,15 @@ UML为连接关系指定了四种特定的变体
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-034/image-040.png)
+
+
+sd 会议通知通信图
+- 办公室主任 → 会议办理人：1: 办理会议通知()
+- 会议办理人 → 参会人员：2: 发送会议通知()
+- 参会人员 → 会议办理人：3: 返回确认消息()
+- 参会人员 → 纪要起草人：4: 通知起草纪要()（[所有参会]）
+
+
 
 <!-- slide: 75 -->
 
@@ -987,4 +1165,4 @@ UML为连接关系指定了四种特定的变体
 
 - <number>
 - www.themegallery.com
-![image](assets/software-engineering-034/image-041.png)
+问题？

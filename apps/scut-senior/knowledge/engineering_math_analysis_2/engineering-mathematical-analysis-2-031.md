@@ -10,7 +10,7 @@ locator_type: none
 
 # 2018级工科数学分析（二）A附解答
 
-![image](assets/engineering-mathematical-analysis-2-031/image-001.png)**诚信应考，考试作弊将带来严重后果！**
+姓名________ 学号□□□□□□□□□□□□ 学院________ 专业班级________ 座位号________。密封线内不答题。密封线。**诚信应考，考试作弊将带来严重后果！**
 
 **华南理工大学本科生期末考试**
 
@@ -38,7 +38,7 @@ locator_type: none
 1. 微分方程$y''-y=2xe^x$的特解形式为$y^*=$$x(ax+b)e^x$   ；
 1. 设函数$u(x,y,z)=e^{x^2+y^2+z^2}$,  则$div(gradu)=$$6+4(x^{2}+y^{2}+z^{2})e^{x^{2}+y^{2}+z^{2}}$ ；
 1. 设$L$是任意一条光滑的闭曲线，取逆时针方向，则$\int_L(2xy+\cos x)dx+(x^2+\sin y)dy=$$0$；
-1. 若级数$\sum_{n=1}^\infty\frac{(-1)^n(n+1)}{n^p}$条件收敛，则常数$p$的取值范围为![formula-object](assets/engineering-mathematical-analysis-2-031/image-013.png)；
+1. 若级数$\sum_{n=1}^\infty\frac{(-1)^n(n+1)}{n^p}$条件收敛，则常数$p$的取值范围为$(1,2]$；
 1. 设$f(x)=\frac{x^2}{2},0\leq x\leq\pi$，$S(x)$为$f(x)$的展成以$2\pi$为周期的正弦级数的和函数，则$S\left(-\frac{\pi}{2}\right)=$$\frac{\pi^{2}}{8}$ .
 
 **二、计算题**（每小题8分，共32分）**.**

@@ -2088,7 +2088,7 @@ Access（访问）， bind（绑定）， call（调用）， create（创建）
 
 - 复旦大学计算机科学与工程系     软件工程课程
 - /237
-![image](assets/software-engineering-024/image-001.jpg)
+模板定义：类 poly 泛化到 polygon；属性 `Vertex:point[n]`，模板参数 `n:IntegerExpression=2`。模板绑定：`Hexagon: poly<n→6>`。绑定的结果：Hexagon 泛化到 polygon，属性 `Vertex:point[6]`。
 - 作为子类的模板
 
 <!-- slide: 161 -->
@@ -3030,7 +3030,7 @@ name  (argument-list) opt可以用“*”替代，此时，它表示任何
 - 复旦大学计算机科学与工程系     软件工程课程
 - /237
 - 控制电梯运行的通信图
-![image](assets/software-engineering-024/image-002.jpg)
+参与者/对象：用户、`:Button`、`:Elevator control`、`:Queue`、`:Elevator`、`:Order{new}`。用户→Button：Push()。Button→Elevator control：1: GetElevator(floorid)。Elevator control→Queue：1.1: *[all queues]: len:=Length(){broadcast}；1.3: Invoke(job)。Elevator control→Order{new}：1.2: Create()，链路 job。Elevator→Queue：2: nextjob=GetJob()。Queue 与 Order 之间 `{parameter}job`，Elevator 与 Order 之间 `{local}nextjob`。
 
 <!-- slide: 222 -->
 

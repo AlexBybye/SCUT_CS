@@ -21,33 +21,254 @@ DQN是一种结合了深度学习和强化学习的算法，用于解决具有�
 
 ①：引入相关软件包及相关参数解析（1-30 lines）
 
-![image](assets/swarm-intelligence-002/image-001.png)
+
+
+```python
+import sys
+import time
+import logging
+import argparse
+import itertools
+from six import StringIO
+from random import sample, randint
+
+import gymnasium as gym
+from gymnasium import spaces
+from gymnasium.utils import seeding
+import numpy as np
+import torch
+import torch.nn as nn
+from PIL import Image, ImageDraw, ImageFont
+from IPython import display
+import matplotlib
+import matplotlib.pyplot as plt
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--learning_rate", type=float, default=0.001) # 学习率
+parser.add_argument("--gamma", type=float, default=0.99) # 经验折扣率
+parser.add_argument("--epochs", type=int, default=3000) # 迭代多少局数
+parser.add_argument("--buffer_size", type=int, default=10000) # replaybuffer大小
+parser.add_argument("--batch_size", type=int, default=128) # batchsize大小
+parser.add_argument("--pre_train_model", type=str, default=None) # 是否加载预训练模型
+parser.add_argument("--use_nature_dqn", type=bool, default=True) # 是否采用nature dqn
+parser.add_argument("--target_update_freq", type=int, default=250) # 如果采用nature dqn, target模型更新频率
+parser.add_argument("--epsilon", type=float, default=0.9) # 探索epsilon取值
+args, _ = parser.parse_known_args()
+```
+
+
 
 ②：2048游戏环境逻辑搭建（59-192lines）
 
-![image](assets/swarm-intelligence-002/image-002.png)
+
+
+```python
+class Game2048Env(gym.Env):
+    def render(self, mode='human'):
+        # [截图滚动，省去146–163行]
+            grid_size = self.grid_size
+            # Render with Pillow
+            pil_board = Image.new("RGB", (grid_size * 4, grid_size * 4))
+            draw = ImageDraw.Draw(pil_board)
+            draw.rectangle([0, 0, 4 * grid_size, 4 * grid_size], grey)
+            fnt = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.  # [右侧截断]
+            for y in range(4):
+                for x in range(4):
+                    o = self.get(y, x)
+                    if o:
+                        draw.rectangle([x * grid_size, y * grid_size, (x + 1) * grid_size  # [右侧截断]
+                                       tile_colour_map[o])
+                        (text_x_size, text_y_size) = draw.textsize(str(o), font=fnt)
+                        draw.text((x * grid_size + (grid_size - text_x_size) // 2,
+                                   y * grid_size + (grid_size - text_y_size) // 2), str(o),  # [右侧截断]
+                        assert text_x_size < grid_size
+                        assert text_y_size < grid_size
+            return np.asarray(pil_board)
+        outfile = StringIO() if mode == 'ansi' else sys.stdout
+        s = 'Score: {}\n'.format(self.score)
+        s += 'Highest: {}\n'.format(self.highest())
+        npa = np.array(self.Matrix)
+        grid = npa.reshape((self.size, self.size))
+        s += "{}\n".format(grid)
+        outfile.write(s)
+        return outfile
+```
+
+
 
 ③：神经网络模型搭建（346-362lines）【卷积神经网络】
 
-![image](assets/swarm-intelligence-002/image-003.png)
+
+
+```python
+class Net(nn.Module):
+    # obs是状态空间输入，available_actions_count为动作输出维度
+    def __init__(self, obs, available_actions_count):
+        super(Net, self).__init__()
+        self.conv1 = nn.Conv2d(obs, 128, kernel_size=2, stride=1)
+        self.conv2 = nn.Conv2d(128, 64, kernel_size=2, stride=1)
+        self.conv3 = nn.Conv2d(64, 16, kernel_size=2, stride=1)
+        self.fc1 = nn.Linear(16, available_actions_count)
+        self.relu = nn.ReLU(inplace=True)
+    def forward(self, x):
+        x = x.permute(0, 3, 1, 2)
+        x = self.relu(self.conv1(x))
+        x = self.relu(self.conv2(x))
+        x = self.relu(self.conv3(x))
+        x = self.fc1(x.view(x.shape[0], -1))
+        return x
+```
+
+
 
 ④：DQN智能体搭建（365-429lines)
 
-![image](assets/swarm-intelligence-002/image-004.png)
+
+
+```python
+class DQN:
+    def learn(self, buffer):
+        # [截图滚动省略386–399行]
+        if args.use_nature_dqn:
+            q = self.target_model(s2).detach()
+        else:
+            q = self.behaviour_model(s2)
+        # 每个动作的q值=r+gamma*(1-0或1)*q_max
+        target_q = r + torch.FloatTensor(args.gamma * (1 - done)).to(device) * q.max(1)[0]
+        target_q = target_q.view(args.batch_size, 1)
+        eval_q = self.behaviour_model(s1).gather(1, torch.reshape(a, shape=(a.size()[0], -1)))
+        # 计算损失函数
+        loss = self.criterion(eval_q, target_q)
+        self.optimizer.zero_grad()
+        loss.backward()
+        self.optimizer.step()
+    def get_action(self, state, explore=True):
+        # 判断是否探索，如果探索，则采用贪婪探索策略决定行为
+        if explore:
+            if np.random.uniform() >= args.epsilon:
+                action = randint(0, self.action_dim - 1)
+            else:
+                # Choose the best action according to the network.
+                q = self.behaviour_model(torch.FloatTensor(state).to(device))
+                m, index = torch.max(q, 1)
+                action = index.data.cpu().numpy()[0]
+        else:
+            q = self.behaviour_model(torch.FloatTensor(state).to(device))
+            m, index = torch.max(q, 1)
+            action = index.data.cpu().numpy()[0]
+        return action
+```
+
+
 
 ⑤经验回放缓冲区（432-460lines）
 
-![image](assets/swarm-intelligence-002/image-005.png)
+
+
+```python
+class ReplayBuffer:
+    def __init__(self, buffer_size, obs_space):
+        self.s1 = np.zeros(obs_space, dtype=np.float32)
+        self.s2 = np.zeros(obs_space, dtype=np.float32)
+        self.a = np.zeros(buffer_size, dtype=np.int32)
+        self.r = np.zeros(buffer_size, dtype=np.float32)
+        self.done = np.zeros(buffer_size, dtype=np.float32)
+        # replaybuffer大小
+        self.buffer_size = buffer_size
+        self.size = 0
+        self.pos = 0
+    # 不断将数据存入buffer
+    def add_transition(self, s1, action, s2, done, reward):
+        self.s1[self.pos] = s1
+        self.a[self.pos] = action
+        if not done:
+            self.s2[self.pos] = s2
+        self.done[self.pos] = done
+        self.r[self.pos] = reward
+        self.pos = (self.pos + 1) % self.buffer_size
+        self.size = min(self.size + 1, self.buffer_size)
+    # 随机采样一个batchsize
+    def get_sample(self, sample_size):
+        i = sample(range(0, self.size), sample_size)
+        return self.s1[i], self.a[i], self.s2[i], self.done[i], self.r[i]
+```
+
+
 
 ⑥输出数据录入文件方便后续excel统计（471-511lines)
 
-![image](assets/swarm-intelligence-002/image-006.png)
+
+
+```python
+print('\ntraining...')
+begin_t = time.time()
+for i_episode in range(args.epochs):
+    # 每局开始，重置环境
+    s = env.reset()
+    # 累计奖励值
+    ep_r = 0
+    while True:
+        # 计算动作
+        a = dqn.get_action(np.expand_dims(s, axis=0))
+        # 执行动作
+        s_, r, done, info = env.step(a)
+        # 存储信息
+        memory.add_transition(s, a, s_, done, r)
+        ep_r += r
+        # 学习优化过程
+        dqn.learn(memory)
+        if done:
+            # 检查是否更新了最大奖励
+            if ep_r > max_reward:
+                max_reward = ep_r
+                # 将更新后的最大奖励和回合编号写入文件
+                with open('rewards.txt', 'a') as file: # 使用'a'模式追加内容
+                    file.write(f'Episode: {i_episode}, Current Max Reward: {max_reward}\n')
+                print(f'Ep: {i_episode}, Current Max Reward: {max_reward}')
+            # 重置最大奖励更新标志
+            max_reward = max(ep_r, max_reward)
+            break
+        s = s_
+print("finish! time cost is {}s".format(time.time() - begin_t))
+```
+
+
 
 3. 实验分析
 
 在实验中，我们使用GYM平台的Game2048Env环境来测试DQN算法。通过多次运行实验，我们观察到智能体通过调整参数和网络结构，可以优化智能体的性能，使其在游戏中获得更高的分数。实验结果表明，随着训练的进行，智能体的奖励逐渐增加，表明其学习效果在提升。
 
-![image](assets/swarm-intelligence-002/image-007.png)
+
+
+machine study；training...
+|Ep|Current Max Reward|
+|---:|---:|
+|8|40.0|
+|40|84.0|
+|41|104.0|
+|75|112.0|
+|80|208.0|
+|96|388.0|
+|158|400.0|
+|159|536.0|
+|181|560.0|
+|224|776.0|
+|251|928.0|
+|279|940.0|
+|381|1144.0|
+|537|1236.0|
+|594|1280.0|
+|621|1384.0|
+|777|1856.0|
+|872|1876.0|
+|1060|2000.0|
+|1172|2056.0|
+|1858|2456.0|
+|2304|2632.0|
+finish! time cost is 860.2513554096222s
+进程已结束，退出代码为0。
+
+
 
 全程860s
 

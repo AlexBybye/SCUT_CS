@@ -136,7 +136,7 @@ xlabel('时间 (s)'); ylabel('幅度');
 
 仿真框图：
 
-![image](assets/signals-and-communication-001/image-001.png)
+Simulink A律编码/解码模型：Chirp Signal → Analog Filter Design（butter）→ Product（另一路 Pulse Generator 输入）→ A-Law Compressor → Quantizer → Uniform Encoder → Scope。Chirp Signal 同时直接连接 Scope 的另一路输入。Uniform Encoder 输出另分支 → Uniform Decoder → A-Law Expander → Zero-Order Hold → Scope1；Chirp Signal 原始输出也分支至 Scope1。
 
 图1 PCM编码解码仿真框图
 1. **仿真框图中各部分的简介**
@@ -178,17 +178,56 @@ A律解压：
 将产生的信号波形显示出来。本实验中将原信号波形和回复后的波形同时显示在同一滤波器中，这样可以直观的比较信号的恢复程度。
 1. **主要参数设置**
 
-![image](assets/signals-and-communication-001/image-002.png)
+
+
+Block Parameters: Chirp Signal
+chirp (mask) (link)
+Output a linear chirp signal (sine wave whose frequency varies linearly with time).
+Parameters:
+- Initial frequency (Hz): 0.1
+- Target time (secs): 100
+- Frequency at target time (Hz): 1
+- Interpret vector parameters as 1-D: checked
+Buttons: OK, Cancel, Help, Apply (disabled).
+
+
 
 图2 Chrip信号模块参数
 
-![image](assets/signals-and-communication-001/image-003.png)
+
+
+Block Parameters: Pulse Generator
+Pulse Generator
+Output pulses:
+~~~text
+if (t >= PhaseDelay) && Pulse is on
+    Y(t) = Amplitude
+else
+    Y(t) = 0
+end
+~~~
+Pulse type determines the computational technique used. Time-based is recommended for use with a variable step solver, while Sample-based is recommended for use with a fixed step solver or within a discrete portion of a model using a variable step solver.
+Parameters:
+- Pulse type: Time based
+- Time (t): Use simulation time
+- Amplitude: 1
+- Period (secs): 2
+- Pulse Width (% of period): 50
+- Phase delay (secs): 0
+- Interpret vector parameters as 1-D: checked
+Buttons: OK, Cancel, Help, Apply.
+
+
 
 图3 矩形脉冲序列模块参数
 
 **3.用示波器观察输入的Chrip信号和编码器输出的信号**
 
-![image](assets/signals-and-communication-001/image-004.png)
+![必要图示](../_visuals/16cc064599194a4624e7c21a9e9621dee16743f965f24f34a9655ac440571cbb.png)
+
+Scope：上图是 −1 至 1 的原始 chirp 正弦信号，下图是编码后离散台阶信号，纵轴0–400，时间0–10，Time offset: 0。
+
+
 
 图4 PCM编码示波器输出信号
 
@@ -196,7 +235,11 @@ A律解压：
 
 **4.用示波器观察输入的Chrip信号和解码器输出的信号**
 
-![image](assets/signals-and-communication-001/image-005.png)
+![必要图示](../_visuals/281054afbf35fedc5346bf8ac9ee600851fcea273c9bcd8dc273e80d0cdfb099.png)
+
+Scope：上图 −1 至1 的 chirp 正弦；下图在约0.25与−1间变化，t≈6–7 时降到−1，其他时段约0.25。时间0–10，Time offset: 0。
+
+
 
 图5 PCM解码示波器输出信号
 
@@ -359,45 +402,141 @@ title('\delta[n+2] 的波形（k=-2，左移）');
 - **实验内容和步骤**
 1. **线性分组码的差错控制系统仿真模型**
 
-![image](assets/signals-and-communication-001/image-006.png)
+Bernoulli Binary Generator → Binary Linear Encoder → Binary Symmetric Channel (BSC) → Binary Linear Decoder。原始信号分支到 Error Rate Calculation 的 Tx，解码输出连接 Rx。Error Rate Calculation 的三元素向量拆分，首项分支接 To Workspace（s），三项重新合并输入 Display（0、0、12）。
 
 图1. (7,4)线性分组码进行差错控制仿真系统
 
-![image](assets/signals-and-communication-001/image-007.png)
+Bernoulli Binary Generator → Binary Symmetric Channel。发送信号分支连接 Error Rate Calculation 的 Tx，信道输出连接 Rx；误码率结果拆成三项，首项分支到 To Workspace（s），合并三项后 Display 为0.09091、1、11。
 
 图2. 无线性分组码的差错控制仿真系统
 
 图1所示是线性分组码的差错控制仿真系统。信号源是Bernoulli Binary Generator(伯努利二进制信号产生器)产生采样时间为0.01的二进制信号经过Binary Linear Encoder(二进制线性编码器)进行线性分组码编码；编码后的序列经过Binary Symmetric Channel（二元对称信道）传输，该信道具有误码概率；在接收端进行译码，译码后的序列和新原序列输入Error Rate Calculation(误码率统计)模块，统计接收端误码率。为了对比(7,4)线性分组码差错控制的效率，同时设计了没有经过线性分组码校验的系统仿真框图，如图2所示。
 1. **主要功能模块及参数**
 
-![image](assets/signals-and-communication-001/image-008.png)
+
+
+Block Parameters: Bernoulli Binary Generator
+Bernoulli Binary Generator
+Generate random Bernoulli distributed binary numbers.
+Source code
+Parameters:
+- Probability of zero: 0.5
+- Source of initial seed: Parameter
+- Initial seed: 10000
+- Sample time: 0.01
+- Samples per frame: 4
+- Output data type: double
+- Simulate using: Interpreted execution
+Buttons: OK, Cancel, Help, Apply.
+
+
 
 图3 伯努利信号产生器参数
 
-![image](assets/signals-and-communication-001/image-009.png)
+
+
+Block Parameters: Binary Linear Encoder
+Binary Linear Encoder (mask) (link)
+Create a binary linear block code with message length K and codeword length N, where K and N are the number of rows and columns of the generator matrix respectively.
+To use the Binary Linear Decoder block at the decoder side, provide a generator matrix in the standard systematic form [P I].
+The input must contain exactly K elements. If it is frame-based, then it must be a column vector.
+Parameters: Generator matrix (binary K-by-N matrix): `[[1 1 0;0 1 1;1 1 1;1 0 1] eye(4)]`.
+Buttons: OK, Cancel, Help, Apply.
+
+
 
 图4 二进制线性编码器参数
 
-![image](assets/signals-and-communication-001/image-010.png)
+
+
+Block Parameters: Binary Symmetric Channel
+Binary Symmetric Channel (mask) (link)
+Add binary errors to the input signal.
+Parameters:
+- Error probability: 0.05
+- Initial seed: 2137
+- Output error vector: unchecked
+- Output data type: double
+Right-click for actions.
+Buttons: OK, Cancel, Help, Apply.
+
+
 
 图5 二元对称信道参数
 
-![image](assets/signals-and-communication-001/image-011.png)
+
+
+Block Parameters: Binary Linear Decoder
+Binary Linear Decoder (mask) (link)
+Recover a binary message vector from a binary codeword vector of a linear block code. The message is of length K and the codeword is of length N, where K and N are the number of rows and columns of the generator matrix respectively.
+The decoder assumes that the encoder's generator matrix has the standard systematic form [P I]. In other words, the input codewords must contain parity-check bits followed by message bits.
+The input must contain exactly N elements. If it is frame-based, then it must be a column vector.
+Parameters:
+- Generator matrix (binary K-by-N matrix): `[[1 1 0;0 1 1;1 1 1;1 0 1] eye(4)]`
+- Decoding table (0 for table corresponding to Generator matrix): 0
+Buttons: OK, Cancel, Help, Apply.
+
+
 
 图6 二进制线性解码器参数
 
-![image](assets/signals-and-communication-001/image-012.png)
+
+
+Block Parameters: Error Rate Calculation
+Error Rate Calculation (mask) (link)
+Compute the error rate of the received data by comparing it to a delayed version of the transmitted data. The block output is a three-element vector consisting of the error rate, followed by the number of errors detected and the total number of symbols compared. This vector can be sent to either the workspace or an output port.
+The delays are specified in number of samples, regardless of whether the input is a scalar or a vector. The inputs to the 'Tx' and 'Rx' ports must be scalars or column vectors.
+The 'Stop simulation' option stops the simulation upon detecting a target number of errors or a maximum number of symbols, whichever comes first.
+Parameters:
+- Receive delay: 0
+- Computation delay: 0
+- Computation mode: Entire frame
+- Output data: Port
+- Reset port: unchecked
+- Stop simulation: unchecked
+Buttons: OK, Cancel, Help, Apply.
+
+
 
 图7 误差率计算模块参数
 
-![image](assets/signals-and-communication-001/image-013.png)
+
+
+Block Parameters: To Workspace
+To Workspace
+Write input to specified timeseries, array, or structure in a workspace. For menu-based simulation, data is written in the MATLAB base workspace. Data is not available until the simulation is stopped or paused.
+To log a bus signal, use 'Timeseries' save format.
+Parameters:
+- Variable name: s
+- Limit data points to last: inf
+- Decimation: 1
+- Save format: Array
+- Save 2-D signals as: 3-D array (concatenate along third dimension)
+- Log fixed-point data as a fi object: checked
+- Sample time (-1 for inherited): -1
+Buttons: OK, Cancel, Help, Apply.
+
+
 
 图8 Simulink输出模块参数
 1. **线性分组码的误码率和差错率的关系**
 
 设置仿真参数之后就可以启动仿真运行。在仿真运行完毕之后为了得到直观的误码率曲线图，在接下来同样需要编写一个M文件对上面的循环码仿真模型进行命令执行，同时将二进制均衡信道的差错率参数由0.05改成变量errB。
 
-![image](assets/signals-and-communication-001/image-014.png)
+
+
+Block Parameters: Binary Symmetric Channel
+Binary Symmetric Channel (mask) (link)
+Add binary errors to the input signal.
+Parameters:
+- Error probability: errB
+- Initial seed: 2137
+- Output error vector: unchecked
+- Output data type: double
+Right-click for actions.
+Buttons: OK, Cancel, Help, Apply.
+
+
 
 图9 二元对称信道参数
 
@@ -405,23 +544,69 @@ title('\delta[n+2] 的波形（k=-2，左移）');
 
 程序1：
 
-![image](assets/signals-and-communication-001/image-015.png)
+
+
+~~~matlab
+clear;
+x = 0:0.01:0.05;
+y1 = x;
+hold off;
+for i = 1:length(x)
+    errB = x(i); %二元对称信道的错误概率
+    sim('experiment'); %实现simulink与MATLAB交互的模块，第一个参数为slx文件名称
+    y1(i) = mean(s); %workspace
+end
+plot(x,y1);
+hold on;
+grid on;
+xlabel('信道误码率');
+ylabel('接收端误码率Pe');
+~~~
+
+
 
 图10 线性差错控制M文件代码
 
 性能曲线如图：
 
-![image](assets/signals-and-communication-001/image-016.png)
+![必要图示](../_visuals/a12b2a612a64f28b087e6037fec873af8a3d081d064df4054ba8b35d927bdc4f.png)
+
+横轴信道误码率0–0.05，纵轴接收端误码率 Pe 0–0.03。折线在0–0.01约为0；0.02约0.0035，0.03约0.011，0.04约0.023，0.05约0.026。
+
+
 
 图11 线性差错控制误码率曲线
 
 同时编写M文件对
 
-![image](assets/signals-and-communication-001/image-017.png)
+
+
+~~~matlab
+clear;
+x = 0:0.01:0.05;
+y1 = x;
+hold off;
+for i = 1:length(x)
+    errB = x(i); %二元对称信道的错误概率
+    sim('experiment1'); %实现simulink与MATLAB交互的模块，第一个参数为slx文件名称
+    y1(i) = mean(s); %workspace
+end
+plot(x,y1);
+hold on;
+grid on;
+xlabel('信道误码率');
+ylabel('接收端误码率Pe');
+~~~
+
+
 
 图12 无差错控制M文件代码
 
-![image](assets/signals-and-communication-001/image-018.png)
+![image](../_visuals/f164e0cd194fc2d09bd99985cb7abfeeaa94161d02b3e4548950ca4882b056c5.png)
+
+横轴为信道误码率（0至0.05），纵轴为接收端误码率 $P_e$（0至0.05），刻度间隔0.005。蓝线随信道误码率单调上升，在约0.02–0.03上升较快、0.04之后接近0.05并变缓。
+
+
 
 图13 无差错控制误码率曲线
 
@@ -435,20 +620,25 @@ Simulink使用请参考相关操作指南或使用说明，本示例给出一个
 
 打开MATLAB， 选择simulink模块
 
-![image](assets/signals-and-communication-001/image-019.png)
+MATLAB HOME 标签 → 单击右侧 Simulink 按钮（红框标记）。顶部其他标签 PLOTS、APPS、EDITOR、PUBLISH、VIEW；HOME 工具栏包括 New Script、New、Open、Find Files、Compare、Import Data、Save Workspace、New Variable、Open Variable、Clear Workspace、Analyze Code、Run and Time、Clear Commands、Layout。当前路径 home/yithro。
 
 创建simulink模型，从如下图红框所示选择组件
 
-![image](assets/signals-and-communication-001/image-020.png)
+Simulink untitled 模型工具栏：菜单 File、Edit、View、Display、Diagram、Simulation、Analysis、Code 等。点击红框中的四色方格按钮（打开 Simulink Library Browser）。
 
 如下图所示，通过搜索框可以快速地找到所需要的组件，右键点击将组建添加到模型当中。
 
-![image](assets/signals-and-communication-001/image-021.png)
+Simulink Library Browser：在搜索框输入 `sine wave`，Search Results: sine wave（Page 1 of 1 (5 Blocks found)）。在搜索结果的 Sine Wave 组件右键，选择 `Add block to model untitled`（Ctrl+I），将组件添加到 model 中。右键菜单还可选择 Help for the Sine Wave block、Select in library view (Ctrl+R)、Block parameters。
 
 通过双击模型当中的组件来设置组件的参数，如下图所示。
 
-![image](assets/signals-and-communication-001/image-022.png)
+
+
+双击组件设置参数。Block Parameters: Sine Wave；Sine Wave (mask) (link)。Output samples of a sinusoid. To generate more than one sinusoid simultaneously, enter a vector of values for the Amplitude, Frequency, and Phase offset parameters.
+Main / Data Types。参数：Amplitude=1；Frequency (Hz)=100；Phase offset (rad)=0；Sample mode=Discrete；Output complexity=Real；Computation method=Trigonometric fcn；Sample time=1/1000；Samples per frame=1；Resetting states when re-enabled=Restart at time zero。
+
+
 
 模型构建完成后，保存模型为.slx文件如下图所示。若为需要编写代码的实验（实验四），则需要创建一个.m文件，该文件名不能与.slx文件重名。在当前文件夹下的空白地方右键，创建新的文件。
 
-![image](assets/signals-and-communication-001/image-023.png)
+MATLAB Current Folder 窗格右键 → New File → Script（红框选中）。其他新建选项为 Function、Example、Class、Model、Zip File；当前文件 `test1.slx`，编辑器标签 `test.m`、`add_two_number.m`。

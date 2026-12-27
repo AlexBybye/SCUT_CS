@@ -105,9 +105,9 @@ swap(A[j],A[j+1])
 使用Merge-Sort算法进行由小到大的
 排序，画出过程。
 
-![image](assets/algorithm-design-and-analysis-010/image-001.png)
+初始数组：`[54, 26, 93, 17, 77, 31, 44, 55, 20]`。
 
-![image](assets/algorithm-design-and-analysis-010/image-002.png)
+初始数组分成两个子数组：`[54, 26, 93, 17]` 和 `[77, 31, 44, 55, 20]`。
 
 <!-- page: 8 -->
 
@@ -116,12 +116,12 @@ swap(A[j],A[j+1])
 使用Merge-Sort算法进行由小到大的
 排序，画出过程。
 
-![image](assets/algorithm-design-and-analysis-010/image-003.png)
+递归分割至单元素：`[54] [26] [93] [17] [77] [31] [44] [55] [20]`。
 
-![image](assets/algorithm-design-and-analysis-010/image-004.png)
+第一轮归并：`[26, 54]`、`[17, 93]`、`[31, 77]`，单元素 `[44]` 继续保留、`[20, 55]`。
 
-![image](assets/algorithm-design-and-analysis-010/image-005.png)
+归并得到左侧 `[17, 26, 54, 93]`，右侧的一个子数组 `[20, 44, 55]`。
 
-![image](assets/algorithm-design-and-analysis-010/image-006.png)
+右半部分归并结果：`[20, 31, 44, 55, 77]`。
 
-![image](assets/algorithm-design-and-analysis-010/image-007.png)
+最终有序数组：`[17, 20, 26, 31, 44, 54, 55, 77, 93]`。

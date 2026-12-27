@@ -84,7 +84,17 @@ locator_type: slide
 
 - <number>
 - A NOT gate accepts one input signal (0 or 1) and returns the opposite signal as output
-![image](assets/computer-science-intro-007/image-001.png)
+
+
+Boolean Expression: X = A'
+Logic Diagram Symbol: NOT gate, A → X（输出端带反相圆圈）。
+Truth Table:
+|A|X|
+|---|---|
+|0|1|
+|1|0|
+
+
 - Figure 4.1  Various representations of a NOT gate
 
 <!-- slide: 8 -->
@@ -96,7 +106,19 @@ locator_type: slide
 - If both are 1, the output is 1; otherwise,
 - the output is 0
 - Figure 4.2  Various representations of an AND gate
-![image](assets/computer-science-intro-007/image-002.jpg)
+
+
+Boolean Expression: X = A · B
+Logic Diagram Symbol: AND gate, A、B 为输入，X 为输出。
+Truth Table:
+|A|B|X|
+|---|---|---|
+|0|0|0|
+|0|1|0|
+|1|0|0|
+|1|1|1|
+
+
 
 <!-- slide: 9 -->
 
@@ -107,7 +129,19 @@ locator_type: slide
 - If both are 0, the output is 0; otherwise,
 - the output is 1
 - Figure 4.3  Various representations of an OR gate
-![image](assets/computer-science-intro-007/image-003.jpg)
+
+
+Boolean Expression: X = A + B
+Logic Diagram Symbol: OR gate, A、B 为输入，X 为输出。
+Truth Table:
+|A|B|X|
+|---|---|---|
+|0|0|0|
+|0|1|1|
+|1|0|1|
+|1|1|1|
+
+
 
 <!-- slide: 10 -->
 
@@ -118,7 +152,19 @@ locator_type: slide
 - An XOR gate accepts two input signals
 - If both are the same, the output is 0; otherwise,
 - the output is 1
-![image](assets/computer-science-intro-007/image-004.jpg)
+
+
+Boolean Expression: X = A ⊕ B
+Logic Diagram Symbol: XOR gate, A、B 为输入，X 为输出。
+Truth Table:
+|A|B|X|
+|---|---|---|
+|0|0|0|
+|0|1|1|
+|1|0|1|
+|1|1|0|
+
+
 
 <!-- slide: 11 -->
 
@@ -136,7 +182,19 @@ locator_type: slide
 - The NAND gate accepts two input signals
 - If both are 1, the output is 0; otherwise,
 - the output is 1
-![image](assets/computer-science-intro-007/image-005.png)
+
+
+Boolean Expression: X = (A · B)'
+Logic Diagram Symbol: NAND gate（输出端带反相圆圈）, A、B 为输入，X 为输出。
+Truth Table:
+|A|B|X|
+|---|---|---|
+|0|0|1|
+|0|1|1|
+|1|0|1|
+|1|1|0|
+
+
 - Figure 4.5  Various representations of a NAND gate
 
 <!-- slide: 13 -->
@@ -148,7 +206,19 @@ locator_type: slide
 - The NOR gate accepts two input signals
 - If both are 0, the output is 1; otherwise,
 - the output is 0
-![image](assets/computer-science-intro-007/image-006.jpg)
+
+
+Boolean Expression: X = (A + B)'
+Logic Diagram Symbol: NOR gate（输出端带反相圆圈）, A、B 为输入，X 为输出。
+Truth Table:
+|A|B|X|
+|---|---|---|
+|0|0|1|
+|0|1|0|
+|1|0|0|
+|1|1|0|
+
+
 
 <!-- slide: 14 -->
 
@@ -170,7 +240,23 @@ locator_type: slide
 - Gates can be designed to accept three or more input values
 - A three-input AND gate, for example, produces an output of 1 only if all input values are 1
 - Figure 4.7  Various representations of a three-input AND gate
-![image](assets/computer-science-intro-007/image-007.jpg)
+
+
+Boolean Expression: X = A · B · C
+Logic Diagram Symbol: Three-input AND gate, inputs A, B, C and output X.
+Truth Table:
+|A|B|C|X|
+|---|---|---|---|
+|0|0|0|0|
+|0|0|1|0|
+|0|1|0|0|
+|0|1|1|0|
+|1|0|0|0|
+|1|0|1|0|
+|1|1|0|0|
+|1|1|1|1|
+
+
 
 <!-- slide: 16 -->
 
@@ -193,7 +279,7 @@ locator_type: slide
   - An emitter, typically connected to a ground wire
 - If the electrical signal is grounded, it is allowed to flow through an alternative route to the ground (literally) where it can do no harm
 - Figure 4.8  The connections of a transistor
-![image](assets/computer-science-intro-007/image-008.jpg)
+晶体管连接示意：左端为Base（基极）；上端连接Source（电源），此节点同时分支到右侧Output（输出）；下端Emitter（发射极）接Ground（地）。
 
 <!-- slide: 18 -->
 
@@ -202,7 +288,11 @@ locator_type: slide
 - <number>
 - The easiest gates to create are the NOT, NAND, and NOR gates
 - Figure 4.9  Constructing gates using transistors
-![image](assets/computer-science-intro-007/image-009.jpg)
+![image](../_visuals/efa5ede6d2761b6063edccc61dd85a3482cfe73529d5eb36d70887771311798d.jpg)
+
+NOT gate：Source、Vin、Vout、Emitter、Ground；NAND gate：V1、V2输入两只串联晶体管，Source、Vout、Emitter、Ground；NOR gate：V1、V2输入两只并联晶体管，Source、Vout、Emitter、Ground。
+
+
 
 <!-- slide: 19 -->
 
@@ -225,7 +315,7 @@ locator_type: slide
 
 - <number>
 - Gates are combined into circuits by using the output of one gate as the input for another
-![image](assets/computer-science-intro-007/image-010.jpg)
+逻辑关系：A、B进入与门得到 D=A·B；A、C进入另一个与门得到 E=A·C；D、E进入或门得到 X=D+E=AB+AC。
 
 <!-- slide: 21 -->
 
@@ -234,7 +324,20 @@ locator_type: slide
 - <number>
 - Three inputs require eight rows to describe all possible input combinations
 - This same circuit using a Boolean expression is (AB + AC)
-![image](assets/computer-science-intro-007/image-011.jpg)
+
+
+|A|B|C|D|E|X|
+|---|---|---|---|---|---|
+|0|0|0|0|0|0|
+|0|0|1|0|0|0|
+|0|1|0|0|0|0|
+|0|1|1|0|0|0|
+|1|0|0|0|0|0|
+|1|0|1|0|1|1|
+|1|1|0|1|0|1|
+|1|1|1|1|1|1|
+
+
 
 <!-- slide: 22 -->
 
@@ -244,8 +347,21 @@ locator_type: slide
 - Consider the following Boolean expression A(B + C)
 - Does this truth table look familiar?
 - Compare it with previous table
-![image](assets/computer-science-intro-007/image-012.jpg)
-![image](assets/computer-science-intro-007/image-013.jpg)
+
+
+|A|B|C|B + C|A(B + C)|
+|---|---|---|---|---|
+|0|0|0|0|0|
+|0|0|1|1|0|
+|0|1|0|1|0|
+|0|1|1|1|0|
+|1|0|0|0|0|
+|1|0|1|1|1|
+|1|1|0|1|1|
+|1|1|1|1|1|
+
+
+B、C先进入或门，输出B+C，再与A一起进入与门，输出 A(B+C)。
 
 <!-- slide: 23 -->
 
@@ -262,7 +378,18 @@ locator_type: slide
 ## Properties of Boolean Algebra
 
 - <number>
-![image](assets/computer-science-intro-007/image-014.jpg)
+
+
+|Property|AND|OR|
+|---|---|---|
+|Commutative|AB = BA|A + B = B + A|
+|Associative|(AB)C = A(BC)|(A + B) + C = A + (B + C)|
+|Distributive|A(B + C) = (AB) + (AC)|A + (BC) = (A + B)(A + C)|
+|Identity|A1 = A|A + 0 = A|
+|Complement|A(A') = 0|A + (A') = 1|
+|DeMorgan's law|(AB)' = A' OR B'|(A + B)' = A'B'|
+
+
 
 <!-- slide: 25 -->
 
@@ -281,7 +408,16 @@ locator_type: slide
 - Recall that 1 + 1 = 10 in base two
 - Half adder
 - A circuit that computes the sum of two bits and produces the correct carry bit
-![image](assets/computer-science-intro-007/image-015.jpg)
+
+
+|A|B|Sum|Carry|
+|---|---|---|---|
+|0|0|0|0|
+|0|1|1|0|
+|1|0|1|0|
+|1|1|0|1|
+
+
 - Truth table
 
 <!-- slide: 27 -->
@@ -293,7 +429,7 @@ locator_type: slide
 - Boolean expressions
 - sum = A  B
 - carry = AB
-![image](assets/computer-science-intro-007/image-016.jpg)
+半加器：输入A、B分别同时接异或门、与门。异或门输出 Sum=A⊕B，与门输出 Carry=A·B。
 
 <!-- slide: 28 -->
 
@@ -303,7 +439,24 @@ locator_type: slide
 - Full adder
 - A circuit that takes the carry-in value into account
 - Figure 4.10  A full adder
-![image](assets/computer-science-intro-007/image-017.jpg)
+
+
+Logic Diagram: A、B输入异或门得到P=A⊕B；P和Carry-in输入第二个异或门输出Sum；P和Carry-in进入与门得到Q；A、B进入另一与门得到R；Q、R进入或门输出Carry-out。
+Sum = A⊕B⊕Carry-in；Carry-out = A·B + (A⊕B)·Carry-in。
+
+Truth Table:
+|A|B|Carry-in|Sum|Carry-out|
+|---|---|---|---|---|
+|0|0|0|0|0|
+|0|0|1|1|0|
+|0|1|0|1|0|
+|0|1|1|0|1|
+|1|0|0|1|0|
+|1|0|1|0|1|
+|1|1|0|0|1|
+|1|1|1|1|1|
+
+
 
 <!-- slide: 29 -->
 
@@ -322,8 +475,21 @@ locator_type: slide
 - (D0 … D7)
 - are routed to the output (F)
 - Figure 4.11  A block diagram of a multiplexer with three select control lines
-![image](assets/computer-science-intro-007/image-018.jpg)
-![image](assets/computer-science-intro-007/image-019.jpg)
+8选1多路选择器示意：8路数据输入D0、D1、D2、D3、D4、D5、D6、D7；三个选择输入S0、S1、S2；一个输出F。
+
+
+|S0|S1|S2|F|
+|---|---|---|---|
+|0|0|0|D0|
+|0|0|1|D1|
+|0|1|0|D2|
+|0|1|1|D3|
+|1|0|0|D4|
+|1|0|1|D5|
+|1|1|0|D6|
+|1|1|1|D7|
+
+
 
 <!-- slide: 31 -->
 
@@ -340,7 +506,7 @@ locator_type: slide
 - <number>
 - An S-R latch stores a single binary digit (1 or 0)
 - There are several ways an S-R latch circuit can be designed using various kinds of gates
-![image](assets/computer-science-intro-007/image-020.png)
+与非门交叉反馈的RS锁存器：上方NAND门的输入为 $S,Y$、输出为 $X$；下方NAND门的输入为 $R,X$、输出为 $Y$。输出 $X$ 反馈至下方门，输出 $Y$ 反馈至上方门。逻辑关系为 $X=\overline{S\cdot Y}$、$Y=\overline{R\cdot X}$。
 - Figure 4.12  An S-R latch
 
 <!-- slide: 33 -->
@@ -351,7 +517,7 @@ locator_type: slide
 - The design of this circuit guarantees that the two outputs X and Y are always complements of each other
 - The value of X at any point in time is considered to be the current state of the circuit
 - Therefore, if X is 1, the circuit is storing a 1; if X is 0, the circuit is storing a 0
-![image](assets/computer-science-intro-007/image-021.png)
+与非门交叉反馈的RS锁存器：上方NAND门的输入为 $S,Y$、输出为 $X$；下方NAND门的输入为 $R,X$、输出为 $Y$。输出 $X$ 反馈至下方门，输出 $Y$ 反馈至上方门。逻辑关系为 $X=\overline{S\cdot Y}$、$Y=\overline{R\cdot X}$。
 - Figure 4.12  An S-R latch
 
 <!-- slide: 34 -->
@@ -369,7 +535,16 @@ locator_type: slide
 
 - <number>
 - Integrated circuits (IC) are classified by the number of gates contained in them
-![image](assets/computer-science-intro-007/image-022.jpg)
+
+
+|Abbreviation|Name|Number of Gates|
+|---|---|---|
+|SSI|Small-Scale Integration|1 to 10|
+|MSI|Medium-Scale Integration|10 to 100|
+|LSI|Large-Scale Integration|100 to 100,000|
+|VLSI|Very-Large-Scale Integration|more than 100,000|
+
+
 
 <!-- slide: 36 -->
 
@@ -377,7 +552,11 @@ locator_type: slide
 
 - <number>
 - Figure 4.13  An SSI chip contains independent NAND gates
-![image](assets/computer-science-intro-007/image-023.jpg)
+![image](../_visuals/11f73b403314e88c5593cfbf99439a3739ae14a8fd90b009fb4578396f3b70b5.jpg)
+
+14引脚四与非门芯片：14为Power（电源），7为Ground（地）。第一组输入1、2，输出3；第二组输入4、5，输出6；第三组输入9、10，输出8；第四组输入12、13，输出11。各门为两输入NAND（与门输出带反相圆圈）。上排引脚从左至右14、13、12、11、10、9、8；下排从左至右1、2、3、4、5、6、7。
+
+
 
 <!-- slide: 37 -->
 
@@ -392,7 +571,7 @@ locator_type: slide
 ## 作业
 
 - <number>
-![image](assets/computer-science-intro-007/image-024.jpg)
+
 - 1:P114 39 43 P115 60
 - 2:思政小论文：通过 Internet进行信息检索，
 - 写一篇综述介绍我国半导体技术发展的历史

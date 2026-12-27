@@ -12,7 +12,7 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/signals-and-communication-016/image-001.png)
+
 - 第6章 无限脉冲响应数字滤波器
 - 数字信号处理
 
@@ -37,7 +37,7 @@ locator_type: slide
 
 - 1.滤波器分类
 - 滤波器的分类方法有很多。按信号处理方式分类，有模拟滤波器和数字滤波器；按元件分类，无源滤波器和有源滤波器；按滤波功能分类可分为低通滤波器、高通滤波器、带通滤波器、带阻滤波器及全通滤波器等。图6-1给出了按滤波功能分类的四种滤波器。
-![image](assets/signals-and-communication-016/image-002.png)
+数字滤波器幅频特性 $|H(e^{j\omega})|$，横轴 $\omega$，图示均每 $2\pi$ 周期重复：(a) 低通：通带围绕0，正频率侧从0到截止频率为阴影。(b) 高通：通带围绕 $\pm\pi$，正频率侧从截止频率到 $\pi$ 为阴影。(c) 带通：通带在0与 $\pi$ 之间的一段，负频率有对称通带。(d) 带阻：正频率通带位于0附近和 $\pi$ 附近，中间一段频率被阻断，负频率对称。
 - 图6-1 按滤波功能分类的四种滤波器
 - 6.1 滤波器基本概念
 
@@ -56,7 +56,7 @@ locator_type: slide
 - 6.1 滤波器基本概念
 - 图6-2 实际低通滤波器技术指标
 - 其中：       ：通带截止频率，通带频率范围：                   ；     ：阻带截止频率，阻带频率范围：                   ；     ：3dB截止频率；       ：通带最大衰减；      ：阻带最小衰减；      ：通带的容限；      ：阻带的容限。       就是通带和阻带波动大小。
-![image](assets/signals-and-communication-016/image-003.png)
+低通数字滤波器幅频响应指标示意。纵轴$|H(e^{j\omega})|$，横轴$\omega$（0到$\pi$）。通带$0\le\omega\le\omega_p$，幅度从1到$1-\delta_1$，通带衰减$A_p$；过渡带$\omega_p$至$\omega_s$，幅度在$\omega_c$标出的0.707；阻带$\omega_s$至$\pi$，幅度低于$\delta_2$，阻带衰减$A_s$。原图$\omega_p<\omega_c<\omega_s<\pi$。
 
 <!-- slide: 7 -->
 
@@ -96,8 +96,8 @@ locator_type: slide
 
 <!-- slide: 11 -->
 
-![image](assets/signals-and-communication-016/image-004.png)
-![image](assets/signals-and-communication-016/image-005.png)
+巴特沃斯模拟低通滤波器的幅频响应$|H_a(j\Omega)|$：阶数$N=2,4,8$。幅度在$\Omega=0$时为1，三条曲线均在截止角频率$\Omega_c$处通过幅度$1/\sqrt2$，N越大，响应从通带到阻带越陡。
+s平面：实轴$\sigma$，虚轴$j\Omega$；以原点O为圆心，半径$\Omega_c$的圆上均匀分布6个×标记，相邻角间隔$\pi/3$，位于角度0、$\pi/3$、$2\pi/3$、$\pi$、$4\pi/3$、$5\pi/3$。
 - 图6-3 幅度特性与      和N 的关系
 - 图6-4           极点分布图(N=3)
 - 2. 系统函数与极点
@@ -109,7 +109,7 @@ locator_type: slide
 
 - 从图6-4可以看出，无论N为奇数还是偶数，这些极点都均匀等间隔地分布在平面中以    为半径、以原点为中心的圆周上，极点间的角度间隔为π/N rad，而且都是以原点为对称中心成对出现的，即对任一极点              ，必有另一极点                 。
 - 6.2 模拟滤波器设计
-![image](assets/signals-and-communication-016/image-006.png)
+s平面：实轴$\sigma$，虚轴$j\Omega$；以原点O为圆心，半径$\Omega_c$的圆上均匀分布6个×标记，相邻角间隔$\pi/3$，位于角度0、$\pi/3$、$2\pi/3$、$\pi$、$4\pi/3$、$5\pi/3$。
 
 <!-- slide: 13 -->
 
@@ -136,7 +136,7 @@ locator_type: slide
 - 水平横带右半部分映射到Z平面的单位圆外；
 - j Ω虚轴上每2π/T段都对应着单位圆一周。
 - 6.3 脉冲响应不变法设计IIR数字滤波器
-![image](assets/signals-and-communication-016/image-007.png)
+S平面到Z平面的映射示意。S平面坐标$\sigma,j\Omega$；阴影区域左半平面且$-\pi/T\le\Omega\le\pi/T$，其上下以$3\pi/T,-3\pi/T$标出周期带。Z平面坐标$\operatorname{Re}[z],j\operatorname{Im}[z]$，阴影为单位圆内，实轴交点−1、1。S平面不同周期带中的点经虚线指向Z平面单位圆内的对应点，表明周期映射与折叠。
 - y = e x
 
 <!-- slide: 16 -->
@@ -152,8 +152,8 @@ locator_type: slide
 
 - 一个实际的模拟滤波器频率响应都不是严格限带的，产生频率响应的混叠失真，当模拟滤波器的频率响应在折叠频率以上处衰减越大、越快时，变换后频率响应混叠失真就越小。这时，采用脉冲响应不变法设计的数字滤波器才能得到良好的效果。
 - 6.3 脉冲响应不变法设计IIR数字滤波器
-![image](assets/signals-and-communication-016/image-008.png)
-![image](assets/signals-and-communication-016/image-009.png)
+模拟滤波器幅频响应$|H_a(j\Omega)|$，以0为中心的对称低通响应，在原点附近达到平顶最大值，向两边衰减。横轴$\Omega$，刻度依次为左侧$2\pi/T$（原图漏负号）、$-\pi/T$、0、$\pi/T$、$2\pi/T$。
+数字滤波器幅频响应$|H(e^{j\omega})|$，横轴$\omega=\Omega T$，刻度$-3\pi,-2\pi,-\pi,0,\pi,2\pi,3\pi$；低通幅频响应按$2\pi$周期重复，中心峰位于$-2\pi,0,2\pi$，各相邻副本在$\pm\pi$附近重叠。
 - 图6-13模拟滤波器频率响应与数字滤波器的频率响应图形
 
 <!-- slide: 18 -->
@@ -164,7 +164,12 @@ locator_type: slide
 - 计算h(k)的z变换得到H(z)。
 - 图6-14脉冲响应不变法过程示意图
 - 6.3 脉冲响应不变法设计IIR数字滤波器
-![image](assets/signals-and-communication-016/image-010.png)
+
+
+极点映射 $z=e^{sT}$ ✓ 成立（用于部分分式法设计）
+整体函数代入 $z=e^{sT}$ ✗ 不成立（会得到非有理函数）
+
+
 
 <!-- slide: 19 -->
 

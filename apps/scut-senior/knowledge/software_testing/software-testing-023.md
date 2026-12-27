@@ -138,7 +138,7 @@ F1, F2, F3
 
 《 软件测试与维护 》试卷第 4 页 共 7 页
 
-![image](assets/software-testing-023/image-001.png)
+树结构：根A；A的左子节点B、右子节点C；C的左子节点D、右子节点E；E的左子节点F、右子节点G。B、D、F、G为叶节点。
 
 <!-- page: 5 -->
 

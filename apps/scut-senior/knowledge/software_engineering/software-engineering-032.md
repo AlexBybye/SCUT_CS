@@ -114,7 +114,14 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-032/image-001.png)
+
+
+讨论班系统用例图：
+- 学生：注册讨论班、退出讨论班、参加讨论班、完成讨论班、分发成绩单。
+- 注册员：注册讨论班、退出讨论班、输出收费计划表、通知学生计划改变、分发成绩单。
+- 教授：输入成绩、生成教学进度、指导讨论班。
+
+
 - 返回
 
 <!-- slide: 9 -->
@@ -169,7 +176,15 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-032/image-002.png)
+
+
+活动图泳道：学生、注册员。
+1. 学生（初始）填写注册表格→注册员验证注册资格。没有资格→终止；有资格→注册员提供讨论班列表→学生查看讨论班列表。
+2. 学生选择不注册→终止；注册→确定某个讨论班→注册员验证注册该讨论班的资格。
+3. 没有资格→学生获取帮助信息→回到查看讨论班列表；有资格→注册员验证学生讨论班课程安排。
+4. 不适合→终止；适合→注册员计算并通知费用→学生接收费用通知→学生确认注册→注册员确认注册成功→终止。
+
+
 - 返回
 
 <!-- slide: 13 -->
@@ -198,7 +213,20 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-032/image-003.png)
+
+
+|类/角色|职责、属性（按原卡片排列）|协作者|
+|---|---|---|
+|学生《Actor》|提供自己的信息；请求注册讨论班；请求成绩单|注册讨论班；成绩单|
+|成绩单《UI》|**参阅原型**；获取学生信息；获取学生参加的讨论班；确定平均分；输出成绩|学生；讨论班；教授；注册记录|
+|注册讨论班《UI》|**参阅原型**；启用讨论班搜索；显示讨论班列表；显示讨论班费用；显示教授信息|讨论班；教授|
+|安全登录《UI》|**参阅原型**；请求学生确认信息|学生|
+|教授|姓名；地址；电话号码；电子邮件地址；薪水；提供信息；指导的讨论班|讨论班|
+|讨论班|名称；讨论班编号；费用；等待列表；注册的学生；导师；增加学生；撤销学生|学生；教授|
+|学生|姓名；地址；电话号码；电子邮件地址；学生编号；获得的平均分；验证确认信息；提供参加的讨论班列表|注册记录|
+|注册记录|获得的分数；平均截止日期；最终成绩；学生；讨论班|讨论班|
+
+
 - 该列为参与者类
 - 该列为业务类
 - 该列为用户界面类
@@ -220,7 +248,26 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-032/image-004.png)
+
+
+类图：
+- Student：name、phoneNumber、emailAddress、studentNumber、averageMark；isEligible()、getSeminarsTaken()、purchaseParkingPass()。
+- EnrollmentRecord：marksReceived；getAverageToDate()、getFinalMark()。
+- Seminar：seminarNumber、waitingList；addStudent()、dropStudent()。
+- Course：name、courseNumber、fees；getFullName()。
+- Professor：name、phoneNumber、emailAddress、salary；getInformation()、purchaseParkingPass()。
+- Address：street、city、state、postalCode、country；validate()、outputAsLabel()。
+关联（多重性按两端顺序）：
+- Student(1)→EnrollmentRecord(1..*)，enrolled in。
+- EnrollmentRecord(1..*)→Seminar(1)，enrolled in。
+- Student(1..*)←Seminar(1..*)，on waiting list。
+- Seminar(0..*)—Course(1)，offering of。
+- Seminar(0..*)—Professor(0..1)，instructs。
+- Student(0..1)→Address(1)，lives at。
+- Professor(0..1)→Address(1)，lives at。
+- 用户界面类(UI)虚线依赖Student、EnrollmentRecord、Seminar、Professor。
+
+
 
 <!-- slide: 18 -->
 
@@ -231,9 +278,32 @@ locator_type: slide
 - 1.成绩单<<UI>>
 - 2.注册讨论班<<UI>>
 - 3.安全登录<<UI>>
-![image](assets/software-engineering-032/image-005.png)
-![image](assets/software-engineering-032/image-006.png)
-![image](assets/software-engineering-032/image-007.png)
+
+
+《UI》EnrollINSeminar（图示大小写）：
+- searchForSeminar()
+- displaySeminarList()
+- displaySeminarFees()
+- displayProfessor()
+
+
+
+
+《UI》EnrollINSeminar（图示大小写）：
+- searchForSeminar()
+- displaySeminarList()
+- displaySeminarFees()
+- displayProfessor()
+
+
+
+
+《UI》SecurityLogon：
+- acceptStudentID()
+- acceptStudentName()
+- validateStudent()
+
+
 - 返回
 
 <!-- slide: 19 -->
@@ -253,7 +323,15 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-032/image-008.png)
+
+
+协作图：对象《UI》:SeminarDetails、:Seminar、:Course、enrollment1:EnrollmentRecord、enrollmentN:EnrollmentRecord、student1:Student、StudentN:Student。
+- :SeminarDetails → :Seminar：1:name:=getName()；2:getDescription()；3:getLocation()；4:getSeatsLeft()；5:getStudentList()。
+- :Seminar → :Course：1.1:getName()；1.2:getNumber()；2.1:getDescription()。
+- :Seminar → enrollment1：5.1:getInfo；enrollment1 → student1：5.1.1:getInfo。
+- :Seminar → enrollmentN：5.n:getInfo；enrollmentN → StudentN：5.n.1:getInfo。
+
+
 - 协 作 图
 - 返回
 
@@ -262,7 +340,16 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-032/image-009.png)
+
+
+注册过程中的“讨论班”类（状态图）
+- 初始→已提交；已提交→已安排课程（课程安排）；已安排课程→正在注册（开放）。
+- 正在注册→正在注册：注册学生（剩余座位）；正在注册→满员：注册学生（没有剩余座位）；满员→满员：注册学生。
+- 满员→正在注册：撤消学生；图上另有“拆分讨论班”折线分别指向正在注册、满员。
+- 正在注册或满员→关闭注册（关闭）。
+- 已提交、已安排课程、正在注册、满员分别可经“取消”转入终止状态。
+
+
 - 状 态 图
 - 返回
 
@@ -273,7 +360,11 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-032/image-010.png)
+![image](../_visuals/350eb33005c42a83b01c4017e325dc6d812fa5854bade19e27a700c14aaff59b.png)
+
+构件图：<<application>> Seminar Management、<<application>> Student Administration；业务构件 Facilities（Data Access、Facilities）、Student（Data Access、Student）、Seminar（Data Access、Seminar）、Schedule（Data Access、Schedule）；<<infrastructure>> Security（Encryption、Access Control）、<<infrastructure>> Persistence（Persistence）；University DB（JDBC）。应用构件依赖中间业务构件，业务构件依赖 Security/Persistence，Persistence 连接 University DB 的 JDBC 接口；具体交叉依赖见保留图。
+
+
 
 <!-- slide: 23 -->
 
@@ -283,7 +374,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 下图给出了学生选课系统的UML部署图。
-![image](assets/software-engineering-032/image-011.png)
+部署图：`client: Browser` 含 `Student Administration <<application>>`；经 `<<http>>` 连接 `appServer: SunSolaris`，其中含 `Student`、`Seminar`、`Schedule` 三构件；应用 Student Administration 分别依赖这三个构件。`appServer: SunSolaris` 经 `<<RMI>>` 连接 `dbServer: AIX`，其中有 `Persistence <<infrastructure>>` 和 `University DB <<database>>`。Student、Seminar、Schedule 均依赖 Persistence，Persistence 通过 JDBC 接口依赖 University DB。
 
 <!-- slide: 24 -->
 
@@ -291,4 +382,4 @@ locator_type: slide
 
 - <number>
 - www.themegallery.com
-![image](assets/software-engineering-032/image-012.png)
+问题？

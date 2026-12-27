@@ -44,7 +44,22 @@ locator_type: none
 
 **三、实验原理**
 
-**1、**![image](assets/university-physics-lab-2-021/image-001.jpeg)
+**1、**![image](../_visuals/bcdbf3d96bc278f0bb08ccf32ef12047aa658cc5373ebe5bbafde5e257604c01.jpg)
+
+三、实验原理；1、压力传感器。
+
+电桥电路：R1、R2、R3、R4组成环路；端点1和6相连在同一桥臂连接处，另三端为2、3、5。右侧端子定义表：
+
+| 管脚 | 定义 |
+|---|---|
+| 1 | GND |
+| 2 | V+ |
+| 3 | OUT+ |
+| 4 | 空 |
+| 5 | V- |
+| 6 | GND |
+
+
 
 **2、心率和血压测量**
 

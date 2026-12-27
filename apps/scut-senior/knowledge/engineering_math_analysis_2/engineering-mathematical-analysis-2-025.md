@@ -10,7 +10,7 @@ locator_type: none
 
 # 2016级工科数学分析试卷B
 
-![image](assets/engineering-mathematical-analysis-2-025/image-001.png)**诚信应考，考试作弊将带来严重后果！**
+姓名________ 学号□□□□□□□□□□□□ 学院________ 专业班级________ 座位号________。密封线内不答题。密封线。**诚信应考，考试作弊将带来严重后果！**
 
 **华南理工大学本科生期末考试**
 
@@ -33,7 +33,7 @@ locator_type: none
 1. 设$\Gamma$为椭圆$\frac{x^2}{9}+\frac{y^2}{4}=1$取逆时针方向，则第二类曲线积分$\int_{\Gamma}xdy-ydx=$              ;
 1. 向量场$x^2yz\mathbf{i}+xy^2z\mathbf{j}+xyz^2\mathbf{k}$在点$(1,1,1)$的散度为                          ;
 1. 初值问题$y'+\frac{3}{x}y=\frac{2}{x^3}$的解为                           ;
-1. 设周期为$2\pi$的函数$f(x)$在区间![formula-object](assets/engineering-mathematical-analysis-2-025/image-014.png)的表达式为$f(x)=\pi x+x^2,-\pi<x<\pi$.  若其傅里叶(Fourier)级数为$\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)$，则其中系数$b_2=$        .
+1. 设周期为$2\pi$的函数$f(x)$在区间$(-\pi,\pi]$的表达式为$f(x)=\pi x+x^2,-\pi<x<\pi$.  若其傅里叶(Fourier)级数为$\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)$，则其中系数$b_2=$        .
 - **单选题（每题只有一个正确选项）：** **共5题，每题2分，共10分.**
 1. 二元函数$f(x,y)$在点$(a,b)$处的两个偏导数$\frac{\partial f}{\partial x}(a,b)$和$\frac{\partial f}{\partial y}(a,b)$存在，则（         ）;
 

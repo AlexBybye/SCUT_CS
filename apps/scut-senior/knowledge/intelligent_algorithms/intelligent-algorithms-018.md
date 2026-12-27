@@ -12,152 +12,454 @@ locator_type: page
 
 <!-- page: 1 -->
 
-![page-001.jpg](assets/intelligent-algorithms-018/page-001.jpg)
+
+
+# 智能算法及应用
+## 7. 群体搜索——遗传编程
+
+
 
 <!-- page: 2 -->
 
-![page-002.jpg](assets/intelligent-algorithms-018/page-002.jpg)
+
+
+## 遗传编程（GP）
+遗传编程（Genetic Programming，GP），1992年由美国 Standford 大学的Koza在他出版的第一本著作 Genetic Programming: On the Programming of Computers by Means of Natural Selection 中提出的。
+遗传编程的原理和遗传算法类似，都要随机产生一个适用于给定问题的初始种群，即搜索空间；不同的是，遗传编程种群中的每个个体为树状结构（也称程序树）。二者同样需要计算每个个体的适应度值；选择遗传算子（复制、交叉、突变等）对种群不断进行迭代优化，直到找到最优解或近似最优解。
+
+
 
 <!-- page: 3 -->
 
-![page-003.jpg](assets/intelligent-algorithms-018/page-003.jpg)
+
+
+## 程序树
+根节点 max，左右子节点均为 +；左边 + 的两个叶子都是x，右边 + 的左叶子为x、右节点为 *，其叶子分别为3和y。对应表达式 $\max(x+x,x+3y)$。
+
+
 
 <!-- page: 4 -->
 
-![page-004.jpg](assets/intelligent-algorithms-018/page-004.jpg)
+
+
+## Function Set
+|Kind of Primitive|Example(s)|
+|---|---|
+|Arithmetic|+, *, /|
+|Mathematical|sin, cos, exp|
+|Boolean|AND, OR, NOT|
+|Conditional|IF-THEN-ELSE|
+|Looping|FOR, REPEAT|
+|…|…|
+
+## Terminal Set
+|Kind of Primitive|Example(s)|
+|---|---|
+|Variables|x, y|
+|Constant values|3, 0.45|
+|0-arity functions|rand, go_left|
+- 树形内部节点被称为函数（Functions），涵盖程序中的函数与操作。
+- 树叶部分被称为终止符（Terminals），是程序中的变量、常量和无参函数等。
+- 基元集 Primitive set = Function set + Terminal set。
+
+
 
 <!-- page: 5 -->
 
-![page-005.jpg](assets/intelligent-algorithms-018/page-005.jpg)
+Koza提出三种方法产生初始随机种群：(1) Grow；(2) Full；(3) Ramped-half-and-half。
 
 <!-- page: 6 -->
 
-![page-006.jpg](assets/intelligent-algorithms-018/page-006.jpg)
+
+
+## Grow方法
+从函数集中随机选择函数作为根节点，从整个 primitive set（函数集+终止集）中随机选择作为子节点，直到达到限制的深度（或因可连接节点全部随机选择到 terminals 而自动停止），达到限制的深度时只能从终止集（terminal set）中随机取用终止符作为 leaves。
+图示各阶段（_表示未填节点）：`+(_,_)` → `+(x,_)` → `+(x,-(_,_))` → `+(x,-(2,_))` → `+(x,-(2,y))`。
+
+
 
 <!-- page: 7 -->
 
-![page-007.jpg](assets/intelligent-algorithms-018/page-007.jpg)
+
+
+## Full方法
+从函数集中随机取出函数作为根节点，从函数集中随机取出函数作为子节点，直到达到深度限制，达到指定深度时只能从终止集中随机取用终止符作为 leaves。
+图示：`+(_,_)` → `+(*(_,_),_)` → `+(*(x,_),_)` → `+(*(x,y),_)` → `+(*(x,y),/(_,_))` → `+(*(x,y),/(1,_))` → `+(*(x,y),/(1,0))`。
+
+
 
 <!-- page: 8 -->
 
-![page-008.jpg](assets/intelligent-algorithms-018/page-008.jpg)
+
+
+## Ramped half-and-half方法
+Ramped（分层）+ half-and-half（对半分）的设计思路：
+- 分层（Ramped）：将种群按树的最大深度分层，在每个深度层级生成个体。
+- 对半分（Half-and-half）：对每个深度层级内的个体，50%使用Grow，50%使用Full。
+通过二者的结合，既能保证个体大小的梯度分布（浅层到深层），又能引入结构多样性（全结构与自由生长结构混合）。
+
+
 
 <!-- page: 9 -->
 
-![page-009.jpg](assets/intelligent-algorithms-018/page-009.jpg)
+
+
+## 选择（Selection）
+与大多数进化算法相似，GP是基于个体的适应度进行选择的。GP从当前的种群中选择适应度大的个体来产生新的子代。常用的选择有轮盘赌选择、锦标赛选择等。
+适应度计算：例如：打5分钟比赛，用得分作为适应值。
+
+
 
 <!-- page: 10 -->
 
-![page-010.jpg](assets/intelligent-algorithms-018/page-010.jpg)
+
+
+## 交叉（Crossover）
+从两个随机选取的父代个体中产生两个子代个体。两个交叉点分别在父代个体中随机选取，两个点以下的子树进行互换。
+图示：父代 A `-(+(*(x,x),*(5,x)),9)`；父代 B `*(*(3,x),/(x,1))`。A的加法子树与B的除法子树互换，得到子代 `-(/(x,1),9)`、`*(*(3,x),+(*(x,x),*(5,x)))`。
+
+
 
 <!-- page: 11 -->
 
-![page-011.jpg](assets/intelligent-algorithms-018/page-011.jpg)
+
+
+## 变异（Mutation）
+- 子树变异（Subtree mutation）：在一个父体中随机选择一个突变点，随机生成一个子树，将父体中以突变点为根节点的子树替换为这个随机生成的子树。图示 `*(*(3,x),/(x,1))` → `*(*(3,x),-(9,5))`。
+- 单点变异（Point mutation）：随机选择一个突变点，从primitive set中选一个与该突变点需要参数相同的节点替换这个随机选择的突变点，如果没有满足要求的节点，这个节点就不变。
+
+
 
 <!-- page: 12 -->
 
-![page-012.jpg](assets/intelligent-algorithms-018/page-012.jpg)
+
+
+## 复制（Reproduction）
+个体被直接复制到下一代个体中。
+复制的概率 = 100% - crossover rate - mutation rate.
+
+
 
 <!-- page: 13 -->
 
-![page-013.jpg](assets/intelligent-algorithms-018/page-013.jpg)
+
+
+## GP总体流程
+1. Gen=0 → Create Initial Random Population.
+2. Termination Criterion Satisfied? Yes → Designated Result → End；No → Evaluate Fitness of Each Individual in Population → Individuals=0.
+3. Individuals=M? Yes → Gen=Gen+1 → 回到终止条件判定；No → 执行遗传操作（续页），返回本判定。
+
+
 
 <!-- page: 14 -->
 
-![page-014.jpg](assets/intelligent-algorithms-018/page-014.jpg)
+
+
+## GP总体流程（续）
+Select Genetic Operation Probabilistically（按概率选择遗传操作）：
+- Reproduction：Select One Individual Based on Fitness → Perform Reproduction → Copy into New Population → Individuals=Individuals+1.
+- Crossover：Select Two Individuals Based on Fitness → Perform Crossover → Insert Two Offspring into New Population → Individuals=Individuals+2.
+- Mutation：Select One Individual Based on Fitness → Perform Mutation → Insert Mutant into New Population → Individuals=Individuals+1.
+三条分支汇合，返回 Individuals=M? 判定。
+
+
 
 <!-- page: 15 -->
 
-![page-015.jpg](assets/intelligent-algorithms-018/page-015.jpg)
+
+
+## 参数与终止条件
+- 种群大小尽可能大，通常500个个体。
+- 执行遗传操作概率：交叉90%，变异1%，复制9%。
+- 程序最大规模：通常最大深度6。
+- 终止条件：最大代数，或人为设置的精度范围。
+
+
 
 <!-- page: 16 -->
 
-![page-016.jpg](assets/intelligent-algorithms-018/page-016.jpg)
+
+
+## GP的应用案例：符号回归
+回归分析是一个来自统计学的概念，建模和分析数据的重要工具。它是一种预测性的建模技术，主要是研究自变量和因变量的关系。通常使用直线/曲线来拟合数据点，然后研究如何使曲线到数据点的距离差异最小。这种技术通常用于预测分析、时间序列模型以及发现变量之间的因果关系。常用均方误差（Mean Squared Error, MSE）来量化模型预测值与实际值之间的误差。
+$$\mathrm{MSE}=\frac1n\sum_{i=1}^{n}(y_i-f(x_i))^2$$
+图示：蓝色散点为数据，红色直线与黑色非线性曲线为拟合模型。
+
+
 
 <!-- page: 17 -->
 
-![page-017.jpg](assets/intelligent-algorithms-018/page-017.jpg)
+
+
+## GP的应用案例：符号回归
+- 简单线性回归：$f(x)=\beta_0+\beta_1x$（拟合输入特征与目标值的线性关系）。
+- 多项式回归：$f(x)=\beta_0+\beta_1x+\beta_2x^2+\cdots+\beta_n x^n$（通过添加特征的高次项扩展线性回归，捕捉非线性关系）。
+图示对比线性直线与非线性曲线拟合散点。
+
+
 
 <!-- page: 18 -->
 
-![page-018.jpg](assets/intelligent-algorithms-018/page-018.jpg)
+
+
+## GP的应用案例：符号回归
+神经网络回归：$y=f_\theta(x_1,x_2,\ldots)$。通过多层非线性激活函数（如ReLU、Sigmoid）的叠加，学习复杂的非线性映射关系。
+网络示意：输入层 $x_1,x_2,x_3,+1$ → 隐藏层 $a_1^{(2)},a_2^{(2)},a_3^{(2)},+1$ → 输出层 $h_\theta(x)$。
+在回归任务中，神经网络的最后一层通常只有一个节点，输出一个连续的数值，作为回归预测的结果。
+
+
 
 <!-- page: 19 -->
 
-![page-019.jpg](assets/intelligent-algorithms-018/page-019.jpg)
+
+
+## GP的应用案例：符号回归
+符号回归（Symbolic Regression）是回归分析的一个特殊形式，它不仅预测数据之间的关系，而且可以发现数据之间的潜在数学表达式。与传统的回归模型通常预设模型形式不同，符号回归能够自由构造和选择最佳拟合数据的模型形式。遗传编程是实现符号回归的最常见方式，通过进化搜索数学表达式（如树结构），直接生成公式形式的最优解，例如 $y=\sqrt{x}+\sin(2x)$。
+
+
 
 <!-- page: 20 -->
 
-![page-020.jpg](assets/intelligent-algorithms-018/page-020.jpg)
+
+
+## GP的应用案例：符号回归
+**模型形式灵活：**符号回归不需要研究者事先定义模型的形式，如假设模型是线性或非线性的。它通过数据驱动的方式自动探索并发现最适合数据的数学关系，能够处理从简单的线性关系到复杂的非线性关系，并且不受特定函数形式的限制（它能自动识别和组合最适合描述数据的函数类型，如多项式、三角函数、指数函数等）。
+**自动模型发现：**利用遗传编程或其他启发式算法，符号回归能自动地生成和测试成千上万种可能的数学表达式。这个过程旨在寻找能够最精确描述数据关系的模型，而这种自动化的模型探索过程大大减少了人工选择模型形式的需求和偏见。
+**强大的非线性建模能力：**符号回归特别适用于捕捉和建模非线性关系，这是传统线性模型往往难以实现的。它的这种能力使其在分析复杂系统（如生物化学反应、金融市场动态等）中特别有效。
+**高解释性：**符号回归生成的模型以明确的数学公式形式呈现，因此具有极高的解释性。这使研究者可以直观地理解模型的工作原理及其如何通过特定的数学关系来解释输入和输出之间的关系。
+
+
 
 <!-- page: 21 -->
 
-![page-021.jpg](assets/intelligent-algorithms-018/page-021.jpg)
+
+
+## GP的应用案例：符号回归
+|维度|线性回归|多项式回归|神经网络回归|符号回归|
+|---|---|---|---|---|
+|拟合能力|× 仅能拟合线性关系|✓ 可拟合低维非线性|✓ 可拟合任意复杂函数|✓ 可发现显式数学表达式|
+|可解释性|✓ 完全透明（系数直接解释）|✓ 较好（多项式阶数可控）|× 黑箱模型（隐层难解释）|✓ 完全透明（生成公式可见）|
+|计算效率|✓ 高效（闭式解或快速优化）|✓ 中等（需处理高阶项）|× 高资源需求（训练时间长）|× 极低效（搜索空间大）|
+|过拟合风险|✓ 低|× 高（阶数过多易过拟合）|× 极高（需正则化和早停）|✓ 中性（依赖进化策略设计）|
+|数据量要求|✓ 小数据友好|✓ 小到中等数据量|× 需大数据量训练|✓ 小数据友好|
+|输出形式|线性方程|多项式方程|网络权重（无法显式表达）|数学表达式（如分式、指数组合）|
+|典型适用场景|经济学趋势预测、简单因果关系|物理实验数据拟合、低维曲线拟合|图像/语音等高维非线性预测|科学公式发现、可解释性要求高的场景|
+
+
 
 <!-- page: 22 -->
 
-![page-022.jpg](assets/intelligent-algorithms-018/page-022.jpg)
+
+
+## GP求解符号回归示例
+假设我们希望使用遗传编程自动创建一个程序，其输入/输出行为等同于或近似于二次多项式 $x^2+x+1$，在变量取值范围 $[-1.0,+1.0]$ 内。图为该二次函数曲线。
+设置遗传编程的五个准备步骤：
+1. 什么是终端集合？
+2. 什么是函数集合？
+3. 什么是适应度度量指标？
+4. 哪些参数将控制运行？
+5. 什么是终止标准？
+
+
 
 <!-- page: 23 -->
 
-![page-023.jpg](assets/intelligent-algorithms-018/page-023.jpg)
+
+
+## GP求解符号回归示例
+什么是终端集合？
+终端集合即待演化程序的输入，应包括相关的自变量 $x$，以及一些从合理范围内抽取的常数（例如在这个例子中将常数范围设置为 $[-5.0,+5.0]$）。
+$$T=\{x,\mathcal R\}$$
+
+
 
 <!-- page: 24 -->
 
-![page-024.jpg](assets/intelligent-algorithms-018/page-024.jpg)
+
+
+## GP求解符号回归示例
+什么是函数集合？
+假设我们使用由加法、减法、乘法和除法组成的简单函数集合。
+$$F=\{+, -, *, \%\}$$
+为使除法是“受保护的”，设置除以零的结果为1。
+
+
 
 <!-- page: 25 -->
 
-![page-025.jpg](assets/intelligent-algorithms-018/page-025.jpg)
+
+
+## GP求解符号回归示例
+适应度测量是什么？
+我们希望评估由遗传编程生成的函数输出与真实基础函数之间的匹配程度。我们通常测量在相关范围内独立变量的不同样本的平方差之和或绝对差之和，例如 $[-1.0,+1.0]$。在这样的适应度目标下，适应度更高的个体具有较低的适应度值。假设我们采用了如下等间距采样：
+$$x\in\{-1.0,-0.9,\ldots,0,\ldots,+0.9,+1.0\}$$
+
+
 
 <!-- page: 26 -->
 
-![page-026.jpg](assets/intelligent-algorithms-018/page-026.jpg)
+
+
+## GP求解符号回归示例
+将使用什么参数来控制运行？
+假设我们有一个极小的4个个体的种群，其中使用了Ramped half-and-half的初始化方法。假设初始树深度为1到2，进化的树大小不受限制。假设使用轮盘赌选择，选择率与适应度值成正比。交叉概率50%，变异概率25%，复制概率25%。
+
+
 
 <!-- page: 27 -->
 
-![page-027.jpg](assets/intelligent-algorithms-018/page-027.jpg)
+
+
+## GP求解符号回归示例
+终止标准是什么？
+假设GP将在适应度值降到0.1以下时终止。
+
+
 
 <!-- page: 28 -->
 
-![page-028.jpg](assets/intelligent-algorithms-018/page-028.jpg)
+
+
+## GP求解符号回归示例
+|Item|Setting|
+|---|---|
+|Objective|Find program whose output matches $x^2+x+1$ over the range $-1\leq x\leq+1$.|
+|Function set|$+, -, \%$ (protected division), and $\times$; all operating on floats|
+|Terminal set|$x$, and constants chosen randomly between $-5$ and $+5$|
+|Fitness|sum of absolute errors for $x\in\{-1.0,-0.9,\ldots,0.9,1.0\}$|
+|Selection|fitness proportionate (roulette wheel) non elitist|
+|Initial pop|ramped half-and-half (depth 1 to 2. 50% of terminals are constants)|
+|Parameters|population size 4, 50% subtree crossover, 25% reproduction, 25% subtree mutation, no tree size limits|
+|Termination|Individual with fitness better than 0.1 found|
+
+
 
 <!-- page: 29 -->
 
-![page-029.jpg](assets/intelligent-algorithms-018/page-029.jpg)
+
+
+## GP求解符号回归示例
+初始化：在初始化后，创建了以下程序。
+|程序树（前缀表示）|化简后的表达式|
+|---|---|
+|`-(+(x,1),0)`|$x+1$|
+|`+(1,*(x,x))`|$x^2+1$|
+|`+(2,0)`|$2$|
+|`*(x,-(-1,-2))`|$x$|
+
+
 
 <!-- page: 30 -->
 
-![page-030.jpg](assets/intelligent-algorithms-018/page-030.jpg)
+
+
+# GP求解符号回归示例
+适应度评估，第1代：
+- (a), x+1 → 适应度：7.7
+- (b), x²+1 → 适应度：11.00
+- (c), 2 → 适应度：17.98
+- (d), x → 适应度：28.70
+四幅图显示对应函数曲线与目标函数曲线之差。
+
+
 
 <!-- page: 31 -->
 
-![page-031.jpg](assets/intelligent-algorithms-018/page-031.jpg)
+
+
+# GP求解符号回归示例
+选择&繁殖，第1代：
+- 遗传编程现在要从第1代中创建4个个体的新一代。
+- 对于新1代的第1个个体，假设遗传编程恰好对函数x+1应用了复制操作符。
+复制表达式树(- (+ x 1) 0)，子代与父代相同。
+初始四棵表达式树按前缀记法表示：(- (+ x 1) 0)=x+1；(+ 1 (* x x))=x²+1；(+ 2 0)=2；(* x (- -1 -2))=x。
+
+
 
 <!-- page: 32 -->
 
-![page-032.jpg](assets/intelligent-algorithms-018/page-032.jpg)
+
+
+# GP求解符号回归示例
+选择&繁殖，第1代：
+- 对于新一代的第2个个体，假设遗传编程恰好对函数2+0应用了变异操作符。
+- 假设遗传编程选择将常量2的终端变异为函数x%x，使得整体函数为常量1。
+表达式树(+ 2 0)→(+ (% x x) 0)（按原图使用%表示产生1的运算）。
+初始四棵表达式树按前缀记法表示：(- (+ x 1) 0)=x+1；(+ 1 (* x x))=x²+1；(+ 2 0)=2；(* x (- -1 -2))=x。
+
+
 
 <!-- page: 33 -->
 
-![page-033.jpg](assets/intelligent-algorithms-018/page-033.jpg)
+
+
+# GP求解符号回归示例
+选择&繁殖，第1代：
+- 对于新一代的第3个个体，假设遗传编程恰好对函数x+1和x分别应用了交叉操作符。
+- 假设遗传编程选择将第1个个体中以节点为根的子树与第2个个体中以节点为根的子树进行交叉，最终得到整体函数x。
+图示：在(- (+ x 1) 0)中将子树(+ x 1)与(* x (- -1 -2))中的叶节点x交换，得到(- x 0)。
+初始四棵表达式树按前缀记法表示：(- (+ x 1) 0)=x+1；(+ 1 (* x x))=x²+1；(+ 2 0)=2；(* x (- -1 -2))=x。
+
+
 
 <!-- page: 34 -->
 
-![page-034.jpg](assets/intelligent-algorithms-018/page-034.jpg)
+
+
+# GP求解符号回归示例
+选择&繁殖，第1代：
+- 对于新一代的第4个也是最后一个个体，假设遗传编程恰好对函数x+1和x²+1分别应用了交叉操作符。
+- 假设遗传编程选择交叉第1个个体中以节点x为根的子树与第2个个体中以节点+为根的子树，最终得到整体函数x²+x+1！
+图示：将(+ 1 (* x x))中的一个x替换为(+ x 1)，得到(+ 1 (* (+ x 1) x))。
+初始四棵表达式树按前缀记法表示：(- (+ x 1) 0)=x+1；(+ 1 (* x x))=x²+1；(+ 2 0)=2；(* x (- -1 -2))=x。
+
+
 
 <!-- page: 35 -->
 
-![page-035.jpg](assets/intelligent-algorithms-018/page-035.jpg)
+
+
+# GP求解符号回归示例
+因此，在选择和繁殖之后，生成了以下四个程序。
+- (a) (- (+ x 1) 0) → x+1
+- (b) (+ (% x x) 0) → 1
+- (c) (- x 0) → x
+- (d) (+ 1 (* (+ x 1) x)) → x²+x+1
+
+
 
 <!-- page: 36 -->
 
-![page-036.jpg](assets/intelligent-algorithms-018/page-036.jpg)
+
+
+# GP求解符号回归示例
+适应度评估，第2代：
+- (a), x+1 → 适应度：7.7
+- (b), 1 → 适应度：11.00
+- (c), x → 适应度：28.70
+- (d), x²+x+1 → 适应度：0
+由于至少有一个个体的适应度低于0.1，终止条件已满足。
+
+
 
 <!-- page: 37 -->
 
-![page-037.jpg](assets/intelligent-algorithms-018/page-037.jpg)
+
+
+GP求解符号回归示例
+终止：
+- 最适合的个体，即与函数x²+x+1等价的程序，被选为遗传编程运行的输出。
+- 确切的函数被找到了！
+
+
 
 <!-- page: 38 -->
 
-![page-038.jpg](assets/intelligent-algorithms-018/page-038.jpg)
+
+
+GP求解符号回归示例
+- 注意到最适合的个体结合了第1个父代的一个良好特征（平方项x²）与第2个父代的两个其他良好特征（线性项x和常数项1）。
+初始四棵表达式树按前缀记法表示：(- (+ x 1) 0)=x+1；(+ 1 (* x x))=x²+1；(+ 2 0)=2；(* x (- -1 -2))=x。
+- 交叉操作使用两个适应度较高的父代产生了更适应的后代！
+
+

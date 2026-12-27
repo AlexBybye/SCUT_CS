@@ -179,7 +179,7 @@ kb ），如
 
 -230-
 
-![image](assets/mathematical-modeling-012/image-001.png)
+输入信号 $x_1,x_2,\ldots,x_p$ 分别经过连接权 $w_{k1},w_{k2},\ldots,w_{kp}$，接入求和单元 $\Sigma$。求和输出 $u_k$ 送至激活函数 $\varphi(\cdot)$，阈值 $\theta_k$ 也由下方输入激活函数，最终输出 $y_k$。
 
 <!-- page: 2 -->
 
@@ -379,9 +379,15 @@ purelin
 
 -231-
 
-![image](assets/mathematical-modeling-012/image-002.png)
 
-![image](assets/mathematical-modeling-012/image-003.png)
+
+左：固定输入 $x_0=-1$，连接权 $w_{k0}=\theta_k$（阈值）；$x_1$ 对应 $w_{k1}$，$x_2$ 对应 $w_{k2}$，固定输入与其他输入同接入求和单元，再输入激活函数。
+
+右：固定输入 $x_0=+1$，连接权 $w_{k0}=b_k$（偏置）；$x_1$ 对应 $w_{k1}$，$x_2$ 对应 $w_{k2}$，同接入求和单元、激活函数。图像下端裁断，续接下一片段。
+
+
+
+两侧图均显示输入末项 $x_p$ 经连接权 $w_{kp}$ 接入求和单元 $\Sigma$（求和），再输出 $u_k$（左）或 $v_k$（右）至激活函数 $\varphi(\cdot)$，最终得到输出 $y_k$。各输入/连接权之间用省略号表示。
 
 <!-- page: 3 -->
 
@@ -622,7 +628,7 @@ k
 
 -233-
 
-![image](assets/mathematical-modeling-012/image-004.png)
+三层网络：输入层 $I_k$ 包含 $I_1,I_2,I_3,I_4,I_5$；隐层 $H_j$ 包含 $H_1,H_2,H_3$；输出层 $O_i$ 包含 $O_1,O_2$。相邻两层为全连接，输入至隐层的权重 $w_{jk}$（图示 $w_{11}$、$w_{35}$），隐层至输出层的权重 $w_{ij}$（图示 $w_{11}$、$w_{23}$）。
 
 <!-- page: 5 -->
 

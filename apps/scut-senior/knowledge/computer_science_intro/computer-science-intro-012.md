@@ -103,17 +103,54 @@ Tools to describe:
 
 Types  of gate:
 
-![image](assets/computer-science-intro-012/image-001.png)
 
-![image](assets/computer-science-intro-012/image-002.png)
+
+XOR gate（异或门）。Boolean Expression: $X=A\oplus B$。Logic Diagram Symbol：或门形状的输入侧多一条曲线，无输出取反圆圈。
+|A|B|X|
+|---|---|---|
+|0|0|0|
+|0|1|1|
+|1|0|1|
+|1|1|0|
+
+
+
+
+
+NOR gate（或非门）。Boolean Expression: $X=(A+B)'=\overline{A+B}$。Logic Diagram Symbol：或门输出端加取反小圆圈。
+|A|B|X|
+|---|---|---|
+|0|0|1|
+|0|1|0|
+|1|0|0|
+|1|1|0|
+
+
 
 Transistor(晶体管):  半导体材料制成、可做导线可做电阻、相当于开关
 
-![image](assets/computer-science-intro-012/image-003.png)
+![image](../_visuals/91c1d0b9df88061e5dcb607c58d24603a038e95bb81ed186f3fb69a03425f101.png)
+
+NOT gate（非门）：一只晶体管，Vin输入，输出Vout位于Source连接处，Emitter接Ground。NAND gate（与非门）：两只晶体管串联，上下输入V1、V2，输出Vout位于Source一侧，底部Emitter接Ground。NOR gate（或非门）：两只晶体管并联，输入V1、V2，输出Vout与Source共接，两个Emitter分别接Ground。具体接法见原图。
+
+
 
 Combinational Circuits(组合电路):  即类似于分配律等将电路布尔表达式和真值表写出
 
-**![image](assets/computer-science-intro-012/image-004.png)**![image](assets/computer-science-intro-012/image-005.png)
+**组合电路：B、C送入OR门，得到B+C；其输出与A共同进入AND门，最终输出 $A(B+C)$。**
+
+|A|B|C|B+C|A(B+C)|
+|---|---|---|---|---|
+|0|0|0|0|0|
+|0|0|1|1|0|
+|0|1|0|1|0|
+|0|1|1|1|0|
+|1|0|0|0|0|
+|1|0|1|1|1|
+|1|1|0|1|1|
+|1|1|1|1|1|
+
+
 
 注：AND门的乘号可省略
 
@@ -125,7 +162,7 @@ Circuits as memory(存储器电路)-Sequential circuits(时序电路)-输出也�
 
 S-R latch(S-R锁存器)
 
-![image](assets/computer-science-intro-012/image-006.png)
+S-R锁存器（双NAND交叉反馈）：上方NAND输入为S和下方输出Y，输出X；下方NAND输入为R和上方输出X，输出Y。即 $X=\overline{S\cdot Y}$，$Y=\overline{R\cdot X}$。两门输出互相返回为对方输入，形成时序存储结构。
 
 工作原理:X和Y始终相互补充，X被认作电路状态值，X为1电路存储1，为0存储0
 
@@ -143,7 +180,7 @@ CPU：最重要的集成电路
 
 The von Neumann architecture(冯诺依曼结构)
 
-![image](assets/computer-science-intro-012/image-007.png)
+冯诺依曼结构：Input device（输入设备）→Central Processing Unit（中央处理器，包含Control unit控制单元和Arithmetic/logic unit算术逻辑单元）→Output device（输出设备）；CPU与Memory unit（存储器单元）之间有双向数据连接。
 
 Memory  unit(内存单元):存放数据指令
 

@@ -152,7 +152,11 @@ A    超长指令字        B    显式并行指令计算        C    推断执�
 
 逻辑表达式：${S}_{i}={A}_{i}\oplus {B}_{i}\oplus {C}_{i}$
 
-![image](assets/computer-organization-013/image-001.png)			${C}_{i}=\overline {\overline {{A}_{i}}\overline {{B}_{i}}+\overline {{A}_{i}}\overline {{C}_{i}}+\overline {{B}_{i}}\overline {{C}_{i}}}$
+![必要图示](../_visuals/6d164cd6d2a2dea0df5d286d1e0600c127873c131505dfe28f6b1d305480b624.png)
+
+(a) 全加器逻辑图；(b) 全加器符号。输入 A_i、B_i、进位 j_{i-1}；输出 h_i（和）、j_i（进位）；具体逻辑门连接参见原图。
+
+			${C}_{i}=\overline {\overline {{A}_{i}}\overline {{B}_{i}}+\overline {{A}_{i}}\overline {{C}_{i}}+\overline {{B}_{i}}\overline {{C}_{i}}}$
 
 | **A****i** | **B****i** | **C****i** | **S****i** | **C****i+1** |
 |---|---|---|---|---|

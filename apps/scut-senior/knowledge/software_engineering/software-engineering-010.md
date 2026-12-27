@@ -116,7 +116,11 @@ locator_type: slide
 
 ## 管理者对每个成熟度等级的软件过程可视性
 
-![image](assets/software-engineering-010/image-001.jpg)
+![image](../_visuals/91669c8be9f0af692c20d9876a8e38c27d3aa7fb8f646961326b21fc38c7dd38.jpg)
+
+五级过程成熟度示意（编号1、2、3、4、5）；各层从 In 到 Out，依次展示无结构过程、顺序过程、内部过程与反馈、受控反馈、持续优化关系。
+
+
 
 <!-- slide: 17 -->
 

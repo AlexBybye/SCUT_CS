@@ -18,7 +18,11 @@ locator_type: none
 
 （2）学习应用霍尔效应测量磁场的原理和方法。
 
-![image](assets/university-physics-lab-2-008/image-001.jpeg)
+![image](../_visuals/f340ee05dfcb5eab979eecca2f9321af5bcc446f456240e0d0ebf16ef3b4ac50.jpg)
+
+霍尔效应示意：样品长方向为 $y$，电流 $I_s$ 向 $+y$（右）；电子速度 $v$ 反向（左）。磁场 $B$ 沿 $+x$，磁力 $f_B$ 向下，电场力 $f_E$ 向上，达到平衡时对消。上表面A带正电，下表面A'带负电；样品沿z方向高度 $b$、沿x方向厚度 $d$。
+
+
 
 二、实验仪器
 

@@ -102,7 +102,7 @@ $$
 \left [ {\begin {matrix} 1 & 2 & 3 \\ 5 & 4 & 10 \\ 3 & -0.1 & 1 \end {matrix}}\right ] \left [ {\begin {matrix} {x}_{1} \\ {x}_{2} \\ {x}_{3} \end {matrix}}\right ]=\left [ {\begin {matrix} 1 \\ 0 \\ 2 \end {matrix}}\right ]
 $$
 
-六．(11  分) 设$A\in \mathbb{R}^{n\times n}$非奇异,  $b\in\mathbb{R}^{n}$,  证明:  对于![formula-object](assets/computing-methods-014/image-014.png)  迭代公式
+六．(11  分) 设$A\in \mathbb{R}^{n\times n}$非奇异,  $b\in\mathbb{R}^{n}$,  证明:  对于$\forall\mathbf{x}^{(0)},$  迭代公式
 
 $$
 X^{(k+1)}=X^{(k)}+\frac{1}{\alpha^2}A^T(b-Ax^{(k)})

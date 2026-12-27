@@ -125,7 +125,17 @@ locator_type: slide
 
 ## 8.2 测试的相关问题测试的步骤
 
-![image](assets/software-engineering-017/image-001.jpg)
+
+
+Component code → Unit test → Tested component (for each component).
+
+Tested components + Design specifications → Integration test → Integrated modules.
+Integrated modules + System functional requirements → Function test → Functioning system.
+Functioning system + Other software requirements → Performance test → Verified, validated software.
+Verified, validated software + Customer requirements specification → Acceptance test → Accepted system.
+Accepted system + User environment → Installation test → SYSTEM IN USE!
+
+
 
 <!-- slide: 11 -->
 
@@ -163,7 +173,20 @@ locator_type: slide
 ## 8.2 测试的相关问题开盒
 
 - 逻辑结构的例子
-![image](assets/software-engineering-017/image-002.jpg)
+
+
+I = J = 1
+PERFORM A
+While I < N:
+    PERFORM B
+    While J < M:
+        J = J + 1
+        PERFORM D
+    I = I + 1
+    J = 1
+PERFORM C
+
+
 
 <!-- slide: 16 -->
 
@@ -217,7 +240,20 @@ locator_type: slide
 
 ## 8.3 单元测试证明代码的正确性: 流程图
 
-![image](assets/software-engineering-017/image-003.jpg)
+
+
+A1 → T' = T; MORE = TRUE → I = 0 → MORE = TRUE?
+
+- NO → Aend.
+- YES → NOT(MORE) = TRUE → I = I + 1 → I < N?
+  - NO → I = 0.
+  - YES → T'(I) > T'(I+1)?
+    - NO → I = I + 1.
+    - YES → EXCHANGE T'(I) WITH T'(I + 1) → MORE = TRUE → I = I + 1.
+
+Original dotted marker ** attaches to the return path into I = I + 1; marker * attaches to the path from EXCHANGE to MORE = TRUE.
+
+
 
 <!-- slide: 22 -->
 
@@ -279,49 +315,96 @@ locator_type: slide
 
 ## 8.4 集成测试构件层次的例子
 
-![image](assets/software-engineering-017/image-004.jpg)
+
+
+A
+- B
+  - E
+  - F
+- C
+- D
+  - G
+
+
 
 <!-- slide: 29 -->
 
 ## 8.4 集成测试自底向上的测试
 
 - 测试序列和它们之间的关系
-![image](assets/software-engineering-017/image-005.jpg)
+
+
+Test E → Test B,E,F
+Test F → Test B,E,F
+Test G → Test D,G
+Test B,E,F → Test A,B,C,D,E,F,G
+Test C → Test A,B,C,D,E,F,G
+Test D,G → Test A,B,C,D,E,F,G
+
+
 
 <!-- slide: 30 -->
 
 ## 8.4 集成测试自顶向下的测试
 
 - 只有A是独立测试的
-![image](assets/software-engineering-017/image-006.jpg)
+Test A → Test A,B,C,D → Test A,B,C,D,E,F,G
 
 <!-- slide: 31 -->
 
 ## 8.4 集成测试 修改的自顶向下测试
 
 - 进行合并之前每一个层的构件进行单独测试
-![image](assets/software-engineering-017/image-007.jpg)
+
+
+Test A → Test B; Test C; Test D.
+Test B, Test C, Test D → Test A,B,C,D.
+Test A,B,C,D → Test E; Test F; Test G.
+Test E, Test F, Test G → Test A,B,C,D,E,F,G.
+
+
 
 <!-- slide: 32 -->
 
 ## 8.4 集成测试 一次性测试的例子
 
 - 同时需要桩和驱动程序来测试独立的构件
-![image](assets/software-engineering-017/image-008.jpg)
+Test A; Test B; Test C; Test D; Test E; Test F; Test G → Test A,B,C,D,E,F,G (each individually points to the final combined test).
 
 <!-- slide: 33 -->
 
 ## 8.4 集成测试 三明治集成测试
 
 - 将系统看作三层
-![image](assets/software-engineering-017/image-009.jpg)
+
+
+Test E → Test B,E,F
+Test F → Test B,E,F
+Test G → Test D,G
+Test B,E,F → Test A,B,C,D,E,F,G
+Test D,G → Test A,B,C,D,E,F,G
+Test A → Test A,B,C,D,E,F,G
+
+
 
 <!-- slide: 34 -->
 
 ## 8.4 集成测试 改进的三明治集成测试
 
 - 允许在将较上层的构件和其他构件合并前，先对这些较上层的构件进行测试
-![image](assets/software-engineering-017/image-010.jpg)
+
+
+Test E → Test B,E,F
+Test F → Test B,E,F
+Test B → Test B,E,F
+Test G → Test D,G
+Test D → Test D,G
+Test B,E,F → Test A,B,C,D,E,F,G
+Test D,G → Test A,B,C,D,E,F,G
+Test A → Test A,B,C,D,E,F,G
+Test C → Test A,B,C,D,E,F,G
+
+
 
 <!-- slide: 35 -->
 
@@ -342,14 +425,28 @@ locator_type: slide
 ## 8.5 测试OO系统  OO 系统的测试中更容易和更困难的部分
 
 - OO 单元测试
-![image](assets/software-engineering-017/image-011.jpg)
+
+
+| Easier only | Both | Harder only |
+|---|---|---|
+| Modularity | Encapsulation | Inheritance |
+| Quicker development | | Polymorphism |
+| Small methods | | Dynamic binding |
+| Reuse | | Complex interfaces |
+| Interfaces identified early | | More integration |
+
+
 
 <!-- slide: 37 -->
 
 ## 8.5 测试OO系统OO测试和传统测试之间的区别
 
 - 灰线距离图的中心越远，表明面向对象测试和传统测试之间的区别越大
-![image](assets/software-engineering-017/image-012.jpg)
+![必要图示](../_visuals/7bd733d5c06b4c42a0bbe9a7d8ac0e94dac20d19ecda4250ed8971c57d30aa81.png)
+
+Radar chart axes (clockwise from top): Planning and management; Simulation and load testing; Test execution; Test development; Coverage analysis; Source code analysis; Test case generation; Requirements analysis and validation. The plotted profile peaks near the outer end of Source code analysis, extends substantially along Coverage analysis, moderately along Test case generation, and less along Requirements analysis and validation; the upper and right-hand axes lie near the origin. No numerical scale is printed.
+
+
 
 <!-- slide: 38 -->
 
@@ -385,7 +482,7 @@ locator_type: slide
 ## 8.8 什么时候停止测试更多的故障?
 
 - 开发中发现故障的概率
-![image](assets/software-engineering-017/image-013.jpg)
+纵轴: Probability of existence of additional faults；横轴: Number of faults found to date。曲线随已发现故障数增加呈单调S形上升：开始缓慢、中段陡升、后段逐渐趋缓。
 
 <!-- slide: 42 -->
 

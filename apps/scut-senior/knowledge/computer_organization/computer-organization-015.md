@@ -189,7 +189,7 @@ Qf=Xf⊕Yf=0
 
 ①
 
-![image](assets/computer-organization-015/image-001.jpeg)
+四级流水线时空图：纵轴空间S，阶段IF、ID、EX、WB；横轴时间T。指令1在四个连续周期分别完成IF、ID、EX、WB，后续指令每周期进入IF并依次推进；图中依次画出指令1～6、中间省略及最后指令12。稳定流水线每周期完成一条指令，12条指令共需15个阶段周期（无停顿）。
 
 ②$H=\frac {n} {(K+n-1)\tau }=\frac {12} {(4+12-1)∗100∗{10}^{-9}}=8∗{10}^{6}条/s$
 
@@ -201,11 +201,15 @@ CPU的数据通路如图1所示。运算器中R0～R3为通用寄存器，DR为�
 
 机器指令“JMP  （R3）”实现的功能是：将寄存器（R3）的内容2008送到程序计数器PC，下一条指令将从指存2008号单元读出执行。JMP是无条件转移指令。画出JMP指令周期流程图，并在CPU周期外标出所需的微操作控制信号。（一个CPU周期含T1～T4四个时钟信号，打入寄存器信号必须注明时钟序号）
 
-![image](assets/computer-organization-015/image-002.png)
+![image](../_visuals/552e1f30ab364f6473986c56a304528700459f5b74cc6effceb44960f6d80427.png)
+
+图1 CPU的数据通路。含DBUS、IBUS、ALU、PSW、寄存器R0～R3、DR、AR、PC、D-cache（数存）、I-cache（指存）、IR（OP与地址码）、操作控制器。图中门控C1～C4、SPSW、SR0～SR3、LR0～LR3、SDR、SAR、SPC、SIR及DR/W、IR/W，PC有+1功能。各控制线及总线方向见原图。
+
+
 
 与《解题指南》P72第2题类似
 
-![image](assets/computer-organization-015/image-003.png)
+取指：PC→I-cache→IBUS→IR，PC+1；控制信号IR/W=1，SIR(T3)，PC+1(T4)。译码后执行：R3→DBUS→PC，控制信号LR3、C2、SPC(T4)。
 
 七、分析题（12分）
 

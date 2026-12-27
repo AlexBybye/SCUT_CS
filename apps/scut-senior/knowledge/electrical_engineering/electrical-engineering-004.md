@@ -26,40 +26,118 @@ locator_type: none
 
 第一道大题是戴维宁定理，求最右边那条支路的电压
 
-![image](assets/electrical-engineering-004/image-001.png)
+![image](../_visuals/b7dc2c3ff98b6d265398047e629c6ae79ce2b57195f40719d4511da4b09c1b23.png)
+
+红色手绘电路：左侧1A电流源；中间左支路上8Ω、下6Ω，右支路上8Ω、下3Ω；中间节点之间6V电压源（左正右负）；右侧6Ω。
+
+
 
 第二道刚开始是闭合稳定的，然后断开，求u（t）
 
-![image](assets/electrical-engineering-004/image-002.png)
+![image](../_visuals/daab3c1b814fc6ab1b6f7b9ad1b3d926b07b5e6645585638c7b83b32480a9fa2.png)
+
+红色手绘电路：左侧电流源箭头向上，数值手写有涂改；左中竖直4Ω电阻，两端电压$u$上正下负；顶端4Ω串联电阻，中间2H电感，右上开关S，右侧8V电压源（上正下负）串4Ω电阻。
+
+
 
 第三道求各支路电流和U处的P、Q
 
-![image](assets/electrical-engineering-004/image-003.png)
+$U=220\mathrm V$（上正下负）。两个并联支路：第一支路上方电感$X_L=20\Omega$、下方电阻20Ω；第二支路上方电容$X_C=10\sqrt3\Omega$、下方电阻10Ω。
 
 第四道大题是这样的图，数据近似
 
-![image](assets/electrical-engineering-004/image-004.png)
+![必要图示](../_visuals/24e69d2abe144ed0f3de01504b6d1623d10bd5e28f6c75bec1185e2007be4f7e.png)
+
+例2：在图示放大电路中，已知$U_{CC}=12\mathrm V,R_C=6\mathrm{k\Omega},R_{E1}=300\Omega,R_{E2}=2.7\mathrm{k\Omega},R_{B1}=60\mathrm{k\Omega},R_{B2}=20\mathrm{k\Omega},R_L=6\mathrm{k\Omega}$，晶体管$\beta=50,U_{BE}=0.6\mathrm V$，试求：
+(1) 静态工作点$I_B,I_C$及$U_{CE}$；
+(2) 画出微变等效电路；
+(3) 输入电阻$r_i$、$r_o$及$A_u$。
+图示为晶体管分压偏置放大电路，含$C_1,C_2,C_E$。
+
+
 
 第五题
 
-![image](assets/electrical-engineering-004/image-005.png)
+![image](../_visuals/5552e527290c0240ffc7ae3da65280f7d4a3a669eb03cabea0217460309657a3.png)
+
+都是10Ω。输入+2V，求$u_o$。
+
+
 
 第六题考这个图，问法类似
 
-![image](assets/electrical-engineering-004/image-006.png)
+![必要图示](../_visuals/fd2e4edc55e5da0868cfe9fb7fd04885b66a90b9fda429b77160d27a667304ee.png)
+
+【例】整流滤波稳压电路如图所示$U_I=30\mathrm V,U_o=12\mathrm V,R=2\mathrm{k\Omega},R_L=4\mathrm{k\Omega}$，稳压管的稳定电流$I_{Z\max}=18\mathrm{mA},I_{Z\min}=5\mathrm{mA}$，试求：
+(1) 通过负载和稳压管的电流$I_o$和$I_Z$；
+(2) 变压器副边电压的有效值$U_2$；
+(3) 通过二极管的平均电流$I_D$和二极管承受的最高反向电压$U_{DRM}$。
+图示：变压器T、桥式整流、滤波电容C、串联电阻R及并联稳压管$D_Z$与负载$R_L$。
+
+
 
 设计与分析
 
 第一道考74LS151型8选1数据选择器，取D2,D3,D6,D7，没有一点难度
 
-![image](assets/electrical-engineering-004/image-007.png)
+
+
+## 74LS151功能表
+|选通$\bar S$|选择$A_2$|$A_2$（原图重复标注，通常为$A_1$）|$A_0$|输出Y|
+|---|---|---|---|---|
+|1|×|×|×|0|
+|0|0|0|0|$D_0$|
+|0|0|0|1|$D_1$|
+|0|0|1|0|$D_2$|
+|0|0|1|1|$D_3$|
+|0|1|0|0|$D_4$|
+|0|1|0|1|$D_5$|
+|0|1|1|0|$D_6$|
+|0|1|1|1|$D_7$|
+
+
 
 第二题考七进制，类似于这种，让你写JK表达式和3个Q的值
 
-![image](assets/electrical-engineering-004/image-008.png)
+![必要图示](../_visuals/35b8167d2f6f40d436e71a852335aa746d73ca29ff0bbe7a69ef08278284d3d5.png)
 
-![image](assets/electrical-engineering-004/image-009.png)
+例：分析图示逻辑电路的逻辑功能，说明其用处。设初始状态为“000”。
+解：1. 写出各触发器J、K端和CP端的逻辑表达式：
+$$
+\begin{aligned}
+J_0&=\bar Q_2,& K_0&=1,& CP_0&=CP\\
+J_1&=1,& K_1&=1,& CP_1&=Q_0\\
+J_2&=Q_0Q_1,& K_2&=1,& CP_2&=CP
+\end{aligned}
+$$
+【问题】为什么这里K0，K1，K2都是1？？
+【回答】三个K都是什么都没有接，什么都没有接就默认是1
+
+
+
+
+
+2. 列写状态转换表，分析其状态转换过程
+|CP|$J_2=Q_0Q_1$|$K_2=1$|$J_1=1$|$K_1=1$|$J_0=\bar Q_2$|$K_0=1$|$Q_2$|$Q_1$|$Q_0$|
+|---|---|---|---|---|---|---|---|---|---|
+|0|0|1|1|1|1|1|0|0|0|
+|1|0|1|1|1|1|1|0|0|1|
+|2|0|1|1|1|1|1|0|1|0|
+|3|1|1|1|1|1|1|0|1|1|
+|4|0|1|1|1|0|1|1|0|0|
+|5|0|1|1|1|遮挡|遮挡|0|0|0|
+原图气泡标示$CP_1=Q_0$，箭头表示$Q_0$下降沿引起$Q_1$变化。
+由表可知，经5个脉冲循环一次，为五进制加法计数器。由于计数脉冲没有同时加到各位触发器上，所以为异步计数器。
+
+
 
 第三题是置零、清零，类似这个器件，不过是连在Q3、Q2上面
 
-![image](assets/electrical-engineering-004/image-010.png)
+![image](../_visuals/49ec45c4965ae74145179120ae8c3df81e0c852bb6bfcbd1a3a21128e198b153.png)
+
+当用“反馈清零法”来实现6进制时，出现0110(6)时，计数器清零，重新开始新一轮计数。
+图示：74LS161，EP、ET接1，CP接时钟信号；A0–A3接地；Q1、Q2反馈至与非门，输出接低有效RD。
+思考：如何实现计数器不从“0”开始计数？例如：如何实现从“5”开始的“6进制”计数器？
+答：此时需要利用反馈置数法来设计，如从0011(3)开始的5进制计数器，则当计数到0111(7)时，再来一个脉冲则又回到0011(3)。
+
+

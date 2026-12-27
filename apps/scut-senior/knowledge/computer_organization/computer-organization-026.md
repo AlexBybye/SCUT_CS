@@ -99,7 +99,7 @@ locator_type: slide
 ## 计算机硬件系统
 
 - 以程序和指令存储器分离的哈佛体系结构
-![image](assets/computer-organization-026/image-001.png)
+计算机组成结构：中央为Control unit（控制单元），分别与上方ALU（算术逻辑单元）、左侧Instructions memory（指令存储器）、右侧Data memory（数据存储器）、下方I/O（输入输出部件）经双向箭头连接。
 
 <!-- slide: 9 -->
 
@@ -109,17 +109,34 @@ locator_type: slide
 - 平均时钟周期数。
 - MIPS：每秒百万条指令数。即单位时间内执行的指令数
 - MFLOPS：每秒百万次浮点操作次数。
-![image](assets/computer-organization-026/image-002.jpg)
-![image](assets/computer-organization-026/image-003.jpg)
-![image](assets/computer-organization-026/image-004.jpg)
-![image](assets/computer-organization-026/image-005.jpg)
+$$CPI=\frac{\text{执行某段程序所需的CPU时钟周期数}}{\text{该程序包含的指令条数}}$$
+$$\text{CPU执行时间}=\text{CPU时钟周期数}\times\text{CPU时钟周期长}$$
+$$MIPS=\frac{\text{指令条数}}{\text{程序执行时间}\times10^6}=\frac{\text{时钟频率}}{CPI\times10^6}$$
+$$\text{程序执行时间}=\frac{\text{指令条数}}{MIPS\times10^6}$$
 - 二、计算机硬件系统（性能指标）
 
 <!-- slide: 10 -->
 
 - •••
 - 2012年研究生入学统考试题
-![image](assets/computer-organization-026/image-006.jpg)
+
+
+12. 某计算机主频为1.2GHz，其指令分为4类，它们在基准程序中所占比例及CPI如下表所示。
+
+| 指令类型 | 所占比例 | CPI |
+|---|---:|---:|
+| A | 50% | 2 |
+| B | 20% | 3 |
+| C | 10% | 4 |
+| D | 20% | 5 |
+
+该机的MIPS数是：
+- A. 100
+- B. 200
+- C. 400
+- D. 600
+
+
 - 二、计算机硬件系统（性能指标）
 - 重点！
 
@@ -165,12 +182,28 @@ locator_type: slide
 
 <!-- slide: 14 -->
 
-![image](assets/computer-organization-026/image-007.png)
+
+
+SISD（单指令流单数据流）和SIMD（单指令流多数据流）结构：
+
+符号：CU 控制部件；PU 处理部件；MM 存储器模块；IS 指令流；DS 数据流。
+
+- SISD：MM提供IS至CU，CU发出单一IS到PU，PU与MM之间形成单一DS，图中DS箭头指向MM。
+- SIMD：一个CU通过同一IS分别连接PU1、PU2、…、PUn，各处理部件分别通过DS1、DS2、…、DSn连接对应的存储器模块MM1、MM2、…、MMm。存储器也向CU提供IS。
+
+
 - 重点！
 
 <!-- slide: 15 -->
 
-![image](assets/computer-organization-026/image-008.png)
+
+
+MISD（多指令流单数据流）与MIMD（多指令流多数据流）：
+
+- MISD：CU1、CU2、…、CUn分别连接PU1、PU2、…、PUn；各CU从存储器模块组（MM1、MM2、…、MMm）取得各自指令流IS1、IS2、…、ISn；数据流DS经各PU相继处理并与存储器相连。
+- MIMD：CU1、CU2、…、CUn分别连接PU1、PU2、…、PUn；各CU及PU拥有不同指令流IS1、IS2、…、ISn，各PU通过不同数据流DS1、DS2、…、DSn分别接入存储器模块组MM1、MM2、…、MMm。
+
+
 
 <!-- slide: 16 -->
 
@@ -243,8 +276,26 @@ locator_type: slide
 
 <!-- slide: 23 -->
 
-![image](assets/computer-organization-026/image-009.jpg)
-![image](assets/computer-organization-026/image-010.jpg)
+
+
+[例1] x=+1011111
+
+- 原码为 01011111
+- 补码为 01011111
+- 反码为 01011111
+- 移码为 11011111
+
+
+
+
+[例2] x=−1011111
+
+- 原码为 11011111
+- 补码为 10100001
+- 反码为 10100000
+- 移码为 00100001
+
+
 - 数值的机器码表示
 - 机器数的形式：原码，补码，移码，反码 。
 - 机器数： 计算机内部编码表示的数，称为机 器数(机器码)；
@@ -252,7 +303,21 @@ locator_type: slide
 
 <!-- slide: 24 -->
 
-![image](assets/computer-organization-026/image-011.png)
+
+
+### 6. 原码、补码、反码的性质归纳
+
+(5) 原码表示法便于输入输出，有利于乘除，不利于加减运算；补码表示法有利于加减运算，乘除也有较好的算法，比较多用；反码表示法有利于形成代码，但运算复杂且速度慢，比较少用。
+
+原图数轴以 $n$ 为数值位数（以下位串保留原图省略号）：
+
+| 表示法 | 最小值编码 | -1编码 | 零编码 | +1编码 | 最大值编码 |
+|---|---|---|---|---|---|
+| 原码 | $-(2^n-1)$：11…1 | 10…01 | 10…0 或 00…0 | 00…01 | $+(2^n-1)$：01…1 |
+| 反码 | $-(2^n-1)$：10…0 | 11…10 | 11…1 或 00…0 | 00…01 | $+(2^n-1)$：01…1 |
+| 补码 | $-2^n$：10…0，$-(2^n-1)$：10…01 | 11…1 | 00…0 | 00…01 | $+(2^n-1)$：01…1 |
+
+
 - 【例1 】以定点整数为例,用数轴形式说明原码、补码、反码表示范围和可能的数码组合
 - 2.1.1  数值的机器码表示
 
@@ -268,7 +333,28 @@ locator_type: slide
 
 <!-- slide: 26 -->
 
-![image](assets/computer-organization-026/image-014.png)
+
+
+Figure 8.2 Geometric Depiction of Twos Complement Integers（二进制补码整数的几何描述）。
+
+(a) 4-bit numbers（4位整数）
+
+| 补码 | 值 | 补码 | 值 |
+|---|---:|---|---:|
+| 0000 | 0 | 1000 | -8 |
+| 0001 | 1 | 1001 | -7 |
+| 0010 | 2 | 1010 | -6 |
+| 0011 | 3 | 1011 | -5 |
+| 0100 | 4 | 1100 | -4 |
+| 0101 | 5 | 1101 | -3 |
+| 0110 | 6 | 1110 | -2 |
+| 0111 | 7 | 1111 | -1 |
+
+圆周上顺时针是加正数（addition of positive numbers），逆时针是减正数（subtraction of positive numbers），最大正数7与最小负数−8相邻，产生模回绕。下方实际数轴表示范围−8至7，边界外为−9与8、9。
+
+(b) n-bit numbers（n位整数）：同样按模 $2^n$ 循环，0对应000…0，$-1$对应111…1，$2^{n-2}$对应010…0，$-2^{n-2}$对应110…0；最大正数 $2^{n-1}-1$ 对应011…1，最小负数 $-2^{n-1}$ 对应100…0。实际可表示范围为 $[-2^{n-1},2^{n-1}-1]$。
+
+
 - 补码的几何描述
 - 重点！
 
@@ -293,8 +379,8 @@ locator_type: slide
 - 算术左移：符号位不变，高位移出，低位补0。
   - 为保证补码算术左移时不发生溢出，移位的数据最高有效位必须与符号位相同。
   - 在不发生溢出的前提下，用硬件实现补码的算术左移时，直接将数据最高有效位移入符号位，不会改变机器数的符号。
-![image](assets/computer-organization-026/image-015.png)
-![image](assets/computer-organization-026/image-016.png)
+左移示意：符号位 $X_f$ 单独画在左侧，数值位寄存器从左至右为 $X_1,X_2,\ldots,X_n$，箭头指向左，最高数值位朝符号位方向移出，最右端移入0。
+右移示意：符号位 $X_f$ 通过回路保持，符号位送入最高数值位；数值位寄存器 $X_1,X_2,\ldots,X_n$ 整体向右移动，$X_n$ 从右端移出。
 - 算术右移：符号位不变，低位移出，高位正数补0，负数补1，即高位补符号位。
 - 重点！
 
@@ -369,7 +455,19 @@ locator_type: slide
 - <number>
 - 字符串
   - 由字符的ASCII码或者文字的Unicode编码组成，按顺序存放在内存或寄存器中。每个ASCII码字符占1个字节，每个Unicode编码占用2个字节
-![image](assets/computer-organization-026/image-017.png)
+
+
+字符串“中OK!”在存储器中的存放：
+
+| 地址 | 字节数据 | 字符 |
+|---|---|---|
+| 1000H | D0H | 中（第1字节） |
+| 1001H | D6H | 中（第2字节） |
+| 1002H | 4FH | O |
+| 1003H | 4BH | K |
+| 1004H | 21H | ! |
+
+
 - 重点！
 
 <!-- slide: 35 -->
@@ -387,7 +485,30 @@ locator_type: slide
 - 将所有汉字的字模点阵代码
 - 按内码顺序集中起来，构成
 - 了汉字库。
-![image](assets/computer-organization-026/image-018.jpg)
+
+
+16×16汉字点阵字模（按图中0～15行，自左至右每8列一字节，黑点代表1）。原图标出每行的十六进制字节：
+
+| 行号 | 左8位 | 右8位 |
+|---:|---|---|
+| 0 | 04 | 10 |
+| 1 | 04 | 10 |
+| 2 | 7F | FF |
+| 3 | 04 | 10 |
+| 4 | 04 | 90 |
+| 5 | 00 | 80 |
+| 6 | 1F | FC |
+| 7 | 10 | 84 |
+| 8 | 10 | 84 |
+| 9 | 10 | 84 |
+| 10 | 7F | FF |
+| 11 | 01 | 40 |
+| 12 | 02 | 20 |
+| 13 | 04 | 10 |
+| 14 | 08 | 08 |
+| 15 | 70 | 07 |
+
+
 - 重点！
 
 <!-- slide: 36 -->
@@ -467,7 +588,13 @@ locator_type: slide
   - 编码
     - 奇校验位的取值应该使整个奇校验码中“1”的个数为奇数，偶校验位的取值应该使整个偶校验码中“1”的个数为偶数。
     - 假设在发送端，要发送七位ASCII码（B6 B5 B4 B3 B2 B1 B0），在ASCII码前面添加一位奇校验位P奇或偶校验位P偶变为一个字节的奇偶校验码，则它们的生成表达式为
-![image](assets/computer-organization-026/image-019.png)
+
+
+$$P_{\text{奇}}=\overline{B_6\oplus B_5\oplus B_4\oplus B_3\oplus B_2\oplus B_1\oplus B_0}$$
+
+$$P_{\text{偶}}=B_6\oplus B_5\oplus B_4\oplus B_3\oplus B_2\oplus B_1\oplus B_0$$
+
+
 - 重点！
 
 <!-- slide: 40 -->
@@ -477,7 +604,7 @@ locator_type: slide
 - <number>
   - 译码
     - 在接收端，必须检验接收到的校验码信息的奇偶性，对于奇校验码，校验码中“1”的个数应该为奇数，否则出错；对于偶校验码，校验码中“1”的个数应该为偶数，否则出错。设E奇为奇校验码出错信号，E偶为偶校验码出错信号，为1出错，为0正确，
-![image](assets/computer-organization-026/image-020.png)
+奇偶校验位生成电路：第一级4个异或门的输入分别为 $(0,B_6)$、$(B_5,B_4)$、$(B_3,B_2)$、$(B_1,B_0)$；第二级将前两个输出异或、后两个输出异或；第三级将第二级的两个输出异或。第三级输出直接得到 $P_{\text{偶}}$，同时通过反相器得到 $P_{\text{奇}}$。
 - 奇偶校验的编码电路
 - 例如：
 - 字符“A”的ASCII码为41H，奇校验码为C1H，偶校验码为41H。
@@ -487,8 +614,14 @@ locator_type: slide
 ## 奇偶校验码
 
 - <number>
-![image](assets/computer-organization-026/image-021.png)
-![image](assets/computer-organization-026/image-022.png)
+奇偶校验检查电路：第一级4个异或门的输入为 $(P_{\text{奇}}/P_{\text{偶}},B_6)$、$(B_5,B_4)$、$(B_3,B_2)$、$(B_1,B_0)$。第二级将前两个输出异或、后两个输出异或；第三级将两输出异或，并直接输出 $E_{\text{偶}}$，经反相器输出 $E_{\text{奇}}$。
+
+
+$$E_{\text{奇}}=\overline{B_6\oplus B_5\oplus B_4\oplus B_3\oplus B_2\oplus B_1\oplus B_0\oplus P_{\text{奇}}}$$
+
+$$E_{\text{偶}}=B_6\oplus B_5\oplus B_4\oplus B_3\oplus B_2\oplus B_1\oplus B_0\oplus P_{\text{偶}}$$
+
+
 - 奇偶校验码的表达式：
 - 奇偶校验的译码电路
 
@@ -646,7 +779,15 @@ locator_type: slide
 ## 一、随机读写存储器RAM
 
 - <number>
-![image](assets/computer-organization-026/image-027.png)
+
+
+随机读写存储器：$2^n\times m$ 位，含 $2^n$ 个字，每字 $m$ 位。
+
+- 存储器地址寄存器（MAR）：$n$位，向存储器传送地址，用来寻址 $2^n$ 个字。
+- 存储器数据寄存器（MDR）：$m$位，与存储器双向传送每个 $m$ 位的字。
+- 存储器另有片选、读、写三个控制输入。
+
+
 
 <!-- slide: 52 -->
 
@@ -684,7 +825,11 @@ locator_type: slide
 - <number>
 - “1” 状态：T1截止，T2导通
 - “0”状态： T2截止，T1导通
-![image](assets/computer-organization-026/image-028.png)
+![必要图示](../_visuals/1d6b2f042c2b88f771aea201d6aad386d7eb8bb60b02c85b603bfcb063477889.png)
+
+静态RAM单元电路：X地址译码线控制两侧选通晶体管 $T_5,T_6$；交叉耦合的晶体管 $T_1,T_2,T_3,T_4$ 构成内部存储节点A、B，接 $V_{cc}$ 与地。数据线为 $D$ 和 $\overline D$，由下方Y地址译码线控制 $T_7,T_8$，接至I/O与反相I/O。红色虚线框标出存储单元。
+
+
 - 六管MOS静态存储器结构
 
 <!-- slide: 55 -->
@@ -708,7 +853,11 @@ locator_type: slide
 - “0”状态：电容C上无电荷
 - 再生：读出后信息可能被破坏，需要重写。
 - 刷新：经过一段时间后，信息可能丢失，需要重写。
-![image](assets/computer-organization-026/image-029.png)
+![必要图示](../_visuals/74c92c5addc9ca6ed3580ae6f9116c104a85bc09803e11fcf61e6f5fe7f40545.png)
+
+动态RAM存储单元：一根字线控制晶体管T，T在数据线与存储电容C之间；C另一端接地，数据线同时具有到地的电容 $C_d$。
+
+
 - 单管MOS动态存储器结构
 
 <!-- slide: 57 -->
@@ -766,14 +915,34 @@ locator_type: slide
 
 <!-- slide: 61 -->
 
-![image](assets/computer-organization-026/image-030.png)
+![必要图示](../_visuals/eb4ba8ea3783dae9676839a4aab9835a5cbc94fc232ad6b1dca2eacf75db6609.png)
+
+图3.12 快速页模式读操作的时序图。
+
+- 信号依次为 $\overline{RAS}$、$\overline{CAS}$、$R/\overline W$、地址、数据输出 $D_{\text{OUT}}$。
+- $\overline{RAS}$ 先下降并在整页读周期内维持低电平，地址输入先为行地址。
+- $\overline{CAS}$ 随不同列地址1、2、3、…、n分别产生低电平脉冲。
+- $R/\overline W$ 按读周期保持读状态，对应列地址读取后 $D_{\text{OUT}}$ 出现有效数据。
+
+
 
 <!-- slide: 62 -->
 
 ## 比较：DRAM的读/写过程
 
 - <number>
-![image](assets/computer-organization-026/image-031.png)
+![必要图示](../_visuals/019181843ed9adf45b3319b0301034a16093b8373db643db376d746a9ac9e6ff.png)
+
+DRAM读周期与写周期的时序图：
+
+- $\overline{RAS}$：在下降沿读行地址。
+- $\overline{CAS}$：在下降沿读列地址。
+- 地址线先后输入行地址、列地址。读周期及写周期各输入一组行、列地址。
+- $R/\overline W$ 在读周期为高电平，写周期为低电平。
+- 数据输出 $D_{\text{OUT}}$：读周期中列地址有效之后出现有效数据。
+- 数据输入 $D_{\text{IN}}$：写周期中列地址有效后出现有效数据。
+
+
 
 <!-- slide: 63 -->
 
@@ -784,7 +953,11 @@ locator_type: slide
 
 <!-- slide: 64 -->
 
-![image](assets/computer-organization-026/image-032.png)
+![必要图示](../_visuals/6df5fb33b23382255e34ad1900f34855e8c1328f87159813c75e33786492e202.png)
+
+图3.13 1M×4位CDRAM芯片结构框图。地址A0～A10连接列地址锁存器、11位比较器、最后读出行地址锁存器、行地址锁存器；列选通CAS输入列地址锁存器，输出列地址CA0～CA8至列译码；缓存为512×4位SRAM cache（最后读出行）；行选通RAS、刷新Ref连接行地址和刷新控制，行地址RA0～RA10送行译码器及2048×512×4位DRAM阵列。读出放大和列写选择连接DRAM阵列和SRAM cache；I/O控制和数据锁存器接受片选中、读命令、写命令，外部数据线D0～D3。
+
+
 
 <!-- slide: 65 -->
 
@@ -841,7 +1014,19 @@ locator_type: slide
 ## 顺序编址
 
 - <number>
-![image](assets/computer-organization-026/image-033.png)
+
+
+### 顺序方式
+4个存储体M0、M1、M2、M3，每体有n个连续地址：
+|存储体|首地址|下一地址|末地址|
+|---|---:|---:|---:|
+|M0|0|1|n−1|
+|M1|n|n+1|2n−1|
+|M2|2n|2n+1|3n−1|
+|M3|3n|3n+1|4n−1|
+存储地址分为高位体号、低位体内地址；体号经地址译码选中存储体，体内地址提供给各存储体对应位置。
+
+
 
 <!-- slide: 70 -->
 
@@ -850,7 +1035,7 @@ locator_type: slide
 - A15A14 经译码产生选板信号。
 - 特点：只需要一套电路         （AR，DR和读/写控制）
 - 带宽仅为       ，T－存储周期
-![image](assets/computer-organization-026/image-034.png)
+$\frac{1}{T}$
 - 0
 - 1
 - 2
@@ -890,7 +1075,19 @@ locator_type: slide
 ## 交叉编址
 
 - <number>
-![image](assets/computer-organization-026/image-035.png)
+
+
+### 交叉方式
+4个存储体M0、M1、M2、M3，其地址按低位交叉分配：
+|存储体|首地址|下一地址|末地址|
+|---|---:|---:|---:|
+|M0|0|4|4n−4|
+|M1|1|5|4n−3|
+|M2|2|6|4n−2|
+|M3|3|7|4n−1|
+存储地址分为高位体内地址、低位体号；体号经地址译码选中存储体，体内地址提供给各存储体对应位置。
+
+
 
 <!-- slide: 72 -->
 
@@ -953,7 +1150,18 @@ locator_type: slide
 <!-- slide: 73 -->
 
 - <number>
-![image](assets/computer-organization-026/image-036.png)
+
+
+存储器地址共n位，高n−2位为体内地址，连接4个存储体地址寄存器MAR0、MAR1、MAR2、MAR3；低2位经译码器分别选择对应存储体。
+|存储体|MAR|地址范围（步长4）|MDR|
+|---|---|---|---|
+|0|MAR0|0,4,…,$2^n-4$|MDR0|
+|1|MAR1|1,5,…,$2^n-3$|MDR1|
+|2|MAR2|2,6,…,$2^n-2$|MDR2|
+|3|MAR3|3,7,…,$2^n-1$|MDR3|
+4个数据寄存器MDR0～MDR3连接同一双向数据总线。
+
+
 - ①由“存控”部件将CPU或IOP送来的访内地址送到相应模块的地址寄存器MARj 。
 - ②启动存储器模块进行读/写。
 - 工作过程：
@@ -969,7 +1177,12 @@ locator_type: slide
 <!-- slide: 75 -->
 
 - <number>
-![image](assets/computer-organization-026/image-037.png)
+
+
+### 四个存储体交叉访问的时间关系
+横轴时间。启动存储体0、1、2、3的有效低脉冲在单体访存周期内依次错开，4个体启动时刻相差约1/4个单体访存周期；下一单体访存周期按相同顺序启动存储体0、1、2、3。因而单体内部仍有各自完整存取周期，多个存储体的访问在时间上交叉重叠。
+
+
 
 <!-- slide: 76 -->
 
@@ -1001,13 +1214,13 @@ locator_type: slide
 
 ## Cache的原理图
 
-![image](assets/computer-organization-026/image-038.png)
+Cache存储体逻辑结构：CPU地址总线分别连相联存储器与主存；硬件逻辑电路控制相联存储器；相联存储器连接主存并向Cache存储体发出选择信号。Cache存储体与主存双向传送数据；CPU、Cache存储体、主存连接数据总线。
 - 相联存储器：
 - cache控制逻辑依据地址判断此字当前是否在 cache中：按内容指定方式 进行寻址。
 
 <!-- slide: 79 -->
 
-![image](assets/computer-organization-026/image-039.png)
+CPU与Cache之间进行字传送；Cache与主存之间进行块传送；CPU和主存之间另外具有直接访问的数据通路。
 - Cache、主存与CPU的关系
 - 一个块由若干定长字组成的。
 - 当CPU读取主存中一个字时，便发出此字的内存地址到cache和主存。此时cache控制逻辑依据地址判断此字当前是否在 cache中：若是，此字立即传送给CPU；若非，则用主存读周期把此字从主存读出送到CPU，与此同时，把含有这个字的整个数据块从主存读出送到cache中。由始终管理cache使用情况的硬件逻辑电路来实现替换算法。
@@ -1015,25 +1228,57 @@ locator_type: slide
 
 <!-- slide: 80 -->
 
-![image](assets/computer-organization-026/image-040.png)
+
+
+### 3.7.1 虚拟存储器的基本概念
+1、虚拟存储器
+指一个容量非常大的存储器的逻辑模型，借助于磁盘等辅存来扩大主存容量，是指“主存—外存”这一存储层次。
+例：奔腾PC的虚地址模式。段或段页模式，进程可以拥有$2^{14+32}=64\mathrm{TB}$空间，但实际主存容量远小于64TB。
+可见：虚存空间大于实存空间是虚拟存储器的基本特征；虚存空间是由辅存支持的。
+
+
 
 <!-- slide: 81 -->
 
-![image](assets/computer-organization-026/image-041.png)
+
+
+### 第5题
+请用图示说明三级存储体系分别由哪些部分组成，并比较Cache—主存和主存—辅存这两个存储层次的相同点和不同点。
+【解】如图3.7所示，三级存储体系由Cache存储器、主存和辅存构成。在Cache和主存之间、主存和辅存之间分别有辅助硬件和辅助软硬件负责信息的调度，以便各级存储器能够组成有机的三级存储体系。Cache和主存构成了系统的内存，而主存和辅存依靠辅助软硬件的支持构成了虚拟存储器。
+
+
 
 <!-- slide: 82 -->
 
-![image](assets/computer-organization-026/image-042.png)
+
+
+在三级存储体系中，Cache—主存和主存—辅存这两个存储层次的相同点包括：
+①出发点相同：二者都是为了提高存储系统的性能价格比而构造的层次性存储体系，都力图使存储系统的性能接近高速存储器，而价格接近低速存储器。
+②原理相同：都是利用了程序运行时的局部性原理，把最近常用的信息块从相对慢速而大容量的存储器调入相对高速而小容量的存储器。
+图示结构：CPU—Cache—主存—辅存；CPU还可直接访问主存。辅助硬件管理Cache与主存间调度；辅助硬、软件管理主存与辅存间调度。
+
+
 - 重点！
 
 <!-- slide: 83 -->
 
-![image](assets/computer-organization-026/image-043.png)
+
+
+Cache—主存和主存—辅存这两个存储层次的不同点包括：
+①目的不同：Cache主要解决主存与CPU的速度差异问题；而虚存就性能价格比的提高而言主要是解决存储容量的问题（另外还包括存储管理、主存分配和存储保护等方面）。
+②数据通路不同：CPU与Cache和主存之间均有直接访问通路，Cache不命中时可直接访问主存；而虚存的辅存与CPU之间不存在直接的数据通路，当主存不命中时只能通过调页解决，CPU最终还是要访问主存。
+
+
 - 重点！
 
 <!-- slide: 84 -->
 
-![image](assets/computer-organization-026/image-044.png)
+
+
+③透明性不同：Cache的管理完全由硬件完成，对系统程序和应用程序均透明，而虚存管理由软件（操作系统）和硬件共同完成，对系统程序不透明，对应用程序透明（段式和段页式管理对应用程序“半透明”）。
+④未命中时的损失不同：由于主存的存取时间是Cache的存取时间的5～10倍，而辅存的存取时间通常是主存的存取时间的上千倍，故虚存未命中时系统的性能损失要远大于Cache未命中时的损失。
+
+
 
 <!-- slide: 85 -->
 
@@ -1050,7 +1295,7 @@ locator_type: slide
 
 <!-- slide: 86 -->
 
-![image](assets/computer-organization-026/image-045.png)
+图3.38 全相联映射的Cache组织。Cache有8行L0～L7，行首是8位标记；内存有256块B0～B255。任一内存块都可以映射到任一Cache行，图中B0和B255向各Cache行分别画出箭头。
 - 1.全相联映射方式
 - 主存中一个块的地址与块的内容一起存于cache的行中，其中块地址存于cache行的标记部分中。
 
@@ -1082,16 +1327,21 @@ locator_type: slide
 <!-- slide: 89 -->
 
 - <number>
-![image](assets/computer-organization-026/image-046.png)
+
+
+全相联映射与查找。主存有$2^m$个字块（0,1,…,$2^c-1$,$2^c$,$2^c+1$,…,$2^{c+1}-1$,…,$2^m-1$），Cache有$2^c$行（0,1,…,$2^c-1$），任意主存字块可映射任意Cache行。主存地址由m位标记和b位块内地址组成；每个Cache行由标记和数据行组成。
+访问时将请求标记和Cache各标记并行比较，标记相等且有效位为Y则命中；比较不等或有效位为N则不命中。
+
+
 
 <!-- slide: 90 -->
 
-![image](assets/computer-organization-026/image-047.png)
+(b) 全相联Cache的检索过程：内存地址由s位块号和w位字地址组成（共s+w位）；Cache包含行L0、Li、L(m−1)等，每行包含s位标记及数据字。请求块号与各行标记并行输入比较器，命中时用w位字地址选择命中行的字；未命中时通过原地址访问主存B0～Bj等的相应块及字，并将数据读入Cache。图例红色=命中，绿色=未命中。
 - 非常重点！
 
 <!-- slide: 91 -->
 
-![image](assets/computer-organization-026/image-048.png)
+（2）直接映射方式。图3.38 直接映射的Cache组织；(a) 直接映射示意图。Cache有8行L0～L7，标记5位；主存有256块B0～B255。主存块号对8取模确定Cache行：B0、B8、B16、…、B248映射L0；B7、B15、B23、…、B255映射L7，其余类推。
 - 主存块号8位     cache行号3位
 - 00010111         111
 
@@ -1108,9 +1358,9 @@ locator_type: slide
 
 <!-- slide: 93 -->
 
-![image](assets/computer-organization-026/image-051.png)
+直接映射组织与检索：主存块号m位由t位标记和c位字块地址组成，另有b位块内地址。主存共有$2^m$块，每组连续$2^c$块，因此分为$2^{m-c}$大组（0…$2^{m-c}-1$）；Cache共$2^c$行（0…$2^c-1$）。每个大组内的第j块都映射到Cache第j行。Cache每行存标记及数据行。访问时，c位字块地址选取唯一Cache行，将其标记与请求标记比较；相等且有效=Y则命中；标记不等或有效=N均未命中。
 - 直接映射( Direct  Mapping )
-![image](assets/computer-organization-026/image-052.jpg)
+主存块号8位：00010111；Cache行号3位：111（取主存块号低3位）。
 
 <!-- slide: 94 -->
 
@@ -1129,7 +1379,7 @@ locator_type: slide
 
 <!-- slide: 95 -->
 
-![image](assets/computer-organization-026/image-053.png)
+(b) 直接映射Cache的检索过程：内存地址共s+w位，分为(s−r)位tag、r位行号、w位字地址。行号唯一选择Cache行Li（Cache行L0…L(m−1)）；地址的tag与选中行标记输入比较器，命中时通过w位字地址选择对应字；未命中时使用原s位主存块地址与w位字地址访问主存相应块Bj。红色标识命中，绿色标识未命中。
 - 非常重点！
 
 <!-- slide: 96 -->
@@ -1247,11 +1497,18 @@ locator_type: slide
 
 <!-- slide: 100 -->
 
-![image](assets/computer-organization-026/image-055.jpg)
+
+
+【例】主存共256块（地址8位），cache共4组（地址2位），主存的第24块应放在cache的第几组？
+解：主存的第24块即B23。23/4=5……3，放在cache的3组。
+即(23)₁₀=(00010111)₂。
+主存块号8位：00010111；cache组号2位：11。
+
+
 
 <!-- slide: 101 -->
 
-![image](assets/computer-organization-026/image-056.png)
+(b) 组相联Cache的检索过程：内存地址共s+w位，其中(s−d)位tag、d位组号、w位字地址；组号选择Cache的组Gi（G0…G(u−1)），各组包含行L0…L(v−1)，每行带标记。请求tag与组内各行的标记并行比较；命中时使用w位字地址选择命中行相应字；未命中依据s位主存块号和w位字地址访问主存相应块Bj。红色标识命中，绿色标识未命中。
 - 非常重点！
 
 <!-- slide: 102 -->
@@ -1278,7 +1535,16 @@ locator_type: slide
 
 <!-- slide: 104 -->
 
-![image](assets/computer-organization-026/image-057.png)
+![必要图示](../_visuals/68c94feb8b336376995f279476c12ef5ed153514997694d7fcf9477e35085ccc.png)
+
+例如：用256K×8位芯片组成1MB的RAM。
+- 1MB容量需20位地址码（A19～A0）。
+- 256KB芯片需18位片内地址码（A17～A0）。
+- 用高二位地址A19A18经2:4译码器（74139）选择芯片读/写。
+- 每片8条I/O线分别接D7～D0。
+图3.26 字扩展法组成1M RAM：四片256K×8位芯片编号1～4，A0～A17共同接每片地址输入，高位A19、A18接2:4译码器，输出0～3分别选通四片芯片；低有效WE共同连接各芯片写控制；D0～D7形成共用双向数据总线。
+
+
 - 2、字存储容量扩展
 
 <!-- slide: 105 -->
@@ -1307,11 +1573,35 @@ locator_type: slide
 
 <!-- slide: 106 -->
 
-![image](assets/computer-organization-026/image-058.png)
+
+
+### 3.4.3 主存的设计实例
+【例3.1】CPU的地址总线16根（A15～A0，A0为低位），双向数据总线8根（D7～D0），控制总线中与主存有关的信号有$\overline{MREQ}$（允许访存，低电平有效），$R/\overline W$（高电平为读命令，低电平为写命令）。
+主存地址空间分配如下：0000H—3FFFH为系统程序区，由只读存储芯片组成；4000H—4FFFH为系统程序工作区，由SRAM组成；6000H—9FFFH为用户程序区，也由SRAM组成。按字节编址。现有如下存储器芯片：
+- EPROM：8K×8位（控制端仅有$\overline{CS}$）
+- SRAM：16K×1位，2K×8位，4K×8位，8K×8位。
+
+
 
 <!-- slide: 107 -->
 
-![image](assets/computer-organization-026/image-059.png)
+
+
+请从上述芯片中选择适当芯片设计该计算机主存储器，画出主存储器逻辑框图，注意画出选片逻辑（可选用门电路及3:8译码器74LS138）与CPU的连接，说明选哪些存储器芯片及选多少片。
+
+解：主存地址空间分布：
+
+| 地址范围 | 内容 |
+|---|---|
+| 0000H～3FFFH | 16KB（EPROM） |
+| 4000H～4FFFH | 4KB（SRAM） |
+| 5000H～5FFFH | 4KB（空） |
+| 6000H～9FFFH | 16KB（SRAM） |
+| A000H～FFFFH | 24KB（空） |
+
+主存与CPU连接图见对应电路示意。
+
+
 - 重点！
 
 <!-- slide: 108 -->
@@ -1330,7 +1620,11 @@ locator_type: slide
 
 <!-- slide: 109 -->
 
-![image](assets/computer-organization-026/image-060.png)
+![image](../_visuals/7589494c77a78026562c7a109f8ec2b4203901d8186f7e7304b466cb737533a8.png)
+
+图3.27 主存储器组成与CPU连接图。CPU的D0～D7数据线连接两个8KB EPROM、两个8KB SRAM及一个4KB SRAM；低位地址A0～A12（4KB芯片用A0～A11）并联连接芯片地址端，SRAM连接读写控制线 $R/\overline W$。高位地址A13～A15及 $\overline{MREQ}$ 连接74LS138及其使能端，译码输出Y0～Y7和附加门电路构成各芯片的片选信号 $\overline{CS}$，4KB SRAM用附加逻辑实现半个8KB地址区间。原图精确电路连接保留。
+
+
 
 <!-- slide: 110 -->
 
@@ -1345,18 +1639,18 @@ locator_type: slide
 
 - 设                表示主存慢于cache的倍率,  e表示访问效率，
 - ta 表示平均访问周期,    则有:
-![image](assets/computer-organization-026/image-063.png)
+$$e=\frac{t_c}{t_a}=\frac{t_c}{ht_c+(1-h)T_m}=\frac1{h+(1-h)r}=\frac1{r+(1-r)h}$$
 - 式中                     ( r=5~10为宜)
-![image](assets/computer-organization-026/image-064.png)
+$$r=\frac{t_m}{t_c}$$
 - 为提高访问效率，命中率h越接近1越好，r值以5—10为宜，不宜太大。命中率h与程序的行为、cache的容量、组织方式、块的大小有关。
-![image](assets/computer-organization-026/image-065.png)
+$$r=\frac{t_m}{t_c}$$
 - Cache/主存系统的访问效率e:
 
 <!-- slide: 112 -->
 
 - 【例5】CPU执行一段程序时，cache完成存取的次数为1900次，主存完成存取的次数为100次，已知cache存取周期为50ns，主存存取周期为250ns，求cache/主存系统的效率和平均访问时间。
 - 【解】
-![image](assets/computer-organization-026/image-066.png)
+$$h=\frac{N_C}{N_C+N_M}=\frac{1900}{1900+100}=0.95$$
 - 平均周期ta
 - 访问效率e
 - 命中率h
@@ -1366,15 +1660,51 @@ locator_type: slide
 <!-- slide: 113 -->
 
 - 虚实地址的变换过程（页式）
-![image](assets/computer-organization-026/image-070.png)
+
+
+图11.10 程序的页表。
+
+(a) 页表字段：控制位（装入位、修改位、替换位、其它）和实页号。
+
+| 虚页 | 实页号 |
+|---|---:|
+| 0虚页 | 1 |
+| 1虚页 | 3 |
+| 2虚页 | 8 |
+| 3虚页 | 4 |
+
+(b) 虚页与实页关系：程序A的虚存空间中0页、1页、2页、3页分别对应主存空间1页、3页、8页、4页；主存中的实页不必连续分布。
+
+
 
 <!-- slide: 114 -->
 
-![image](assets/computer-organization-026/image-071.png)
+
+
+(2) 页表：由若干页表项组成。表项：实页号、装入位、……。
+
+图3.41 页式管理：
+
+- 页表基址寄存器存放页表首地址 $A$。
+- 页表中各虚页号对应实页号和装入位，例如虚页0的装入位为0，虚页 $X$ 对应实页 $K$，装入位1。
+- 虚存地址由虚页号 $X$ 与页内地址组成。通过 $A+X\Delta$ 查表获取实页号 $K$。
+- 实存地址由实页号 $K$ 与原页内地址组成，用于访问主存MS（页号0、1、…、n−2、n−1）。
+
+
 
 <!-- slide: 115 -->
 
-![image](assets/computer-organization-026/image-072.png)
+
+
+## 3.7.3 虚拟存储器的工作过程
+
+1、使用快表加快虚、实地址变换。
+
+(1) 工作原理：用高速小容量的相联存储器存放最“活跃页”的地址，加快查表过程。
+
+图3.43 快表地址转换：虚存地址由虚页号和页内地址组成；虚页号通过相联比较在快表（相联比较器，表项为虚存页号、实存页号）中匹配，取得实页号。实页号与原页内地址拼接得到实存地址。
+
+
 
 <!-- slide: 116 -->
 
@@ -1386,11 +1716,25 @@ locator_type: slide
 
 ## 转换后援缓冲器(TLB)/快表
 
-![image](assets/computer-organization-026/image-073.jpg)
+虚拟地址由逻辑页号、页内行地址组成。逻辑页号用于按内容进行相联比较（TLB，相联存储器，表项为逻辑页号和物理页号）；同时可以按地址访问主存中的慢表（表项为物理页号、有效位）。TLB命中时从TLB获得物理页号；TLB未命中时用慢表求得物理页号；取得的物理页号与原页内行地址拼接形成实存地址。
 
 <!-- slide: 118 -->
 
-![image](assets/computer-organization-026/image-074.png)
+![image](../_visuals/9b55dc86957ac9d76ad1fc7dcd4a06f14e56f755d918d146f239feb5e73a2dfa.png)
+
+图3.44 页式虚拟存储器工作示意图。
+
+虚地址：用户名、虚存页号、页内地址。
+
+① 快表命中（红色）：从快表直接取得实存页地址，与页内地址组成实地址访问主存。
+
+② 快表不命中时访问内页表；内页表命中（绿色）：从内页表取得实存页地址，并更新快表。
+
+③ 内页表不命中（黄色）：查询外页表求得辅存地址；帧页表判断主存是否已满，未满时取得空闲主存实地址，已满时经替换算法确定主存实地址。
+
+④ 通过I/O通道在辅存与主存之间装入页或替换页，然后访问主存。
+
+
 - 重点！
 
 <!-- slide: 119 -->

@@ -39,7 +39,17 @@ CVRP（Capacitated Vehicle Routing Problem）是经典车辆路
 
 参数与符号说明：
 
-![image](assets/intelligent-algorithms-002/image-001.png)
+
+
+|符号|含义|
+|---|---|
+|$V=\{0\}\cup C$|所有节点集合（0=仓库，C=客户节点）|
+|$K$|车队总车辆数（已知或未知）|
+|$d_{ij}$|节点 $i\to j$ 的距离|
+|$q_i$|客户i的需求量（仓库 $q_0=0$）|
+|$Q$|每辆车的容量限制（假设车辆均相同）|
+
+
 
 <!-- page: 4 -->
 
@@ -55,9 +65,29 @@ CVRP（Capacitated Vehicle Routing Problem）是经典车辆路
 
 约束条件：
 
-![image](assets/intelligent-algorithms-002/image-002.png)
 
-![image](assets/intelligent-algorithms-002/image-003.png)
+
+|约束类型|数学公式|
+|---|---|
+|每辆车容量限制|$\sum_{i\in V}\sum_{j\in C}q_jx_{ij}^k\le Q\quad(\forall k)$|
+|客户唯一服务|$\sum_{k=1}^{K}\sum_{i\in V}x_{ij}^k=1\quad(\forall j\in C)$|
+|车辆起点约束|$\sum_{j\in C}x_{0j}^k=1\quad(\forall k)$|
+|车辆终点约束|$\sum_{i\in C}x_{i0}^k=1\quad(\forall k)$|
+|流量平衡|$\sum_{i\in V}x_{ih}^k=\sum_{j\in V}x_{hj}^k\quad(\forall h\in C,\forall k)$|
+
+
+
+
+
+|直白解释|
+|---|
+|每辆车装载的货物不超过容量上限|
+|每个客户仅被一辆车访问一次|
+|每辆车必须从仓库出发|
+|每辆车必须返回仓库|
+|车辆到达客户后需离开，不能停留|
+
+
 
 <!-- page: 6 -->
 
@@ -66,9 +96,17 @@ CVRPLIB
 CVRPLIB - All Instances
 测试Set A (Augerat, 1995)，共27个实例，问题规模32~80
 
-![image](assets/intelligent-algorithms-002/image-004.png)
+![image](../_visuals/824990aa27072a24996be3ac28354606880a36c796f4a7a920b818a621942838.png)
 
-![image](assets/intelligent-algorithms-002/image-005.png)
+A-n32-k5 (n=31, Q=100)。横纵坐标均为0–100；蓝点为depot（仓库），红点为customers（31个客户），仓库位于约(82,76)。
+
+
+
+![image](../_visuals/2611826bff03e774b2c6aab5cc769db92e7cbf916009086822b29d7ac4aa9e91.png)
+
+A-n32-k5 (n=31, Q=100)。Route 1蓝色、Route 2红色、Route 3橙色、Route 4绿色、Route 5紫色。各路线服务不同客户，起止于同一仓库（约82,76），虚线表示和仓库相连的路段。绿色服务左部、紫色服务下方，蓝色和红色主要服务右部，橙色服务中心附近。
+
+
 
 <!-- page: 7 -->
 

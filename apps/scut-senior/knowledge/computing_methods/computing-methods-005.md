@@ -230,7 +230,11 @@ n 把插值区间分为若干段，然后在每个分段上使用低次插
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-001.png)
+![image](../_visuals/ca67ca02925da7c43fb2e438d31dcb9a3809d5d7abbcb73c5ff2e7db6b38b6d9.png)
+
+三条插值/逼近曲线在区间[-1,1]的对照。红曲线呈关于0对称的峰形，峰值约1；蓝曲线较平缓，中心峰约0.57，在两端附近略低于0；绿色曲线中心峰约0.86，在接近端点处明显振荡产生约−0.25的负值。三曲线在两端取值接近0.04。
+
+
 
 <!-- page: 9 -->
 
@@ -679,9 +683,31 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-002.jpeg)
 
-![image](assets/computing-methods-005/image-003.jpeg)
+
+1. (1) 123.45：有效数字位数5；误差限 $0.01\times\frac12=0.005$；相对误差限 $0.005/123.45\approx4.05\times10^{-5}$。
+
+(2) 0.83500：有效数字位数5；误差限 $0.00001\times\frac12=5\times10^{-6}$；相对误差限 $5\times10^{-6}/0.83500\approx5.99\times10^{-6}$。
+
+(3) 0.015：有效数字位数2；误差限 $0.001\times\frac12=0.0005$；相对误差限 $0.0005/0.015\approx3.33\times10^{-2}$。
+
+(4) 10.008：有效数字位数5；误差限 $0.001\times\frac12=0.0005$；相对误差限 $0.0005/10.008\approx5.00\times10^{-5}$。
+
+
+
+
+
+1. 解：本题均为四舍五入原则所得到的近似值。
+
+(1) 123.45有有效数字5位。误差限 $\varepsilon^*=\frac12\times10^{-2}$；相对误差限 $\varepsilon_r^*=\varepsilon^*/x^*\le\frac1{2\times1}10^{-4}=\frac12\times10^{-4}$。
+
+(2) 0.83500有效数字5位。误差限 $\varepsilon^*=\frac12\times10^{-5}$；相对误差限 $\varepsilon_r^*=\varepsilon^*/x^*\le\frac1{2\times8}10^{-4}=\frac1{16}\times10^{-4}$。
+
+(3) 0.015有效数字2位。误差限 $\varepsilon^*=\frac12\times10^{-3}$；相对误差限 $\varepsilon_r^*=\varepsilon^*/x^*\le\frac1{2\times1}10^{-1}=\frac12\times10^{-1}$。
+
+(4) 10.008有效数字5位。误差限 $\varepsilon^*=\frac12\times10^{-3}$；相对误差限 $\varepsilon_r^*\le\frac1{2\times1}10^{-4}=\frac12\times10^{-4}$。
+
+
 
 <!-- page: 24 -->
 
@@ -691,9 +717,43 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-004.jpeg)
 
-![image](assets/computing-methods-005/image-005.png)
+
+5. 原图结果：
+
+$$
+\begin{aligned}
+\varepsilon(x^*+y^*)&=5.5\times10^{-4},\quad \varepsilon_r(x^*+y^*)=4.37\times10^{-4}\\
+\varepsilon(x^*-y^*)&=5.5\times10^{-4},\quad \varepsilon_r(x^*-y^*)=7.32\times10^{-4}\\
+\varepsilon(x^*y^*)&=5.1505\times10^{-4},\quad \varepsilon_r(x^*y^*)=2.03\times10^{-3}\\
+\varepsilon(x^*/y^*)&=8.07\times10^{-3},\quad \varepsilon_r(x^*/y^*)=2.03\times10^{-3}
+\end{aligned}
+$$
+
+
+
+
+
+$$\varepsilon(x^*)=\frac12\times10^{-4}=0.5\times10^{-4},\quad\varepsilon(y^*)=\frac12\times10^{-3}=0.5\times10^{-3}$$
+
+$$\varepsilon_r(x^*)=\frac{\varepsilon(x^*)}{x^*}=4.976\times10^{-5},\qquad\varepsilon_r(y^*)=\frac{\varepsilon(y^*)}{y^*}=1.976\times10^{-3}$$
+
+$$
+\begin{aligned}
+\varepsilon(x^*+y^*)&=\varepsilon(x^*)+\varepsilon(y^*)=0.55\times10^{-3}\\
+\varepsilon_r(x^*+y^*)&=\frac{\varepsilon_r(x^*)+\varepsilon_r(y^*)}{|x^*+y^*|}=1.61\times10^{-3}\\
+\varepsilon(x^*-y^*)&=\varepsilon(x^*)+\varepsilon(y^*)=0.55\times10^{-3}\\
+\varepsilon_r(x^*-y^*)&=\frac{\varepsilon_r(x^*)+\varepsilon_r(y^*)}{|x^*-y^*|}=2.7\times10^{-3}\\
+\varepsilon(x^*y^*)&=|y^*|\varepsilon(x^*)+|x^*|\varepsilon(y^*)=5.1505\times10^{-4}\\
+\varepsilon_r(x^*y^*)&=\varepsilon_r(x^*)+\varepsilon_r(y^*)=2.02575\times10^{-3}\\
+\varepsilon(x^*/y^*)&=\frac{\varepsilon(x^*y^*)}{(y^*)^2}=80.465\\
+\varepsilon_r(x^*/y^*)&=\varepsilon_r(x^*)+\varepsilon_r(y^*)=2.02575\times10^{-3}
+\end{aligned}
+$$
+
+（按原图手写结果转写，部分计算值及公式可能有误。）
+
+
 
 <!-- page: 25 -->
 
@@ -703,7 +763,19 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-006.jpeg)
+
+
+二元泰勒展开：
+
+$$f(x,y)\approx f(x^*,y^*)+f_x(x^*,y^*)(x-x^*)+f_y(x^*,y^*)(y-y^*)$$
+
+$$f(x,y)-f(x^*,y^*)\doteq f_x(x^*,y^*)(x-x^*)+f_y(x^*,y^*)(y-y^*)$$
+
+$$\varepsilon(f(x^*,y^*))\le |f_x(x^*,y^*)|\varepsilon(x^*)+|f_y(x^*,y^*)|\varepsilon(y^*)$$
+
+$$\varepsilon_r(f(x^*,y^*))\le\frac{|f_x(x^*,y^*)|\varepsilon(x^*)}{|f(x^*,y^*)|}+\frac{|f_y(x^*,y^*)|\varepsilon(y^*)}{|f(x^*,y^*)|}$$
+
+
 
 <!-- page: 26 -->
 
@@ -713,7 +785,44 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-007.jpeg)
+
+
+No.2，$y=a+bx^2$。
+
+| x | 19 | 25 | 31 | 38 | 44 |
+|---|---:|---:|---:|---:|---:|
+| y | 19 | 32.3 | 49 | 73.3 | 97.8 |
+
+$$\delta^2=\sum_i(a+bx_i^2-y_i)^2$$
+
+$$\frac{\partial\delta^2}{\partial a}=\sum_i2(a+bx_i^2-y_i)=0,\quad \frac{\partial\delta^2}{\partial b}=\sum_i2(a+bx_i^2-y_i)x_i^2=0$$
+
+$$
+\Rightarrow
+\begin{cases}
+(\sum_i1)a+(\sum_i x_i^2)b=\sum_i y_i\\
+(\sum_i x_i^2)a+(\sum_i x_i^4)b=\sum_i y_ix_i^2
+\end{cases}
+\Rightarrow
+\begin{cases}
+5a+5327b=271.4\\
+5327a+7277699b=369321.5
+\end{cases}
+$$
+
+$$a=0.9726,\qquad b=0.0500$$
+
+Method 2：令 $X=x^2,\ Y=y$，模型化成 $Y=a+bX$。
+
+| X | 361 | 625 | 961 | 1444 | 1936 |
+|---|---:|---:|---:|---:|---:|
+| Y | 19 | 32.3 | 49 | 73.3 | 97.8 |
+
+$$\delta^2=\sum_i(a+bX_i-Y_i)^2,\quad \begin{cases}(\sum_i1)a+(\sum_i X_i)b=\sum_iY_i\\(\sum_i X_i)a+(\sum_i X_i^2)b=\sum_iX_iY_i\end{cases}$$
+
+仍得到上述方程组及结果。
+
+
 
 <!-- page: 27 -->
 
@@ -723,7 +832,32 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-008.jpeg)
+
+
+解：令 $x_1=\theta,x_2=\theta^2$，则拟合曲线可写成线性方程 $y=ax_1+bx_2$。
+
+| θ | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| x1=θ | 1 | 2 | 3 | 4 |
+| x2=θ² | 1 | 4 | 9 | 16 |
+| y | 0.8 | 1.5 | 1.8 | 2 |
+
+最小二乘法的正规方程组：
+
+$$
+\begin{cases}
+(\sum x_1^2)a+(\sum x_1x_2)b=\sum x_1y\\
+(\sum x_1x_2)a+(\sum x_2^2)b=\sum x_2y
+\end{cases}
+$$
+
+$$\sum x_1=10,\sum x_2=30,\sum x_1^2=30,\sum x_2^2=354,\sum x_1x_2=100,\sum x_1y=17.2,\sum x_2y=55$$
+
+$$\begin{cases}30a+100b=17.2\\100a+354b=55\end{cases}\quad\Rightarrow\quad a\approx0.95,\ b\approx-0.113$$
+
+所求方程 $y=0.95\theta-0.113\theta^2$。
+
+
 
 <!-- page: 28 -->
 
@@ -733,7 +867,19 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-009.jpeg)
+
+
+No.4，$y=a\theta+b\theta^2$。数据 $\theta_i=1,2,3,4$，$y_i=0.8,1.5,1.8,2$。
+
+$$\delta^2=\sum_i(a\theta_i+b\theta_i^2-y_i)^2$$
+
+$$\frac{\partial\delta^2}{\partial a}=\sum_i2(a\theta_i+b\theta_i^2-y_i)\theta_i=0,\quad\frac{\partial\delta^2}{\partial b}=\sum_i2(a\theta_i+b\theta_i^2-y_i)\theta_i^2=0$$
+
+$$\begin{cases}(\sum\theta_i^2)a+(\sum\theta_i^3)b=\sum \theta_iy_i\\(\sum\theta_i^3)a+(\sum\theta_i^4)b=\sum \theta_i^2y_i\end{cases}\Rightarrow\begin{cases}30a+100b=17.2\\100a+354b=55\end{cases}$$
+
+$$a=0.9497,\quad b=-0.1129$$
+
+
 
 <!-- page: 29 -->
 
@@ -743,9 +889,35 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-010.jpeg)
 
-![image](assets/computing-methods-005/image-011.jpeg)
+
+8. 因为 $p(0)=p'(0)=0$，故 $p(x)=x^2(ax^2+bx+c)$。
+
+$$p'(x)=2x(ax^2+bx+c)+x^2(2ax+b)=4ax^3+3bx^2+2cx$$
+
+又 $p'(1)=1$，故 $4a+3b+2c=1$；$p(1)=1$，故 $a+b+c=1$；$p(2)=1$，故 $4(4a+2b+c)=1$。
+
+联立解得 $a=1/4,b=-3/2,c=9/4$。
+
+$$p(x)=x^2\left(\frac14x^2-\frac32x+\frac94\right)$$
+
+
+
+
+
+8. 设 $p(x)=ax^4+bx^3+cx^2+dx+e$。
+
+$$p(0)=0=e,\quad p'(x)=4ax^3+3bx^2+2cx+d,\quad p'(0)=d=0$$
+
+所以 $p(x)=ax^4+bx^3+cx^2$。
+
+$$p(1)=a+b+c=1,\quad p'(1)=4a+3b+2c=1,\quad p(2)=16a+8b+4c=1$$
+
+$$a=\frac14,\ b=-\frac32,\ c=\frac94$$
+
+$$p(x)=\frac14x^4-\frac32x^3+\frac94x^2$$
+
+
 
 <!-- page: 30 -->
 
@@ -755,7 +927,30 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-012.jpeg)
+
+
+No.1
+
+$$\delta^2=(x_1+2x_2-1)^2+(x_1+x_2-0)^2+(x_1-x_2-1)^2$$
+
+$$
+\begin{aligned}
+\frac{\partial\delta^2}{\partial x_1}&=2(x_1+2x_2-1)+2(x_1+x_2)+2(x_1-x_2-1)=6x_1+4x_2-4=0\\
+\frac{\partial\delta^2}{\partial x_2}&=2(x_1+2x_2-1)\times2+2(x_1+x_2)+2(x_1-x_2-1)\times(-1)=4x_1+12x_2-2=0
+\end{aligned}
+$$
+
+$$\Rightarrow\begin{cases}3x_1+2x_2=2\\2x_1+6x_2=1\end{cases}\Rightarrow\begin{cases}x_1=5/7=0.7143\\x_2=-1/14=-0.0714\end{cases}$$
+
+Method 2：
+
+$$\begin{pmatrix}1&1&1\\2&1&-1\end{pmatrix}\begin{pmatrix}1&2\\1&1\\1&-1\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}1&1&1\\2&1&-1\end{pmatrix}\begin{pmatrix}1\\0\\1\end{pmatrix}$$
+
+$$\begin{pmatrix}3&2\\2&6\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}2\\1\end{pmatrix}$$
+
+$$\begin{pmatrix}x_1\\x_2\end{pmatrix}=\begin{pmatrix}3&2\\2&6\end{pmatrix}^{-1}\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}5/7\\-1/14\end{pmatrix}=\begin{pmatrix}0.7143\\-0.0714\end{pmatrix}$$
+
+
 
 <!-- page: 31 -->
 
@@ -765,9 +960,42 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-013.png)
 
-![image](assets/computing-methods-005/image-014.jpeg)
+
+9. 解：由题意得方程组
+
+$$\begin{cases}
+A_1+A_2=1\\
+A_1x_1+A_2x_2=1/2\\
+A_1x_1^2+A_2x_2^2=1/3\\
+A_1x_1^3+A_2x_2^3=1/4
+\end{cases}$$
+
+区间为[0,1]，两节点关于中点1/2对称。设 $x_1=\frac12-t,\ x_2=\frac12+t,\ A_1=A_2=1/2$。
+
+代入二次项条件：
+
+$$\frac12(\tfrac12-t)^2+\frac12(\tfrac12+t)^2=\frac13\Rightarrow\frac14+t^2=\frac13,\quad t=\frac1{2\sqrt3}$$
+
+于是 $x_1=\frac12-\frac1{2\sqrt3},x_2=\frac12+\frac1{2\sqrt3},A_1=A_2=\frac12$。
+
+二点Gauss求积公式为：
+
+$$\int_0^1f(x)\,dx\approx\frac12f\left(\frac12-\frac1{2\sqrt3}\right)+\frac12f\left(\frac12+\frac1{2\sqrt3}\right)$$
+
+
+
+
+
+9. $n=2,\rho(x)=1$。
+
+$$\begin{cases}\int_0^1(x-x_1)(x-x_2)\,dx=0\\\int_0^1x(x-x_1)(x-x_2)\,dx=0\end{cases}\Rightarrow\begin{cases}x_1+x_2=1\\x_1x_2=1/6\end{cases}$$
+
+$$x_1=\frac12(1-\frac{\sqrt3}3),\qquad x_2=\frac12(1+\frac{\sqrt3}3)$$
+
+$$A_1=\int_0^1\frac{x-x_2}{x_1-x_2}\,dx=\frac12,\qquad A_2=\int_0^1\frac{x-x_1}{x_2-x_1}\,dx=\frac12$$
+
+
 
 <!-- page: 32 -->
 
@@ -777,9 +1005,27 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-015.jpeg)
 
-![image](assets/computing-methods-005/image-016.jpeg)
+
+$$0.00005<2.00027-2<0.0005$$
+
+可知值有4位有效位数。
+
+
+
+
+
+精确值：
+
+$$\int_0^\pi\sin x\,dx=-\cos x\big|_0^\pi=2=0.2\times10^1,\quad p=1$$
+
+复化梯形求积误差：
+
+$$e=|2-1.9742|=0.0258<\frac12\times10^{-1}$$
+
+所以有2位有效数字。
+
+
 
 <!-- page: 33 -->
 
@@ -789,9 +1035,55 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-017.jpeg)
 
-![image](assets/computing-methods-005/image-018.png)
+
+③全主元高斯消去法：
+
+全矩阵绝对值最大元素为7（3×3）。交换第1、3列（对应变量次序调整）：
+
+$$\begin{pmatrix}3&4&7\\2&3&5\\1&3&3\end{pmatrix}\to\begin{pmatrix}7&4&3\\5&3&2\\3&3&1\end{pmatrix}\begin{pmatrix}6\\5\\5\end{pmatrix}$$
+
+主元 $a_{11}=7$，$m_{21}=5/7,m_{31}=3/7$：
+
+$$\begin{pmatrix}7&4&3\\0&1/7&-1/7\\0&9/7&-2/7\end{pmatrix}\begin{pmatrix}6\\5/7\\17/7\end{pmatrix}$$
+
+子矩阵绝对值最大元素为 $9/7$，交换第2、3行：
+
+$$\begin{pmatrix}7&4&3\\0&9/7&-2/7\\0&1/7&-1/7\end{pmatrix}\begin{pmatrix}6\\17/7\\5/7\end{pmatrix}$$
+
+$a_{22}=9/7,m_{32}=1/9$：
+
+$$\begin{pmatrix}7&4&3\\0&9/7&-2/7\\0&0&-1/9\end{pmatrix}\begin{pmatrix}6\\17/7\\4/9\end{pmatrix}$$
+
+此时列次序为 $x_3,x_2,x_1$。
+
+
+
+
+
+③ 全主元高斯消去法：
+全矩阵中主元为7，在第2行第3列。交换第1、2行，再交换第1、3列，得
+$$
+\begin{bmatrix}7&4&3\\5&3&2\\3&3&1\end{bmatrix}
+\begin{bmatrix}x_3\\x_2\\x_1\end{bmatrix}
+=\begin{bmatrix}6\\5\\5\end{bmatrix},
+\quad
+\begin{cases}7x_3+4x_2+3x_1=6\\5x_3+3x_2+2x_1=5\\3x_3+3x_2+x_1=5.\end{cases}
+$$
+用第1行消去其他行3元系（消去$x_3$的系数），得
+$$\begin{cases}7x_3+4x_2+3x_1=6\\\frac17x_2-\frac17x_1=\frac57\\\frac97x_2-\frac27x_1=\frac{17}7\end{cases}$$
+即
+$$\begin{bmatrix}7&4&3\\0&1/7&-1/7\\0&9/7&-2/7\end{bmatrix}
+\begin{bmatrix}x_3\\x_2\\x_1\end{bmatrix}=\begin{bmatrix}6\\5/7\\17/7\end{bmatrix}.$$
+第二次主元为9/7，交换第2、3行，得
+$$\begin{bmatrix}7&4&3\\0&9/7&-2/7\\0&1/7&-1/7\end{bmatrix}\begin{bmatrix}x_3\\x_2\\x_1\end{bmatrix}=\begin{bmatrix}6\\17/7\\5/7\end{bmatrix}$$
+即
+$$\begin{cases}7x_3+4x_2+3x_1=6\\\frac97x_2-\frac27x_1=\frac{17}7\\\frac17x_2-\frac17x_1=\frac57.\end{cases}$$
+用第2行消去第3行2元系，得
+$$\begin{cases}7x_3+4x_2+3x_1=6\\\frac97x_2-\frac27x_1=\frac{17}7\\-\frac19x_1=\frac49.\end{cases}$$
+解得$x_1=-4,\ x_2=1,\ x_3=2$，即$X=[-4\quad1\quad2]^T$。
+
+
 
 <!-- page: 34 -->
 
@@ -800,4 +1092,4 @@ School of Computer Science & Engineering
 计算机科学与工程学院
 School of Computer Science & Engineering
 
-![image](assets/computing-methods-005/image-019.jpeg)
+

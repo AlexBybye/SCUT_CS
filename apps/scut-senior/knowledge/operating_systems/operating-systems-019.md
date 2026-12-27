@@ -277,7 +277,7 @@ E
 《操作系统》试卷
 第6 页共9 页
 
-![image](assets/operating-systems-019/image-001.jpeg)
+Job entry → Quantum = 3 → Qouput1；未完成下移至 Quantum = 4 → Qouput2；仍未完成下移至 Shortest-Job First → Qouput3。（Qouput 为图中原拼写）
 
 <!-- page: 7 -->
 

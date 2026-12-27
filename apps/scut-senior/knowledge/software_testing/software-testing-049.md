@@ -136,7 +136,7 @@ public static float example(float A, float B, float X) {
 
 ==这一句很绕口，实际上通过画图我们就可以理解，不难发现我们虽然执行了每一行代码，但是实际上画成分支图，我们只是经历了其中一种情况==
 
-![image-20260520105144406](assets/software-testing-049/remote-14.png)
+Program flow: s→a: A>1 and B==0; T→c: X=X/A, then joins b; F→b. b: A==2 or X>1; T→e: X=X+1, then joins d; F→d. End d. Red highlighted path s-a-c-b-e-d (both true branches).
 
 ---
 
@@ -170,7 +170,13 @@ public static float example(float A, float B, float X) {
 
 ==这个不难发现，其中的每个条件判定，可能是true或者false的情况，都经历过了一次==
 
-![image-20260520105318962](assets/software-testing-049/remote-15.png)
+
+
+Program flow: s→a: A>1 and B==0; T→c: X=X/A, then joins b; F→b. b: A==2 or X>1; T→e: X=X+1, then joins d; F→d. End d.
+- Red highlighted path: s-a-b-e-d (first false, second true).
+- Purple highlighted path: s-a-c-b-d (first true, second false).
+
+
 
 ---
 
@@ -209,7 +215,14 @@ if (A == 2 || X > 1)
 - `A == 2` 取 True 和 False；
 - `X > 1` 取 True 和 False。
 
-![image-20260520105950055](assets/software-testing-049/remote-16.png)
+
+
+| Decision | A > 1 and B == 0 | | | | A == 2 or X > 1 | | | |
+|---|---|---|---|---|---|---|---|---|
+|Condition|A > 1|A > 1|B == 0|B == 0|A == 2|A == 2|X > 1|X > 1|
+|Truth value|T|F|T|F|T|F|T|F|
+
+
 
 **我们只需要保证设计的测试用例能涵盖真值表的所有 T 和 F 即可**
 
@@ -575,7 +588,21 @@ CFG 正则表达式：
 1.2.(3.(4+5).6.2)*.7
 ```
 
-![image-20260520111427935](assets/software-testing-049/remote-17.png)
+
+
+```c
+1) i=0;
+2) while (i<list.length) {
+3)   if (list[i]==target)
+4)     match++;
+5)   else
+6)     mismatch++;
+7)   i++;
+8) }
+```
+CFG 节点1→2；2→3或7；3→4（T）或5；4、5→6；6→2。The CFG can be represented by $1.2.(3.(4+5).6.2)^*.7$。其中 (4+5) 是 if-else 语句，外层括号是 while 循环。
+
+
 
 若将循环化简为“0 次或 1 类 n 次”，可写为：
 

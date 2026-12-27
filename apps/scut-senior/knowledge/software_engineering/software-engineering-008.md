@@ -226,7 +226,7 @@ locator_type: slide
 - 状态图描述了一个对象或交互过程在它的生命周期中对一系列外界激励的所呈现出的不同状态以及它相应的响应和活动。
 - 状态机用状态和瞬时过程的变化图形来表示是一个对象对外界激励下的响应。状态机一般附着在一个对象或具体的方法上。
 - 状态图描述了一个状态机，在我们考虑的范围内，它们是同一件事。
-![image](assets/software-engineering-008/image-004.png)
+初始状态→空闲；空闲→运行（按键）；运行→空闲（完成）；运行→结束状态（关闭）。
 
 <!-- slide: 21 -->
 
@@ -252,7 +252,18 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-005.png)
+
+
+图6-1 状态图的基本符号。
+- 状态：含状态名、状态变量、活动的圆角矩形。
+- 迁移：带箭头连线。
+- 起始状态：实心圆。
+- 结束状态：外圈加实心圆。
+- 条件判定：菱形节点，不同出口情况A、情况B。
+- 并发分离：一条进入粗横线的箭头，多条离开；并发接合：多条进入，一条离开。
+- 发出信号：右侧箭头状信号框和虚线箭头；收到信号：凹口形信号框和进入的箭头。
+
+
 
 <!-- slide: 24 -->
 
@@ -260,7 +271,18 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 状态图的要素
-![image](assets/software-engineering-008/image-006.png)
+
+
+状态：检查、等待、发货、已发货。
+- 初始→检查（取首项）。
+- 检查→检查（取下一项：所有项目未检查完）。
+- 检查→发货（检查完毕，无误差）。
+- 检查→等待（所有项目已经检查，但有些项目还没有入库）。
+- 等待→等待（收到货品）。
+- 等待→发货（收到货品〔处理完成〕）。
+- 发货→已发货（发货）；已发货→结束。
+
+
 - 开始状态
 - 事件
 - 状态
@@ -272,7 +294,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-007.png)
+初始→到校→选择伪状态；选择伪状态→上课[上课时间到]；选择伪状态→下课[未到上课时间]；上课→下课[下课时间到]；下课→离校[课已上完]；离校→结束状态。
 
 <!-- slide: 26 -->
 
@@ -281,7 +303,18 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-008.png)
+
+
+电话状态图：外部状态Idle；复合状态Active（phone #）。
+Idle→Active：lift receiver / get dial tone；Active→Idle：caller hangs up / disconnect。
+Active内部：
+- 初始→DialTone（do/play dial tone）；DialTone→Timeout（15 sec.）；Timeout（do/play message）。
+- DialTone→Dialing（dial digit(n)）；Dialing→Dialing（dial digit(n)[incomplete]）；Dialing→Timeout（15 sec.）；Dialing→Invalid（dial digit(n)[invalid]），Invalid（do/play message）。
+- Dialing→Connecting（dial digit(n)[valid] /connect）；Connecting→Busy（busy）；Busy（do/play busy tone）。
+- Connecting→Ringing（connected）；Ringing（do/play ringing tone）；Ringing→Talking（callee answers /enable speech）。
+- Talking→Pinned（callee hangs up）；Pinned→Talking（callee answers）。
+
+
 
 <!-- slide: 27 -->
 
@@ -313,9 +346,29 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-009.png)
+
+
+Typing Password
+- password: String = ""
+- fails: Integer = 0
+- entry / set echo invisible
+- exit / set echo normal
+- character / handle character
+- help / display help
+
+
 - Example of a State
-![image](assets/software-engineering-008/image-010.png)
+
+
+状态：统计已付款；状态变量：已付款金额。
+- entry / 在屏幕上提示：“合同编号（XXXXX）统计已付款”
+- do / 在屏幕上提示：“合同编号（XXXXX）已付款金额：￥XXXXXX.XXX”
+- 读入并核对付款单 / defer
+- exit / 已付款金额累加(已付款金额)
+
+图6-2 一个对象的“统计已付款”状态的图形符号。
+
+
 
 <!-- slide: 30 -->
 
@@ -404,14 +457,30 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-012.png)
+
+
+Taking Class：初始状态进入复合状态 Incomplete，内部有三个并发区：
+- 初始→Lab1，lab done→Lab2，lab done→终止。
+- 初始→Term Project，project done→终止。
+- 初始→Final Test，pass→终止；fail→复合状态外的 Failed。
+Incomplete 完成后→Passed。
+
+
 
 <!-- slide: 38 -->
 
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-013.png)
+
+
+设备状态图：初始→（启动）→使用中。
+使用中复合状态内部：初始→（启动）→待机→（开机）→提速→（到达运行速度）→运行→（停机）→减速→（速度=0）→待机。
+- 使用中→（损坏）→维修中（设备状况=维修中；操作状况=0）；维修中→（修好）→使用中。
+- 维修中→（不能修好）→报废（设备状况=报废；操作状况=0）→终止。
+- 使用中→（多余）→闲置（设备状况=闲置；操作状况=0）；闲置→（重新使用）→使用中；闲置→（超过年限）→报废。
+
+
 
 <!-- slide: 39 -->
 
@@ -442,7 +511,15 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-015.png)
+
+
+IC卡电话机状态图：
+- 初始→空闲；空闲→（插卡）→工作；工作→（取消）→空闲。
+- 空闲→（维修）→维修；维修→（完成）→空闲。
+- 工作复合状态内部：初始→验卡→拨号→通话→挂断。
+- 挂断→（继续）→拨号；挂断→（结束）→空闲。
+
+
 - 组合状态
 - 子状态
 
@@ -461,7 +538,18 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-018.png)
+
+
+学生成绩统计状态图的两种表示。
+上图：初始→学生成绩统计→（毕业事件）→菱形判定，再按以下条件进入相应状态。
+下图：对应的三个条件直接标在由“学生成绩统计”指向三种状态的转移边上（事件均为毕业）。
+|条件|目标状态|
+|---|---|
+|[总学分大于或等于毕业学分]|毕业|
+|[总学分小于毕业学分20分以内]|结业|
+|[总学分小于毕业学分20分以上]|肄业|
+
+
 
 <!-- slide: 45 -->
 
@@ -476,10 +564,25 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - 并发状态：指一个对象在同一时刻可以处在多种状态。
-![image](assets/software-engineering-008/image-020.png)
+
+
+订货复合状态：外部初始→订货，内部由虚线分为两个并发区。
+- 上区：初始→检查商品→办理订货→终止；检查商品→等待→办理订货。
+- 下区：初始→NewState→NewState2→终止。
+复合状态外部箭头分别指向取消、发货。
+
+
 - 付款确认
 - 已确认
-![image](assets/software-engineering-008/image-021.png)
+
+
+产品销售复合状态，内部分两个并发区。
+- 按合同生产：初始→选定合同→（核对〔货物清单〕）→核对仓库清单。有库存→产品入库→终止；核对仓库清单→（安排生产）→等待→（按时生产）→产品入库。
+- 检查付款：初始→付款检查→（货款到）→已付款→终止；付款检查也有指向复合状态以外的催款的箭头。
+- 产品销售两区完成后→发货。
+图6-6 一个按销售合同生产和销售产品的并发子状态图。
+
+
 
 <!-- slide: 47 -->
 
@@ -488,7 +591,15 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-022.png)
+![image](../_visuals/09ee8040135173068af676dc04fd3be67411d2809d2fe761b7ea1d2d5309a563.png)
+
+初始→砌筑基础→并发区。
+左区：初始→主体结构→同步横条1→安装门窗→同步横条3→室内装修。
+右区：初始→水电准备→同步横条2→铺设管线→同步横条4→安装水电设备。
+同步横条1额外输出至同步横条2；同步横条4额外输出至同步横条3。
+并发区结束→竣工验收→终止。
+
+
 
 <!-- slide: 48 -->
 
@@ -525,7 +636,16 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-026.png)
+![image](../_visuals/d46429f8c023fd254ad9c57131dbdb51ab31d92675271a65717133cfa4a30e34.png)
+
+安装软件复合状态：外部初始→建立()→安装软件。
+上区：初始→操作系统运行→重新启动()→重新启动操作系统→终止。
+下区：初始→启动安装程序→安装（entry/回答安装提示；do/安装软件）→自启动()→终止。
+复合状态正常结束→终止。
+异常：安装软件→磁盘错误()→磁盘错误（entry/硬盘；do/显示对话提示；do/回答选择）；安装软件→超出内存()→内存不够（entry/显示对话提示；do/回答选择）。
+磁盘错误：[选择=再试一次]→H历史状态；内存不够：[选择=继续]→H历史状态。二者均可由[选择=停止]→终止。
+
+
 
 <!-- slide: 52 -->
 
@@ -550,7 +670,7 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-027.png)
+源状态→目标状态，箭头标签：事件(条件)/动作。
 - 转移
 
 <!-- slide: 54 -->
@@ -561,7 +681,7 @@ locator_type: slide
 - 软 件 需 求 分 析 与 建 模
 - <number>
 - ①  自转移: 源状态和目标状态为同一状态的转移。
-![image](assets/software-engineering-008/image-028.png)
+活动状态→空闲状态，转换标签：after(3)/turn off。空闲状态还有自转换，标签：when(temp>3)/set test。
 - 自转移
 
 <!-- slide: 55 -->
@@ -571,10 +691,10 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-029.png)
+活动状态→空闲状态（无事件或动作标签）。
 - 自动转移
 - ③  条件转移: 通过分支判断所确定的转移。
-![image](assets/software-engineering-008/image-030.png)
+制定计划→判定：{人员齐备}→实施；{人员未齐备}→组织人员。
 - 条件转移
 
 <!-- slide: 56 -->
@@ -688,8 +808,32 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-032.png)
-![image](assets/software-engineering-008/image-033.png)
+
+
+State Transition Specification
+General | Detail
+Guard Condition: [空]
+Action: [空]
+Send: [空]
+Send arguments: [空]
+Send target: [空]
+Transition between substates:
+From: :BackingUp:Collecting
+To: :BackingUp:Copying
+OK / Cancel / Apply / Browse / Help
+
+
+
+
+State Transition Specification
+General | Detail
+Event: [空]
+Arguments: [空]
+Stereotype: [空]
+Documentation: [空白]
+OK / Cancel / Apply / Browse / Help
+
+
 
 <!-- slide: 66 -->
 
@@ -713,7 +857,14 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-034.png)
+
+
+三个对象的状态机：
+- VCR：Off→On 及 On→Off 均标 toggle Power。
+- Television：Off→On 及 On→Off 均标 toggle Power。
+- Remote Control：Controlling TV→（"VCR"）→Controlling VCR；Controlling VCR→（"TV"）→Controlling TV。Controlling TV 的自转换："power" button / ^television.togglePower，虚线向下标 togglePower，关联 Television；Controlling VCR 自转换："power" button / ^VCR.togglePower，虚线向上标 toggle Power，关联 VCR。
+
+
 - 信息传送举例
 
 <!-- slide: 68 -->
@@ -734,8 +885,8 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-035.png)
-![image](assets/software-engineering-008/image-037.png)
+
+图书状态变化：初始→（采购）→订购→（编目）→编目→（入库）→馆藏→（借阅）→借出；借出→（归还）→馆藏；借出→（报废）→终止。
 
 <!-- slide: 70 -->
 
@@ -744,8 +895,17 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-038.png)
-![image](assets/software-engineering-008/image-040.png)
+
+
+
+进程状态转换：
+- 初始→（创建）→活动就绪。
+- 活动就绪→（挂起）→静止就绪；静止就绪→（激活）→活动就绪。
+- 活动就绪→（调度）→执行；执行→（挂起）→静止就绪；执行→（杀死）→终止。
+- 执行→（请求I/O）→活动阻塞；活动阻塞→（释放）→活动就绪。
+- 活动阻塞→（挂起）→静止阻塞；静止阻塞→（激活）→活动阻塞；静止阻塞→（释放）→静止就绪。
+
+
 
 <!-- slide: 71 -->
 
@@ -754,7 +914,16 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-041.png)
+
+
+无人职守电梯升降状态图（图6-3）：
+- 初始→第一层楼。
+- 第一层楼→上升(第n层)→向上移动（do/移动到n层）→到达→等待命令（计时器=0；do/计时器增值）。
+- 等待命令→上升(第n层)→向上移动。
+- 等待命令→下降(第n层)→向下移动（do/移动到n层）→到达→等待命令。
+- 等待命令→[计时器=超时]→移动到第一层→到达→第一层楼。
+
+
 
 <!-- slide: 72 -->
 
@@ -776,8 +945,8 @@ locator_type: slide
 - 华 南 理 工 大 学
 - 软 件 需 求 分 析 与 建 模
 - <number>
-![image](assets/software-engineering-008/image-042.png)
-![image](assets/software-engineering-008/image-043.png)
+初始→空闲→（申请使用）→预定→（预定时间到）→正在使用→（会议完毕）→整理→（资源不足）→已删除。
+UML终止状态符号：圆内实心圆点（◎内实心点），右侧箭头指向终止状态。
 
 <!-- slide: 74 -->
 
@@ -785,4 +954,4 @@ locator_type: slide
 
 - <number>
 - www.themegallery.com
-![image](assets/software-engineering-008/image-044.png)
+问题？

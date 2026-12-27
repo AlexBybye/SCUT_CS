@@ -245,7 +245,18 @@ ISO 9126-1 Product Quality – Six Attributes
 
 13
 
-![image](assets/software-testing-002/image-001.jpeg)
+
+
+|Attribute|Subcharacteristics|
+|---|---|
+|Functionality|Suitability, accurateness, interoperability, compliance, security|
+|Reliability|Maturity, fault tolerance, recoverability|
+|Usability|Understandability, learnability, operability|
+|Efficiency|Time behavior, resource behavior|
+|Maintainability|Analysability, changeability, stability, testability|
+|Portability|Adaptability, installability, conformance, replaceability|
+
+
 
 <!-- page: 14 -->
 
@@ -253,7 +264,20 @@ ISO 9126-1 Product Quality – Detailed description
 
 14
 
-![image](assets/software-testing-002/image-002.jpeg)
+
+
+|Attributes|Subcharacteristics|Definition|
+|---|---|---|
+|Functionality|Suitability|Attributes of software that bear on the presence and appropriateness of a set of functions for specified tasks|
+|Functionality|Accurateness|Attributes of software that bear on the provision of right or agreed upon results or effects|
+|Functionality|Interoperability|Attributes of software that bear on its ability to interact with specified systems|
+|Functionality|Compliance|Attributes of software that make the software adhere to application-related standards or conventions or regulations in laws and similar prescriptions|
+|Functionality|Security|Attributes of software that bear on its ability to prevent unauthorized access, whether accidental or deliberate, to programs or data|
+|Reliability|Maturity|Attributes of software that bear on the frequency of failure by faults in the software|
+|Reliability|Fault tolerance|Attributes of software that bear on its ability to maintain a specified level of performance in case of software faults or of infringement of its specified interface|
+|Reliability|Recoverability|Attributes of software that bear on the capability to re-establish its level of performance and recover the data directly affected in case of a failure and on the time and effort needed for it|
+
+
 
 <!-- page: 15 -->
 
@@ -319,9 +343,13 @@ Hence, the first computer bug!
 
 17
 
-![image](assets/software-testing-002/image-003.jpeg)
+![image](../_visuals/c8cf6ea9de6384a707b92c29ebf1e5f2b84cb4e7b4894acea69f0a6beced47ce.jpg)
 
-![image](assets/software-testing-002/image-004.jpeg)
+历史照片：Mark II 的纸质故障日志上贴有一只飞蛾；可辨关键记录为“First actual case of bug being found”。其余手写细节因原图低清难辨。相邻课文说明为1947年计算机继电器中的飞蛾故障。
+
+
+
+Harvard Mark II 早期计算机实物照片，机柜中可见大量继电器及接线组件；上方隐约为 Automatic Sequence 字样。
 
 <!-- page: 18 -->
 
@@ -355,7 +383,7 @@ of the Information Age
 
 18
 
-![image](assets/software-testing-002/image-005.jpeg)
+《优雅人生：格雷斯·霍珀和信息时代的创新》（Grace Hopper and the Invention of the Information Age），机械工业出版社。封面为格雷斯·霍珀黑白肖像。
 
 <!-- page: 19 -->
 
@@ -382,7 +410,7 @@ selling job to get people to try it.”                               —Grace H
 
 19
 
-![image](assets/software-testing-002/image-006.jpeg)
+Commodore Grace M. Hopper, 1984。原图照片编号 NH 96919-KN；格雷斯·霍珀身着美国海军制服。
 
 <!-- page: 20 -->
 
@@ -599,7 +627,30 @@ NO Failure
 
 }
 
-![image](assets/software-testing-002/image-007.jpeg)
+
+
+Another Concrete Example
+Fault: Should be set “arr.length” — 原图红圈指出 `int length = arr.length -1;`。
+~~~java
+public static double computeMean (int [] arr)
+{ // Effects: If arr is null throw NullPointerException
+  // else return the mean of arr
+  int length = arr.length -1;
+  double mean,sum;
+  sum = 0.0;
+  for (int i = 0; i < length; i++)
+  {
+      sum += numbers [i]
+  }
+  mean = sum/(double)length
+  return mean;
+}
+~~~
+Test 1: [3,-3,0], Expected: 0, Actual: 0. NO Error: sum is 0. NO Failure.
+Test 2: [3,5,4], Expected: 4, Actual: 4. Error: sum is 8, not 12. NO Failure.
+Test 3: [3,4,5], Expected: 4, Actual: 3.5. Error: sum is 7, not 12. Error propagates to mean. Failure: wrong mean 3.5.
+
+
 
 <!-- page: 27 -->
 
@@ -707,7 +758,20 @@ Computation and Precision
 
 32
 
-![image](assets/software-testing-002/image-008.jpeg)
+
+
+|Fault category|Percentage|
+|---|---:|
+|Other code|11%|
+|Data handling|6%|
+|Documentation|19%|
+|Requirements|5%|
+|Hardware|4%|
+|Process/interprocess|5%|
+|Logic|32%|
+|Computation|18%|
+
+
 
 <!-- page: 33 -->
 
@@ -822,13 +886,13 @@ Software testers try to find faults before the faults find users
 
 36
 
-![image](assets/software-testing-002/image-009.jpeg)
+北美夜间卫星图，人口聚居和城市区域亮起密集灯光。
 
-![image](assets/software-testing-002/image-010.jpeg)
+事故示意：一辆白色车辆从海边峭壁向下坠落。
 
-![image](assets/software-testing-002/image-011.jpeg)
+航空事故残骸照片：野外散落大量飞机碎片，远处有工程车辆。
 
-![image](assets/software-testing-002/image-012.jpeg)
+Software testers try to find faults before the faults find users
 
 <!-- page: 37 -->
 
@@ -862,7 +926,7 @@ and operators were not informed of the power overload in the system
 
 37
 
-![image](assets/software-testing-002/image-013.jpeg)
+黄昏中城市高楼大多没有照明，只有少数窗户亮着，示意大范围停电。
 
 <!-- page: 38 -->
 

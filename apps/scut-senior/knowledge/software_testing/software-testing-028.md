@@ -35,7 +35,18 @@ locator_type: none
 
 1. H  model
 
-![image](assets/software-testing-028/image-001.png)
+
+
+## 3.3 H模型
+- 测试流程：
+  - 测试准备活动：测试计划、测试设计、测试开发。
+  - 测试执行活动：测试运行、测试评估。
+
+测试准备 → 测试就绪点 → 测试执行 → 测试流程。
+其他流程（如设计流程）以箭头向上接入测试就绪点。
+中国软件评测中心 China Software Testing Center
+
+
 
 <!-- question: software-testing-028-Q2 -->
 
@@ -59,7 +70,20 @@ locator_type: none
 - **Answer the** **following** **questions briefly** **in your own words(36 points)**
   - Briefly describe  JUnit  framework through drawing its structure graph?  （**7** **points**）
 
-![image](assets/software-testing-028/image-002.png)
+
+
+JUnit框架 UML 图：
+|类型|属性/方法|设计模式标注|
+|---|---|---|
+|Test|run(TestResult)|Composite:Component|
+|TestCase|run(TestResult), runTest(), setUp(), tearDown(); fName|Command, Template Method, Composite:Leaf, Pluggable Selector|
+|TestSuite|run(TestResult), addTest(Test)|Composite|
+|TestResult||Collecting Parameter|
+|未命名子类|runTest()|Adapter (Class)|
+
+TestCase 与 TestSuite 实现 Test；TestSuite 聚合 Test（fTests）；TestCase 关联 TestResult；未命名子类继承 TestCase。
+
+
   - Please descricbe  the Categories of  software  maintenance.  （**7 points**）
 
 --Corrective maintenance: Reactive modification of a software product performed after delivery to correct discovered problems.

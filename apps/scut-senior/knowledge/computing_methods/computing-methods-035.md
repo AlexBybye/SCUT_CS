@@ -10,4 +10,10 @@ locator_type: none
 
 # Pasted image 20260423143905
 
-![page-001.png](assets/computing-methods-035/page-001.png)
+
+
+9. 试确定$x_1,x_2,A_1,A_2$，使求积公式
+$$\int_0^1 f(x)dx\approx A_1f(x_1)+A_2f(x_2)$$
+成为Gauss求积公式。（4 数值积分，99页）
+
+

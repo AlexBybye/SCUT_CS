@@ -38,11 +38,11 @@ GDS-1102B系列数字示波器前操作面板如图1。功能前面板可分为8
 
 常用菜单区如图2。按下任一按键，屏幕下方会出现相应的功能菜单。通过功能菜单操作区的7个按键可选定功能菜单的选项。选定确认相应的功能菜单后，在屏幕右侧出现相应操作的子菜单，按子菜单右侧对应的按钮进入相应的选择操作。
 
-执行按键区有AUTO（自动设置）、RUN/STOP（运行/停止）、Single 和Default四个按键。按下AUTO  按键，示波器将根据输入的信号，自动设置和调整垂直、水平及触发方式等各项控制值，使波形显示达到最佳观察状态，如需要还可进行手动调整。RUN/STOP键为运行/停止波形采样按键，按一下停止采样，再按一下，恢复波形采样状态。注意：应用自动设置功能时，要求被测信号的频率大于或等于50Hz，占空比大于1％。垂直控制区如图3。垂直位置![image](assets/university-physics-lab-1-001/image-001.png)旋钮可设置所选通道波形的垂直显示位置。转动该旋钮不但显示的波形会上下移动；按下垂直![image](assets/university-physics-lab-1-001/image-002.png)旋钮，垂直显示位置快速恢复到零点（即显示屏水平中心位置）处。垂直衰减![image](assets/university-physics-lab-1-001/image-003.png)旋钮调整所选通道波形的显示幅度。转动该旋钮改变“Volt/div（伏/格）”垂直档位。CH1、CH2、MATH等为通道或方式按键，按下某按键屏幕将显示其功能菜单、标志、波形和档位状态等信息，当CH1、CH2 通道工作时，该位置的灯点亮。再次按CH1、CH2键用于关闭当前选择的通道，相应的灯关闭。
+执行按键区有AUTO（自动设置）、RUN/STOP（运行/停止）、Single 和Default四个按键。按下AUTO  按键，示波器将根据输入的信号，自动设置和调整垂直、水平及触发方式等各项控制值，使波形显示达到最佳观察状态，如需要还可进行手动调整。RUN/STOP键为运行/停止波形采样按键，按一下停止采样，再按一下，恢复波形采样状态。注意：应用自动设置功能时，要求被测信号的频率大于或等于50Hz，占空比大于1％。垂直控制区如图3。垂直位置POSITION（位置）旋钮可设置所选通道波形的垂直显示位置。转动该旋钮不但显示的波形会上下移动；按下垂直POSITION（位置）旋钮，垂直显示位置快速恢复到零点（即显示屏水平中心位置）处。垂直衰减SCALE（刻度）旋钮调整所选通道波形的显示幅度。转动该旋钮改变“Volt/div（伏/格）”垂直档位。CH1、CH2、MATH等为通道或方式按键，按下某按键屏幕将显示其功能菜单、标志、波形和档位状态等信息，当CH1、CH2 通道工作时，该位置的灯点亮。再次按CH1、CH2键用于关闭当前选择的通道，相应的灯关闭。
 
-水平控制区如图4，主要用于设置水平控制水平位置![image](assets/university-physics-lab-1-001/image-004.png)旋钮调整信号波形在显示屏上的水平位置，转动该旋钮不但波形随旋钮而水平移动；按下此旋钮触发位移恢复到水平零点（即显示屏垂直中心线置）处。水平衰减![image](assets/university-physics-lab-1-001/image-005.png)旋钮改变水平时基档位设置，转动该旋钮改变“s/div（秒/格）”水平档位，下状态栏Time后显示的主时基值也会发生相应的变化。水平扫描速度从5ns  ～100s，以1－2－5的形式步进。
+水平控制区如图4，主要用于设置水平控制水平位置POSITION（位置）旋钮调整信号波形在显示屏上的水平位置，转动该旋钮不但波形随旋钮而水平移动；按下此旋钮触发位移恢复到水平零点（即显示屏垂直中心线置）处。水平衰减SCALE（刻度）旋钮改变水平时基档位设置，转动该旋钮改变“s/div（秒/格）”水平档位，下状态栏Time后显示的主时基值也会发生相应的变化。水平扫描速度从5ns  ～100s，以1－2－5的形式步进。
 
-触发控制区如图5，主要用于触发系统的设置。转动![image](assets/university-physics-lab-1-001/image-006.png)触发电平设置旋钮，屏幕上会出现一条上下移动的水平黑色触发线及触发标志，且左下角和上状态栏最右端触发电平的数值也随之发生变化。按下![image](assets/university-physics-lab-1-001/image-007.png)旋钮触发电平快速恢复到零点。按MENU键可调出触发功能菜单，改变触发设置。50%按钮，设定触发电平在触发信号幅值的垂直中点。按FORCE键，强制产生触发信号，主要用于触发方式中的“普通”和“单次”模式。
+触发控制区如图5，主要用于触发系统的设置。转动LEVEL（电平）触发电平设置旋钮，屏幕上会出现一条上下移动的水平黑色触发线及触发标志，且左下角和上状态栏最右端触发电平的数值也随之发生变化。按下LEVEL（电平）旋钮触发电平快速恢复到零点。按MENU键可调出触发功能菜单，改变触发设置。50%按钮，设定触发电平在触发信号幅值的垂直中点。按FORCE键，强制产生触发信号，主要用于触发方式中的“普通”和“单次”模式。
 
 信号输入/输出区如图6，“CH1”和“CH2”为信号输入通道，EXT TREIG  为外触发信号输入端，最右侧为示波器校正信号输出端（输出频率1kHz、幅值2V的方波信号）。
 
@@ -114,25 +114,155 @@ PPG测量电路如图9所示，其包含光发射驱动系统中的LED，以及�
 
 函数信号发生器输出100Hz正弦波，利用数字示波器显示波形，并拍照记录；
 
-![image](assets/university-physics-lab-1-001/image-008.jpeg)
+![image](../_visuals/089ee4da5e7cf1e389fbcf7042d139ffd1c63a823e05b65337089000fe81f68b.jpg)
+
+GW INSTEK MDO-2104ES Digital Storage Oscilloscope, 100 MHz 1 GS/s, VPO. 黄色正弦波。10k pts，200 kSa/s，Trig'd，11 Mar 2024 15:13:29；CH1 1.00 V，CH2 2.00 mV，CH3 20.0 mV，CH4 2.00 mV；5 ms，50.0000 µs，频率99.9905 Hz，触发0 V DC。
+
+
 
 光标测量：
 
 函数信号发生器分别输出          Vpp=1V、1000Hz正弦波：
 
-![image](assets/university-physics-lab-1-001/image-009.jpeg) Vpp=2V、2000Hz三角波：
+![image](../_visuals/ef7528d500b667383a5906fc0401537d88dd5facdb16889f20c733872a821082.jpg)
 
-![image](assets/university-physics-lab-1-001/image-010.jpeg) Vpp=3V、3000Hz脉冲方波：
+GW INSTEK MDO-2104ES。10k pts，2 MSa/s。正弦波，游标：255 µs、1.25 ms，Δ1.00 ms；电压1.03 V、−1.01 V，Δ2.04 V；dV/dt=−2.04 kV/s。CH1 500 mV/div；500 µs/div。
 
-![image](assets/university-physics-lab-1-001/image-011.jpeg)自动测量：函数信号发生器分别输出
+ Vpp=2V、2000Hz三角波：
+
+![image](../_visuals/a3b47069cbf37007b32260c650f6ef1caf3f5e6718ae4e93dffed8eb0728fe37.jpg)
+
+GW INSTEK MDO-2104ES。10k pts，5 MSa/s。三角波：游标126 µs、626 µs，Δ500 µs；电压2.00 V、−2.04 V，Δ4.04 V；dV/dt=−8.08 kV/s。CH1 1.00 V/div；200 µs/div。
+
+ Vpp=3V、3000Hz脉冲方波：
+
+![image](../_visuals/63791e6dfc526fca4c381d68f2a4db5090f4d532c6f18b7d598f3b33cf324f3c.jpg)
+
+GW INSTEK MDO-2104ES。10k pts，5 MSa/s。脉冲波：游标−284 µs、50.0 µs，Δ334 µs；电压2.96 V、−3.04 V，Δ6.00 V；dV/dt=−17.9 kV/s。CH1 2.00 V/div；200 µs/div。
+
+自动测量：函数信号发生器分别输出
 
 Vpp=1V、1000Hz正弦波：
 
-![image](assets/university-physics-lab-1-001/image-012.jpeg)Vpp=2V、2000Hz三角波：
 
-**![image](assets/university-physics-lab-1-001/image-013.jpeg)**Vpp=3V、3000Hz脉冲方波：
 
-**![image](assets/university-physics-lab-1-001/image-014.jpeg)**
+GW INSTEK MDO-2104ES，CH1 Measurement Summary（正弦波，10k pts，2 MSa/s，Stop）。
+
+| 指标 | 数值 |
+|---|---|
+| Pk-Pk | 2.08 V |
+| Max | 1.04 V |
+| Min | −1.04 V |
+| Amplitude | 2.04 V |
+| High | 1.02 V |
+| Low | −1.02 V |
+| Mean | 2.74 mV |
+| CycleMean | 3.45 mV |
+| RMS | 727 mV |
+| CycleRMS | 727 mV |
+| Area | 13.7 µVs |
+| CycleArea | 3.45 µVs |
+| ROVShoot | 0.98% |
+| FOVShoot | 0.98% |
+| RPREShoot | 0.98% |
+| FPREShoot | 0.98% |
+| Frequency | 1.001 kHz |
+| Period | 999.0 µs |
+| RiseTime | 288.3 µs |
+| FallTime | 285.3 µs |
+| +Width | 501.0 µs |
+| −Width | 498.0 µs |
+| Dutycycle | 50.15% |
+| +Pulses | 4 |
+| −Pulses | 5 |
+| +Edges | 5 |
+| −Edges | 4 |
+| % Flicker | ? |
+| Flicker Idx | 95.5 |
+
+CH1 500 mV/div；500 µs/div。
+
+Vpp=2V、2000Hz三角波：
+
+**
+
+GW INSTEK MDO-2104ES，CH1 Measurement Summary（三角波，10k pts，5 MSa/s，Stop）。
+
+| 指标 | 数值 |
+|---|---|
+| Pk-Pk | 4.12 V |
+| Max | 2.04 V |
+| Min | −2.08 V |
+| Amplitude | 4.12 V |
+| High | 2.04 V |
+| Low | −2.08 V |
+| Mean | −19.3 mV |
+| CycleMean | −19.5 mV |
+| RMS | 1.18 V |
+| CycleRMS | 1.18 V |
+| Area | −38.6 µVs |
+| CycleArea | −9.75 µVs |
+| ROVShoot | 0.00% |
+| FOVShoot | 0.00% |
+| RPREShoot | 0.00% |
+| FPREShoot | 0.00% |
+| Frequency | 2.001 kHz |
+| Period | 499.8 µs |
+| RiseTime | 201.2 µs |
+| FallTime | 199.6 µs |
+| +Width | 252.2 µs |
+| −Width | 247.6 µs |
+| Dutycycle | 50.46% |
+| +Pulses | 3 |
+| −Pulses | 3 |
+| +Edges | 3 |
+| −Edges | 4 |
+| % Flicker | −10.3k |
+| Flicker Idx | −29.0 |
+
+CH1 1.00 V/div；200 µs/div。
+
+**Vpp=3V、3000Hz脉冲方波：
+
+**
+
+GW INSTEK MDO-2104ES，CH1 Measurement Summary（脉冲波，10k pts，5 MSa/s，Stop）。
+
+| 指标 | 数值 |
+|---|---|
+| Pk-Pk | 6.24 V |
+| Max | 3.04 V |
+| Min | −3.20 V |
+| Amplitude | 6.16 V |
+| High | 3.04 V |
+| Low | −3.12 V |
+| Mean | −2.20 V |
+| CycleMean | −2.19 V |
+| RMS | 3.10 V |
+| CycleRMS | 3.10 V |
+| Area | −4.40 mVs |
+| CycleArea | −733 µVs |
+| ROVShoot | 0.00% |
+| FOVShoot | 1.30% |
+| RPREShoot | 1.30% |
+| FPREShoot | 0.00% |
+| Frequency | 2.999 kHz |
+| Period | 333.3 µs |
+| RiseTime | 160.0 ns |
+| FallTime | 162.1 ns |
+| +Width | 49.99 µs |
+| −Width | 283.3 µs |
+| Dutycycle | 15.00% |
+| +Pulses | 5 |
+| −Pulses | 6 |
+| +Edges | 6 |
+| −Edges | 6 |
+| % Flicker | −3.90k |
+| Flicker Idx | −354m |
+
+CH1 2.00 V/div；200 µs/div。
+
+**
 
 **2.人体脉搏波信号的测量**
 
@@ -148,7 +278,17 @@ Vpp=1V、1000Hz正弦波：
 
 **下面为脉搏（实验组）照片：**
 
-**![image](assets/university-physics-lab-1-001/image-015.jpeg)![image](assets/university-physics-lab-1-001/image-016.jpeg)![image](assets/university-physics-lab-1-001/image-017.jpeg)![image](assets/university-physics-lab-1-001/image-018.jpeg)![image](assets/university-physics-lab-1-001/image-019.jpeg)![image](assets/university-physics-lab-1-001/image-020.jpeg)![image](assets/university-physics-lab-1-001/image-021.jpeg)**
+**![image](../_visuals/e9a85603ba2a950f9198bd2b13a0dc24dd62c430bf8b89d90c380c945691243d.jpg)
+
+GW INSTEK MDO-2104ES，10k pts，2 kSa/s，Stop。CH3紫色周期波形，每周期具有高低交替峰。游标1：−115 ms、160 mV；游标2：−5.00 ms、1.32 V；Δ110 ms、Δ1.16 V；dV/dt=10.5 V/s。CH3 500 mV/div；500 ms/div，触发344 mV DC，频率<2 Hz。
+
+GW INSTEK MDO-2104ES，10k pts，2 kSa/s，Stop。CH3紫色周期波，游标1：−115 ms、160 mV；游标2：135 ms、260 mV；Δ250 ms、Δ99.9 mV；dV/dt=400 mV/s。500 mV/div；500 ms/div。GW INSTEK MDO-2104ES，10k pts，2 kSa/s，Stop。游标1：−115 ms、160 mV；游标2：240 ms、680 mV；Δ355 ms、Δ520 mV；dV/dt=1.46 V/s。CH3 500 mV/div；500 ms/div。GW INSTEK MDO-2104ES，10k pts，2 kSa/s，Stop。游标1：−115 ms、160 mV；游标2：420 ms、120 mV；Δ535 ms、Δ40.0 mV；dV/dt=−74.7 mV/s。CH3 500 mV/div；500 ms/div。GW INSTEK MDO-2104ES，10k pts，2 kSa/s，Stop。时间游标−115 ms、420 ms；Δ535 ms。电压游标1.34 V、150 mV；Δ1.19 V；dV/dt=−2.22 V/s。CH3 500 mV/div；500 ms/div。GW INSTEK MDO-2104ES，10k pts，2 kSa/s，Stop。时间游标−115 ms、420 ms；Δ535 ms。电压游标280 mV、150 mV；Δ130 mV；dV/dt=−242 mV/s。CH3 500 mV/div；500 ms/div。![必要图示](../_visuals/efc5973d27a54f43cccda8cf6c847a3966478332fd48a6b539688b25b2973420.png)
+
+GW INSTEK MDO-2104ES, Digital Storage Oscilloscope, 100 MHz 1 GS/s. 10k pts, 2kSa/s, Stop, 12 Mar 2024.
+Cursor 1: -115 ms, 670 mV; cursor 2: 420 ms, 150 mV; Δ535 ms, Δ520 mV; dV/dt = -971 mV/s.
+CH1 1.00 V; CH2 2.00 V; CH3 500 mV; CH4 100 mV; time base 500 ms; 0.00000 s; F <2 Hz; CH3 trigger 344 mV. 紫色周期性大小峰交替波形。
+
+**
 
 **七、注意事项**
 
@@ -156,11 +296,29 @@ Vpp=1V、1000Hz正弦波：
 
 **八、探索与研究**
 
-**周二进行了一次对照组实验，对照组对象先进行剧烈运动后测量数据![image](assets/university-physics-lab-1-001/image-022.jpeg)可以看出：峰峰值明显降低，达到原来的0.4538**
+**周二进行了一次对照组实验，对照组对象先进行剧烈运动后测量数据![必要图示](../_visuals/82852558581cbb477ff7309338a0b55d73906e7ac4a3416e4fa24d27520c9ccc.png)
 
-**![image](assets/university-physics-lab-1-001/image-023.jpeg)有趣的是收缩期其实时间并未太大变化，仅变成原来的0.9804倍；但是舒张期，包括重搏期，时间减少较多，变成原来的0.8246倍**
+GW INSTEK MDO-2104ES; 10k pts, 2kSa/s, Stop, 12 Mar 2024.
+Cursor 1 35.0 ms, 750 mV; cursor 2 525 ms, 210 mV; Δ490 ms, Δ540 mV; dV/dt -1.10 V/s.
+CH1 1.00 V; CH2 2.00 V; CH3 500 mV; CH4 100 mV; time base 500 ms; 0.00000 s; F<2 Hz; CH3 trigger 344 mV. 紫色周期尖峰与小波峰交替。
 
-**![image](assets/university-physics-lab-1-001/image-024.jpeg)而且重搏期，也就是第一个波谷和第二个波谷几乎持平，且第二个波峰竟然与O点水平！**
+可以看出：峰峰值明显降低，达到原来的0.4538**
+
+**![必要图示](../_visuals/69d0fe5182765e47be50ae4258ac26d926b5e964cd505c59fda75c2e2a35bb8d.png)
+
+GW INSTEK MDO-2104ES; 10k pts, 2kSa/s, Stop, 12 Mar 2024 15:53:35.
+Cursor 1 35.0 ms, 280 mV; cursor 2 290 ms, 200 mV; Δ255 ms, Δ80.0 mV; dV/dt -313 mV/s.
+CH1 1.00 V; CH2 2.00 V; CH3 500 mV; CH4 100 mV; time base 500 ms; 0.00000 s; F<2 Hz; CH3 trigger 344 mV DC.
+
+有趣的是收缩期其实时间并未太大变化，仅变成原来的0.9804倍；但是舒张期，包括重搏期，时间减少较多，变成原来的0.8246倍**
+
+**![必要图示](../_visuals/d3b5097574734e05da528bfe60d022bdb5e61beb681ba44a61caa5146d585b44.png)
+
+GW INSTEK MDO-2104ES; 10k pts, 2kSa/s, Stop, 12 Mar 2024 15:53:56.
+Cursor 1 35.0 ms, 280 mV; cursor 2 410 ms, 280 mV; Δ375 ms, Δ0.00 V; dV/dt 0.00 V/s.
+CH1 1.00 V; CH2 2.00 V; CH3 500 mV; CH4 100 mV; time base 500 ms; 0.00000 s; F<2 Hz; CH3 trigger 344 mV DC.
+
+而且重搏期，也就是第一个波谷和第二个波谷几乎持平，且第二个波峰竟然与O点水平！**
 
 **这说明两个事情：**
 

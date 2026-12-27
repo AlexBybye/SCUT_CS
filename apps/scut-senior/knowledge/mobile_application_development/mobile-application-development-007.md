@@ -36,7 +36,7 @@ Language drop-down menu.  -> Select a Minimum API level of API 21: Android
 5.0 (Lollipop). -> Make sure the checkbox next to Use AndroidX artifacts is
 checked. -> Finish
 
-![image](assets/mobile-application-development-007/image-001.jpeg)
+GeoQuiz 运行截图：顶部标题 GeoQuiz；白色界面中央提问“Canberra is the capital of Australia.”，下有 TRUE、FALSE 两个按钮；下方 Toast 提示 Correct!。
 
 <!-- page: 2 -->
 

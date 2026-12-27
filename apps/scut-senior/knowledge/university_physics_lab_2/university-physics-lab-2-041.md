@@ -12,11 +12,11 @@ locator_type: slide
 
 <!-- slide: 1 -->
 
-![image](assets/university-physics-lab-2-041/image-001.png)
+6.7 交流电桥的原理和设计
 
 <!-- slide: 2 -->
 
-![image](assets/university-physics-lab-2-041/image-002.png)
+一 实验目的
 - 1、掌握交流电桥的特点和平衡的调节方法；
 - 2、学习用交流电桥测电容和电感及其损耗的方法。
 
@@ -30,13 +30,17 @@ locator_type: slide
 - 电容：           （容抗）
 - 电阻：
 - 感抗和容抗统称为电抗。
-![image](assets/university-physics-lab-2-041/image-003.png)
-![image](assets/university-physics-lab-2-041/image-004.png)
+电阻R
+阻抗
 
 <!-- slide: 4 -->
 
 - 1 交流电桥的原理
-![image](assets/university-physics-lab-2-041/image-005.png)
+![image](../_visuals/d898b69c1ff37bc76b7516e876e60e323ab74744cbbf0eb5648582a6fbc123a3.png)
+
+图1 交流电桥原理：菱形四节点a、b、c、d。a—c为 $Z_1$，$I_1$ 指向c；c—b为 $Z_2$，$I_2$ 指向b；d—b为 $Z_3$，$I_3$ 指向b；a—d为 $Z_4$，$I_4$ 指向d。c—d接检流计G，a—b外支路接交流电源 $U_s$。
+
+
 - 与直流单电桥线路具有同样的结构形式；四个桥臂可以是电阻、电感、电容几种阻抗元件的组合；采用交流电供电；用高灵敏度的电子放大式指零仪，当其指零时，电桥达到平衡。
 
 > 备注：桥臂源一个用交流，一个用直流2，直流电桥用来测量电阻，直流电压，直流电流交流电桥可测量电阻，电容，电感，交流电压，交流电流
@@ -45,7 +49,11 @@ locator_type: slide
 <!-- slide: 5 -->
 
 - 2 交流电桥的平衡条件
-![image](assets/university-physics-lab-2-041/image-006.png)
+![image](../_visuals/d898b69c1ff37bc76b7516e876e60e323ab74744cbbf0eb5648582a6fbc123a3.png)
+
+图1 交流电桥原理：菱形四节点a、b、c、d。a—c为 $Z_1$，$I_1$ 指向c；c—b为 $Z_2$，$I_2$ 指向b；d—b为 $Z_3$，$I_3$ 指向b；a—d为 $Z_4$，$I_4$ 指向d。c—d接检流计G，a—b外支路接交流电源 $U_s$。
+
+
 - 调节各臂阻抗使电桥平衡, 这时有        ,
 - 这相当于下列两式同时成立
 - 将各阻抗用复数形式表示              ,
@@ -63,19 +71,33 @@ locator_type: slide
 - 要反复调节各参数，电桥才能最终平衡。
 - （3.2）
 - （3.1）
-![image](assets/university-physics-lab-2-041/image-007.jpg)
+![image](../_visuals/0d5c847b3739f86d5d1756d19319b50e4b3c8417f5e0eeb67049dd16292d4dd8.jpg)
+
+损耗因数 $D$ 为：$D=\tan\delta=\omega C_x'R_x'$（公式末端被截图切边，按可辨文字转写）。
+图6-7-4 串联电阻式电容电桥。左上桥臂为待测 $C_x$ 等效电路 $R_x'$ 和 $C_x'$ 串联；左下 $C_n,R_n$ 串联；右上可调 $R_2=R_b$，右下可调 $R_3=R_a$；上、下顶点间为检流计G，左右顶点之间接交流电源。
+
+
 
 <!-- slide: 7 -->
 
 - 4 测量损耗大的电容电桥（并联电容电桥）
 - 平衡时：
 - 其损耗因数为
-![image](assets/university-physics-lab-2-041/image-008.jpg)
+![image](../_visuals/8b119cc6fb28e366fb04cdb3187c34cd3932f8cde88eb9b3ed3b0c2792912587.jpg)
+
+原图顶部可见截断公式片段 $R_x'=\omega C_nR_n\quad (6-7-4)$，左侧可能有未显示的因子，不补写。
+图6-7-5 并联电阻式电容电桥。左上待测 $C_x$ 的等效 $R_x'$ 与 $C_x'$ 并联；左下标准 $R_n,C_n$ 并联；右上可调 $R_2=R_b$，右下可调 $R_3=R_a$；上、下顶点间为检流计G，左右顶点接交流电源。
+
+
 
 <!-- slide: 8 -->
 
 - 5 测量高Q值电感的电感电桥(海氏电桥)
-![image](assets/university-physics-lab-2-041/image-009.png)
+![image](../_visuals/3da31f250739ed9f8ae38b52b6dfd5be1d7effd520eb2e649b81af5a0e18d2ee.png)
+
+图4 测量高Q值电感的电桥。左上待测 $R_x,L_x$ 串联，右上可调 $R_a$，左下可调 $R_b$，右下可调 $R_n,C_n$ 串联。上、下顶点间接G，左右顶点接交流电源 $U_s$。
+
+
 - 实际的电感线圈除了电抗 XL=ωL外，还有有效电阻R，两者之比为电感线圈的品质因数        。
 - 平衡时：
 - 品质因数
@@ -83,18 +105,30 @@ locator_type: slide
 <!-- slide: 9 -->
 
 - 6 测量低Q值电感的电感电桥(麦克斯韦电桥)
-![image](assets/university-physics-lab-2-041/image-010.png)
+![image](../_visuals/2a38c739aa427a236baf8e05b1e5ee6e7cbc3d6e646a25cdf7f53fbb630a94a6.png)
+
+图5 测量低Q值电感的电桥原理。左上待测 $R_x,L_x$ 串联；右上可调 $R_a$，左下可调 $R_b$，右下可调 $R_n$ 与 $C_n$ 并联。上、下顶点间接G，左右顶点接交流电源 $U_s$。
+
+
 - 平衡时：
 - 品质因数
 
 <!-- slide: 10 -->
 
 - 三 实验仪器
-![image](assets/university-physics-lab-2-041/image-011.jpg)
+![image](../_visuals/9de365ebb10e93071d4b1f4bcc1e182c650b26cfa4c425832c50ed7888b154a7.jpg)
+
+FB305A型交流电桥实验仪（浙江大学物理实验教学中心研制，杭州富阳精科仪器有限公司制造）。被测元件两列端子：左列 Rx2、Lx2、Cx2；右列 Rx1、Lx1、Cx1；工作频率选择 1000Hz/100Hz，交流电源输出2V。Ra档位100kΩ、10kΩ、1kΩ、100Ω、10Ω、1Ω。标准元件 Cn/Ln 档：1μF、0.1μF、0.01μF、100mH、10mH、1mH。中央多种交流电桥原理接线标 Rx、Cx、Lx、Ra、Rb、Rn、Cn、G；右侧μA表、灵敏度调节、工作指示、电源开关。底部 Rn(Ω) 旋钮×1000、×100、×10、×1；Rb(Ω) 旋钮×1000、×100、×10、×1、×0.1。
+
+
 
 <!-- slide: 11 -->
 
-![image](assets/university-physics-lab-2-041/image-012.png)
+![image](../_visuals/cd7b5d20c462623e237cfadd84f01793f299dad12438bfab180df9fd5b79bf77.png)
+
+DH4518型交流电桥实验仪，HZDH 杭州大华仪器制造有限公司。顶部交流电源V显示、频率调节开关与端子；μA表；右侧Hz显示、检零灵敏度与检零输入端。被测元件：Lx1 10mH、Lx2 1mH、Cx1 0.1μF；Rx1 10kΩ、Rx2 1kΩ、Cx2 0.01μF。RA档位1MΩ、100kΩ、10kΩ、1kΩ、100Ω、10Ω、1Ω。标准元件 CN（0.1μF、0.01μF、0.001μF）和 LN（100mH、10mH、1mH）。底部 RN 四十进档旋钮×1kΩ、×100Ω、×10Ω、×1Ω及可选10kΩ串联段；RB 五旋钮×1kΩ、×100Ω、×10Ω、×1Ω、×0.1Ω。
+
+
 
 <!-- slide: 12 -->
 
@@ -154,18 +188,30 @@ locator_type: slide
 
 <!-- slide: 17 -->
 
-![image](assets/university-physics-lab-2-041/image-013.jpg)
-![image](assets/university-physics-lab-2-041/image-014.jpg)
-![image](assets/university-physics-lab-2-041/image-015.jpg)
-![image](assets/university-physics-lab-2-041/image-016.jpg)
+FB305A局部面板：“被测元件”区域有左右两列，各四个黑色接线孔。左列自上而下相邻孔之间分别为Rx2、Lx2、Cx2；右列为Rx1、Lx1、Cx1。右侧可见1000Hz、100Hz指示、交流电源输出2V及红色导线；下方可见标准元件档位1μF、0.1μF。
+DH4518局部：“被测元件”顶排4孔之间依次 Lx1=10mH、Lx2=1mH、Cx1=0.1μF；下排4孔之间 Rx1=10kΩ、Rx2=1kΩ、Cx2=0.01μF。下方 RN 端子及10kΩ串联电阻，4个调节盘×1kΩ、×100Ω、×10Ω、×1Ω。各黑三角指示盘面依次约10、0、8、1。
+图6-7-5 并联电阻式电容电桥：左上待测 $C_x$ 等效为 $R_x'$ 与 $C_x'$ 并联，左下 $R_n$ 与 $C_n$ 并联，右上可调 $R_2=R_b$，右下可调 $R_3=R_a$；上下接检流计G，左右接交流信号源。顶部可见公式片段 $R_x'=\omega C_nR_n$（6-7-4），原左侧内容被裁切。
+![image](../_visuals/0753e2fc937f896f4f4da9f2425149f804ae21b82fa21dff0440ebeebbe86ce1.jpg)
+
+损耗因数 $D=\tan\delta=\omega C_x'R_x'$（公式右端原照片略裁切；按图中串联等效标记 $R_x'$）。图6-7-4 串联电阻式电容电桥：左上臂被测 $C_x$ 由等效串联 $R_x'$、$C_x'$ 构成，左下臂 $C_n$ 与 $R_n$ 串联；右上臂可调 $R_2=R_b$，右下臂可调 $R_3=R_a$；上下桥点跨接检流计G，左右桥点接交流源。
+
+
 
 <!-- slide: 18 -->
 
-![image](assets/university-physics-lab-2-041/image-017.jpg)
-![image](assets/university-physics-lab-2-041/image-018.jpg)
+![image](../_visuals/777a1f2518f625fb4401a0dd78aaf4a8273bf3297c321aa06dad86b8eef2d508.jpg)
+
+被测元件区：电感10 mH、1 mH；电容0.1 μF、0.01 μF；电阻10 kΩ、1 kΩ。$R_N$ 调节旋钮有×1 kΩ、×100 Ω、×10 Ω、×1 Ω四档位；照片黑线连左端，红线连10 kΩ段右端。
+
+
+![image](../_visuals/3aa58df533eb10528cf8dcffafdfe9d15a913a136914fcf282c7394c807643d6.jpg)
+
+被测元件区：$L_{X1}$ 10 mH、$L_{X2}$ 1 mH、$C_{X1}$ 0.1 μF；$R_{X1}$ 10 kΩ、$R_{X2}$ 1 kΩ、$C_{X2}$ 0.01 μF。$R_N$ 旋钮×1 kΩ、×100 Ω、×10 Ω、×1 Ω。黑线连左端，红线改连10 kΩ段左端。
+
+
 - Rn的读数是？
 
 <!-- slide: 19 -->
 
-![image](assets/university-physics-lab-2-041/image-019.png)
-![image](assets/university-physics-lab-2-041/image-020.jpg)
+关机！关机！关机！
+红、黑测试导线收回，断开插头并整理。

@@ -76,7 +76,7 @@ Penalties for Cheating
 
 If you cheat in this class, you will fail the class.
 
-![image](assets/software-testing-001/image-001.jpeg)
+Academic Honesty in a Digital World
 
 <!-- page: 6 -->
 
@@ -99,7 +99,16 @@ test techniques from a wide classic books and standards.
 aims to provide a solid basis for both understanding and
 applying various test techniques
 
-![image](assets/software-testing-001/image-002.jpeg)
+
+
+经典原版书库
+
+软件测试：原理与实践（英文版·第2版）
+Software Testing: Principles and Practice, Second Edition
+Stephen Brown, Joe Timoney, Thea Pham, Tom Luyckx, Chao Yu（小字号部分不清）
+机械工业出版社 / China Machine Press
+
+
 
 <!-- page: 7 -->
 
@@ -119,7 +128,16 @@ CONTENTS
 9.    Software Test Automation           (Chapter 8)
 10.  Software Maintenance
 
-![image](assets/software-testing-001/image-003.jpeg)
+
+
+经典原版书库
+
+软件测试：原理与实践（英文版·第2版）
+Software Testing: Principles and Practice, Second Edition
+Stephen Brown, Joe Timoney, Thea Pham, Tom Luyckx, Chao Yu（小字号部分不清）
+机械工业出版社 / China Machine Press
+
+
 
 <!-- page: 8 -->
 
@@ -142,11 +160,11 @@ China Machine Press, 2006
 
 http://www.cs.gmu.edu/~offutt/softwaretest/
 
-![image](assets/software-testing-001/image-004.jpeg)
+How Google Tests Software / Google 软件测试之道（英文版）。像 Google 一样进行软件测试。James Whittaker、Jason Arbon、Jeff Carollo 著。中国工信出版集团，人民邮电出版社（POSTS & TELECOM PRESS）；Pearson。
 
-![image](assets/software-testing-001/image-005.jpeg)
+经典原版书库：软件测试（英文版，第2版），Software Testing, Second Edition，Ron Patton 著。SAMS；机械工业出版社（China Machine Press）。
 
-![image](assets/software-testing-001/image-006.jpeg)
+Paul Ammann and Jeff Offutt, Introduction to Software Testing, Second Edition.
 
 <!-- page: 9 -->
 
@@ -160,4 +178,4 @@ References  Book
 
 9
 
-![image](assets/software-testing-001/image-007.jpeg)
+《软件测试方法和技术（第4版）》，朱少民著，清华大学出版社。原课件正文标明出版时间2022年11月。

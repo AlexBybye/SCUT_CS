@@ -37,9 +37,9 @@ locator_type: slide
 - 某个美国参议员
   - “信息管道的集合” (解释)
 - 到底有多少个因特网 ? Google 是不是其中之一呢?
-![image](assets/web-frontend-fundamentals-002/image-001.jpg)
-![image](assets/web-frontend-fundamentals-002/image-002.png)
-![image](assets/web-frontend-fundamentals-002/image-003.png)
+
+
+
 
 <!-- slide: 4 -->
 
@@ -51,7 +51,7 @@ locator_type: slide
 - WWW = HTML* + HTTP(S) (World Wide Web)
 - * 包括CSS, JavaScript, 和其它浏览器允许的内容
 - August 23, 2026
-![image](assets/web-frontend-fundamentals-002/image-004.png)
+Internet 网络示意：四台独立计算机分别通过网络连接线接入中央 Internet 云，云表示相互连通的网络。
 
 <!-- slide: 5 -->
 
@@ -74,11 +74,11 @@ locator_type: slide
 ## 谁能够关掉因特网?
 
 - August 23, 2026
-![image](assets/web-frontend-fundamentals-002/image-005.png)
-![image](assets/web-frontend-fundamentals-002/image-006.png)
-![image](assets/web-frontend-fundamentals-002/image-007.png)
-![image](assets/web-frontend-fundamentals-002/image-008.png)
-![image](assets/web-frontend-fundamentals-002/image-009.jpg)
+
+Google
+Baidu 百度
+GFW
+
 - 因特网（Internet）是一组全球信息情报资源的总汇。解析网址并承担全球互联的公司ICANN（The Internet Corporation for Assigned Names and Numbers）负责。
 
 <!-- slide: 7 -->
@@ -102,9 +102,9 @@ locator_type: slide
 - 互联网名称与数字地址分配机构(ICANN): 决定顶级域名
 - 万维网联盟(W3C): Web标准
 - August 23, 2026
-![image](assets/web-frontend-fundamentals-002/image-010.png)
-![image](assets/web-frontend-fundamentals-002/image-011.png)
-![image](assets/web-frontend-fundamentals-002/image-012.png)
+IETF
+ICANN
+W3C — WORLD WIDE WEB consortium
 
 <!-- slide: 9 -->
 
@@ -116,7 +116,21 @@ locator_type: slide
 - 运输层: 保证网络层的可靠性 (TCP, UDP)
 - 应用层: 为各种应用程序实现通信(HTTP, POP3/IMAP, SSH, FTP)
 - August 23, 2026
-![image](assets/web-frontend-fundamentals-002/image-013.png)
+
+
+**OSI Model**
+
+| 分组 | Data | Layer | 功能 |
+|---|---|---|---|
+| Host Layers | Data | Application | Network Process to Application |
+| Host Layers | Data | Presentation | Data Representation and Encryption |
+| Host Layers | Data | Session | Interhost Communication |
+| Host Layers | Segments | Transport | End-to-End Connections and Reliability |
+| Media Layers | Packets | Network | Path Determination and IP (Logical Addressing) |
+| Media Layers | Frames | Data Link | MAC and LLC (Physical addressing) |
+| Media Layers | Bits | Physical | Media, Signal, and Binary Transmission |
+
+
 - 互联网使用一个分层的硬件/软件架构 (OSI模型):
 
 <!-- slide: 10 -->
@@ -130,7 +144,20 @@ locator_type: slide
   - 在终端中, 键入: ipconfig (Windows) 或者 ifconfig (Mac/Linux)
 - IP v4 vs. IP v6 (32-b vs. 128-b)
 - August 23, 2026
-![image](assets/web-frontend-fundamentals-002/image-014.png)
+
+
+位索引：0–7、8–15、16–23、24–31。
+
+| 二进制（原图） | 十进制（原图） |
+|---|---:|
+| 10010001 | 145 |
+| 00001010 | 10 |
+| 00001010 | 34 |
+| 00000011 | 3 |
+
+原图点分十进制结果：**145.10.34.3**。注：原图第三组实际印为 `00001010`；该二进制值应为10，若要表达34则应写 `00100010`。
+
+
 
 <!-- slide: 11 -->
 
@@ -173,8 +200,16 @@ locator_type: slide
   - Google Chrome
   - Opera
 - August 23, 2026
-![image](assets/web-frontend-fundamentals-002/image-015.jpg)
-![image](assets/web-frontend-fundamentals-002/image-016.png)
+
+
+Mozilla Firefox Start Page - Mozilla Firefox
+菜单：File, Edit, View, Go, Bookmarks, Tools, Help
+地址栏：`http://www.google.com/firefox`；Go。
+书签：Getting Started；Latest Headlines。
+页面标题：Firefox Start。
+
+
+
 
 <!-- slide: 14 -->
 
@@ -321,21 +356,80 @@ locator_type: slide
   - 托管服务, web应用, 社交网站, 视频分享网站, 维基, 博客, mashups 和 folksonomies.
   - 由Tim O‘Reilly命名. 得益于2004年的O’Reilly Media Web 2.0会议
 - August 23, 2026
-![image](assets/web-frontend-fundamentals-002/image-017.jpg)
+Tim O'Reilly（照片背景文字：WORLD ECONOMIC FORUM，世界经济论坛）。
 
 <!-- slide: 24 -->
 
 ## Web 2.0 备忘图
 
 - August 23, 2026
-![image](assets/web-frontend-fundamentals-002/image-018.png)
+
+
+### Web 2.0 Meme Map
+
+- Strategic Positioning:
+  - The Web as Platform
+- User Positioning:
+  - You control your own data
+- Core Competencies:
+  - Services, not packaged software
+  - Architecture of Participation
+  - Cost-effective scalability
+  - Remixable data source and data transformations
+  - Software above the level of a single device
+  - Harnessing collective intelligence
+
+相关实例：
+- Flickr, del.icio.us: Tagging, not taxonomy
+- PageRank, eBay reputation, Amazon reviews: user as contributor
+- Blogs: Participation, Not publishing
+- BitTorrent: Radical Decentralization
+- Gmail, Google Maps and AJAX: Rich User Experiences
+- Google AdSense: customer self-service enabling the long tail
+- Wikipedia: Radical Trust
+
+相关原则：
+- "An attitude, not a technology"
+- The Long Tail
+- Data as the "Intel Inside"
+- Hackability
+- The perpetual beta
+- The Right to Remix: "Some rights reserved"
+- Software that gets better the more people use it
+- Emergent: User behavior not predetermined
+- Play
+- Granular Addressability of content
+- Trust your users
+- Small Pieces Loosely Joined (web as components)
+- Rich User Experience
+
+
 
 <!-- slide: 25 -->
 
 ## Web 2.0 例子
 
 - August 23, 2026
-![image](assets/web-frontend-fundamentals-002/image-019.png)
+
+
+| Web 1.0 | Web 2.0 |
+|---|---|
+| DoubleClick | Google AdSense |
+| Ofoto | Flickr |
+| Akamai | BitTorrent |
+| mp3.com | Napster |
+| Britannica Online | Wikipedia |
+| personal websites | blogging |
+| evite | upcoming.org and EVDB |
+| domain name speculation | search engine optimization |
+| page views | cost per click |
+| screen scraping | web services |
+| publishing | participation |
+| content management systems | wikis |
+| directories (taxonomy) | tagging ("folksonomy") |
+| stickiness | syndication |
+
+
 
 <!-- slide: 26 -->
 
@@ -405,5 +499,14 @@ locator_type: slide
 
 <!-- slide: 31 -->
 
-![image](assets/web-frontend-fundamentals-002/image-020.png)
+
+
+Web 2.0概念图：
+- 数据/内容：Hard to Recreate Data，Enrichment & Annotation，Copyrighted & IP Content，Unique Formulas，Software That Gets Better The More People Use it。
+- 界面与服务：Face（HTML, Ajax, Flash, etc.）；OpenSim；Services/API（RSS, REST, SOAP, JSON, etc.）；user control、small pieces、permalinks。
+- 用户及交互：people、World-Wide Web；各层与人通过 HTTP/TCP stream 进行 two-way interaction（双向交互）；数据通过 HTTP 连接服务及 mash-up。
+- 特征关键词：trust、tagging、beta、unintended uses、user contributions、effortless scalability、radical decentralization、customer self-service、mass service of micromarkets、software as a service、right to remix、participation。
+- 应用/技术示例：blogs、wikis、VOIP、podcasting、filtering、sharing、social search、collaboration、social bookmarking、RIAs、Ajax、SSE、RoR、BitTorrent、KatrinaList、Wikipedia、Skype。
+
+
 - 谢谢!

@@ -20,7 +20,7 @@ locator_type: page
 
 广东省计算机网络重点实验室
 
-![image](assets/computer-networks-035/image-001.jpeg)
+
 
 <!-- page: 2 -->
 
@@ -32,11 +32,11 @@ locator_type: page
 
 2
 
-![image](assets/computer-networks-035/image-002.jpeg)
 
-![image](assets/computer-networks-035/image-003.jpeg)
 
-![image](assets/computer-networks-035/image-004.jpeg)
+总人数：91。已完成81人，已查看3人，未查看7人（红箭头突出后两项）。
+
+总人数：77。已完成69人，已查看2人，未查看6人（红箭头突出后两项）。
 
 <!-- page: 3 -->
 
@@ -62,9 +62,18 @@ MAC子层在哪里？
 
 3
 
-![image](assets/computer-networks-035/image-005.jpeg)
 
-![image](assets/computer-networks-035/image-006.jpeg)
+
+
+
+MAC子层在这里：
+
+- 数据链路层：上层为 LLC 子层，下层为 MAC 子层。
+- 数据链路层下方为物理层。
+- IEEE 802.2 对应共同的 LLC 子层。
+- 下方各具体技术列为 IEEE802.3、IEEE802.4、IEEE802.5、FDDI、IEEE802.11 等；IEEE802.3 为以太网，图中以黄色突出。
+
+
 
 <!-- page: 4 -->
 
@@ -84,9 +93,27 @@ MAC子层在哪里？
 
 4
 
-![image](assets/computer-networks-035/image-007.jpeg)
 
-![image](assets/computer-networks-035/image-008.jpeg)
+
+
+
+## 介质访问子层
+
+- 介质访问控制（为什么要控制介质访问？）
+  - 确定性MAC（无冲突）
+  - 随机MAC（红旗）
+- 以太网
+  - 类型
+  - 拓扑结构（红旗）
+  - MAC：CSMA/CD（星标）
+  - 编码
+  - 重要技术参数（星标）
+  - 以太帧结构
+- 二层交换
+  - 原理（星标）
+  - 设备
+
+
 
 <!-- page: 5 -->
 
@@ -118,7 +145,7 @@ E
 
 5
 
-![image](assets/computer-networks-035/image-009.jpeg)
+
 
 <!-- page: 6 -->
 
@@ -154,7 +181,7 @@ E
 
 4.1.1 局域网信道
 
-![image](assets/computer-networks-035/image-010.jpeg)
+
 
 <!-- page: 7 -->
 
@@ -181,7 +208,7 @@ PC5
 
 7
 
-![image](assets/computer-networks-035/image-011.jpeg)
+
 
 <!-- page: 8 -->
 
@@ -209,7 +236,7 @@ PC5
 
 8
 
-![image](assets/computer-networks-035/image-012.jpeg)
+
 
 <!-- page: 9 -->
 
@@ -235,9 +262,9 @@ PC5
 
 9
 
-![image](assets/computer-networks-035/image-013.jpeg)
 
-![image](assets/computer-networks-035/image-014.jpeg)
+
+
 
 <!-- page: 10 -->
 
@@ -255,9 +282,9 @@ ALOHA协议
 
 10
 
-![image](assets/computer-networks-035/image-015.jpeg)
 
-![image](assets/computer-networks-035/image-016.jpeg)
+
+夏威夷大学校园建筑照片（University of Hawaii 校徽），作为ALOHA协议起源背景的配图。
 
 <!-- page: 11 -->
 
@@ -287,9 +314,20 @@ ALOHA协议的性能
 
 11
 
-![image](assets/computer-networks-035/image-017.jpeg)
 
-![image](assets/computer-networks-035/image-018.jpeg)
+
+
+
+纯ALOHA和分槽ALOHA吞吐量比较：
+
+- 横轴 $G$：每帧时的尝试次数。
+- 纵轴 $S$：每帧时的吞吐量。
+- 纯ALOHA：$S=Ge^{-2G}$，在 $G=0.5$ 时达到峰值 $S=1/(2e)\approx0.184$，随后下降。
+- 分槽ALOHA：$S=Ge^{-G}$，在 $G=1.0$ 时达到峰值 $S=1/e\approx0.368$，随后下降。
+
+分槽ALOHA的最大吞吐量为纯ALOHA的两倍。图中展示 $G$ 从0至3.0的两条曲线。
+
+
 
 <!-- page: 12 -->
 
@@ -308,9 +346,18 @@ ALOHA协议的性能
 4.2.1 随机访问协议
 12
 
-![image](assets/computer-networks-035/image-019.jpeg)
 
-![image](assets/computer-networks-035/image-020.png)
+
+
+
+CSMA 分类：
+
+- 持续式
+  - p-持续
+  - 1-持续（CSMA/CD，红旗）
+- 非持续式
+
+
 
 <!-- page: 13 -->
 
@@ -329,7 +376,7 @@ ALOHA协议的性能
 
 13
 
-![image](assets/computer-networks-035/image-021.jpeg)
+
 
 <!-- page: 14 -->
 
@@ -339,9 +386,9 @@ ALOHA协议的性能
 
 14
 
-![image](assets/computer-networks-035/image-022.jpeg)
 
-![image](assets/computer-networks-035/image-023.jpeg)
+
+餐馆就餐示意：顾客在候座区等待，空桌出现后才能入座；用以比喻多个站点侦听共享介质、等待可用时机的情况。
 
 <!-- page: 15 -->
 
@@ -362,9 +409,19 @@ ALOHA协议的性能
 4.2.1 随机访问协议
 15
 
-![image](assets/computer-networks-035/image-024.jpeg)
 
-![image](assets/computer-networks-035/image-025.jpeg)
+
+
+
+CSMA/CD冲突检测示意：站点甲与乙相距1公里，时间轴自上向下。
+
+- $t_0$：甲开始向乙发送，信号沿线路向右传播。
+- $t_1$：甲的信号尚未到达乙，乙开始向甲发送。
+- $t_2$：两方向传播的信号在靠近乙的位置相遇，发生冲突。
+- $t_3$：甲发出的信号传播至乙，乙检测冲突。
+- $t_4$：乙发出的信号传播至甲，甲检测冲突。
+
+
 
 <!-- page: 16 -->
 
@@ -385,7 +442,7 @@ ALOHA协议的性能
 4.2.1 随机访问协议
 16
 
-![image](assets/computer-networks-035/image-026.jpeg)
+
 
 <!-- page: 17 -->
 
@@ -397,9 +454,18 @@ ALOHA协议的性能
 
 17
 
-![image](assets/computer-networks-035/image-027.jpeg)
 
-![image](assets/computer-networks-035/image-028.jpeg)
+
+
+
+No.2：如果冲突发生在快到离A最远的那个工作站B了，那么A和B检测到冲突的时间分别是多少？设A和B之间的传播延迟是D。
+
+- A. 约D；约D
+- B. 约D；约0
+- C. 约2D；约D/2
+- D. 约2D；约0
+
+
 
 <!-- page: 18 -->
 
@@ -433,7 +499,7 @@ D
 
 18
 
-![image](assets/computer-networks-035/image-029.jpeg)
+
 
 <!-- page: 19 -->
 
@@ -454,7 +520,7 @@ CSMA/CD  （1-持续）
 4.2.1 随机访问协议
 19
 
-![image](assets/computer-networks-035/image-030.jpeg)
+
 
 <!-- page: 20 -->
 
@@ -495,7 +561,7 @@ Jam信号
 
 20
 
-![image](assets/computer-networks-035/image-031.jpeg)
+
 
 <!-- page: 21 -->
 
@@ -515,9 +581,9 @@ Jam信号
 
 21
 
-![image](assets/computer-networks-035/image-032.jpeg)
 
-![image](assets/computer-networks-035/image-033.png)
+
+两个 Ethernet NIC（以太网网卡）的连接：每个网卡包含 Ethernet Controller、Tx、Rx、Collision Detection、Loopback。左侧 Tx 通过 Transmit 线路交叉连接右侧 Rx；右侧 Tx 通过反向线路连接左侧 Rx（Receive）。各网卡内部 Tx、Rx 与控制器、冲突检测及回环模块相连。
 
 <!-- page: 22 -->
 
@@ -537,9 +603,13 @@ CSMA/CD
 
 22
 
-![image](assets/computer-networks-035/image-034.jpeg)
 
-![image](assets/computer-networks-035/image-035.jpeg)
+
+![image](../_visuals/b6bc78fbb6c7100958e795ca679610e981e8133d3079a913a3436edcc2f9c8c1.jpg)
+
+吞吐率对比曲线：横轴 G（attempts per packet time），0–9；纵轴 S（throughput per packet time），0–1.0。曲线包括 0.01-persistent CSMA、Nonpersistent CSMA、0.1-persistent CSMA、0.5-persistent CSMA、1-persistent CSMA、Slotted ALOHA、Pure ALOHA。随着 G 增大，0.01-persistent CSMA 接近1，而 ALOHA 和高坚持概率 CSMA 的吞吐率在达到峰值后下降。
+
+
 
 <!-- page: 23 -->
 
@@ -561,7 +631,7 @@ CSMA/CD
 
 23
 
-![image](assets/computer-networks-035/image-036.jpeg)
+
 
 <!-- page: 24 -->
 
@@ -581,7 +651,7 @@ CSMA/CD
 
 24
 
-![image](assets/computer-networks-035/image-037.jpeg)
+
 
 <!-- page: 25 -->
 
@@ -599,7 +669,7 @@ CSMA/CD
 
 25
 
-![image](assets/computer-networks-035/image-038.jpeg)
+
 
 <!-- page: 26 -->
 
@@ -621,7 +691,7 @@ CSMA/CD
 
 26
 
-![image](assets/computer-networks-035/image-039.jpeg)
+
 
 <!-- page: 27 -->
 
@@ -647,9 +717,9 @@ CSMA/CD
 
 27
 
-![image](assets/computer-networks-035/image-040.jpeg)
 
-![image](assets/computer-networks-035/image-041.jpeg)
+
+令牌环（Token Ring）示意：9个站点沿环形线路连接，令牌在环内按照箭头所示逆时针传输方向依次经过各站。标记：站、令牌、传输方向。
 
 <!-- page: 28 -->
 
@@ -669,7 +739,7 @@ CSMA/CD
 
 28
 
-![image](assets/computer-networks-035/image-042.jpeg)
+
 
 <!-- page: 29 -->
 
@@ -685,7 +755,7 @@ CSMA/CD
 
 29
 
-![image](assets/computer-networks-035/image-043.jpeg)
+
 
 <!-- page: 30 -->
 
@@ -702,7 +772,7 @@ CSMA/CD
 
 30
 
-![image](assets/computer-networks-035/image-044.jpeg)
+
 
 <!-- page: 31 -->
 
@@ -718,7 +788,7 @@ CSMA/CD
 
 31
 
-![image](assets/computer-networks-035/image-045.jpeg)
+
 
 <!-- page: 32 -->
 
@@ -728,9 +798,28 @@ CSMA/CD
 
 32
 
-![image](assets/computer-networks-035/image-046.jpeg)
 
-![image](assets/computer-networks-035/image-047.png)
+
+
+
+混合血液的二分排查示例：问号（粉色）为需继续排查组，绿色为已排除组。
+- 全部士兵的混合血液：待查。
+  - 1/2士兵的混合血液：待查。
+    - 1/4士兵的混合血液：待查。
+      - 1/8士兵的混合血液：待查。
+        - 1/16士兵的混合血液：待查。
+        - 1/16士兵的混合血液：排除。
+      - 1/8士兵的混合血液：排除。
+    - 1/4士兵的混合血液：排除。
+  - 另1/2士兵的混合血液：待查。
+    - 1/4士兵的混合血液：排除。
+    - 1/4士兵的混合血液：待查。
+      - 1/8士兵的混合血液：排除。
+      - 1/8士兵的混合血液：待查。
+        - 1/16士兵的混合血液：待查。
+        - 1/16士兵的混合血液：待查。
+
+
 
 <!-- page: 33 -->
 
@@ -758,9 +847,9 @@ CSMA/CD
 
 33
 
-![image](assets/computer-networks-035/image-048.jpeg)
 
-![image](assets/computer-networks-035/image-049.png)
+
+二叉树结构：根节点1，子节点2、3；节点2的子节点4、5；节点3的子节点6、7；节点4的叶子为A、B；节点5为C、D；节点6为E、F；节点7为G、H。叶节点A–H 标为 Stations（站点）。
 
 <!-- page: 34 -->
 
@@ -790,7 +879,7 @@ D
 提交
 34
 
-![image](assets/computer-networks-035/image-050.jpeg)
+
 
 <!-- page: 35 -->
 
@@ -823,7 +912,7 @@ ESS
 
 35
 
-![image](assets/computer-networks-035/image-051.jpeg)
+
 
 <!-- page: 36 -->
 
@@ -843,7 +932,7 @@ ESS
 
 36
 
-![image](assets/computer-networks-035/image-052.jpeg)
+
 
 <!-- page: 37 -->
 
@@ -866,9 +955,9 @@ C侦听后，发数据给B
 
 37
 
-![image](assets/computer-networks-035/image-053.jpeg)
 
-![image](assets/computer-networks-035/image-054.jpeg)
+
+（a）隐藏站问题：A、B、C、D从左到右排列，A和C同时发射给B（A→B←C）。A与C相距超出彼此无线电范围，无法侦听对方，但B位于两者发射范围内，因而可能发生冲突。
 
 <!-- page: 38 -->
 
@@ -897,9 +986,9 @@ C：不发送
 
 38
 
-![image](assets/computer-networks-035/image-055.jpeg)
 
-![image](assets/computer-networks-035/image-056.jpeg)
+
+（b）暴露站问题：A、B、C、D从左到右排列。B→A正在发送；C欲向D发送（C⇢D），但处于B的无线电范围内，可能因侦听B而不发，尽管向D发送不会干扰A的接收。
 
 <!-- page: 39 -->
 
@@ -919,7 +1008,7 @@ Avoidance
 
 39
 
-![image](assets/computer-networks-035/image-057.jpeg)
+
 
 <!-- page: 40 -->
 
@@ -937,9 +1026,16 @@ Avoidance
 
 40
 
-![image](assets/computer-networks-035/image-058.jpeg)
 
-![image](assets/computer-networks-035/image-059.jpeg)
+
+
+
+RTS/CTS示意：
+- （a）A发出 RTS 给B（A→B）；A的发射器范围包含 A、B、C、E，不包含D。
+- （b）B发出 CTS 给A（B→A）；B的发射器范围包含 A、B、D、E，不包含C。
+- 两发射器范围交集包含A、B、E；C只在A范围内，D只在B范围内。
+
+
 
 <!-- page: 41 -->
 
@@ -957,7 +1053,7 @@ Avoidance
 
 41
 
-![image](assets/computer-networks-035/image-060.jpeg)
+
 
 <!-- page: 42 -->
 
@@ -985,7 +1081,7 @@ D
 提交
 42
 
-![image](assets/computer-networks-035/image-061.jpeg)
+
 
 <!-- page: 43 -->
 
@@ -993,6 +1089,6 @@ D
 
 43
 
-![image](assets/computer-networks-035/image-062.jpeg)
 
-![image](assets/computer-networks-035/image-063.jpeg)
+
+

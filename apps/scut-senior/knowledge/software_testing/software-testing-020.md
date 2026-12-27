@@ -40,7 +40,7 @@ Contents
 
 3
 
-![image](assets/software-testing-020/image-001.jpeg)
+V-model: left descending development branch: Requirements Gathering → Analysis → Design → Specification → Code; right ascending testing branch: Code → Unit Testing → Integration Testing (highlighted) → System Testing → Acceptance Testing.
 
 <!-- page: 4 -->
 
@@ -48,7 +48,15 @@ Testing Level Assumptions and Objectives
 
 4
 
-![image](assets/software-testing-020/image-002.jpeg)
+
+
+|Level|Assumptions|Goals|
+|---|---|---|
+|Unit|All other units are correct; Compiles correctly|Correct unit function; Coverage metrics satisfied|
+|Integration|Unit testing complete|Interfaces correct; Correct function across units; Fault isolation support|
+|System|Integration testing complete; Tests occur at port boundary|Correct system functions; Non-functional requirements tested; Customer satisfaction.|
+
+
 
 <!-- page: 5 -->
 
@@ -122,7 +130,7 @@ software under test.
 
 8
 
-![image](assets/software-testing-020/image-003.jpeg)
+Driver → Calls with test input values → Software under Test → Calls to stub software → Stub.
 
 <!-- page: 9 -->
 
@@ -216,7 +224,7 @@ No...
 
 12
 
-![image](assets/software-testing-020/image-004.jpeg)
+Figure 1.1: Big bang integration, coverage of a test session. 模块树根节点有6个子节点（从左到右编号1–6）；第1子节点有1子节点，第2有2个，第4有3个且中间子节点再有1个子节点。一次测试会话的虚线范围为整棵树。
 
 <!-- page: 13 -->
 
@@ -235,7 +243,7 @@ Top-Down Integration
 
 13
 
-![image](assets/software-testing-020/image-005.jpeg)
+Figure 1.3: Top-down integration, coverage of different sessions at different levels. 同一模块树的三次会话覆盖：首先根和6个直接子节点；然后第4个子节点及其3个直接子节点；最后第4子节点的中间子节点及其唯一子节点。从上往下分层测试。
 
 <!-- page: 14 -->
 
@@ -257,7 +265,7 @@ Bottom-Up Integration
 
 14
 
-![image](assets/software-testing-020/image-006.jpeg)
+Figure 1.5: Bottom-up integration, coverage of different sessions at different levels. 会话覆盖依次为最低层（第4个根子节点下的中间子节点及其唯一子节点）、第4个根子节点及其3个直接子节点、根及6个直接子节点。
 
 <!-- page: 15 -->
 
@@ -277,7 +285,7 @@ Sandwich integration
 
 15
 
-![image](assets/software-testing-020/image-007.jpeg)
+Figure 1.7: Sandwich integration, combining top-down and bottom-up approach. 上方虚线框含根及6个直接子节点，旁有向下箭头；底部虚线框圈出第4个根子节点下中间子节点及其唯一子节点，旁有向上箭头。并行自顶向下与自底向上集成。
 
 <!-- page: 16 -->
 
@@ -290,7 +298,18 @@ It has the following characteristics:
 
 16
 
-![image](assets/software-testing-020/image-008.jpeg)
+
+
+- Checks for valid input:
+  - Must be positive integers
+  - A month must be: $1\le month\le12$
+  - A day must be: $1\le day\le31$
+  - A year must be: 1812 ≤ 2012（原图如此）
+- Takes leap years into consideration:
+  - A year is leap year if is divisible by 4
+  - Unless it is a century year, then it is only leap if is multiple of 400
+
+
 
 <!-- page: 17 -->
 
@@ -298,7 +317,24 @@ Pseudo-code of the NextDate program implementation- Main()
 
 17
 
-![image](assets/software-testing-020/image-009.jpeg)
+
+
+input: A date
+output: Next date of the day inputted
+
+```text
+Type Date: Integer month,Integer day,Integer year
+Date     : today,tomorrow,aDate
+1 Main integrationNextDate
+2    getDate(today);                       /* message 1 */
+3    printDate(today);                     /* message 2 */
+4    tomorrow = incrementDate(today);      /* message 3 */
+5    printDate(tomorrow);                  /* message 4 */
+6 End Main
+```
+Function(Main) integrationNextDate(date)
+
+
 
 <!-- page: 18 -->
 
@@ -306,7 +342,23 @@ Pseudo-code of the NextDate program implementation – isLeap()
 
 18
 
-![image](assets/software-testing-020/image-010.jpeg)
+
+
+input: A year
+output: True if is a leap year, otherwise false
+
+```text
+7 Function Boolean isLeap(year)
+8   if year divisible by 4 then
+9      if year is NOT divisible by 100 then isLeap = True
+10     else if year is divisible by 400 then isLeap = True
+11     else isLeap = False
+12  else isLeap = False
+13 End (Function isLeap)
+```
+Function isLeap(year)
+
+
 
 <!-- page: 19 -->
 
@@ -314,7 +366,26 @@ Pseudo-code of the NextDate program implementation – lastDayOfMonth()
 
 19
 
-![image](assets/software-testing-020/image-011.jpeg)
+
+
+input: A month and a year
+output: The last day of the month in integer
+
+```text
+14 Function Integer lastDayOfMonth(month,year)
+15    switch month do
+16      case 1,3,5,7,8,10,12: lastDayOfMonth = 31
+17      case 4,6,9,11: lastDayOfMonth = 30
+18      case 2:
+19        if isLeap(year) then lastDayOfMonth = 29;   /* message 5 */
+20        else lastDayOfMonth = 28
+21      endsw
+22    endsw
+23 End (Function lastDayOfMonth)
+```
+Function lastDayOfMonth(month,year)
+
+
 
 <!-- page: 20 -->
 
@@ -322,7 +393,28 @@ Pseudo-code of the NextDate program implementation – validDate()
 
 20
 
-![image](assets/software-testing-020/image-012.jpeg)
+
+
+input: A date
+output: True if the date is valid, otherwise false
+
+```text
+24 Function Boolean validDate(aDate)
+25   if (aDate.Month > 0) ∧ (aDate.Month <= 12) then monthOK = True
+26   else monthOK = False
+27   if monthOK then
+28      if (aDate.Day > 0) ∧ (aDate.Day <= lastDayOfMonth(aDate.Month,aDate.Year)) then dayOK = True; /* message 6 */
+29      else dayOK = False
+30   endif
+31   if (aDate.Year > 1811) ∧ (aDate.Year <= 2012) then yearOK = True
+32   else yearOK = False
+33   if monthOK ∧ dayOK ∧ yearOK then validDate = True
+34   else validDate = False
+35 End (Function validDate)
+```
+Function validDate(aDate)
+
+
 
 <!-- page: 21 -->
 
@@ -330,7 +422,29 @@ Pseudo-code of the NextDate program implementation –getDate()
 
 21
 
-![image](assets/software-testing-020/image-013.jpeg)
+
+
+input: A set of integers from user input
+output: A date
+
+```text
+36 Function Date getDate(aDate)
+37   repeat
+38     Output("Enter a month:")
+39     Input(aDate.Month)
+40     Output("Enter a day:")
+41     Input(aDate.Day)
+42     Output("Enter a year:")
+43     Input(aDate.Year)
+44     getDate.Month = aDate.Month
+45     getDate.Day = aDate.Day
+46     getDate.Year = aDate.Year
+47   until validDate(aDate);  /* message 7 */
+48 End (Function getDate)
+```
+Function getDate(aDate)
+
+
 
 <!-- page: 22 -->
 
@@ -338,7 +452,26 @@ Pseudo-code of the NextDate program implementation – incrementDate()
 
 22
 
-![image](assets/software-testing-020/image-014.jpeg)
+
+
+input: A date
+output: The date incremented
+
+```text
+49 Function Date incrementDate(aDate)
+50   if aDate.Day < lastDayOfMonth(aDate.Month) then aDate.Day = aDate.Day + 1; /* message 8 */
+51   else
+52      aDate.Day = 1
+53      if aDate.Month = 12 then
+54         aDate.Month = 1
+55         aDate.Year = aDate.Year + 1
+56      else aDate.Month = aDate.Month + 1
+57   endif
+58 End (Function incrementDate)
+```
+Function incrementDate(aDate)
+
+
 
 <!-- page: 23 -->
 
@@ -346,7 +479,19 @@ Pseudo-code of the NextDate program implementation – printDate()
 
 23
 
-![image](assets/software-testing-020/image-015.jpeg)
+
+
+input: A date
+output: The date in string
+
+```text
+59 Procedure String printDate(aDate)
+60    Output("Day is ",aDate.Month,"/",aDate.Day,"/",aDate.Year)
+61 End (Procedure printDate)
+```
+Procedure printDate(aDate)
+
+
 
 <!-- page: 24 -->
 
@@ -356,7 +501,7 @@ Compile all the modules in the functional decomposition tree and test the whole 
 
 24
 
-![image](assets/software-testing-020/image-016.jpeg)
+Figure 1.2: Big bang integration of the nextDate program. Main 分别指向 isLeap、lastDayOfMonth、validDate、getDate、incrementDate、printDate，虚线框包含七个节点。
 
 <!-- page: 25 -->
 
@@ -378,9 +523,27 @@ Not be able to isolate them withstubs with a top-down approach
 
 25
 
-![image](assets/software-testing-020/image-017.jpeg)
 
-![image](assets/software-testing-020/image-018.jpeg)
+
+input: A date
+output: The following day of the inputted date
+
+```text
+Date : d31121999,d28022000,d28021999,next
+1 Function Date incrementDate(aDate)
+2   d12311999 = Date(12,31,1999)
+3   d02282000 = Date(02,28,2000)
+4   d02281999 = Date(02,28,1999)
+5   if aDate == d12311999 then next = Date(01,01,2000)
+6   else if aDate == d02282000 then next = Date(02,29,2000)
+7   else if aDate == d02281999 then next = Date(03,01,1999)
+8 End (Function incrementDate)
+```
+The test cases will be limited by how and what we code in the stub.
+
+
+
+Node with real code：Main。Main 指向 isLeap、lastDayOfMonth、validDate、getDate、incrementDate、printDate；灰色区域标注 Nodes that will be replaced by stubs，涵盖 getDate、incrementDate、printDate。
 
 <!-- page: 26 -->
 
@@ -401,9 +564,22 @@ isLeap_driver)
 
 26
 
-![image](assets/software-testing-020/image-019.jpeg)
 
-![image](assets/software-testing-020/image-020.jpeg)
+
+input: None (Hardcoded test cases)
+output: True if it match the expected result, otherwise false
+
+```text
+9 Function Integer lastDayOfMonth_driver()
+10  Output("Pass 1900: ",(isLeap(1900) == False))
+11  Output("Pass 1999: ",(isLeap(1999) == False))
+12  Output("Pass 2000: ",(isLeap(2000) == True))
+13 End (Function lastDayOfMonth_driver)
+```
+
+
+
+Node replaced by driver：Main。Nodes with real code（灰色区域）：isLeap、lastDayOfMonth、validDate、getDate、incrementDate、printDate；Main 分别指向六者。
 
 <!-- page: 27 -->
 
@@ -420,7 +596,7 @@ There are no strict guidelines in modules grouping
 
 27
 
-![image](assets/software-testing-020/image-021.jpeg)
+Figure 1.8: Sandwich integration of the nextDate program. Main 指向 isLeap、lastDayOfMonth、validDate、getDate、incrementDate、printDate。Bottom-up integration（左侧虚线区域）：Main、isLeap、lastDayOfMonth、validDate；Top-down integration（右侧灰色区域）：Main、getDate、incrementDate、printDate。
 
 <!-- page: 28 -->
 
@@ -467,7 +643,7 @@ Degrees of nodes in the Call Graph indicate integration sessions
 
 29
 
-![image](assets/software-testing-020/image-022.jpeg)
+Main→GetDate、IncrementDate、printDate；GetDate→ValidDate；ValidDate→lastDayOfMonth；IncrementDate→lastDayOfMonth；lastDayOfMonth→isLeap。
 
 <!-- page: 30 -->
 
@@ -483,7 +659,7 @@ units that are the endpoints of the edge.
 
 30
 
-![image](assets/software-testing-020/image-023.jpeg)
+Figure 2.2: Two pairs used in pairwise integration of the nextDate program. Main→getDate、printDate、incrementDate；getDate→validDate→lastDayOfMonth；incrementDate→lastDayOfMonth→isLeap。两个虚线配对框分别为 {Main, printDate} 与 {lastDayOfMonth, isLeap}。
 
 <!-- page: 31 -->
 
@@ -498,7 +674,7 @@ edge away from the given node.
 
 31
 
-![image](assets/software-testing-020/image-024.jpeg)
+Figure 2.4: Neighbourhood of lastDayOfMonth in neighbourhood integration of the nextDate program. Main→getDate、printDate、incrementDate；getDate→validDate→lastDayOfMonth；incrementDate→lastDayOfMonth→isLeap。虚线邻域覆盖 validDate、incrementDate、lastDayOfMonth、isLeap。
 
 <!-- page: 32 -->
 
@@ -548,7 +724,13 @@ module execution paths and messages.
 
 33
 
-![image](assets/software-testing-020/image-025.jpeg)
+
+
+Figure 3.1: A MM-Path (dotted arrows) across units A, B and C.
+- 实线结构 A：1→2→5、1→3→4→5；B：1→2→3→4；C：1→2→4→5、1→3→4→5。
+- 虚线 MM-Path：A1→A3→B1→B2→C1→C2→C4→C5→B3→B4→A4→A5→出口。
+
+
 
 <!-- page: 34 -->
 
@@ -563,9 +745,29 @@ The node sequence
 
 34
 
-![image](assets/software-testing-020/image-026.jpeg)
 
-![image](assets/software-testing-020/image-027.jpeg)
+
+a：a1→a2→a3→a4，a4→a5（虚线）、a4→a6，a5→a7（虚线）、a6→a7，a7→a8；a4→b1（msg1），b5→a6（msg1 return）。
+b：b1→b2→b3→b4，b4→b2、b4→b5；b2→c1（msg2），c9→b2（msg2 return）。
+c：c1→c2，c2→c3（虚线）、c2→c4，c3→c9（虚线），c4→c5，c5→c6、c5→c7（虚线），c6→c8、c7→c8（虚线），c8→c9。
+
+
+
+
+
+```text
+<a1, a2, a3, a4>
+    message msg1
+<b1, b2>
+    message msg2
+<c1, c2, c4, c5, c6, c8, c9>
+    msg2 return
+<b3, b4, (b2, b3, b4)*, b5>
+    msg1 return
+<a6, a7, a8>
+```
+
+
 
 <!-- page: 35 -->
 
@@ -580,7 +782,22 @@ The following fragment represent the first MM-Path for “5/27/2002”
 
 35
 
-![image](assets/software-testing-020/image-028.jpeg)
+
+
+~~~text
+Main(1,2)
+    message1
+    getDate(36,37,38,39,40,41,42,43,44,45,46,47)
+        message7
+        validDate(24,25,26,27,28)
+            message6
+            lastDayOfMonth(14,15,16,23);  /* Point of quiescence */
+        validDate(28,30,31,33,35)
+    getDate(48)
+Main(3)
+~~~
+
+
 
 <!-- page: 36 -->
 
@@ -604,4 +821,12 @@ Comparison of Integration Testing Strategies
 
 37
 
-![image](assets/software-testing-020/image-029.jpeg)
+
+
+|Strategy Basis|Ability to test interfaces|Ability to test co-functionality|Fault isolation and resolution|
+|---|---|---|---|
+|Functional Decomposition|acceptable, but can be deceptive (phantom edges)|limited to pairs of units|good to a faulty unit|
+|Call Graph|acceptable|limited to pairs of units|good to a faulty unit|
+|MM-Path|excellent|complete|excellent to a faulty unit execution path|
+
+

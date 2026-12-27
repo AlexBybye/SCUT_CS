@@ -35,7 +35,14 @@ locator_type: none
 
 1. W model
 
-![image](assets/software-testing-026/image-001.png)
+
+
+3.2 W模型
+开发流程：需求分析→概要设计→详细设计→编码→集成→确认→交付。
+相应测试流程：需求测试→功能测试→设计测试→单元测试→集成测试→确认测试→系统测试。
+中国软件评测中心。
+
+
 
 <!-- question: software-testing-026-Q2 -->
 
@@ -68,7 +75,20 @@ locator_type: none
 
 1、Briefly describe  JUnit  framework through drawing its structure graph?  （**8 points**）
 
-![image](assets/software-testing-026/image-002.png)s
+
+
+JUnit框架 UML 图：
+|类型|属性/方法|设计模式标注|
+|---|---|---|
+|Test|run(TestResult)|Composite:Component|
+|TestCase|run(TestResult), runTest(), setUp(), tearDown(); fName|Command, Template Method, Composite:Leaf, Pluggable Selector|
+|TestSuite|run(TestResult), addTest(Test)|Composite|
+|TestResult||Collecting Parameter|
+|未命名子类|runTest()|Adapter (Class)|
+
+TestCase 与 TestSuite 实现 Test；TestSuite 聚合 Test（fTests）；TestCase 关联 TestResult；未命名子类继承 TestCase。
+
+s
 
 2、Briefly describe the primary tasks of  Unit Testing？（**6 points**）
 
@@ -94,7 +114,7 @@ locator_type: none
 
 3、How do you understand the relation between the Cost of Bugs and time when Bug is found?（6 **points**）
 
-![image](assets/software-testing-026/image-003.png)
+成本柱状图（纵轴0–100，刻度间隔20）：需求分析接近0，设计约1，编程约10，测试约50，发布约100。缺陷处理成本随项目进程显著增长。图例：成本。
 
 4、Please descricbe  the difference between  Top-down Integration and Bottom-up Integration  through drawing their model graph？（**8 points**）
 - Top-down

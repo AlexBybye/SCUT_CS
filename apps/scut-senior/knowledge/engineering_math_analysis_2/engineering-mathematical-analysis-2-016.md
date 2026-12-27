@@ -77,7 +77,7 @@ locator_type: none
 
 四、**证明题**（本题10分）
 
-6.      证明级数![formula-object](assets/engineering-mathematical-analysis-2-016/image-062.png)上一致收敛。
+6.      证明级数$\displaystyle\sum_{n=1}^\infty\frac{(-1)^n(1-e^{-nx})}{n^2+x^2}$ 在 $[0,+\infty)$上一致收敛。
 
 五、**应用题**（本题10分）
 
