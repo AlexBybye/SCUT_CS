@@ -100,3 +100,10 @@ def test_validation_marker_invalidates_modified_draft_and_submit_is_immutable(tm
     review["records"][1][-1]="更改的人工说明"
     write_json(root/"reviews/a.json",review)
     assert status(root)["validated"]==0
+
+
+def test_display_math_closes_before_trailing_score():
+    from scut_senior_worker.manual_review import _literal_math_spans
+    body="$$x=1$$（2分）\n\n证明如下。\n\n$$y=2$$（3分）"
+    spans=_literal_math_spans(body)
+    assert [body[a:b] for a,b in spans]==["$$x=1$$","$$y=2$$"]

@@ -168,6 +168,38 @@ def _literal_locators(marks,a,b,headings):
     return ("heading" if headings else "none"),None,None
 
 
+
+def _literal_math_spans(body):
+    """Pair exact display delimiters outside fenced code.
+
+    The closing delimiter can be followed by a score or punctuation. Do not
+    extend it to a later line merely because the line has trailing prose.
+    """
+    ranges=[];start=0;offset=0;fence=None
+    for line in body.splitlines(keepends=True):
+        mark=_FENCE_RE.match(line.rstrip("\r\n"))
+        if fence:
+            if mark and mark.group(1)[0]==fence[0] and len(mark.group(1))>=fence[1]:
+                fence=None;start=offset+len(line)
+        elif mark:
+            if start<offset:ranges.append((start,offset))
+            marker=mark.group(1);fence=(marker[0],len(marker))
+        offset+=len(line)
+    if not fence and start<len(body):ranges.append((start,len(body)))
+    protected=[]
+    for a,b in ranges:
+        i=a;opening=None;kind=None
+        while i<b:
+            if opening is None:
+                if body.startswith("$$",i) and (i==a or body[i-1]!="\\"):
+                    opening=i;kind="$$";i+=2;continue
+                if body.startswith(r"\[",i):
+                    opening=i;kind=r"\]";i+=2;continue
+            elif body.startswith(kind,i) and (kind!="$$" or i==a or body[i-1]!="\\"):
+                protected.append((opening,i+2));opening=None;kind=None;i+=2;continue
+            i+=1
+    return protected
+
 def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_links=False):
     from .corpus_builder import _extract_assets,_is_atomic_block
     entry,path,body=read_text(review_root,source_id);_,root,byid=inventory(review_root)
@@ -176,11 +208,11 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
         raise ValueError(f"{source_id}: review identity/hash/assignment mismatch")
     records=review.get("records")
     if not isinstance(records,list) or not records:raise ValueError("empty manual review")
-    from .structure_index import _FORMULA,_INLINE
+    from .structure_index import _INLINE
     # Syntax validation only: an explicitly reviewed boundary may not cut an
     # intact Markdown image or mathematical delimiter pair. No boundaries are
     # proposed or changed by this checker.
-    protected=[(m.start(),m.start()+len(m.group().rstrip())) for m in _FORMULA.finditer(body)]
+    protected=_literal_math_spans(body)
     protected.extend((m.start(),m.end()) for m in _INLINE.finditer(body))
     marks=_locator_marks(body)
     protected.extend((a,b) for a,b,_,_ in marks)
