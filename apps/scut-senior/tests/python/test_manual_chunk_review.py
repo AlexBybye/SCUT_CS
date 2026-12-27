@@ -109,6 +109,16 @@ def test_display_math_closes_before_trailing_score():
     assert [body[a:b] for a,b in spans]==["$$x=1$$","$$y=2$$"]
 
 
+def test_malformed_inline_double_dollar_does_not_swallow_display():
+    from scut_senior_worker.manual_review import _literal_math_spans
+    body = "$T_2=$$(n+1)X_i$ text.\n\n$$a=1$$\n\n$$b=2$$"
+    assert [body[a:b] for a,b in _literal_math_spans(body)] == ["$$a=1$$", "$$b=2$$"]
+    body = "$x$ then $y$ and $$a=1$$ then $z$."
+    assert [body[a:b] for a,b in _literal_math_spans(body)] == ["$$a=1$$"]
+    body = "$5 then $$a=1$$ and $x$.\n\n$$\nb=2\n$$"
+    assert [body[a:b] for a,b in _literal_math_spans(body)] == ["$$a=1$$", "$$\nb=2\n$$"]
+
+
 def test_duplicate_corrupt_metadata_requires_explicit_intact_evidence(tmp_path):
     from scut_senior_worker.manual_review import sha_text
     _,root=fixture(tmp_path)

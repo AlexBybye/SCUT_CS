@@ -190,15 +190,35 @@ def _literal_math_spans(body):
     if not fence and start<len(body):ranges.append((start,len(body)))
     protected=[]
     for a,b in ranges:
-        i=a;opening=None;kind=None
+        i=a;opening=None;kind=None;inline_open=False
         while i<b:
             if opening is None:
+                if body[i] in "\r\n":
+                    inline_open=False
                 if body.startswith("$$",i) and (i==a or body[i-1]!="\\"):
+                    # A transcribed inline formula can contain an accidental
+                    # double dollar, e.g. $T_2=$$(n+1)X_i$.  Only ignore the
+                    # inner pair where the next unescaped delimiter on this
+                    # same line is a *single* dollar, i.e. the existing inline
+                    # context has a closing delimiter.  Do not allow a malformed
+                    # inline token to swallow subsequent independent displays.
+                    if inline_open:
+                        j=i+2
+                        while j<b and body[j] not in "\r\n":
+                            if body[j]=="$" and body[j-1]!="\\":
+                                break
+                            j+=1
+                        if j<b and body[j]=="$" and not body.startswith("$$",j):
+                            i+=2;continue
+                    inline_open=False
                     opening=i;kind="$$";i+=2;continue
                 if body.startswith(r"\[",i):
+                    inline_open=False
                     opening=i;kind=r"\]";i+=2;continue
+                if body[i]=="$" and (i==a or body[i-1]!="\\"):
+                    inline_open=not inline_open
             elif body.startswith(kind,i) and (kind!="$$" or i==a or body[i-1]!="\\"):
-                protected.append((opening,i+2));opening=None;kind=None;i+=2;continue
+                protected.append((opening,i+2));opening=None;kind=None;inline_open=False;i+=2;continue
             i+=1
     return protected
 
