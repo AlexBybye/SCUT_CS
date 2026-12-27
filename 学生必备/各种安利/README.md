@@ -21,7 +21,7 @@ Skill 安利最早是主 README 里第三期仓库建设 🔴 高等目标（基
 ### 去哪儿找
 
 - [SKILL 安利](./SKILL安利/README.md) —— 给 Claude Code、Codex、Cursor 这类 Agent 用的 skill，清单待补。
-- [网站安利](./网站安利/README.md) —— 待撰写，前面的区域以后再来探索吧。
+- [网站&仓库安利](./网站&仓库安利/README.md) —— 一些好用的网站，比如学习平台、文档平台等。
 - [实用工具安利](./实用工具安利/README.md) —— 传文件、截图、整理 PDF、连校园网这些用得上的工具，以 Windows 为主。
 
 ## 二、收什么，不收什么
