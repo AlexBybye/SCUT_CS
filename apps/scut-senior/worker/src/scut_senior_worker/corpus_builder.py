@@ -44,7 +44,7 @@ from .corpus_validator import (
 )
 
 
-BUILDER_VERSION = "0.4.0"
+BUILDER_VERSION = "0.5.0"
 LOCATOR_CONTRACT_VERSION = "locator-v1"
 CANDIDATE_SCHEMA_VERSION = "corpus-candidate-v1"
 COURSE_INDEX_SCHEMA_VERSION = "course-index-v1"
@@ -890,6 +890,7 @@ def build_candidate(
         p.name: _sha(p.read_bytes()) for p in (
             Path(__file__), Path(__file__).with_name("corpus_validator.py"),
             Path(structure_index.__file__), Path(__file__).with_name("study_passages.py"),
+            Path(__file__).with_name("structure_v3.py"),
         )
     }
     tokenizer = None
@@ -1119,8 +1120,8 @@ def _validate_candidate_payload(
     if metadata.get("schema_version") != CANDIDATE_SCHEMA_VERSION:
         errors.append("candidate schema_version is invalid")
     builder_version = metadata.get("builder_version")
-    structured = builder_version in {"0.3.0", BUILDER_VERSION}
-    if builder_version not in {"0.2.0", "0.3.0", BUILDER_VERSION}:
+    structured = builder_version in {"0.3.0", "0.4.0", BUILDER_VERSION}
+    if builder_version not in {"0.2.0", "0.3.0", "0.4.0", BUILDER_VERSION}:
         errors.append("unsupported candidate builder version")
     shared_hashes: dict[str, str] | None = None
     if structured:
@@ -1130,7 +1131,7 @@ def _validate_candidate_payload(
         if (lifecycle.get("schema_version") != "corpus-lifecycle-v1"
                 or lifecycle.get("source_commit") != metadata.get("source_commit")
                 or lifecycle.get("builder_version") != builder_version
-                or lifecycle.get("structure_version") != ("structure-v1" if builder_version == "0.3.0" else STRUCTURE_VERSION)
+                or lifecycle.get("structure_version") != ({"0.3.0": "structure-v1", "0.4.0": "structure-v2"}.get(builder_version, STRUCTURE_VERSION))
                 or not isinstance(lifecycle.get("sources"), dict)):
             errors.append("invalid lifecycle manifest binding")
         else:

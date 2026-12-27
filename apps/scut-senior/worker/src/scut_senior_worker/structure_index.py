@@ -7,9 +7,10 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 
-STRUCTURE_VERSION = 'structure-v2'
+STRUCTURE_VERSION = 'structure-v3'
 ROLES = {'question', 'answer', 'explanation', 'definition', 'example', 'code', 'formula', 'outline', 'other'}
 _COURSE_ALIASES = {
+    'engineering_math_analysis_1': {'单调有界收敛定理': ('单调有界定理',)},
     'data_structure': {
         '链表': ('linked list',), '拓扑排序': ('topological sort',),
         '快速排序': ('quicksort', 'quick sort', 'quick-sort', '快排'), '哈夫曼': ('Huffman', 'Huffmann', '霍夫曼'),
@@ -293,7 +294,7 @@ def _document_mode(source, text):
     return 'passage'
 
 
-def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_chars, preview=False, tokenizer=None):
+def _chunk_document_v2(*, parsed, source, markdown_path, knowledge_root, max_chunk_chars, preview=False, tokenizer=None):
     from .corpus_builder import _extract_assets, _is_image_preview_document, _is_atomic_block
     if preview and _is_image_preview_document(parsed): return []
     body=parsed.body; out=[]; sid=source['source_id']; mode=_document_mode(source,body); regions=list(_regions(body,source))
@@ -336,7 +337,11 @@ def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_c
                 role='answer' if source.get('document_role')=='past_exam_answer' else ('question' if qid or explicit else _role(content,source))
                 k='answer' if role=='answer' else 'question' if role=='question' else 'passage'
                 # Separate explicitly marked inline answer from question, preserving parent and traceable text.
-                labels=[m.start() for m in re.finditer(r'(?im)^\s*(?:答案|参考答案|解答|answer|solution)\s*[:：]',content) if m.start()>0]
+                marker = re.compile(r'(?im)^[ \t]*(?:\*\*)?(?:答案|参考答案|解答|解|解析|证|answer|solution)(?:\*\*)?[ \t]*[:：]')
+                labels = [m.start() for m in marker.finditer(content)]
+                if labels and not content[:labels[0]].strip():
+                    role = k = 'answer'
+                    labels.pop(0)
                 positions=[0]+labels+[len(content)]
                 for z,(x,y) in enumerate(zip(positions,positions[1:])):
                     part=content[x:y]; r='answer' if z else role; kind='answer' if z else k
@@ -391,22 +396,57 @@ def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_c
     return out
 
 
+
+def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_chars, preview=False, tokenizer=None):
+    """Current extractive structure builder; v2 remains available for audits."""
+    from .structure_v3 import chunk_document as build_v3
+    return build_v3(parsed=parsed, source=source, markdown_path=markdown_path,
+                    knowledge_root=knowledge_root, max_chunk_chars=max_chunk_chars,
+                    preview=preview, tokenizer=tokenizer)
+
+
+_GENERIC_CONCEPT = re.compile(
+    r"(?i)^(?:定义|定理|引理|例题|例子|证明|证明模板|题目|答案|解答|解析|解|"
+    r"注意|说明|总结|小结|目标|结论|练习|习题|参考|课程概览|课程简介|目录|封面|"
+    r"教材信息|教师信息|课程安排|实验教学|课程考核|考试说明|选择题|填空题|判断题|计算题|"
+    r"problem|exercise|answer|solution|definition|example|proof|summary|contents)(?:\s*\d+)?$"
+)
+
+
+def _valid_concept(name):
+    if not isinstance(name,str):return False
+    name=name.strip(" *#：:")
+    return (2<=len(name)<=48 and not _GENERIC_CONCEPT.fullmatch(name)
+            and not re.search(r"[?？!！。；;@]|https?://|^(?:请|试|计算|求解|回答|说明)\s*|^\d+$",name)
+            and bool(re.search(r"[\u3400-\u9fffA-Za-z]{2,}",name)))
+
+
 def _terms(chunk):
     text = chunk.get('text', '')
     result = {}
-    # A lone document title is usually bibliographic, not a concept.
+    def add(name, alias=None):
+        name=name.strip(" *#：:")
+        if _valid_concept(name):
+            entry=result.setdefault(name,set())
+            if alias and _valid_concept(alias):entry.add(alias.strip())
+    # Names in literal section headings are preferred over numbered prose.
     for title in chunk.get('heading_path', [])[1:][-3:]:
-        title = re.sub(r'^\s*(?:\d+(?:\.\d+)*|第[一二三四五六七八九十\d]+[章节])\s*[.、:：]?\s*', '', title).strip()
-        if 2 <= len(title) <= 48:
-            result.setdefault(title, set())
-    # Extract explicit terms and bilingual parentheticals, avoiding generic
-    # prose fragments and interpreting neither definitions nor aliases as facts.
+        title = re.sub(r'^\s*(?:\d+(?:\.\d+)*|第[一二三四五六七八九十\d]+[章节]|[一二三四五六七八九十]+[、．.])\s*[.、:：]?\s*', '', title).strip()
+        add(title)
+    # Explicitly labelled/bold terms in notes, slides or definitions. Ignore
+    # administrative fields and question sentences rather than invent terms.
+    for m in re.finditer(r'(?m)^\s*(?:[-*+]\s+)?(?:\*\*)?([\u3400-\u9fffA-Za-z][\u3400-\u9fffA-Za-z0-9 +_.-]{1,27})(?:\*\*)?\s*[:：]',text):
+        name=m.group(1).strip()
+        if not re.search(r'(?i)电话|邮箱|联系人|姓名|学号|班级|教师|联系方式|群号|地址|notice|student|name|email',name):
+            add(name)
+    # Extract only explicit terms and bilingual parentheticals. These are
+    # lookup aids anchored to the original slice, not generated facts.
     for m in re.finditer(r'([\u3400-\u9fff]{2,12})\s*[（(]([A-Za-z][A-Za-z -]{2,45})[）)]', text):
-        result.setdefault(m.group(1), set()).add(m.group(2).strip())
-    for m in re.finditer(r'(?m)^\s*(?:定义|术语|概念)[：:]\s*([\u3400-\u9fffA-Za-z][\u3400-\u9fffA-Za-z0-9 -]{1,25})', text):
-        result.setdefault(m.group(1).strip(), set())
+        add(m.group(1),m.group(2).strip())
+    for m in re.finditer(r'(?m)称为\s*(?:\*\*)?([\u3400-\u9fffA-Za-z][\u3400-\u9fffA-Za-z0-9 +_.-]{1,23})(?:\*\*)?(?=[，。；、（(\n])',text):
+        name=m.group(1).strip()
+        if not re.search(r'因此|因为|如果|的是|的一个|的所有|如下',name):add(name)
     return result
-
 
 def _question_key(chunk):
     value = chunk.get('question_id')
@@ -505,6 +545,18 @@ def build_study_index(course_id, chunks, sources):
         for i, cid in enumerate(members):
             # Adjacent material carries shared context without quadratic links.
             by_id[cid]['evidence_ids'] = members[max(0, i-1):i] + members[i+1:i+2]
+        # Long same-unit children are separately citable but a late answer
+        # or proof step can still reopen its actual initial question/theorem.
+        # At most one stem and one solution anchor supplements adjacency.
+        if len(members)>1:
+            first=members[0]
+            stem=next((cid for cid in members if by_id[cid].get("role")=="question"),None)
+            solution=next((cid for cid in members if by_id[cid].get("role")=="answer"),None)
+            for cid in members:
+                row=by_id[cid]
+                for anchor in (stem or first,solution):
+                    if anchor and anchor!=cid and anchor not in row["evidence_ids"]:
+                        row["evidence_ids"].append(anchor)
     # Adjacent slides under the same nonempty section can be traversed, while
     # avoiding links across unrelated slide decks or section boundaries.
     for left, right in zip(chunks, chunks[1:]):
