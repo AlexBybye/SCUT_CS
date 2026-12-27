@@ -6,9 +6,8 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
-from .study_passages import passage_ranges
 
-STRUCTURE_VERSION = 'structure-v1'
+STRUCTURE_VERSION = 'structure-v2'
 ROLES = {'question', 'answer', 'explanation', 'definition', 'example', 'code', 'formula', 'outline', 'other'}
 _COURSE_ALIASES = {
     'data_structure': {
@@ -45,242 +44,285 @@ def _role(text, source):
     return 'other'
 
 
-def _find_span(body, text, cursor):
-    # Legacy packing normalizes paragraph whitespace. Matching whitespace
-    # flexibly recovers the exact original slice without inventing offsets.
-    words = re.split(r'\s+', text.strip())
-    if not words or not words[0]:
-        raise ValueError('empty chunk cannot be bound to source')
-    pattern = r'\s+'.join(re.escape(word) for word in words)
-    match = re.search(pattern, body[cursor:])
-    if not match:
-        raise ValueError('legacy chunk cannot be bound to source text')
-    return cursor + match.start(), cursor + match.end()
+# Scan the original Markdown once. Page/heading markers are locator metadata,
+# never an intermediate legacy retrieval chunk. All emitted spans address body.
+_LIST_START = re.compile(r'^\s*(?:[-*+]\s+|(?:\d+[.、)]|[（(]\d+[）)])\s*\S)')
+_LABEL = re.compile(r'(?i)^\s*(?:定义|定理|命题|性质|推论|例题|示例|证明|解析|答案|实验目的|实验原理|实验环境|实验任务|实验步骤|步骤\s*[一二三四五六七八九十\d]+|definition|theorem|example|proof|solution|objective|prerequisite|step\s+\d+)\s*[:：.]')
+_FORMULA = re.compile(r'(?ms)^[ \t]*(?:\$\$.*?\$\$|\\\[.*?\\\])[ \t]*(?:\n|$)')
+_INLINE = re.compile(r'!\[[^\]\n]*\]\([^\n)]*\)|(?<!\\)(?<!\$)\$(?!\$)(?:\\.|[^$\n])+?(?<!\\)\$(?!\$)|\\\([^\n]*?\\\)')
+_Q_START = re.compile(r'(?i)^\s*(?:\*\*)?(?:(?:第\s*)?(\d{1,3})\s*(?:[.、．)]|题[：:]?)|[（(](\d{1,3})[）)]|question\s+(\d{1,3})\b)\s*\S')
+_Q_SECTION = re.compile(r'(?i)^\s*(?:\*\*)?(?:(?:[IVX]+|[一二三四五六七八九十]+|\d+)\s*[.、．]\s*)?(?:单项选择题|多项选择题|选择题|填空题|判断题|简答题|计算题|应用题|解答题|编程题|select the correct|fill in the blanks|multiple.choice|true or false)')
+_CODE_DECL = re.compile(r'(?m)^(?:async\s+def\s+\w+\s*\(|def\s+\w+\s*\(|class\s+\w+\b|(?:public\s+|private\s+|protected\s+|static\s+|final\s+|inline\s+|extern\s+)*(?:[A-Za-z_][\w:<>,*&\[\] ]+\s+)[A-Za-z_]\w*\s*\([^;\n]*\)\s*(?:\{|$))')
 
 
-def _semantic_ranges(text):
-    """Split explicitly labelled prose while keeping structured blocks intact."""
-    if re.search(r'(?m)^\s*(?:```|~~~|\$\$|\\\[|\\\])', text):
-        return [(0, len(text))]
-    labels = list(re.finditer(
-        r'(?im)^[ \t]*(?:定义|定理|例题|示例|解析|实验目的|实验原理|实验环境|实验步骤|实验任务|步骤\s*[一二三四五六七八九十\d]+|'
-        r'definition|theorem|example|explanation|objective|prerequisite|step\s+\d+)\s*[:：.]', text))
-    if len(labels) < 2:
-        # Split only clearly separated substantial prose paragraphs. Keep
-        # image/table/list/short continuation paragraphs with their context.
-        blocks = list(re.finditer(r'(?m)^\S[^\n]*(?:\n(?![ \t]*\n)[^\n]+)*', text))
-        if len(blocks) < 3 or any(len(m.group().strip()) < 50 or re.search(r'(?m)^\s*(?:!\[|\||[-*+]\s|\d+\.)', m.group()) for m in blocks):
-            return [(0, len(text))]
-        boundaries = [0] + [m.start() for m in blocks[1:]] + [len(text)]
-        return list(zip(boundaries, boundaries[1:]))
-    boundaries = [0] + [m.start() for m in labels[1:]] + [len(text)]
-    return list(zip(boundaries, boundaries[1:]))
+def _regions(body, source):
+    from .corpus_validator import _LOCATOR_RE, _HEADING_RE, _FENCE_RE
+    page = slide = question = None
+    stack = []
+    begin = None
+    pending_heading = None
+    fence = None
+    math_end = None
+    pos = 0
+    def context():
+        return (page, slide, question, tuple(stack) or (source['source_title'],))
+    def emit(stop):
+        nonlocal begin, pending_heading
+        if begin is not None and body[begin:stop].strip():
+            yield begin, stop, context(), False
+            pending_heading = None
+        elif pending_heading is not None:
+            yield pending_heading[0], pending_heading[1], pending_heading[2], True
+        begin = None
+        pending_heading = None
+    for line in body.splitlines(keepends=True):
+        e = pos + len(line)
+        clean = line.rstrip('\r\n')
+        mark = _FENCE_RE.match(clean)
+        if fence is not None:
+            if mark and mark.group(1)[0] == fence[0] and len(mark.group(1)) >= fence[1]:
+                fence = None
+            pos = e; continue
+        if math_end is not None:
+            if clean.strip().endswith(math_end): math_end = None
+            pos = e; continue
+        if mark:
+            if begin is None: begin = pos
+            fence = (mark.group(1)[0], len(mark.group(1)))
+            pos = e; continue
+        stripped = clean.strip()
+        if stripped.startswith('$$') and not (len(stripped)>2 and stripped.endswith('$$')):
+            if begin is None: begin = pos
+            math_end = '$$'; pos = e; continue
+        if stripped.startswith(r'\[') and not stripped.endswith(r'\]'):
+            if begin is None: begin = pos
+            math_end = r'\]'; pos = e; continue
+        markers = list(_LOCATOR_RE.finditer(clean))
+        if markers:
+            if clean[:markers[0].start()].strip():
+                if begin is None: begin=pos
+                yield from emit(pos+markers[0].start())
+            else:
+                yield from emit(pos)
+            last = markers[0].start()
+            for m in markers:
+                if clean[last:m.start()].strip():
+                    yield pos+last, pos+m.start(), context(), False
+                kind,value=m.group(1).casefold(),m.group(2).strip()
+                if kind=='page': page=int(value); slide=None
+                elif kind=='slide': slide=int(value); page=None
+                else: question=value
+                last=m.end()
+            if clean[last:].strip(): begin=pos+last
+            pos=e; continue
+        heading=_HEADING_RE.match(clean)
+        if heading:
+            yield from emit(pos)
+            level=int(len(heading.group(1))); title=heading.group(2).strip()
+            stack[:]=stack[:level-1]; stack.append(title)
+            a=pos+heading.start(2); b=a+len(title)
+            pending_heading=(a,b,context()); pos=e; continue
+        if stripped and begin is None: begin=pos
+        pos=e
+    yield from emit(len(body))
 
 
-def _code_ranges(text):
-    """Recognize only top-level definitions; retain unknown fences whole."""
-    fence = re.search(r'(?m)^[ \t]*(```|~~~)([\w+#-]*)[^\n]*\n', text)
-    if fence:
-        language = fence.group(2).casefold()
-        if language not in {'python', 'py', 'c', 'cpp', 'c++', 'java'}:
-            return None
-        close = re.search(r'(?m)^[ \t]*' + re.escape(fence.group(1)) + r'[ \t]*$', text[fence.end():])
-        if not close:
-            return None
-        region_start, region_end = fence.end(), fence.end() + close.start()
-    else:
-        region_start, region_end = 0, len(text)
-    region = text[region_start:region_end]
-    pattern = re.compile(r'(?m)^(?:async\s+def\s+\w+\s*\(|def\s+\w+\s*\(|class\s+\w+\b|(?:public\s+|private\s+|protected\s+|static\s+|final\s+|inline\s+|extern\s+)*(?:[A-Za-z_][\w:<>,*&\[\] ]+\s+)[A-Za-z_]\w*\s*\([^;\n]*\)\s*(?:\{|$))')
-    marks = list(pattern.finditer(region))
-    if len(marks) < 2:
-        return None
-    boundaries = [0]
-    for mark in marks[1:]:
-        at = region_start + mark.start()
-        # Attach a contiguous leading comment to its declaration.
-        prefix = text[boundaries[-1]:at]
-        comment = re.search(r'(?m)(?:^[ \t]*(?://|#|\*).*(?:\n|$))+\s*$', prefix)
-        if comment:
-            at = boundaries[-1] + comment.start()
-        if at > boundaries[-1]:
-            boundaries.append(at)
-    boundaries.append(len(text))
-    return list(zip(boundaries, boundaries[1:]))
+def _paragraphs(text, split_lists=False):
+    """Original-offset blocks. Atomic fences/math stay intact for typed splitting."""
+    lines=list(re.finditer(r'[^\n]*(?:\n|$)',text))
+    start=None; fence=None; math_end=None; table=False
+    for m in lines:
+        if m.start()==m.end(): continue
+        line=m.group(); stripped=line.strip()
+        f=re.match(r'^\s*(`{3,}|~{3,})',line)
+        if fence:
+            if f and f.group(1)[0]==fence[0] and len(f.group(1))>=fence[1]:
+                yield start,m.end(),'code'; start=None; fence=None
+            continue
+        if math_end:
+            if stripped.endswith(math_end):
+                yield start,m.end(),'formula'; start=None; math_end=None
+            continue
+        if f:
+            if start is not None: yield start,m.start(),'table' if table else 'prose'
+            start=m.start(); table=False; fence=(f.group(1)[0],len(f.group(1))); continue
+        if stripped.startswith(('$$',r'\[')):
+            if start is not None: yield start,m.start(),'table' if table else 'prose'
+            start=m.start(); table=False; end='$$' if stripped.startswith('$$') else r'\]'
+            if len(stripped)>2 and stripped.endswith(end):
+                yield start,m.end(),'formula'; start=None
+            else: math_end=end
+            continue
+        is_table=stripped.startswith('|') and stripped.endswith('|')
+        if not stripped:
+            if start is not None: yield start,m.start(),'table' if table else 'prose'
+            start=None; table=False; continue
+        if start is None: start=m.start(); table=is_table; continue
+        if is_table!=table or (not table and (_LABEL.match(line) or (split_lists and _LIST_START.match(line)))):
+            yield start,m.start(),'table' if table else 'prose'; start=m.start(); table=is_table
+    if start is not None: yield start,len(text),'code' if fence else 'formula' if math_end else 'table' if table else 'prose'
 
 
-def _outline_ranges(text, source):
-    if not re.search(r'回忆版|回忆整理|考试回忆|复习提纲', str(source.get('source_title', ''))):
-        return [(0, len(text))]
-    if re.search(r'(?m)^\s*(?:```|~~~|\$\$|\\\[|\|)', text):
-        return [(0, len(text))]
-    blocks = list(re.finditer(r'(?m)^\S[^\n]*(?:\n(?![ \t]*\n)[^\n]+)*', text))
-    boundaries = []
-    pending = None
-    for block in blocks:
-        body = block.group().strip()
-        if re.fullmatch(r'(?:代码填空|程序填空|解答题|大题|应用题)\s*[：:]', body):
-            if body.startswith('应用题'):
-                boundaries.append(block.start())
-                break
-            pending = block.start()
-        elif len(body) >= 4:
-            boundaries.append(pending if pending is not None else block.start())
-            pending = None
-    if len(boundaries) < 3:
-        return [(0, len(text))]
-    cuts = [0] + [p for p in boundaries[1:] if p > 0] + [len(text)]
-    return list(zip(cuts, cuts[1:]))
+def _split_bounded(text, budget, *, code=False):
+    """Prefer real boundaries; only a long indivisible passage uses lexical cuts.
 
-
-def _kind(text, source, original):
-    title = str(source.get('source_title', ''))
-    if re.search(r'(?im)^\s*(?:```|~~~|(?:async\s+)?def\s+\w+\s*\(|class\s+\w+\b)', text):
-        return 'code'
-    if re.search(r'(?i)实验|实训|laboratory|experiment', title + ' ' + text[:160]):
-        return 'lab'
-    if re.search(r'回忆版|回忆整理|考试回忆|复习提纲', title):
-        return 'outline'
-    if re.search(r'(?m)^\s*(?:\$\$|\\\[)|公式[：:]', text):
-        return 'formula'
-    if original.get('locator_type') == 'slide':
-        return 'slide'
-    return 'question' if _role(text, source) == 'question' else ('page' if original.get('locator_type') == 'page' else 'passage')
-
-
-def _bounded_ranges(text, limit):
-    """Prefer paragraph and sentence cuts; preserve atomic structured blocks."""
-    if len(text) <= limit:
-        return [(0, len(text))]
-    # Fences, display math, and tables must remain intact, even if oversize.
-    from .corpus_builder import _is_atomic_block
-    atomic = re.compile(r'(?ms)^[ \t]*(```[^\n]*\n.*?^[ \t]*```[^\n]*|~~~[^\n]*\n.*?^[ \t]*~~~[^\n]*|\$\$[^\n]*\$\$[ \t]*$|\$\$\s*\n.*?^[ \t]*\$\$[^\n]*|\\\[\s*\n.*?^[ \t]*\\\][^\n]*|(?:\|[^\n]*\n)+\|[^\n]*)')
-    protected = [(m.start(), m.end(), True) for m in atomic.finditer(text) if _is_atomic_block(m.group())]
-    # These tokens cannot be split even though they do not qualify as
-    # oversized atomic blocks in the builder contract.
-    inline = re.compile(r'!\[[^\]\n]*\]\([^\n)]*\)|(?<!\\)(?<!\$)\$(?!\$)(?:\\.|[^$\n])+?(?<!\\)\$(?!\$)|\\\([^\n]*?\\\)')
-    protected.extend((m.start(), m.end(), _is_atomic_block(m.group())) for m in inline.finditer(text)
-                     if not any(a <= m.start() and m.end() <= b for a, b, _ in protected))
-    protected.sort()
-    result = []
-    start = 0
-    while start < len(text):
-        tentative = min(len(text), start + limit)
-        if tentative == len(text):
-            result.append((start, tentative))
-            break
-        inside = next(((a, b, atomic_block) for a, b, atomic_block in protected if a < tentative < b), None)
-        if inside:
-            a, b, atomic_block = inside
-            if a <= start and b - start > limit and not atomic_block:
-                raise ValueError('inline image or formula exceeds chunk limit')
-            cut = a if a > start else b
+    Formula/image tokens are never cut, even if they exceed the normal budget.
+    Large fenced code is split by declaration/line, not retained as one giant span.
+    """
+    protected=sorted([(m.start(),m.end()) for m in _FORMULA.finditer(text)]+[(m.start(),m.end()) for m in _INLINE.finditer(text)])
+    merged=[]
+    for a,b in protected:
+        if merged and a<merged[-1][1]: merged[-1]=(merged[-1][0],max(b,merged[-1][1]))
+        else: merged.append((a,b))
+    protected=merged
+    # No quadratic scan over every protected token on code/data dumps.
+    import bisect
+    starts=[x[0] for x in protected]
+    def containing(x):
+        i=bisect.bisect_right(starts,x)-1
+        return protected[i] if i>=0 and protected[i][0]<x<protected[i][1] else None
+    start=0
+    while start<len(text):
+        limit=min(len(text),start+budget)
+        if limit==len(text): yield start,limit; break
+        hit=containing(limit)
+        if hit: cut=hit[0] if hit[0]>start else hit[1]
         else:
-            candidates = [text.rfind(delim, start + limit // 2, tentative) for delim in ('\n\n', '\n', '。', '；', '. ', ' ')]
-            cut = max(candidates)
-            if cut <= start:
-                cut = tentative
-            else:
-                cut += 1
-        inside_cut = next(((a, b, atom) for a, b, atom in protected if a < cut < b), None)
-        if inside_cut:
-            a, b, atom = inside_cut
-            if a <= start and b - start > limit and not atom:
-                raise ValueError('inline image or formula exceeds chunk limit')
-            cut = a if a > start else b
-        result.append((start, cut))
-        start = cut
-    return result
+            lo=start+max(1,budget//3)
+            # Newlines and real sentence ends outrank whitespace; code uses line/record boundaries.
+            candidates=list(re.finditer(r'\n|[,;]' if code else r'\n\n|\n|[。！？；]|(?<=[.!?;])\s',text[lo:limit]))
+            cut=lo+candidates[-1].end() if candidates else max(text.rfind(' ',lo,limit)+1,limit if text.rfind(' ',lo,limit)<0 else start+1)
+            hit=containing(cut)
+            if hit: cut=hit[0] if hit[0]>start else hit[1]
+        if cut<=start: cut=limit
+        yield start,cut; start=cut
 
 
-def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_chars, preview=False, legacy):
-    body = parsed.body
-    old = legacy(parsed=parsed, source=source, markdown_path=markdown_path,
-                 knowledge_root=knowledge_root, max_chunk_chars=max(len(body) + 1, max_chunk_chars), preview=preview)
-    # Import only at call time: corpus_builder owns the validated asset rules.
-    from .corpus_builder import _extract_assets
-    output = []
-    cursor = 0
-    for original in old:
-        start, end = _find_span(body, original['text'], cursor)
-        cursor = end
-        exact = body[start:end]
-        ranges = passage_ranges(exact)
-        semantic = len(ranges) == 1
-        code = False
-        if semantic:
-            code_ranges = _code_ranges(exact)
-            if code_ranges and re.search(r'(?m)^[ \t]*(?:```|~~~)', exact) and any(b-a > max_chunk_chars for a, b in code_ranges):
-                # Keep a long complete fence atomic instead of creating an
-                # unclosed oversized fragment the builder cannot accept.
-                code_ranges = None
-            if code_ranges:
-                ranges, code = code_ranges, True
-            else:
-                ranges = _outline_ranges(exact, source)
-                if len(ranges) > 1:
-                    semantic = False
-                else:
-                    ranges = _semantic_ranges(exact)
-        base_id = original['chunk_id']
-        # A numbered group with multiple questions consists of independent
-        # passages; an explicit locator question joins its legacy fragments.
-        locator_question = original.get('question_id')
-        shared = f"{original['source_id']}:question:{locator_question}" if locator_question else None
-        pieces = []
-        for group, (a, b) in enumerate(ranges):
-            limited = _bounded_ranges(exact[a:b], max_chunk_chars)
-            for x, y in limited:
-                pieces.append((group, a + x, a + y))
-        for index, (group, a, b) in enumerate(pieces):
-            raw = exact[a:b]
-            left = len(raw) - len(raw.lstrip())
-            right = len(raw.rstrip())
-            if left >= right:
-                continue
-            chunk = dict(original)
-            chunk['chunk_id'] = base_id if len(pieces) == 1 else f'{base_id}:p{index + 1:02d}'
-            chunk['text'] = raw[left:right]
-            chunk['assets'] = _extract_assets(chunk['text'], markdown_path, knowledge_root)
-            chunk['span_start'], chunk['span_end'] = start + a + left, start + a + right
-            if not semantic and group > 0:
-                chunk['question_id'] = None
-            chunk['parent_id'] = (shared if group == 0 else None) or (f'{base_id}:semantic' if semantic else f'{base_id}:group{group + 1:02d}')
-            chunk['evidence_ids'] = []
-            chunk['role'] = _role(chunk['text'], source)
-            chunk['kind'] = 'code' if code else _kind(chunk['text'], source, original)
-            output.append(chunk)
-    # Legacy emit discards headings, so a slide containing only a heading has
-    # no retrievable chunk at all. Preserve its actual title and slide number.
-    if not (preview and not old):
-        slides = list(re.finditer(r'(?im)^[ \t]*<!--[ \t]*slide:[ \t]*(\d+)[ \t]*-->[ \t]*$', body))
-        for i, slide in enumerate(slides):
-            stop = slides[i + 1].start() if i + 1 < len(slides) else len(body)
-            section = body[slide.end():stop]
-            headings = list(re.finditer(r'(?m)^[ \t]*#{1,6}[ \t]+([^\n]+?)[ \t]*$', section))
-            if len(headings) != 1 or (section[:headings[0].start()] + section[headings[0].end():]).strip():
-                continue
-            heading = headings[0]
-            title = heading.group(1).strip()
-            if not title or re.fullmatch(r'(?i)(?:\d+(?:\s*[/／]\s*\d+)?|第\s*\d+\s*页|标题|title|单击此处添加标题)', title):
-                continue
-            start = slide.end() + heading.start(1)
-            end = start + len(title)
-            number = int(slide.group(1))
-            chunk_id = f"{source['source_id']}:s{number}:title"
-            heading_path = [source['source_title']]
-            if title != source['source_title']:
-                heading_path.append(title)
-            output.append({
-                'assets': [], 'chunk_id': chunk_id, 'course_id': source['course_id'],
-                'heading_path': heading_path, 'locator_end': number,
-                'locator_start': number, 'locator_type': 'slide', 'question_id': None,
-                'source_id': source['source_id'], 'source_title': source['source_title'],
-                'text': title, 'span_start': start, 'span_end': end,
-                'parent_id': chunk_id, 'evidence_ids': [], 'kind': 'slide', 'role': 'other',
-            })
-    output.sort(key=lambda chunk: chunk['span_start'])
-    return output
+def _budget(text, maximum, kind):
+    # Tokenizer-independent conservative envelope, length is only a backstop.
+    # Chinese/ASCII mixed material is bounded more tightly than prose in English.
+    base={'question':520,'answer':480,'outline':300,'lab':420,'slide':420,'code':440,'table':420,'formula':maximum,'passage':460}.get(kind,460)
+    sample=text[:2048]; cjk=sum('\u3400'<=x<='\u9fff' for x in sample)
+    if cjk < len(sample)*.12 and kind not in {'code','table','formula'}: base=int(base*1.45)
+    return min(maximum,base)
+
+
+def _exam_units(text, explicit_question):
+    """Question spans, including options and continuations, are a parent first.
+
+    Inferred labels only describe visible numbering; no missing question or answer is generated.
+    """
+    cuts=[]; section=''; in_choice=False; offset=0; fence=None
+    for line in text.splitlines(keepends=True):
+        f=re.match(r'^\s*(`{3,}|~{3,})',line)
+        if f:
+            marker=f.group(1)
+            if fence is None: fence=marker
+            elif marker[0]==fence[0] and len(marker)>=len(fence): fence=None
+            offset+=len(line); continue
+        if fence: offset+=len(line); continue
+        if _Q_SECTION.match(line):
+            section=next((label for label,pat in (('choice',r'选择题|choice|select the correct'),('fill',r'填空题|blanks'),('judgment',r'判断题|true or false'),('short',r'简答题'),('calculation',r'计算题'),('application',r'应用题'),('solution',r'解答题'),('code',r'编程题')) if re.search(pat,line,re.I)),'section'); in_choice=section in {'choice','fill','judgment'}
+            cuts.append((offset,None))
+        else:
+            match=_Q_START.match(line)
+            if match and (match.group(2) is None or in_choice) and not explicit_question:
+                num=next(x for x in match.groups() if x is not None)
+                cuts.append((offset,f'{section + "-" if section else ""}q{num}'))
+        offset+=len(line)
+    boundaries={0:explicit_question}
+    if not explicit_question:
+        boundaries.update(cuts)
+    positions=sorted(boundaries)
+    return [(a,b,boundaries[a]) for a,b in zip(positions,positions[1:]+[len(text)]) if a<b]
+
+
+def _document_mode(source, text):
+    role=source.get('document_role',''); title=source.get('source_title','')
+    if role=='review_outline' or re.search(r'回忆版|回忆整理|考试回忆|复习提纲|考纲',title): return 'outline'
+    if role in {'past_exam','practice_exam','past_exam_answer'} or re.search(r'试卷|真题|期末试题|考试题|往年题',title): return 'exam'
+    if re.search(r'实验|实训|laboratory|experiment',title,re.I): return 'lab'
+    if role=='lecture_slides' or source.get('locator_type')=='slide': return 'slide'
+    return 'passage'
+
+
+def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_chars, preview=False):
+    from .corpus_builder import _extract_assets, _is_image_preview_document, _is_atomic_block
+    if preview and _is_image_preview_document(parsed): return []
+    body=parsed.body; out=[]; sid=source['source_id']; mode=_document_mode(source,body); regions=list(_regions(body,source))
+    def emit(a,b,ctx,parent,question,kind,role):
+        raw=body[a:b]; left=len(raw)-len(raw.lstrip()); right=len(raw.rstrip())
+        if left>=right: return
+        a+=left; b=a+(right-left); raw=body[a:b]
+        page,slide,_,headings=ctx; locator='page' if page is not None else 'slide' if slide is not None else 'heading'
+        # Use the most recent source marker; the direct scanner never fabricates page numbers.
+        number=page if page is not None else slide
+        out.append({'chunk_id':f'{sid}:r{a}-{b}', 'source_id':sid,'source_title':source['source_title'],
+            'course_id':source['course_id'],'text':raw,'assets':_extract_assets(raw,markdown_path,knowledge_root),
+            'heading_path':list(headings),'locator_type':locator,'locator_start':number,'locator_end':number,
+            'question_id':question,'span_start':a,'span_end':b,'parent_id':parent,'evidence_ids':[],
+            'kind':kind,'role':role})
+    for start,end,ctx,title_only in regions:
+        text=body[start:end]
+        if not text.strip(): continue
+        explicit=ctx[2]
+        if title_only:
+            emit(start,end,ctx,f'{sid}:parent:{start}',explicit,'slide' if ctx[1] else 'passage','other'); continue
+        actual_mode='slide' if mode=='passage' and ctx[1] is not None else mode
+        if actual_mode=='exam' or explicit:
+            # Keep stem, options, figures and subquestions within a parent. Small questions are not shredded.
+            units=_exam_units(text,explicit)
+            for a,b,qid in units:
+                content=text[a:b]; parent=f'{sid}:explicit:{explicit}' if explicit else f'{sid}:exam:{start+a}'
+                role='answer' if source.get('document_role')=='past_exam_answer' else ('question' if qid or explicit else _role(content,source))
+                k='answer' if role=='answer' else 'question' if role=='question' else 'passage'
+                # Separate explicitly marked inline answer from question, preserving parent and traceable text.
+                labels=[m.start() for m in re.finditer(r'(?im)^\s*(?:答案|参考答案|解答|answer|solution)\s*[:：]',content) if m.start()>0]
+                positions=[0]+labels+[len(content)]
+                for z,(x,y) in enumerate(zip(positions,positions[1:])):
+                    part=content[x:y]; r='answer' if z else role; kind='answer' if z else k
+                    for l,h in _split_bounded(part,_budget(part,max_chunk_chars,kind)):
+                        emit(start+a+x+l,start+a+x+h,ctx,parent,qid,kind,r)
+            continue
+        # Prose/outline/slide/lab are not treated as exam documents. Paragraphs and list items are first-class units.
+        blocks=list(_paragraphs(text,split_lists=actual_mode in {'outline','slide','lab'}))
+        for i,(a,b,block_kind) in enumerate(blocks):
+            piece=text[a:b]; kind=block_kind if block_kind!='prose' else actual_mode
+            role=_role(piece,source)
+            if kind=='outline': role='outline'
+            elif kind=='code': role='code'
+            elif kind=='formula': role='formula'
+            elif role=='question' and actual_mode not in {'exam'}: role='other'
+            parent=f'{sid}:section:{start}' if actual_mode in {'slide','lab'} else f'{sid}:block:{start+a}'
+            if block_kind=='formula' and _is_atomic_block(piece):
+                emit(start+a,start+b,ctx,parent,None,kind,role); continue
+            # Exact table rows and code declarations guide boundaries. Large blocks are broken into bounded searchable children.
+            cuts=[0,len(piece)]
+            if block_kind=='code': cuts=sorted(set(cuts+[m.start() for m in _CODE_DECL.finditer(piece)]))
+            elif block_kind=='table': cuts=sorted(set(cuts+[m.end() for m in re.finditer(r'\n',piece)]))
+            # In tables, group nearby rows instead of flooding the index with every short cell.
+            if block_kind=='table': cuts=[0,len(piece)]
+            for x,y in zip(cuts,cuts[1:]):
+                part=piece[x:y]
+                if not part.strip(): continue
+                for l,h in _split_bounded(part,_budget(part,max_chunk_chars,kind),code=block_kind in {'code','table'}):
+                    child_parent=f'{sid}:code:{start+a+x}' if block_kind=='code' else parent
+                    emit(start+a+x+l,start+a+x+h,ctx,child_parent,None,kind,role)
+    out.sort(key=lambda c:c['span_start'])
+    # Verify exact reconstruction of every recognized content region (only whitespace may be trimmed).
+    j=0
+    for a,b,_,_ in regions:
+        pos=a
+        while j<len(out) and out[j]['span_start']<b:
+            c=out[j]
+            if c['span_start']<pos or c['span_end']>b or body[pos:c['span_start']].strip():
+                raise ValueError(f'non-lossless source segmentation at {pos}')
+            pos=c['span_end']; j+=1
+        if body[pos:b].strip(): raise ValueError(f'uncovered source text at {pos}')
+    if j!=len(out): raise ValueError('orphan source span')
+    if not out and body.strip():
+        raise ValueError('direct source parser produced no searchable units')
+    return out
 
 
 def _terms(chunk):
@@ -405,6 +447,17 @@ def build_study_index(course_id, chunks, sources):
                 and isinstance(left.get('locator_end'), int) and right.get('locator_start') == left['locator_end'] + 1):
             left['evidence_ids'].append(right['chunk_id'])
             right['evidence_ids'].append(left['chunk_id'])
+    # A formula retains adjacent original explanatory context; table children
+    # point to the first segment carrying its header. All remain separately citable.
+    for members in parents.values():
+        if len(members)>1 and by_id[members[0]].get('kind')=='table':
+            for cid in members[1:]:
+                by_id[cid]['evidence_ids'].append(members[0])
+    for left,right in zip(chunks,chunks[1:]):
+        if left['source_id']!=right['source_id'] or left['heading_path']!=right['heading_path']:
+            continue
+        if 'formula' in {left.get('kind'),right.get('kind')} and left['span_end']<=right['span_start']<=left['span_end']+8:
+            left['evidence_ids'].append(right['chunk_id']); right['evidence_ids'].append(left['chunk_id'])
     # Resolve explicit prerequisites within the same source and section.
     # Keep at most one recent task and prerequisite, and never cross sources.
     section_context = defaultdict(dict)
