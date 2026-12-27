@@ -807,6 +807,11 @@ def _store_asset_once(store_root: Path, source: Path, destination: Path, expecte
             tmp.unlink(missing_ok=True)
     if blob.is_symlink() or _sha(blob.read_bytes()) != expected:
         raise CorpusBuildError("shared asset content hash mismatch")
+    # Multiple sources can reference the same content-addressed visual path.
+    if destination.exists() or destination.is_symlink():
+        if destination.is_symlink() or not destination.is_file() or _sha(destination.read_bytes()) != expected:
+            raise CorpusBuildError("repeated asset destination hash mismatch")
+        return
     try:
         os.link(blob, destination)
     except OSError:
