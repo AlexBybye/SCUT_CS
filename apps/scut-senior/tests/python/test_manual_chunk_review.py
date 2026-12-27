@@ -119,6 +119,16 @@ def test_malformed_inline_double_dollar_does_not_swallow_display():
     assert [body[a:b] for a,b in _literal_math_spans(body)] == ["$$a=1$$", "$$\nb=2\n$$"]
 
 
+def test_pdf_subscript_dollars_do_not_swallow_pages():
+    from scut_senior_worker.manual_review import _literal_math_spans
+    body = "𝑏$$𝑥$ = 𝑔$\n<!-- page: 2 -->\n𝑎$$ ≤ ϵ\n$$𝑥=𝑦$$\n$$z=1$$"
+    assert [body[a:b] for a,b in _literal_math_spans(body)] == ["$$𝑥=𝑦$$", "$$z=1$$"]
+    body = "𝑎$$𝑥=𝑦$$\n𝑏$$\nx=1\n$$\n𝑧$x$ then $$y=2$$"
+    assert [body[a:b] for a,b in _literal_math_spans(body)] == ["$$𝑥=𝑦$$", "$$\nx=1\n$$", "$$y=2$$"]
+    body = "𝑥$$\nx=1\n<!-- page: 3 -->\n+y\n$$"
+    assert [body[a:b] for a,b in _literal_math_spans(body)] == ["$$\nx=1\n<!-- page: 3 -->\n+y\n$$"]
+
+
 def test_duplicate_corrupt_metadata_requires_explicit_intact_evidence(tmp_path):
     from scut_senior_worker.manual_review import sha_text
     _,root=fixture(tmp_path)

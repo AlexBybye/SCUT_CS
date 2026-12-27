@@ -196,6 +196,34 @@ def _literal_math_spans(body):
                 if body[i] in "\r\n":
                     inline_open=False
                 if body.startswith("$$",i) and (i==a or body[i-1]!="\\"):
+                    # PDF font extraction can map two subscripts to literal
+                    # dollar signs directly after a mathematical alphanumeric
+                    # glyph (e.g. 𝑏$$𝑥$).  This is not a Markdown display opener.
+                    # Once a genuine display is open, its closing $$ remains
+                    # protected even following such a glyph.
+                    if i>a and 0x1D400 <= ord(body[i-1]) <= 0x1D7FF:
+                        j=body.find("$$",i+2,b)
+                        while j>=0 and body[j-1]=="\\":
+                            j=body.find("$$",j+2,b)
+                        if j>=0:
+                            # Keep a real adjacent display if it has a closing
+                            # pair before the next source locator, or a
+                            # standalone closing line even across a locator.
+                            # Only reject ambiguous pairs separated by explicit
+                            # source-page boundaries: PDF subscript corruption.
+                            locator_between=_LOCATOR_RE.search(body,i+2,j)
+                            closing_line=body.rfind("\n",i+2,j)+1
+                            same_line_end=body.find("\n",j+2,b)
+                            if same_line_end<0:same_line_end=b
+                            # A new line starting a complete $$...$$ pair
+                            # cannot be the closing delimiter of this malformed
+                            # preceding subscript token.
+                            standalone_new_pair=(not body[closing_line:j].strip()
+                                and body.find("$$",j+2,same_line_end)>=0)
+                            if standalone_new_pair or (locator_between and body[closing_line:j].strip()):
+                                i+=2;continue
+                        else:
+                            i+=2;continue
                     # A transcribed inline formula can contain an accidental
                     # double dollar, e.g. $T_2=$$(n+1)X_i$.  Only ignore the
                     # inner pair where the next unescaped delimiter on this
