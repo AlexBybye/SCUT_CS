@@ -852,6 +852,7 @@ def build_candidate(
     embedding_model_id: str | None = None,
     reuse_candidate: Path | None = None,
     tokenizer_path: Path | None = None,
+    manual_review_root: Path | None = None,
 ) -> BuildResult:
     """Build one validated immutable candidate without activating it.
 
@@ -902,6 +903,22 @@ def build_candidate(
         tokenizer_sha = _sha(tokenizer_path.read_bytes())
         tokenizer = Tokenizer.from_file(str(tokenizer_path.resolve()))
         implementation["embedding_tokenizer"] = tokenizer_sha
+    manual_reviews = None
+    if manual_review_root is not None:
+        if max_chunk_chars != 1200:
+            raise CorpusBuildError("manual review uses the fixed 1200-character validation envelope")
+        if reuse_candidate is not None:
+            raise CorpusBuildError("manual boundary build cannot reuse automatic chunk decisions")
+        from . import manual_review
+        try:
+            manual_reviews, review_digest = manual_review.load_complete_reviews(
+                manual_review_root.resolve(), root, {item[2]["source_id"] for item in passed}, tokenizer
+            )
+        except (ValueError, OSError) as exc:
+            raise CorpusBuildError(f"manual review gate: {exc}") from exc
+        outline = _require_version(f"manual-review-v1-{review_digest[:16]}", "outline_version")
+        implementation["manual_review.py"] = _sha(Path(manual_review.__file__).read_bytes())
+        implementation["manual_review_ledger"] = review_digest
     previous: dict[str, Any] = {}
     previous_chunks: dict[str, list[dict[str, Any]]] = defaultdict(list)
     if reuse_candidate is not None:
@@ -950,7 +967,10 @@ def build_candidate(
                 c.get("course_id") == source["course_id"] and c.get("source_id") == source["source_id"]
                 and isinstance(c.get("span_start"), int) and isinstance(c.get("span_end"), int)
                 and parsed.body[c["span_start"]:c["span_end"]] == c.get("text") for c in prior_chunks)
-            if (cached.get("fingerprint") == fingerprint and verified_spans
+            if manual_reviews is not None:
+                # Exact reviewed spans only: no automatic boundaries or labels.
+                source_chunks = json.loads(json.dumps(manual_reviews[source["source_id"]]["chunks"], ensure_ascii=False))
+            elif (cached.get("fingerprint") == fingerprint and verified_spans
                     and _stable_hash(prior_chunks) == cached.get("chunks_sha256")):
                 source_chunks = json.loads(json.dumps(prior_chunks, ensure_ascii=False))
             else:
@@ -962,6 +982,8 @@ def build_candidate(
             lifecycle_sources[source["source_id"]] = {"course_id": source["course_id"],
                 "output_md": source["output_md"], "fingerprint": fingerprint, "files": source_hashes,
                 "chunks_sha256": _stable_hash(source_chunks), "chunk_count": len(source_chunks)}
+            if manual_reviews is not None:
+                lifecycle_sources[source["source_id"]]["manual_review_sha256"] = manual_reviews[source["source_id"]]["review_sha256"]
             if not source_chunks:
                 if not (preview and assets):
                     raise CorpusBuildError(
@@ -998,7 +1020,10 @@ def build_candidate(
                 sources_by_course[course_id], key=lambda item: item["source_id"]
             )
             questions = _question_index(chunks)
-            study_index = structure_index.build_study_index(course_id, chunks, sources)
+            if manual_reviews is not None:
+                study_index = manual_review.build_manual_study_index(course_id, chunks, sources, manual_reviews)
+            else:
+                study_index = structure_index.build_study_index(course_id, chunks, sources)
             index_payload = {
                 "chunks": chunks,
                 "corpus_version": corpus_version,
@@ -1135,11 +1160,18 @@ def _validate_candidate_payload(
                 or not isinstance(lifecycle.get("sources"), dict)):
             errors.append("invalid lifecycle manifest binding")
         else:
+            manual_outline = str(metadata.get("outline_version", "")).startswith("manual-review-v1-")
+            if manual_outline:
+                review_digest = lifecycle.get("implementation", {}).get("manual_review_ledger")
+                if not isinstance(review_digest, str) or not re.fullmatch(r"[0-9a-f]{64}", review_digest) or metadata.get("outline_version") != f"manual-review-v1-{review_digest[:16]}":
+                    errors.append("manual review ledger provenance mismatch")
             for source_id, entry in lifecycle["sources"].items():
                 if (not isinstance(entry, dict) or not isinstance(entry.get("chunk_count"), int)
                         or not re.fullmatch(r"[0-9a-f]{64}", str(entry.get("chunks_sha256", "")))):
                     errors.append(f"{source_id}: invalid incremental chunk cache")
                     continue
+                if manual_outline and not re.fullmatch(r"[0-9a-f]{64}", str(entry.get("manual_review_sha256", ""))):
+                    errors.append(f"{source_id}: missing explicit manual review provenance")
                 assets = entry.get("files", {}).get("assets", {}) if isinstance(entry.get("files"), dict) else None
                 if not isinstance(assets, dict):
                     errors.append(f"{source_id}: invalid asset manifest")
@@ -1152,6 +1184,10 @@ def _validate_candidate_payload(
                         errors.append(f"{source_id}: conflicting asset content hash")
                     else:
                         shared_hashes[key] = digest
+            if manual_outline and isinstance(review_digest,str):
+                hashes={sid:entry.get("manual_review_sha256") for sid,entry in lifecycle["sources"].items() if isinstance(entry,dict)}
+                if _stable_hash(hashes) != review_digest:
+                    errors.append("manual review ledger hash does not match per-source provenance")
     if metadata.get("status") != "validated":
         errors.append("candidate status must be validated")
     if metadata.get("checkout_verified") is not True:
@@ -1720,6 +1756,7 @@ def _parser() -> argparse.ArgumentParser:
     build.add_argument("--embedding-model-id")
     build.add_argument("--tokenizer-path", type=Path, help="bind the local BGE tokenizer and ensure retrieval children fit its token budget")
     build.add_argument("--reuse-candidate", type=Path, help="validated prior structured candidate for source-level incremental reuse")
+    build.add_argument("--manual-review-root", type=Path, help="require complete explicitly reviewed source intervals; no automatic boundaries or concepts")
     activate = subparsers.add_parser("activate")
     activate.add_argument("--store-root", required=True, type=Path)
     activate.add_argument("--corpus-version", required=True)
@@ -1754,6 +1791,7 @@ def main(argv: Iterable[str] | None = None) -> int:
                 embedding_model_id=args.embedding_model_id,
                 reuse_candidate=args.reuse_candidate,
                 tokenizer_path=args.tokenizer_path,
+                manual_review_root=args.manual_review_root,
             ).to_dict()
         elif args.command == "activate":
             payload = {
