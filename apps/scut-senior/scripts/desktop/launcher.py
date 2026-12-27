@@ -622,7 +622,7 @@ class Window:
         self.root.after(100, self.poll)
 
 
-def smoke(root):
+def smoke(root, *, host=False):
     root.withdraw()
     report = Path.cwd() / "desktop-smoke.txt"
     try:
@@ -633,7 +633,7 @@ def smoke(root):
             cfg = dict(zip(FIELDS, ["selfcheck", "sample", "", ""]))
             save_profile(cfg,data)
             assert profile(data)==cfg
-            store = ASSETS / "corpus-store"
+            store = (HOME if host else ASSETS) / "corpus-store"
             url = "https://selfcheck.example.ts.net"
             with socket.socket() as sock:
                 sock.bind(("127.0.0.1",0))
@@ -671,8 +671,8 @@ def desktop_root():
 
 if __name__ == "__main__":
     root = desktop_root()
-    if "--smoke" in sys.argv:
-        smoke(root)
+    if "--smoke" in sys.argv or "--host-smoke" in sys.argv:
+        smoke(root, host="--host-smoke" in sys.argv)
     else:
         evaluation = None
         frozen_dev = next((s.split("=", 1)[1] for s in sys.argv if s.startswith("--p25-from=")), None)

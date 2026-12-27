@@ -75,7 +75,7 @@ def make_app(mode, store, url, cfg, data, *, evaluation=None):
     check_credentials(cfg)
     if not cfg.get("BYOK_MASTER_KEY"):
         raise ValueError("缺少 BYOK 加密主密钥，已阻止启动。")
-    model = ASSETS / "models/bge-small-zh-v1.5"
+    model = (HOME if store.resolve() == (HOME / "corpus-store").resolve() else ASSETS) / "models/bge-small-zh-v1.5"
     if not all((model / name).is_file() for name in ("model.onnx", "tokenizer.json")):
         raise ValueError("缺少 BGE 模型，无法开启向量检索。")
     active = json.loads((store / "active.json").read_text(encoding="utf-8"))

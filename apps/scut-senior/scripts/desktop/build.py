@@ -4,12 +4,16 @@ import os
 import sys
 import PyInstaller.__main__
 
-web = Path(sys.argv[1] if len(sys.argv)>1 else 'web/dist').resolve()
+host_only = '--host-only' in sys.argv[1:]
+args = [arg for arg in sys.argv[1:] if arg != '--host-only']
+web = Path(args[0] if args else 'web/dist').resolve()
 assert (web/'index.html').exists()
-work = Path('.local/desktop-build').resolve()
+work = Path('.local/desktop-build/host' if host_only else '.local/desktop-build').resolve()
+name = 'SCUT-Senior-Launcher' if host_only else 'SCUT-Senior'
+dist = '.local/desktop-build/host-release' if host_only else '.local/desktop'
 options = [
-    '--onefile','--windowed','--noconfirm','--noupx','--name=SCUT-Senior',
-    '--distpath=.local/desktop','--workpath='+str(work),'--specpath='+str(work),
+    '--onefile','--windowed','--noconfirm','--noupx','--name='+name,
+    '--distpath='+dist,'--workpath='+str(work),'--specpath='+str(work),
     '--collect-submodules=uvicorn','--collect-data=jsonschema_specifications',
     '--collect-data=certifi','--hidden-import=scut_senior_api.main',
     '--hidden-import=tkinter.ttk','--hidden-import=tkinter.messagebox',
@@ -25,23 +29,25 @@ version = json.loads((store/'active.json').read_text(encoding='utf8'))['active_c
 assert Path(version).name == version and version.startswith('corpus-')
 candidate = store/'candidates'/version
 model = Path('.local/models/bge-small-zh-v1.5').resolve()
-files = [store/'active.json', candidate/'metadata.json', candidate/'validation.json']
-lifecycle = candidate/'lifecycle.json'
-if lifecycle.is_file():
-    files.append(lifecycle)
-    # Bundle the single shared source asset tree, not another per-corpus copy.
-    knowledge = Path('knowledge').resolve()
-    data_dirs = sorted({(knowledge/Path(name).parts[0]/'assets') for entry in json.loads(lifecycle.read_text(encoding='utf-8'))['sources'].values() for name in entry['files']['assets']})
-    for directory in data_dirs:
-        assert directory.is_dir() and directory.resolve().is_relative_to(knowledge)
-        options.append('--add-data='+str(directory)+';knowledge/'+str(directory.relative_to(knowledge)))
-for directory, suffix in [('courses','json'),('course-packs','json'),('vectors','db')]:
-    files.extend((candidate/directory).glob('*.'+suffix))
-files.extend(model/name for name in ('model.onnx','tokenizer.json','config.json'))
-assert len(list((candidate/'vectors').glob('*.db'))) == len(list((candidate/'courses').glob('*.json'))) > 0
-for file in files:
-    assert file.is_file() and file.resolve().is_relative_to(store.parent)
-    options.append('--add-data='+str(file)+';'+str(file.parent.relative_to(store.parent)))
+# A project host always uses the canonical external corpus and model; never bundle duplicate snapshots.
+if not host_only:
+    files = [store/'active.json', candidate/'metadata.json', candidate/'validation.json']
+    lifecycle = candidate/'lifecycle.json'
+    if lifecycle.is_file():
+        files.append(lifecycle)
+        # Bundle the single shared source asset tree, not another per-corpus copy.
+        knowledge = Path('knowledge').resolve()
+        visuals = sorted({knowledge/Path(name) for entry in json.loads(lifecycle.read_text(encoding='utf-8'))['sources'].values() for name in entry['files']['assets']})
+        for file in visuals:
+            assert file.is_file() and file.resolve().is_relative_to(knowledge)
+            options.append('--add-data='+str(file)+';knowledge/'+str(file.parent.relative_to(knowledge)))
+    for directory, suffix in [('courses','json'),('course-packs','json'),('vectors','db')]:
+        files.extend((candidate/directory).glob('*.'+suffix))
+    files.extend(model/name for name in ('model.onnx','tokenizer.json','config.json'))
+    assert len(list((candidate/'vectors').glob('*.db'))) == len(list((candidate/'courses').glob('*.json'))) > 0
+    for file in files:
+        assert file.is_file() and file.resolve().is_relative_to(store.parent)
+        options.append('--add-data='+str(file)+';'+str(file.parent.relative_to(store.parent)))
 options += ['--collect-binaries=onnxruntime','--hidden-import=tokenizers','--hidden-import=numpy',
             '--hidden-import=onnxruntime','--hidden-import=winreg','--hidden-import=ctypes.wintypes']
 options.append('--add-data='+str(web)+';web/dist')

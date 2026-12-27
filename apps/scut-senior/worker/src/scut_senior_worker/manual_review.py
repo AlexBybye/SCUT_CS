@@ -26,7 +26,7 @@ KINDS={"question","answer","passage","outline","formula","code","table","lab","s
 COLUMNS=["start","end","kind","role","parent","question","headings","topics","links","reason"]
 # Optional overflow_reason is record field 11. Marker/heading metadata is not
 # an evidence chunk; manual metadata ranges must still cover the literal text.
-METADATA_REASONS={"whitespace","source_heading","locator_marker","cover_metadata","administrative_metadata","decorative_metadata","raw_numeric_log"}
+METADATA_REASONS={"whitespace","source_heading","locator_marker","cover_metadata","administrative_metadata","decorative_metadata","raw_numeric_log","duplicate_corrupt_text"}
 MAX_CHARS=1200
 
 
@@ -218,7 +218,7 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
     protected.extend((m.start(),m.end()) for m in _INLINE.finditer(body))
     marks=_locator_marks(body)
     protected.extend((a,b) for a,b,_,_ in marks)
-    chunks=[];meta={};all_assets=set();pos=0;overflow=[];question_parents={}
+    chunks=[];meta={};all_assets=set();pos=0;overflow=[];question_parents={};duplicate_ranges=[]
 
     for i,rec in enumerate(records,1):
         if not isinstance(rec,list) or len(rec) not in (10,11):raise ValueError(f"record {i}: wrong fields")
@@ -239,6 +239,19 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
             if reason_code=="whitespace" and raw.strip():raise ValueError(f"record {i}: non-whitespace marked whitespace")
             if reason_code=="locator_marker" and _LOCATOR_RE.sub("",raw).strip():
                 raise ValueError(f"record {i}: locator_marker metadata includes non-marker text")
+            if reason_code=="duplicate_corrupt_text":
+                # A reviewer explicitly identifies an irrecoverably corrupt duplicate
+                # and its intact equivalent, not an automatically detected match.
+                proofs=review.get("corrupt_duplicate_review",[])
+                if not isinstance(proofs,list):raise ValueError("corrupt duplicate review must be a list")
+                matches=[x for x in proofs if isinstance(x,dict) and x.get("range")==[a,b]]
+                if len(matches)!=1:raise ValueError(f"record {i}: corrupt duplicate needs one explicit proof")
+                proof=matches[0]
+                refs=proof.get("equivalent_evidence_records")
+                if (proof.get("raw_range_sha256")!=sha_text(raw) or not isinstance(proof.get("reason"),str) or not proof["reason"].strip()
+                    or not isinstance(refs,list) or not refs or any(type(x)!=int or x==i or not 1<=x<=len(records) for x in refs)):
+                    raise ValueError(f"record {i}: corrupt duplicate proof missing hash, rationale or intact evidence records")
+                duplicate_ranges.append((i,refs))
             if reason_code=="raw_numeric_log":
                 # Explicit reviewer classification only. Verify the entire
                 # identified range consists of scalar numeric data records;
@@ -283,6 +296,8 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
             "evidence_ids":[],"kind":kind,"role":role})
         meta[i]={"chunk_id":cid,"topics":topics,"links":links}
         all_assets.update(assets)
+    for i,refs in duplicate_ranges:
+        if any(ref not in meta for ref in refs):raise ValueError(f"record {i}: corrupt duplicate must reference indexed evidence")
     if pos!=len(body):raise ValueError(f"{source_id}: uncovered tail {pos}:{len(body)}")
     if all_assets!=set(entry["assets"]):raise ValueError(f"{source_id}: necessary asset reference set changed")
     if not chunks and not entry["preview"]:raise ValueError(f"{source_id}: non-preview source has no evidence entries")

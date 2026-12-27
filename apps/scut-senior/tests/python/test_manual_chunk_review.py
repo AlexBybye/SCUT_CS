@@ -107,3 +107,23 @@ def test_display_math_closes_before_trailing_score():
     body="$$x=1$$（2分）\n\n证明如下。\n\n$$y=2$$（3分）"
     spans=_literal_math_spans(body)
     assert [body[a:b] for a,b in spans]==["$$x=1$$","$$y=2$$"]
+
+
+def test_duplicate_corrupt_metadata_requires_explicit_intact_evidence(tmp_path):
+    from scut_senior_worker.manual_review import sha_text
+    _,root=fixture(tmp_path)
+    data,body=make_review(root,"a")
+    # Synthetic ranges exercise only proof validation, not classification.
+    first=data["records"][0]
+    first[-1]="duplicate_corrupt_text: reviewer-confirmed duplicate"
+    write_json(root/"reviews/a.json",data)
+    with pytest.raises(ValueError,match="explicit proof"):
+        validate_review(root,"a",tokenizer=Tokenizer())
+    proof={"range":first[:2],"raw_range_sha256":sha_text(body[:first[1]]),"equivalent_evidence_records":[2],"reason":"Manually confirmed equivalent source evidence."}
+    data["corrupt_duplicate_review"]=[proof]
+    write_json(root/"reviews/a.json",data)
+    assert len(validate_review(root,"a",tokenizer=Tokenizer())["chunks"])==1
+    proof["raw_range_sha256"]="wrong"
+    write_json(root/"reviews/a.json",data)
+    with pytest.raises(ValueError,match="proof missing"):
+        validate_review(root,"a",tokenizer=Tokenizer())
