@@ -407,17 +407,34 @@ def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_c
 
 _GENERIC_CONCEPT = re.compile(
     r"(?i)^(?:定义|定理|引理|例题|例子|证明|证明模板|题目|答案|解答|解析|解|"
-    r"注意|说明|总结|小结|目标|结论|练习|习题|参考|课程概览|课程简介|目录|封面|"
-    r"教材信息|教师信息|课程安排|实验教学|课程考核|考试说明|选择题|填空题|判断题|计算题|"
-    r"problem|exercise|answer|solution|definition|example|proof|summary|contents)(?:\s*\d+)?$"
+    r"注意|说明|总结|小结|目标|结论|练习|习题|参考|课程概览|课程简介|目录|封面|教材封面|老粉福利|"
+    r"教材信息|教师信息|课程安排|实验教学|课程考核|考试说明|选择题|填空题|判断题|计算题|公式|方法|步骤|内容|结果|补充|引言|背景|效率|核心思想|目标点|大题|精度要求|"
+    r"problem|exercise|answer|solution|definition|example|proof|summary|contents|warning|public|private|static|initial|case|第[一二三四五六七八九十\d]+部分)(?:\s*\d+)?$"
 )
+
+
+_TECHNICAL_LABEL = re.compile(
+    r"(?:算法|矩阵|向量|方程|函数|定理|引理|命题|原理|公式|误差|误差限|有效数字|级数|收敛性|"
+    r"协议|模型|结构|机制|过程|操作|体系|关系|控制|网络|集合|概率|分布|编程|"
+    r"指针|进程|线程|死锁|编码|变换|排序|查找|背包|队列|链表|树|图论|"
+    r"迭代|插值|拟合|差分|数值|条件数|范数|变量|参数|系数|距离|密度|熵|梯度|损失|"
+    r"数据库|缓存|信号|电路|电压|电流|频率|频谱|波形|电阻|电容|电感|端口|地址|窗口|吞吐率|容量|"
+    r"原则|制度|理论|思想|政策|价值观|规律|性质|方法论|社会|经济|法律|责任|"
+    r"类型|特征|状态|概念|定义|性质|分类|策略|技术|设计|分析)$"
+)
+
+def _clean_concept(name):
+    return re.sub(r"^[no]\s+(?=[\u3400-\u9fff])","",name.strip(" *#：:")).strip()
+
+def _strong_label(name):
+    return bool(_TECHNICAL_LABEL.search(name) or re.fullmatch(r"[A-Z][A-Z0-9+#.-]{1,10}",name))
 
 
 def _valid_concept(name):
     if not isinstance(name,str):return False
-    name=name.strip(" *#：:")
+    name=_clean_concept(name)
     return (2<=len(name)<=48 and not _GENERIC_CONCEPT.fullmatch(name)
-            and not re.search(r"[?？!！。；;@]|https?://|^(?:请|试|计算|求解|回答|说明)\s*|^\d+$",name)
+            and not re.search(r"[?？!！。；;@]|https?://|^(?:请|试|计算|求解|回答|说明|显然|上述|上述的|因此|那么|由此|再由|代入|同样|例如|根据)\s*|^\d+$|(?:如下|如下图|如下式|等价于|依次为|称为|的一个|的所有|所需|如下结论|的概念是)",name)
             and bool(re.search(r"[\u3400-\u9fffA-Za-z]{2,}",name)))
 
 
@@ -425,7 +442,7 @@ def _terms(chunk):
     text = chunk.get('text', '')
     result = {}
     def add(name, alias=None):
-        name=name.strip(" *#：:")
+        name=_clean_concept(name)
         if _valid_concept(name):
             entry=result.setdefault(name,set())
             if alias and _valid_concept(alias):entry.add(alias.strip())
@@ -435,17 +452,17 @@ def _terms(chunk):
         add(title)
     # Explicitly labelled/bold terms in notes, slides or definitions. Ignore
     # administrative fields and question sentences rather than invent terms.
-    for m in re.finditer(r'(?m)^\s*(?:[-*+]\s+)?(?:\*\*)?([\u3400-\u9fffA-Za-z][\u3400-\u9fffA-Za-z0-9 +_.-]{1,27})(?:\*\*)?\s*[:：]',text):
-        name=m.group(1).strip()
-        if not re.search(r'(?i)电话|邮箱|联系人|姓名|学号|班级|教师|联系方式|群号|地址|notice|student|name|email',name):
+    for m in re.finditer(r'(?m)^\s*(?:[-*+]\s+)?(\*\*)?([\u3400-\u9fffA-Za-z][\u3400-\u9fffA-Za-z0-9 +_.-]{1,27})(?:\*\*)?\s*[:：]',text):
+        name=_clean_concept(m.group(2))
+        if (_strong_label(name) or m.group(1)) and not re.search(r'(?i)电话|邮箱|联系人|姓名|学号|班级|教师|联系方式|群号|地址|notice|student|name|email',name):
             add(name)
     # Extract only explicit terms and bilingual parentheticals. These are
     # lookup aids anchored to the original slice, not generated facts.
-    for m in re.finditer(r'([\u3400-\u9fff]{2,12})\s*[（(]([A-Za-z][A-Za-z -]{2,45})[）)]', text):
+    for m in re.finditer(r'(?:^|[，。；：;:、\n])\s*([\u3400-\u9fff]{2,12})\s*[（(]([A-Za-z][A-Za-z -]{2,45})[）)]', text):
         add(m.group(1),m.group(2).strip())
     for m in re.finditer(r'(?m)称为\s*(?:\*\*)?([\u3400-\u9fffA-Za-z][\u3400-\u9fffA-Za-z0-9 +_.-]{1,23})(?:\*\*)?(?=[，。；、（(\n])',text):
         name=m.group(1).strip()
-        if not re.search(r'因此|因为|如果|的是|的一个|的所有|如下',name):add(name)
+        if (_strong_label(name) or (len(name)<=12 and re.fullmatch(r'[\u3400-\u9fff]+',name))) and not re.search(r'因此|因为|如果|的是|的一个|的所有|如下',name):add(name)
     return result
 
 def _question_key(chunk):

@@ -155,3 +155,18 @@ def test_active_v04_remains_readable_until_coordinated_switch():
     meta=json.loads((candidate/"metadata.json").read_text(encoding="utf8"))
     if meta["builder_version"]!="0.4.0":pytest.skip("old corpus no longer active")
     assert validate_candidate(candidate)["ok"]
+
+
+def test_concepts_are_literal_topic_labels_not_generic_colon_prose(tmp_path):
+    text="""# 讲义
+## 插值误差估计
+教材封面：数值分析。
+public: internal implementation.
+上述准则应去掉的观测站为：一条描述。
+误差限：误差的上界。
+TCP：传输控制协议。
+"""
+    chunks,source=build(tmp_path,text)
+    idx=build_study_index("data_structure",chunks,[source])
+    assert {"插值误差估计","TCP","误差限"}<=set(idx["concepts"])
+    assert not {"教材封面","public","上述准则应去掉的观测站为"}&set(idx["concepts"])
