@@ -192,7 +192,9 @@ def _coalesce_blocks(text, blocks, mode, maximum):
         if mode=='outline':
             # Preserve standalone named concepts, but reunite dangling task labels
             # and wrapped/continuation fragments instead of indexing a bare label.
-            merge=not explicit and (fragment(raw) and not re.search(r'[\u3400-\u9fffA-Za-z]{3,}',raw) or re.fullmatch(r'.{1,22}[：:]',prev) or (len(prev)<8 and not tail_complete(prev) and len(raw)>25))
+            application=bool(re.match(r'(?i)^\s*(?:应用题|综合题|编程大题|programming task)\s*[:：]',prev))
+            next_topic=bool(re.match(r'^\s*(?:代码填空|程序填空|解答题|大题|应用题|选择题|判断题|填空题|综合题)\s*[:：]',raw))
+            merge=not explicit and not next_topic and (application or fragment(raw) and not re.search(r'[\u3400-\u9fffA-Za-z]{3,}',raw) or re.fullmatch(r'.{1,22}[：:]',prev) or (len(prev)<8 and not tail_complete(prev) and len(raw)>25))
         elif mode=='slide':
             # A page of related bullets is one context, with genuinely long
             # slides split into thematic child spans below.
@@ -343,14 +345,21 @@ def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_c
             continue
         # Prose/outline/slide/lab are not treated as exam documents. Paragraphs and list items are first-class units.
         blocks=_coalesce_blocks(text,list(_paragraphs(text,split_lists=actual_mode in {'outline','slide','lab'})),actual_mode,max_chunk_chars)
+        application_parent=None
         for i,(a,b,block_kind) in enumerate(blocks):
-            piece=text[a:b]; kind=block_kind if block_kind!='prose' else actual_mode
+            piece=text[a:b];
+            if actual_mode=='outline':
+                if re.match(r'(?i)^\s*(?:应用题|综合题|编程大题|programming task)\s*[:：]',piece):
+                    application_parent=f'{sid}:application:{start+a}'
+                elif re.match(r'^\s*(?:代码填空|程序填空|解答题|大题|选择题|判断题|填空题)\s*[:：]',piece):
+                    application_parent=None
+            kind=block_kind if block_kind!='prose' else actual_mode
             role=_role(piece,source)
             if kind=='outline': role='outline'
             elif kind=='code': role='code'
             elif kind=='formula': role='formula'
             elif role=='question' and actual_mode not in {'exam'}: role='other'
-            parent=f'{sid}:section:{start}' if actual_mode in {'slide','lab'} else f'{sid}:block:{start+a}'
+            parent=application_parent or (f'{sid}:section:{start}' if actual_mode in {'slide','lab'} else f'{sid}:block:{start+a}')
             if block_kind=='formula' and _is_atomic_block(piece):
                 emit(start+a,start+b,ctx,parent,None,kind,role); continue
             # Exact table rows and code declarations guide boundaries. Large blocks are broken into bounded searchable children.
