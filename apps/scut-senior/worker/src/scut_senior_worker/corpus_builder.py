@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import sqlite3
 import struct
@@ -24,6 +25,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, Sequence
+from datetime import datetime, timezone
 from urllib.parse import unquote, urlsplit
 
 from .corpus_validator import (
@@ -42,7 +44,7 @@ from .corpus_validator import (
 )
 
 
-BUILDER_VERSION = "0.2.0"
+BUILDER_VERSION = "0.3.0"
 LOCATOR_CONTRACT_VERSION = "locator-v1"
 CANDIDATE_SCHEMA_VERSION = "corpus-candidate-v1"
 COURSE_INDEX_SCHEMA_VERSION = "course-index-v1"
@@ -471,7 +473,7 @@ def _is_image_preview_document(parsed: Any) -> bool:
     return True
 
 
-def _chunk_document(
+def _legacy_chunk_document(
     *,
     parsed: Any,
     source: dict[str, Any],
@@ -571,6 +573,18 @@ def _chunk_document(
         buffer.append(line)
     emit()
     return chunks
+
+
+def _chunk_document(*, parsed: Any, source: dict[str, Any], markdown_path: Path,
+                    knowledge_root: Path, max_chunk_chars: int,
+                    preview: bool = False) -> list[dict[str, Any]]:
+    from .structure_index import chunk_document
+    try:
+        return chunk_document(parsed=parsed, source=source, markdown_path=markdown_path,
+                              knowledge_root=knowledge_root, max_chunk_chars=max_chunk_chars,
+                              preview=preview, legacy=_legacy_chunk_document)
+    except ValueError as exc:
+        raise CorpusBuildError(f"{source['source_id']}: structure extraction failed: {exc}") from exc
 
 
 def _manifest_rows(
@@ -730,6 +744,27 @@ def _artifact_asset_is_valid(candidate: Path, value: object) -> bool:
     return asset.is_file() and not asset.is_symlink()
 
 
+def _sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _stable_hash(value: Any) -> str:
+    return _sha(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+
+
+def _is_atomic_block(text: str) -> bool:
+    stripped = text.strip()
+    lines = stripped.splitlines()
+    return (_is_intact_fenced_block(stripped)
+            or (stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4)
+            or (stripped.startswith("\\[") and stripped.endswith("\\]"))
+            or bool(re.fullmatch(r'\$(?!\$)(?:\\[^\n]|[^$\\\n])+\$', stripped))
+            or bool(re.fullmatch(r'\\\((?:\\[^\n]|[^\\\n])+\\\)', stripped))
+            or bool(re.fullmatch(r'!\[[^\]\n]*\]\([^()\n]*\)', stripped))
+            or (len(lines) >= 2 and all("|" in line for line in lines)
+                and bool(re.match(r"^\s*\|?\s*:?-{3,}", lines[1]))))
+
+
 def build_candidate(
     *,
     manifest_path: Path,
@@ -741,6 +776,7 @@ def build_candidate(
     workflow_version: str = "workflow-contract-v1",
     outline_version: str = "outline-none-v1",
     embedding_model_id: str | None = None,
+    reuse_candidate: Path | None = None,
 ) -> BuildResult:
     """Build one validated immutable candidate without activating it.
 
@@ -773,6 +809,29 @@ def build_candidate(
         / "v1"
         / "courses.json",
     )
+    from . import structure_index
+    # Bind reuse to the actual parser and splitter code, not merely a label.
+    implementation = {
+        p.name: _sha(p.read_bytes()) for p in (
+            Path(__file__), Path(__file__).with_name("corpus_validator.py"),
+            Path(structure_index.__file__), Path(__file__).with_name("study_passages.py"),
+        )
+    }
+    previous: dict[str, Any] = {}
+    previous_chunks: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    if reuse_candidate is not None:
+        prior = reuse_candidate.resolve()
+        validate_candidate(prior, check_vectors=False)
+        if (prior / "lifecycle.json").is_file():
+            lifecycle = _read_json(prior / "lifecycle.json")
+            if lifecycle.get("implementation") == implementation and lifecycle.get("structure_version") == structure_index.STRUCTURE_VERSION:
+                previous = lifecycle.get("sources", {})
+                for course in _read_json(prior / "metadata.json")["available_courses"]:
+                    for chunk in _read_json(prior / "courses" / f"{course}.json")["chunks"]:
+                        raw = dict(chunk)
+                        raw["evidence_ids"] = []
+                        raw["assets"] = [a.removeprefix("assets/") for a in raw["assets"]]
+                        previous_chunks[raw["source_id"]].append(raw)
     corpus_version = derive_corpus_version(
         commit,
         max_chunk_chars=max_chunk_chars,
@@ -790,17 +849,33 @@ def build_candidate(
     sources_by_course: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
     chunks_by_course: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
     read_paths = {_safe_relative_path(root, manifest, "manifest")}
+    lifecycle_sources: dict[str, Any] = {}
     try:
         temporary.mkdir(parents=False, exist_ok=False)
         for _row, parsed, source, markdown_path, assets, preview in passed:
-            source_chunks = _chunk_document(
-                parsed=parsed,
-                source=source,
-                markdown_path=markdown_path,
-                knowledge_root=root,
-                max_chunk_chars=max_chunk_chars,
-                preview=preview,
-            )
+            source_hashes = {"markdown": _sha(markdown_path.read_bytes()),
+                             "assets": {asset: _sha((root / asset).read_bytes()) for asset in assets}}
+            fingerprint = _stable_hash({"row": _row, "source": source, "files": source_hashes,
+                                        "max_chunk_chars": max_chunk_chars, "implementation": implementation,
+                                        "structure_version": structure_index.STRUCTURE_VERSION})
+            cached = previous.get(source["source_id"], {})
+            prior_chunks = previous_chunks.get(source["source_id"], [])
+            verified_spans = all(
+                c.get("course_id") == source["course_id"] and c.get("source_id") == source["source_id"]
+                and isinstance(c.get("span_start"), int) and isinstance(c.get("span_end"), int)
+                and parsed.body[c["span_start"]:c["span_end"]] == c.get("text") for c in prior_chunks)
+            if (cached.get("fingerprint") == fingerprint and verified_spans
+                    and _stable_hash(prior_chunks) == cached.get("chunks_sha256")):
+                source_chunks = json.loads(json.dumps(prior_chunks, ensure_ascii=False))
+            else:
+                source_chunks = _chunk_document(
+                    parsed=parsed, source=source, markdown_path=markdown_path,
+                    knowledge_root=root, max_chunk_chars=max_chunk_chars, preview=preview,
+                )
+            # Store raw splitter output before per-course evidence links are rebuilt.
+            lifecycle_sources[source["source_id"]] = {"course_id": source["course_id"],
+                "output_md": source["output_md"], "fingerprint": fingerprint, "files": source_hashes,
+                "chunks_sha256": _stable_hash(source_chunks), "chunk_count": len(source_chunks)}
             if not source_chunks:
                 if not (preview and assets):
                     raise CorpusBuildError(
@@ -837,6 +912,7 @@ def build_candidate(
                 sources_by_course[course_id], key=lambda item: item["source_id"]
             )
             questions = _question_index(chunks)
+            study_index = structure_index.build_study_index(course_id, chunks, sources)
             index_payload = {
                 "chunks": chunks,
                 "corpus_version": corpus_version,
@@ -844,6 +920,7 @@ def build_candidate(
                 "questions": questions,
                 "schema_version": COURSE_INDEX_SCHEMA_VERSION,
                 "source_commit": commit,
+                "study_index": study_index,
             }
             _write_json(temporary / "courses" / f"{course_id}.json", index_payload)
 
@@ -897,8 +974,17 @@ def build_candidate(
         }
         if embedding is not None:
             metadata["embedding_model_id"] = embedding
+        _write_json(temporary / "lifecycle.json", {
+            "schema_version": "corpus-lifecycle-v1", "source_commit": commit,
+            "builder_version": BUILDER_VERSION, "structure_version": structure_index.STRUCTURE_VERSION,
+            "implementation": implementation, "built_at_utc": datetime.now(timezone.utc).isoformat(),
+            "manifest_sha256": _sha(manifest.read_bytes()), "embedding_model_id": embedding,
+            "coverage": {"sources": len(passed), "courses": len(chunks_by_course), "chunks": len(all_chunks),
+                         "zero_text_sources": sum(not item["chunk_count"] for item in lifecycle_sources.values())},
+            "sources": lifecycle_sources,
+        })
         _write_json(temporary / "metadata.json", metadata)
-        validation = validate_candidate(temporary)
+        validation = validate_candidate(temporary, check_vectors=embedding is None)
         _write_json(temporary / "validation.json", validation)
         temporary.rename(final_path)
         return BuildResult(corpus_version, final_path, metadata)
@@ -947,6 +1033,24 @@ def _validate_candidate_payload(
         errors.append("embedding_model_id must be a version string")
     if metadata.get("schema_version") != CANDIDATE_SCHEMA_VERSION:
         errors.append("candidate schema_version is invalid")
+    builder_version = metadata.get("builder_version")
+    structured = builder_version == BUILDER_VERSION
+    if builder_version not in {"0.2.0", BUILDER_VERSION}:
+        errors.append("unsupported candidate builder version")
+    if structured:
+        from .structure_index import STRUCTURE_VERSION
+        lifecycle = _read_json(candidate / "lifecycle.json")
+        if (lifecycle.get("schema_version") != "corpus-lifecycle-v1"
+                or lifecycle.get("source_commit") != metadata.get("source_commit")
+                or lifecycle.get("builder_version") != builder_version
+                or lifecycle.get("structure_version") != STRUCTURE_VERSION
+                or not isinstance(lifecycle.get("sources"), dict)):
+            errors.append("invalid lifecycle manifest binding")
+        else:
+            for source_id, entry in lifecycle["sources"].items():
+                if (not isinstance(entry, dict) or not isinstance(entry.get("chunk_count"), int)
+                        or not re.fullmatch(r"[0-9a-f]{64}", str(entry.get("chunks_sha256", "")))):
+                    errors.append(f"{source_id}: invalid incremental chunk cache")
     if metadata.get("status") != "validated":
         errors.append("candidate status must be validated")
     if metadata.get("checkout_verified") is not True:
@@ -1124,7 +1228,7 @@ def _validate_candidate_payload(
             "text",
         }
         for chunk in chunks:
-            if not isinstance(chunk, dict) or set(chunk) != required_chunk_fields:
+            if not isinstance(chunk, dict) or (not required_chunk_fields.issubset(chunk) if structured else set(chunk) != required_chunk_fields):
                 errors.append(f"{course_id}: chunk fields do not match course-index-v1")
                 continue
             chunk_id = chunk["chunk_id"]
@@ -1143,7 +1247,7 @@ def _validate_candidate_payload(
             if not isinstance(chunk["text"], str) or not chunk["text"].strip():
                 errors.append(f"{chunk_id}: text must be non-empty")
             elif len(chunk["text"]) > max_chunk_chars:
-                if _is_intact_fenced_block(chunk["text"]):
+                if ((_is_atomic_block(chunk["text"]) or chunk.get("kind") == "code") if structured else _is_intact_fenced_block(chunk["text"])):
                     oversize_fenced_chunk_count += 1
                 else:
                     errors.append(
@@ -1181,6 +1285,9 @@ def _validate_candidate_payload(
             else:
                 referenced_assets.update(chunk["assets"])
         chunk_ids_by_course[course_id] = course_chunk_ids
+        if structured:
+            from .structure_index import validate_study_index
+            errors.extend(validate_study_index(course_id, chunks, index.get("study_index")))
         for source_id, source in source_map.items():
             expected = source.get("chunk_ids")
             actual = [
@@ -1203,6 +1310,8 @@ def _validate_candidate_payload(
         errors.append("metadata chunk_count mismatch")
     if metadata.get("source_count") != len(counted_sources):
         errors.append("metadata source_count mismatch")
+    if structured and isinstance(lifecycle.get("sources"), dict) and set(lifecycle["sources"]) != counted_sources:
+        errors.append("lifecycle source coverage mismatch")
     if metadata.get("oversize_fenced_chunk_count") != oversize_fenced_chunk_count:
         errors.append("metadata oversize_fenced_chunk_count mismatch")
     copied_assets = {
@@ -1494,6 +1603,7 @@ def _parser() -> argparse.ArgumentParser:
     build.add_argument("--workflow-version", default="workflow-contract-v1")
     build.add_argument("--outline-version", default="outline-none-v1")
     build.add_argument("--embedding-model-id")
+    build.add_argument("--reuse-candidate", type=Path, help="validated prior structured candidate for source-level incremental reuse")
     activate = subparsers.add_parser("activate")
     activate.add_argument("--store-root", required=True, type=Path)
     activate.add_argument("--corpus-version", required=True)
@@ -1526,6 +1636,7 @@ def main(argv: Iterable[str] | None = None) -> int:
                 workflow_version=args.workflow_version,
                 outline_version=args.outline_version,
                 embedding_model_id=args.embedding_model_id,
+                reuse_candidate=args.reuse_candidate,
             ).to_dict()
         elif args.command == "activate":
             payload = {

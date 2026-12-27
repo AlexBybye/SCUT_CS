@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import math
 import os
 import shutil
+import sqlite3
+import struct
+from contextlib import closing
 from collections import defaultdict
 from pathlib import Path
 from tempfile import mkdtemp
@@ -21,6 +26,8 @@ def build_candidate_vectors(
     embedding: EmbeddingProvider,
     *,
     batch_size: int = 32,
+    reuse_candidate: Path | None = None,
+    embedding_fingerprint: str | None = None,
 ) -> int:
     """Atomically publish one vector SQLite file per inactive candidate course."""
     if isinstance(batch_size, bool) or batch_size < 1:
@@ -51,27 +58,63 @@ def build_candidate_vectors(
                 vector_path, dimensions=embedding.dimensions, model_id=embedding.model_id
             )
             try:
+                old_rows: dict[str, tuple[str, bytes]] = {}
+                prior_path = (reuse_candidate.resolve() / "vectors" / f"{course_id}.db") if reuse_candidate else None
+                if embedding_fingerprint and prior_path is not None and prior_path.is_file():
+                    try:
+                        prior = sqlite3.connect(prior_path.as_uri() + "?mode=ro", uri=True)
+                        try:
+                            meta = dict(prior.execute("SELECT key, value FROM meta"))
+                            if (meta.get("model_id") == embedding.model_id
+                                    and meta.get("dimensions") == str(embedding.dimensions)
+                                    and meta.get("embedding_fingerprint") == embedding_fingerprint):
+                                old_rows = {cid: (input_hash, blob) for cid, input_hash, blob in prior.execute(
+                                    "SELECT v.chunk_id, h.input_sha256, v.vector FROM vectors v JOIN input_hashes h ON h.chunk_id=v.chunk_id WHERE v.course_id=?", (course_id,))}
+                        finally:
+                            prior.close()
+                    except sqlite3.Error:
+                        old_rows = {}  # Legacy or unverifiable stores always rebuild.
+                hashes = {}
                 for offset in range(0, len(chunks), batch_size):
                     batch = chunks[offset : offset + batch_size]
                     texts = [_chunk_text(chunk) for chunk in batch]
-                    vectors = embedding.embed(texts)
-                    if len(vectors) != len(batch):
+                    pending, records = [], []
+                    for chunk, input_text in zip(batch, texts):
+                        cid = str(chunk["chunk_id"])
+                        input_hash = hashlib.sha256(input_text.encode("utf-8")).hexdigest()
+                        hashes[cid] = input_hash
+                        old = old_rows.get(cid)
+                        vector = None
+                        if (old and old[0] == input_hash and isinstance(old[1], bytes)
+                                and len(old[1]) == embedding.dimensions * 4):
+                            unpacked = struct.unpack(f"{embedding.dimensions}f", old[1])
+                            if all(math.isfinite(value) for value in unpacked):
+                                vector = unpacked
+                        if vector is None:
+                            pending.append((cid, input_text))
+                        else:
+                            records.append((cid, course_id, vector))
+                    vectors = embedding.embed([text for _, text in pending]) if pending else []
+                    if len(vectors) != len(pending):
                         raise ValueError("embedding provider returned an unexpected batch size")
-                    store.bulk_upsert(
-                        (
-                            str(chunk["chunk_id"]),
-                            course_id,
-                            vector,
-                        )
-                        for chunk, vector in zip(batch, vectors)
-                    )
+                    records.extend((cid, course_id, vector) for (cid, _), vector in zip(pending, vectors))
+                    store.bulk_upsert(records)
                     total += len(batch)
             finally:
                 store.close()
+            if embedding_fingerprint:
+                with closing(sqlite3.connect(vector_path)) as connection:
+                    connection.execute("CREATE TABLE input_hashes (chunk_id TEXT PRIMARY KEY, input_sha256 TEXT NOT NULL)")
+                    connection.executemany("INSERT INTO input_hashes VALUES (?, ?)", hashes.items())
+                    connection.execute("INSERT INTO meta (key,value) VALUES ('embedding_fingerprint',?)", (embedding_fingerprint,))
+                    connection.commit()
         vectors_root = candidate / "vectors"
         vectors_root.mkdir(parents=True, exist_ok=True)
         for vector_path in staging.glob("*.db"):
             os.replace(vector_path, vectors_root / vector_path.name)
+        for stale in vectors_root.glob("*.db"):
+            if stale.stem not in by_course:
+                stale.unlink()
     finally:
         shutil.rmtree(staging, ignore_errors=True)
     return total
@@ -93,8 +136,15 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser.add_argument("--candidate", required=True, type=Path)
     parser.add_argument("--model-dir", required=True, type=Path)
     parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--reuse-candidate", type=Path)
     args = parser.parse_args(list(argv) if argv is not None else None)
     provider = OnnxEmbeddingProvider(args.model_dir)
-    count = build_candidate_vectors(args.candidate, provider, batch_size=args.batch_size)
+    identity = hashlib.sha256()
+    for path in (args.model_dir / "model.onnx", args.model_dir / "tokenizer.json", Path(__file__), Path(__file__).parent / "adapters" / "onnx.py"):
+        identity.update(hashlib.sha256(path.read_bytes()).digest())
+    identity.update(f"{provider.model_id}:{provider.dimensions}:max_length=512".encode())
+    count = build_candidate_vectors(args.candidate, provider, batch_size=args.batch_size,
+                                    reuse_candidate=args.reuse_candidate,
+                                    embedding_fingerprint=identity.hexdigest())
     print(json.dumps({"ok": True, "vector_count": count}, ensure_ascii=False))
     return 0
