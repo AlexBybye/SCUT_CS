@@ -12,7 +12,7 @@ locator_type: none
 
 ```cpp
 //#include <iostream>
-//#include <set>  // ���� set
+//#include <set>  // 引入 set
 //
 //template<class Elem>
 //class Set {
@@ -21,7 +21,7 @@ locator_type: none
 //    virtual bool Remove(const Elem& e) = 0;
 //    virtual bool GetFirstElement(Elem& e) = 0;
 //    virtual bool GetLastElement(Elem& e) = 0;
-//    virtual int GetSize() const = 0;  // ȷ������һ�� const ����
+//    virtual int GetSize() const = 0;  // 确保这是一个 const 方法
 //    virtual void Print() const = 0;
 //    virtual void operator += (const Set<Elem>& s) = 0;
 //    virtual void operator -= (const Set<Elem>& s) = 0;
@@ -30,14 +30,14 @@ locator_type: none
 //template<class Elem>
 //class ASet : public Set<Elem> {
 //private:
-//    std::set<Elem> elements;  // ʹ�� set ���� vector
+//    std::set<Elem> elements;  // 使用 set 代替 vector
 //
 //public:
 //    ASet() {}
 //    virtual ~ASet() {}
 //
 //    void Insert(const Elem& e) override {
-//        elements.insert(e);  // set �Զ������ظ�Ԫ��
+//        elements.insert(e);  // set 自动处理重复元素
 //    }
 //
 //    bool Remove(const Elem& e) override {
@@ -61,7 +61,7 @@ locator_type: none
 //        return true;
 //    }
 //
-//    int GetSize() const override {  // ȷ����������� const
+//    int GetSize() const override {  // 确保这个方法是 const
 //        return elements.size();
 //    }
 //
@@ -133,5 +133,4 @@ locator_type: none
 //
 //    return 0;
 //}
-
 ```

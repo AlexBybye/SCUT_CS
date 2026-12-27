@@ -11,9 +11,8 @@ locator_type: none
 # 程序说明
 
 ```text
-f.m         Ϊ��΢�ַ���
-half.m      Ϊ����Ӧ���ں���
-zhukong.m   Ϊ��m�ļ�
-�ڳ��������������ʼֵ
-
+f.m         为常微分方程
+half.m      为自适应调节函数
+zhukong.m   为主m文件
+在程序运行中输入初始值
 ```

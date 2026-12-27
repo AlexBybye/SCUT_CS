@@ -30,9 +30,9 @@ struct City {
 };
 
 struct Particle {
-    std::vector<int> tour; // ���ӱ�ʾ��·��
-    std::vector<double> velocity; // �ٶ�
-    std::vector<int> bestTour; // ���·��
+    std::vector<int> tour; // 粒子表示的路径
+    std::vector<double> velocity; // 速度
+    std::vector<int> bestTour; // 最佳路径
     double bestDistance = std::numeric_limits<double>::max();
     double distance;
 };
@@ -44,7 +44,7 @@ struct PSOParams {
     double c2;
     int maxIterations;
 };
-//�������
+//距离计算
 double distance(const City& a, const City& b) {
     return sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
 }
@@ -64,8 +64,8 @@ void initializeParticles(std::vector<Particle>& particles, const std::vector<Cit
         particle.velocity.resize(cities.size(), 0);
         particle.bestTour = particle.tour;
 
-        std::iota(particle.tour.begin(), particle.tour.end(), 0); // ��ʼ��Ϊ0��n-1
-        std::shuffle(particle.tour.begin(), particle.tour.end(), gen); // ���ϴ��
+        std::iota(particle.tour.begin(), particle.tour.end(), 0); // 初始化为0到n-1
+        std::shuffle(particle.tour.begin(), particle.tour.end(), gen); // 随机洗牌
 
         particle.distance = totalDistance(particle.tour, cities);
         if (particle.distance < particle.bestDistance) {
@@ -74,7 +74,7 @@ void initializeParticles(std::vector<Particle>& particles, const std::vector<Cit
         }
     }
 }
-//������Ϣ
+//更新信息
 void updateVelocityAndPosition(std::vector<Particle>& particles, const PSOParams& params, const Particle& globalBest, const std::vector<City>& cities) {
     std::random_device rd;
     std::mt19937 gen(rd());
@@ -94,7 +94,7 @@ void updateVelocityAndPosition(std::vector<Particle>& particles, const PSOParams
                 params.c2 * r2 * (globalCity - city1);
         }
 
-        // ����·��
+        // 更新路径
         for (size_t i = 0; i < particle.tour.size(); ++i) {
             int nextCity = particle.tour[i] + static_cast<int>(particle.velocity[i]);
             particle.tour[i] = (nextCity + particle.tour.size()) % particle.tour.size();
@@ -107,13 +107,13 @@ void updateVelocityAndPosition(std::vector<Particle>& particles, const PSOParams
         }
     }
 }
-//���ļ��Ľӿ�
+//打开文件的接口
 void loadCities(const std::string& filename, std::vector<City>& cities) {
     std::ifstream file(filename);
     std::string line;
 
     if (file.is_open()) {
-        getline(file, line); // ���Ե�һ��
+        getline(file, line); // 忽略第一行
         while (getline(file, line)) {
             std::istringstream iss(line);
             City city;
@@ -143,14 +143,14 @@ int main() {
     Particle globalBest = particles[0];
     globalBest.bestDistance = std::numeric_limits<double>::max();
 
-    // ���ļ�����д��
+    // 打开文件用于写入
     std::ofstream outFile("pso_results.txt");
     if (!outFile.is_open()) {
         std::cerr << "Failed to open file for writing." << std::endl;
         return 1;
     }
 
-    // ��ȡ��ʼʱ���
+    // 获取起始时间点
     auto start = std::chrono::high_resolution_clock::now();
 
     for (int i = 0; i < params.maxIterations; ++i) {
@@ -177,14 +177,14 @@ int main() {
     std::cout << "Final best distance: " << globalBest.bestDistance << std::endl;
     outFile << "Final best distance: " << globalBest.bestDistance << std::endl;
 
-    // ��ȡ����ʱ���
+    // 获取结束时间点
     auto end = std::chrono::high_resolution_clock::now();
-    // �������ʱ��
+    // 计算持续时间
     std::chrono::duration<double> elapsed = end - start;
     std::cout << "Time elapsed: " << elapsed.count() << " s" << std::endl;
     outFile << "Time elapsed: " << elapsed.count() << " s" << std::endl;
 
-    // �ر��ļ�
+    // 关闭文件
     outFile.close();
 
     return 0;

@@ -11,6 +11,6 @@ locator_type: none
 # 程序说明
 
 ```text
-circle����������m�ļ��ĸ�ʽ��ʾ
-jiancha�������ĳ�������ļ��Ƿ����
+circle用来当函数m文件的格式演示
+jiancha用来检查某个函数文件是否可用
 ```

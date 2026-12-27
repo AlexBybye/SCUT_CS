@@ -16,16 +16,16 @@ locator_type: none
 //#include <string>
 //#include <vector>
 //using namespace std;
-//struct TreeNode//���ڵ�
+//struct TreeNode//树节点
 //{
-//    char value;//ֵ
-//    TreeNode* left;//����
-//    TreeNode* right;//�Һ���
+//    char value;//值
+//    TreeNode* left;//左孩子
+//    TreeNode* right;//右孩子
 //
 //    TreeNode(char val) : value(val), left(nullptr), right(nullptr) {}
 //};
 //
-//TreeNode* buildTree(const string& preorder, int& index) //ǰ�������������
+//TreeNode* buildTree(const string& preorder, int& index) //前序遍历满二叉树
 //{
 //    if (index >= preorder.length()) return nullptr;
 //
@@ -36,9 +36,9 @@ locator_type: none
 //        node->right = buildTree(preorder, index);
 //    }
 //
-//    return node;//������
+//    return node;//返回树
 //}
-////ˮƽ��ӡ��
+////水平打印树
 //void printLevelOrder(TreeNode* root) {
 //    if (!root) return;
 //
@@ -77,5 +77,4 @@ locator_type: none
 //
 //    return 0;
 //}
-
 ```

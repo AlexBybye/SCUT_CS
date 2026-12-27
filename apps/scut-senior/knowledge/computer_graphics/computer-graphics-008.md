@@ -111,7 +111,7 @@ Surface Removal):
 
 图形真实感方法(Enhance photorealistic)
 
-透视投影(Projection：3D space2D space)
+透视投影(Projection：3D space→2D space)
 
 按深度排序增加3D线索
 
@@ -1016,8 +1016,8 @@ bottom
 
 N是被测试多边形外法向
 
-NV<0:  不可见
-NV0:   可见
+N⋅V<0:  不可见
+N⋅V≥0:   可见
 
 视点
 

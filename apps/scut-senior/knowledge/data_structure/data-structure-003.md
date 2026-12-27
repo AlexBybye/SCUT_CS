@@ -13,12 +13,12 @@ locator_type: none
 ```cpp
 //#include <iostream>
 //#include <vector>
-//#include <algorithm> // ���� std::merge �� std::sort
-//#include <chrono> // ���ڲ���ʱ��
-//#include <fstream> // �����ļ�����
-//#include <limits> // ���� std::numeric_limits
+//#include <algorithm> // 用于 std::merge 和 std::sort
+//#include <chrono> // 用于测量时间
+//#include <fstream> // 用于文件操作
+//#include <limits> // 用于 std::numeric_limits
 //
-//// ��������
+//// 快速排序
 //void quicksort(std::vector<int>& arr, int left, int right) {
 //    if (left >= right) return;
 //
@@ -39,11 +39,11 @@ locator_type: none
 //    quicksort(arr, i, right);
 //}
 //
-//// �Դ������㷨
+//// 自创排序算法
 //void customsort(std::vector<int>& arr) {
 //    if (arr.size() <= 1) return;
 //
-//    // ��ʼ�ȽϺͷ���
+//    // 初始比较和分组
 //    std::vector<int> smallarr, largearr;
 //    int a = arr[0], b = arr[1];
 //    if (a > b) std::swap(a, b);
@@ -53,7 +53,7 @@ locator_type: none
 //
 //    int t1 = 1, t2 = 1;
 //
-//    // �������Ԫ��
+//    // 插入后续元素
 //    for (size_t i = 2; i < arr.size(); ++i) {
 //        if (arr[i] < a) {
 //            smallarr.push_back(arr[i]);
@@ -66,22 +66,22 @@ locator_type: none
 //        else {
 //            if (t1 <= t2) {
 //                smallarr.push_back(arr[i]);
-//                a = arr[i]; // ����С��������ֵ
+//                a = arr[i]; // 更新小数组的最大值
 //                t1++;
 //            }
 //            else {
 //                largearr.push_back(arr[i]);
-//                b = arr[i]; // ���´��������Сֵ
+//                b = arr[i]; // 更新大数组的最小值
 //                t2++;
 //            }
 //        }
 //    }
 //
-//    // �ݹ�����
+//    // 递归排序
 //    customsort(smallarr);
 //    customsort(largearr);
 //
-//    // �ϲ����
+//    // 合并结果
 //    std::vector<int> temparr;
 //    temparr.reserve(smallarr.size() + largearr.size());
 //    std::merge(smallarr.begin(), smallarr.end(), largearr.begin(), largearr.end(), std::back_inserter(temparr));
@@ -89,11 +89,11 @@ locator_type: none
 //    arr.swap(temparr);
 //}
 //
-//// ��������㷨
+//// 混合排序算法
 //void hybridsort(std::vector<int>& arr, int n, int& callCount) {
 //    if (arr.size() <= 1) return;
 //
-//    // ÿ�� n �ε���һ�� customsort
+//    // 每隔 n 次调用一次 customsort
 //    if (callCount % n == 0) {
 //        customsort(arr);
 //    }
@@ -106,39 +106,39 @@ locator_type: none
 //
 //int main() {
 //    std::vector<int> arr;
-//    std::vector<int> original_arr; // ���� original_arr
+//    std::vector<int> original_arr; // 定义 original_arr
 //    int num;
-//    std::cout << "����������Ԫ�أ���������ֽ�������" << std::endl;
+//    std::cout << "请输入数组元素（输入非数字结束）：" << std::endl;
 //    while (std::cin >> num) {
 //        arr.push_back(num);
-//        original_arr.push_back(num); // ͬʱ���ӵ� original_arr
+//        original_arr.push_back(num); // 同时添加到 original_arr
 //    }
-//    // ��� cin �Ĵ���״̬
+//    // 清除 cin 的错误状态
 //    std::cin.clear();
 //    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 //
-//    std::ofstream outfile("sort_times.txt"); // ���ļ���д�������ʱ
+//    std::ofstream outfile("sort_times.txt"); // 打开文件以写入排序耗时
 //
 //    for (int i = 0; i <100; ++i) {
 //        int n = i + 1;
-//        arr.clear(); // ��� arr �е�����Ԫ��
-//        arr = original_arr; // �� original_arr �����ݸ��Ƶ� arr
-//        int callCount = 0;//������
-//        // ��������ǰ��ʱ��
+//        arr.clear(); // 清除 arr 中的所有元素
+//        arr = original_arr; // 将 original_arr 的内容复制到 arr
+//        int callCount = 0;//计数器
+//        // 测量排序前的时间
 //        auto start = std::chrono::high_resolution_clock::now();
-//        hybridsort(arr, n, callCount); // ÿ�� n �ε���һ�� customsort
-//        // ����������ʱ��
+//        hybridsort(arr, n, callCount); // 每隔 n 次调用一次 customsort
+//        // 测量排序后的时间
 //        auto end = std::chrono::high_resolution_clock::now();
 //
-//        // �����ʱ
+//        // 计算耗时
 //        auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
 //
-//        // ����ʱд���ļ�
+//        // 将耗时写入文件
 //        outfile << duration << std::endl;
-//        std::cout << "ÿ��" << n << "�ν���һ�ο������򣬺�ʱΪ��" << duration << "ms" << std::endl;
+//        std::cout << "每隔" << n << "次进行一次快速排序，耗时为：" << duration << "ms" << std::endl;
 //    }
 //
-//    outfile.close(); // �ر��ļ�
+//    outfile.close(); // 关闭文件
 //    return 0;
 //}
 ```

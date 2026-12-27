@@ -31,7 +31,7 @@ public:
 template<class Elem>
 class ASet : public Set<Elem> {
 private:
-    std::vector<Elem> elements;  // ʹ�� vector ����Ԫ�ص�˳��
+    std::vector<Elem> elements;  // 使用 vector 保持元素的顺序
 
 public:
     ASet() {}

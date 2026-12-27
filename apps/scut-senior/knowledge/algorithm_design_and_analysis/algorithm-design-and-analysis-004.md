@@ -347,8 +347,8 @@ per second(100MHz), an algorithm taking time roughly equal to
 
 Case 1:
 
-200000seconds 55hours
-2(107)2instructions
+=200000seconds ≈55hours
+2×(107)2instructions
 
 109instructions/second
 
@@ -357,7 +357,7 @@ Case 2:
 
 105seconds
 108instructions/second
-50107 log107 instructions
+50×107 ×log107 instructions=
 
 19
 

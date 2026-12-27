@@ -107,9 +107,9 @@ time out, however. It would be a bit clumsy, but it might work.
 
 4.
 Solution: If a process has m resources it can finish and cannot be involved in a deadlock.
-Therefore, the worst case is where every process has m 1 resources and needs another one.
+Therefore, the worst case is where every process has m − 1 resources and needs another one.
 If there is one resource left over, one process can finish and release all its resources, letting
-the rest finish too. Therefore the condition for avoiding deadlock is r≥p(m 1) 1.
+the rest finish too. Therefore the condition for avoiding deadlock is r≥ p(m − 1) + 1.
 
 三、综合题(60pts total)
 

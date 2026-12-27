@@ -291,19 +291,19 @@ Create dataset done!
 
 3.3.1  训练代码说明
 
-
+•
 main.ipynb：训练和测试入口文件；
 
-
+•
 config.py：配置文件；
 
-
+•
 yolov3.py : yolov3 网络定义文件；
 
-
+•
 dataset.py: 数据预处理文件；
 
-
+•
 utils.py: 工具类文件；
 
 3.3.2  训练过程说明

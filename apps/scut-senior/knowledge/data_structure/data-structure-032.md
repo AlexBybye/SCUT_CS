@@ -41,7 +41,7 @@ treenode* insertbst(treenode* root, int val) {
 treenode* buildbstfromlevelorder(const vector<string>& levelorder) {
     treenode* root = nullptr;
     for (const string& value : levelorder) {
-        if (value != "n") { // 'n'��ʾ�սڵ�
+        if (value != "n") { // 'n'表示空节点
             root = insertbst(root, stoi(value));
         }
     }
@@ -65,7 +65,7 @@ void inordertraversal(treenode* root, vector<int>& result) {
 int main() {
     int t;
     cin >> t;
-    cin.ignore(); // ���Ի��з�
+    cin.ignore(); // 忽略换行符
 
     while (t--) {
         string levelorderline;
@@ -79,30 +79,29 @@ int main() {
 
         int k;
         cin >> k;
-        cin.ignore(); // ���Ի��з�
+        cin.ignore(); // 忽略换行符
 
-        // ���� bst
+        // 构建 bst
         treenode* bstroot = buildbstfromlevelorder(levelorder);
 
-        // �������
+        // 后序遍历
         vector<int> postorderresult;
         postordertraversal(bstroot, postorderresult);
 
-        // �������
+        // 中序遍历
         vector<int> inorderresult;
         inordertraversal(bstroot, inorderresult);
 
-        // ������
+        // 输出结果
         for (size_t i = 0; i < postorderresult.size(); ++i) {
             cout << postorderresult[i];
             if (i < postorderresult.size() - 1) cout << " ";
         }
         cout << endl;
 
-        cout << inorderresult[k - 1] << endl; // ����� k С��Ԫ��
+        cout << inorderresult[k - 1] << endl; // 输出第 k 小的元素
     }
 
     return 0;
 }
-
 ```
