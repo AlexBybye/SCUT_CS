@@ -170,3 +170,19 @@ TCP：传输控制协议。
     idx=build_study_index("data_structure",chunks,[source])
     assert {"插值误差估计","TCP","误差限"}<=set(idx["concepts"])
     assert not {"教材封面","public","上述准则应去掉的观测站为"}&set(idx["concepts"])
+
+
+def test_consecutive_directory_labels_group_as_outline(tmp_path):
+    text="""# 内容目录
+<!-- page: 1 -->
+4.2.1 离散信源信息的度量
+4.2.2 离散信源的平均信息量
+4.2.3 熵的最大化
+<!-- page: 2 -->
+4.2.4 联合熵与条件熵
+内容说明：联合熵描述两个随机变量联合不确定性。
+"""
+    chunks,_=build(tmp_path,text,locator="page")
+    outline=next(c for c in chunks if "4.2.2" in c["text"])
+    assert all(x in outline["text"] for x in ("4.2.1","4.2.2","4.2.3"))
+    assert outline["role"]=="outline" and "内容说明" not in outline["text"]

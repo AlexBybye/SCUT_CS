@@ -264,6 +264,40 @@ def _logical_units(body,source,regions):
                     joined[-1]=replace(prev,end=unit.end,last_ctx=unit.last_ctx)
                 continue
         joined.append(unit)
+    # Consecutive same-page table-of-contents/heading-only entries are
+    # an outline, not independent evidence claims. Preserve literal labels in
+    # one contiguous context; a complete short theorem/rule ending in normal
+    # sentence punctuation is not a heading merely because it is numbered.
+    def title_unit(unit):
+        raw=_LOCATOR_RE.sub("",body[unit.start:unit.end]).strip()
+        labels=[line.strip().strip("#* ") for line in raw.splitlines() if line.strip()]
+        titles={source["source_title"],*unit.ctx[3]}
+        return (not unit.qid and unit.role in {"other","outline"} and len(raw)<=120
+                and bool(labels) and all(line in titles or _MAJOR.match(line) for line in labels)
+                and all(not _END.search(line) and not _QUESTION_WORD.search(line) for line in labels))
+    outlines=[]; i=0
+    while i<len(joined):
+        first=joined[i]
+        if not title_unit(first):
+            outlines.append(first);i+=1;continue
+        j=i+1
+        while j<len(joined) and title_unit(joined[j]) and joined[j-1].last_ctx[:2]==joined[j].ctx[:2]:
+            j+=1
+        group=joined[i:j]
+        if len(group)>1:
+            # Common literal ancestry is metadata; all individual topic
+            # labels remain visible in the original text of the outline.
+            common=list(first.ctx[3])
+            for member in group[1:]:
+                common=common[:next((k for k,(a,b) in enumerate(zip(common,member.ctx[3])) if a!=b),min(len(common),len(member.ctx[3])))]
+            if not common:common=[source["source_title"]]
+            ctx=(first.ctx[0],first.ctx[1],None,tuple(common))
+            last_ctx=(group[-1].last_ctx[0],group[-1].last_ctx[1],None,tuple(common))
+            outlines.append(replace(first,end=group[-1].end,ctx=ctx,last_ctx=last_ctx,mode="outline",role="outline"))
+        else:
+            outlines.append(replace(first,mode="outline",role="outline"))
+        i=j
+    joined=outlines
     # A PDF list sometimes repeats "1." for every question. The number
     # is visible but cannot be used as a unique cross-paper identifier.
     # Disambiguate every such inferred group by its original source offset.
