@@ -1,5 +1,5 @@
 {
-  "active_corpus_version": "corpus-d31782598438-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
+  "active_corpus_version": "corpus-a0ddc107125e-b0_4_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5-tfdfe8732afc3",
   "course_switches": {
     "algorithm_design_and_analysis": true,
     "artificial_intelligence_intro": true,
@@ -49,9 +49,9 @@
     "web_frontend_fundamentals": true,
     "xi_thought_overview": true
   },
-  "previous_corpus_version": "corpus-4aafbcc3ae3d-b0_3_0-m1200-wworkflow-contract-v1-ooutline-none-v1-ebge-small-zh-v1.5",
+  "previous_corpus_version": null,
   "schema_version": "corpus-active-v1",
-  "source_commit": "d317825984383d844567c78625b34bfbf5e78b83",
-  "trusted_master_commit": "d317825984383d844567c78625b34bfbf5e78b83",
+  "source_commit": "a0ddc107125eca703f33d38ea02b8fd767b3148c",
+  "trusted_master_commit": "a0ddc107125eca703f33d38ea02b8fd767b3148c",
   "trusted_master_ref": "refs/heads/master"
 }
