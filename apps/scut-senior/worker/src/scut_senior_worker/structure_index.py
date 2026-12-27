@@ -163,6 +163,51 @@ def _paragraphs(text, split_lists=False):
     if start is not None: yield start,len(text),'code' if fence else 'formula' if math_end else 'table' if table else 'prose'
 
 
+_IMPLICIT_SECTION = re.compile(r'(?i)^\s*(?:第[一二三四五六七八九十百\d]+[章节篇]|§+\s*\d+|chapter\s+\d+|section\s+\d+|\d+(?:\.\d+){1,4}\s+\S).{0,85}$')
+
+
+def _coalesce_blocks(text, blocks, mode, maximum):
+    """Rejoin extraction line-wrap artifacts, not whole pages by blind length.
+
+    PDFs frequently have a blank line between visual lines of the SAME sentence.
+    A bare score/pagenumber/symbol is not a knowledge unit. Explicit new topics,
+    questions and typed structures remain boundaries. Outline topics intentionally
+    can be short; slide bullets normally need their surrounding slide context.
+    """
+    result=[]
+    def tail_complete(t):
+        return bool(re.search(r'[。！？；.!?;][”’）)\]】]*\s*$',t))
+    def fragment(t):
+        t=t.strip()
+        return bool(re.fullmatch(r'(?i)[\s\d\-+=*·•/().:：、，,％%a-z]{1,24}',t) or len(t)<9)
+    for a,b,kind in blocks:
+        raw=text[a:b].strip()
+        if not raw: continue
+        if not result or result[-1][2]!=kind or kind!='prose':
+            result.append((a,b,kind)); continue
+        pa,pb,_=result[-1]; prev=text[pa:pb].strip(); joined=text[pa:b]
+        budget=_budget(joined,maximum,mode)
+        explicit=bool(_LABEL.match(raw) or _IMPLICIT_SECTION.fullmatch(raw))
+        same_item=not explicit and (fragment(raw) or fragment(prev) or not tail_complete(prev))
+        if mode=='outline':
+            # Preserve standalone named concepts, but reunite dangling task labels
+            # and wrapped/continuation fragments instead of indexing a bare label.
+            merge=not explicit and (fragment(raw) and not re.search(r'[\u3400-\u9fffA-Za-z]{3,}',raw) or re.fullmatch(r'.{1,22}[：:]',prev) or (len(prev)<8 and not tail_complete(prev) and len(raw)>25))
+        elif mode=='slide':
+            # A page of related bullets is one context, with genuinely long
+            # slides split into thematic child spans below.
+            merge=not explicit and (same_item or len(prev)<180 or len(raw)<55)
+        elif mode=='lab':
+            merge=not explicit and (same_item or len(prev)<105 or len(raw)<45)
+        else:
+            merge=not explicit and (same_item or len(prev)<130 or len(raw)<55)
+        if merge and len(joined)<=budget:
+            result[-1]=(pa,b,kind)
+        else:
+            result.append((a,b,kind))
+    return result
+
+
 def _split_bounded(text, budget, *, code=False):
     """Prefer real boundaries; only a long indivisible passage uses lexical cuts.
 
@@ -240,7 +285,7 @@ def _exam_units(text, explicit_question):
 def _document_mode(source, text):
     role=source.get('document_role',''); title=source.get('source_title','')
     if role=='review_outline' or re.search(r'回忆版|回忆整理|考试回忆|复习提纲|考纲',title): return 'outline'
-    if role in {'past_exam','practice_exam','past_exam_answer'} or re.search(r'试卷|真题|期末试题|考试题|往年题',title): return 'exam'
+    if role in {'past_exam','practice_exam','past_exam_answer'} or re.search(r'试卷|真题|期末试题|考试题|往年题|exam(?:ination)?[^a-z]|exam$|test paper',title,re.I): return 'exam'
     if re.search(r'实验|实训|laboratory|experiment',title,re.I): return 'lab'
     if role=='lecture_slides' or source.get('locator_type')=='slide': return 'slide'
     return 'passage'
@@ -285,7 +330,7 @@ def chunk_document(*, parsed, source, markdown_path, knowledge_root, max_chunk_c
                         emit(start+a+x+l,start+a+x+h,ctx,parent,qid,kind,r)
             continue
         # Prose/outline/slide/lab are not treated as exam documents. Paragraphs and list items are first-class units.
-        blocks=list(_paragraphs(text,split_lists=actual_mode in {'outline','slide','lab'}))
+        blocks=_coalesce_blocks(text,list(_paragraphs(text,split_lists=actual_mode in {'outline','slide','lab'})),actual_mode,max_chunk_chars)
         for i,(a,b,block_kind) in enumerate(blocks):
             piece=text[a:b]; kind=block_kind if block_kind!='prose' else actual_mode
             role=_role(piece,source)
