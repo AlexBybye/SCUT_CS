@@ -10,6 +10,7 @@ import os
 import shutil
 import sqlite3
 import struct
+import sys
 from contextlib import closing
 from collections import defaultdict
 from pathlib import Path
@@ -53,6 +54,10 @@ def build_candidate_vectors(
     staging = Path(mkdtemp(prefix=".vectors-", dir=candidate))
     try:
         for course_id, chunks in by_course.items():
+            # Similar input lengths share a batch, reducing ONNX padding cost.
+            # IDs and input hashes remain tied to each original chunk.
+            chunks.sort(key=lambda chunk: len(_chunk_text(chunk)))
+            print(f"building vectors: {course_id} ({len(chunks)} chunks)", file=sys.stderr, flush=True)
             vector_path = staging / f"{course_id}.db"
             store = VectorStore(
                 vector_path, dimensions=embedding.dimensions, model_id=embedding.model_id
