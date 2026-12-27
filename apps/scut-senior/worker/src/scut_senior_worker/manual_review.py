@@ -13,6 +13,8 @@ from collections import Counter
 import csv
 import hashlib
 import json
+import re
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +26,7 @@ KINDS={"question","answer","passage","outline","formula","code","table","lab","s
 COLUMNS=["start","end","kind","role","parent","question","headings","topics","links","reason"]
 # Optional overflow_reason is record field 11. Marker/heading metadata is not
 # an evidence chunk; manual metadata ranges must still cover the literal text.
-METADATA_REASONS={"whitespace","source_heading","locator_marker","cover_metadata","administrative_metadata","decorative_metadata"}
+METADATA_REASONS={"whitespace","source_heading","locator_marker","cover_metadata","administrative_metadata","decorative_metadata","raw_numeric_log"}
 MAX_CHARS=1200
 
 
@@ -237,6 +239,23 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
             if reason_code=="whitespace" and raw.strip():raise ValueError(f"record {i}: non-whitespace marked whitespace")
             if reason_code=="locator_marker" and _LOCATOR_RE.sub("",raw).strip():
                 raise ValueError(f"record {i}: locator_marker metadata includes non-marker text")
+            if reason_code=="raw_numeric_log":
+                # Explicit reviewer classification only. Verify the entire
+                # identified range consists of scalar numeric data records;
+                # any header/summary/prose must be reviewed as evidence.
+                audit=review.get("raw_data_review")
+                if not isinstance(audit,dict) or audit.get("method")!="manual_classification_format_verification" or not audit.get("reason"):
+                    raise ValueError(f"record {i}: raw numeric exception requires explicit reviewer classification audit")
+                samples=audit.get("observed_ranges")
+                if not isinstance(samples,list) or len(samples)<3 or any(not isinstance(pair,list) or len(pair)!=2 or not all(type(x)==int for x in pair) or not 0<=pair[0]<pair[1]<=len(body) for pair in samples):
+                    raise ValueError(f"record {i}: raw data review requires literal head/middle/tail sample offsets")
+                if not any(x[0]<=a<x[1] for x in samples) or not any(x[0]<(a+b)//2<x[1] for x in samples) or not any(x[0]<b<=x[1] for x in samples):
+                    raise ValueError(f"record {i}: raw data sample offsets must cover head/middle/tail")
+                values=[line.strip() for line in raw.splitlines() if line.strip()]
+                if not values or not all(re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?",v) and Decimal(v).is_finite() for v in values):
+                    raise ValueError(f"record {i}: raw numeric range contains nonnumeric content")
+                if audit.get("numeric_rows")!=len(values) or audit.get("raw_range_sha256")!=sha_text(raw) or audit.get("source_file_sha256")!=entry["file_sha256"]:
+                    raise ValueError(f"record {i}: reviewer raw numeric proof hash/row count mismatch")
             continue
         if kind not in KINDS or role not in ROLES or not isinstance(parent,str) or not parent.strip() or (qid is not None and (not isinstance(qid,str) or not qid.strip())):
             raise ValueError(f"record {i}: manually chosen kind/role/parent/question missing")
@@ -278,7 +297,7 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
                 if target==source_id and int(num)==i:raise ValueError("self evidence reference")
                 if require_links and not (review_root/"reviews"/f"{target}.json").is_file():raise ValueError("external evidence review missing")
             else:raise ValueError(f"record {i}: evidence references must be integer record ID or source#record")
-    return {"source_id":source_id,"reviewer":entry["reviewer"],"records":len(records),"chunks":chunks,"metadata":meta,"overflow":overflow,"review_sha256":sha_bytes((review_root/"reviews"/f"{source_id}.json").read_bytes())}
+    return {"source_id":source_id,"reviewer":entry["reviewer"],"records":len(records),"chunks":chunks,"metadata":meta,"overflow":overflow,"raw_data_review":review.get("raw_data_review"),"review_sha256":sha_bytes((review_root/"reviews"/f"{source_id}.json").read_bytes())}
 
 
 
@@ -345,14 +364,15 @@ def status(review_root):
     actual={p.stem for p in (review_root/"reviews").glob("*.json")} if (review_root/"reviews").is_dir() else set()
     if actual-set(byid):raise ValueError("unexpected review source IDs")
     queue=read_json(review_root/"assignments.json")
-    validated=set()
+    validated=set();raw_data_sources=set()
     for sid in actual:
         proof=review_root/"validated"/f"{sid}.json"
         if proof.is_file():
             marker=read_json(proof)
             if marker.get("review_sha256")==sha_bytes((review_root/"reviews"/f"{sid}.json").read_bytes()) and marker.get("body_sha256")==byid[sid]["body_sha256"]:
                 validated.add(sid)
-    return {"source_count":len(byid),"submitted":len(actual),"validated":len(validated),"remaining":len(byid)-len(validated),
+                if marker.get("raw_data_review"):raw_data_sources.add(sid)
+    return {"source_count":len(byid),"submitted":len(actual),"validated":len(validated),"manual_text_reviews":len(validated-raw_data_sources),"manual_raw_data_classifications":len(raw_data_sources),"remaining":len(byid)-len(validated),
             "reviews":{r:{"assigned":len(ids),"submitted":sum(s in actual for s in ids),"validated":sum(s in validated for s in ids),"next":next((s for s in ids if s not in validated),None)} for r,ids in queue.items()}}
 
 
@@ -398,7 +418,7 @@ def main(argv=None):
             write_json(root/"validated"/f"{args.source_id}.json",{
                 "source_id":args.source_id,"body_sha256":entries[args.source_id]["body_sha256"],
                 "review_sha256":result["review_sha256"],"records":result["records"],"chunks":result["chunks"],
-                "overflow":result["overflow"]})
+                "overflow":result["overflow"],"raw_data_review":result["raw_data_review"]})
     elif args.command=="submit":result=submit(root,args.file,args.replace_draft)
     else:result=status(root)
     print(json.dumps(result,ensure_ascii=False,indent=2));return 0
