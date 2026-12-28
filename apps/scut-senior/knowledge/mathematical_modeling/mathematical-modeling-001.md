@@ -15832,7 +15832,7 @@ ki
 
 -60-
 
-![image](../_visuals/a209940c8d9527f9a4a34fef7c257c9fa2a61958b4078f900342b49fde8c5553.png)
+（本汇编图示已移除，见原书或对应章节资料。）
 
 动态规划流程图片段。
 
@@ -15842,7 +15842,7 @@ ki
 
 
 
-![image](../_visuals/873750bd2dbeee98a7c0edb51533a7657a87f3eedf4fd21bb12b527cfdb6f768.png)
+（本汇编图示已移除，见原书或对应章节资料。）
 
 流程图续片：判断 $i>n_k$，否则 $i:=i+1$ 并返回上方，是则判断 $k=1$。若是，输出 $f_1(x_1^*)$；若否，$k:=k-1$ 后沿左侧线路返回。右侧：输出 $k,x_k^*,u_k^*(x_k^*)$，以及“停”节点。原图上端截断。
 
@@ -18367,7 +18367,7 @@ C
 
 -68-
 
-![image](../_visuals/42a33121f559d038925f21712587831731df9eb208f8b39afb4f955c2904feff.png)
+（本汇编图示已移除，见原书或对应章节资料。）
 
 七桥示意：两岸标为 C、D，中央陆地标为 A、B。右侧抽象无向多重图：顶点 A、B、C、D；边 A–B、A–C、A–D 各一条，B–C 和 B–D 各两条，共七条。左侧地图展示七桥的空间位置。
 
@@ -26147,7 +26147,7 @@ L
 
 -108-
 
-![image](../_visuals/a70645f9cf44fc6d37940e088e79d0ca19804c12fe60e4eddbaa056b3d013636.png)
+（本汇编图示已移除，见原书或对应章节资料。）
 
 地理网络图：下方沿线依次标记 $A_1,\ldots,A_{15}$，上方支线节点 $B_1,\ldots,B_{17}$，另有 $S_1,\ldots,S_7$。各条连接和权值、粗细线型见原图。
 
@@ -26333,7 +26333,7 @@ i
 
 -109-
 
-![image](../_visuals/a70645f9cf44fc6d37940e088e79d0ca19804c12fe60e4eddbaa056b3d013636.png)
+（本汇编图示已移除，见原书或对应章节资料。）
 
 地理网络图：下方沿线依次标记 $A_1,\ldots,A_{15}$，上方支线节点 $B_1,\ldots,B_{17}$，另有 $S_1,\ldots,S_7$。各条连接和权值、粗细线型见原图。
 
@@ -71144,7 +71144,7 @@ x
 
 -176-
 
-![image](../_visuals/2e0913d3a4bea0749c2554c0026f8aaffc137eb1f1dd2740f1c2f9676678434c.jpg)
+
 
 左图：纵轴 $\varphi(x_1)$，横轴 $x_1$，原点 $o$；峰值 $\varphi_m$，其横坐标为 $x_1^0$；水平线 $\alpha$ 与曲线相交位置为 $x_1',x_1''$。右图：纵轴 $\psi(x_2)$，横轴 $x_2$，原点 $o$；峰值 $\psi_m$，其横坐标为 $x_2^0$；水平线 $\beta$ 对应交点横坐标 $x_2',x_2''$。两条曲线均先升后降。
 
@@ -98051,13 +98051,13 @@ Dirichlet type 使h=0，r=0。对话框输入情况见图7。
 
 -267-
 
-![image](../_visuals/4dc942852936c2cde2152cfa07af831efc5a0ddef03a4397b900484d52dc826b.jpg)
+
 
 PDE Toolbox [Untitled]。菜单：File、Edit、Options、Draw、Boundary、PDE、Mesh、Solve、Plot、Window、Help。工具栏：Generic Scalar。Set formula：R1、C1、C2、R2 的组合（原公式框低清，运算符未能可靠区分）。几何模型由矩形 R1、R2 和圆/椭圆 C1、C2 构成；坐标范围 x=-1.5 至 1.5，y=-1 至 1；轮廓及填充区域见图。底部提示：Draw and edit 2-D geometry by using the Draw and Edit menu options. 按钮 Exit。
 
 
 
-![必要图示](../_visuals/b0cdce721ccf662620b7ddad3f03228d4b58d896b5655238096cbbe38e873790.png)
+
 
 MATLAB PDE Toolbox：边界模式。横轴约 −1.5 至 1.5，纵轴 −1 至 1；红色曲线为含圆弧、矩形连接和右侧圆形凹口的计算域边界。
 
@@ -98093,13 +98093,13 @@ e，t，x，y）的函数。
 
 -268-
 
-![必要图示](../_visuals/f4f0ba3e958735bdfdf78b94b307174e1c2eeab998f8a50a7c79506297f98dc4.png)
+
 
 MATLAB PDE Toolbox：相同不规则域生成蓝色三角网格，红色外边界。
 
 
 
-![必要图示](../_visuals/adf96fdeafb02c58339ef2b6326128034e9df03a75bc12cf04373637bf9b6689.png)
+
 
 MATLAB PDE Toolbox，Color: u。色标约为 0 至 −1.4（品红到青色）。
 
@@ -98122,7 +98122,7 @@ User entry：空。Plot in x-y grid：否；Show mesh：否；Contour plot level
 
 
 
-![必要图示](../_visuals/77b6db2faa531bf8ecd8d4d2bb36f0f7405728266c224d0496f07521eb1e8f4d.png)
+
 
 Figure No. 1；Color: u，Height: u。坐标范围约 x、y 各 −1 至 1，z 从 −1.5 至 0.5，色标 0 至 −1.4。
 
@@ -140582,7 +140582,7 @@ cm2。周
 
 -396-
 
-![image](../_visuals/5f1467ee832a7b2405126e1c043dbc46a89013b5e5566ec2798dcaec90504f8f.jpg)
+
 
 模式1：上排3个圆，两侧各3个圆，中间1个竖矩形；模式2：上排3个圆，下部2个竖矩形；模式3：4行×3列圆；模式4：上排4个圆，下部2行×2列矩形。罐体由上盖、罐身、下底组成。
 

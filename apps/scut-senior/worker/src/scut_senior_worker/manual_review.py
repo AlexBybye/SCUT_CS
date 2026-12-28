@@ -271,7 +271,7 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
     protected.extend((m.start(),m.end()) for m in _INLINE.finditer(body))
     marks=_locator_marks(body)
     protected.extend((a,b) for a,b,_,_ in marks)
-    chunks=[];meta={};all_assets=set();pos=0;overflow=[];question_parents={};duplicate_ranges=[]
+    chunks=[];meta={};all_assets=set();pos=0;overflow=[];question_parents={};duplicate_ranges=[];raw_numeric_proven=False
 
     for i,rec in enumerate(records,1):
         if not isinstance(rec,list) or len(rec) not in (10,11):raise ValueError(f"record {i}: wrong fields")
@@ -333,6 +333,7 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
                     raise ValueError(f"record {i}: raw numeric range contains nonnumeric content")
                 if audit.get("numeric_rows")!=len(values) or audit.get("raw_range_sha256")!=sha_text(raw) or audit.get("source_file_sha256")!=entry["file_sha256"]:
                     raise ValueError(f"record {i}: reviewer raw numeric proof hash/row count mismatch")
+                raw_numeric_proven=True
             continue
         if kind not in KINDS or role not in ROLES or not isinstance(parent,str) or not parent.strip() or (qid is not None and (not isinstance(qid,str) or not qid.strip())):
             raise ValueError(f"record {i}: manually chosen kind/role/parent/question missing")
@@ -364,7 +365,8 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
         if any(ref not in meta for ref in refs):raise ValueError(f"record {i}: corrupt duplicate must reference indexed evidence")
     if pos!=len(body):raise ValueError(f"{source_id}: uncovered tail {pos}:{len(body)}")
     if all_assets!=set(entry["assets"]):raise ValueError(f"{source_id}: necessary asset reference set changed")
-    if not chunks and not entry["preview"]:raise ValueError(f"{source_id}: non-preview source has no evidence entries")
+    raw_data_only=not chunks and raw_numeric_proven
+    if not chunks and not raw_data_only and str(entry["preview"]).strip().casefold() not in {"true","page-image"}:raise ValueError(f"{source_id}: non-preview source has no evidence entries")
     for i,m in meta.items():
         for link in m["links"]:
             if type(link)==int:
@@ -376,7 +378,7 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
                 if target==source_id and int(num)==i:raise ValueError("self evidence reference")
                 if require_links and not (review_root/"reviews"/f"{target}.json").is_file():raise ValueError("external evidence review missing")
             else:raise ValueError(f"record {i}: evidence references must be integer record ID or source#record")
-    return {"source_id":source_id,"reviewer":entry["reviewer"],"records":len(records),"chunks":chunks,"metadata":meta,"overflow":overflow,"raw_data_review":review.get("raw_data_review"),"review_sha256":sha_bytes((review_root/"reviews"/f"{source_id}.json").read_bytes())}
+    return {"source_id":source_id,"reviewer":entry["reviewer"],"records":len(records),"chunks":chunks,"metadata":meta,"overflow":overflow,"raw_data_review":review.get("raw_data_review"),"raw_data_only":raw_data_only,"review_sha256":sha_bytes((review_root/"reviews"/f"{source_id}.json").read_bytes())}
 
 
 

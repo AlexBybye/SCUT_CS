@@ -984,8 +984,11 @@ def build_candidate(
                 "chunks_sha256": _stable_hash(source_chunks), "chunk_count": len(source_chunks)}
             if manual_reviews is not None:
                 lifecycle_sources[source["source_id"]]["manual_review_sha256"] = manual_reviews[source["source_id"]]["review_sha256"]
+            raw_data_only = manual_reviews is not None and manual_reviews[source["source_id"]].get("raw_data_only") is True
+            if raw_data_only:
+                lifecycle_sources[source["source_id"]]["raw_data_only"] = True
             if not source_chunks:
-                if not (preview and assets):
+                if not (preview and assets) and not raw_data_only:
                     raise CorpusBuildError(
                         f"{source['source_id']}: passed source produced no searchable chunks"
                     )

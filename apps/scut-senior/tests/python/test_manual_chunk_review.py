@@ -172,3 +172,21 @@ def test_archive_only_does_not_generate_retrieval_chunks(tmp_path):
     write_json(root/"reviews/a.json",data)
     with pytest.raises(ValueError,match="invalid archive-only proof"):
         validate_review(root,"a",tokenizer=Tokenizer())
+
+
+
+def test_nonpreview_zero_chunk_requires_verified_raw_numeric_source(tmp_path):
+    from scut_senior_worker.manual_review import sha_text
+    knowledge,root=fixture(tmp_path)
+    review,body=make_review(root,"a")
+    review["records"]=[[0,len(body),"metadata","metadata",None,None,[],[],[],"source_heading"]]
+    write_json(root/"reviews/a.json",review)
+    with pytest.raises(ValueError,match="non-preview source has no evidence"):
+        validate_review(root,"a",tokenizer=Tokenizer())
+    (knowledge/"a.md").write_text("---\nsource_id: a\n---\n# raw experiment\n1\n2\n3\n",encoding="utf8")
+    root2=tmp_path/"review2";prepare(root2,knowledge,1)
+    entry,_,body=read_text(root2,"a");start=body.index("1")
+    review={"schema":SCHEMA,"source_id":"a","body_sha256":entry["body_sha256"],"reviewer":"r1","records":[[0,start,"metadata","metadata",None,None,[],[],[],"source_heading"],[start,len(body),"metadata","metadata",None,None,[],[],[],"raw_numeric_log"]],"raw_data_review":{"method":"manual_classification_format_verification","reason":"Manually examined a scalar output log.","observed_ranges":[[start,start+1],[start+1,start+4],[len(body)-1,len(body)]],"numeric_rows":3,"raw_range_sha256":sha_text(body[start:]),"source_file_sha256":entry["file_sha256"]}}
+    write_json(root2/"reviews/a.json",review)
+    result=validate_review(root2,"a",tokenizer=Tokenizer())
+    assert result["raw_data_only"] is True and result["chunks"]==[]
