@@ -368,6 +368,23 @@ class Window:
         title.pack(side="left")
         theme.label(title, "SCUT 老学长", size=16, bold=True).pack(anchor="w")
         theme.label(title, "服务启动器", size=9, color=theme.MUTED).pack(anchor="w")
+        socials = tk.Frame(header, bg=theme.PANEL)
+        socials.pack(side="right", padx=(12, 0))
+        self.social_icons = []
+        web_assets = ROOT / "web" / ("dist" if FROZEN else "public")
+        for filename, label, destination in (
+            ("social-github.png", "GitHub 主页", "https://github.com/AlexBybye"),
+            ("social-bilibili.png", "哔哩哔哩主页", "https://space.bilibili.com/426312700"),
+        ):
+            # Both desktop builds carry the exact same assets as the web header.
+            icon = tk.PhotoImage(file=web_assets / filename)
+            icon = icon.subsample(max(1, (icon.height() + 19) // 20))
+            self.social_icons.append(icon)
+            link_button = ttk.Button(socials, style="Social.Link.TButton", text=label,
+                                     image=icon, compound="none", takefocus=True,
+                                     cursor="hand2", command=lambda url=destination: webbrowser.open(url))
+            link_button.pack(side="left", padx=(2, 0))
+            theme.add_tooltip(link_button, label)
         theme.label(header, "项目主机" if self.host else "独立部署",
                     color=theme.ACCENT, bold=True).pack(side="right")
         tk.Frame(root, bg=theme.LINE, height=1).pack(fill="x")

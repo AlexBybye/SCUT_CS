@@ -66,6 +66,15 @@ onBeforeUnmount(() => {
 
     <span class="topbar-spacer"></span>
 
+    <nav class="social-links" aria-label="作者主页">
+      <a class="social-link" href="https://github.com/AlexBybye" target="_blank" rel="noopener noreferrer" aria-label="访问 GitHub 主页（新标签页）" title="GitHub 主页">
+        <img class="social-github" src="/social-github.png" alt="" />
+      </a>
+      <a class="social-link" href="https://space.bilibili.com/426312700" target="_blank" rel="noopener noreferrer" aria-label="访问哔哩哔哩主页（新标签页）" title="哔哩哔哩主页">
+        <img class="social-bilibili" src="/social-bilibili.png" alt="" />
+      </a>
+    </nav>
+
     <div ref="accountRoot" class="account">
       <span v-if="store.isLoadingAuth" class="account-muted">正在确认登录状态</span>
       <template v-else-if="store.currentUser">
@@ -88,7 +97,7 @@ onBeforeUnmount(() => {
           <AccountMenu v-if="store.accountMenuOpen" />
         </Transition>
       </template>
-      <button v-else type="button" class="btn btn-primary" @click="store.startGithubLogin">
+      <button v-else type="button" class="btn btn-primary account-login" aria-label="使用 GitHub 登录" @click="store.startGithubLogin">
         使用 GitHub 登录
       </button>
     </div>
@@ -123,6 +132,48 @@ onBeforeUnmount(() => {
 
 .rail-toggle-label {
   white-space: nowrap;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 3px 5px;
+  border-radius: var(--r-sm);
+}
+
+.social-link:hover {
+  background: var(--sunken);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.social-link img {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+}
+
+:root[data-theme="dark"] .social-github {
+  filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .social-github {
+    filter: invert(1);
+  }
 }
 
 .account {
@@ -216,6 +267,29 @@ onBeforeUnmount(() => {
   .brand-icon {
     width: 30px;
     height: 30px;
+  }
+
+  .social-links {
+    gap: 0;
+  }
+
+  .social-link {
+    min-width: 28px;
+    padding-inline: 3px;
+  }
+
+  .social-link img {
+    height: 17px;
+  }
+
+  .account-login {
+    font-size: 0;
+    padding-inline: 8px;
+  }
+
+  .account-login::after {
+    content: "登录";
+    font-size: var(--fs-sm);
   }
 }
 </style>

@@ -19,6 +19,8 @@ assert (web/'index.html').exists()
 icon = Path('web/public/app-icon.ico').resolve()
 assert icon.is_file() and (web/'app-icon.ico').read_bytes() == icon.read_bytes()
 assert (web/'app-icon.png').read_bytes() == Path('web/public/app-icon.png').read_bytes()
+for filename in ('social-github.png', 'social-bilibili.png'):
+    assert (web/filename).read_bytes() == (Path('web/public')/filename).read_bytes()
 work = Path('.local/desktop-build/host' if host_only else '.local/desktop-build').resolve()
 name = 'SCUT-Senior-Launcher' if host_only else 'SCUT-Senior'
 dist = '.local/desktop-build/host-release' if host_only else '.local/desktop'

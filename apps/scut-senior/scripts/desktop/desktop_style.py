@@ -31,6 +31,35 @@ def section(parent):
                     highlightthickness=1, highlightbackground=LINE)
 
 
+def add_tooltip(widget, text):
+    """Give icon-only header links a pointer and keyboard-focus label."""
+    popup = None
+
+    def hide(*_):
+        nonlocal popup
+        if popup is not None:
+            popup.destroy()
+            popup = None
+
+    def show(*_):
+        nonlocal popup
+        if popup is not None:
+            return
+        popup = tk.Toplevel(widget)
+        popup.wm_overrideredirect(True)
+        popup.wm_geometry(f"+{widget.winfo_rootx()}+{widget.winfo_rooty() + widget.winfo_height() + 4}")
+        tk.Label(popup, text=text, bg=RAISED, fg=TEXT, font=(FONT, 9),
+                 padx=7, pady=4, highlightthickness=1,
+                 highlightbackground=LINE).pack()
+
+    widget.bind("<Enter>", show, add="+")
+    widget.bind("<FocusIn>", show, add="+")
+    widget.bind("<Leave>", hide, add="+")
+    widget.bind("<FocusOut>", hide, add="+")
+    widget.bind("<ButtonPress>", hide, add="+")
+    widget.bind("<Destroy>", hide, add="+")
+
+
 def configure(root):
     root.configure(bg=PAGE)
     root.option_add("*Font", f"{{{FONT}}} 10")
@@ -75,6 +104,9 @@ def configure(root):
     style.configure("Link.TButton", padding=(2,4), foreground=ACCENT, background=PANEL,
                     borderwidth=0, relief="flat", focusthickness=1)
     style.map("Link.TButton", background=[("active",WASH)])
+    style.configure("Social.Link.TButton", padding=(5,4), foreground=TEXT, background=PANEL,
+                    borderwidth=0, relief="flat", focusthickness=1)
+    style.map("Social.Link.TButton", background=[("active",WASH), ("focus",WASH)])
     style.configure("Field.TEntry", padding=(8,4), background=RAISED,
                     fieldbackground=RAISED, bordercolor=LINE, lightcolor=LINE, darkcolor=LINE)
     style.map("Field.TEntry", fieldbackground=[("readonly",RAISED)])
