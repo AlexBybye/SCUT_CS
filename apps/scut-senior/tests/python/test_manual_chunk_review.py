@@ -190,3 +190,18 @@ def test_nonpreview_zero_chunk_requires_verified_raw_numeric_source(tmp_path):
     write_json(root2/"reviews/a.json",review)
     result=validate_review(root2,"a",tokenizer=Tokenizer())
     assert result["raw_data_only"] is True and result["chunks"]==[]
+
+
+
+def test_nonpreview_archive_only_requires_explicit_proof(tmp_path):
+    from scut_senior_worker.manual_review import sha_text
+    _,root=fixture(tmp_path)
+    d,body=make_review(root,"a")
+    d["records"]=[[0,len(body),"metadata","metadata",None,None,[],[],[],"archive_only: explicitly excluded by reviewer"]]
+    write_json(root/"reviews/a.json",d)
+    with pytest.raises(ValueError,match="archive-only range needs explicit review proof"):
+        validate_review(root,"a",tokenizer=Tokenizer())
+    d["archive_only_review"]=[{"range":[0,len(body)],"raw_range_sha256":sha_text(body),"assets":[],"reason":"Fixture explicitly excluded by reviewer."}]
+    write_json(root/"reviews/a.json",d)
+    r=validate_review(root,"a",tokenizer=Tokenizer())
+    assert r["archive_only_source"] and not r["chunks"]

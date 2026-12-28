@@ -985,10 +985,13 @@ def build_candidate(
             if manual_reviews is not None:
                 lifecycle_sources[source["source_id"]]["manual_review_sha256"] = manual_reviews[source["source_id"]]["review_sha256"]
             raw_data_only = manual_reviews is not None and manual_reviews[source["source_id"]].get("raw_data_only") is True
+            archive_only_source = manual_reviews is not None and manual_reviews[source["source_id"]].get("archive_only_source") is True
             if raw_data_only:
                 lifecycle_sources[source["source_id"]]["raw_data_only"] = True
+            if archive_only_source:
+                lifecycle_sources[source["source_id"]]["archive_only_source"] = True
             if not source_chunks:
-                if not (preview and assets) and not raw_data_only:
+                if not (preview and assets) and not raw_data_only and not archive_only_source:
                     raise CorpusBuildError(
                         f"{source['source_id']}: passed source produced no searchable chunks"
                     )

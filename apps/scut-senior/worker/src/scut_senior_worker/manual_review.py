@@ -366,7 +366,8 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
     if pos!=len(body):raise ValueError(f"{source_id}: uncovered tail {pos}:{len(body)}")
     if all_assets!=set(entry["assets"]):raise ValueError(f"{source_id}: necessary asset reference set changed")
     raw_data_only=not chunks and raw_numeric_proven
-    if not chunks and not raw_data_only and str(entry["preview"]).strip().casefold() not in {"true","page-image"}:raise ValueError(f"{source_id}: non-preview source has no evidence entries")
+    archive_only_source=not chunks and all(rec[2]=="metadata" and rec[9].split(":",1)[0]=="archive_only" for rec in records)
+    if not chunks and not raw_data_only and not archive_only_source and str(entry["preview"]).strip().casefold() not in {"true","page-image"}:raise ValueError(f"{source_id}: non-preview source has no evidence entries")
     for i,m in meta.items():
         for link in m["links"]:
             if type(link)==int:
@@ -378,7 +379,7 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
                 if target==source_id and int(num)==i:raise ValueError("self evidence reference")
                 if require_links and not (review_root/"reviews"/f"{target}.json").is_file():raise ValueError("external evidence review missing")
             else:raise ValueError(f"record {i}: evidence references must be integer record ID or source#record")
-    return {"source_id":source_id,"reviewer":entry["reviewer"],"records":len(records),"chunks":chunks,"metadata":meta,"overflow":overflow,"raw_data_review":review.get("raw_data_review"),"raw_data_only":raw_data_only,"review_sha256":sha_bytes((review_root/"reviews"/f"{source_id}.json").read_bytes())}
+    return {"source_id":source_id,"reviewer":entry["reviewer"],"records":len(records),"chunks":chunks,"metadata":meta,"overflow":overflow,"raw_data_review":review.get("raw_data_review"),"raw_data_only":raw_data_only,"archive_only_source":archive_only_source,"review_sha256":sha_bytes((review_root/"reviews"/f"{source_id}.json").read_bytes())}
 
 
 
