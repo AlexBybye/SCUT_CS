@@ -196,6 +196,11 @@ def _literal_math_spans(body):
                 if body[i] in "\r\n":
                     inline_open=False
                 if body.startswith("$$",i) and (i==a or body[i-1]!="\\"):
+                    # A transcribed table may retain an orphan closing $$ at
+                    # the end of a cell. It cannot open a display in a closed
+                    # HTML cell. Genuine opened displays still close normally.
+                    if re.match(r"\$\$[ \t]*</t[dh]>", body[i:i+40], flags=re.IGNORECASE):
+                        i+=2;continue
                     # PDF font extraction can map two subscripts to literal
                     # dollar signs directly after a mathematical alphanumeric
                     # glyph (e.g. 𝑏$$𝑥$).  This is not a Markdown display opener.

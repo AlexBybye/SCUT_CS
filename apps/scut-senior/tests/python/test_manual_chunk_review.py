@@ -147,3 +147,9 @@ def test_duplicate_corrupt_metadata_requires_explicit_intact_evidence(tmp_path):
     write_json(root/"reviews/a.json",data)
     with pytest.raises(ValueError,match="proof missing"):
         validate_review(root,"a",tokenizer=Tokenizer())
+
+
+def test_orphan_table_cell_closing_math_does_not_consume_later_display():
+    from scut_senior_worker.manual_review import _literal_math_spans
+    body = "<table><tr><td>x=1 $$</td><td>$$y=2$$</td></tr></table>\nExperiment 2\n$$\nz=3\n$$"
+    assert [body[a:b] for a,b in _literal_math_spans(body)] == ["$$y=2$$", "$$\nz=3\n$$"]
