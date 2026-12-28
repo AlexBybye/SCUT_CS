@@ -17,6 +17,7 @@ from urllib.request import build_opener, ProxyHandler
 from collections import deque
 
 import desktop_style as theme
+from splash_runtime import StartupSplash
 from full_host import (ASSETS, HOME, DATA, ROOT, FROZEN, CALLBACK, FIELDS, check_credentials, profile,
                        read_config, save_profile, start_api)
 import ctypes
@@ -27,6 +28,7 @@ from urllib.parse import urlsplit, parse_qs
 
 INSTALL = "https://tailscale.com/download/windows"
 REGISTER = "https://login.tailscale.com/start"
+PRODUCT = "SCUT SENIOR HARNESS"
 
 
 def find_cli():
@@ -324,11 +326,11 @@ def worker(events, action, *args, evaluation=None):
 
 
 class Window:
-    def __init__(self, root, testing=False, independent=False, evaluation=None):
+    def __init__(self, root, testing=False, independent=False, evaluation=None, startup=None):
         self.evaluation = evaluation
         self.resume_p23 = evaluation is not None
         self.root = root
-        root.title("SCUT 老学长 · 服务启动器")
+        root.title(PRODUCT)
         root.resizable(False, False)
         theme.configure(root)
         self.events = queue.Queue()
@@ -344,6 +346,8 @@ class Window:
         except Exception:
             self.cfg = {}
             self.config_error = True
+        if startup is not None:
+            startup.stage(2)
         initial = "model" if "--study" in sys.argv else self.cfg.get("AGENT_DECISION_MODE", "model")
         self.mode = tk.StringVar(value=next((k for k,v in MODES.items() if v[0]==initial), next(iter(MODES))))
         self.hybrid_v3 = tk.BooleanVar(value=self.cfg.get("RETRIEVAL_RANKING_STRATEGY") == "hybrid_v3")
@@ -366,7 +370,7 @@ class Window:
         tk.Label(header, image=self.brand, bg=theme.PANEL).pack(side="left", padx=(0,12))
         title = tk.Frame(header, bg=theme.PANEL)
         title.pack(side="left")
-        theme.label(title, "SCUT 老学长", size=16, bold=True).pack(anchor="w")
+        theme.label(title, PRODUCT, size=16, bold=True).pack(anchor="w")
         theme.label(title, "服务启动器", size=9, color=theme.MUTED).pack(anchor="w")
         socials = tk.Frame(header, bg=theme.PANEL)
         socials.pack(side="right", padx=(12, 0))
@@ -706,21 +710,49 @@ def desktop_root():
 
 if __name__ == "__main__":
     root = desktop_root()
+    root.withdraw()
+    if FROZEN:
+        startup = StartupSplash(root, ROOT)
     if "--smoke" in sys.argv or "--host-smoke" in sys.argv:
+        if FROZEN:
+            startup.abort()
         smoke(root, host="--host-smoke" in sys.argv)
     else:
-        evaluation = None
-        frozen_dev = next((s.split("=", 1)[1] for s in sys.argv if s.startswith("--p25-from=")), None)
-        if not FROZEN and ("--p23" in sys.argv or frozen_dev is not None):
-            if frozen_dev is not None and "--p23" in sys.argv:
-                raise ValueError("Select only one evaluation stage")
-            sys.path[:0] = [str(ROOT), str(ROOT / "api/src")]
-            from p23 import DesktopEvaluation
-            evaluation = DesktopEvaluation(
-                HOME, full="--full-dev" in sys.argv, frozen_dev=frozen_dev,
-                resume=next((s.split("=", 1)[1] for s in sys.argv if s.startswith("--resume-dev=")), None),
-                model="glm-4-flash-250414" if "--glm4-flash" in sys.argv else "glm-4.7-flash",
-            )
-        Window(root, evaluation=evaluation)
+        if not FROZEN:
+            startup = StartupSplash(root)
+
+        def initialize():
+            try:
+                startup.stage(1)
+                evaluation = None
+                frozen_dev = next((s.split("=", 1)[1] for s in sys.argv if s.startswith("--p25-from=")), None)
+                if not FROZEN and ("--p23" in sys.argv or frozen_dev is not None):
+                    if frozen_dev is not None and "--p23" in sys.argv:
+                        raise ValueError("Select only one evaluation stage")
+                    sys.path[:0] = [str(ROOT), str(ROOT / "api/src")]
+                    from p23 import DesktopEvaluation
+                    evaluation = DesktopEvaluation(
+                        HOME, full="--full-dev" in sys.argv, frozen_dev=frozen_dev,
+                        resume=next((s.split("=", 1)[1] for s in sys.argv if s.startswith("--resume-dev=")), None),
+                        model="glm-4-flash-250414" if "--glm4-flash" in sys.argv else "glm-4.7-flash",
+                    )
+                Window(root, evaluation=evaluation, startup=startup)
+                root.update_idletasks()
+                x = max(0, (root.winfo_screenwidth() - root.winfo_reqwidth()) // 2)
+                y = max(0, (root.winfo_screenheight() - root.winfo_reqheight()) // 2)
+                root.geometry(f"+{x}+{y}")
+                def on_map(event):
+                    if event.widget is root:
+                        root.unbind("<Map>", map_binding)
+                        startup.ready()
+
+                map_binding = root.bind("<Map>", on_map, add="+")
+                root.deiconify()
+            except Exception:
+                startup.abort()
+                root.destroy()
+                raise
+
+        root.after_idle(initialize)
         root.mainloop()
 

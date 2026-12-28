@@ -123,7 +123,7 @@ onMounted(async () => {
 <template>
   <main class="maintainer-page">
     <header class="maintainer-hero">
-      <div><p class="eyebrow">SCUT 老学长</p><h1>把每一条反馈，变成下一次更好的回答</h1><p>这里集中处理课程资料贡献和题目反馈。内容会经过人工审核，不会自动写入公共资料库。</p></div>
+      <div><p class="eyebrow">SCUT SENIOR HARNESS</p><h1>把每一条反馈，变成下一次更好的回答</h1><p>这里集中处理课程资料贡献和题目反馈。内容会经过人工审核，不会自动写入公共资料库。</p></div>
       <div class="hero-note"><strong>{{ items.length + feedback.length }}</strong><span>待查看记录</span></div>
     </header>
     <nav class="queue-tabs" aria-label="维护队列">

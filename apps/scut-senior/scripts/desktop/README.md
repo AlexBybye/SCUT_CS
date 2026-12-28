@@ -1,4 +1,4 @@
-# SCUT Senior Windows 完整服务
+# SCUT SENIOR HARNESS Windows 完整服务
 
 ## 访问已有服务
 
@@ -6,7 +6,7 @@
 
 ## 自己开服
 
-1. 在 Windows x64 上双击 SCUT-Senior.exe。无需安装 Python、Node 或 Git。单文件首次解包和加载 BGE 需要一些时间。
+1. 在 Windows x64 上双击 SCUT-Senior-Harness-BYOK.exe。单文件解包、读取本地配置和创建启动器窗口时会显示离线闪屏。启动器就绪后即可继续操作。
 2. 未安装 Tailscale 时，使用窗口中的[安装](https://tailscale.com/download/windows)和[注册](https://login.tailscale.com/start)入口。安装登录完成后重新打开启动器。程序自动检测服务、尝试启动及连接。系统可能要求允许启动 Windows 服务，浏览器可能要求登录或设备批准。连接后会显示当前设备的 HTTPS 地址和回调地址。
 3. 独立开服者在 [GitHub OAuth Apps](https://github.com/settings/developers) 创建应用。Homepage URL 填设备 HTTPS 地址，Authorization callback URL 粘贴启动器复制的完整回调地址。更换设备或域名后需要重新登记。
 4. 在独立部署配置填写 GitHub Client ID 和 Client Secret。OpenRouter 和智谱 GLM 平台密钥为可选项，不填写时登录后在个人中心添加自己的模型连接。维护者 GitHub 登录名用英文逗号分隔。登录用户可使用公共额度，务必只配置允许共享的 Key。
@@ -34,4 +34,4 @@ api/.venv/Scripts/python.exe -B scripts/desktop/test_launcher.py
 api/.venv/Scripts/python.exe scripts/desktop/build.py
 ```
 
-产物为 .local/desktop/SCUT-Senior.exe。运行参数 --smoke 在临时数据库上自检并将结果写入工作目录的 desktop-smoke.txt。该检查不启动 Tailscale，不测试实际模型推理接口或真实 GitHub 账号授权。
+独立产物为 .local/desktop/SCUT-Senior-Harness-BYOK.exe。附加 --host-only 可构建使用项目本地资源的 SCUT-Senior-Harness-Launcher.exe。运行参数 --smoke 在临时数据库上自检并将结果写入工作目录的 desktop-smoke.txt。该检查不启动 Tailscale，不测试实际模型推理接口或真实 GitHub 账号授权。

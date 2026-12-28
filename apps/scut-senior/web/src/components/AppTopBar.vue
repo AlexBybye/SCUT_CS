@@ -60,8 +60,8 @@ onBeforeUnmount(() => {
       rel="noopener"
       title="前往 GitHub 仓库"
     >
-      <img class="brand-icon" src="/app-icon.png" alt="SCUT 老学长" />
-      <span class="brand-name">SCUT 老学长</span>
+      <img class="brand-icon" src="/app-icon.png" alt="" />
+      <span class="brand-name">SCUT SENIOR HARNESS</span>
     </a>
 
     <span class="topbar-spacer"></span>
@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
   }
 }
 
-/* 极窄窗口：进一步压缩非品牌元素，保住“SCUT 老学长”完整可读。 */
+/* 极窄窗口让完整产品名自然折成两行。 */
 @media (max-width: 479px) {
   .topbar {
     gap: 7px;
@@ -262,6 +262,9 @@ onBeforeUnmount(() => {
 
   .brand-name {
     font-size: var(--fs-sm);
+    max-width: 101px;
+    white-space: normal;
+    line-height: 1.1;
   }
 
   .brand-icon {

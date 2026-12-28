@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="124" viewBox="0 0 140 124">
+  <defs>
+    <path id="yb" fill-rule="evenodd" d="M11 17H32L54 43 15 106H3L36 48Z M95 4V20L59 66 39 83 53 56Z M81 55H101L117 73 91 105H52L41 92Z M88 68L78 73 62 92H84L98 74Z"/>
+    <linearGradient id="face" x1=".09" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f2fcff"/><stop offset=".29" stop-color="#b7d2e8"/>
+      <stop offset=".5" stop-color="#edf8ff"/><stop offset=".56" stop-color="#a0bad6"/>
+      <stop offset=".81" stop-color="#6083a9"/><stop offset="1" stop-color="#a7c9ec"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".1" x2=".88" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff"/><stop offset=".34" stop-color="#d7f3ff"/>
+      <stop offset=".56" stop-color="#7296b9"/><stop offset=".81" stop-color="#29496b"/>
+      <stop offset="1" stop-color="#dbf4ff"/>
+    </linearGradient>
+    <linearGradient id="depth" x2=".24" y2="1">
+      <stop stop-color="#7da4cb"/><stop offset="1" stop-color="#112a43"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(10 5)">
+    <use href="#yb" transform="translate(2 3.5)" fill="url(#depth)" stroke="#223e5c" stroke-width="1.2" stroke-linejoin="round"/>
+    <use href="#yb" fill="url(#face)" stroke="url(#edge)" stroke-width="2.1" stroke-linejoin="round"/>
+    <g>
+      <path fill="#f0faff" fill-opacity=".7" d="M10 16H32L54 43 49 45 30 21H15Z M38 83 53 56 95 4 93 12 58 57Z M41 92 81 55H102L117 73 110 73 99 60H83L49 92Z M61 92H84L98 74 102 75 87 96H57Z"/>
+      <path fill="#203852" fill-opacity=".48" d="M54 43 15 106H3L13 102 48 46Z M95 20 59 66 39 83 57 62 91 19 95 4Z M117 73 91 105H52L41 92 54 101H89L111 74Z M62 92 78 73 88 68 98 74 88 71 81 76 67 92Z"/>
+    </g>
+  </g>
+</svg>
