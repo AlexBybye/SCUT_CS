@@ -26,7 +26,7 @@ KINDS={"question","answer","passage","outline","formula","code","table","lab","s
 COLUMNS=["start","end","kind","role","parent","question","headings","topics","links","reason"]
 # Optional overflow_reason is record field 11. Marker/heading metadata is not
 # an evidence chunk; manual metadata ranges must still cover the literal text.
-METADATA_REASONS={"whitespace","source_heading","locator_marker","cover_metadata","administrative_metadata","decorative_metadata","raw_numeric_log","duplicate_corrupt_text"}
+METADATA_REASONS={"whitespace","source_heading","locator_marker","cover_metadata","administrative_metadata","decorative_metadata","raw_numeric_log","duplicate_corrupt_text","archive_only"}
 MAX_CHARS=1200
 
 
@@ -285,10 +285,21 @@ def validate_review(review_root:Path,source_id:str,*,tokenizer=None,require_link
             raise ValueError(f"record {i}: invalid headings/topics/links")
         assets=_extract_assets(raw,path,root)
         if kind=="metadata":
-            if role!="metadata" or parent is not None or qid is not None or topics or links or assets:
+            reason_code=reason.split(":",1)[0]
+            if role!="metadata" or parent is not None or qid is not None or topics or links or (assets and reason_code!="archive_only"):
                 raise ValueError(f"record {i}: metadata cannot hide assets or evidence associations")
             if reason.split(":",1)[0] not in METADATA_REASONS:raise ValueError(f"record {i}: explicit metadata reason required")
-            reason_code=reason.split(":",1)[0]
+            if reason_code=="archive_only":
+                # Task requires raw provenance, not indexing all archival text.
+                # Explicit reviewed boundaries only; no derived text or concepts.
+                proofs=review.get("archive_only_review",[])
+                matches=[x for x in proofs if isinstance(x,dict) and x.get("range")==[a,b]] if isinstance(proofs,list) else []
+                if len(matches)!=1:raise ValueError(f"record {i}: archive-only range needs explicit review proof")
+                proof=matches[0]
+                if (proof.get("raw_range_sha256")!=sha_text(raw) or not isinstance(proof.get("reason"),str) or not proof["reason"].strip()
+                    or not isinstance(proof.get("assets"),list) or sorted(proof["assets"])!=sorted(assets) or headings):
+                    raise ValueError(f"record {i}: invalid archive-only proof or unexpected derived metadata")
+                all_assets.update(assets)
             if reason_code=="whitespace" and raw.strip():raise ValueError(f"record {i}: non-whitespace marked whitespace")
             if reason_code=="locator_marker" and _LOCATOR_RE.sub("",raw).strip():
                 raise ValueError(f"record {i}: locator_marker metadata includes non-marker text")

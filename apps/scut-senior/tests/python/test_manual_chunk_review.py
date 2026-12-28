@@ -153,3 +153,22 @@ def test_orphan_table_cell_closing_math_does_not_consume_later_display():
     from scut_senior_worker.manual_review import _literal_math_spans
     body = "<table><tr><td>x=1 $$</td><td>$$y=2$$</td></tr></table>\nExperiment 2\n$$\nz=3\n$$"
     assert [body[a:b] for a,b in _literal_math_spans(body)] == ["$$y=2$$", "$$\nz=3\n$$"]
+
+
+def test_archive_only_does_not_generate_retrieval_chunks(tmp_path):
+    from scut_senior_worker.manual_review import sha_text
+    _,root=fixture(tmp_path)
+    data,body=make_review(root,"a")
+    first=data["records"][0];first[-1]="archive_only: explicitly reviewed archive range"
+    write_json(root/"reviews/a.json",data)
+    with pytest.raises(ValueError,match="archive-only range needs explicit review proof"):
+        validate_review(root,"a",tokenizer=Tokenizer())
+    data["archive_only_review"]=[{"range":first[:2],"raw_range_sha256":sha_text(body[:first[1]]),"assets":[],"reason":"Only preserve original archive."}]
+    write_json(root/"reviews/a.json",data)
+    result=validate_review(root,"a",tokenizer=Tokenizer())
+    assert len(result["chunks"])==1
+    assert result["chunks"][0]["span_start"]>=first[1]
+    data["archive_only_review"][0]["raw_range_sha256"]="wrong"
+    write_json(root/"reviews/a.json",data)
+    with pytest.raises(ValueError,match="invalid archive-only proof"):
+        validate_review(root,"a",tokenizer=Tokenizer())
