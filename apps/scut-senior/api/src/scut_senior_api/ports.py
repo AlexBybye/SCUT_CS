@@ -76,6 +76,10 @@ class GeneratedAnswer:
     general_supplement: str = ""
     user_material_answer: str = ""
     personalized_analysis: str = ""
+    # Optional semantic Bilibili query from the existing answer completion.
+    bilibili_search_intent: str = ""
+    evidence_assessment: str = ""
+    evidence_retry_query: str = ""
 
 
 @dataclass(frozen=True, slots=True)

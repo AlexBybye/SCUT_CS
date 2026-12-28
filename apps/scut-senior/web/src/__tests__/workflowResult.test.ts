@@ -76,7 +76,7 @@ describe("WorkflowResult coverage gaps", () => {
 
     const html = await renderResult(result);
 
-    expect(html).toContain("证据状态：insufficient");
+    expect(html).toContain("课程资料不足");
     expect(html).toContain("通用知识补充");
     expect(html).not.toContain("课程资料回答");
   });

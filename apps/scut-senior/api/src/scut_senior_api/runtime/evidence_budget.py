@@ -22,6 +22,8 @@ class Coverage:
 
 
 def assess(diagnostics: Any, sources: list[RetrievedSource], query: str = "") -> Coverage:
+    if isinstance(diagnostics, dict) and diagnostics.get("exam_topic"):
+        return exam_coverage(sources, query, diagnostics["exam_topic"])
     if not isinstance(diagnostics, dict) or diagnostics.get("indexed") is not True:
         return Coverage("unknown")
     concepts = diagnostics.get("concepts")
@@ -115,3 +117,38 @@ def guidance(status: str) -> str:
         "retrieval_miss": "本次检索未命中所需原文，不能把推断当作引用；说明材料不足。",
         "unknown": "证据覆盖未知。不要把回忆提纲或只有题干当作完整原题和答案；没有原文时明确说明。",
     }.get(status, "") + " 校内事实须有对应资料；通用知识仅在当前知识范围允许时说明，并与引用和推断分开。"
+
+
+def exam_coverage(sources, query, topic):
+    """Check actual stems independently of sparse concept-index counts."""
+    from ..exam_search import PAPER, topic_match, viable_stem
+    year = re.search(r"(?<!\d)((?:19|20)\d{2})(?!\d)", query)
+    paper = re.search(r"(?i)(?<![a-z])([ab])\s*卷|卷\s*([ab])(?![a-z])", query)
+    number = re.search(r"第\s*(\d+)\s*题", query)
+    need_answer = bool(re.search(r"答案|解答|解析|解法|怎么做", query)
+                       and not re.search(r"不要答案|不看答案|只要题|只给提示", query))
+    partial = False
+    for stem in sources:
+        if stem.chunk_id.startswith("private:") or not viable_stem(stem):
+            continue
+        title = stem.source_title
+        if not PAPER.search(title) or re.search(r"回忆|提纲|知识点", title):
+            continue
+        if year and year[1] not in title:
+            continue
+        if paper and not re.search(r"(?i)(?<![a-z])" + (paper[1] or paper[2]) + r"(?![a-z])", title):
+            continue
+        if number and not re.search(r"(?<!\d)" + number[1] + r"(?!\d)", stem.question_id or ""):
+            continue
+        if not topic_match(topic, stem):
+            continue
+        if not need_answer or any(
+            other.evidence_role == "answer" and other.course_id == stem.course_id
+            and other.chunk_id in stem.evidence_ids and stem.chunk_id in other.evidence_ids
+            and (other.source_id != stem.source_id or (stem.parent_id and other.parent_id == stem.parent_id))
+            for other in sources
+        ):
+            return Coverage("sufficient", present=1 + int(need_answer))
+        partial = True
+    return Coverage("partial" if partial else "retrieval_miss",
+                    topic + (" 答案解析" if partial else " 题目"), int(partial))

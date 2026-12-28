@@ -24,6 +24,8 @@ from ..fusion import reciprocal_rank_fusion
 from ..ports import CapabilityUnavailable, RetrievalBatch, RetrievedSource, fingerprint
 from ..query_variants import build_query_variants
 from ..retrieval_anchors import find_exact_anchor_matches
+from .onnx_reranker import OnnxReranker
+from ..runtime.evidence_selection import EvidenceRequest, allowed_content, choose_evidence, has_locator, locator_matches
 from ..rule_rerank import hybrid_rank, protected_rrf_rerank, rule_rerank
 from ..study_retrieval import alias_query, indexed_candidates, legacy_study_index
 from ..vector_store import VectorStore
@@ -56,11 +58,13 @@ class LocalCorpusRetrievalGateway:
         store_root: Path,
         *,
         limit: int = 5,
+        production_evidence: bool = False,
+        reranker_path: Path | None = None,
         min_score: float = _DEFAULT_MIN_SCORE,
         embedding: EmbeddingProvider | None = None,
         vector_search_engine: Literal["scalar", "matrix"] = "matrix",
         vector_snapshot_cache_bytes: int = 256 * 1024 * 1024,
-        ranking_strategy: Literal["lexical_first_v1", "protected_rrf_v1", "hybrid_v2"] = (
+        ranking_strategy: Literal["lexical_first_v1", "protected_rrf_v1", "hybrid_v2", "hybrid_v3"] = (
             "hybrid_v2"
         ),
         ledger: Any | None = None,
@@ -73,12 +77,19 @@ class LocalCorpusRetrievalGateway:
             raise ValueError("local corpus retrieval min score must be >= 0")
         if vector_search_engine not in {"scalar", "matrix"}:
             raise ValueError("vector search engine must be scalar or matrix")
-        if ranking_strategy not in {"lexical_first_v1", "protected_rrf_v1", "hybrid_v2"}:
+        if ranking_strategy not in {"lexical_first_v1", "protected_rrf_v1", "hybrid_v2", "hybrid_v3"}:
             raise ValueError(
-                "ranking strategy must be lexical_first_v1, protected_rrf_v1 or hybrid_v2"
+                "ranking strategy must be lexical_first_v1, protected_rrf_v1 hybrid_v2 or hybrid_v3"
             )
         self.store_root = store_root.resolve()
         self.limit = limit
+        self.production_evidence = production_evidence
+        self.reranker = (
+            OnnxReranker(reranker_path)
+            if reranker_path is not None and all((reranker_path / name).is_file()
+                                                for name in ("model.onnx", "tokenizer.json"))
+            else None
+        )
         self.min_score = float(min_score)
         # Optional dense leg (PLAN-2 阶段一 步骤 3). ``None`` keeps the gateway
         # lexical-only; the dense leg is only exercised when a provider is wired
@@ -211,7 +222,7 @@ class LocalCorpusRetrievalGateway:
             return None
         return RetrievalBatch(tuple(found[k] for k in keys), corpus_version, pack_version)
 
-    def search(self, course_ids: list[str], query: str, *, original: str = "") -> RetrievalBatch:
+    def search(self, course_ids: list[str], query: str, *, original: str = "", evidence: EvidenceRequest = EvidenceRequest()) -> RetrievalBatch:
         started = perf_counter()
         success = False
         error_name: str | None = None
@@ -220,7 +231,7 @@ class LocalCorpusRetrievalGateway:
             "query_chars": len(query),
         }
         try:
-            batch = self._search_impl(course_ids, query, details, original=original)
+            batch = self._search_impl(course_ids, query, details, original=original, evidence=evidence)
         except Exception as exc:  # noqa: BLE001 - the attempt row must survive
             error_name = type(exc).__name__
             raise
@@ -255,7 +266,8 @@ class LocalCorpusRetrievalGateway:
                 )
 
     def _search_impl(
-        self, course_ids: list[str], query: str, details: dict[str, Any], *, original: str = ""
+        self, course_ids: list[str], query: str, details: dict[str, Any], *, original: str = "",
+        evidence: EvidenceRequest = EvidenceRequest()
     ) -> RetrievalBatch:
         if (
             not course_ids
@@ -285,7 +297,9 @@ class LocalCorpusRetrievalGateway:
             item.course_id: build_query_variants(item.course_id, query)
             for item in inputs
         }
-        if original and original.strip() != query.strip():
+        if self.ranking_strategy == "hybrid_v3":
+            variants_by_course = {item.course_id: (query,) for item in inputs}
+        elif original and original.strip() != query.strip():
             for key, variants in variants_by_course.items():
                 # Share one active snapshot, index and embedding batch. The
                 # expansion dictionary never crowds out the student's words.
@@ -312,7 +326,7 @@ class LocalCorpusRetrievalGateway:
                 query,
                 variants_by_course[item.course_id],
                 vectors_by_query,
-                ranks, original=original, study_rows=study_rows,
+                ranks, original=original, study_rows=study_rows, evidence=evidence,
             )
             for item in inputs
         ]
@@ -324,11 +338,14 @@ class LocalCorpusRetrievalGateway:
                 "retrieval", "active corpus changed while retrieval was running"
             )
         merged = _round_robin_sources(batches, limit=self.limit)
+        diagnostics = _merge_diagnostics(study_rows) if self.ranking_strategy == "hybrid_v2" else {}
+        if self.ranking_strategy == "hybrid_v3":
+            diagnostics = {"reranking": ranks}
         return RetrievalBatch(
             tuple(merged),
             inputs[0].corpus_version,
             inputs[0].course_pack_version,
-            _merge_diagnostics(study_rows) if self.ranking_strategy == "hybrid_v2" else {},
+            diagnostics,
         )
 
     def _prepare_course_input(
@@ -403,6 +420,7 @@ class LocalCorpusRetrievalGateway:
         query_variants: tuple[str, ...],
         vectors_by_query: dict[str, list[float]],
         ranks: list | None = None, *, original: str = "", study_rows: list | None = None,
+        evidence: EvidenceRequest = EvidenceRequest(),
     ) -> list[RetrievedSource]:
         sources = list(item.sources)
         bm25f_index = self._load_index(item.course_id, item.corpus_version, sources)
@@ -431,18 +449,46 @@ class LocalCorpusRetrievalGateway:
             if self.embedding is not None
             else []
         )
+        if self.ranking_strategy == "hybrid_v3":
+            eligible = {key: source for key, source in source_by_id.items()
+                        if locator_matches(original, source) and allowed_content(source, evidence)}
+            lexical = [key for key in lexical_ranked if key in eligible]
+            dense = [key for key in dense_ranked if key in eligible]
+            fused = reciprocal_rank_fusion([lexical, dense], top_n=30) if lexical and dense else (lexical or dense)[:30]
+            # Keep exact locator matches available even when search scores are weak.
+            if not fused and eligible and has_locator(original) and len(eligible) < len(source_by_id):
+                fused = sorted(eligible)[:24]
+            unique = {}
+            for key in fused:
+                source = eligible[key]
+                content = " ".join(source.text.casefold().split())
+                # Identical text in different exam papers can carry different provenance.
+                unique.setdefault((source.source_id, source.question_id, content), source)
+            candidates = list(unique.values())[:24]
+            status = "no_candidates" if not candidates else "model_unavailable"
+            if candidates and self.reranker is not None:
+                try:
+                    candidates = self.reranker.rerank(query, candidates)
+                    status = "reranked"
+                except Exception:
+                    status = "reranker_degraded"
+            selected = choose_evidence(candidates, limit=self.limit, request=evidence, authorized=eligible)
+            if ranks is not None:
+                ranks.append({"status": status, "candidate_count": len(candidates), "selected_count": len(selected)})
+            return selected
         if self.ranking_strategy == "hybrid_v2":
             anchors = {m.chunk_id for m in find_exact_anchor_matches(original or query, sources)}
             # Original dates take precedence over dates introduced by a rewrite.
             rank_query = (original[:400] + " " + query) if original else query
             plan = indexed_candidates(rank_query, item.study_index, source_by_id, lexical_ranked, dense_ranked)
+            exam = self.production_evidence and plan["intent"] in {"exam", "concept_exam"}
             selected_ids = hybrid_rank(
                 rank_query, source_by_id, lexical_ranked, dense_ranked, anchors, self.limit,
                 concept_rank=plan["concept_rank"], metadata_rank=plan["metadata_rank"],
                 intent=plan["intent"], requested_roles=plan["requested_roles"],
-                matched_concepts=plan["matched_concepts"], hint=plan["hint"],
+                matched_concepts=plan["matched_concepts"], hint=plan["hint"], exam=exam,
             )
-            selected_ids = _add_related_evidence(selected_ids, source_by_id, plan, self.limit, anchors)
+            selected_ids = _add_related_evidence(selected_ids, source_by_id, plan, self.limit, anchors, exam=exam)
             if study_rows is not None:
                 study_rows.append({"intent": plan["intent"], "requested_roles": plan["requested_roles"],
                     "concepts": plan["concepts"], "coverage": plan["coverage"],
@@ -689,7 +735,7 @@ def _merge_diagnostics(rows: list[dict]) -> dict:
 
 
 def _add_related_evidence(selected: list[str], sources: dict[str, RetrievedSource], plan: dict,
-                          limit: int, anchors: set[str]) -> list[str]:
+                          limit: int, anchors: set[str], *, exam=False) -> list[str]:
     """Select at most two explicitly linked, separately citable support chunks."""
     if not selected or limit < 2:
         return selected
@@ -713,6 +759,16 @@ def _add_related_evidence(selected: list[str], sources: dict[str, RetrievedSourc
             # links need the requested evidence role (e.g. question/answer).
             if not same_parent and not same_source and other.evidence_role not in wanted:
                 continue
+            if exam:
+                # Adjacency by itself does not establish a question/answer pair.
+                if other.evidence_role not in wanted or source.evidence_role == other.evidence_role:
+                    continue
+                if same_source and not same_parent:
+                    continue
+                if not same_source and key not in other.evidence_ids:
+                    continue
+                if same_source and source.question_id and other.question_id and source.question_id != other.question_id:
+                    continue
             seen.add(linked_id)
             complement = other.evidence_role in wanted and other.evidence_role != source.evidence_role
             candidates.append((0 if complement else 1, priorities.get(other.evidence_role, 99),

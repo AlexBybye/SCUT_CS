@@ -285,7 +285,7 @@ def test_byok_model_owns_optional_agent_decision_and_reports_real_counts(
     action_response = HttpResponse(
         200,
         json.dumps(
-            {"choices": [{"message": {"content": "generate_answer"}}]}
+            {"choices": [{"message": {"content": json.dumps({"route":"search","query":"矩阵的秩","history_turn":0,"moves":["explain"],"depth":"normal","exam_stats":False,"clarify":""}, ensure_ascii=False)}}]}
         ).encode(),
     )
     http = RecordingHttpClient()
@@ -317,8 +317,8 @@ def test_byok_model_owns_optional_agent_decision_and_reports_real_counts(
     decision_call, answer_call = http.calls
     assert decision_call["headers"]["Authorization"] == f"Bearer {api_key}"
     assert decision_call["payload"]["model"] == "deepseek-v4-flash"
-    assert decision_call["payload"]["max_tokens"] == 16
-    assert decision_call["payload"]["temperature"] == 0
+    assert decision_call["payload"]["max_tokens"] == 640
+    assert "temperature" not in decision_call["payload"]  # reasoning-provider selection omits unsupported controls
     assert answer_call["payload"]["max_tokens"] == 8192
 
     model_trace = next(
@@ -452,10 +452,8 @@ def test_byok_accepts_a_plain_text_complex_answer_without_retry(tmp_path: Path) 
     result = response.json()
     assert result["repository_answer"] is None
     general_supplement = result["general_supplement"]
-    assert general_supplement.startswith(plain_text)
-    assert general_supplement.count(
-        build_tone_visible_callout(Tone.TEACHING_ASSISTANT)
-    ) == 1
+    assert general_supplement == plain_text
+    assert build_tone_visible_callout(Tone.TEACHING_ASSISTANT) not in general_supplement
     assert result["answer_blocks"] == [
         {"type": "general", "content": general_supplement}
     ]

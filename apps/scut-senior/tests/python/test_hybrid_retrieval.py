@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 
 import pytest
 
@@ -10,8 +11,12 @@ from scut_senior_api.vector_store import VectorStore
 from scut_senior_worker.corpus_builder import _candidate_directory
 from test_local_corpus_retrieval import COURSE_ID, _build_store
 
-CHUNK_PASSWORD = "security-reviewed-001:h-密码学基础:c01"
-CHUNK_ACCESS = "security-reviewed-001:h-access-control:c01"
+def _chunk_id(store: Path, version: str, heading: str) -> str:
+    candidate = _candidate_directory(store.resolve(), version)
+    payload = json.loads((candidate / "courses" / f"{COURSE_ID}.json").read_text(encoding="utf-8"))
+    matches = [c["chunk_id"] for c in payload["chunks"] if c["heading_path"] == [heading]]
+    assert len(matches) == 1
+    return matches[0]
 
 EMBEDDING_MODEL = "test-embed-v1"
 
@@ -42,8 +47,8 @@ def _write_vectors(store: Path, version: str, *, model_id: str) -> None:
     vector_file = candidate / "vectors" / f"{COURSE_ID}.db"
     vector_file.parent.mkdir(parents=True, exist_ok=True)
     store_obj = VectorStore(vector_file, dimensions=2, model_id=model_id)
-    store_obj.upsert(CHUNK_PASSWORD, COURSE_ID, [1.0, 0.0])
-    store_obj.upsert(CHUNK_ACCESS, COURSE_ID, [0.0, 1.0])
+    store_obj.upsert(_chunk_id(store, version, "密码学基础"), COURSE_ID, [1.0, 0.0])
+    store_obj.upsert(_chunk_id(store, version, "Access Control"), COURSE_ID, [0.0, 1.0])
     store_obj.close()
 
 
@@ -59,7 +64,7 @@ def test_dense_leg_surfaces_a_chunk_the_lexical_leg_misses(tmp_path: Path) -> No
     # "数学归纳法" matches neither chunk lexically, but the dense leg maps it
     # to the [1.0, 0.0] vector, which is the 密码学基础 chunk.
     batch = gateway.search([COURSE_ID], "数学归纳法")
-    assert [source.chunk_id for source in batch.sources] == [CHUNK_PASSWORD]
+    assert [source.chunk_id for source in batch.sources] == [_chunk_id(store, version, "密码学基础")]
 
 
 def test_dense_leg_supplements_but_cannot_displace_exact_lexical_match(
@@ -76,8 +81,8 @@ def test_dense_leg_supplements_but_cannot_displace_exact_lexical_match(
     batch = gateway.search([COURSE_ID], "对称加密")
 
     assert [source.chunk_id for source in batch.sources] == [
-        CHUNK_PASSWORD,
-        CHUNK_ACCESS,
+        _chunk_id(store, version, "密码学基础"),
+        _chunk_id(store, version, "Access Control"),
     ]
 
 
@@ -113,21 +118,21 @@ def test_matrix_search_batches_query_variants_and_matches_scalar_fallback(
 def test_dense_leg_degrades_to_lexical_when_corpus_has_no_embedding_segment(
     tmp_path: Path,
 ) -> None:
-    store, _, _ = _build_store(tmp_path)  # no embedding segment
+    store, version, _ = _build_store(tmp_path)  # no embedding segment
     gateway = LocalCorpusRetrievalGateway(
         store, embedding=_ControlledEmbedder([1.0, 0.0])
     )
     batch = gateway.search([COURSE_ID], "对称加密的密钥如何管理")
-    assert [source.chunk_id for source in batch.sources] == [CHUNK_PASSWORD]
+    assert [source.chunk_id for source in batch.sources] == [_chunk_id(store, version, "密码学基础")]
 
 
 def test_course_query_expansion_can_reach_english_heading(tmp_path: Path) -> None:
-    store, _, _ = _build_store(tmp_path)
+    store, version, _ = _build_store(tmp_path)
     gateway = LocalCorpusRetrievalGateway(store)
 
     batch = gateway.search([COURSE_ID], "访问控制")
 
-    assert [source.chunk_id for source in batch.sources] == [CHUNK_ACCESS]
+    assert [source.chunk_id for source in batch.sources] == [_chunk_id(store, version, "Access Control")]
 
 
 def test_dense_leg_fails_closed_on_vector_model_mismatch(tmp_path: Path) -> None:

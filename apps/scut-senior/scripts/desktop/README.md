@@ -17,13 +17,13 @@
 
 - 独立部署的 Windows 账号使用 DPAPI 保存配置和自动生成的 BYOK 主密钥。文件位于 %LOCALAPPDATA%\SCUT-Senior 下的 host.dpapi 和 online.db。不要单独删除加密配置，也不要把配置和数据库发给他人。新机器需要独立配置，无法直接使用另一台主机的密钥。
 - 项目主机将 EXE 放在项目 .local 目录，使用同目录 env.online、online.db 和 corpus-store。启动器按白名单读取 GitHub、维护者、BYOK、OpenRouter、智谱和基线配置，不执行配置脚本，不改写 env.online。不要与旧启动脚本同时使用同一数据库。仅分享 HTTPS 地址即可让其他人使用本机公共模型。
-- EXE 内含打包时的已激活课程语料、向量索引、BGE 中文模型及 CPU ONNX Runtime，独立部署时自动读取，无需手动提供向量库路径。EXE 携带的是构建时的课程库快照，课程库更新后需要重新打包。课程资料可从 EXE 提取，仅向有权获取这些资料的人转发。独立包不附带任何主机账号、平台凭据、用户数据库。
-- 四种模式对应 SCUT_SENIOR_AGENT_DECISION_MODE。新配置默认 Model，旧配置保留原选择。源码启动器附加 --study 可预选 Model。单课复习对话每轮最多一次规划、一次回答，澄清可提前结束。Rule 省去模型规划，Deterministic 按固定规则选择补查，Shadow 保留规则路径。更换模式前先停止服务。
+- EXE 内含打包时的已激活课程语料、向量索引、BGE 中文向量模型、BGE ONNX 重排模型及 CPU ONNX Runtime，独立部署时自动读取，无需手动提供向量库路径。EXE 携带的是构建时的课程库快照，课程库更新后需要重新打包。课程资料可从 EXE 提取，仅向有权获取这些资料的人转发。独立包不附带任何主机账号、平台凭据、用户数据库。
+- 四种模式对应 SCUT_SENIOR_AGENT_DECISION_MODE。新配置默认 Model，旧配置保留原选择。源码启动器附加 --study 可预选 Model。检索默认使用 Hybrid V2。需要本地语义重排时，选择 Model 并勾选 Hybrid V3。单课复习对话每轮最多一次规划、一次回答，澄清可提前结束。Rule 省去模型规划，Deterministic 按固定规则选择补查，Shadow 保留规则路径。更换模式前先停止服务。
 - 保留项目现有安全检查。开发运行环境支持真实身份、模型、数据库和 HTTPS 分享，项目自身尚未开放 production 启动。
 
 ## 构建与验证
 
-在 apps/scut-senior 下使用带 Tk 的 Python 3.12 x64。准备 .local/corpus-store 及 .local/models/bge-small-zh-v1.5，确认课程和模型可分发。构建脚本只收集激活版本课程、向量、模型和运行所需静态文件。
+在 apps/scut-senior 下使用带 Tk 的 Python 3.12 x64。准备 .local/corpus-store、.local/models/bge-small-zh-v1.5 和 .local/models/bge-reranker-base，确认课程和模型可分发。重排模型版本、来源和校验值见 resources/retrieval/bge-reranker-base/manifest.json。构建脚本只收集激活版本课程、向量、模型和运行所需静态文件。
 
 ```powershell
 uv sync --project api --extra onnx --extra dev

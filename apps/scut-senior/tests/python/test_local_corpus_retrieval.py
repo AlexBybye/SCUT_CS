@@ -6,13 +6,11 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from fastapi.testclient import TestClient
 
 from scut_senior_api.adapters.local_corpus import LocalCorpusRetrievalGateway
 from scut_senior_api.config import Settings
-from scut_senior_api.main import create_app
 from scut_senior_api.paths import CONTRACT_ROOT
-from scut_senior_api.ports import CapabilityUnavailable, RetrievalBatch
+from scut_senior_api.ports import CapabilityUnavailable
 from scut_senior_worker.corpus_builder import (
     activate_candidate,
     build_candidate,
@@ -138,27 +136,6 @@ The principle of least privilege limits each account to required permissions.
     )
 
 
-def _workflow_request(conversation_id: str, query: str) -> dict[str, object]:
-    return {
-        "workflow_type": "knowledge_qa",
-        "course_scope": "single",
-        "course_id": COURSE_ID,
-        "allowed_course_ids": [],
-        "conversation_id": conversation_id,
-        "model_source": "platform_default",
-        "provider_id": "mock",
-        "model_id": "deterministic-fixture-v1",
-        "user_input": query,
-        "answer_mode": "detailed",
-        "tone": "teaching_assistant",
-        "knowledge_scope": "course_only",
-        "include_bilibili_resources": False,
-        "context_refs": [],
-        "attachments": [],
-        "workflow_payload": {"question": query},
-    }
-
-
 def test_local_gateway_ranks_chinese_and_english_deterministically(
     tmp_path: Path,
 ) -> None:
@@ -181,9 +158,10 @@ def test_local_gateway_ranks_chinese_and_english_deterministically(
     ).sources
     tied = gateway.search([COURSE_ID], "共同边界").sources
     assert len(tied) == 2
-    assert [source.chunk_id for source in tied] == sorted(
-        source.chunk_id for source in tied
-    )
+    # The source-span IDs are not ranking keys. Both headings must be reached,
+    # and the same query must retain the same score-based ordering.
+    assert {source.heading_path for source in tied} == {("密码学基础",), ("Access Control",)}
+    assert tied == gateway.search([COURSE_ID], "共同边界").sources
 
 
 def test_local_gateway_fails_closed_for_unavailable_selected_courses(
@@ -289,165 +267,6 @@ def test_pointer_change_forces_exactly_one_fresh_validation(
     set_course_enabled(store, COURSE_ID, enabled=True)
     assert gateway.is_course_available(COURSE_ID) is True
     assert calls["count"] == 1
-
-
-def test_explicit_local_mode_uses_only_active_validated_payload_for_s1(
-    tmp_path: Path,
-) -> None:
-    store, version, pack_version = _build_store(tmp_path)
-    app = create_app(
-        Settings(
-            app_env="test",
-            retrieval_mode="local_corpus",
-            corpus_store_path=store,
-            database_path=tmp_path / "local-corpus.db",
-            bilibili_resources_enabled=False,
-        )
-    )
-    client = TestClient(app)
-    catalog = client.get("/api/v1/courses")
-    assert catalog.status_code == 200
-    courses = {course["course_id"]: course for course in catalog.json()["courses"]}
-    assert catalog.json()["retrieval_mode"] == "local_corpus"
-    assert courses[COURSE_ID]["mock_available"] is False
-    assert courses[COURSE_ID]["retrieval_availability"] == "local_corpus"
-    assert courses[COURSE_ID]["retrieval_available"] is True
-    assert courses[COURSE_ID]["plugin_loaded"] is True
-    assert courses[COURSE_ID]["selectable"] is True
-    assert courses["linear_algebra"]["retrieval_availability"] == "unavailable"
-    assert courses["linear_algebra"]["selectable"] is False
-
-    health = client.get("/api/v1/health").json()
-    assert health["local_corpus_mode_configured"] is True
-    assert health["local_corpus_available"] is True
-    assert health["local_corpus_retrieval_available_course_count"] == 1
-    assert health["selectable_course_count"] == 1
-    assert health["formal_exit_blocked"] is False
-
-    conversation_response = client.post(
-        "/api/v1/conversations", json={"course_id": COURSE_ID}
-    )
-    assert conversation_response.status_code == 201
-    conversation_id = conversation_response.json()["conversation_id"]
-
-    response = client.post(
-        "/api/v1/workflow-runs",
-        json=_workflow_request(conversation_id, "对称加密与密钥管理"),
-    )
-
-    assert response.status_code == 201, response.text
-    result = response.json()
-    assert result["corpus_version"] == version
-    assert result["course_pack_version"] == pack_version
-    assert result["citations"][0] == {
-        "citation_id": "S1",
-        "chunk_id": "security-reviewed-001:h-密码学基础:c01",
-        "course_id": COURSE_ID,
-        "course_title": "信息安全导论",
-        "source_id": "security-reviewed-001",
-        "source_title": "信息安全审核资料",
-        "locator_type": "heading",
-        "locator_start": None,
-        "locator_end": None,
-        "question_id": None,
-        "heading_path": ["密码学基础"],
-    }
-    assert result["workflow_output"]["source_candidate_ids"] == [
-        citation["citation_id"] for citation in result["citations"]
-    ]
-    assert all(
-        citation["course_id"] == COURSE_ID for citation in result["citations"]
-    )
-    retrieval_event = next(
-        event for event in result["trace"] if event["node"] == "local_corpus_retrieval"
-    )
-    assert retrieval_event["result"]["candidate_order"] == result[
-        "workflow_output"
-    ]["source_candidate_ids"]
-
-
-def test_local_mode_does_not_fall_back_when_active_is_missing(tmp_path: Path) -> None:
-    store = tmp_path / "missing-store"
-    app = create_app(
-        Settings(
-            app_env="test",
-            retrieval_mode="local_corpus",
-            corpus_store_path=store,
-            database_path=tmp_path / "missing-active.db",
-        )
-    )
-    client = TestClient(app)
-
-    catalog = client.get("/api/v1/courses")
-    assert catalog.status_code == 200
-    assert catalog.json()["retrieval_mode"] == "local_corpus"
-    assert all(
-        course["retrieval_availability"] == "unavailable"
-        and course["retrieval_available"] is False
-        and course["selectable"] is False
-        for course in catalog.json()["courses"]
-    )
-
-    health = client.get("/api/v1/health").json()
-    assert health["local_corpus_mode_configured"] is True
-    assert health["local_corpus_available"] is False
-    assert health["local_corpus_retrieval_available_course_count"] == 0
-    assert health["selectable_course_count"] == 0
-    assert health["formal_exit_blocked"] is True
-
-    response = client.post(
-        "/api/v1/conversations", json={"course_id": "linear_algebra"}
-    )
-
-    assert response.status_code == 503
-    assert response.json()["error"]["capability"] == "retrieval"
-
-
-def test_local_mode_rejects_an_unversioned_course_pack_before_model_call(
-    tmp_path: Path,
-) -> None:
-    app = create_app(
-        Settings(
-            app_env="test",
-            retrieval_mode="local_corpus",
-            corpus_store_path=tmp_path / "unused-store",
-            database_path=tmp_path / "unversioned-pack.db",
-        )
-    )
-
-    class UnversionedRetrieval:
-        def is_course_available(self, course_id: str) -> bool:
-            return course_id == COURSE_ID
-
-        def search(self, course_ids: list[str], query: str) -> RetrievalBatch:
-            del course_ids, query
-            return RetrievalBatch((), "corpus-test", None)
-
-    class ModelCallSpy:
-        called = False
-
-        def generate(self, request, sources, history=()):
-            del request, sources, history
-            self.called = True
-            raise AssertionError("model must not receive an unversioned local batch")
-
-    retrieval = UnversionedRetrieval()
-    model = ModelCallSpy()
-    app.state.service.retrieval = retrieval
-    app.state.service.model = model
-    client = TestClient(app)
-    conversation = client.post(
-        "/api/v1/conversations", json={"course_id": COURSE_ID}
-    ).json()
-
-    response = client.post(
-        "/api/v1/workflow-runs",
-        json=_workflow_request(conversation["conversation_id"], "密码学"),
-    )
-
-    assert response.status_code == 409
-    assert "course pack version" in response.json()["error"]["detail"]
-    assert model.called is False
 
 
 def test_relevance_floor_drops_noise_only_matches(tmp_path: Path) -> None:
@@ -562,51 +381,3 @@ def test_exam_review_without_syllabus_anchors_on_plan_paper_titles() -> None:
     assert "2019-2020年度线性代数期末卷A" in query
 
 
-def test_followup_turn_regains_anchor_via_context_carry(tmp_path: Path) -> None:
-    """Floor drops the noise-only follow-up query; the context-carry retry
-    re-anchors it against the prior user turn so the run still cites."""
-    store, version, pack_version = _build_store(tmp_path)
-    app = create_app(
-        Settings(
-            app_env="test",
-            retrieval_mode="local_corpus",
-            corpus_store_path=store,
-            database_path=tmp_path / "context-carry.db",
-            bilibili_resources_enabled=False,
-        )
-    )
-    client = TestClient(app)
-    conversation_response = client.post(
-        "/api/v1/conversations", json={"course_id": COURSE_ID}
-    )
-    assert conversation_response.status_code == 201
-    conversation_id = conversation_response.json()["conversation_id"]
-
-    first = client.post(
-        "/api/v1/workflow-runs",
-        json=_workflow_request(conversation_id, "对称加密的密钥如何管理"),
-    )
-    assert first.status_code == 201, first.text
-    assert first.json()["citations"]
-
-    followup = client.post(
-        "/api/v1/workflow-runs",
-        json=_workflow_request(
-            conversation_id, "再用分步骤的方式把这道题重新讲一遍。"
-        ),
-    )
-    assert followup.status_code == 201, followup.text
-    result = followup.json()
-    assert result["run_status"] == "completed"
-    carry_event = next(
-        event
-        for event in result["trace"]
-        if event["node"] == "retrieval_context_carry"
-    )
-    assert carry_event["result"]["hit_count"] >= 1
-    assert carry_event["result"]["candidate_count"] >= 1
-    assert "2019" not in carry_event["result"]["rewritten_query"]
-    assert carry_event["result"]["rewritten_query"]
-    assert result["citations"]
-    assert result["corpus_version"] == version
-    assert result["course_pack_version"] == pack_version

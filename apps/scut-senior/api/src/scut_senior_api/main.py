@@ -310,6 +310,8 @@ def create_app(
             vector_search_engine=active_settings.vector_search_engine,
             vector_snapshot_cache_bytes=active_settings.vector_snapshot_cache_bytes,
             ranking_strategy=active_settings.retrieval_ranking_strategy,
+            production_evidence=active_settings.thesis_arm is None,
+            reranker_path=active_settings.onnx_reranker_path if active_settings.semantic_retrieval else None,
         )
     )
     platform_credential_configured = (

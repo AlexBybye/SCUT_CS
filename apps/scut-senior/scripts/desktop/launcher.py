@@ -346,6 +346,7 @@ class Window:
             self.config_error = True
         initial = "model" if "--study" in sys.argv else self.cfg.get("AGENT_DECISION_MODE", "model")
         self.mode = tk.StringVar(value=next((k for k,v in MODES.items() if v[0]==initial), next(iter(MODES))))
+        self.hybrid_v3 = tk.BooleanVar(value=self.cfg.get("RETRIEVAL_RANKING_STRATEGY") == "hybrid_v3")
         self.note = tk.StringVar(value="正在检查 Tailscale…")
         self.link = tk.StringVar()
         self.callback = tk.StringVar()
@@ -357,6 +358,11 @@ class Window:
         icon_file = (ROOT / "desktop" if FROZEN else Path(__file__).parent) / "brand.png"
         self.brand = tk.PhotoImage(file=icon_file)
         root.iconphoto(True, self.brand)
+        # Windows can select the correct small/large frame from the same ICO
+        # used by the browser and EXE resource; brand.png is the matching 44px header.
+        if sys.platform == "win32":
+            app_icon = (ROOT / "web" / ("dist" if FROZEN else "public")) / "app-icon.ico"
+            root.iconbitmap(default=str(app_icon))
         tk.Label(header, image=self.brand, bg=theme.PANEL).pack(side="left", padx=(0,12))
         title = tk.Frame(header, bg=theme.PANEL)
         title.pack(side="left")
@@ -386,6 +392,11 @@ class Window:
         self.mode.trace_add("write", lambda *_: self.description.set(MODES[self.mode.get()][1]))
         theme.label(choices, textvariable=self.description, wraplength=380, color=theme.MUTED,
                     size=9).pack(fill="x", pady=(8, 0))
+
+        ranking_toggle = ttk.Checkbutton(choices, text="启用 Hybrid V3（本地重排，需 Model 模式）",
+                                         variable=self.hybrid_v3)
+        ranking_toggle.pack(anchor="w", pady=(6, 0))
+        self.inputs.append(ranking_toggle)
 
         connections = theme.section(body)
         connections.grid(row=0, column=1, sticky="nsew")
@@ -510,6 +521,13 @@ class Window:
         if not self.url:
             return self.begin("connect", self.stop)
         values = self.cfg.copy()
+        mode = MODES[self.mode.get()][0]
+        if self.hybrid_v3.get():
+            if mode != "model":
+                return self.note.set("启用 Hybrid V3 时请选择 Model 模式。")
+            values["RETRIEVAL_RANKING_STRATEGY"] = "hybrid_v3"
+        elif values.get("RETRIEVAL_RANKING_STRATEGY") == "hybrid_v3":
+            values["RETRIEVAL_RANKING_STRATEGY"] = "hybrid_v2"
         if not self.host and self.more.get():
             for key, entry in zip((*FIELDS,"MAINTAINER_GITHUB_LOGINS"), self.fields):
                 if entry.get().strip() or key=="MAINTAINER_GITHUB_LOGINS":
@@ -537,7 +555,7 @@ class Window:
             self.describe()
         except (OSError, ValueError) as error:
             return self.note.set(str(error) if type(error) is ValueError else "无法写入本机加密配置。")
-        self.begin("run", MODES[self.mode.get()][0], self.store, self.url, values, self.data, self.stop)
+        self.begin("run", mode, self.store, self.url, values, self.data, self.stop)
 
     def begin(self, action, *args):
         self.busy = True

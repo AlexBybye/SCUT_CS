@@ -19,6 +19,7 @@ import {
 } from "../examReviewPlan";
 import { renderAnswerMarkdown } from "../markdown";
 import type { WorkflowStreamState } from "../workflowStream";
+import { useStreamTypewriter, type TypewriterMode } from "../streamTypewriter";
 
 const props = defineProps<{
   result: WorkflowRunResult | null;
@@ -147,6 +148,22 @@ const answerBlocks = computed<AnswerBlock[]>(() => {
   return legacyBlocks;
 });
 
+const streamActive = computed(() => props.isRunning && !props.result
+  && (streamPhase.value === "idle" || streamPhase.value === "running"));
+const hasAnswer = computed(() => answerBlocks.value.some((block) => block.content.trim().length > 0));
+const showThinking = computed(() => streamActive.value && !hasAnswer.value);
+const lastBlock = computed(() => answerBlocks.value[answerBlocks.value.length - 1]);
+const typewriterTarget = computed(() => lastBlock.value?.content ?? "");
+const typewriterKey = computed(() => `${answerBlocks.value.length}:${lastBlock.value?.type ?? ""}`);
+const typewriterMode = computed<TypewriterMode>(() => streamActive.value ? "live"
+  : streamPhase.value === "completed" ? "completed" : "static");
+const typedText = useStreamTypewriter(typewriterTarget, typewriterKey, typewriterMode);
+const revealingText = computed(() => streamActive.value || typedText.value !== typewriterTarget.value);
+
+function displayedBlockContent(block: AnswerBlock, index: number): string {
+  return revealingText.value && index === answerBlocks.value.length - 1 ? typedText.value : block.content;
+}
+
 const answerBlockLabels: Record<AnswerBlockType, string> = {
   repository: "课程资料回答",
   user_material: "用户材料",
@@ -234,12 +251,23 @@ function citationLocator(citation: Citation): string {
 </script>
 
 <template>
-  <section class="run" aria-labelledby="result-heading" aria-live="polite">
+  <section class="run" aria-label="Yb 回答">
     <header class="run-head">
-      <h2 id="result-heading" class="run-head-label">
-        {{ result?.answer_status === 'needs_clarification' ? "还差一个条件" : "老学长" }}
+      <h2 class="run-head-label">
+        <span class="yb-mark" :class="{ 'yb-mark-recalling': showThinking }" role="img" aria-label="Yb"></span>
+        <span v-if="showThinking" class="recalling-status" role="status" aria-live="polite">
+          <span class="visually-hidden">正在回忆…</span>
+          <span aria-hidden="true"><span
+            v-for="(glyph, index) in Array.from('正在回忆…')"
+            :key="index"
+            class="recalling-glyph"
+            :style="{ '--recall-index': index }"
+          >{{ glyph }}</span></span>
+        </span>
+        <span v-else-if="hasAnswer || result">有话说</span>
+        <span v-else-if="streamPhase === 'interrupted'">本轮已中止</span>
+        <span v-else-if="streamPhase === 'failed'">本轮未完成</span>
       </h2>
-      <span v-if="isRunning" class="chip chip-accent">正在处理</span>
       <span v-if="citations.length" class="chip">{{ citations.length }} 条引用</span>
       <span v-if="result?.answer_status === 'insufficient_evidence'" class="chip">课程资料不足</span>
       <span v-if="result?.answer_status === 'partial'" class="chip">部分回答</span>
@@ -251,14 +279,7 @@ function citationLocator(citation: Citation): string {
       本次表达增强未完成，已返回原始回答。
     </p>
 
-    <div v-if="isRunning && !hasStreamActivity" class="skeleton" role="status">
-      <span></span>
-      <span></span>
-      <span></span>
-      <p>正在准备本轮资料。</p>
-    </div>
-
-    <p v-else-if="!result && !hasStreamActivity" class="empty-line">
+    <p v-if="!streamActive && !result && !hasStreamActivity" class="empty-line">
       本次会话还没有回答记录。
     </p>
 
@@ -273,7 +294,7 @@ function citationLocator(citation: Citation): string {
       </p>
 
       <article
-        v-for="(block, index) in answerBlocks"
+        v-for="(block, index) in (showThinking ? [] : answerBlocks)"
         :key="`${block.type}-${index}`"
         class="block"
         :class="`block-${block.type}`"
@@ -281,18 +302,17 @@ function citationLocator(citation: Citation): string {
         <div class="block-head">
           <strong>{{ answerBlockLabels[block.type] }}</strong>
           <span class="block-note">{{ answerBlockNotes[block.type] }}</span>
-          <span v-if="isRunning && !result" class="chip chip-accent">生成中</span>
         </div>
         <div class="block-body">
-          <div class="markdown-body" v-html="renderedAnswer(block.content)"></div>
-          <span v-if="isRunning && !result" class="caret" aria-hidden="true"></span>
+          <div class="markdown-body" v-html="renderedAnswer(displayedBlockContent(block, index))"></div>
+          <span v-if="revealingText && hasAnswer && index === answerBlocks.length - 1" class="caret" aria-hidden="true"></span>
         </div>
       </article>
       <p v-if="result?.answer_status === 'needs_clarification'" class="block-body">
         {{ coverageGaps.join(" ") }}
       </p>
-      <p v-else-if="!answerBlocks.length && !coverageGaps.length" class="empty-line">
-        {{ isRunning ? "正在整理回答…" : "本次没有返回回答内容。" }}
+      <p v-else-if="!streamActive && !answerBlocks.length && !coverageGaps.length && !streamError" class="empty-line">
+        本次没有返回回答内容。
       </p>
 
       <p v-if="result && selectedCourseIds.length && result.corpus_version !== 'not-requested'" class="course-coverage" aria-label="本次检索课程范围">
@@ -543,10 +563,14 @@ function citationLocator(citation: Citation): string {
 }
 
 .run-head-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-right: auto;
   color: var(--text-muted);
-  font-size: var(--fs-2xs);
-  font-weight: 650;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 /* 回答块：左侧色条区分证据来源，无卡片框。 */
@@ -657,58 +681,57 @@ function citationLocator(citation: Citation): string {
   display: none;
 }
 
-/* 骨架屏：形状对齐最终回答，不是转圈。 */
-.skeleton {
-  display: grid;
-  gap: 8px;
-  padding-left: 12px;
-  border-left: 2px solid var(--line);
+/* Yb: the user-provided silhouette with its cyan wedge preserved.
+   Real APNG (continuous alpha 28%–100%, 2.16s left-to-right wave).
+   The recalling glyphs use the same rhythm and only opacity changes.
+   The answer header always uses the static transparent mark. */
+:root {
+  --yb-static: url("../assets/yb/yb-light.png");
+  --yb-recalling: url("../assets/yb/yb-recalling-light.png");
 }
 
-.skeleton span {
-  display: block;
-  height: 9px;
-  border-radius: var(--r-sm);
-  background: var(--sunken);
+:root[data-theme="dark"] {
+  --yb-static: url("../assets/yb/yb-dark.png");
+  --yb-recalling: url("../assets/yb/yb-recalling-dark.png");
 }
 
-.skeleton span:nth-child(1) {
-  width: 100%;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --yb-static: url("../assets/yb/yb-dark.png");
+    --yb-recalling: url("../assets/yb/yb-recalling-dark.png");
+  }
 }
 
-.skeleton span:nth-child(2) {
-  width: 82%;
+.yb-mark {
+  display: inline-block;
+  width: 32px;
+  height: 20px;
+  flex: none;
+  background-image: var(--yb-static);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
 
-.skeleton span:nth-child(3) {
-  width: 54%;
-}
-
-.skeleton p {
-  color: var(--text-muted);
-  font-size: var(--fs-xs);
-}
-
-/* 动效有动机：shimmer 表示「正在生成」，光标表示「还在流」。两者都门控。 */
 @media (prefers-reduced-motion: no-preference) {
-  .skeleton span {
-    background: linear-gradient(
-      100deg,
-      var(--sunken) 42%,
-      color-mix(in srgb, var(--sunken) 55%, var(--line)) 50%,
-      var(--sunken) 58%
-    );
-    background-size: 220% 100%;
-    animation: shimmer 1.5s ease-in-out infinite;
+  .yb-mark-recalling {
+    background-image: var(--yb-recalling);
   }
 
-  @keyframes shimmer {
-    from {
-      background-position: 130% 0;
-    }
-    to {
-      background-position: -90% 0;
-    }
+  .recalling-glyph {
+    animation: recall-opacity 2160ms linear infinite;
+    animation-delay: calc(-1080ms + var(--recall-index) * 180ms);
+  }
+
+  /* Samples of one cosine cycle, shared with the logo's 36 APNG frames.
+     Advancing per-glyph phase means the visible crest sweeps left to right. */
+  @keyframes recall-opacity {
+    0%, 100% { opacity: 1; }
+    10%, 90% { opacity: .931; }
+    20%, 80% { opacity: .751; }
+    30%, 70% { opacity: .529; }
+    40%, 60% { opacity: .349; }
+    50% { opacity: .28; }
   }
 
   .caret {

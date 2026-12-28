@@ -136,14 +136,13 @@ def _log_unparsable_shape(body: bytes, content: object) -> None:
     logger.warning(
         "chat completion assistant content is unusable: content_type=%s "
         "content_len=%s top_keys=%s msg_keys=%s reasoning_content_len=%s "
-        "finish_reason=%s body_preview=%r",
+        "finish_reason=%s",
         type(content).__name__,
         content_len,
         top_keys,
         msg_keys,
         reasoning_len,
         finish_reason,
-        body[:120].decode("utf-8", errors="replace"),
     )
 
 
@@ -214,6 +213,8 @@ def _from_mapping(value: Mapping[object, object]) -> GeneratedAnswer:
     return GeneratedAnswer(
         repository_answer=repository_answer,
         citation_ids=citation_ids,
+        evidence_assessment=_text(value.get("evidence_assessment") or comment_metadata.get("evidence_assessment")),
+        evidence_retry_query=_text(value.get("evidence_retry_query") or comment_metadata.get("evidence_retry_query")),
         general_supplement=general_supplement,
         user_material_answer=user_material_answer,
         personalized_analysis=personalized_analysis,
@@ -222,6 +223,10 @@ def _from_mapping(value: Mapping[object, object]) -> GeneratedAnswer:
             or _string_items(comment_metadata.get("related_topics"))
         ),
         related_questions=_string_items(value.get("related_questions")),
+        bilibili_search_intent=(
+            _text(value.get("bilibili_search_intent"))
+            or _text(comment_metadata.get("bilibili_search_intent"))
+        ),
         bilibili_search_keywords=(
             _string_items(value.get("bilibili_search_keywords"))
             or _string_items(comment_metadata.get("bilibili_search_keywords"))
@@ -235,7 +240,10 @@ def _plain_text_answer_with_metadata(text: str) -> GeneratedAnswer:
     return GeneratedAnswer(
         repository_answer=repository_answer,
         citation_ids=_inline_citation_ids(repository_answer),
+        evidence_assessment=_text(comment_metadata.get("evidence_assessment")),
+        evidence_retry_query=_text(comment_metadata.get("evidence_retry_query")),
         related_topics=_string_items(comment_metadata.get("related_topics")),
+        bilibili_search_intent=_text(comment_metadata.get("bilibili_search_intent")),
         bilibili_search_keywords=_string_items(
             comment_metadata.get("bilibili_search_keywords")
         ),

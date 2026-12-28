@@ -9,7 +9,7 @@ does not depend on the service facade or model-generation code.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import re
 from time import perf_counter
 
@@ -21,6 +21,7 @@ from .errors import ContractConflict
 from .selection import StudyPlanner
 from ..thesis.evidence import Plan
 from .evidence_budget import assess, guidance
+from .evidence_selection import allowed_content, choose_evidence, locator_matches
 
 
 TraceSink = Callable[..., TraceEvent]
@@ -37,6 +38,8 @@ class RetrievalOutcome:
     course_pack_version: str | None
     generation_decision_ready: bool
     coverage_guidance: str = ""
+    diagnostics: dict = field(default_factory=dict)
+    coverage_query: str = ""
 
 
 @dataclass(slots=True)
@@ -65,11 +68,18 @@ class RetrievalCoordinator:
         record_action: ActionRecorder,
         record_observation: ObservationRecorder,
         optional_work_allowed: OptionalWorkAllowed,
+        model_query: bool = False,
+        exam_topic: str = "",
         plan: Plan | None = None,
         selection: StudyPlanner | None = None,
     ) -> RetrievalOutcome:
         """Return only course-authorized, version-bound evidence sources."""
 
+        if model_query:
+            self.trace(node="local_corpus_retrieval", status=TraceEventStatus.SKIPPED,
+                       result={"reason_code": "direct"})
+            return RetrievalOutcome((), "not-requested", None, False,
+                                    "仅回答模型身份问题。未知的模型信息请明确说明，不引用课程资料。")
         corpus_version = initial_corpus_version
         course_pack_version = initial_course_pack_version
         generation_decision_ready = False
@@ -78,6 +88,8 @@ class RetrievalCoordinator:
         started = perf_counter()
         targeted = plan is not None and plan.action in {"reuse", "supplement"}
         study = selection.choice if selection else None
+        semantic = self.settings.semantic_retrieval
+        evidence = selection.evidence_request() if selection and semantic else None
         if study and study.route in {"direct", "clarify"}:
             selection.executed = study.route
             if study.clarify:
@@ -86,7 +98,10 @@ class RetrievalCoordinator:
                        result={"reason_code": study.route})
             return RetrievalOutcome((), "not-requested", None, study.route == "direct")
         def search_current():
-            if study:
+            if evidence is not None:
+                return self.retrieval.search(course_ids, retrieval_query,
+                                             original=request.workflow_payload.question, evidence=evidence)
+            if study and not exam_topic:
                 return self.retrieval.search(course_ids, retrieval_query,
                                              original=request.workflow_payload.question.strip()[:1200])
             return self.retrieval.search(course_ids, retrieval_query)
@@ -120,7 +135,10 @@ class RetrievalCoordinator:
                         fresh, corpus_version=batch.corpus_version, course_pack_version=batch.course_pack_version)
                     _assert_authorized_sources(extra, course_ids)
                     combined = dedupe_sources([*batch.sources[:4], *extra, *batch.sources[4:]])[:8]
-                    retrieval_batch = RetrievalBatch(tuple(combined), batch.corpus_version, batch.course_pack_version)
+                    if evidence is not None:
+                        combined = choose_evidence(combined, limit=self.retrieval.limit, request=evidence)
+                    retrieval_batch = RetrievalBatch(tuple(combined), batch.corpus_version, batch.course_pack_version,
+                                                     fresh.diagnostics if semantic else {})
                     selection.executed = "extend"
         elif targeted:
             if self.settings.thesis_arm != "A3" or len(course_ids) != 1 or not plan.batch:
@@ -163,10 +181,17 @@ class RetrievalCoordinator:
         diagnostic = retrieval_batch.diagnostics if isinstance(retrieval_batch, RetrievalBatch) else {}
         original_question = (request.workflow_payload.question or "").strip()[:1200]
         coverage_query = (original_question + " " + retrieval_query).strip()
+        if exam_topic:
+            diagnostic = {**diagnostic, "exam_topic": exam_topic}
         coverage = assess(diagnostic, sources, coverage_query)
-        eligible_study = not study or study.route == "search"
+        eligible_study = not semantic and (not study or study.route == "search")
+        if semantic:
+            for row in diagnostic.get("reranking", ()):
+                self.trace(node="evidence_reranking", result={"reason_code": row["status"],
+                           "candidate_count": row["candidate_count"], "accepted_count": row["selected_count"]})
         if (
             not targeted
+            and not exam_topic
             and not re.match(r"^(?:换个问题|换个话题|换一道|另问|转到)", retrieval_query.strip())
             and eligible_study
             and (coverage.status == "unknown" or bool(coverage.supplement))
@@ -234,6 +259,9 @@ class RetrievalCoordinator:
                         )
 
         supplement_query = compose_coverage_query(retrieval_query, original_question, coverage.supplement)
+        if exam_topic and coverage.supplement:
+            from ..exam_search import exam_query
+            supplement_query = exam_query(original_question, exam_topic, retry=True, answer=bool(coverage.present))
         if (not targeted and eligible_study and not augmentation_used and supplement_query
                 and self.settings.retrieval_mode == "local_corpus"
                 and ACTION_REGISTRY.admits(request.workflow_type.value, "retrieve_with_query_rewrite", "post_retrieval")
@@ -249,14 +277,30 @@ class RetrievalCoordinator:
                 _assert_authorized_sources(extra, course_ids)
                 merged_diagnostic = _merge_diagnostics(diagnostic, supplement.diagnostics if isinstance(supplement, RetrievalBatch) else {})
                 combined, after = list(sources), coverage
+                accepted = 0
+                if exam_topic:
+                    # Evaluate stems before their linked solutions, even if the
+                    # answer ranked first. Preserve the gateway's original cap.
+                    extra = sorted(extra, key=lambda s: s.evidence_role == "answer")
                 for candidate in extra:
-                    proposed = dedupe_sources([*combined, candidate])[:8]
-                    evaluation = assess(merged_diagnostic, proposed, coverage_query)
-                    if len(proposed) > len(combined) and evaluation.present > after.present:
-                        combined, after = proposed, evaluation
-                accepted = len(combined) - len(sources)
+                    if any(s.chunk_id == candidate.chunk_id for s in combined):
+                        continue
+                    cap = getattr(self.retrieval, "limit", 5) if exam_topic else 8
+                    if len(combined) < cap:
+                        proposals = [[*combined, candidate]]
+                    elif exam_topic:
+                        proposals = [combined[:i] + [candidate] + combined[i+1:]
+                                     for i in reversed(range(len(combined)))]
+                    else:
+                        break
+                    for proposed in proposals:
+                        evaluation = assess(merged_diagnostic, proposed, coverage_query)
+                        if evaluation.present > after.present:
+                            combined, after = proposed, evaluation
+                            accepted += 1
+                            break
                 if accepted:
-                    sources, coverage = combined, after
+                    sources, coverage, diagnostic = combined, after, merged_diagnostic
                 self.trace(node="evidence_coverage_retry", result={"reason_code": "coverage_gain" if accepted else "no_coverage_gain",
                            "candidate_count": len(extra), "accepted_count": accepted})
             except Exception:
@@ -275,9 +319,17 @@ class RetrievalCoordinator:
         private_search = getattr(self.repository, "list_private_knowledge_sources", None)
         if self.settings.thesis_arm is None and callable(private_search) and not (selection and selection.executed == "revisit"):
             private_sources = private_search(user_id=user_id, course_ids=course_ids)
-            sources.extend(_select_relevant_private_sources(retrieval_query, private_sources))
+            if evidence is None or not evidence.hide_answers:
+                sources.extend(_select_relevant_private_sources(retrieval_query, private_sources))
         _assert_authorized_sources(sources, course_ids)
         sources = dedupe_sources(sources)[:8]
+        if semantic and evidence is None:
+            sources = sources[:self.retrieval.limit]
+        if evidence is not None:
+            eligible = [s for s in sources if allowed_content(s, evidence)
+                        and locator_matches(original_question, s)
+                        and (not evidence.past_exam or not s.chunk_id.startswith("private:"))]
+            sources = choose_evidence(eligible, limit=self.retrieval.limit, request=evidence)
         record_observation()
 
         if (
@@ -350,6 +402,12 @@ class RetrievalCoordinator:
                     },
                 )
 
+        if exam_topic:
+            self.trace(node="retrieval_exam_focus", result={"reason_code": "topic_anchored"})
+        if semantic:
+            coverage_stop = "model_assessment_pending"
+        if self.settings.thesis_arm is None and coverage_stop == "no_retry_needed" and coverage.status != "sufficient":
+            coverage_stop = "no_targeted_query" if not augmentation_used else "agent_rewrite"
         self.trace(node="evidence_coverage", result={"reason_code": "coverage_" + coverage.status,
                    "candidate_count": len(sources), "accepted_count": coverage.present})
         self.trace(node="evidence_coverage_stop", result={"reason_code": coverage_stop,
@@ -364,8 +422,29 @@ class RetrievalCoordinator:
             corpus_version=corpus_version,
             course_pack_version=course_pack_version,
             generation_decision_ready=generation_decision_ready,
-            coverage_guidance=guidance(coverage.status),
+            coverage_guidance=("" if semantic else guidance(coverage.status)) + (
+                "区分自拟题、同类真题和完全相同的原题。仅凭标题或知识点清单不能认定考过。"
+                "按试卷原文核实年份和卷别，公式残缺时不要补写；相似题型不能证明指定解法是唯一考点。"
+                if exam_topic else ""
+            ),
+            diagnostics=diagnostic, coverage_query=coverage_query,
         )
+
+    def retry_with_model_query(
+        self, *, course_ids, original, query, outcome, evidence,
+    ) -> list[RetrievedSource]:
+        batch = self.retrieval.search(course_ids, query, original=original, evidence=evidence)
+        extra = self._resolve_rewrite_batch(batch, corpus_version=outcome.corpus_version,
+                                            course_pack_version=outcome.course_pack_version)
+        _assert_authorized_sources(extra, course_ids)
+        for row in batch.diagnostics.get("reranking", ()):
+            self.trace(node="evidence_reranking", result={"reason_code": row["status"],
+                       "candidate_count": row["candidate_count"], "accepted_count": row["selected_count"]})
+        previous = {source.chunk_id for source in outcome.sources}
+        if not any(source.chunk_id not in previous for source in extra):
+            return list(outcome.sources)
+        return choose_evidence(dedupe_sources(extra + list(outcome.sources)),
+                               limit=self.retrieval.limit, request=evidence)
 
     def _resolve_batch(
         self,
@@ -426,7 +505,8 @@ class RetrievalCoordinator:
                 "sources": [
                     {
                         "course_id": source.course_id,
-                        "title": source.source_title,
+                        "title": "私人资料" if self.settings.semantic_retrieval
+                        and source.chunk_id.startswith("private:") else source.source_title,
                         "locator": source.locator_start,
                     }
                     for source in sources

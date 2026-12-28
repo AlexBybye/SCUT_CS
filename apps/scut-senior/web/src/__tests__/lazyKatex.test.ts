@@ -119,7 +119,8 @@ describe("KaTeX route-level lazy loading", () => {
     }));
 
     // 组件整体解析成功 + 数学渲染输出与拆包前完全一致。
-    expect(html).toContain("回答、来源与 Trace");
+    expect(html).toContain("Yb 回答");
+    expect(html).toContain("有话说");
     expect(html).toContain("katex-display");
     expect(html).toMatch(/class="katex"/);
     expect(html).toContain("结论：勾股定理");

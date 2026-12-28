@@ -40,7 +40,8 @@ class Settings:
     onnx_embedding_max_length: int = 512
     vector_search_engine: Literal["scalar", "matrix"] = "matrix"
     vector_snapshot_cache_bytes: int = 256 * 1024 * 1024
-    retrieval_ranking_strategy: Literal["lexical_first_v1", "protected_rrf_v1", "hybrid_v2"] = "hybrid_v2"
+    retrieval_ranking_strategy: Literal["lexical_first_v1", "protected_rrf_v1", "hybrid_v2", "hybrid_v3"] = "hybrid_v2"
+    onnx_reranker_path: Path = APP_ROOT / ".local" / "models" / "bge-reranker-base"
     database_path: Path = APP_ROOT / ".local" / "iteration-zero.db"
     corpus_store_path: Path = APP_ROOT / ".local" / "corpus-store"
     cross_course_enabled: bool = True
@@ -72,6 +73,10 @@ class Settings:
         "DevilSean",
     )
     # 维护者在上方添加，再在下方补充
+
+    @property
+    def semantic_retrieval(self) -> bool:
+        return self.retrieval_ranking_strategy == "hybrid_v3"
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -110,6 +115,9 @@ class Settings:
             retrieval_ranking_strategy=os.getenv(
                 "SCUT_SENIOR_RETRIEVAL_RANKING_STRATEGY", "hybrid_v2"
             ),
+            onnx_reranker_path=Path(os.getenv(
+                "SCUT_SENIOR_ONNX_RERANKER_PATH", str(APP_ROOT / ".local" / "models" / "bge-reranker-base")
+            )),
             database_path=Path(
                 os.getenv(
                     "SCUT_SENIOR_DATABASE_PATH",
@@ -255,13 +263,19 @@ class Settings:
             raise UnsafeRuntimeConfiguration(
                 "SCUT_SENIOR_VECTOR_SNAPSHOT_CACHE_BYTES must be a non-negative integer"
             )
+        if self.semantic_retrieval and (
+            self.thesis_arm is not None or self.agent_decision_mode != "model"
+            or self.retrieval_mode != "local_corpus"
+        ):
+            raise UnsafeRuntimeConfiguration("hybrid_v3 requires production local corpus and model decisions")
         if self.retrieval_ranking_strategy not in {
             "lexical_first_v1",
             "protected_rrf_v1",
             "hybrid_v2",
+            "hybrid_v3",
         }:
             raise UnsafeRuntimeConfiguration(
-                "SCUT_SENIOR_RETRIEVAL_RANKING_STRATEGY must be lexical_first_v1, protected_rrf_v1 or hybrid_v2"
+                "SCUT_SENIOR_RETRIEVAL_RANKING_STRATEGY has an unsupported value"
             )
         if isinstance(self.retrieval_min_score, bool) or not (
             isinstance(self.retrieval_min_score, (int, float))

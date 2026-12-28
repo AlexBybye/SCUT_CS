@@ -8,16 +8,17 @@ describe("routeWorkflow", () => {
     ["这是一道错题，帮我看看哪里错了", "mistake_review"],
     ["按考试范围制定两周复习计划", "exam_review"],
     ["请精读以下材料并总结：\n# 特征值\n特征值用于描述线性变换。", "temporary_material_reading"],
-  ] as const)("把 %s 路由到 %s", (input, expected) => {
-    const route = routeWorkflow(input);
+  ] as const)("对 %s 保留用户明确选择的 %s 输入形式", (input, expected) => {
+    const route = routeWorkflow(input, expected);
     expect(route.workflowType).toBe(expected);
-    expect(route.confidence).toBeGreaterThanOrEqual(0.8);
+    expect(route.confidence).toBeNull();
+    expect(routeWorkflow(input).workflowType).toBe("knowledge_qa");
   });
 
-  it("普通陈述稳定回退知识答疑，且暴露较低置信度供界面提示", () => {
+  it("无明确表单时保留知识答疑，不假造模型置信度", () => {
     expect(routeWorkflow("矩阵的秩")).toMatchObject({
       workflowType: "knowledge_qa",
-      confidence: 0.66,
+      confidence: null,
     });
   });
 

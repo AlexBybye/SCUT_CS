@@ -1,0 +1,15 @@
+{
+  "model": "BAAI/bge-reranker-base",
+  "repository": "https://huggingface.co/BAAI/bge-reranker-base",
+  "revision": "711afb1eff814a80f5363996cd76e1b5f39cc7d7",
+  "license": "MIT",
+  "upstream_license": "https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE",
+  "paths": {
+    "model.onnx": "onnx/model.onnx",
+    "tokenizer.json": "tokenizer.json"
+  },
+  "sha256": {
+    "model.onnx": "15b9a8c3da82eddf263df571281166e00e9308fe19d077084b642ebfcaf06d2b",
+    "tokenizer.json": "9eb652ac4e40cc093272bbbe0f55d521cf67570060227109b5cdc20945a4489e"
+  }
+}

@@ -17,7 +17,7 @@ ASSETS = ROOT if FROZEN else HOME
 CALLBACK = "/api/v1/auth/github/callback"
 FIELDS = ("GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET", "OPENROUTER_API_KEY", "ZHIPU_API_KEY")
 ALLOWED = {*FIELDS, "BYOK_MASTER_KEY", "BYOK_KEY_VERSION", "MAINTAINER_GITHUB_LOGINS",
-           "MAINTAINER_GITHUB_USER_IDS", "AGENT_DECISION_MODE", "GITHUB_CALLBACK_URL"}
+           "MAINTAINER_GITHUB_USER_IDS", "AGENT_DECISION_MODE", "GITHUB_CALLBACK_URL", "RETRIEVAL_RANKING_STRATEGY"}
 
 
 def read_config(path):
@@ -89,11 +89,16 @@ def make_app(mode, store, url, cfg, data, *, evaluation=None):
     os.environ["SCUT_SENIOR_APP_ROOT"] = str(ROOT)
     from scut_senior_api.config import Settings
     has_platform_key = any(cfg.get(key, "").strip() for key in FIELDS[2:])
+    ranking = cfg.get("RETRIEVAL_RANKING_STRATEGY", "hybrid_v2")
+    reranker = model.parent / "bge-reranker-base"
+    if ranking == "hybrid_v3" and not all((reranker / name).is_file() for name in ("model.onnx", "tokenizer.json")):
+        raise ValueError("Hybrid V3 缺少本地重排模型。请使用包含重排模型的完整桌面包或补齐项目模型目录。")
     settings = Settings(
         identity_mode="github_oauth", storage_mode="sqlite",
         model_mode="openrouter_platform" if has_platform_key else "byok_only",
         database_path=data / "online.db", retrieval_mode="local_corpus", corpus_store_path=store,
         dense_retrieval_enabled=True, onnx_embedding_model_path=model,
+        retrieval_ranking_strategy=ranking, onnx_reranker_path=reranker,
         agent_decision_mode=mode, github_client_id=cfg[FIELDS[0]], github_client_secret=cfg[FIELDS[1]],
         github_callback_url=url + CALLBACK, post_login_redirect_url=url + "/",
         openrouter_api_key=cfg.get(FIELDS[2]) or None, zhipu_api_key=cfg.get(FIELDS[3]) or None,

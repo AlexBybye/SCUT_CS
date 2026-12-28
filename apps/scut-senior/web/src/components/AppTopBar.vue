@@ -60,7 +60,7 @@ onBeforeUnmount(() => {
       rel="noopener"
       title="前往 GitHub 仓库"
     >
-      <img class="brand-icon" src="/icon.jpeg" alt="SCUT 老学长" />
+      <img class="brand-icon" src="/app-icon.png" alt="SCUT 老学长" />
       <span class="brand-name">SCUT 老学长</span>
     </a>
 
@@ -109,9 +109,7 @@ onBeforeUnmount(() => {
   width: 34px;
   height: 34px;
   flex: 0 0 auto;
-  border-radius: var(--r-md);
-  object-fit: cover;
-  box-shadow: var(--shadow-panel);
+  object-fit: contain;
 }
 
 .brand-name {

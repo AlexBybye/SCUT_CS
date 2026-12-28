@@ -76,7 +76,25 @@ const turns = computed<TranscriptTurn[]>(() => {
 });
 
 const transcriptEl = ref<HTMLElement | null>(null);
-const transcriptFollower = createBottomFollower(() => transcriptEl.value, 1000);
+const pinnedToBottom = ref(true);
+const transcriptFollower = createBottomFollower(() => transcriptEl.value, 1000, {
+  shouldFollow: () => pinnedToBottom.value,
+});
+
+function updateScrollPin(): void {
+  const el = transcriptEl.value;
+  if (el) pinnedToBottom.value = el.scrollHeight - el.scrollTop - el.clientHeight <= 64;
+}
+
+// Historical typewriter scroll tail (b12c05b3): 1s live follow, then
+// two 650ms catch-up scrolls. User can still scroll back without being pulled down.
+let transcriptGraceTimer: number | null = null;
+function stopGraceTimer(): void {
+  if (transcriptGraceTimer !== null) {
+    window.clearInterval(transcriptGraceTimer);
+    transcriptGraceTimer = null;
+  }
+}
 const transcriptContentSignature = computed(() => ({
   turns: store.completedTurns
     .map((turn) => `${turn.id}:${turn.result?.answer_blocks.length ?? 0}`)
@@ -95,17 +113,32 @@ watch(
   () => store.isRunning,
   (running) => {
     transcriptFollower.stop();
-    if (running) transcriptFollower.start();
-    else transcriptFollower.force();
+    stopGraceTimer();
+    if (running) {
+      pinnedToBottom.value = true;
+      transcriptFollower.force();
+      transcriptFollower.start();
+      return;
+    }
+    transcriptFollower.force();
+    if (typeof window === "undefined") return;
+    let graceTicks = 2;
+    transcriptGraceTimer = window.setInterval(() => {
+      transcriptFollower.force();
+      if (--graceTicks <= 0) stopGraceTimer();
+    }, 650);
   },
   { immediate: true },
 );
 
-onBeforeUnmount(() => transcriptFollower.stop());
+onBeforeUnmount(() => {
+  transcriptFollower.stop();
+  stopGraceTimer();
+});
 </script>
 
 <template>
-  <div id="transcript" ref="transcriptEl" class="transcript">
+  <div id="transcript" ref="transcriptEl" class="transcript" @scroll.passive="updateScrollPin">
     <p v-if="store.authMessage" class="note note-bad" role="alert">{{ store.authMessage }}</p>
 
     <div v-if="!store.completedTurns.length && !store.isRunning" class="transcript-blank">
@@ -161,7 +194,7 @@ onBeforeUnmount(() => transcriptFollower.stop());
   min-height: 0;
   overflow-y: auto;
   padding: 16px;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 .transcript-inner {

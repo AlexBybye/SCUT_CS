@@ -90,7 +90,7 @@ def protected_rrf_rerank(
 
 def hybrid_rank(query, sources, lexical, dense, protected, limit, *,
                 concept_rank=(), metadata_rank=(), intent="general",
-                requested_roles=(), matched_concepts=None, hint=False):
+                requested_roles=(), matched_concepts=None, hint=False, exam=False):
     """Rank the union of the two legs, then greedily cover distinct query terms.
 
     Reciprocal ranks are comparable across BM25F and cosine. Term rarity is
@@ -165,6 +165,20 @@ def hybrid_rank(query, sources, lexical, dense, protected, limit, *,
             + (0.65 * local_score[k] if local_mode else 0) + year_score[k])
         for k in pool
     }
+    if exam:
+        from .exam_search import PAPER, viable_stem, topic_match, SEQUENCE
+        for k in pool:
+            src = sources[k]
+            if viable_stem(src):
+                base[k] += 0.22
+                if PAPER.search(src.source_title):
+                    base[k] += 0.18
+                if SEQUENCE.search(query) and topic_match(query, src):
+                    base[k] += 0.45
+            elif src.evidence_role not in {"answer", "explanation"} or "answer" not in requested_roles:
+                base[k] -= 0.55 if len(src.text.strip()) < 35 else 0.18
+            if "�" in src.text or "(cid:" in src.text:
+                base[k] -= 0.35
     selected, covered = [], set()
     covered_roles, covered_concepts = set(), set()
     similarity = dict.fromkeys(pool, 0.0)
@@ -180,6 +194,8 @@ def hybrid_rank(query, sources, lexical, dense, protected, limit, *,
             score = (base[k] + 0.24 * coverage(hits[k] - covered)
                      + (0.18 if new_role else 0) + 0.12 * min(2, len(new_concepts))
                      - 0.25 * similarity[k] - (1.5 if duplicate else 0) - context_cost)
+            if exam and not years and not new_role:
+                score -= min(0.6, 0.22 * docs[sources[k].source_id])
             return (k not in protected, -score, lex.get(k, 999), vec.get(k, 999), k)
 
         winner = min(pool, key=order)
