@@ -8,15 +8,16 @@ export type TypewriterMode = "live" | "completed" | "static";
 /**
  * Restores the historical typewriter (4faf5a0f, 04c0b983, 5be028a9):
  * 2 characters / 70ms during generation; accelerate by remaining / 18 on
- * successful completion; only the last answer block is revealed by the caller.
- * The current wire protocol can deliver all 2,000-character deltas and the
- * terminal result in one render, so only terminal catch-up enforces the old
- * comment's intended ~18-tick bound. Never replay a historical answer.
+ * successful completion. The original taper is deliberately not a fixed
+ * 18-tick deadline: it decelerates naturally instead of dumping the last page.
+ * A local fresh-run marker also covers a lazy component mounting after the
+ * terminal event. Never replay a historical answer.
  */
 export function useStreamTypewriter(
   target: ComputedRef<string>,
   blockKey: ComputedRef<string>,
   mode: ComputedRef<TypewriterMode>,
+  fresh = computed(() => false),
 ) {
   const typedLength = ref(0);
   const media = typeof window === "undefined" || typeof window.matchMedia !== "function"
@@ -24,9 +25,7 @@ export function useStreamTypewriter(
   const reduced = ref(media?.matches ?? false);
   let typeTimer: ReturnType<typeof setInterval> | null = null;
   let typewriterFinishing = false;
-  let finishTicksLeft = FINISH_TICKS;
-  let finishDeadline = 0;
-  let sawLive = false;
+  let sawLive = fresh.value;
   let lastKey = "";
   let previousTarget = "";
 
@@ -34,8 +33,6 @@ export function useStreamTypewriter(
     if (typeTimer !== null) clearInterval(typeTimer);
     typeTimer = null;
     typewriterFinishing = false;
-    finishTicksLeft = FINISH_TICKS;
-    finishDeadline = 0;
   }
 
   function advance(step: number): void {
@@ -50,8 +47,6 @@ export function useStreamTypewriter(
   function beginFinishing(): void {
     if (typewriterFinishing) return;
     typewriterFinishing = true;
-    finishTicksLeft = FINISH_TICKS;
-    finishDeadline = Date.now() + FINISH_TICKS * TICK_MS;
   }
 
   function tick(): void {
@@ -59,15 +54,7 @@ export function useStreamTypewriter(
     if (remaining > 0) {
       if (typewriterFinishing) {
         // 5be028a9: Math.max(2, Math.ceil(remaining / 18)).
-        const historicalStep = Math.max(LIVE_STEP, Math.ceil(remaining / FINISH_TICKS));
-        // Compatibility solely for large, batched terminal output: repeatedly
-        // dividing by 18 is exponential decay and does not finish in 18 ticks.
-        // Guarantee the intended deadline by taking the minimum progress needed
-        // over the remaining ticks, without changing the normal live speed.
-        const boundedStep = Date.now() >= finishDeadline ? remaining
-          : Math.ceil(remaining / Math.max(1, finishTicksLeft));
-        advance(Math.max(historicalStep, boundedStep));
-        finishTicksLeft -= 1;
+        advance(Math.max(LIVE_STEP, Math.ceil(remaining / FINISH_TICKS)));
       } else {
         advance(LIVE_STEP);
       }

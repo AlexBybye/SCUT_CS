@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
 import type {
   AnswerBlock,
   AnswerBlockType,
@@ -13,6 +13,7 @@ import { submitFeedback } from "../api";
 import { copyWorkflowOutput, formatWorkflowOutputForCopy } from "../workflowOutputCopy";
 import {
   examReviewPathLabel,
+  examDocumentRoleLabel,
   locatorLabel as examLocatorLabel,
   parseExamReviewPlan,
   priorityStepLabel,
@@ -20,6 +21,8 @@ import {
 import { renderAnswerMarkdown } from "../markdown";
 import type { WorkflowStreamState } from "../workflowStream";
 import { useStreamTypewriter, type TypewriterMode } from "../streamTypewriter";
+import YbResponseHeading from "./YbResponseHeading.vue";
+import LiveTrace from "./LiveTrace.vue";
 
 const props = defineProps<{
   result: WorkflowRunResult | null;
@@ -28,12 +31,15 @@ const props = defineProps<{
   answerMode?: AnswerMode | null;
   tone?: Tone | null;
   courseNames?: Record<string, string>;
+  freshPresentation?: boolean;
+  externalHeading?: boolean;
 }>();
 
 const emit = defineEmits<{
   (event: "migrate", result: WorkflowRunResult): void;
   (event: "save-private", result: WorkflowRunResult): void;
   (event: "contribute", result: WorkflowRunResult): void;
+  (event: "presentation-finished"): void;
 }>();
 
 const feedbackType = ref<FeedbackType | null>(null);
@@ -152,17 +158,29 @@ const streamActive = computed(() => props.isRunning && !props.result
   && (streamPhase.value === "idle" || streamPhase.value === "running"));
 const hasAnswer = computed(() => answerBlocks.value.some((block) => block.content.trim().length > 0));
 const showThinking = computed(() => streamActive.value && !hasAnswer.value);
-const lastBlock = computed(() => answerBlocks.value[answerBlocks.value.length - 1]);
-const typewriterTarget = computed(() => lastBlock.value?.content ?? "");
-const typewriterKey = computed(() => `${answerBlocks.value.length}:${lastBlock.value?.type ?? ""}`);
+// One cursor covers the whole response, not just the latest block. Fast
+// batches may include multiple blocks and the terminal result in the same tick.
+const typewriterTarget = computed(() => answerBlocks.value.map((block) => block.content).join(""));
+const typewriterKey = computed(() => "answer");
 const typewriterMode = computed<TypewriterMode>(() => streamActive.value ? "live"
   : streamPhase.value === "completed" ? "completed" : "static");
-const typedText = useStreamTypewriter(typewriterTarget, typewriterKey, typewriterMode);
+const typedText = useStreamTypewriter(typewriterTarget, typewriterKey, typewriterMode,
+  computed(() => Boolean(props.freshPresentation)));
 const revealingText = computed(() => streamActive.value || typedText.value !== typewriterTarget.value);
-
-function displayedBlockContent(block: AnswerBlock, index: number): string {
-  return revealingText.value && index === answerBlocks.value.length - 1 ? typedText.value : block.content;
-}
+// A backend terminal event is not a finished presentation: the printer may
+// still have text queued. Reveal all final controls/evidence in one render.
+const finalDetails = computed(() => !props.isRunning && !revealingText.value && Boolean(props.result || streamPhase.value === "completed" || streamPhase.value === "failed" || streamPhase.value === "interrupted"));
+const visibleAnswerBlocks = computed(() => {
+  let remaining = typedText.value.length;
+  return answerBlocks.value.map((block) => {
+    const content = block.content.slice(0, remaining);
+    remaining = Math.max(0, remaining - block.content.length);
+    return { ...block, content };
+  }).filter((block) => block.content.length > 0);
+});
+watch([streamActive, revealingText], ([active, revealing]) => {
+  if (!active && !revealing && props.freshPresentation) emit("presentation-finished");
+}, { flush: "post", immediate: true });
 
 const answerBlockLabels: Record<AnswerBlockType, string> = {
   repository: "课程资料回答",
@@ -251,34 +269,10 @@ function citationLocator(citation: Citation): string {
 </script>
 
 <template>
-  <section class="run" aria-label="Yb 回答">
-    <header class="run-head">
-      <h2 class="run-head-label">
-        <span class="yb-mark" :class="{ 'yb-mark-recalling': showThinking }" role="img" aria-label="Yb"></span>
-        <span v-if="showThinking" class="recalling-status" role="status" aria-live="polite">
-          <span class="visually-hidden">正在回忆…</span>
-          <span aria-hidden="true"><span
-            v-for="(glyph, index) in Array.from('正在回忆…')"
-            :key="index"
-            class="recalling-glyph"
-            :style="{ '--recall-index': index }"
-          >{{ glyph }}</span></span>
-        </span>
-        <span v-else-if="hasAnswer || result">有话说</span>
-        <span v-else-if="streamPhase === 'interrupted'">本轮已中止</span>
-        <span v-else-if="streamPhase === 'failed'">本轮未完成</span>
-      </h2>
-      <span v-if="citations.length" class="chip">{{ citations.length }} 条引用</span>
-      <span v-if="result?.answer_status === 'insufficient_evidence'" class="chip">课程资料不足</span>
-      <span v-if="result?.answer_status === 'partial'" class="chip">部分回答</span>
-      <span v-if="result && result.run_status !== 'completed'" class="chip">{{ result.run_status }}</span>
+  <section class="run" :aria-label="externalHeading ? undefined : 'Yb 回答'" data-response-body>
+    <header v-if="!externalHeading" class="run-head">
+      <YbResponseHeading :show-thinking="showThinking" :has-answer="hasAnswer || Boolean(result)" :stream-phase="streamPhase" />
     </header>
-    <p v-if="studyNotice" class="note note-plain">{{ studyNotice }}</p>
-
-    <p v-if="enhancementFallback" class="note note-plain" role="status">
-      本次表达增强未完成，已返回原始回答。
-    </p>
-
     <p v-if="!streamActive && !result && !hasStreamActivity" class="empty-line">
       本次会话还没有回答记录。
     </p>
@@ -293,8 +287,10 @@ function citationLocator(citation: Citation): string {
         {{ streamError.detail }}
       </p>
 
+      <LiveTrace v-if="!finalDetails" :events="trace" :active="streamActive" :fresh="Boolean(freshPresentation)" />
+
       <article
-        v-for="(block, index) in (showThinking ? [] : answerBlocks)"
+        v-for="(block, index) in (showThinking ? [] : visibleAnswerBlocks)"
         :key="`${block.type}-${index}`"
         class="block"
         :class="`block-${block.type}`"
@@ -304,22 +300,34 @@ function citationLocator(citation: Citation): string {
           <span class="block-note">{{ answerBlockNotes[block.type] }}</span>
         </div>
         <div class="block-body">
-          <div class="markdown-body" v-html="renderedAnswer(displayedBlockContent(block, index))"></div>
-          <span v-if="revealingText && hasAnswer && index === answerBlocks.length - 1" class="caret" aria-hidden="true"></span>
+          <div class="markdown-body" v-html="renderedAnswer(block.content)"></div>
+          <span v-if="revealingText && hasAnswer && index === visibleAnswerBlocks.length - 1" class="caret" aria-hidden="true"></span>
         </div>
       </article>
-      <p v-if="result?.answer_status === 'needs_clarification'" class="block-body">
+      <p v-if="finalDetails && result?.answer_status === 'needs_clarification'" class="block-body">
         {{ coverageGaps.join(" ") }}
       </p>
       <p v-else-if="!streamActive && !answerBlocks.length && !coverageGaps.length && !streamError" class="empty-line">
         本次没有返回回答内容。
       </p>
 
-      <p v-if="result && selectedCourseIds.length && result.corpus_version !== 'not-requested'" class="course-coverage" aria-label="本次检索课程范围">
+    <p v-if="finalDetails && studyNotice" class="note note-plain">{{ studyNotice }}</p>
+
+    <p v-if="finalDetails && enhancementFallback" class="note note-plain" role="status">
+      本次表达增强未完成，已返回原始回答。
+    </p>
+
+      <div v-if="finalDetails && result && (citations.length || result.answer_status === 'insufficient_evidence' || result.answer_status === 'partial' || result.run_status !== 'completed')" class="result-badges">
+      <span v-if="citations.length" class="chip">{{ citations.length }} 条引用</span>
+      <span v-if="result?.answer_status === 'insufficient_evidence'" class="chip">课程资料不足</span>
+      <span v-if="result?.answer_status === 'partial'" class="chip">部分回答</span>
+      <span v-if="result && result.run_status !== 'completed'" class="chip">{{ result.run_status }}</span>
+      </div>
+      <p v-if="finalDetails && result && selectedCourseIds.length && result.corpus_version !== 'not-requested'" class="course-coverage" aria-label="本次检索课程范围">
         本次检索：{{ selectedCourseIds.map(courseLabel).join("、") }}；实际引用：{{ citedCourseIds.length ? citedCourseIds.map(courseLabel).join("、") : "暂无" }}
       </p>
 
-      <div v-if="result && !isRunning && answerBlocks.length" class="result-actions" aria-label="本轮回答操作">
+      <div v-if="finalDetails && result && !isRunning && answerBlocks.length" class="result-actions" aria-label="本轮回答操作">
         <button type="button" class="btn btn-quiet" @click="copyCurrentOutput">复制本轮输出</button>
         <button type="button" class="btn btn-quiet" @click="emit('migrate', result)">迁出到新对话</button>
         <button type="button" class="btn btn-quiet" @click="emit('contribute', result)">我要贡献</button>
@@ -329,7 +337,7 @@ function citationLocator(citation: Citation): string {
       </div>
 
       <section
-        v-if="coverageGaps.length && result?.answer_status !== 'needs_clarification'"
+        v-if="finalDetails && coverageGaps.length && result?.answer_status !== 'needs_clarification'"
         class="note note-warn"
         aria-labelledby="coverage-gap-heading"
       >
@@ -339,7 +347,7 @@ function citationLocator(citation: Citation): string {
         </ul>
       </section>
 
-      <div class="evidence">
+      <div v-if="finalDetails" class="evidence">
         <details v-if="trace.length" class="evidence-group">
           <summary>查看处理记录</summary>
           <p>{{ answerModeLabel }} · {{ toneLabel }} · {{ enhancementLabel || "标准表达" }}</p>
@@ -390,16 +398,32 @@ function citationLocator(citation: Citation): string {
                 （{{ examPlan.past_exam_stats.year_count }} 个年份、{{
                   examPlan.past_exam_stats.question_count
                 }}
-                道题，客观出现次数）
+                条题目记录，非去重题量）
               </p>
-              <ul v-if="examPlan.past_exam_stats.year_coverage.length">
-                <li v-for="item in examPlan.past_exam_stats.year_coverage" :key="item.year">
-                  {{ item.year }}：{{ item.count }} 题
+              <p v-if="examPlan.past_exam_stats.distinct_exam_question_count !== null">
+                独立真题题量（去重后）：{{ examPlan.past_exam_stats.distinct_exam_question_count }} 道
+              </p>
+              <p v-else>独立真题题量：未统计（未完成跨文档去重）</p>
+              <ul v-if="examPlan.past_exam_stats.record_role_distribution.length" aria-label="材料角色分布">
+                <li v-for="item in examPlan.past_exam_stats.record_role_distribution" :key="item.key">
+                  {{ item.label }}：{{ item.count }} 条题目记录（{{ item.source_count }} 份材料）
                 </li>
               </ul>
+              <ul v-if="examPlan.past_exam_stats.year_coverage.length">
+                <li v-for="item in examPlan.past_exam_stats.year_coverage" :key="item.year">
+                  {{ item.year }}：{{ item.count }} 条题目记录
+                </li>
+              </ul>
+              <p v-if="examPlan.past_exam_stats.type_distribution.length">全部材料题型记录</p>
               <ul v-if="examPlan.past_exam_stats.type_distribution.length">
                 <li v-for="item in examPlan.past_exam_stats.type_distribution" :key="item.key">
-                  {{ item.label }}：{{ item.count }} 次
+                  {{ item.label }}：{{ item.count }} 条题目记录
+                </li>
+              </ul>
+              <p v-if="examPlan.past_exam_stats.paper_type_distribution.length">仅真题卷题型记录</p>
+              <ul v-if="examPlan.past_exam_stats.paper_type_distribution.length">
+                <li v-for="item in examPlan.past_exam_stats.paper_type_distribution" :key="item.key">
+                  {{ item.label }}：{{ item.count }} 条题目记录
                 </li>
               </ul>
             </div>
@@ -430,7 +454,7 @@ function citationLocator(citation: Citation): string {
                 <li v-for="group in examPlan.past_exam_stats.question_groups" :key="group.source_id">
                   《{{ group.source_title }}》
                   <template v-if="group.year">（{{ group.year }}）</template>
-                  ：共 {{ group.question_count || group.questions.length }} 题
+                  ：共 {{ group.question_count || group.questions.length }} 条题目记录（{{ examDocumentRoleLabel(group.document_role) }}）
                   <small v-if="group.questions.length">
                     代表题号：{{ group.questions.map((q) => q.question_id).join("、") }}
                   </small>
@@ -482,7 +506,7 @@ function citationLocator(citation: Citation): string {
         </details>
       </div>
 
-      <details v-if="result && !isRunning" class="evidence-group" aria-labelledby="feedback-heading">
+      <details v-if="finalDetails && result && !isRunning" class="evidence-group" aria-labelledby="feedback-heading">
         <summary>
           <span id="feedback-heading">回答反馈</span>
           <span v-if="feedbackSubmitted" class="chip chip-ok">已提交</span>
@@ -535,10 +559,7 @@ function citationLocator(citation: Citation): string {
 </template>
 
 <style>
-.run {
-  display: grid;
-  gap: 10px;
-}
+.result-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 
 .result-actions {
   display: flex;
@@ -551,26 +572,6 @@ function citationLocator(citation: Citation): string {
   margin: 0;
   padding: 4px 8px;
   font-size: var(--fs-2xs);
-}
-
-.run-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid var(--line);
-}
-
-.run-head-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-right: auto;
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  line-height: 1.35;
 }
 
 /* 回答块：左侧色条区分证据来源，无卡片框。 */
@@ -681,59 +682,7 @@ function citationLocator(citation: Citation): string {
   display: none;
 }
 
-/* Yb: the user-provided silhouette with its cyan wedge preserved.
-   Real APNG (continuous alpha 28%–100%, 2.16s left-to-right wave).
-   The recalling glyphs use the same rhythm and only opacity changes.
-   The answer header always uses the static transparent mark. */
-:root {
-  --yb-static: url("../assets/yb/yb-light.png");
-  --yb-recalling: url("../assets/yb/yb-recalling-light.png");
-}
-
-:root[data-theme="dark"] {
-  --yb-static: url("../assets/yb/yb-dark.png");
-  --yb-recalling: url("../assets/yb/yb-recalling-dark.png");
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --yb-static: url("../assets/yb/yb-dark.png");
-    --yb-recalling: url("../assets/yb/yb-recalling-dark.png");
-  }
-}
-
-.yb-mark {
-  display: inline-block;
-  width: 32px;
-  height: 20px;
-  flex: none;
-  background-image: var(--yb-static);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .yb-mark-recalling {
-    background-image: var(--yb-recalling);
-  }
-
-  .recalling-glyph {
-    animation: recall-opacity 2160ms linear infinite;
-    animation-delay: calc(-1080ms + var(--recall-index) * 180ms);
-  }
-
-  /* Samples of one cosine cycle, shared with the logo's 36 APNG frames.
-     Advancing per-glyph phase means the visible crest sweeps left to right. */
-  @keyframes recall-opacity {
-    0%, 100% { opacity: 1; }
-    10%, 90% { opacity: .931; }
-    20%, 80% { opacity: .751; }
-    30%, 70% { opacity: .529; }
-    40%, 60% { opacity: .349; }
-    50% { opacity: .28; }
-  }
-
   .caret {
     animation: caret 1.1s steps(2, jump-none) infinite;
   }

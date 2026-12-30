@@ -101,6 +101,7 @@ class ConversationTurn:
     corpus_version: str = ""
     pack_version: str | None = None
     run_id: str = ""
+    exam_review_context: bool = False
 
 
 class HumanizerGateway(Protocol):

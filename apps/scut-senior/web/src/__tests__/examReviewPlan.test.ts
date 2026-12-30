@@ -95,6 +95,28 @@ describe("parseExamReviewPlan", () => {
     expect(plan?.past_exam_stats.type_distribution).toEqual([]);
   });
 
+  it("preserves source role and paper-only counts without inventing a distinct count", () => {
+    const plan = parseExamReviewPlan({
+      ...validPlan, past_exam_stats: {
+        ...validPlan.past_exam_stats, question_count:340,
+        record_role_distribution: [
+          {key:"past_exam",label:"Paper",count:166,source_count:8},
+          {key:"past_exam_answer",label:"Answer",count:174,source_count:8},
+          {key:"bad",label:"Bad",count:-1,source_count:1},
+        ],
+        paper_type_distribution:[{key:"filling_blank",label:"Fill",count:166}],
+        distinct_exam_question_count:null,
+        question_groups:[{source_id:"a",source_title:"Answer",question_count:174,document_role:"past_exam_answer"}],
+      }
+    });
+    expect(plan?.past_exam_stats.record_role_distribution.map(x=>x.count)).toEqual([166,174]);
+    expect(plan?.past_exam_stats.paper_type_distribution[0]?.count).toBe(166);
+    expect(plan?.past_exam_stats.distinct_exam_question_count).toBeNull();
+    expect(plan?.past_exam_stats.question_groups[0]?.document_role).toBe("past_exam_answer");
+    expect(parseExamReviewPlan(validPlan)?.past_exam_stats.distinct_exam_question_count).toBeNull();
+    expect(parseExamReviewPlan({...validPlan,past_exam_stats:{distinct_exam_question_count:0}})?.past_exam_stats.distinct_exam_question_count).toBe(0);
+  });
+
   it("parses objective question groups for corpora without knowledge-point headings", () => {
     const plan = parseExamReviewPlan({
       ...validPlan,

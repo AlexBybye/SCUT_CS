@@ -209,21 +209,21 @@ def build_exam_review_plan(
     review_question = _clean_text(payload_review_question or "", 400)
     focus_keys = {_normalize_topic(review_question)} if review_question else set()
 
-    past_exam_source_ids = {
-        source.source_id
-        for source in (facts.sources if facts else ())
-        if source.document_role in _PAST_EXAM_ROLES
-    }
+    source_roles = {source.source_id: source.document_role for source in (facts.sources if facts else ())}
+    past_exam_source_ids = {sid for sid, role in source_roles.items() if role in _PAST_EXAM_ROLES}
     past_exam_questions = tuple(
         question
         for question in (facts.questions if facts else ())
         if question.source_id in past_exam_source_ids
     )
 
-    stats = _build_past_exam_stats(past_exam_questions)
+    stats = _build_past_exam_stats(past_exam_questions, source_roles)
     material_topics = tuple(facts.heading_topics if facts else ())
+    # Answer versions/practice sources remain available as supporting records,
+    # but do not count as independent formal exam appearances.
+    paper_questions = tuple(q for q in past_exam_questions if source_roles.get(q.source_id) == "past_exam")
     knowledge_points = _build_knowledge_points(
-        questions=past_exam_questions,
+        questions=paper_questions,
         all_questions=tuple(facts.questions if facts else ()),
         weak_keys=weak_keys,
         focus_keys=focus_keys,
@@ -335,18 +335,24 @@ def render_exam_review_appendix(plan: ExamReviewPlan) -> str:
         year_text = "、".join(str(year) for year in sample_years) if sample_years else "年份未标注"
         lines.append(
             f"- 样本年份：{year_text}"
-            f"（共 {stats.get('year_count', 0)} 个年份、{stats['question_count']} 道题）"
+            f"（共 {stats.get('year_count', 0)} 个年份、{stats['question_count']} 条题目记录）"
         )
+        roles = stats.get("record_role_distribution") or []
+        if roles:
+            lines.append("- 来源角色：" + "、".join(
+                f"{row['label']} {row['count']} 条记录（{row['source_count']} 份资料）" for row in roles
+            ))
+            lines.append("- 真题卷、答案资料与练习卷可能含重复题目；未完成跨文档去重，不将记录总量作为独立真题数。")
         coverage = stats.get("year_coverage") or []
         if coverage:
             rendered = "、".join(
-                f"{item['year']}（{item['count']} 题）" for item in coverage
+                f"{item['year']}（{item['count']} 条记录）" for item in coverage
             )
             lines.append(f"- 年份覆盖：{rendered}")
         distribution = stats.get("type_distribution") or []
         if distribution:
             rendered = "、".join(
-                f"{item['label']}（{item['count']} 次）" for item in distribution
+                f"{item['label']}（{item['count']} 条记录）" for item in distribution
             )
             lines.append(f"- 题型分布（客观出现次数）：{rendered}")
         lines.append("- 以上为客观出现次数统计，不输出命题概率，也没有“必考”预测。")
@@ -436,6 +442,7 @@ def render_exam_review_appendix(plan: ExamReviewPlan) -> str:
 
 def _build_past_exam_stats(
     questions: tuple[ExamQuestionFact, ...],
+    source_roles: dict[str, str],
 ) -> dict[str, Any]:
     years_counter: dict[int, int] = {}
     type_counter: dict[str, int] = {}
@@ -466,12 +473,22 @@ def _build_past_exam_stats(
     # 题组：按来源归组的真题清单。当语料没有可按知识点归组的标题时，
     # 这是学生唯一能回查的客观结构，绝不把卷名或题型伪装成知识点。
     groups_by_source: dict[str, dict[str, Any]] = {}
+    role_counts: dict[str, int] = {}
+    role_sources: dict[str, set[str]] = {}
+    paper_types: dict[str, int] = {}
     for question in sorted(questions, key=_question_sort_key):
+        role = source_roles.get(question.source_id, "unknown")
+        role_counts[role] = role_counts.get(role, 0) + 1
+        role_sources.setdefault(role, set()).add(question.source_id)
+        if role == "past_exam":
+            type_key = _question_type_of(question)
+            paper_types[type_key] = paper_types.get(type_key, 0) + 1
         group = groups_by_source.setdefault(
             question.source_id,
             {
                 "source_id": question.source_id,
                 "source_title": question.source_title,
+                "document_role": role,
                 "year": question.year,
                 "question_count": 0,
                 "questions": [],
@@ -483,8 +500,19 @@ def _build_past_exam_stats(
                 {"question_id": question.question_id, "year": question.year}
             )
     return {
+        # Legacy field denotes source question records, never distinct exams.
         "question_count": len(questions),
         "source_count": len({question.source_id for question in questions}),
+        "record_role_distribution": [
+            {"key": role, "label": {"past_exam": "真题卷", "past_exam_answer": "答案资料", "practice_exam": "练习卷"}.get(role, role),
+             "count": count, "source_count": len(role_sources[role])}
+            for role, count in sorted(role_counts.items())
+        ],
+        "paper_type_distribution": [
+            {"key": key, "label": _TYPE_LABELS.get(key, key) if key != _UNTYPED_KEY else _UNTYPED_LABEL, "count": count}
+            for key, count in sorted(paper_types.items(), key=lambda item: (item[0] == _UNTYPED_KEY, -item[1], item[0]))
+        ],
+        "distinct_exam_question_count": None,
         "year_count": len(years_counter),
         "sample_years": sorted(years_counter)[:MAX_SAMPLE_YEARS],
         "year_coverage": year_coverage,
@@ -681,7 +709,7 @@ def _build_review_suggestions(
         )
     if stats.get("question_count"):
         suggestions.append(
-            f"历年题共统计到 {stats['question_count']} 道题，"
+            f"历年题资料共统计到 {stats['question_count']} 条题目记录，"
             "做完一组就回对答案来源，不要跳过定位。"
         )
     if isinstance(available_hours, (int, float)) and available_hours > 0:
@@ -719,20 +747,42 @@ def _plan_paper_anchors(plan: ExamReviewPlan, *, limit: int) -> list[str]:
     titles as headings) intentionally produce no knowledge-point groups.
     """
 
-    titles: list[str] = []
-    seen: set[str] = set()
-    for question in plan.past_exam_stats.get("questions", ()):
-        if not isinstance(question, dict):
+    if limit <= 0:
+        return []
+    # The question preview is capped and can contain multiple successive
+    # questions from a single file. Choose anchors from source groups instead;
+    # spread the bounded example set across recorded years, not chunk counts.
+    records = plan.past_exam_stats.get("question_groups") or plan.past_exam_stats.get("questions", ())
+    unique: dict[str, tuple[str, int | None]] = {}
+    secondary: list[str] = []
+    for record in records:
+        if not isinstance(record, dict):
             continue
-        title = _clean_text(str(question.get("source_title", "")), 120)
-        key = title.casefold()
-        if not title or key in seen:
-            continue
-        seen.add(key)
-        titles.append(title)
-        if len(titles) >= limit:
-            break
-    return titles
+        title = _clean_text(str(record.get("source_title", "")), 120)
+        year = record.get("year")
+        if title:
+            if record.get("document_role") not in (None, "past_exam"):
+                if title not in secondary:
+                    secondary.append(title)
+            else:
+                unique.setdefault(title.casefold(), (title, year if isinstance(year, int) else None))
+    dated: dict[int, list[str]] = {}
+    undated: list[str] = []
+    for title, year in unique.values():
+        if year is None:
+            undated.append(title)
+        else:
+            dated.setdefault(year, []).append(title)
+    years = sorted(dated)
+    # Most recent, earliest, then central years: bounded diverse anchors,
+    # never a representative statistical sample or a prediction.
+    year_order = []
+    if years:
+        year_order = [years[-1], years[0], *sorted(years[1:-1], key=lambda y: abs(y - (years[0] + years[-1]) / 2))]
+    year_order = list(dict.fromkeys(year_order))
+    first = [dated[y][0] for y in year_order]
+    remaining = [title for y in year_order for title in dated[y][1:]]
+    return (first + remaining + undated + [title for title in secondary if title.casefold() not in unique])[:limit]
 
 
 def _question_type_of(question: ExamQuestionFact) -> str:

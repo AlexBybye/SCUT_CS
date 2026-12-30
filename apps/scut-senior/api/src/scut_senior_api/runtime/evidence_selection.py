@@ -17,6 +17,7 @@ class EvidenceRequest:
     roles: tuple[str, ...] = ()
     past_exam: bool = False
     hide_answers: bool = False
+    review_overview: bool = False
 
 
 def has_locator(text: str) -> bool:
@@ -128,6 +129,11 @@ def choose_evidence(
 
     while left and len(result) < limit:
         best = min(left, key=lambda s: (
+            # Broad exam reviews need varied authorized examples, not five fragments
+            # of one paper. Prefer new sources after required evidence roles.
+            (not any(role_match(s, role, request) for role in missing),
+             not role_match(s, "question", request), bool(counts.get(s.source_id)))
+            if request.review_overview else (False, False, False),
             rank[s.chunk_id] + min(6, 3 * counts.get(s.source_id, 0))
             - 4 * any(role_match(s, role, request) for role in missing)
         ))

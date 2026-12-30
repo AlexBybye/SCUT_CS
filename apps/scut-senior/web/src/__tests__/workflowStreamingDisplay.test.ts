@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { WorkflowRunResult } from "../contracts";
 import WorkflowResult from "../components/WorkflowResult.vue";
-import workflowResultSource from "../components/WorkflowResult.vue?raw";
+import workflowResultSource from "../components/YbResponseHeading.vue?raw";
 import { createInitialWorkflowStreamState, type WorkflowStreamState } from "../workflowStream";
 
 let app: ReturnType<typeof createApp> | undefined;
@@ -15,7 +16,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function mount(reducedMotion = false, initial?: WorkflowStreamState) {
+function mount(reducedMotion = false, initial?: WorkflowStreamState, fresh = false) {
   const matchMedia = vi.fn(() => ({
     matches: reducedMotion,
     addEventListener: vi.fn(), removeEventListener: vi.fn(),
@@ -23,14 +24,15 @@ function mount(reducedMotion = false, initial?: WorkflowStreamState) {
   vi.stubGlobal("matchMedia", matchMedia);
   const stream = ref<WorkflowStreamState>(initial ?? createInitialWorkflowStreamState());
   const running = ref(!initial);
+  const result = ref<WorkflowRunResult | null>(null);
   root = document.createElement("div");
   document.body.append(root);
   app = createApp({
-    render: () => h(WorkflowResult, { result: null, streamState: stream.value, isRunning: running.value }),
+    render: () => h(WorkflowResult, { result: result.value, streamState: stream.value, isRunning: running.value, freshPresentation: fresh }),
   });
   app.mount(root);
   return {
-    stream, running, el: root,
+    stream, running, result, el: root,
     text: () => Array.from(root!.querySelectorAll(".markdown-body")).map((el) => el.textContent!.trim()),
   };
 }
@@ -57,7 +59,7 @@ describe("WorkflowResult live presentation", () => {
     expect(ui.text()).toEqual([]);
   });
 
-  it("restores the historical 2-character/70ms live rhythm and never replays earlier blocks", async () => {
+  it("restores the historical 2-character/70ms rhythm across ordered answer blocks", async () => {
     vi.useFakeTimers();
     const ui = mount();
     const first = "矩阵的秩等于非零奇异值的数量。".repeat(4);
@@ -79,18 +81,17 @@ describe("WorkflowResult live presentation", () => {
     const second = "补充例子：".repeat(8);
     ui.stream.value = { ...ui.stream.value, answerBlocks: [{ type: "repository", content: first }, { type: "general", content: second }] };
     await nextTick();
-    expect(ui.text()[0]).toBe(first);
-    expect(ui.text()[1]).toBe(second.slice(0, 2));
+    expect(ui.text()).toEqual([first.slice(0, 4)]);
     expect(ui.el.querySelectorAll(".caret")).toHaveLength(1);
     await vi.advanceTimersByTimeAsync(70);
     await nextTick();
-    expect(ui.text()[1]).toBe(second.slice(0, 4));
-    await vi.advanceTimersByTimeAsync(second.length * 70);
+    expect(ui.text()).toEqual([first.slice(0, 6)]);
+    await vi.advanceTimersByTimeAsync((first.length + second.length) * 70);
     await nextTick();
     expect(ui.text()).toEqual([first, second]);
   });
 
-  it("flushes immediately on cancellation or error and bounds the successful finishing tail", async () => {
+  it("flushes immediately on cancellation or error and uses the historical tapered finishing tail", async () => {
     vi.useFakeTimers();
     const ui = mount();
     const content = "第一段已经收到。".repeat(100);
@@ -123,12 +124,15 @@ describe("WorkflowResult live presentation", () => {
     expect(ui.text()[0]!.length).toBeLessThan(content.length);
     await vi.advanceTimersByTimeAsync(1260);
     await nextTick();
+    expect(ui.text()[0]!.length).toBeLessThan(content.length);
+    await vi.advanceTimersByTimeAsync(10000);
+    await nextTick();
     expect(ui.text()).toEqual([content]);
     expect(ui.el.querySelector(".caret")).toBeNull();
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it("keeps the bounded effect when answer deltas and terminal arrive in one render", async () => {
+  it("keeps the historical progressive effect when deltas and terminal arrive in one render", async () => {
     vi.useFakeTimers();
     const ui = mount();
     const content = "本轮检索得到的答案。".repeat(150);
@@ -144,6 +148,9 @@ describe("WorkflowResult live presentation", () => {
     expect(ui.text()[0]!.length).toBeGreaterThan(initial);
     expect(ui.text()[0]!.length).toBeLessThan(content.length);
     await vi.advanceTimersByTimeAsync(910);
+    await nextTick();
+    expect(ui.text()[0]!.length).toBeLessThan(content.length);
+    await vi.advanceTimersByTimeAsync(10000);
     await nextTick();
     expect(ui.text()).toEqual([content]);
     expect(vi.getTimerCount()).toBe(0);
@@ -177,7 +184,57 @@ describe("WorkflowResult live presentation", () => {
     expect(ui.text()[0]!.length).toBe(2 + Math.ceil((2000 - 2) / 18));
     await vi.advanceTimersByTimeAsync(1190);
     await nextTick();
+    expect(ui.text()[0]!.length).toBeLessThan(content.length);
+    await vi.advanceTimersByTimeAsync(10000);
+    await nextTick();
     expect(ui.text()).toEqual([content]);
+  });
+
+  it("does not dump multiple blocks when the lazy view first mounts after terminal delivery", async () => {
+    vi.useFakeTimers();
+    const first = "甲".repeat(100);
+    const second = "乙".repeat(200);
+    const ui = mount(false, { ...createInitialWorkflowStreamState(), phase: "completed",
+      answerBlocks: [{ type: "repository", content: first }, { type: "general", content: second }] }, true);
+    await nextTick();
+    expect(ui.text()).toEqual([first.slice(0, 2)]);
+    await vi.advanceTimersByTimeAsync(350);
+    await nextTick();
+    expect(ui.text().join("").length).toBeLessThan(first.length + second.length);
+    await vi.advanceTimersByTimeAsync(10000);
+    await nextTick();
+    expect(ui.text()).toEqual([first, second]);
+  });
+
+  it("shows final evidence and controls together only after terminal text finishes", async () => {
+    vi.useFakeTimers();
+    const ui = mount();
+    const content = "Evidence text ".repeat(100);
+    const trace = [{event_id:"e1",sequence:1,node:"retrieve",status:"completed" as const,duration_ms:5,result:{}}];
+    ui.stream.value = {...ui.stream.value, phase:"running",traceEvents:trace,answerBlocks:[{type:"general",content}]};
+    await nextTick();
+    expect(ui.el.querySelector(".flow")).not.toBeNull();
+    expect(ui.el.querySelector(".evidence")).toBeNull();
+    ui.result.value = {
+      workflow_run_id:"run-final",run_status:"completed",answer_status:"answered",answer_blocks:[{type:"general",content}],
+      citations:[],trace,external_resources:[],coverage_gaps:[],workflow_output:{},
+      corpus_version:"fixture",
+    } as unknown as WorkflowRunResult;
+    ui.stream.value = {...ui.stream.value,phase:"completed"};
+    ui.running.value = false;
+    await nextTick();
+    expect(ui.text().join("").length).toBeLessThan(content.length);
+    expect(ui.el.querySelector(".evidence")).toBeNull();
+    expect(ui.el.querySelector(".result-actions")).toBeNull();
+    expect(ui.el.querySelector("[aria-labelledby=feedback-heading]")).toBeNull();
+    await vi.advanceTimersByTimeAsync(10000);
+    await nextTick();
+    expect(ui.text()).toEqual([content.trim()]);
+    expect(ui.el.querySelector(".evidence")).not.toBeNull();
+    expect(ui.el.querySelectorAll(".evidence > details")).toHaveLength(3);
+    expect(ui.el.querySelector(".result-actions")).not.toBeNull();
+    expect(ui.el.querySelector("[aria-labelledby=feedback-heading]")).not.toBeNull();
+    expect(ui.el.querySelector(".flow")).toBeNull();
   });
 
   it("preserves the current Markdown/KaTeX renderer and never replays historical content", async () => {
@@ -195,14 +252,16 @@ describe("WorkflowResult live presentation", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it("defines transparent mark assets for both explicit and system themes and only animates recalling with motion allowed", () => {
+  it("defines transparent mark assets for both explicit and system themes and preserves the two explicit opacity animations in both system motion modes", () => {
     expect(workflowResultSource).toContain('--yb-static: url("../assets/yb/yb-light.png")');
     expect(workflowResultSource).toContain('--yb-static: url("../assets/yb/yb-dark.png")');
     expect(workflowResultSource).toContain('--yb-recalling: url("../assets/yb/yb-recalling-light.png")');
     expect(workflowResultSource).toContain('--yb-recalling: url("../assets/yb/yb-recalling-dark.png")');
     expect(workflowResultSource).toContain(':root[data-theme="dark"]');
     expect(workflowResultSource).toContain(':root:not([data-theme="light"])');
-    expect(workflowResultSource).toMatch(/@media \(prefers-reduced-motion: no-preference\)\s*\{\s*\.yb-mark-recalling\s*\{\s*background-image: var\(--yb-recalling\)/);
+    expect(workflowResultSource).toMatch(/\.yb-mark-recalling\s*\{\s*background-image: var\(--yb-recalling\)/);
+    expect(workflowResultSource).toContain("animation-duration: 2160ms !important");
+    expect(workflowResultSource).toContain("animation-iteration-count: infinite !important");
     expect(workflowResultSource).not.toContain('thinking-dots');
     expect(workflowResultSource).toMatch(/\.recalling-glyph\s*\{\s*animation: recall-opacity 2160ms linear infinite;/);
     expect(workflowResultSource).toContain('animation-delay: calc(-1080ms + var(--recall-index) * 180ms)');

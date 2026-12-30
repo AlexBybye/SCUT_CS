@@ -42,6 +42,9 @@ export interface ExamReviewPlan {
     sample_years: number[];
     year_coverage: Array<{ year: number; count: number }>;
     type_distribution: Array<{ key: string; label: string; count: number }>;
+    record_role_distribution: Array<{ key: string; label: string; count: number; source_count: number }>;
+    paper_type_distribution: Array<{ key: string; label: string; count: number }>;
+    distinct_exam_question_count: number | null;
     // 语料没有可按知识点归组的标题时的客观题组（按来源归组）。
     question_groups: ExamReviewQuestionGroup[];
   };
@@ -54,6 +57,7 @@ export interface ExamReviewQuestionGroup {
   source_title: string;
   year?: number | null;
   question_count: number;
+  document_role?: string;
   questions: Array<{ question_id: string; year?: number | null }>;
 }
 
@@ -147,13 +151,14 @@ function asStats(value: unknown): ExamReviewPlan["past_exam_stats"] {
       }
     }
   }
-  const distribution: ExamReviewPlan["past_exam_stats"]["type_distribution"] = [];
-  if (Array.isArray(raw.type_distribution)) {
-    for (const item of raw.type_distribution) {
+  function readDistribution(value: unknown): ExamReviewPlan["past_exam_stats"]["type_distribution"] {
+    const distribution: ExamReviewPlan["past_exam_stats"]["type_distribution"] = [];
+    if (!Array.isArray(value)) return distribution;
+    for (const item of value) {
       if (
         isRecord(item) &&
         typeof item.label === "string" &&
-        typeof item.count === "number"
+        typeof item.count === "number" && Number.isInteger(item.count) && item.count >= 0
       ) {
         distribution.push({
           key: asString(item.key),
@@ -161,6 +166,16 @@ function asStats(value: unknown): ExamReviewPlan["past_exam_stats"] {
           count: item.count,
         });
       }
+    }
+    return distribution;
+  }
+  const roleDistribution: ExamReviewPlan["past_exam_stats"]["record_role_distribution"] = [];
+  if (Array.isArray(raw.record_role_distribution)) {
+    for (const item of raw.record_role_distribution) {
+      if (!isRecord(item) || typeof item.key !== "string" || typeof item.label !== "string"
+        || typeof item.count !== "number" || !Number.isInteger(item.count) || item.count < 0
+        || typeof item.source_count !== "number" || !Number.isInteger(item.source_count) || item.source_count < 0) continue;
+      roleDistribution.push({key:item.key,label:item.label,count:item.count,source_count:item.source_count});
     }
   }
   const questionGroups: ExamReviewPlan["past_exam_stats"]["question_groups"] = [];
@@ -189,6 +204,7 @@ function asStats(value: unknown): ExamReviewPlan["past_exam_stats"] {
         year:
           typeof item.year === "number" && Number.isInteger(item.year) ? item.year : null,
         question_count: asNumber(item.question_count),
+        document_role: typeof item.document_role === "string" ? item.document_role : undefined,
         questions,
       });
     }
@@ -199,7 +215,12 @@ function asStats(value: unknown): ExamReviewPlan["past_exam_stats"] {
     year_count: asNumber(raw.year_count),
     sample_years: asYearList(raw.sample_years),
     year_coverage: coverage,
-    type_distribution: distribution,
+    type_distribution: readDistribution(raw.type_distribution),
+    record_role_distribution: roleDistribution,
+    paper_type_distribution: readDistribution(raw.paper_type_distribution),
+    distinct_exam_question_count: typeof raw.distinct_exam_question_count === "number"
+      && Number.isInteger(raw.distinct_exam_question_count) && raw.distinct_exam_question_count >= 0
+      ? raw.distinct_exam_question_count : null,
     question_groups: questionGroups,
   };
 }
@@ -245,4 +266,13 @@ export function locatorLabel(locator_type: string, locator_start: string | numbe
   if (locator_type === "heading") return "标题定位";
   if (locator_start != null) return `定位 ${locator_start}`;
   return "资料内定位";
+}
+
+export function examDocumentRoleLabel(role: string | undefined): string {
+  const labels: Record<string, string> = {
+    past_exam: "真题卷",
+    past_exam_answer: "答案卷",
+    practice_exam: "练习卷",
+  };
+  return role ? (labels[role] ?? "其他资料") : "材料角色未标注";
 }

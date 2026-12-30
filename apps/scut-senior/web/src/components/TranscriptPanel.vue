@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onBeforeUnmount, ref, watch } from "vue";
+import { computed, defineAsyncComponent, onBeforeUnmount, reactive, ref, watch } from "vue";
 import {
   courseAvailabilitySummary,
 
@@ -7,11 +7,14 @@ import {
 import type { AnswerMode, Tone, WorkflowRunResult } from "../contracts";
 import { createBottomFollower } from "../scrollFollow";
 import { useAppStore } from "../composables/useAppStore";
+import YbResponseHeading from "./YbResponseHeading.vue";
 
 // 路由级按需加载：WorkflowResult 是唯一消费 KaTeX 渲染管线（markdown.ts）的
 // 视图。用 defineAsyncComponent 动态引入后，KaTeX JS+CSS 只随该视图的异步块
 // 在首条回答真正要渲染时下载；空态首屏（无历史、未运行）完全不加载它。
-const WorkflowResult = defineAsyncComponent(() => import("./WorkflowResult.vue"));
+const WorkflowResult = defineAsyncComponent({
+  loader: () => import("./WorkflowResult.vue"),
+});
 
 const store = useAppStore();
 const canSuggest = computed(() => Boolean(store.selectedCourse?.selectable)
@@ -33,6 +36,7 @@ function draft(text: string): void {
 
 type TranscriptTurn = {
   id: string;
+  key: string;
   ask: string;
   result: WorkflowRunResult | null;
   answerMode: AnswerMode;
@@ -40,9 +44,53 @@ type TranscriptTurn = {
   live: boolean;
 };
 
+// A server run ID is not available until the first NDJSON event. Use a stable
+// locally issued presentation key from submission through history hydration.
+// The answer component must not remount and lose its typing cursor at either
+// boundary (initial request -> flow, or final result -> saved conversation).
+let sequence = 0;
+const localKey = ref("");
+const activeRunId = ref<string | null>(null);
+const submittedAsk = ref("");
+const terminalTurn = ref<TranscriptTurn | null>(null);
+const runKeys = reactive(new Map<string, string>());
+const freshKeys = reactive(new Set<string>());
+watch(() => store.isRunning, (running) => {
+  if (!running) {
+    if (!terminalTurn.value && !store.completedTurns.some(t => t.id === activeRunId.value)) {
+      freshKeys.delete(localKey.value);
+    }
+    return;
+  }
+  submittedAsk.value = store.transcriptAsk;
+  terminalTurn.value = null;
+  localKey.value = `__local_turn_${++sequence}`;
+  activeRunId.value = null;
+  freshKeys.add(localKey.value);
+}, { immediate: true, flush: "sync" });
+watch(() => store.workflowStreamState?.workflowRunId, (id) => {
+  if (!id || !store.isRunning || !localKey.value) return;
+  activeRunId.value = id;
+  runKeys.set(id, localKey.value);
+}, { immediate: true, flush: "sync" });
+watch(() => store.workflowStreamState?.result, (result) => {
+  if (!result || !localKey.value) return;
+  terminalTurn.value = {
+    id: result.workflow_run_id,
+    key: localKey.value,
+    ask: submittedAsk.value || store.transcriptAsk,
+    result,
+    answerMode: store.answerMode,
+    tone: store.tone,
+    live: false,
+  };
+}, { flush: "sync" });
+function markPresentationFinished(key: string): void { freshKeys.delete(key); }
+
 const turns = computed<TranscriptTurn[]>(() => {
   const completed: TranscriptTurn[] = store.completedTurns.map((turn) => ({
     id: turn.id,
+    key: runKeys.get(turn.id) ?? turn.id,
     ask: turn.ask,
     result: turn.result,
     answerMode: turn.answerMode,
@@ -50,9 +98,17 @@ const turns = computed<TranscriptTurn[]>(() => {
     live: false,
   }));
 
-  if (!store.isRunning) return completed;
+  if (!store.isRunning) {
+    // If terminal result arrived but conversation refresh failed, keep the
+    // result already received rather than dropping the just-rendered response.
+    if (terminalTurn.value && !completed.some(t => t.id === terminalTurn.value?.id)
+        && store.result?.workflow_run_id === terminalTurn.value.id) {
+      completed.push(terminalTurn.value);
+    }
+    return completed;
+  }
 
-  const liveRunId = store.workflowStreamState?.workflowRunId ?? null;
+  const liveRunId = store.workflowStreamState?.workflowRunId ?? activeRunId.value;
   const liveIndex = liveRunId ? completed.findIndex((turn) => turn.id === liveRunId) : -1;
 
   // applyConversationDetail 之后、isRunning=false 之前，run 可能已进入 completedTurns，
@@ -65,8 +121,9 @@ const turns = computed<TranscriptTurn[]>(() => {
 
   completed.push({
     id: liveRunId ?? "__live__",
-    ask: store.transcriptAsk,
-    result: null,
+    key: localKey.value || liveRunId || "__live__",
+    ask: submittedAsk.value || store.transcriptAsk,
+    result: store.workflowStreamState?.result ?? terminalTurn.value?.result ?? null,
     answerMode: store.answerMode,
     tone: store.tone,
     live: true,
@@ -74,6 +131,20 @@ const turns = computed<TranscriptTurn[]>(() => {
 
   return completed;
 });
+
+// The lightweight header belongs to the turn, outside the lazy result body.
+// Keep its APNG and CSS animations mounted through first event and lazy import.
+function turnPhase(turn: TranscriptTurn): string {
+  return turn.result?.run_status ?? (turn.live ? store.workflowStreamState?.phase : null) ?? "idle";
+}
+function turnHasAnswer(turn: TranscriptTurn): boolean {
+  const blocks = turn.result?.answer_blocks ?? (turn.live ? store.workflowStreamState?.answerBlocks : []) ?? [];
+  return Boolean(turn.result || blocks.some(block => block.content.trim().length > 0));
+}
+function turnThinking(turn: TranscriptTurn): boolean {
+  const phase = turnPhase(turn);
+  return turn.live && !turnHasAnswer(turn) && (phase === "idle" || phase === "running");
+}
 
 const transcriptEl = ref<HTMLElement | null>(null);
 const pinnedToBottom = ref(true);
@@ -110,7 +181,7 @@ watch(transcriptContentSignature, () => {
 });
 
 watch(
-  () => store.isRunning,
+  () => store.isRunning || turns.value.some((turn) => freshKeys.has(turn.key)),
   (running) => {
     transcriptFollower.stop();
     stopGraceTimer();
@@ -141,7 +212,7 @@ onBeforeUnmount(() => {
   <div id="transcript" ref="transcriptEl" class="transcript" @scroll.passive="updateScrollPin">
     <p v-if="store.authMessage" class="note note-bad" role="alert">{{ store.authMessage }}</p>
 
-    <div v-if="!store.completedTurns.length && !store.isRunning" class="transcript-blank">
+    <div v-if="!turns.length && !store.isRunning" class="transcript-blank">
       <h2>{{ store.selectedCourse?.display_name || "选一门课开始复习" }}</h2>
       <p>{{ store.activeWorkflow.description }}</p>
       <p v-if="store.studyPlanner !== null && !store.crossCourseSearchEnabled && !store.workflowHasExtraFields">
@@ -157,7 +228,7 @@ onBeforeUnmount(() => {
     <div v-else class="transcript-inner">
       <article
         v-for="turn in turns"
-        :key="turn.id"
+        :key="turn.key"
         class="turn"
         :class="{ 'turn-live': turn.live }"
       >
@@ -167,19 +238,32 @@ onBeforeUnmount(() => {
           </div>
           <p>{{ turn.ask }}</p>
         </div>
+        <section class="run" aria-label="Yb 回答">
+          <header class="run-head">
+            <YbResponseHeading :show-thinking="turnThinking(turn)" :has-answer="turnHasAnswer(turn)" :stream-phase="turnPhase(turn)" />
+          </header>
+          <Suspense>
         <WorkflowResult
+          :external-heading="true"
           :result="turn.result"
           :is-running="turn.live"
           :stream-state="turn.live ? store.workflowStreamState : null"
           :answer-mode="turn.answerMode"
           :tone="turn.tone"
+          :fresh-presentation="freshKeys.has(turn.key)"
+          @presentation-finished="markPresentationFinished(turn.key)"
           :course-names="Object.fromEntries(store.courses.map((course) => [course.course_id, course.display_name]))"
           @migrate="store.migrateWorkflowOutputToNewConversation"
           @save-private="store.saveWorkflowOutputToPrivateKnowledge"
           @contribute="store.prepareWorkflowOutputForContribution"
         />
+        <template #fallback>
+          <span hidden aria-hidden="true"></span>
+        </template>
+          </Suspense>
+        </section>
       </article>
-      <div v-if="canSuggest && turns[turns.length - 1]?.result?.run_status === 'completed'
+      <div v-if="canSuggest && !freshKeys.has(turns[turns.length - 1]?.key ?? '') && turns[turns.length - 1]?.result?.run_status === 'completed'
                && turns[turns.length - 1]?.result?.answer_status === 'answered'"
            class="study-prompts" aria-label="继续复习，写入草稿">
         <button v-for="item in followups" :key="item.label" type="button" class="btn"

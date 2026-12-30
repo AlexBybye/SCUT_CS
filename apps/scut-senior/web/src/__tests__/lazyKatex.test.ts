@@ -94,7 +94,7 @@ describe("KaTeX route-level lazy loading", () => {
     // 静态默认导入会把 WorkflowResult（连同其 KaTeX 依赖树）拉回主包。
     expect(panel).not.toMatch(/import\s+WorkflowResult\s+from/);
     expect(panel).toMatch(
-      /defineAsyncComponent\(\s*\(\)\s*=>\s*import\("\.\/WorkflowResult\.vue"\)\s*\)/,
+      /defineAsyncComponent\(\s*\{[\s\S]*loader:\s*\(\)\s*=>\s*import\("\.\/WorkflowResult\.vue"\)/,
     );
   });
 

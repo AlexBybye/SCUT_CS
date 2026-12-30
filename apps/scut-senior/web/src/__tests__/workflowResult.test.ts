@@ -117,6 +117,9 @@ describe("WorkflowResult coverage gaps", () => {
           sample_years: [2023],
           year_coverage: [{ year: 2023, count: 2 }],
           type_distribution: [{ key: "filling_blank", label: "填空题", count: 2 }],
+          record_role_distribution: [{key:"past_exam",label:"真题卷",count:1,source_count:1},{key:"past_exam_answer",label:"答案卷",count:1,source_count:1}],
+          paper_type_distribution: [{key:"filling_blank",label:"填空题",count:1}],
+          distinct_exam_question_count: null,
         },
         review_suggestions: ["先从历年题题组开始。"],
         uncovered_items: [],
@@ -126,7 +129,12 @@ describe("WorkflowResult coverage gaps", () => {
     expect(html).toContain("备考复习计划（系统生成）");
     expect(html).toContain("历年题优先");
     expect(html).toContain("不构成考试重点预测");
-    expect(html).toContain("2023：2 题");
+    expect(html).toContain("2023：2 条题目记录");
+    expect(html).toContain("独立真题题量：未统计");
+    expect(html).toContain("真题卷：1 条题目记录");
+    expect(html).toContain("答案卷：1 条题目记录");
+    expect(html).toContain("仅真题卷题型记录");
+    expect(html).not.toContain("独立真题题量：0");
 
     const withoutPlan = workflowResult([]);
     withoutPlan.workflow_type = "knowledge_qa";

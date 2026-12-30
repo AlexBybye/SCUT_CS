@@ -213,7 +213,7 @@ def test_appendix_renders_objective_counts_and_never_predicts() -> None:
     appendix = render_exam_review_appendix(plan)
 
     assert "备考复习统计（系统生成）" in appendix
-    assert "2013（2 题）" in appendix and "2023（2 题）" in appendix
+    assert "2013（2 条记录）" in appendix and "2023（2 条记录）" in appendix
     assert "客观出现次数" in appendix
     assert "不输出命题概率" in appendix
     # “必考”只允许出现在否定句中。
